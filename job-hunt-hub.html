@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Hunt Hub</title>
+<style>
+:root{--ink:#1b2430;--mute:#667085;--line:#e3e7ee;--bg:#f4f6fa;--brand:#1f4e8c;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--brand);color:#fff;padding:14px 18px}header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:12px;opacity:.85}
+nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button{border:0;background:none;padding:12px 16px;font-size:14px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--brand);border-color:var(--brand);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 2px}
+input,textarea,select{width:100%;padding:8px;border:1px solid #cfd5df;border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+button.b{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}
+button.g{background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+button.x{background:none;border:0;color:#b42318;cursor:pointer;font-size:13px}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#fafbfd}
+.note{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input,.tools select{width:auto}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#eef2f8;font-size:12px}
+td input,td select{padding:4px;font-size:13px;min-width:90px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.stat span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
+/* CV paper */
+#paperwrap{position:sticky;top:56px}
+#cv{background:#fff;color:#1b2430;padding:34px 38px;box-shadow:0 2px 14px rgba(0,0,0,.12);font:12.5px/1.45 Calibri,"Segoe UI",Arial,sans-serif}
+#cv h1{margin:0;font-size:26px;letter-spacing:.3px;color:#14365f}
+#cv .t{font-size:14px;color:#1f4e8c;font-weight:600;margin-bottom:4px}
+#cv .ct{font-size:11.5px;color:#4a5565;padding-bottom:8px;border-bottom:2px solid #1f4e8c;margin-bottom:6px}
+#cv h3{margin:12px 0 4px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#14365f;border-bottom:1px solid #d5dbe5;padding-bottom:2px}
+#cv .hd{display:flex;justify-content:space-between;gap:10px;font-weight:600}#cv .hd span:last-child{font-weight:400;color:#4a5565;text-align:right}
+#cv .sub{color:#4a5565;font-size:11.5px}#cv ul{margin:2px 0 6px;padding-left:18px}#cv p{margin:3px 0}
+#cv a{color:inherit;text-decoration:none}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}header,nav,footer,.noprint,#tab-profile .edit{display:none!important}
+ .tab{display:none!important}#tab-profile{display:block!important}
+ .grid{display:block}#paperwrap{position:static}main{padding:0;max-width:none}
+ #cv{box-shadow:none;padding:0}
+}
+</style></head><body>
+<header><h1>Job Hunt Hub</h1><p>Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p></header>
+<nav id="nav">
+<button data-t="profile" class="on">Profile &amp; CV</button><button data-t="apps">Applications</button><button data-t="accts">Accounts</button><button data-t="data">Backup</button></nav>
+<main>
+
+<section class="tab on" id="tab-profile"><div class="grid">
+<div class="edit">
+ <div class="card"><h2>Basics</h2>
+  <div class="row"><div><label>Full name</label><input data-k="name"></div><div><label>Job title</label><input data-k="title"></div></div>
+  <div class="row"><div><label>Location</label><input data-k="location"></div><div><label>Phone</label><input data-k="phone"></div></div>
+  <div class="row"><div><label>Email</label><input data-k="email"></div><div><label>LinkedIn URL</label><input data-k="linkedin"></div></div>
+  <label>GitHub URL</label><input data-k="github">
+  <label>Professional summary</label><textarea data-k="summary" style="min-height:130px"></textarea></div>
+ <div class="card"><h2>Core skills</h2><div id="l-skills"></div><button class="g" onclick="addItem('skills')">+ Add skill group</button></div>
+ <div class="card"><h2>Work experience</h2><div id="l-exp"></div><button class="g" onclick="addItem('exp')">+ Add job</button></div>
+ <div class="card"><h2>Additional experience &amp; projects</h2><div id="l-proj"></div><button class="g" onclick="addItem('proj')">+ Add entry</button></div>
+ <div class="card"><h2>Education</h2><div id="l-edu"></div><button class="g" onclick="addItem('edu')">+ Add education</button></div>
+ <div class="card"><h2>More</h2>
+  <label>Professional development</label><textarea data-k="dev"></textarea>
+  <label>Languages</label><textarea data-k="langs"></textarea>
+  <label>Additional</label><textarea data-k="more"></textarea></div>
+ <button class="g" onclick="if(confirm('Reset the profile to the approved CV text?')){S.p=clone(DEF.p);save();renderAll()}">Reset profile to approved CV</button>
+</div>
+<div id="paperwrap"><div class="tools noprint"><button class="b" onclick="window.print()">Print / Save as PDF</button><span style="font-size:12px;color:var(--mute)">In the print dialog choose "Save as PDF", A4, no headers.</span></div><div id="cv"></div></div>
+</div></section>
+
+<section class="tab" id="tab-apps">
+ <div class="stat" id="stats"></div>
+ <div class="card"><h2>Add application</h2>
+  <div class="row"><div><label>Company</label><input id="a-company"></div><div><label>Job title</label><input id="a-title"></div></div>
+  <div class="row"><div><label>Site</label><select id="a-site"></select></div><div><label>Date applied</label><input type="date" id="a-date"></div></div>
+  <div class="row"><div><label>Status</label><select id="a-status"></select></div><div><label>Job link (optional)</label><input id="a-link"></div></div>
+  <label>Notes (answers given, contact, next step)</label><textarea id="a-notes"></textarea>
+  <p style="margin:10px 0 0"><button class="b" onclick="addApp()">Add</button></p></div>
+ <div class="tools"><input id="f-q" placeholder="Search company or title" oninput="renderApps()"><select id="f-s" onchange="renderApps()"></select><button class="g" onclick="exportCSV()">Export CSV</button></div>
+ <div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Site</th><th>Date</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div>
+ <p id="noapps" style="color:var(--mute)">No applications yet.</p>
+</section>
+
+<section class="tab" id="tab-accts">
+ <div class="note"><b>No passwords here.</b> This list holds site links and notes only. Logins live in your password vault. Write "login in vault" in the note instead of any secret.</div>
+ <div class="card"><h2>Add site</h2>
+  <div class="row"><div><label>Site name</label><input id="c-name"></div><div><label>Link</label><input id="c-url" placeholder="https://"></div></div>
+  <div class="row"><div><label>Username / email (optional, not a password)</label><input id="c-user"></div><div><label>Profile complete?</label><select id="c-ok"><option>Unknown</option><option>Yes</option><option>No</option></select></div></div>
+  <label>Notes</label><textarea id="c-notes" style="min-height:50px"></textarea>
+  <p style="margin:10px 0 0"><button class="b" onclick="addAcct()">Add</button></p></div>
+ <div class="tw"><table><thead><tr><th>Site</th><th>Username</th><th>Profile</th><th>Applications</th><th>Notes</th><th></th></tr></thead><tbody id="accts"></tbody></table></div>
+</section>
+
+<section class="tab" id="tab-data"><div class="card"><h2>Backup</h2>
+ <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device.</p>
+ <button class="b" onclick="exportJSON()">Download backup</button>
+ <label style="margin-top:14px">Restore from backup file</label><input type="file" accept=".json" onchange="importJSON(this)">
+ <p style="margin-top:14px"><button class="x" onclick="if(confirm('Delete ALL data in this app?')){localStorage.removeItem(KEY);location.reload()}">Delete all data</button></p></div></section>
+</main>
+<footer>Developed by Amr Mahdey</footer>
+
+<script>
+const KEY='jobhunthub.v1';
+const STATUSES=['Applied','Viewed','Interview','Offer','Rejected','No reply','Withdrawn'];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DEF={p:{
+name:'Amr Osama Mahdey',title:'IT Support Specialist',location:'Menoufia, Egypt',phone:'01099163280',email:'amr.osama.mehdy@gmail.com',linkedin:'',github:'',
+summary:'IT Support Specialist with a Bachelor\u2019s degree in Business Information Systems (2025) and hands-on experience in PC assembly and repair, Windows installation, hardware and software troubleshooting, and basic networking. Built through freelance technical work and by owning and running a gaming cyber and PlayStation venue. Currently HR and Personnel Specialist at an industrial company, handling employee records, attendance, payroll inputs and Excel reporting, and troubleshooting fingerprint devices, printers and computers; currently studying IT Support, Networking and Security.',
+skills:[
+{a:'IT Support and Hardware',b:'PC assembly and disassembly, component selection, RAM, HDD and SSD installation and upgrades. Thermal paste replacement, hardware fault diagnosis, basic laptop maintenance.'},
+{a:'Operating Systems',b:'Windows installation and setup, bootable media with Rufus and Media Creation Tool, drivers, BIOS and UEFI, system restore. Boot and blue-screen troubleshooting.'},
+{a:'Networking',b:'Router setup and configuration, internet troubleshooting, LAN basics, file and printer sharing, ipconfig and ping, DVR and NVR camera systems (basic).'},
+{a:'Support Tools',b:'Technical support, remote support with AnyDesk and TeamViewer, USB printer installation and troubleshooting, CCBoot diskless client setup.'},
+{a:'Microsoft Office and Databases',b:'Data entry, Excel data tracking and reporting, Word and PowerPoint, Microsoft Access database design, forms, reports, queries, macros and VBA, basic SQL queries.'},
+{a:'HR and Administration',b:'Employee records and contracts, attendance and leave tracking, payroll inputs, Excel reporting, employee documents, hiring support, working knowledge of labour law.'},
+{a:'Professional Skills',b:'Problem diagnosis and fixing, teamwork, time management, working under pressure.'}],
+exp:[
+{a:'HR and Personnel Specialist',b:'Al-Ahram for Industrial Development',c:'Sep 2025 - Present',d:'Sadat City, Egypt',e:'Maintain employee files, contracts and records for factory staff across multiple sites, and take part in hiring procedures.\nTrack attendance, leave and shifts, and produce attendance reports from fingerprint device data.\nPrepare payroll inputs (overtime, allowances, penalties, advances) and periodic Excel reports.\nTroubleshoot fingerprint attendance devices, printers and computers.\nBuilt a prototype HR web application using AI tools (attendance, leave, overtime, advances, reports); prototype only, not in use.'},
+{a:'Owner, Gaming Cyber and PlayStation',b:'',c:'2022 - Jun 2023',d:'Al-Shohada, Menoufia, Egypt',e:'Owned and ran the venue day to day, overseeing PCs, consoles, customers and technical issues.\nAssembled and maintained custom gaming PCs, installed and updated games and software, and set up and monitored a CCBoot diskless client system with central storage.'},
+{a:'Manager, PlayStation Venue',b:'',c:'2021 - 2022',d:'Shebin El Kom, Menoufia, Egypt',e:'Managed the venue day to day, covering consoles, customers and daily problem solving.'},
+{a:'Freelance Computer Technician - PC Maintenance and Internet Setup',b:'',c:'2017 - 2021',d:'Menoufia, Egypt',e:'Started in a computer shop and built hands-on repair and troubleshooting skills.\nMaintained the PCs of local gaming cafes independently: Windows installation, drivers and software, and dust cleaning.\nAssembled and disassembled PCs, diagnosed hardware and software faults (boot problems, blue screens), replaced RAM, upgraded HDDs and SSDs, replaced CMOS batteries and configured BIOS.\nInstalled and configured routers and resolved internet issues for customers.'}],
+proj:[
+{a:'Company Representative, Business Development',b:'Hydrol, 2023 | Exhibitor, Startups Without Borders Summit, Cairo Business Park, Cairo, Egypt',e:'Represented Hydrol at the Startups Without Borders Summit, presenting its green-hydrogen fuel project for vehicles to companies, banks and business owners.\nAnswering questions and sharing company materials with potential partners.'},
+{a:'Inventory, Sales and Purchase Management System',b:'Microsoft Access - University Project',e:'Designed the database in Access with related tables and linked records for items, suppliers, customers, employees, and sales and purchase operations.\nBuilt data-entry forms for employees, suppliers and customers, with automated calculations for discounts and profits and stock tracking with a red alert when an item runs out.\nCreated printable reports with a print button for any report, sale or purchase, using Access queries, macros and VBA, and basic SQL queries.\nDemonstrates the ability to design relational databases, build forms and reports, and manage business data in Access.'}],
+edu:[{a:'Bachelor of Business Information Systems (BIS)',b:'Egyptian Institute, Alexandria Academy for Management and Accounting, Egypt',c:'2021 - 2025',e:'Grade: Good.'}],
+dev:'Currently studying IT Support, Networking and Security, including cybersecurity fundamentals and malware types. No certificates yet.',
+langs:'Arabic: Native.\nEnglish: Basic to intermediate reading and writing, uses translation, AI and IT tools effectively; speaking and listening are currently limited and improving daily.',
+more:'Video shooting: 12 years of hands-on experience.'},
+apps:[],
+accts:[
+{n:'Wuzzuf',u:'https://wuzzuf.net',user:'',ok:'Unknown',notes:'Login in vault.'},
+{n:'Bayt',u:'https://www.bayt.com',user:'',ok:'Unknown',notes:'Login in vault.'},
+{n:'GulfTalent',u:'https://www.gulftalent.com',user:'',ok:'Unknown',notes:'Login in vault.'},
+{n:'NaukriGulf',u:'https://www.naukrigulf.com',user:'',ok:'Unknown',notes:'Login in vault.'},
+{n:'LinkedIn',u:'https://www.linkedin.com',user:'',ok:'Unknown',notes:'Use only on your own devices.'},
+{n:'Indeed',u:'https://eg.indeed.com',user:'',ok:'Unknown',notes:'Login in vault.'}]};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.p)S=clone(DEF);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:'';
+// tabs
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-'+b.dataset.t).classList.add('on');renderAll()});
+// profile
+const LISTS={skills:{box:'l-skills',f:[['a','Group'],['b','Details','t']]},
+exp:{box:'l-exp',f:[['a','Job title'],['b','Employer'],['c','Dates'],['d','Place'],['e','Bullets (one per line)','t']]},
+proj:{box:'l-proj',f:[['a','Title'],['b','Subtitle / context'],['e','Bullets (one per line)','t']]},
+edu:{box:'l-edu',f:[['a','Degree'],['b','School'],['c','Dates'],['e','Note','t']]}};
+function addItem(k){S.p[k].push({});save();renderForm()}
+function delItem(k,i){S.p[k].splice(i,1);save();renderForm();renderCV()}
+function mv(k,i,d){const a=S.p[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();renderForm();renderCV()}
+function renderForm(){
+ document.querySelectorAll('[data-k]').forEach(el=>{el.value=S.p[el.dataset.k]||'';el.oninput=()=>{S.p[el.dataset.k]=el.value;save();renderCV()}});
+ for(const k in LISTS){const L=LISTS[k];$(L.box).innerHTML=S.p[k].map((it,i)=>`<div class="item">${L.f.map(([f,lab,t])=>`<label>${lab}</label>${t?`<textarea data-l="${k}" data-i="${i}" data-f="${f}">${esc(it[f])}</textarea>`:`<input data-l="${k}" data-i="${i}" data-f="${f}" value="${esc(it[f])}">`}`).join('')}<div style="margin-top:6px"><button class="x" style="color:var(--brand)" onclick="mv('${k}',${i},-1)">Up</button> <button class="x" style="color:var(--brand)" onclick="mv('${k}',${i},1)">Down</button> <button class="x" onclick="delItem('${k}',${i})">Remove</button></div></div>`).join('')}
+ document.querySelectorAll('[data-l]').forEach(el=>el.oninput=()=>{S.p[el.dataset.l][el.dataset.i][el.dataset.f]=el.value;save();renderCV()});
+}
+const bl=t=>{const a=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);return a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''};
+function renderCV(){const p=S.p;
+ const links=[p.linkedin&&safeUrl(p.linkedin)?`<a href="${esc(p.linkedin)}">LinkedIn</a>`:'',p.github&&safeUrl(p.github)?`<a href="${esc(p.github)}">GitHub</a>`:''];
+ const ct=[p.location,p.phone,p.email,...links].filter(Boolean).map((x,i)=>i<3?esc(x):x).join(' &nbsp;|&nbsp; ');
+ let h=`<h1>${esc(p.name)}</h1><div class="t">${esc(p.title)}</div><div class="ct">${ct}</div>`;
+ if(p.summary)h+=`<h3>Professional Summary</h3><p>${esc(p.summary)}</p>`;
+ if(p.skills.length)h+=`<h3>Core Skills</h3>`+p.skills.map(s=>`<p><b>${esc(s.a)}:</b> ${esc(s.b)}</p>`).join('');
+ if(p.exp.length)h+=`<h3>Work Experience</h3>`+p.exp.map(e=>`<div class="hd"><span>${esc(e.a)}${e.b?', '+esc(e.b):''}</span><span>${esc(e.c)}</span></div><div class="sub">${esc(e.d)}</div>${bl(e.e)}`).join('');
+ if(p.proj.length)h+=`<h3>Additional Experience &amp; Projects</h3>`+p.proj.map(e=>`<div class="hd"><span>${esc(e.a)}</span></div><div class="sub">${esc(e.b)}</div>${bl(e.e)}`).join('');
+ if(p.edu.length)h+=`<h3>Education</h3>`+p.edu.map(e=>`<div class="hd"><span>${esc(e.a)}</span><span>${esc(e.c)}</span></div><div class="sub">${esc(e.b)}${e.e?' | '+esc(e.e):''}</div>`).join('');
+ if(p.dev)h+=`<h3>Professional Development</h3><p>${esc(p.dev)}</p>`;
+ if(p.langs)h+=`<h3>Languages</h3>`+String(p.langs).split('\n').filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
+ if(p.more)h+=`<h3>Additional</h3><p>${esc(p.more)}</p>`;
+ $('cv').innerHTML=h}
+// apps
+function fillSelects(){const sites=S.accts.map(a=>a.n);
+ const cur=$('a-site').value;$('a-site').innerHTML=sites.concat(['Other']).map(s=>`<option>${esc(s)}</option>`).join('');if(cur)$('a-site').value=cur;
+ $('a-status').innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join('');
+ const f=$('f-s').value||'All';$('f-s').innerHTML=['All'].concat(STATUSES).map(s=>`<option>${s}</option>`).join('');$('f-s').value=f}
+function addApp(){const c=$('a-company').value.trim(),t=$('a-title').value.trim();if(!c||!t){alert('Company and job title are required.');return}
+ S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim()});
+ ['a-company','a-title','a-link','a-notes'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
+function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();if(f=='status'||f=='site'){renderStats();renderAccts()}}}
+function delApp(id){if(confirm('Remove this application?')){S.apps=S.apps.filter(x=>x.id!==id);save();renderApps();renderAccts()}}
+function renderStats(){const c={};S.apps.forEach(a=>c[a.status]=(c[a.status]||0)+1);
+ $('stats').innerHTML=`<span><b>${S.apps.length}</b> total</span>`+STATUSES.filter(s=>c[s]).map(s=>`<span>${s}: <b>${c[s]}</b></span>`).join('')}
+function renderApps(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'All';
+ const rows=S.apps.filter(a=>(fs=='All'||a.status==fs)&&(a.company+' '+a.title).toLowerCase().includes(q));
+ const siteOpts=a=>S.accts.map(x=>x.n).concat(['Other']).map(s=>`<option ${s==a.site?'selected':''}>${esc(s)}</option>`).join('');
+ $('apps').innerHTML=rows.map(a=>`<tr><td>${a.link&&safeUrl(a.link)?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.company)}</a>`:esc(a.company)}</td><td>${esc(a.title)}</td>
+ <td><select onchange="upd(${a.id},'site',this.value)">${siteOpts(a)}</select></td><td><input type="date" value="${esc(a.date)}" onchange="upd(${a.id},'date',this.value)"></td>
+ <td><select onchange="upd(${a.id},'status',this.value)">${STATUSES.map(s=>`<option ${s==a.status?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td><input value="${esc(a.notes)}" onchange="upd(${a.id},'notes',this.value)"></td><td><button class="x" onclick="delApp(${a.id})">Remove</button></td></tr>`).join('');
+ $('noapps').style.display=rows.length?'none':'block';renderStats()}
+function exportCSV(){const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
+ const r=[['Company','Title','Site','Date','Status','Link','Notes']].concat(S.apps.map(a=>[a.company,a.title,a.site,a.date,a.status,a.link,a.notes]));
+ dl(r.map(x=>x.map(q).join(',')).join('\r\n'),'applications.csv','text/csv')}
+// accounts
+const SECRET=/(password|passcode|pass:|pwd|pin\b|\bcvv\b)\s*[:=]/i;
+function addAcct(){const n=$('c-name').value.trim();if(!n){alert('Site name is required.');return}
+ const notes=$('c-notes').value.trim();if(SECRET.test(notes)||SECRET.test($('c-user').value)){alert('This looks like a password. Do not store it here. Keep it in your vault.');return}
+ S.accts.push({n,u:$('c-url').value.trim(),user:$('c-user').value.trim(),ok:$('c-ok').value,notes});
+ ['c-name','c-url','c-user','c-notes'].forEach(i=>$(i).value='');save();fillSelects();renderAccts()}
+function updA(i,f,v){if(SECRET.test(v)){alert('This looks like a password. Not saved. Keep it in your vault.');renderAccts();return}S.accts[i][f]=v;save();if(f=='n'){fillSelects()}}
+function delA(i){if(confirm('Remove this site?')){S.accts.splice(i,1);save();fillSelects();renderAccts()}}
+function renderAccts(){$('accts').innerHTML=S.accts.map((a,i)=>{const n=S.apps.filter(x=>x.site===a.n).length;
+ return `<tr><td>${safeUrl(a.u)?`<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.n)}</a>`:esc(a.n)}</td>
+ <td><input value="${esc(a.user)}" onchange="updA(${i},'user',this.value)"></td>
+ <td><select onchange="updA(${i},'ok',this.value)">${['Unknown','Yes','No'].map(s=>`<option ${s==a.ok?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td>${n}</td><td><input value="${esc(a.notes)}" onchange="updA(${i},'notes',this.value)"></td><td><button class="x" onclick="delA(${i})">Remove</button></td></tr>`}).join('')}
+// backup
+function dl(t,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;a.click()}
+function exportJSON(){dl(JSON.stringify(S,null,1),'job-hunt-hub-backup.json','application/json')}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.p||!Array.isArray(d.apps)||!Array.isArray(d.accts))throw 0;S=d;save();renderAll();alert('Restored.')}catch(e){alert('Not a valid backup file.')}};r.readAsText(f)}
+function renderAll(){renderForm();renderCV();fillSelects();renderApps();renderAccts()}
+renderAll();
+</script></body></html>
