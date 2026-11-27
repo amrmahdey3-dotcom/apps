@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق الموارد البشرية</title>
+<style>
+  :root{
+    --bg:#f2f4f8; --card:#ffffff; --ink:#1b2430; --muted:#667085; --line:#e3e7ee;
+    --brand:#1f4e8c; --brand2:#2e6db4; --good:#067647; --goodbg:#dcfae6;
+    --warn:#b54708; --warnbg:#fffaeb; --bad:#b42318; --badbg:#fef3f2; --accent:#0e7490;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--brand);color:#fff;padding:18px 20px;text-align:center}
+  header h1{margin:0;font-size:22px}
+  header p{margin:4px 0 0;font-size:13px;opacity:.9}
+  header .credit{margin:6px 0 0;font-size:13px;font-weight:600;color:#ffd666}
+  nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto;padding:0 10px}
+  nav button{border:0;background:none;padding:13px 16px;font-size:14px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit}
+  nav button.on{color:var(--brand);border-color:var(--brand);font-weight:700}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  .tab{display:none}
+  .tab.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .card h2{font-size:17px;margin:0 0 12px}
+  .card h3{font-size:15px;margin:16px 0 8px}
+  label{display:block;font-size:12px;color:var(--muted);margin:8px 0 2px}
+  input,select,textarea{width:100%;padding:9px;border:1px solid #cfd5df;border-radius:8px;font:inherit;background:#fff}
+  textarea{min-height:70px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+  button{font-family:inherit;cursor:pointer}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px}
+  .btn:hover{background:var(--brand2)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+  .btn.small{padding:5px 10px;font-size:13px}
+  .btn.ok{background:var(--good);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:26px;color:var(--brand)}
+  .stat span{font-size:13px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:middle}
+  th{background:#eef2f8;font-size:12px;color:var(--muted)}
+  .wrap{overflow-x:auto}
+  .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .badge.pending{background:var(--warnbg);color:var(--warn)}
+  .badge.approved,.badge.present{background:var(--goodbg);color:var(--good)}
+  .badge.rejected,.badge.absent{background:var(--badbg);color:var(--bad)}
+  .badge.late{background:#fef0c7;color:#93370d}
+  .demo-banner{background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+  .muted{color:var(--muted);font-size:13px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 10px}
+  footer strong{color:var(--ink)}
+  .search{max-width:320px;margin-bottom:12px}
+  td input,td select{padding:5px;font-size:13px;min-width:80px}
+  @media print{
+    header,nav,footer,.noprint,.demo-banner{display:none!important}
+    body{background:#fff}
+    section.tab{display:none!important}
+    section#tab-reports{display:block!important}
+    main{max-width:100%;padding:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>تطبيق الموارد البشرية</h1>
+  <p>الموظفون • الحضور • الإجازات • السلف • التقارير الشهرية</p>
+  <p class="credit">Developed by Amr Mahdey</p>
+</header>
+<nav id="nav">
+  <button data-t="dashboard" class="on" onclick="showTab('dashboard')">الرئيسية</button>
+  <button data-t="employees" onclick="showTab('employees')">الموظفون</button>
+  <button data-t="attendance" onclick="showTab('attendance')">الحضور</button>
+  <button data-t="leaves" onclick="showTab('leaves')">الإجازات</button>
+  <button data-t="advances" onclick="showTab('advances')">السلف</button>
+  <button data-t="reports" onclick="showTab('reports')">التقارير</button>
+</nav>
+<main>
+  <div id="demoBanner" class="demo-banner" style="display:none">هذه <strong>بيانات تجريبية</strong> للعرض التوضيحي فقط — يمكنك مسحها وإضافة بيانات شركتك من الأسفل.</div>
+
+  <!-- ============ Dashboard ============ -->
+  <section class="tab on" id="tab-dashboard">
+    <div class="stats">
+      <div class="stat"><b id="stEmp">0</b><span>إجمالي الموظفين</span></div>
+      <div class="stat"><b id="stPresent">0</b><span>حاضرون اليوم</span></div>
+      <div class="stat"><b id="stPending">0</b><span>طلبات إجازة معلّقة</span></div>
+      <div class="stat"><b id="stAdv">0</b><span>سلف نشطة</span></div>
+    </div>
+    <div class="card">
+      <h2>ملخص الشهر الحالي</h2>
+      <p>إجمالي ساعات العمل الإضافية هذا الشهر: <strong id="sumOt">0</strong> ساعة</p>
+      <p>إجمالي خصومات السلف هذا الشهر: <strong id="sumAdv">0</strong> جنيه</p>
+      <p>أيام الحضور المسجلة هذا الشهر: <strong id="sumDays">0</strong> يوم</p>
+      <p class="muted">التاريخ اليوم: <span id="todayLbl"></span></p>
+    </div>
+    <div class="card noprint">
+      <h2>إدارة البيانات</h2>
+      <p class="muted">كل البيانات محفوظة في متصفحك فقط (localStorage) — لا تُرسل لأي خادم.</p>
+      <button class="btn ghost" onclick="loadDemo(true)">تحميل بيانات تجريبية</button>
+      <button class="btn danger" onclick="clearAll()">مسح كل البيانات</button>
+    </div>
+  </section>
+
+  <!-- ============ Employees ============ -->
+  <section class="tab" id="tab-employees">
+    <div class="card">
+      <h2 id="empFormTitle">إضافة موظف جديد</h2>
+      <div class="row">
+        <div><label>الاسم</label><input id="fName" placeholder="اسم الموظف"></div>
+        <div><label>المسمى الوظيفي</label><input id="fTitle" placeholder="مثال: فني دعم فني"></div>
+      </div>
+      <div class="row3">
+        <div><label>القسم</label><input id="fDept" placeholder="مثال: الدعم الفني"></div>
+        <div><label>الراتب الشهري (جنيه)</label><input id="fSalary" type="number" min="0" placeholder="12000"></div>
+        <div><label>رصيد الإجازات (يوم)</label><input id="fLeave" type="number" min="0" placeholder="15"></div>
+      </div>
+      <p style="margin-top:12px">
+        <button class="btn" onclick="saveEmployee()">حفظ الموظف</button>
+        <button class="btn ghost" id="cancelEdit" style="display:none" onclick="cancelEdit()">إلغاء التعديل</button>
+      </p>
+    </div>
+    <div class="card">
+      <h2>قائمة الموظفين</h2>
+      <input class="search" id="empSearch" placeholder="بحث بالاسم أو القسم..." oninput="renderEmployees()">
+      <div class="wrap"><table>
+        <thead><tr><th>الاسم</th><th>المسمى</th><th>القسم</th><th>الراتب</th><th>رصيد الإجازات</th><th></th></tr></thead>
+        <tbody id="empRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ Attendance ============ -->
+  <section class="tab" id="tab-attendance">
+    <div class="card">
+      <h2>الحضور اليومي</h2>
+      <div class="row">
+        <div><label>التاريخ</label><input type="date" id="attDate" onchange="renderAttendance()"></div>
+        <div><label>&nbsp;</label><p class="muted" style="margin:0">غيّر أي حقل وسيُحفظ تلقائياً. الساعات الإضافية تُسجَّل هنا لكل موظف في اليوم (لا يوجد تبويب مستقل للساعات الإضافية).</p></div>
+      </div>
+      <div class="wrap"><table>
+        <thead><tr><th>الموظف</th><th>الحالة</th><th>وقت الحضور</th><th>وقت الانصراف</th><th>ساعات إضافية</th></tr></thead>
+        <tbody id="attRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ Leaves ============ -->
+  <section class="tab" id="tab-leaves">
+    <div class="card">
+      <h2>طلب إجازة جديد</h2>
+      <div class="row">
+        <div><label>الموظف</label><select id="lvEmp"></select></div>
+        <div><label>نوع الإجازة</label>
+          <select id="lvType"><option value="سنوية">سنوية</option><option value="مرضية">مرضية</option><option value="أخرى">أخرى</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>من تاريخ</label><input type="date" id="lvFrom"></div>
+        <div><label>إلى تاريخ</label><input type="date" id="lvTo"></div>
+      </div>
+      <p style="margin-top:12px"><button class="btn" onclick="addLeave()">تقديم الطلب</button></p>
+      <p class="muted">عند اعتماد الطلب يُخصم عدد الأيام تلقائياً من رصيد إجازات الموظف. الرفض لا يخصم شيئاً.</p>
+    </div>
+    <div class="card">
+      <h2>طلبات الإجازات</h2>
+      <div class="wrap"><table>
+        <thead><tr><th>الموظف</th><th>النوع</th><th>من</th><th>إلى</th><th>الأيام</th><th>الحالة</th><th></th></tr></thead>
+        <tbody id="lvRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ Advances ============ -->
+  <section class="tab" id="tab-advances">
+    <div class="card">
+      <h2>تسجيل سلفة جديدة</h2>
+      <div class="row">
+        <div><label>الموظف</label><select id="adEmp"></select></div>
+        <div><label>المبلغ (جنيه)</label><input id="adAmount" type="number" min="0" placeholder="3000"></div>
+      </div>
+      <div class="row">
+        <div><label>التاريخ</label><input type="date" id="adDate"></div>
+        <div><label>القسط الشهري (جنيه)</label><input id="adInst" type="number" min="0" placeholder="500"></div>
+      </div>
+      <p style="margin-top:12px"><button class="btn" onclick="addAdvance()">حفظ السلفة</button></p>
+    </div>
+    <div class="card">
+      <h2>السلف</h2>
+      <div class="wrap"><table>
+        <thead><tr><th>الموظف</th><th>التاريخ</th><th>المبلغ</th><th>القسط الشهري</th><th>المسدَّد</th><th>المتبقي</th><th></th></tr></thead>
+        <tbody id="adRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ Reports ============ -->
+  <section class="tab" id="tab-reports">
+    <div class="card noprint">
+      <h2>التقرير الشهري</h2>
+      <div class="row">
+        <div><label>اختر الشهر</label><input type="month" id="repMonth" onchange="renderReport()"></div>
+        <div><label>&nbsp;</label><p><button class="btn" onclick="window.print()">طباعة التقرير</button></p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 id="repTitle">تقرير شهر</h2>
+      <div class="wrap"><table>
+        <thead><tr><th>الموظف</th><th>أيام الحضور</th><th>أيام الغياب</th><th>مرات التأخير</th><th>ساعات إضافية</th><th>خصم السلفة</th><th>صافي الراتب (تقديري)</th></tr></thead>
+        <tbody id="repRows"></tbody>
+      </table></div>
+      <p class="muted">صافي الراتب التقديري = الراتب الشهري − قسط السلفة المستحق في هذا الشهر.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  Developed by Amr Mahdey
+</footer>
+
+<script>
+var KEY = 'hr-app.v1';
+var data = null;
+var editingId = null;
+
+function uid(){ return 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayStr(d){ d = d || new Date(); var m = ('0'+(d.getMonth()+1)).slice(-2); var day = ('0'+d.getDate()).slice(-2); return d.getFullYear() + '-' + m + '-' + day; }
+function monthStr(d){ d = d || new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function empById(id){ for (var i=0;i<data.employees.length;i++) if (data.employees[i].id===id) return data.employees[i]; return null; }
+function daysBetween(a,b){ var d1 = new Date(a+'T00:00:00'), d2 = new Date(b+'T00:00:00'); return Math.round((d2-d1)/86400000) + 1; }
+
+function load(){
+  try { var raw = localStorage.getItem(KEY); if (raw) { data = JSON.parse(raw); return; } } catch(e){}
+  data = seedDemo();
+  save();
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} }
+
+function seedDemo(){
+  var t = new Date();
+  var emps = [
+    {id:uid(), name:'موظف تجريبي ١', title:'فني دعم فني', dept:'الدعم الفني', salary:12000, leaveBalance:15},
+    {id:uid(), name:'موظف تجريبي ٢', title:'أخصائي موارد بشرية', dept:'الموارد البشرية', salary:10000, leaveBalance:12},
+    {id:uid(), name:'موظف تجريبي ٣', title:'موظف مبيعات', dept:'المبيعات', salary:9000, leaveBalance:10}
+  ];
+  var att = [];
+  // Attendance for the last 5 working days (skip Fri/Sat), relative to today
+  var d = new Date(t); var made = 0;
+  while (made < 5) {
+    d.setDate(d.getDate() - 1);
+    var dow = d.getDay();
+    if (dow === 5 || dow === 6) continue;
+    for (var i=0;i<emps.length;i++) {
+      att.push({id:uid(), date:todayStr(d), empId:emps[i].id, status: (i===2 && made===1) ? 'late' : 'present', inTime:'08:00', outTime:'17:00', overtime: (i===0 && made<2) ? 2 : 0});
+    }
+    made++;
+  }
+  var f = new Date(t); f.setDate(f.getDate()+3);
+  var to = new Date(t); to.setDate(to.getDate()+5);
+  var leaves = [{id:uid(), empId:emps[0].id, from:todayStr(f), to:todayStr(to), type:'سنوية', status:'pending'}];
+  var advances = [{id:uid(), empId:emps[1].id, amount:3000, date:monthStr(t)+'-05', installment:500, paidCount:1}];
+  return {demo:true, employees:emps, attendance:att, leaves:leaves, advances:advances};
+}
+
+function loadDemo(ask){
+  if (ask && !confirm('سيتم استبدال البيانات الحالية بالبيانات التجريبية. هل تريد المتابعة؟')) return;
+  data = seedDemo();
+  save();
+  renderAll();
+}
+function clearAll(){
+  if (!confirm('سيتم مسح كل البيانات نهائياً. هل أنت متأكد؟')) return;
+  data = {demo:false, employees:[], attendance:[], leaves:[], advances:[]};
+  save();
+  renderAll();
+}
+
+function showTab(name){
+  var tabs = document.querySelectorAll('.tab');
+  for (var i=0;i<tabs.length;i++) tabs[i].classList.remove('on');
+  document.getElementById('tab-'+name).classList.add('on');
+  var btns = document.querySelectorAll('#nav button');
+  for (var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-t')===name);
+  if (name==='dashboard') renderDashboard();
+  if (name==='employees') renderEmployees();
+  if (name==='attendance') renderAttendance();
+  if (name==='leaves') renderLeaves();
+  if (name==='advances') renderAdvances();
+  if (name==='reports') renderReport();
+}
+
+function renderAll(){
+  document.getElementById('demoBanner').style.display = data.demo ? 'block' : 'none';
+  document.getElementById('todayLbl').textContent = todayStr();
+  document.getElementById('attDate').value = todayStr();
+  document.getElementById('repMonth').value = monthStr();
+  renderDashboard(); renderEmployees(); renderAttendance(); renderLeaves(); renderAdvances(); renderReport();
+}
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  var m = monthStr();
+  var today = todayStr();
+  var present = 0;
+  for (var i=0;i<data.attendance.length;i++){
+    var a = data.attendance[i];
+    if (a.date===today && (a.status==='present' || a.status==='late')) present++;
+  }
+  var pending = 0;
+  for (var j=0;j<data.leaves.length;j++) if (data.leaves[j].status==='pending') pending++;
+  var activeAdv = 0;
+  for (var k=0;k<data.advances.length;k++){
+    var ad = data.advances[k];
+    if (ad.amount - ad.paidCount*ad.installment > 0) activeAdv++;
+  }
+  var ot = 0, days = 0;
+  for (var n=0;n<data.attendance.length;n++){
+    var r = data.attendance[n];
+    if (r.date.indexOf(m)===0){ ot += (+r.overtime||0); if (r.status==='present' || r.status==='late') days++; }
+  }
+  var ded = 0;
+  for (var p=0;p<data.advances.length;p++) ded += monthDeduction(data.advances[p], m);
+  document.getElementById('stEmp').textContent = data.employees.length;
+  document.getElementById('stPresent').textContent = present;
+  document.getElementById('stPending').textContent = pending;
+  document.getElementById('stAdv').textContent = activeAdv;
+  document.getElementById('sumOt').textContent = ot;
+  document.getElementById('sumAdv').textContent = ded;
+  document.getElementById('sumDays').textContent = days;
+}
+
+/* ---------- Employees ---------- */
+function saveEmployee(){
+  var name = document.getElementById('fName').value.trim();
+  var title = document.getElementById('fTitle').value.trim();
+  var dept = document.getElementById('fDept').value.trim();
+  var salary = +document.getElementById('fSalary').value || 0;
+  var leave = +document.getElementById('fLeave').value || 0;
+  if (!name){ alert('من فضلك أدخل اسم الموظف'); return; }
+  if (editingId){
+    var e = empById(editingId);
+    if (e){ e.name=name; e.title=title; e.dept=dept; e.salary=salary; e.leaveBalance=leave; }
+    cancelEdit();
+  } else {
+    data.employees.push({id:uid(), name:name, title:title, dept:dept, salary:salary, leaveBalance:leave});
+  }
+  data.demo = false;
+  save(); renderAll();
+  document.getElementById('fName').value=''; document.getElementById('fTitle').value='';
+  document.getElementById('fDept').value=''; document.getElementById('fSalary').value=''; document.getElementById('fLeave').value='';
+}
+function editEmployee(id){
+  var e = empById(id); if (!e) return;
+  editingId = id;
+  document.getElementById('fName').value = e.name;
+  document.getElementById('fTitle').value = e.title;
+  document.getElementById('fDept').value = e.dept;
+  document.getElementById('fSalary').value = e.salary;
+  document.getElementById('fLeave').value = e.leaveBalance;
+  document.getElementById('empFormTitle').textContent = 'تعديل موظف';
+  document.getElementById('cancelEdit').style.display = '';
+}
+function cancelEdit(){
+  editingId = null;
+  document.getElementById('empFormTitle').textContent = 'إضافة موظف جديد';
+  document.getElementById('cancelEdit').style.display = 'none';
+}
+function deleteEmployee(id){
+  var e = empById(id); if (!e) return;
+  if (!confirm('سيتم حذف الموظف "' + e.name + '" وكل سجلاته (حضور/إجازات/سلف). هل تريد المتابعة؟')) return;
+  data.employees = data.employees.filter(function(x){ return x.id!==id; });
+  data.attendance = data.attendance.filter(function(x){ return x.empId!==id; });
+  data.leaves = data.leaves.filter(function(x){ return x.empId!==id; });
+  data.advances = data.advances.filter(function(x){ return x.empId!==id; });
+  save(); renderAll();
+}
+function renderEmployees(){
+  var q = (document.getElementById('empSearch').value || '').trim();
+  var rows = '';
+  for (var i=0;i<data.employees.length;i++){
+    var e = data.employees[i];
+    if (q && e.name.indexOf(q)===-1 && e.dept.indexOf(q)===-1) continue;
+    rows += '<tr><td>'+esc(e.name)+'</td><td>'+esc(e.title)+'</td><td>'+esc(e.dept)+'</td><td>'+e.salary+'</td><td>'+e.leaveBalance+'</td>' +
+      '<td><button class="btn small ghost" onclick="editEmployee(\''+e.id+'\')">تعديل</button> ' +
+      '<button class="btn small danger" onclick="deleteEmployee(\''+e.id+'\')">حذف</button></td></tr>';
+  }
+  document.getElementById('empRows').innerHTML = rows || '<tr><td colspan="6" class="muted">لا يوجد موظفون بعد — أضف موظفاً من النموذج أعلاه أو حمّل البيانات التجريبية.</td></tr>';
+}
+
+/* ---------- Attendance ---------- */
+function attRecord(date, empId){
+  for (var i=0;i<data.attendance.length;i++){
+    var a = data.attendance[i];
+    if (a.date===date && a.empId===empId) return a;
+  }
+  var rec = {id:uid(), date:date, empId:empId, status:'present', inTime:'08:00', outTime:'17:00', overtime:0};
+  data.attendance.push(rec);
+  return rec;
+}
+function renderAttendance(){
+  var date = document.getElementById('attDate').value || todayStr();
+  var rows = '';
+  for (var i=0;i<data.employees.length;i++){
+    var e = data.employees[i];
+    var a = attRecord(date, e.id);
+    rows += '<tr><td>'+esc(e.name)+'</td>' +
+      '<td><select onchange="setAtt(\''+a.id+'\',\'status\',this.value)">' +
+        '<option value="present"'+(a.status==='present'?' selected':'')+'>حاضر</option>' +
+        '<option value="absent"'+(a.status==='absent'?' selected':'')+'>غائب</option>' +
+        '<option value="late"'+(a.status==='late'?' selected':'')+'>متأخر</option></select></td>' +
+      '<td><input type="time" value="'+esc(a.inTime||'')+'" onchange="setAtt(\''+a.id+'\',\'inTime\',this.value)"></td>' +
+      '<td><input type="time" value="'+esc(a.outTime||'')+'" onchange="setAtt(\''+a.id+'\',\'outTime\',this.value)"></td>' +
+      '<td><input type="number" min="0" step="0.5" value="'+(+a.overtime||0)+'" onchange="setAtt(\''+a.id+'\',\'overtime\',this.value)"></td></tr>';
+  }
+  document.getElementById('attRows').innerHTML = rows || '<tr><td colspan="5" class="muted">لا يوجد موظفون — أضف موظفاً أولاً من تبويب الموظفين.</td></tr>';
+}
+function setAtt(id, field, value){
+  for (var i=0;i<data.attendance.length;i++){
+    if (data.attendance[i].id===id){
+      data.attendance[i][field] = (field==='overtime') ? (+value||0) : value;
+      break;
+    }
+  }
+  data.demo = false;
+  save();
+}
+
+/* ---------- Leaves ---------- */
+function fillEmpSelects(){
+  var opts = '';
+  for (var i=0;i<data.employees.length;i++) opts += '<option value="'+data.employees[i].id+'">'+esc(data.employees[i].name)+'</option>';
+  document.getElementById('lvEmp').innerHTML = opts;
+  document.getElementById('adEmp').innerHTML = opts;
+}
+function addLeave(){
+  var empId = document.getElementById('lvEmp').value;
+  var from = document.getElementById('lvFrom').value;
+  var to = document.getElementById('lvTo').value;
+  var type = document.getElementById('lvType').value;
+  if (!empId || !from || !to){ alert('من فضلك اختر الموظف وتواريخ الإجازة'); return; }
+  if (to < from){ alert('تاريخ النهاية قبل تاريخ البداية'); return; }
+  data.leaves.push({id:uid(), empId:empId, from:from, to:to, type:type, status:'pending'});
+  data.demo = false;
+  save(); renderLeaves(); renderDashboard();
+}
+function setLeaveStatus(id, status){
+  for (var i=0;i<data.leaves.length;i++){
+    var lv = data.leaves[i];
+    if (lv.id!==id) continue;
+    if (status==='approved' && lv.status!=='approved'){
+      var e = empById(lv.empId);
+      var days = daysBetween(lv.from, lv.to);
+      if (e && e.leaveBalance < days){ alert('رصيد إجازات ' + e.name + ' لا يكفي (' + e.leaveBalance + ' يوم) — الإجازة ' + days + ' يوم'); return; }
+      if (e) e.leaveBalance -= days;
+      lv.status = 'approved';
+    } else if (status==='rejected' && lv.status==='approved'){
+      var e2 = empById(lv.empId);
+      if (e2) e2.leaveBalance += daysBetween(lv.from, lv.to);
+      lv.status = 'rejected';
+    } else {
+      lv.status = status;
+    }
+    break;
+  }
+  data.demo = false;
+  save(); renderLeaves(); renderDashboard(); renderEmployees();
+}
+function renderLeaves(){
+  fillEmpSelects();
+  var rows = '';
+  var sorted = data.leaves.slice().sort(function(a,b){ return b.from < a.from ? -1 : 1; });
+  for (var i=0;i<sorted.length;i++){
+    var lv = sorted[i];
+    var e = empById(lv.empId);
+    var days = daysBetween(lv.from, lv.to);
+    var badge = lv.status==='approved' ? '<span class="badge approved">معتمدة</span>' : lv.status==='rejected' ? '<span class="badge rejected">مرفوضة</span>' : '<span class="badge pending">معلّقة</span>';
+    var acts = '';
+    if (lv.status==='pending') acts = '<button class="btn small ok" onclick="setLeaveStatus(\''+lv.id+'\',\'approved\')">اعتماد</button> <button class="btn small danger" onclick="setLeaveStatus(\''+lv.id+'\',\'rejected\')">رفض</button>';
+    else if (lv.status==='approved') acts = '<button class="btn small danger" onclick="setLeaveStatus(\''+lv.id+'\',\'rejected\')">إلغاء الاعتماد</button>';
+    rows += '<tr><td>'+esc(e?e.name:'—')+'</td><td>'+esc(lv.type)+'</td><td>'+lv.from+'</td><td>'+lv.to+'</td><td>'+days+'</td><td>'+badge+'</td><td>'+acts+'</td></tr>';
+  }
+  document.getElementById('lvRows').innerHTML = rows || '<tr><td colspan="7" class="muted">لا توجد طلبات إجازة بعد.</td></tr>';
+}
+
+/* ---------- Advances ---------- */
+function addAdvance(){
+  var empId = document.getElementById('adEmp').value;
+  var amount = +document.getElementById('adAmount').value || 0;
+  var date = document.getElementById('adDate').value || todayStr();
+  var inst = +document.getElementById('adInst').value || 0;
+  if (!empId || amount<=0 || inst<=0){ alert('من فضلك اختر الموظف وأدخل مبلغاً وقسطاً صحيحين'); return; }
+  data.advances.push({id:uid(), empId:empId, amount:amount, date:date, installment:inst, paidCount:0});
+  data.demo = false;
+  save(); renderAdvances(); renderDashboard();
+}
+function payInstallment(id){
+  for (var i=0;i<data.advances.length;i++){
+    var ad = data.advances[i];
+    if (ad.id===id){
+      var remaining = ad.amount - ad.paidCount*ad.installment;
+      if (remaining <= 0){ alert('السلفة مسدَّدة بالكامل'); return; }
+      ad.paidCount++;
+      break;
+    }
+  }
+  data.demo = false;
+  save(); renderAdvances(); renderDashboard();
+}
+function monthDeduction(ad, month){
+  // Installment applies for months from the advance month until it is paid off.
+  if (!ad.date || ad.date.slice(0,7) > month) return 0;
+  var remaining = ad.amount - ad.paidCount*ad.installment;
+  if (remaining <= 0) return 0;
+  return Math.min(ad.installment, remaining);
+}
+function renderAdvances(){
+  fillEmpSelects();
+  var rows = '';
+  for (var i=0;i<data.advances.length;i++){
+    var ad = data.advances[i];
+    var e = empById(ad.empId);
+    var paid = Math.min(ad.paidCount*ad.installment, ad.amount);
+    var remaining = ad.amount - paid;
+    var btn = remaining > 0 ? '<button class="btn small" onclick="payInstallment(\''+ad.id+'\')">تسديد قسط</button>' : '<span class="badge approved">مسدَّدة</span>';
+    rows += '<tr><td>'+esc(e?e.name:'—')+'</td><td>'+ad.date+'</td><td>'+ad.amount+'</td><td>'+ad.installment+'</td><td>'+paid+'</td><td>'+remaining+'</td><td>'+btn+'</td></tr>';
+  }
+  document.getElementById('adRows').innerHTML = rows || '<tr><td colspan="7" class="muted">لا توجد سلف مسجلة بعد.</td></tr>';
+}
+
+/* ---------- Reports ---------- */
+function renderReport(){
+  var m = document.getElementById('repMonth').value || monthStr();
+  document.getElementById('repTitle').textContent = 'تقرير شهر ' + m;
+  var rows = '';
+  for (var i=0;i<data.employees.length;i++){
+    var e = data.employees[i];
+    var present = 0, absent = 0, late = 0, ot = 0;
+    for (var j=0;j<data.attendance.length;j++){
+      var a = data.attendance[j];
+      if (a.empId!==e.id || a.date.indexOf(m)!==0) continue;
+      if (a.status==='present') present++;
+      else if (a.status==='absent') absent++;
+      else if (a.status==='late'){ late++; present++; }
+      ot += (+a.overtime||0);
+    }
+    var ded = 0;
+    for (var k=0;k<data.advances.length;k++){
+      if (data.advances[k].empId===e.id) ded += monthDeduction(data.advances[k], m);
+    }
+    var net = e.salary - ded;
+    rows += '<tr><td>'+esc(e.name)+'</td><td>'+present+'</td><td>'+absent+'</td><td>'+late+'</td><td>'+ot+'</td><td>'+ded+'</td><td><strong>'+net+'</strong></td></tr>';
+  }
+  document.getElementById('repRows').innerHTML = rows || '<tr><td colspan="7" class="muted">لا يوجد موظفون لعرض التقرير.</td></tr>';
+}
+
+/* ---------- Init ---------- */
+load();
+renderAll();
+</script>
+</body>
+</html>

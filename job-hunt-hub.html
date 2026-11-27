@@ -31,6 +31,38 @@ button.x{background:none;border:0;color:#b42318;cursor:pointer;font-size:13px}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#eef2f8;font-size:12px}
 td input,td select{padding:4px;font-size:13px;min-width:90px}
 .stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.stat span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.dash .d{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.dash .d b{display:block;font-size:22px;color:var(--brand)}
+.dash .d span{font-size:12px;color:var(--mute)}
+.fbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fbtns button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--mute)}
+.fbtns button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+tr.due td{background:#fff3cd}
+tr.soon td{background:#e6f4ea}
+.due-list{list-style:none;margin:0;padding:0}
+.due-list li{padding:8px 10px;border:1px solid #f0d58a;border-radius:8px;margin-bottom:8px;background:#fff8e1;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tpl{white-space:pre-wrap;background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.5 system-ui,Segoe UI,Arial,sans-serif;margin:0 0 8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:520px){.row3{grid-template-columns:1fr}}
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.kcol{flex:0 0 220px;background:#f4f6fa;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kcol h3{margin:0 0 8px;font-size:13px}
+.kcol h3 span{color:var(--mute);font-weight:400}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.kcard b{display:block;font-size:13px}
+.kcard span{font-size:12px;color:var(--mute)}
+.kcard:hover{border-color:var(--brand)}
+.view-toggle{display:flex;gap:6px}
+.view-toggle button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--mute)}
+.view-toggle button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.goalbar{height:10px;background:#e3e7ee;border-radius:6px;overflow:hidden;margin:6px 0}
+.goalbar i{display:block;height:100%;background:var(--brand)}
+.check-list label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);margin:0 0 8px}
+.check-list input{width:auto;margin-top:3px}
+.qa textarea{min-height:56px}
+tr.flash td{outline:2px solid var(--brand);outline-offset:-2px}
+.ai-note{text-align:center;font-size:12px;color:var(--mute);background:#fff;border-bottom:1px solid var(--line);margin:0;padding:6px 12px}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
 /* CV paper */
 #paperwrap{position:sticky;top:56px}
@@ -44,15 +76,15 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
 #cv a{color:inherit;text-decoration:none}
 @media print{
  @page{size:A4;margin:12mm}
- body{background:#fff}header,nav,footer,.noprint,#tab-profile .edit{display:none!important}
+ body{background:#fff}header,nav,footer,.ai-note,.noprint,#tab-profile .edit{display:none!important}
  .tab{display:none!important}#tab-profile{display:block!important}
  .grid{display:block}#paperwrap{position:static}main{padding:0;max-width:none}
  #cv{box-shadow:none;padding:0}
 }
 </style></head><body>
-<header><h1>Job Hunt Hub</h1><p>Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p></header>
+<header><h1>Job Hunt Hub</h1><p>Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p><p>Developed by Amr Mahdey</p></header>
 <nav id="nav">
-<button data-t="profile" class="on">Profile &amp; CV</button><button data-t="apps">Applications</button><button data-t="accts">Accounts</button><button data-t="data">Backup</button></nav>
+<button data-t="profile" class="on">Profile &amp; CV</button><button data-t="apps">Applications</button><button data-t="tpls">Email Templates</button><button data-t="prep">Interview Prep</button><button data-t="accts">Accounts</button><button data-t="data">Backup</button></nav>
 <main>
 
 <section class="tab on" id="tab-profile"><div class="grid">
@@ -71,22 +103,55 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
   <label>Professional development</label><textarea data-k="dev"></textarea>
   <label>Languages</label><textarea data-k="langs"></textarea>
   <label>Additional</label><textarea data-k="more"></textarea></div>
+ <div class="card"><h2>Documents &amp; links</h2>
+  <p style="font-size:12px;color:var(--mute);margin:0 0 6px">Links to your CV files and profiles. They open in a new tab.</p>
+  <label>CV — English</label><input data-k="docCvEn">
+  <label>CV — Arabic</label><input data-k="docCvAr">
+  <label>CV — Italian</label><input data-k="docCvIt">
+  <label>LinkedIn</label><input data-k="docLinkedIn">
+  <label>GitHub</label><input data-k="docGitHub">
+  <label>Portfolio</label><input data-k="docPortfolio">
+  <div id="doc-links" style="margin-top:10px"></div></div>
  <button class="g" onclick="if(confirm('Reset the profile to the approved CV text?')){S.p=clone(DEF.p);save();renderAll()}">Reset profile to approved CV</button>
 </div>
 <div id="paperwrap"><div class="tools noprint"><button class="b" onclick="window.print()">Print / Save as PDF</button><span style="font-size:12px;color:var(--mute)">In the print dialog choose "Save as PDF", A4, no headers.</span></div><div id="cv"></div></div>
 </div></section>
 
 <section class="tab" id="tab-apps">
- <div class="stat" id="stats"></div>
+ <div class="card" id="due-card" style="display:none"><h2>Follow-ups due</h2><ul class="due-list" id="due-list"></ul></div>
+ <div class="card" id="goal-card"><h2>Today's goal</h2>
+  <div class="row3"><div><label>Target applications per day</label><input type="number" id="goal-target" min="1" max="20" value="3" onchange="setGoalTarget(this.value)"></div>
+  <div><label>Today</label><div id="goal-today" style="font-size:18px;font-weight:600;padding-top:8px"></div></div>
+  <div><label>Streak</label><div id="goal-streak" style="font-size:18px;font-weight:600;padding-top:8px"></div></div></div>
+  <div class="goalbar"><i id="goal-bar" style="width:0%"></i></div>
+  <p id="goal-msg" style="font-size:12px;color:var(--mute);margin:0"></p></div>
+ <div class="dash" id="stats"></div>
  <div class="card"><h2>Add application</h2>
   <div class="row"><div><label>Company</label><input id="a-company"></div><div><label>Job title</label><input id="a-title"></div></div>
   <div class="row"><div><label>Site</label><select id="a-site"></select></div><div><label>Date applied</label><input type="date" id="a-date"></div></div>
   <div class="row"><div><label>Status</label><select id="a-status"></select></div><div><label>Job link (optional)</label><input id="a-link"></div></div>
+  <div class="row3"><div><label>Follow up on (optional)</label><input type="date" id="a-fu"></div><div><label>Interview date (optional)</label><input type="date" id="a-iv"></div><div><label>Interview time (optional)</label><input type="time" id="a-ivt"></div></div>
+  <div class="row3"><div><label>Offered salary (optional)</label><input id="a-sal" placeholder="e.g. 15000"></div><div><label>Currency</label><select id="a-cur"><option>EGP</option><option>SAR</option><option>KWD</option><option>BHD</option><option>QAR</option><option>USD</option><option>EUR</option></select></div><div><label>Work mode</label><select id="a-mode"><option></option><option>On-site</option><option>Remote</option><option>Hybrid</option></select></div></div>
+  <div class="row"><div><label>Offer location (optional)</label><input id="a-loc" placeholder="City, Country"></div><div><label>Benefits notes (optional)</label><input id="a-ben" placeholder="e.g. health insurance, transport"></div></div>
   <label>Notes (answers given, contact, next step)</label><textarea id="a-notes"></textarea>
   <p style="margin:10px 0 0"><button class="b" onclick="addApp()">Add</button></p></div>
  <div class="tools"><input id="f-q" placeholder="Search company or title" oninput="renderApps()"><select id="f-s" onchange="renderApps()"></select><button class="g" onclick="exportCSV()">Export CSV</button></div>
- <div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Site</th><th>Date</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div>
- <p id="noapps" style="color:var(--mute)">No applications yet.</p>
+ <div class="fbtns" id="fbtns"></div>
+ <div class="tools"><div class="view-toggle"><button id="v-table" class="on" onclick="setView('table')">Table</button><button id="v-board" onclick="setView('board')">Board</button></div><span style="font-size:12px;color:var(--mute)">Board: one column per status. Click a card to jump to it in the table.</span></div>
+ <div id="board" class="kanban" style="display:none"></div>
+ <div id="tablewrap"><div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Site</th><th>Date</th><th>Status</th><th>Follow up</th><th>Interview</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div></div>
+ <p id="noapps" style="color:var(--mute)">No applications yet. <button class="g" onclick="loadDemo()">Load demo data</button> to see how it looks.</p>
+ <div class="card" id="compare-card" style="margin-top:14px"><h2>Compare offers</h2><div id="compare"></div></div>
+</section>
+
+<section class="tab" id="tab-prep">
+ <div class="card"><h2>Interview checklist</h2><div class="check-list" id="prep-check"></div><p id="prep-progress" style="font-size:12px;color:var(--mute);margin:0"></p></div>
+ <div class="card"><h2>Common IT Support interview questions</h2><p style="font-size:12px;color:var(--mute)">Write your own answer under each question. Answers are saved in this browser only.</p><div id="prep-qa"></div></div>
+</section>
+
+<section class="tab" id="tab-tpls">
+ <div class="note">Placeholders like [Company] and [Your Name] — replace them with your own details before sending. No personal data is stored in these templates.</div>
+ <div id="tpl-list"></div>
 </section>
 
 <section class="tab" id="tab-accts">
@@ -102,8 +167,10 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
 <section class="tab" id="tab-data"><div class="card"><h2>Backup</h2>
  <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device.</p>
  <button class="b" onclick="exportJSON()">Download backup</button>
+ <button class="g" onclick="loadDemo()" style="margin-left:8px">Load demo data</button>
+ <p style="font-size:13px;color:var(--mute)">Demo data fills the app with clearly-labelled sample applications (companies like "Example Corp") so you can see how it looks. It only loads when you click the button — never automatically. If you already have applications, you will be asked to confirm first.</p>
  <label style="margin-top:14px">Restore from backup file</label><input type="file" accept=".json" onchange="importJSON(this)">
- <p style="margin-top:14px"><button class="x" onclick="if(confirm('Delete ALL data in this app?')){localStorage.removeItem(KEY);location.reload()}">Delete all data</button></p></div></section>
+ <p style="margin-top:14px"><button class="x" onclick="if(confirm('Delete ALL data in this app?')){localStorage.removeItem(KEY);location.reload()}">Clear all data</button></p></div></section>
 </main>
 <footer>Developed by Amr Mahdey</footer>
 
@@ -112,7 +179,8 @@ const KEY='jobhunthub.v1';
 const STATUSES=['Applied','Viewed','Interview','Offer','Rejected','No reply','Withdrawn'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const DEF={p:{
-name:'Amr Osama Mahdey',title:'IT Support Specialist',location:'Menoufia, Egypt',phone:'01099163280',email:'amr.osama.mehdy@gmail.com',linkedin:'',github:'',
+name:'Amr Osama Mahdey',title:'IT Support Specialist',location:'Menoufia, Egypt',phone:'01099163280',email:'amr.osama.mehdy@gmail.com',linkedin:'https://www.linkedin.com/in/amr-osama-mahdey-029868418',github:'https://github.com/amrmahdey3-dotcom/it-support-portfolio',
+docCvEn:'https://drive.google.com/drive/folders/1dfm85pGSOzHmn1mXE0s1--tkgXp3lBit',docCvAr:'https://drive.google.com/drive/folders/1dfm85pGSOzHmn1mXE0s1--tkgXp3lBit',docCvIt:'https://drive.google.com/drive/folders/1dfm85pGSOzHmn1mXE0s1--tkgXp3lBit',docLinkedIn:'https://www.linkedin.com/in/amr-osama-mahdey-029868418',docGitHub:'https://github.com/amrmahdey3-dotcom/it-support-portfolio',docPortfolio:'',
 summary:'IT Support Specialist with a Bachelor\u2019s degree in Business Information Systems (2025) and hands-on experience in PC assembly and repair, Windows installation, hardware and software troubleshooting, and basic networking. Built through freelance technical work and by owning and running a gaming cyber and PlayStation venue. Currently HR and Personnel Specialist at an industrial company, handling employee records, attendance, payroll inputs and Excel reporting, and troubleshooting fingerprint devices, printers and computers; currently studying IT Support, Networking and Security.',
 skills:[
 {a:'IT Support and Hardware',b:'PC assembly and disassembly, component selection, RAM, HDD and SSD installation and upgrades. Thermal paste replacement, hardware fault diagnosis, basic laptop maintenance.'},
@@ -160,10 +228,13 @@ function addItem(k){S.p[k].push({});save();renderForm()}
 function delItem(k,i){S.p[k].splice(i,1);save();renderForm();renderCV()}
 function mv(k,i,d){const a=S.p[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();renderForm();renderCV()}
 function renderForm(){
- document.querySelectorAll('[data-k]').forEach(el=>{el.value=S.p[el.dataset.k]||'';el.oninput=()=>{S.p[el.dataset.k]=el.value;save();renderCV()}});
+ document.querySelectorAll('[data-k]').forEach(el=>{el.value=S.p[el.dataset.k]||'';el.oninput=()=>{S.p[el.dataset.k]=el.value;save();renderCV();if(el.dataset.k.slice(0,3)=='doc')renderDocs()}});
  for(const k in LISTS){const L=LISTS[k];$(L.box).innerHTML=S.p[k].map((it,i)=>`<div class="item">${L.f.map(([f,lab,t])=>`<label>${lab}</label>${t?`<textarea data-l="${k}" data-i="${i}" data-f="${f}">${esc(it[f])}</textarea>`:`<input data-l="${k}" data-i="${i}" data-f="${f}" value="${esc(it[f])}">`}`).join('')}<div style="margin-top:6px"><button class="x" style="color:var(--brand)" onclick="mv('${k}',${i},-1)">Up</button> <button class="x" style="color:var(--brand)" onclick="mv('${k}',${i},1)">Down</button> <button class="x" onclick="delItem('${k}',${i})">Remove</button></div></div>`).join('')}
  document.querySelectorAll('[data-l]').forEach(el=>el.oninput=()=>{S.p[el.dataset.l][el.dataset.i][el.dataset.f]=el.value;save();renderCV()});
+ renderDocs();
 }
+function renderDocs(){const d=[['CV \u2014 English',S.p.docCvEn],['CV \u2014 Arabic',S.p.docCvAr],['CV \u2014 Italian',S.p.docCvIt],['LinkedIn',S.p.docLinkedIn],['GitHub',S.p.docGitHub],['Portfolio',S.p.docPortfolio]];
+ $('doc-links').innerHTML=d.filter(x=>x[1]&&safeUrl(x[1])).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener" style="display:inline-block;margin:0 12px 6px 0;color:var(--brand)">${esc(x[0])}</a>`).join('')||'<span style="font-size:12px;color:var(--mute)">No links saved yet.</span>'}
 const bl=t=>{const a=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);return a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''};
 function renderCV(){const p=S.p;
  const links=[p.linkedin&&safeUrl(p.linkedin)?`<a href="${esc(p.linkedin)}">LinkedIn</a>`:'',p.github&&safeUrl(p.github)?`<a href="${esc(p.github)}">GitHub</a>`:''];
@@ -184,22 +255,40 @@ function fillSelects(){const sites=S.accts.map(a=>a.n);
  $('a-status').innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join('');
  const f=$('f-s').value||'All';$('f-s').innerHTML=['All'].concat(STATUSES).map(s=>`<option>${s}</option>`).join('');$('f-s').value=f}
 function addApp(){const c=$('a-company').value.trim(),t=$('a-title').value.trim();if(!c||!t){alert('Company and job title are required.');return}
- S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim()});
- ['a-company','a-title','a-link','a-notes'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
-function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();if(f=='status'||f=='site'){renderStats();renderAccts()}}}
+ S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim(),fu:$('a-fu').value,iv:$('a-iv').value,ivt:$('a-ivt').value,sal:$('a-sal').value.trim(),cur:$('a-cur').value,loc:$('a-loc').value.trim(),mode:$('a-mode').value,ben:$('a-ben').value.trim()});
+ ['a-company','a-title','a-link','a-notes','a-fu','a-iv','a-ivt','a-sal','a-loc','a-ben'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
+function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();renderDue();if(f=='status'||f=='site'){renderStats();renderAccts()}if(f=='fu'||f=='iv'||f=='ivt'||f=='status'){renderApps()}}}
 function delApp(id){if(confirm('Remove this application?')){S.apps=S.apps.filter(x=>x.id!==id);save();renderApps();renderAccts()}}
 function renderStats(){const c={};S.apps.forEach(a=>c[a.status]=(c[a.status]||0)+1);
- $('stats').innerHTML=`<span><b>${S.apps.length}</b> total</span>`+STATUSES.filter(s=>c[s]).map(s=>`<span>${s}: <b>${c[s]}</b></span>`).join('')}
+ const total=S.apps.length;
+ const waiting=(c['Applied']||0)+(c['Viewed']||0)+(c['No reply']||0);
+ const responded=(c['Interview']||0)+(c['Offer']||0)+(c['Rejected']||0);
+ const rate=total?Math.round(responded/total*100)+'%':'\u2014';
+ const card=(n,l)=>`<div class="d"><b>${n}</b><span>${l}</span></div>`;
+ $('stats').innerHTML=card(total,'Total applications')+card(c['Applied']||0,'Applied')+card(c['Interview']||0,'Interview')+card(c['Offer']||0,'Offer')+card(c['Rejected']||0,'Rejected')+card(waiting,'Waiting for a reply')+card(rate,'Response rate')}
+function isDue(a){return a.fu&&a.fu<=new Date().toISOString().slice(0,10)}
+function isSoon(a){if(!a.iv)return false;const t=new Date().toISOString().slice(0,10);const days=Math.round((new Date(a.iv+'T00:00:00')-new Date(t+'T00:00:00'))/86400000);return days>=0&&days<=7}
 function renderApps(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'All';
  const rows=S.apps.filter(a=>(fs=='All'||a.status==fs)&&(a.company+' '+a.title).toLowerCase().includes(q));
  const siteOpts=a=>S.accts.map(x=>x.n).concat(['Other']).map(s=>`<option ${s==a.site?'selected':''}>${esc(s)}</option>`).join('');
- $('apps').innerHTML=rows.map(a=>`<tr><td>${a.link&&safeUrl(a.link)?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.company)}</a>`:esc(a.company)}</td><td>${esc(a.title)}</td>
+ $('apps').innerHTML=rows.map(a=>{const cls=isDue(a)?'due':(isSoon(a)?'soon':'');
+  return `<tr class="${cls}" data-id="${a.id}"><td>${a.link&&safeUrl(a.link)?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.company)}</a>`:esc(a.company)}</td><td>${esc(a.title)}</td>
  <td><select onchange="upd(${a.id},'site',this.value)">${siteOpts(a)}</select></td><td><input type="date" value="${esc(a.date)}" onchange="upd(${a.id},'date',this.value)"></td>
  <td><select onchange="upd(${a.id},'status',this.value)">${STATUSES.map(s=>`<option ${s==a.status?'selected':''}>${s}</option>`).join('')}</select></td>
- <td><input value="${esc(a.notes)}" onchange="upd(${a.id},'notes',this.value)"></td><td><button class="x" onclick="delApp(${a.id})">Remove</button></td></tr>`).join('');
- $('noapps').style.display=rows.length?'none':'block';renderStats()}
+ <td><input type="date" value="${esc(a.fu||'')}" onchange="upd(${a.id},'fu',this.value)"></td>
+ <td><input type="date" value="${esc(a.iv||'')}" onchange="upd(${a.id},'iv',this.value)" style="margin-bottom:4px"><input type="time" value="${esc(a.ivt||'')}" onchange="upd(${a.id},'ivt',this.value)"></td>
+ <td><input value="${esc(a.notes)}" onchange="upd(${a.id},'notes',this.value)"></td><td><button class="x" onclick="delApp(${a.id})">Remove</button></td></tr>`}).join('');
+ $('noapps').style.display=rows.length?'none':'block';renderStats();renderDue();renderFilterBtns();renderGoal();renderCompare();if(viewMode=='board')renderBoard()}
+function renderDue(){const today=new Date().toISOString().slice(0,10);
+ const due=S.apps.filter(a=>a.fu&&a.fu<=today).sort((x,y)=>x.fu<y.fu?-1:1);
+ $('due-card').style.display=due.length?'block':'none';
+ $('due-list').innerHTML=due.map(a=>`<li><span><b>${esc(a.company)}</b> \u2014 ${esc(a.title)} <span style="color:var(--mute)">(follow up ${esc(a.fu)})</span></span><button class="g" onclick="clearFu(${a.id})">Done</button></li>`).join('')}
+function clearFu(id){const a=S.apps.find(x=>x.id===id);if(a){a.fu='';save();renderApps()}}
+function renderFilterBtns(){const cur=$('f-s').value||'All';
+ $('fbtns').innerHTML=['All'].concat(STATUSES).map(s=>`<button class="${s==cur?'on':''}" onclick="setFilter('${s}')">${s}</button>`).join('')}
+function setFilter(s){$('f-s').value=s;renderApps()}
 function exportCSV(){const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
- const r=[['Company','Title','Site','Date','Status','Link','Notes']].concat(S.apps.map(a=>[a.company,a.title,a.site,a.date,a.status,a.link,a.notes]));
+ const r=[['Company','Title','Site','Date','Status','Follow up','Interview date','Interview time','Salary','Currency','Location','Work mode','Benefits','Link','Notes']].concat(S.apps.map(a=>[a.company,a.title,a.site,a.date,a.status,a.fu||'',a.iv||'',a.ivt||'',a.sal||'',a.cur||'',a.loc||'',a.mode||'',a.ben||'',a.link,a.notes]));
  dl(r.map(x=>x.map(q).join(',')).join('\r\n'),'applications.csv','text/csv')}
 // accounts
 const SECRET=/(password|passcode|pass:|pwd|pin\b|\bcvv\b)\s*[:=]/i;
@@ -218,6 +307,111 @@ function renderAccts(){$('accts').innerHTML=S.accts.map((a,i)=>{const n=S.apps.f
 function dl(t,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;a.click()}
 function exportJSON(){dl(JSON.stringify(S,null,1),'job-hunt-hub-backup.json','application/json')}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.p||!Array.isArray(d.apps)||!Array.isArray(d.accts))throw 0;S=d;save();renderAll();alert('Restored.')}catch(e){alert('Not a valid backup file.')}};r.readAsText(f)}
-function renderAll(){renderForm();renderCV();fillSelects();renderApps();renderAccts()}
+const TEMPLATES=[
+{name:'Application email',subj:'Subject: Application for [Job Title] \u2013 [Your Name]',body:`Dear Hiring Manager,
+
+I am writing to apply for the [Job Title] position at [Company]. I believe my background in IT support and hands-on technical experience make me a strong fit for your team.
+
+I have attached my CV for your review and would welcome the chance to discuss how I can contribute.
+
+Thank you for your time and consideration.
+
+Best regards,
+[Your Name]
+[Phone] | [Email]`},
+{name:'Follow-up email',subj:'Subject: Following up on my application \u2013 [Job Title] at [Company]',body:`Dear Hiring Manager,
+
+I hope you are well. I applied for the [Job Title] position at [Company] on [Date Applied] and wanted to follow up on the status of my application.
+
+I remain very interested in the role and would be glad to provide any further information.
+
+Thank you for your time.
+
+Best regards,
+[Your Name]
+[Phone] | [Email]`},
+{name:'Thank-you email after an interview',subj:'Subject: Thank you \u2013 [Job Title] interview',body:`Dear [Interviewer Name],
+
+Thank you for taking the time to speak with me on [Interview Date] about the [Job Title] position at [Company].
+
+I enjoyed learning more about the team and the role, and I am even more excited about the opportunity to contribute.
+
+Please let me know if you need anything else from me.
+
+Best regards,
+[Your Name]
+[Phone] | [Email]`}];
+function renderTpls(){$('tpl-list').innerHTML=TEMPLATES.map((t,i)=>`<div class="card"><h2>${esc(t.name)}</h2><div class="tpl">${esc(t.subj)}\n\n${esc(t.body)}</div><button class="g" onclick="copyTpl(${i})">Copy template</button></div>`).join('')}
+function copyTpl(i){const t=TEMPLATES[i].subj+'\n\n'+TEMPLATES[i].body;
+ const done=()=>{alert('Template copied. Replace the [placeholders] with your details before sending.')};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done))}else fallbackCopy(t,done)}
+function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){alert('Copy failed \u2014 select the text manually.')}document.body.removeChild(ta)}
+function loadDemo(){if(S.apps.length&&!confirm('You already have applications saved. Loading demo data will replace them. Continue?'))return;
+ const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+ const now=Date.now();
+ S.apps=[
+ {id:now+1,company:'Example Corp',title:'IT Support Specialist',site:'Wuzzuf',date:d(-12),status:'Interview',link:'',fu:d(-1),iv:d(2),ivt:'10:00',notes:'DEMO \u2014 phone screen done, on-site interview next.'},
+ {id:now+2,company:'Sample Tech Ltd',title:'Help Desk Engineer',site:'Bayt',date:d(-9),status:'Applied',link:'',fu:d(0),iv:'',ivt:'',notes:'DEMO \u2014 follow up today.'},
+ {id:now+3,company:'Demo Health Inc',title:'IT Help Desk Analyst',site:'LinkedIn',date:d(-20),status:'Offer',link:'',fu:'',iv:'',ivt:'',notes:'DEMO \u2014 offer received, deciding.'},
+ {id:now+4,company:'Example Retail Group',title:'Technical Support Engineer',site:'Indeed',date:d(-15),status:'Rejected',link:'',fu:'',iv:'',ivt:'',notes:'DEMO \u2014 polite rejection by email.'},
+ {id:now+5,company:'Sample Logistics Co',title:'IT Support Technician',site:'GulfTalent',date:d(-3),status:'Applied',link:'',fu:d(4),iv:'',ivt:'',notes:'DEMO \u2014 waiting for a reply.'}];
+ save();renderAll();
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));document.querySelector('[data-t="apps"]').classList.add('on');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-apps').classList.add('on')}
+// interview prep
+const PREP_CHECK=['Research the company (what it does, its clients, recent news)','Re-read the job description and match your experience to each requirement','Prepare STAR examples: a problem you solved, a difficult user, a time you worked under pressure','Test your setup for online interviews (camera, microphone, internet, quiet room)','Prepare questions to ask them (team, tools, shifts, training, growth)'];
+const PREP_QA=[
+'How do you troubleshoot a PC that will not boot?',
+'Explain DHCP and DNS in simple terms.',
+'How do you handle an angry or frustrated user?',
+'What is Active Directory, and what is it used for?',
+'A user cannot connect to the internet \u2014 how do you troubleshoot it?',
+'What is the difference between TCP and UDP?',
+'How do you install and set up a printer for a user?',
+'Explain what an IP address and a subnet mask are.',
+'How do you prioritise when several users report problems at once?',
+'Tell me about a difficult technical problem you solved.',
+'What is the difference between a virus and other malware, and how do you remove it?',
+'How do you keep track of your work and document fixes?'];
+function renderPrep(){if(!S.prep)S.prep={check:{},answers:{}};
+ $('prep-check').innerHTML=PREP_CHECK.map((c,i)=>`<label><input type="checkbox" ${S.prep.check[i]?'checked':''} onchange="S.prep.check[${i}]=this.checked;save();renderPrepProgress()"><span>${esc(c)}</span></label>`).join('');
+ $('prep-qa').innerHTML=PREP_QA.map((q,i)=>`<div class="qa" style="margin-bottom:12px"><label>${esc(q)}</label><textarea oninput="S.prep.answers[${i}]=this.value;save();renderPrepProgress()" placeholder="Your answer...">${esc(S.prep.answers[i]||'')}</textarea></div>`).join('');
+ renderPrepProgress()}
+function renderPrepProgress(){const done=PREP_CHECK.filter((c,i)=>S.prep.check[i]).length;
+ const ans=PREP_QA.filter((q,i)=>(S.prep.answers[i]||'').trim()).length;
+ $('prep-progress').textContent='Checklist: '+done+' of '+PREP_CHECK.length+' done \u00b7 Questions answered: '+ans+' of '+PREP_QA.length}
+// daily goal
+function todayStr(d){return d.toISOString().slice(0,10)}
+function renderGoal(){if(!S.goal)S.goal={target:3};
+ const today=todayStr(new Date());
+ const todayCount=S.apps.filter(a=>a.date===today).length;
+ const target=Math.max(1,parseInt(S.goal.target)||3);
+ const dates=new Set(S.apps.map(a=>a.date).filter(Boolean));
+ let streak=0;let d=new Date();
+ if(!dates.has(todayStr(d))){d.setDate(d.getDate()-1);if(!dates.has(todayStr(d)))d=null}
+ while(d&&dates.has(todayStr(d))){streak++;d.setDate(d.getDate()-1)}
+ if(S.goal.streak!==streak){S.goal.streak=streak;save()}
+ $('goal-target').value=target;
+ $('goal-today').textContent=todayCount+' / '+target;
+ $('goal-streak').textContent=streak+(streak==1?' day':' days');
+ $('goal-bar').style.width=Math.min(100,Math.round(todayCount/target*100))+'%';
+ $('goal-msg').textContent=todayCount>=target?'Goal reached for today \u2014 well done.':(target-todayCount)+' more application'+((target-todayCount)==1?'':'s')+' to reach today\u2019s goal.'}
+function setGoalTarget(v){if(!S.goal)S.goal={target:3};S.goal.target=Math.max(1,parseInt(v)||3);save();renderGoal()}
+// kanban board
+let viewMode='table';
+function setView(v){viewMode=v;$('v-table').classList.toggle('on',v=='table');$('v-board').classList.toggle('on',v=='board');$('board').style.display=v=='board'?'flex':'none';$('tablewrap').style.display=v=='board'?'none':'block';if(v=='board')renderBoard()}
+function renderBoard(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'All';
+ const apps=S.apps.filter(a=>(fs=='All'||a.status==fs)&&(a.company+' '+a.title).toLowerCase().includes(q));
+ $('board').innerHTML=STATUSES.map(s=>{const list=apps.filter(a=>a.status==s).sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+  return `<div class="kcol"><h3>${esc(s)} <span>(${list.length})</span></h3>`+list.map(a=>`<div class="kcard" onclick="jumpToApp(${a.id})"><b>${esc(a.company)}</b><span>${esc(a.title)}</span><br><span>${esc(a.date||'')}</span></div>`).join('')+'</div>'}).join('')}
+function jumpToApp(id){setView('table');$('f-s').value='All';$('f-q').value='';renderApps();
+ const tr=document.querySelector('tr[data-id="'+id+'"]');if(tr){tr.classList.add('flash');tr.scrollIntoView({block:'center'});setTimeout(()=>tr.classList.remove('flash'),2500)}}
+// compare offers
+function renderCompare(){const offers=S.apps.filter(a=>a.status=='Offer');
+ if(!offers.length){$('compare').innerHTML='<p style="font-size:13px;color:var(--mute);margin:0">No offers yet. Change an application\u2019s status to Offer to compare it here.</p>';return}
+ const cell=(a,f,ph)=>`<input value="${esc(a[f]||'')}" placeholder="${ph}" onchange="upd(${a.id},'${f}',this.value)" style="min-width:80px">`;
+ $('compare').innerHTML=`<div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Salary</th><th>Currency</th><th>Location</th><th>Work mode</th><th>Benefits</th></tr></thead><tbody>${offers.map(a=>`<tr><td><b>${esc(a.company)}</b></td><td>${esc(a.title)}</td><td>${cell(a,'sal','e.g. 15000')}</td><td><select onchange="upd(${a.id},'cur',this.value)">${['EGP','SAR','KWD','BHD','QAR','USD','EUR'].map(c=>`<option ${c==(a.cur||'EGP')?'selected':''}>${c}</option>`).join('')}</select></td><td>${cell(a,'loc','City, Country')}</td><td><select onchange="upd(${a.id},'mode',this.value)">${['','On-site','Remote','Hybrid'].map(m=>`<option value="${m}" ${m==(a.mode||'')?'selected':''}>${m||'\u2014'}</option>`).join('')}</select></td><td>${cell(a,'ben','e.g. health insurance')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:12px;color:var(--mute)">Tip: salaries are shown as entered, in their own currencies \u2014 convert them yourself before deciding.</p>`}
+function normalize(){if(!S.prep)S.prep={check:{},answers:{}};if(!S.goal)S.goal={target:3}}
+function renderAll(){normalize();renderForm();renderCV();fillSelects();renderApps();renderAccts();renderTpls();renderPrep()}
 renderAll();
 </script></body></html>
