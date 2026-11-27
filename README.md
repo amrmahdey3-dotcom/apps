@@ -43,18 +43,24 @@ A personal job-search tracker. Fill it with your own data — it starts empty.
 - **Daily goal & streak** — target applications per day, today's progress, and a consecutive-day streak.
 - **Backup** — download a JSON backup, restore it, load demo data to see how it looks, or clear everything. No passwords are stored here — logins live in your password vault.
 
-## 3. HR Application (Arabic) — Employees, Attendance, Leave, Advances, Reports
+## 3. HR Application (Arabic) — A Complete HR System
 
 **Live:** https://amrmahdey3-dotcom.github.io/apps/hr-application.html
 
-A small HR system for a small business. Arabic interface (RTL). Data stays in the browser; it ships with clearly-marked demo data.
+A complete HR system for a small business. Arabic interface (RTL). Data stays in the browser; it ships with clearly-marked demo data.
 
-- **الرئيسية (Dashboard)** — employee count, present today, pending leave requests, active advances, and a monthly summary.
-- **الموظفون (Employees)** — add, edit, and search employees: name, job title, department, monthly salary, leave balance.
+- **الرئيسية (Dashboard)** — employee count, present today, pending leave requests, active advances, a monthly summary, and an alerts card (documents expiring soon, low leave balances).
+- **الموظفون (Employees)** — add, edit, and search employees: name, job title, department, monthly salary, leave balance, contract end date.
+- **الأقسام (Departments)** — manage departments (name + manager) and assign employees to them.
 - **الحضور (Attendance)** — daily attendance by date: present / absent / late, check-in and check-out times, and overtime hours per employee.
+- **الساعات الإضافية (Overtime)** — a standalone overtime log (employee, date, hours, note) with monthly totals; overtime pay feeds into payroll.
 - **الإجازات (Leave)** — leave requests (annual / sick / other). Approving a request automatically deducts the days from the employee's leave balance.
 - **السلف (Advances)** — record advances with monthly installments; track paid and remaining amounts.
-- **التقارير (Reports)** — monthly report per employee: days present, absent, and late, total overtime hours, advance deduction, and estimated net salary.
+- **الرواتب (Payroll)** — full monthly payroll per employee: basic salary + allowances + overtime pay (hours × salary ÷ 30 ÷ 8 × 1.5) − insurance − penalties + bonuses − advance installment = net salary, with a printable payslip.
+- **الجزاءات والمكافآت (Penalties & Bonuses)** — penalties reduce and bonuses increase that month's net salary.
+- **المستندات والعقود (Documents & Contracts)** — per-employee documents (contract, national ID, certificate) with issue and expiry dates and status badges.
+- **تقييم الأداء (Performance evaluation)** — 4 criteria scored 1–5 (quality, attendance, teamwork, initiative) with an overall average, notes, and per-employee history.
+- **التقارير (Reports)** — monthly report per employee using the full payroll formula, plus CSV export for employees, payroll, and attendance.
 
 ## How to use
 
