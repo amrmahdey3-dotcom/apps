@@ -4,236 +4,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NetTools - Subnet Calculator & CCNA Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card2: #263449;
-    --accent: #38bdf8;
-    --accent2: #0ea5e9;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --good: #4ade80;
-    --bad: #f87171;
-    --border: #334155;
+  :root{
+    --brand:#3b82f6; --brand-2:#60a5fa; --brand-deep:#93c5fd; --accent:#38bdf8; --accent-soft:#0c2f45;
+    --bg:#0b1424; --surface:#152238; --surface-2:#1b2c47; --ink:#e6edf5; --muted:#93a3b8;
+    --line:#27394f; --line-strong:#3a4f6a; --input-bg:#0e1a2e;
+    --good:#4ade80; --good-bg:#14532d; --warn:#fbbf24; --warn-bg:#451a03; --bad:#f87171; --bad-bg:#450a0a;
+    --gold:#ffd666;
+    --shadow:0 4px 18px rgba(0,0,0,.35);
+    --radius:14px;
+    --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    --mono:"SFMono-Regular",Consolas,Menlo,monospace;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  body.light{
+    --brand:#1f4e8c; --brand-2:#2e6db4; --brand-deep:#16365c; --accent:#0284c7; --accent-soft:#e0f2fe;
+    --bg:#edf1f6; --surface:#ffffff; --surface-2:#f5f8fb; --ink:#17222e; --muted:#5b6b7c;
+    --line:#dbe2ea; --line-strong:#c3cedb; --input-bg:#ffffff;
+    --good:#067647; --good-bg:#dcfae6; --warn:#b54708; --warn-bg:#fffaeb; --bad:#b42318; --bad-bg:#fef3f2;
+    --shadow:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.05);
   }
-  header {
-    text-align: center;
-    padding: 28px 16px 12px;
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+  button{font-family:inherit}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  header{background:linear-gradient(135deg,#122a47 0%,#1f4e8c 55%,#2470b8 100%);text-align:center;padding:30px 16px 16px;position:relative;border-bottom:3px solid var(--accent)}
+  header h1{font-size:1.7rem;letter-spacing:.5px;font-weight:800;color:#fff}
+  header h1 span{color:#7dd3fc}
+  header p{color:#cfe0f2;margin-top:6px;font-size:.9rem}
+  .theme-btn{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s}
+  .theme-btn:hover{background:rgba(255,255,255,.28)}
+  nav{display:flex;justify-content:center;gap:8px;margin:18px auto 2px;flex-wrap:wrap;max-width:760px}
+  nav button{background:rgba(255,255,255,.10);color:#dbeafe;border:1px solid rgba(255,255,255,.28);padding:9px 18px;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+  nav button:hover{background:rgba(255,255,255,.22);color:#fff}
+  nav button.active{background:#fff;border-color:#fff;color:#16365c;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  main{width:100%;max-width:720px;margin:0 auto;padding:20px 16px 36px;flex:1}
+  .panel{display:none}
+  .panel.active{display:block}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .card h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 6px;font-weight:600}
+  input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--ink);font-size:1rem;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+  textarea{min-height:96px;resize:vertical;line-height:1.5}
+  .row{display:flex;gap:12px}
+  .row>div{flex:1}
+  .btn{display:block;width:100%;margin-top:16px;padding:12px;border:none;border-radius:10px;background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(14,165,233,.35);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(14,165,233,.45)}
+  .btn.secondary{background:var(--surface-2);color:var(--ink);box-shadow:none;border:1px solid var(--line-strong)}
+  .btn.secondary:hover{background:var(--surface);box-shadow:var(--shadow)}
+  .error{color:var(--bad);font-size:.85rem;margin-top:8px;display:none}
+  .results{display:none}
+  .results table{width:100%;border-collapse:collapse}
+  .results td{padding:10px 4px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .results tr:last-child td{border-bottom:0}
+  .results td:first-child{color:var(--muted);width:46%}
+  .results td:last-child{font-family:var(--mono);text-align:right;font-weight:600}
+  .quiz-meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+  .progress{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .progress>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0%;transition:width .25s}
+  .q-text{font-size:1.05rem;line-height:1.5;margin-bottom:16px;font-weight:600}
+  .opt{display:block;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;margin-bottom:10px;color:var(--ink);font-size:.95rem;cursor:pointer;transition:border-color .12s,background .12s}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.correct{border-color:var(--good);background:var(--good-bg)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .explain{display:none;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:6px;padding:12px 14px;font-size:.88rem;color:var(--muted);line-height:1.55;margin:6px 0 4px}
+  .score-box{text-align:center;padding:10px 0 4px}
+  .score-box .big{font-size:2.6rem;font-weight:800;color:var(--accent)}
+  .score-box .msg{color:var(--muted);margin:8px 0 18px}
+  footer{text-align:center;padding:18px 16px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+  footer strong{color:var(--ink)}
+  .answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media(max-width:520px){.answer-grid{grid-template-columns:1fr}}
+  .field-ok{border-color:var(--good)!important}
+  .field-bad{border-color:var(--bad)!important}
+  .feedback{font-size:.9rem;line-height:1.6;margin-top:12px;display:none}
+  .feedback.show{display:block}
+  .feedback .ok{color:var(--good)}
+  .feedback .bad{color:var(--bad)}
+  .feedback code{font-family:var(--mono);background:var(--surface-2);padding:1px 6px;border-radius:5px}
+  .mono{font-family:var(--mono)}
+  .big-q{font-size:1.5rem;text-align:center;font-family:var(--mono);padding:10px 0 4px;letter-spacing:1px;word-break:break-all}
+  .sub-q{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+  .flash-wrap{perspective:1000px;margin-bottom:14px}
+  .flash-inner{position:relative;min-height:190px;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+  .flash-inner.flipped{transform:rotateY(180deg)}
+  .flash-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface-2);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.05rem;line-height:1.55}
+  .flash-face.back{transform:rotateY(180deg);background:var(--surface);border-color:var(--accent)}
+  .flash-hint{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:12px}
+  .flash-nav{display:flex;gap:10px}
+  .flash-nav .btn{margin-top:0}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.stat-grid{grid-template-columns:1fr}}
+  .stat{position:relative;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:16px 14px 14px;text-align:center}
+  .stat::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+  .stat .num{font-size:1.5rem;font-weight:800;color:var(--accent)}
+  .stat .lbl{color:var(--muted);font-size:.85rem;margin-top:4px}
+  .vlsm-wrap{overflow-x:auto}
+  .vlsm-table{width:100%;border-collapse:collapse;font-size:.85rem}
+  .vlsm-table th,.vlsm-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  .vlsm-table td{font-family:var(--mono)}
+  .vlsm-table th{color:var(--muted);font-weight:600}
+  .vlsm-table tbody tr:hover{background:var(--surface-2)}
+  .answer-key{font-size:.88rem;color:var(--muted);line-height:1.7;margin-top:10px}
+  .answer-key b{color:var(--ink)}
+  .about h2{font-size:1.05rem;margin:2px 0 10px}
+  .about p{color:var(--muted);font-size:.92rem;line-height:1.65}
+  .about-list{margin-top:6px}
+  .about-item{padding:10px 0;border-top:1px solid var(--line);font-size:.92rem;line-height:1.6}
+  .about-item b{color:var(--accent)}
+  .about-item span{color:var(--muted)}
+  .timer{font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--accent);text-align:center;padding:4px 0 10px;letter-spacing:1px}
+  .timer.low{color:var(--bad)}
+  .review-item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:.9rem;line-height:1.55;background:var(--surface)}
+  .review-item .rq{font-weight:600;margin-bottom:6px}
+  .review-item .ra{color:var(--muted);margin-top:3px}
+  .review-item .ra b{color:var(--ink)}
+  .review-item.correct{border-color:var(--good)}
+  .review-item.wrong{border-color:var(--bad)}
+  .ref-table{width:100%;border-collapse:collapse;font-size:.86rem}
+  .ref-table th,.ref-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .ref-table tbody tr:hover{background:var(--surface-2)}
+  .ref-table th{color:var(--muted);font-weight:600}
+  .ref-table td.mono{font-family:var(--mono)}
+  .ref-table td:first-child{font-weight:600;white-space:nowrap}
+  h3.ref-h{font-size:1rem;margin:22px 0 8px;color:var(--ink)}
+  h3.ref-h:first-child{margin-top:2px}
+  .ref-note{color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:10px}
+  @media(max-width:520px){
+    header{padding:24px 12px 14px}
+    header h1{font-size:1.4rem}
+    main{padding:16px 12px 28px}
+    .card{padding:16px}
+    .row{flex-direction:column}
+    .big-q{font-size:1.2rem}
   }
-  header h1 { font-size: 1.6rem; letter-spacing: 0.5px; }
-  header h1 span { color: var(--accent); }
-  header p { color: var(--muted); margin-top: 6px; font-size: 0.9rem; }
-  nav {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 16px auto 4px;
+
+
+  /* ---- Batch 1: new features ---- */
+  .lesson-btn{display:inline-block;margin:0 0 12px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:.88rem;font-weight:700;cursor:pointer}
+  .lesson-btn:hover{border-color:var(--accent)}
+  .ar{direction:rtl;text-align:right}
+  .term{background:#0a0f1a;color:#a7f3d0;border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:.85rem;line-height:1.6;min-height:180px;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow-y:auto}
+  .term .cmd{color:#7dd3fc}
+  .term .err{color:#f87171}
+  .chip{display:inline-block;padding:6px 12px;margin:0 6px 8px 0;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:.85rem;cursor:pointer}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip:hover{border-color:var(--accent)}
+  .dept-row{display:flex;gap:8px;margin-bottom:8px}
+  .dept-row input{flex:1}
+  .dept-row input[type=number]{flex:0 0 110px}
+  .xp-bar{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:8px 0}
+  .xp-bar>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent))}
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+  .modal h3{margin-bottom:10px}
+  .modal p{color:var(--muted);line-height:1.7;font-size:.92rem}
+  details.review-item summary{cursor:pointer}
+  @media print{
+    body *{visibility:hidden}
+    #designPrint, #designPrint *{visibility:visible}
+    #designPrint{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
+    #designPrint table{color:#000}
   }
-  nav button {
-    background: var(--card);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 9px 20px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  nav button.active {
-    background: var(--accent2);
-    border-color: var(--accent2);
-    color: #fff;
-    font-weight: 600;
-  }
-  main {
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 18px 16px 32px;
-    flex: 1;
-  }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 16px;
-  }
-  label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 6px; }
-  input, select, textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 1rem;
-    font-family: inherit;
-  }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent2); border-color: transparent; }
-  textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
-  .row { display: flex; gap: 12px; }
-  .row > div { flex: 1; }
-  .btn {
-    display: block;
-    width: 100%;
-    margin-top: 16px;
-    padding: 12px;
-    border: none;
-    border-radius: 9px;
-    background: var(--accent2);
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn:hover { background: #0284c7; }
-  .btn.secondary { background: var(--card2); color: var(--text); }
-  .btn.secondary:hover { background: #2f4059; }
-  .error {
-    color: var(--bad);
-    font-size: 0.85rem;
-    margin-top: 8px;
-    display: none;
-  }
-  .results { display: none; }
-  .results table { width: 100%; border-collapse: collapse; }
-  .results td {
-    padding: 9px 4px;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.92rem;
-  }
-  .results td:first-child { color: var(--muted); width: 46%; }
-  .results td:last-child { font-family: "SFMono-Regular", Consolas, Menlo, monospace; text-align: right; }
-  .quiz-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-  .progress {
-    height: 6px;
-    background: var(--bg);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 18px;
-  }
-  .progress > div {
-    height: 100%;
-    background: var(--accent);
-    width: 0%;
-    transition: width 0.25s;
-  }
-  .q-text { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
-  .opt {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: var(--card2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    color: var(--text);
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: border-color 0.12s;
-  }
-  .opt:hover:not(:disabled) { border-color: var(--accent); }
-  .opt:disabled { cursor: default; opacity: 0.85; }
-  .opt.correct { border-color: var(--good); background: rgba(74, 222, 128, 0.12); }
-  .opt.wrong { border-color: var(--bad); background: rgba(248, 113, 113, 0.12); }
-  .explain {
-    display: none;
-    background: var(--bg);
-    border-left: 3px solid var(--accent);
-    border-radius: 6px;
-    padding: 12px 14px;
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.55;
-    margin: 6px 0 4px;
-  }
-  .score-box { text-align: center; padding: 10px 0 4px; }
-  .score-box .big { font-size: 2.6rem; font-weight: 700; color: var(--accent); }
-  .score-box .msg { color: var(--muted); margin: 8px 0 18px; }
-  footer {
-    text-align: center;
-    padding: 16px;
-    color: var(--muted);
-    font-size: 0.8rem;
-    border-top: 1px solid var(--border);
-  }
-  footer strong { color: var(--text); }
-  nav { flex-wrap: wrap; max-width: 720px; }
-  .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
-  @media (max-width: 520px) { .answer-grid { grid-template-columns: 1fr; } }
-  .field-ok { border-color: var(--good) !important; }
-  .field-bad { border-color: var(--bad) !important; }
-  .feedback { font-size: 0.9rem; line-height: 1.6; margin-top: 12px; display: none; }
-  .feedback.show { display: block; }
-  .feedback .ok { color: var(--good); }
-  .feedback .bad { color: var(--bad); }
-  .feedback code { font-family: "SFMono-Regular", Consolas, Menlo, monospace; background: var(--bg); padding: 1px 6px; border-radius: 5px; }
-  .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
-  .big-q { font-size: 1.5rem; text-align: center; font-family: "SFMono-Regular", Consolas, Menlo, monospace; padding: 10px 0 4px; letter-spacing: 1px; word-break: break-all; }
-  .sub-q { text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
-  .flash-wrap { perspective: 1000px; margin-bottom: 14px; }
-  .flash-inner { position: relative; min-height: 190px; transform-style: preserve-3d; transition: transform 0.45s; cursor: pointer; }
-  .flash-inner.flipped { transform: rotateY(180deg); }
-  .flash-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 22px; border-radius: 12px; border: 1px solid var(--border); background: var(--card2); backface-visibility: hidden; -webkit-backface-visibility: hidden; font-size: 1.05rem; line-height: 1.55; }
-  .flash-face.back { transform: rotateY(180deg); background: var(--bg); border-color: var(--accent2); }
-  .flash-hint { text-align: center; color: var(--muted); font-size: 0.8rem; margin-bottom: 12px; }
-  .flash-nav { display: flex; gap: 10px; }
-  .flash-nav .btn { margin-top: 0; }
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 520px) { .stat-grid { grid-template-columns: 1fr; } }
-  .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
-  .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-  .stat .lbl { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-  .vlsm-wrap { overflow-x: auto; }
-  .vlsm-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  .vlsm-table th, .vlsm-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-  .vlsm-table td { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
-  .vlsm-table th { color: var(--muted); font-weight: 600; }
-  .answer-key { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-top: 10px; }
-  .answer-key b { color: var(--text); }
-  .about h2 { font-size: 1.05rem; margin: 2px 0 10px; }
-  .about p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
-  .about-list { margin-top: 6px; }
-  .about-item { padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.92rem; line-height: 1.6; }
-  .about-item b { color: var(--accent); }
-  .about-item span { color: var(--muted); }
-  .timer { font-family: "SFMono-Regular", Consolas, Menlo, monospace; font-size: 1.5rem; font-weight: 700; color: var(--accent); text-align: center; padding: 4px 0 10px; letter-spacing: 1px; }
-  .timer.low { color: var(--bad); }
-  .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.55; }
-  .review-item .rq { font-weight: 600; margin-bottom: 6px; }
-  .review-item .ra { color: var(--muted); margin-top: 3px; }
-  .review-item .ra b { color: var(--text); }
-  .review-item.correct { border-color: var(--good); }
-  .review-item.wrong { border-color: var(--bad); }
-  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  .ref-table th, .ref-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-  .ref-table th { color: var(--muted); font-weight: 600; }
-  .ref-table td.mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
-  .ref-table td:first-child { font-weight: 600; white-space: nowrap; }
-  h3.ref-h { font-size: 1rem; margin: 22px 0 8px; color: var(--text); }
-  h3.ref-h:first-child { margin-top: 2px; }
-  .ref-note { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-top: 10px; }
+
+
+  /* ============ BATCH 2: Lab / CLI / Mock / Salary ============ */
+  .lab-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .lab-toolbar .btn{width:auto;margin-top:0;padding:9px 14px;font-size:.9rem}
+  .lab-toolbar .btn.on{background:linear-gradient(180deg,var(--warn),#d97706);box-shadow:0 2px 10px rgba(217,119,6,.35)}
+  .lab-canvas{position:relative;height:340px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;margin-bottom:12px;touch-action:none}
+  .lab-canvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .lab-dev{position:absolute;width:88px;text-align:center;cursor:grab;user-select:none;z-index:2;padding:4px 2px;border-radius:10px;border:2px solid transparent}
+  .lab-dev:active{cursor:grabbing}
+  .lab-dev.sel{border-color:var(--accent);background:rgba(56,189,248,.12)}
+  .lab-dev .ic{font-size:30px;line-height:1.1}
+  .lab-dev .nm{font-size:.78rem;font-weight:700;margin-top:2px;word-break:break-all}
+  .lab-dev .ip{font-size:.68rem;color:var(--muted);font-family:var(--mono);word-break:break-all}
+  .lab-dev.linked .ic{filter:drop-shadow(0 0 6px rgba(74,222,128,.7))}
+  .lab-hint{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+  .term{background:#0a1220;color:#b7f7c8;font-family:var(--mono);font-size:.83rem;line-height:1.55;border-radius:10px;padding:12px 14px;min-height:180px;max-height:320px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;border:1px solid var(--line-strong)}
+  .term .t-dim{color:#7d8aa0}
+  .term .t-ok{color:#4ade80}
+  .term .t-bad{color:#f87171}
+  .term .t-warn{color:#fbbf24}
+  .term-line{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .term-line .prompt{font-family:var(--mono);font-weight:700;color:var(--accent);white-space:nowrap}
+  .term-line input{margin:0;font-family:var(--mono)}
+  .timer-wrap{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+  .timer-bar{height:100%;background:linear-gradient(90deg,var(--brand-2),var(--accent));transition:width 1s linear}
+  .timer-bar.low{background:linear-gradient(90deg,#ef4444,#f87171)}
+  .mock-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+  .topic-tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700}
+  .sal-big{font-size:1.5rem;font-weight:800;text-align:center;margin:14px 0 4px}
+  .sal-cur{text-align:center;color:var(--muted);font-size:.85rem}
+  .sal-note{font-size:.82rem;color:var(--muted);margin-top:12px;line-height:1.6}
+  .sal-tips{margin-top:10px;font-size:.9rem;line-height:1.8}
+  .sal-tips li{margin-inline-start:18px}
+  .rate-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .rate-row button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:.82rem;font-weight:700;cursor:pointer}
+  .rate-row button.on{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;border-color:transparent}
 
 </style>
 </head>
@@ -242,6 +216,7 @@
   <h1>Net<span>Tools</span></h1>
   <p>Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice</p>
   <p style="color:var(--accent);font-size:0.85rem;margin-top:4px">Developed by <strong>Amr Mahdey</strong></p>
+  <button id="themeBtn" class="theme-btn" type="button">Light mode</button>
   <nav>
     <button id="tabCalc" class="active" onclick="showPanel('calc')">Subnet Calculator</button>
     <button id="tabQuiz" onclick="showPanel('quiz')">CCNA Quiz</button>
@@ -256,6 +231,16 @@
     <button id="tabExam" onclick="showPanel('exam')">Exam Mode</button>
     <button id="tabRef" onclick="showPanel('ref')">Reference</button>
     <button id="tabCheat" onclick="showPanel('cheat')">Cheat Sheet</button>
+    <button id="tabSim" onclick="showPanel('sim')">Troubleshooting</button>
+    <button id="tabDesign" onclick="showPanel('design')">Network Designer</button>
+    <button id="tabBank" onclick="showPanel('bank')">CCNA Bank</button>
+    <button id="tabInterview" onclick="showPanel('interview')">Interview Prep</button>
+    <button id="tabDaily" onclick="showPanel('daily')">Daily Challenge</button>
+    <button id="tabLessons" onclick="showPanel('lessons')">Video Lessons</button>
+    <button id="tabLab" onclick="showPanel('lab')">Network Lab</button>
+    <button id="tabCli" onclick="showPanel('cli')">CLI Trainer</button>
+    <button id="tabMock" onclick="showPanel('mock')">Mock Interview</button>
+    <button id="tabSalary" onclick="showPanel('salary')">Salary Calculator</button>
   </nav>
 </header>
 
@@ -280,12 +265,19 @@
       <div class="about-item"><b>DHCP and DNS fundamentals</b> — <span>How hosts get their addresses automatically (the DORA process, UDP 67/68) and how names resolve to IP addresses (UDP/TCP 53) — covered in the quiz, the flashcards and the reference tables.</span></div>
       <div class="about-item"><b>CCNA practice</b> — <span>A 30-question CCNA quiz with explanations, a timed 20-question exam mode with a full per-question review, 14 flashcards, and progress tracking saved in the browser — a complete self-study loop for CCNA fundamentals.</span></div>
       <div class="about-item"><b>Subnetting cheat sheet</b> — <span>A quick table of /16, /20 and /24 to /30 with subnet masks, subnets per /24 and usable hosts — the numbers a technician needs at a glance.</span></div>
+      <div class="about-item"><b>Troubleshooting simulator</b> — <span>Eight realistic network-fault cases with a simulated terminal (ping, ipconfig, show commands, nslookup, tracert). Diagnose the fault and pick the fix, then read the explanation in Arabic.</span></div>
+      <div class="about-item"><b>Company network designer</b> — <span>Enter departments and host counts (or use a preset) and get a full VLSM plan with VLANs, gateways and DNS, printable and copyable.</span></div>
+      <div class="about-item"><b>CCNA question bank</b> — <span>More than 100 CCNA 200-301 questions across 10 topics, each with an Arabic explanation, plus per-topic score tracking.</span></div>
+      <div class="about-item"><b>Interview questions bank</b> — <span>Real IT support and networking interview questions in English and Arabic with model answers, plus approximate salary ranges for Egypt and the Gulf.</span></div>
+      <div class="about-item"><b>Daily subnetting challenge</b> — <span>One new subnetting question every day, with a streak counter, XP points and levels from beginner to network expert.</span></div>
+      <div class="about-item"><b>Video lessons</b> — <span>Every tool links to its video lesson on the «شبكات مع عمرو» channel — coming soon.</span></div>
     </div>
   </div>
 
 
   <!-- ============ SUBNET CALCULATOR ============ -->
   <section id="panel-calc" class="panel active">
+    <button class="lesson-btn" type="button" onclick="showLesson('calc')">🎥 شاهد الشرح</button>
     <div class="card">
       <label for="ip">IP address</label>
       <input id="ip" type="text" inputmode="decimal" placeholder="192.168.1.10" value="192.168.1.10">
@@ -311,6 +303,7 @@
 
   <!-- ============ QUIZ ============ -->
   <section id="panel-quiz" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('quiz')">🎥 شاهد الشرح</button>
     <div class="card" id="quizCard">
       <div class="quiz-meta">
         <span id="qCounter">Question 1 of 15</span>
@@ -330,6 +323,7 @@
 
   <!-- ============ SUBNETTING PRACTICE ============ -->
   <section id="panel-practice" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('practice')">🎥 شاهد الشرح</button>
     <div class="card">
       <div class="quiz-meta"><span id="prCounter">Question 1</span><span id="prScore">Score: 0 / 0</span></div>
       <div class="q-text" style="text-align:center">Find the details of this network:<br><strong class="mono" id="prNetwork" style="font-size:1.25rem"></strong></div>
@@ -349,6 +343,7 @@
 
   <!-- ============ BINARY TRAINER ============ -->
   <section id="panel-binary" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('binary')">🎥 شاهد الشرح</button>
     <div class="card">
       <div class="quiz-meta"><span>Binary &amp; decimal conversion</span><span id="binScore">Score: 0 / 0</span></div>
       <div class="sub-q" id="binPrompt"></div>
@@ -363,6 +358,7 @@
 
   <!-- ============ VLSM CALCULATOR ============ -->
   <section id="panel-vlsm" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('vlsm')">🎥 شاهد الشرح</button>
     <div class="card">
       <label for="vlsmBase">Base network (IP/CIDR)</label>
       <input id="vlsmBase" type="text" inputmode="decimal" placeholder="192.168.1.0/24" value="192.168.1.0/24">
@@ -382,6 +378,7 @@
 
   <!-- ============ WILDCARD MASK ============ -->
   <section id="panel-wildcard" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('wildcard')">🎥 شاهد الشرح</button>
     <div class="card">
       <label for="wcIp">IP address</label>
       <input id="wcIp" type="text" inputmode="decimal" placeholder="192.168.1.10" value="192.168.1.10">
@@ -402,6 +399,7 @@
 
   <!-- ============ FLASHCARDS ============ -->
   <section id="panel-flash" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('flash')">🎥 شاهد الشرح</button>
     <div class="card">
       <div class="quiz-meta"><span id="fcCounter">Card 1 of 14</span><span>Click the card to flip it</span></div>
       <div class="flash-wrap"><div class="flash-inner" id="fcInner" onclick="flipCard()">
@@ -419,6 +417,7 @@
 
   <!-- ============ IPV6 CALCULATOR ============ -->
   <section id="panel-ipv6" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('ipv6')">🎥 شاهد الشرح</button>
     <div class="card">
       <label for="v6addr">IPv6 address</label>
       <input id="v6addr" type="text" inputmode="text" placeholder="2001:db8:abcd:12::1" value="2001:db8:abcd:12::1">
@@ -443,6 +442,7 @@
 
   <!-- ============ CIDR AGGREGATION (SUPERNET) ============ -->
   <section id="panel-supernet" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('supernet')">🎥 شاهد الشرح</button>
     <div class="card">
       <label for="superInput">Networks (one per line or comma-separated, CIDR notation)</label>
       <textarea id="superInput" rows="4" placeholder="192.168.0.0/25&#10;192.168.0.128/25">192.168.0.0/25
@@ -468,6 +468,7 @@
 
   <!-- ============ TIMED CCNA EXAM ============ -->
   <section id="panel-exam" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('exam')">🎥 شاهد الشرح</button>
     <div class="card" id="examIntro">
       <div class="q-text">Timed CCNA exam: 20 random questions from a pool of 30, 30 minutes on the clock. Answer one question at a time — you cannot go back.</div>
       <div class="quiz-meta"><span id="exBest">Best score: not attempted yet</span></div>
@@ -492,6 +493,7 @@
 
   <!-- ============ REFERENCE TABLES ============ -->
   <section id="panel-ref" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('ref')">🎥 شاهد الشرح</button>
     <div class="card">
       <h3 class="ref-h">Common ports and protocols</h3>
       <div class="vlsm-wrap"><table class="ref-table">
@@ -560,6 +562,7 @@
 
   <!-- ============ SUBNETTING CHEAT SHEET ============ -->
   <section id="panel-cheat" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('cheat')">🎥 شاهد الشرح</button>
     <div class="card">
       <h3 class="ref-h">Subnetting cheat sheet</h3>
       <div class="vlsm-wrap"><table class="ref-table">
@@ -583,6 +586,7 @@
 
   <!-- ============ MY PROGRESS ============ -->
   <section id="panel-progress" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('progress')">🎥 شاهد الشرح</button>
     <div class="card">
       <div class="q-text">Your practice scores are saved in this browser (localStorage).</div>
       <div class="stat-grid">
@@ -597,6 +601,288 @@
     </div>
   </section>
   </section>
+  <!-- ============ BATCH 1: TROUBLESHOOTING SIMULATOR ============ -->
+  <section id="panel-sim" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('sim')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Troubleshooting Simulator — محاكي الأعطال</span><span id="simScore">Score: 0 / 0</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7">اختر حالة عطل، استخدم الطرفية لتشخيص المشكلة، ثم اختر التشخيص الصحيح والحل الصحيح. كل إجابة صحيحة = 10 نقاط.</div>
+      <div id="simCases" style="margin-top:12px"></div>
+    </div>
+    <div class="card" id="simCaseCard" style="display:none">
+      <h3 id="simTitle"></h3>
+      <div class="ar" style="line-height:1.7;color:var(--muted);font-size:.92rem" id="simTopo"></div>
+      <div class="ar" style="line-height:1.7;font-size:.92rem;margin-top:8px"><b>الأعراض:</b> <span id="simSymptoms"></span></div>
+      <div style="margin-top:14px">
+        <div class="term" id="simTerm">NetTools terminal — اكتب أمرًا أو اضغط على أحد الأوامر السريعة بالأسفل.
+Type "help" لعرض الأوامر المتاحة.</div>
+        <div style="display:flex;gap:8px;margin-top:8px"><input id="simInput" type="text" placeholder="ping 192.168.1.1" style="flex:1"><button class="btn" style="width:auto;margin-top:0;padding:11px 18px" type="button" onclick="simRun()">تشغيل</button></div>
+        <div id="simQuick" style="margin-top:10px"></div>
+      </div>
+      <div id="simDiagWrap" style="margin-top:14px">
+        <div class="ar"><b>ما التشخيص الصحيح؟</b></div>
+        <div id="simDiag"></div>
+      </div>
+      <div id="simFixWrap" style="margin-top:14px;display:none">
+        <div class="ar"><b>ما الحل الصحيح؟</b></div>
+        <div id="simFix"></div>
+      </div>
+      <div class="explain" id="simExplain" style="display:none"></div>
+      <button class="btn secondary" id="simNext" style="display:none" onclick="simNextCase()">الحالة التالية</button>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 1: COMPANY NETWORK DESIGNER ============ -->
+  <section id="panel-design" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('design')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Company Network Designer — مصمم شبكة شركة</span><span>VLSM</span></div>
+      <label for="desBase">Base network (e.g. 192.168.0.0/22)</label>
+      <input id="desBase" type="text" value="192.168.0.0/22">
+      <label>Departments — الأقسام وعدد الأجهزة</label>
+      <div id="desDepts"></div>
+      <button class="btn secondary" type="button" onclick="desAddDept()">+ Add department</button>
+      <div style="margin-top:12px"><b>Presets — قوالب جاهزة:</b>
+        <button class="chip" type="button" onclick="desPreset('office')">مكتب صغير</button>
+        <button class="chip" type="button" onclick="desPreset('school')">مدرسة</button>
+        <button class="chip" type="button" onclick="desPreset('company')">شركة</button>
+      </div>
+      <button class="btn" type="button" onclick="desGenerate()">Generate network plan</button>
+      <div class="error" id="desError"></div>
+    </div>
+    <div class="card" id="desResults" style="display:none">
+      <div id="designPrint">
+        <h3>Network Plan — خطة الشبكة</h3>
+        <div id="desSummary" class="answer-key"></div>
+        <div style="overflow-x:auto"><table class="vlsm-table" style="width:100%"><thead><tr><th>Department</th><th>VLAN</th><th>Network</th><th>Mask</th><th>Gateway</th><th>DNS</th><th>Usable hosts</th></tr></thead><tbody id="desBody"></tbody></table></div>
+        <div class="answer-key" id="desNotes"></div>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn secondary" style="flex:1" type="button" onclick="window.print()">🖨️ Print plan</button>
+        <button class="btn secondary" style="flex:1" type="button" onclick="desCopy()">📋 Copy plan</button>
+      </div>
+      <div class="feedback" id="desCopyMsg"></div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 1: CCNA QUESTION BANK ============ -->
+  <section id="panel-bank" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('bank')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>CCNA Question Bank — بنك أسئلة CCNA</span><span id="bankCount"></span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7">أكثر من 100 سؤال بمستوى CCNA 200-301 مع شرح كل إجابة بالعربي. اختر موضوعًا أو اختبر نفسك في كل المواضيع.</div>
+      <div id="bankTopics" style="margin-top:12px"></div>
+      <button class="btn" type="button" onclick="bankStart()">Start quiz (10 questions)</button>
+      <div id="bankStats" style="margin-top:14px"></div>
+    </div>
+    <div class="card" id="bankQuizCard" style="display:none">
+      <div class="quiz-meta"><span id="bankCounter"></span><span id="bankScore"></span></div>
+      <div class="progress"><div id="bankProgress"></div></div>
+      <div class="q-text" id="bankQ"></div>
+      <div id="bankOpts"></div>
+      <div class="explain" id="bankExplain"></div>
+      <button class="btn" id="bankNext" style="display:none" onclick="bankNext()">Next question</button>
+    </div>
+    <div class="card" id="bankReview" style="display:none"></div>
+  </section>
+
+  <!-- ============ BATCH 1: INTERVIEW QUESTIONS BANK ============ -->
+  <section id="panel-interview" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('interview')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Interview Questions — أسئلة المقابلات</span><span id="intCount"></span></div>
+      <input id="intSearch" type="text" placeholder="Search questions... / ابحث عن سؤال" oninput="renderInterview()">
+      <div id="intList" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3>💰 Approximate salary ranges — رواتب تقريبية</h3>
+      <div class="ar" style="color:var(--muted);font-size:.85rem">الأرقام تقريبية وتتغير حسب الشركة والخبرة والمدينة — للاسترشاد فقط.</div>
+      <div id="intSalary" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 1: DAILY SUBNETTING CHALLENGE ============ -->
+  <section id="panel-daily" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('daily')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Daily Subnetting Challenge — التحدي اليومي</span><span id="dailyDate"></span></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" id="dailyStreak">0 🔥</div><div class="lbl">Day streak</div></div>
+        <div class="stat"><div class="num" id="dailyXp">0 XP</div><div class="lbl">Experience points</div></div>
+        <div class="stat"><div class="num" id="dailyLevel">مبتدئ</div><div class="lbl">Level</div></div>
+      </div>
+      <div class="xp-bar"><div id="dailyXpBar" style="width:0%"></div></div>
+      <div class="q-text" id="dailyQ" style="text-align:center"></div>
+      <div class="mono big-q" id="dailyNet"></div>
+      <input id="dailyAns" type="text" placeholder="Your answer">
+      <button class="btn" id="dailyCheck" onclick="dailyCheck()">Check answer</button>
+      <div class="feedback" id="dailyFeedback"></div>
+      <div class="explain" id="dailyExplain" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 1: VIDEO LESSONS INDEX ============ -->
+  <section id="panel-lessons" class="panel">
+    <div class="card">
+      <div class="quiz-meta"><span>Video Lessons — دروس الفيديو</span><span>قناة شبكات مع عمرو</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7">كل أداة في التطبيق لها شرح فيديو قادم على قناة «شبكات مع عمرو». اضغط على أي زر لمشاهدة حالة الفيديو.</div>
+      <div id="lessonsList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 1: LESSON MODAL ============ -->
+  <div class="modal-overlay" id="lessonOverlay" onclick="if(event.target===this)closeLesson()">
+    <div class="modal">
+      <h3>🎥 <span id="lessonTitle"></span></h3>
+      <p id="lessonText"></p>
+      <button class="btn" type="button" onclick="closeLesson()">حسنًا</button>
+    </div>
+  </div>
+
+
+  <!-- ============ BATCH 2: INTERACTIVE NETWORK LAB ============ -->
+  <section id="panel-lab" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('lab')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Interactive Network Lab — المعمل التفاعلي</span><span>Mini Packet Tracer</span></div>
+      <div class="ar lab-hint">أضف أجهزة، اسحبها في مكانها، فعّل «وضع التوصيل» واضغط على جهازين لتوصيلهما بكابل، ثم اضغط على أي جهاز لضبط عنوان الـ IP الخاص به، وجرّب الـ ping بين الأجهزة.</div>
+      <div class="lab-toolbar">
+        <button class="btn" type="button" onclick="labAdd('router')">🖧 + Router</button>
+        <button class="btn" type="button" onclick="labAdd('switch')">🔀 + Switch</button>
+        <button class="btn" type="button" onclick="labAdd('pc')">💻 + PC</button>
+        <button class="btn secondary" type="button" id="labConnectBtn" onclick="labToggleConnect()">🔗 وضع التوصيل: متوقف</button>
+        <button class="btn secondary" type="button" onclick="labClear()">🗑 مسح المعمل</button>
+      </div>
+      <div class="lab-canvas" id="labCanvas">
+        <svg id="labSvg"></svg>
+        <div id="labDevices"></div>
+      </div>
+      <div id="labConfig" style="display:none">
+        <label id="labCfgTitle">إعدادات الجهاز</label>
+        <div id="labCfgBody"></div>
+        <div class="error" id="labCfgError"></div>
+        <div class="row">
+          <div><button class="btn" type="button" onclick="labSaveConfig()">💾 حفظ الإعدادات</button></div>
+          <div><button class="btn secondary" type="button" onclick="labDeleteDevice()">🗑 حذف الجهاز</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>📡 اختبار الاتصال — Ping</h3>
+        <div class="row">
+          <div><label>من — From</label><select id="labPingFrom"></select></div>
+          <div><label>إلى — To</label><select id="labPingTo"></select></div>
+        </div>
+        <button class="btn" type="button" onclick="labDoPing()">▶ تشغيل Ping</button>
+      </div>
+      <div class="term" id="labLog" style="margin-top:12px">جاهز — أضف أجهزة ووصّل بينها ثم جرّب الـ ping.
+Ready — add devices, connect them, then test with ping.</div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 2: CISCO CLI TRAINER ============ -->
+  <section id="panel-cli" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('cli')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Cisco CLI Trainer — مدرب أوامر سيسكو</span><span>IOS simulation</span></div>
+      <div class="ar lab-hint">اكتب أوامر IOS الحقيقية كما تكتبها على جهاز سيسكو — الأوامر بالإنجليزي والشرح بالعربي. جرّب <span class="mono">؟</span> أو <span class="mono">help</span> في أي وضع لعرض الأوامر المتاحة، وجرّب <span class="mono">show ip interface brief</span>.</div>
+      <label>الدرس الموجَّه — Guided lesson</label>
+      <select id="cliLesson" onchange="cliStartLesson()">
+        <option value="">تدريب حر — Free practice</option>
+      </select>
+      <div id="cliStep" class="ar" style="margin-top:10px;font-size:.9rem;color:var(--accent)"></div>
+      <div class="term" id="cliOut" style="margin-top:12px"></div>
+      <div class="term-line">
+        <span class="prompt" id="cliPrompt">Router&gt;</span>
+        <input id="cliIn" type="text" placeholder="Type a command... (Enter to send)" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row">
+        <div><button class="btn" type="button" onclick="cliSend()">⏎ إرسال الأمر</button></div>
+        <div><button class="btn secondary" type="button" onclick="cliReset()">🔄 إعادة ضبط الجهاز</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 2: MOCK INTERVIEW SIMULATOR ============ -->
+  <section id="panel-mock" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('mock')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Mock Interview — محاكي المقابلات</span><span id="mockBest"></span></div>
+      <div id="mockSetup">
+        <div class="ar lab-hint">مقابلة وهمية بمؤقت: أسئلة عشوائية من مواضيع الدعم الفني والشبكات، تجاوب كتابةً، وفي النهاية تقرير بدرجتك والإجابات النموذجية والمواضيع التي تحتاج مراجعة.</div>
+        <div class="row">
+          <div>
+            <label>عدد الأسئلة</label>
+            <select id="mockCount"><option value="5">5 أسئلة</option><option value="10" selected>10 أسئلة</option></select>
+          </div>
+          <div>
+            <label>الوقت لكل سؤال</label>
+            <select id="mockSecs"><option value="60" selected>60 ثانية</option><option value="90">90 ثانية</option></select>
+          </div>
+        </div>
+        <button class="btn" type="button" onclick="mockStart()">▶ ابدأ المقابلة</button>
+      </div>
+      <div id="mockRun" style="display:none">
+        <div class="mock-meta"><span id="mockCounter"></span><span id="mockTimerText"></span><span id="mockTopic"></span></div>
+        <div class="timer-wrap"><div class="timer-bar" id="mockTimerBar" style="width:100%"></div></div>
+        <div class="q-text" id="mockQ"></div>
+        <div class="ar" id="mockQAr" style="color:var(--muted);margin-bottom:12px"></div>
+        <textarea id="mockAns" placeholder="اكتب إجابتك هنا... / Type your answer here..."></textarea>
+        <button class="btn" type="button" onclick="mockNext()">إرسال الإجابة والتالي ⏭</button>
+        <button class="btn secondary" type="button" onclick="mockQuit()">إنهاء المقابلة</button>
+      </div>
+      <div id="mockReport" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 2: SALARY CALCULATOR ============ -->
+  <section id="panel-salary" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('salary')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Salary Calculator — حاسبة الرواتب</span><span>تقدير تقريبي ⚠</span></div>
+      <div class="ar lab-hint">اختر الدولة وسنوات الخبرة والشهادات، وستحصل على تقدير تقريبي للراتب الشهري لوظائف الدعم الفني والشبكات. الأرقام تقديرات سوق تقريبية وليست عرض عمل أو ضمانًا.</div>
+      <div class="row">
+        <div>
+          <label>الدولة — Country</label>
+          <select id="salCountry">
+            <option value="eg">🇪🇬 مصر — Egypt</option>
+            <option value="sa">🇸🇦 السعودية — Saudi Arabia</option>
+            <option value="kw">🇰🇼 الكويت — Kuwait</option>
+            <option value="bh">🇧🇭 البحرين — Bahrain</option>
+            <option value="qa">🇶🇦 قطر — Qatar</option>
+          </select>
+        </div>
+        <div>
+          <label>سنوات الخبرة — Experience</label>
+          <select id="salExp">
+            <option value="0">0 – 1 سنة</option>
+            <option value="1">1 – 3 سنوات</option>
+            <option value="2">3 – 5 سنوات</option>
+            <option value="3">+5 سنوات</option>
+          </select>
+        </div>
+      </div>
+      <label>الشهادات — Certifications</label>
+      <select id="salCert">
+        <option value="none">بدون شهادات</option>
+        <option value="aplus">CompTIA A+</option>
+        <option value="netplus">CompTIA Network+</option>
+        <option value="ccna">Cisco CCNA</option>
+        <option value="ccnp">Cisco CCNP</option>
+      </select>
+      <button class="btn" type="button" onclick="salCalc()">💰 احسب الراتب التقديري</button>
+      <div id="salResult"></div>
+      <div class="sal-note ar">⚠ هذا تقدير تقريبي مبني على بيانات سوق العمل المعلنة، ويتغير حسب الشركة والمدينة ومهاراتك الفعلية ومستوى الإنجليزية. استخدمه كدليل للتفاوض وليس كرقم نهائي.</div>
+      <h3 style="margin-top:16px">🚀 ما الذي يرفع راتبك؟</h3>
+      <ul class="sal-tips ar">
+        <li>شهادة <b>CCNA</b> ترفع الراتب المتوقع بشكل واضح في مصر والخليج.</li>
+        <li>إنجليزية قوية + خبرة عملية (حتى لو مشاريع وتدريب) تفرق في المقابلة.</li>
+        <li>مهارات إضافية مطلوبة: Active Directory، Office 365، أساسيات Cloud وLinux.</li>
+        <li>سجّل إنجازاتك وأرقامك (مثلاً: «حللت 30 تذكرة دعم أسبوعيًا») في السيرة الذاتية.</li>
+      </ul>
+    </div>
+  </section>
+
+
 </main>
 
 <footer>
@@ -1068,6 +1354,859 @@ var QUESTIONS = [
 
 ];
 
+/* ================= BATCH 2: Interactive network lab ================= */
+var LAB_KEY = 'nettools-lab-v1';
+var LAB_ICONS = { router: '🖧', switch: '🔀', pc: '💻' };
+var LAB_NAMES = { router: 'R', switch: 'SW', pc: 'PC' };
+var labDevices = [];
+var labLinks = [];
+var labSel = null;
+var labConnectMode = false;
+var labPending = null;
+
+function labDeviceNets(dev) {
+  var nets = [];
+  if (dev.type === 'router') {
+    (dev.ifaces || []).forEach(function (f) {
+      var ip = ipToInt(f.ip);
+      if (ip !== null) nets.push({ ip: ip, prefix: f.prefix, net: (ip & maskFromPrefix(f.prefix)) >>> 0 });
+    });
+  } else if (dev.ip) {
+    var ip = ipToInt(dev.ip);
+    if (ip !== null) nets.push({ ip: ip, prefix: dev.prefix, net: (ip & maskFromPrefix(dev.prefix)) >>> 0 });
+  }
+  return nets;
+}
+function labShareNet(aNets, bNets) {
+  for (var i = 0; i < aNets.length; i++) {
+    for (var j = 0; j < bNets.length; j++) {
+      var p = Math.min(aNets[i].prefix, bNets[j].prefix);
+      if (((aNets[i].ip & maskFromPrefix(p)) >>> 0) === ((bNets[j].ip & maskFromPrefix(p)) >>> 0)) return true;
+    }
+  }
+  return false;
+}
+function labFindPath(devices, links, fromId, toId) {
+  var adj = {};
+  links.forEach(function (l) {
+    (adj[l.a] = adj[l.a] || []).push(l.b);
+    (adj[l.b] = adj[l.b] || []).push(l.a);
+  });
+  var byId = {};
+  devices.forEach(function (d) { byId[d.id] = d; });
+  var prev = {}, seen = {}, q = [fromId];
+  seen[fromId] = true;
+  while (q.length) {
+    var cur = q.shift();
+    if (cur === toId) break;
+    (adj[cur] || []).forEach(function (n) {
+      if (seen[n]) return;
+      // PCs are endpoints only — they cannot forward traffic
+      if (n !== toId && byId[n] && byId[n].type === 'pc') return;
+      seen[n] = true; prev[n] = cur; q.push(n);
+    });
+  }
+  if (!seen[toId]) return null;
+  var path = [toId], c = toId;
+  while (c !== fromId) { c = prev[c]; path.unshift(c); }
+  return path;
+}
+/* Pure ping logic — returns {ok, lines:[{t:'ok'|'bad'|'info', s}]} */
+function labPing(devices, links, srcId, dstId) {
+  var byId = {};
+  devices.forEach(function (d) { byId[d.id] = d; });
+  var src = byId[srcId], dst = byId[dstId];
+  if (!src || !dst) return { ok: false, lines: [{ t: 'bad', s: 'Choose two devices first — اختر جهازين أولًا.' }] };
+  var srcNets = labDeviceNets(src), dstNets = labDeviceNets(dst);
+  if (!srcNets.length) return { ok: false, lines: [{ t: 'bad', s: src.name + ' has no IP address configured — عيّن عنوان IP للجهاز المصدر أولًا.' }] };
+  if (!dstNets.length) return { ok: false, lines: [{ t: 'bad', s: dst.name + ' has no IP address configured — عيّن عنوان IP للجهاز الهدف أولًا.' }] };
+  var dstIp = intToIp(dstNets[0].ip);
+  var path = labFindPath(devices, links, srcId, dstId);
+  if (!path) return { ok: false, lines: [
+    { t: 'bad', s: 'Request timed out.' }, { t: 'bad', s: 'Request timed out.' },
+    { t: 'info', s: 'لا يوجد مسار بين الجهازين — تأكد من توصيل الكابلات بينهما.' }] };
+  // every consecutive pair on the path must share a subnet
+  for (var i = 0; i < path.length - 1; i++) {
+    var A = byId[path[i]], B = byId[path[i + 1]];
+    if (!labShareNet(labDeviceNets(A), labDeviceNets(B))) {
+      return { ok: false, lines: [
+        { t: 'bad', s: 'Request timed out.' },
+        { t: 'info', s: 'الرابط بين ' + A.name + ' و ' + B.name + ' في شبكتين مختلفتين بدون راوتر بينهما — راجع عناوين الـ IP.' }] };
+    }
+  }
+  var sameNet = labShareNet(srcNets, dstNets);
+  var ttl = 64, via = '';
+  if (!sameNet) {
+    var routers = path.map(function (id) { return byId[id]; }).filter(function (d) { return d.type === 'router'; });
+    var gwRouter = null, retRouter = null;
+    if (src.type === 'router') {
+      gwRouter = src; // a router routes directly, it needs no gateway
+    } else {
+      if (!src.gw) return { ok: false, lines: [
+        { t: 'bad', s: 'Destination host unreachable.' },
+        { t: 'info', s: src.name + ' ليس لديه Default Gateway — عيّن البوابة الافتراضية في إعدادات الجهاز.' }] };
+      var gwIp = ipToInt(src.gw);
+      routers.forEach(function (r) {
+        (r.ifaces || []).forEach(function (f) {
+          if (ipToInt(f.ip) === gwIp && labShareNet([{ ip: ipToInt(f.ip), prefix: f.prefix }], srcNets)) gwRouter = r;
+        });
+      });
+      if (!gwRouter) return { ok: false, lines: [
+        { t: 'bad', s: 'Destination host unreachable.' },
+        { t: 'info', s: 'البوابة ' + src.gw + ' غير موجودة على هذه الشبكة أو ليست راوتر — تأكد من عنوان البوابة.' }] };
+    }
+    if (dst.type === 'router') {
+      retRouter = dst; // reply returns directly to the router
+    } else {
+      if (!dst.gw) return { ok: false, lines: [
+        { t: 'bad', s: 'Request timed out.' },
+        { t: 'info', s: dst.name + ' ليس لديه Default Gateway — الرد لا يستطيع العودة إلى المصدر.' }] };
+      var dstGwIp = ipToInt(dst.gw);
+      routers.forEach(function (r) {
+        (r.ifaces || []).forEach(function (f) {
+          if (ipToInt(f.ip) === dstGwIp && labShareNet([{ ip: ipToInt(f.ip), prefix: f.prefix }], dstNets)) retRouter = r;
+        });
+      });
+      if (!retRouter) return { ok: false, lines: [
+        { t: 'bad', s: 'Request timed out.' },
+        { t: 'info', s: 'بوابة الهدف ' + dst.gw + ' غير صحيحة — الرد لا يستطيع العودة.' }] };
+    }
+    ttl = 63;
+    via = ' (via router ' + gwRouter.name + ')';
+  }
+  var lines = [{ t: 'info', s: 'Pinging ' + dstIp + ' with 32 bytes of data:' + via }];
+  for (var k = 0; k < 4; k++) lines.push({ t: 'ok', s: 'Reply from ' + dstIp + ': bytes=32 time<1ms TTL=' + ttl });
+  lines.push({ t: 'info', s: 'Ping statistics: Sent = 4, Received = 4, Lost = 0 (0% loss).' });
+  return { ok: true, lines: lines };
+}
+
+/* ---- Lab DOM ---- */
+function labSave() { try { localStorage.setItem(LAB_KEY, JSON.stringify({ devices: labDevices, links: labLinks })); } catch (e) {} }
+function labLoad() {
+  try {
+    var s = JSON.parse(localStorage.getItem(LAB_KEY) || 'null');
+    if (s && s.devices && s.devices.length) { labDevices = s.devices; labLinks = s.links || []; return; }
+  } catch (e) {}
+  // starter topology: R1 - SW1 - PC1, PC2
+  labDevices = [
+    { id: 'd1', type: 'router', name: 'R1', x: 290, y: 30, ifaces: [{ linkId: 'l1', ip: '192.168.1.1', prefix: 24 }] },
+    { id: 'd2', type: 'switch', name: 'SW1', x: 290, y: 150, ip: '192.168.1.2', prefix: 24, gw: '192.168.1.1' },
+    { id: 'd3', type: 'pc', name: 'PC1', x: 90, y: 240, ip: '192.168.1.10', prefix: 24, gw: '192.168.1.1' },
+    { id: 'd4', type: 'pc', name: 'PC2', x: 490, y: 240, ip: '192.168.1.11', prefix: 24, gw: '192.168.1.1' }
+  ];
+  labLinks = [{ id: 'l1', a: 'd1', b: 'd2' }, { id: 'l2', a: 'd2', b: 'd3' }, { id: 'l3', a: 'd2', b: 'd4' }];
+  labSave();
+}
+function labById(id) { for (var i = 0; i < labDevices.length; i++) if (labDevices[i].id === id) return labDevices[i]; return null; }
+function labAdd(type) {
+  var n = 1, name;
+  do { name = LAB_NAMES[type] + n; n++; } while (labDevices.some(function (d) { return d.name === name; }));
+  var dev = { id: 'd' + Date.now() + Math.floor(Math.random() * 1000), type: type, name: name, x: 40 + (labDevices.length % 5) * 110, y: 30 + Math.floor(labDevices.length / 5) * 110 };
+  if (type === 'router') dev.ifaces = [];
+  else { dev.ip = ''; dev.prefix = 24; dev.gw = ''; }
+  labDevices.push(dev);
+  labSave(); labRender(); labSelect(dev.id);
+  labLog([{ t: 'info', s: 'Added ' + name + ' (' + type + ') — اضغط عليه لضبط الـ IP.' }]);
+}
+function labToggleConnect() {
+  labConnectMode = !labConnectMode; labPending = null;
+  var b = document.getElementById('labConnectBtn');
+  b.textContent = labConnectMode ? '🔗 وضع التوصيل: يعمل — اضغط على جهازين' : '🔗 وضع التوصيل: متوقف';
+  b.classList.toggle('on', labConnectMode);
+  labRender();
+}
+function labAddLink(a, b) {
+  if (a === b) return false;
+  if (labLinks.some(function (l) { return (l.a === a && l.b === b) || (l.a === b && l.b === a); })) return false;
+  var link = { id: 'l' + Date.now() + Math.floor(Math.random() * 1000), a: a, b: b };
+  labLinks.push(link);
+  [a, b].forEach(function (id) {
+    var d = labById(id);
+    if (d && d.type === 'router') d.ifaces.push({ linkId: link.id, ip: '', prefix: 24 });
+  });
+  labSave(); return true;
+}
+function labDeleteDevice() {
+  if (!labSel) return;
+  var id = labSel;
+  labLinks = labLinks.filter(function (l) {
+    if (l.a === id || l.b === id) {
+      labDevices.forEach(function (d) { if (d.type === 'router') d.ifaces = (d.ifaces || []).filter(function (f) { return f.linkId !== l.id; }); });
+      return false;
+    }
+    return true;
+  });
+  labDevices = labDevices.filter(function (d) { return d.id !== id; });
+  labSel = null; labSave(); labRender();
+}
+function labClear() {
+  if (!confirm('مسح كل أجهزة المعمل؟ / Clear the whole lab?')) return;
+  labDevices = []; labLinks = []; labSel = null;
+  try { localStorage.removeItem(LAB_KEY); } catch (e) {}
+  labRender();
+}
+function labSelect(id) {
+  labSel = id;
+  var d = labById(id);
+  var box = document.getElementById('labConfig');
+  if (!d) { box.style.display = 'none'; labRender(); return; }
+  box.style.display = 'block';
+  document.getElementById('labCfgTitle').textContent = 'إعدادات ' + d.name + ' (' + d.type + ')';
+  document.getElementById('labCfgError').style.display = 'none';
+  var h = '<label>الاسم — Name</label><input id="labCfgName" type="text" value="' + d.name + '">';
+  if (d.type === 'router') {
+    if (!(d.ifaces || []).length) h += '<div class="ar lab-hint">وصّل الراوتر بجهاز آخر أولًا لإضافة واجهة (Interface) له.</div>';
+    (d.ifaces || []).forEach(function (f, i) {
+      var link = labLinks.find(function (l) { return l.id === f.linkId; });
+      var otherId = link ? (link.a === d.id ? link.b : link.a) : null;
+      var otherDev = otherId ? labById(otherId) : null;
+      var oname = otherDev ? otherDev.name : '?';
+      h += '<label>واجهة نحو ' + oname + ' — Interface IP</label><div class="row"><div><input id="labCfgIfIp' + i + '" type="text" value="' + (f.ip || '') + '" placeholder="192.168.1.1"></div><div style="flex:0 0 90px"><select id="labCfgIfPfx' + i + '">' + labPrefixOptions(f.prefix) + '</select></div></div>';
+    });
+  } else {
+    h += '<label>عنوان IP — IP address</label><input id="labCfgIp" type="text" value="' + (d.ip || '') + '" placeholder="192.168.1.10">';
+    h += '<div class="row"><div><label>قناع الشبكة — Prefix</label><select id="labCfgPfx">' + labPrefixOptions(d.prefix) + '</select></div>';
+    h += '<div><label>البوابة الافتراضية — Gateway</label><input id="labCfgGw" type="text" value="' + (d.gw || '') + '" placeholder="192.168.1.1"></div></div>';
+  }
+  document.getElementById('labCfgBody').innerHTML = h;
+  labRender();
+}
+function labPrefixOptions(sel) {
+  var h = '';
+  for (var p = 30; p >= 8; p--) h += '<option value="' + p + '"' + (p === sel ? ' selected' : '') + '>/' + p + '</option>';
+  return h;
+}
+function labSaveConfig() {
+  var d = labById(labSel);
+  if (!d) return;
+  var err = document.getElementById('labCfgError');
+  function fail(msg) { err.textContent = msg; err.style.display = 'block'; return false; }
+  var name = (document.getElementById('labCfgName').value || '').trim() || d.name;
+  // duplicate IP check across all devices (excluding this one)
+  var used = {};
+  labDevices.forEach(function (o) {
+    if (o.id === d.id) return;
+    labDeviceNets(o).forEach(function (n) { used[intToIp(n.ip)] = o.name; });
+  });
+  if (d.type === 'router') {
+    var newIfaces = [];
+    for (var i = 0; i < (d.ifaces || []).length; i++) {
+      var ip = (document.getElementById('labCfgIfIp' + i).value || '').trim();
+      var pfx = parseInt(document.getElementById('labCfgIfPfx' + i).value, 10);
+      if (ip) {
+        if (ipToInt(ip) === null) return fail('عنوان IP غير صحيح: ' + ip);
+        if (used[ip]) return fail('عنوان IP مكرر: ' + ip + ' مستخدم بالفعل على ' + used[ip] + ' — Duplicate IP!');
+        used[ip] = name;
+      }
+      newIfaces.push({ linkId: d.ifaces[i].linkId, ip: ip, prefix: pfx });
+    }
+    d.ifaces = newIfaces;
+  } else {
+    var ip2 = (document.getElementById('labCfgIp').value || '').trim();
+    var gw = (document.getElementById('labCfgGw').value || '').trim();
+    if (ip2) {
+      if (ipToInt(ip2) === null) return fail('عنوان IP غير صحيح: ' + ip2);
+      if (used[ip2]) return fail('عنوان IP مكرر: ' + ip2 + ' مستخدم بالفعل على ' + used[ip2] + ' — Duplicate IP!');
+    }
+    if (gw && ipToInt(gw) === null) return fail('عنوان البوابة غير صحيح: ' + gw);
+    d.ip = ip2; d.prefix = parseInt(document.getElementById('labCfgPfx').value, 10); d.gw = gw;
+  }
+  d.name = name;
+  err.style.display = 'none';
+  labSave(); labRender();
+  labLog([{ t: 'ok', s: 'Saved settings for ' + name + ' — تم حفظ إعدادات ' + name }]);
+}
+function labRender() {
+  var svg = document.getElementById('labSvg');
+  var wrap = document.getElementById('labDevices');
+  if (!svg || !wrap) return;
+  var html = '';
+  labLinks.forEach(function (l) {
+    var A = labById(l.a), B = labById(l.b);
+    if (!A || !B) return;
+    html += '<line x1="' + (A.x + 44) + '" y1="' + (A.y + 26) + '" x2="' + (B.x + 44) + '" y2="' + (B.y + 26) + '" stroke="#38bdf8" stroke-width="2"/>';
+  });
+  svg.innerHTML = html;
+  var devs = '';
+  labDevices.forEach(function (d) {
+    var nets = labDeviceNets(d);
+    var ipTxt = nets.length ? nets.map(function (n) { return intToIp(n.ip) + '/' + n.prefix; }).join('<br>') : '— no IP —';
+    devs += '<div class="lab-dev' + (labSel === d.id ? ' sel' : '') + (labPending === d.id ? ' sel' : '') + (labLinks.some(function (l) { return l.a === d.id || l.b === d.id; }) ? ' linked' : '') + '" data-id="' + d.id + '" style="left:' + d.x + 'px;top:' + d.y + 'px"><div class="ic">' + LAB_ICONS[d.type] + '</div><div class="nm">' + d.name + '</div><div class="ip">' + ipTxt + '</div></div>';
+  });
+  wrap.innerHTML = devs;
+  // ping selects
+  var from = document.getElementById('labPingFrom'), to = document.getElementById('labPingTo');
+  [from, to].forEach(function (sel) {
+    if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = labDevices.map(function (d) { return '<option value="' + d.id + '">' + d.name + ' (' + d.type + ')</option>'; }).join('');
+    if (cur) sel.value = cur;
+  });
+  if (from && to && labDevices.length > 1 && from.value === to.value) to.value = labDevices[1].id;
+}
+function labLog(lines) {
+  var log = document.getElementById('labLog');
+  if (!log) return;
+  var h = '';
+  lines.forEach(function (l) { h += '<span class="' + (l.t === 'ok' ? 't-ok' : l.t === 'bad' ? 't-bad' : l.t === 'warn' ? 't-warn' : 't-dim') + '">' + l.s.replace(/</g, '&lt;') + '</span>\n'; });
+  log.innerHTML = h;
+  log.scrollTop = log.scrollHeight;
+}
+function labDoPing() {
+  var a = document.getElementById('labPingFrom').value, b = document.getElementById('labPingTo').value;
+  var r = labPing(labDevices, labLinks, a, b);
+  labLog(r.lines);
+}
+function labBindDrag() {
+  var canvas = document.getElementById('labCanvas');
+  if (!canvas) return;
+  var drag = null, moved = false;
+  canvas.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest('.lab-dev');
+    if (!el) return;
+    var d = labById(el.getAttribute('data-id'));
+    if (!d) return;
+    drag = { d: d, sx: e.clientX, sy: e.clientY, ox: d.x, oy: d.y };
+    moved = false;
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+    if (moved) {
+      drag.d.x = Math.max(0, Math.min(620, drag.ox + dx));
+      drag.d.y = Math.max(0, Math.min(270, drag.oy + dy));
+      labRender();
+    }
+  });
+  document.addEventListener('pointerup', function (e) {
+    if (!drag) return;
+    var d = drag.d;
+    drag = null;
+    if (!moved) {
+      if (labConnectMode) {
+        if (labPending === null) { labPending = d.id; labRender(); }
+        else if (labPending === d.id) { labPending = null; labRender(); }
+        else {
+          var ok = labAddLink(labPending, d.id);
+          labLog([{ t: ok ? 'ok' : 'warn', s: ok ? 'Connected ' + labById(labPending).name + ' — ' + d.name + ' — تم التوصيل.' : 'Already connected — الجهازان موصولان بالفعل.' }]);
+          labPending = null; labRender();
+        }
+      } else labSelect(d.id);
+    } else labSave();
+  });
+}
+
+
+/* ================= BATCH 2: Cisco CLI trainer ================= */
+var CLI_IFACE_NAMES = ['GigabitEthernet0/0', 'GigabitEthernet0/1', 'Serial0/0/0'];
+function cliNewState() {
+  return {
+    mode: 'user', hostname: 'Router', curIf: null, curVlan: null,
+    ifaces: {
+      'GigabitEthernet0/0': { ip: '', mask: '', up: false, desc: '' },
+      'GigabitEthernet0/1': { ip: '', mask: '', up: false, desc: '' },
+      'Serial0/0/0': { ip: '', mask: '', up: false, desc: '' }
+    },
+    vlans: { 1: { name: 'default' }, 10: { name: 'Sales' }, 20: { name: 'HR' } },
+    routes: []
+  };
+}
+var cliState = cliNewState();
+function cliPrompt(st) {
+  var suf = st.mode === 'user' ? '>' : st.mode === 'priv' ? '#' : st.mode === 'config' ? '(config)#' : st.mode === 'if' ? '(config-if)#' : '(config-vlan)#';
+  return st.hostname + suf;
+}
+function cliNormIf(name) {
+  var n = (name || '').toLowerCase().replace(/\s+/g, '');
+  if (/^(g|gi|gig|gigabitethernet)0\/0$/.test(n)) return 'GigabitEthernet0/0';
+  if (/^(g|gi|gig|gigabitethernet)0\/1$/.test(n)) return 'GigabitEthernet0/1';
+  if (/^(s|se|ser|serial)0\/0\/0$/.test(n)) return 'Serial0/0/0';
+  return null;
+}
+function cliIfShort(full) {
+  return full.replace('GigabitEthernet', 'Gi').replace('Serial', 'Se');
+}
+function cliShowBrief(st) {
+  var out = ['Interface              IP-Address      OK? Method Status                Protocol'];
+  CLI_IFACE_NAMES.forEach(function (n) {
+    var f = st.ifaces[n];
+    var ip = f.ip || 'unassigned';
+    var method = f.ip ? 'manual' : 'unset';
+    var status = f.up ? 'up' : 'administratively down';
+    var proto = (f.up && f.ip) ? 'up' : 'down';
+    out.push((n + '                    ').slice(0, 23) + (ip + '              ').slice(0, 16) + 'YES ' + (method + '      ').slice(0, 7) + (status + '                    ').slice(0, 22) + proto);
+  });
+  return out;
+}
+function cliShowRoute(st) {
+  var out = ['Codes: L - local, C - connected, S - static, R - RIP, O - OSPF', '', 'Gateway of last resort is not set', ''];
+  var any = false;
+  CLI_IFACE_NAMES.forEach(function (n) {
+    var f = st.ifaces[n];
+    if (!f.ip || !f.up) return;
+    any = true;
+    var net = (ipToInt(f.ip) & ipToInt(f.mask)) >>> 0;
+    var pfx = 32 - Math.round(Math.log2(4294967296 - (ipToInt(f.mask) >>> 0)));
+    out.push('C        ' + intToIp(net) + '/' + pfx + ' is directly connected, ' + n);
+    out.push('L        ' + f.ip + '/32 is directly connected, ' + n);
+  });
+  st.routes.forEach(function (r) {
+    any = true;
+    out.push('S        ' + r.net + '/' + r.pfx + ' [1/0] via ' + r.next);
+  });
+  if (!any) out.push('      (empty — no interfaces are up with an IP address)');
+  return out;
+}
+function cliShowVlan(st) {
+  var out = ['VLAN Name                             Status    Ports', '---- -------------------------------- --------- -------------------------------'];
+  Object.keys(st.vlans).sort(function (a, b) { return a - b; }).forEach(function (id) {
+    var v = st.vlans[id];
+    out.push(((id + '    ').slice(0, 5)) + ((v.name + '                                ').slice(0, 33)) + 'active');
+  });
+  out.push('', 'Total VLANs: ' + Object.keys(st.vlans).length);
+  return out;
+}
+function cliShowRun(st) {
+  var out = ['Building configuration...', '', 'Current configuration : 482 bytes', '!', 'version 15.2', 'hostname ' + st.hostname, '!'];
+  CLI_IFACE_NAMES.forEach(function (n) {
+    var f = st.ifaces[n];
+    out.push('interface ' + n);
+    if (f.desc) out.push(' description ' + f.desc);
+    if (f.ip) out.push(' ip address ' + f.ip + ' ' + f.mask);
+    out.push(f.up ? ' no shutdown' : ' shutdown');
+    out.push('!');
+  });
+  st.routes.forEach(function (r) { out.push('ip route ' + r.net + ' ' + r.mask + ' ' + r.next); });
+  out.push('end');
+  return out;
+}
+function cliHelp(st) {
+  var base = ['الأوامر المتاحة في هذا الوضع — Available commands:'];
+  if (st.mode === 'user') return base.concat(['  enable ............ الدخول للوضع المميز', '  show ip interface brief ... عرض الواجهات', '  ping <ip> ....... اختبار الاتصال', '  ? / help .......... عرض هذه القائمة']);
+  if (st.mode === 'priv') return base.concat(['  configure terminal .. الدخول لوضع الإعدادات', '  disable ........... العودة للوضع العادي', '  show ... .......... عرض المعلومات (brief / route / vlan / running-config)', '  ping <ip> ....... اختبار الاتصال', '  write memory ...... حفظ الإعدادات']);
+  if (st.mode === 'config') return base.concat(['  hostname <name> ... تغيير اسم الجهاز', '  interface <name> .. إعداد واجهة (مثال: interface g0/0)', '  ip route <net> <mask> <next-hop> .. إضافة مسار ثابت', '  vlan <id> ........ إنشاء VLAN', '  end / exit ....... الخروج من وضع الإعدادات']);
+  if (st.mode === 'if') return base.concat(['  ip address <ip> <mask> .. تعيين عنوان IP', '  no shutdown ....... تشغيل الواجهة', '  shutdown .......... إيقاف الواجهة', '  description <text> .. وصف الواجهة', '  exit / end ....... خروج']);
+  return base.concat(['  name <text> ....... تسمية الـ VLAN', '  exit / end ....... خروج']);
+}
+/* Pure-ish CLI engine: mutates st, returns output lines */
+function cliRun(st, raw) {
+  var input = (raw || '').trim().replace(/\s+/g, ' ');
+  if (!input) return [];
+  var lower = input.toLowerCase();
+  if (lower === '?' || lower === 'help') return cliHelp(st);
+  if (lower === 'show ?') return ['  show ip interface brief', '  show ip route', '  show vlan brief', '  show running-config', '  show interfaces'];
+  var parts = input.split(' ');
+  var cmd = parts[0].toLowerCase();
+  var unknown = ['% Unknown command or computer name, or unable to find computer address', 'أمر غير معروف — اكتب ؟ لعرض الأوامر المتاحة في هذا الوضع.'];
+  // --- ping (all modes) ---
+  if (cmd === 'ping') {
+    var target = parts[1];
+    if (!target || ipToInt(target) === null) return ['% Incomplete command — usage: ping <ip-address>', 'مثال: ping 192.168.1.1'];
+    var reachable = target === '8.8.8.8';
+    if (!reachable) CLI_IFACE_NAMES.forEach(function (n) { if (st.ifaces[n].ip === target && st.ifaces[n].up) reachable = true; });
+    var out = ['Type escape sequence to abort.', 'Sending 5, 100-byte ICMP Echos to ' + target + ', timeout is 2 seconds:'];
+    out.push(reachable ? '!!!!!' : '.....');
+    out.push('Success rate is ' + (reachable ? '100' : '0') + ' percent (5/5), round-trip min/avg/max = 1/1/2 ms');
+    return out;
+  }
+  // --- show (user + priv + config modes) ---
+  if (cmd === 'show' || cmd === 'sh') {
+    var rest = lower.replace(/^sh(ow)?\s*/, '');
+    if (rest === 'ip interface brief') return cliShowBrief(st);
+    if (rest === 'ip route') return cliShowRoute(st);
+    if (rest === 'vlan brief' || rest === 'vlan') return cliShowVlan(st);
+    if (rest === 'running-config' || rest === 'run') return cliShowRun(st);
+    if (rest === 'interfaces') return cliShowBrief(st);
+    return ['% Invalid input detected — try: show ip interface brief | show ip route | show vlan brief | show running-config'];
+  }
+  // --- mode transitions ---
+  if (st.mode === 'user') {
+    if (lower === 'enable' || lower === 'en') { st.mode = 'priv'; return []; }
+    if (lower === 'exit') return ['Connection closed.'];
+    return unknown;
+  }
+  if (st.mode === 'priv') {
+    if (lower === 'disable') { st.mode = 'user'; return []; }
+    if (lower === 'configure terminal' || lower === 'conf t' || lower === 'config t') { st.mode = 'config'; return []; }
+    if (lower === 'write memory' || lower === 'wr' || lower === 'copy running-config startup-config' || lower === 'copy run start') return ['Building configuration...', '[OK]'];
+    if (lower === 'exit') { st.mode = 'user'; return []; }
+    return unknown;
+  }
+  if (st.mode === 'config') {
+    if (lower === 'end' || lower === 'exit') { st.mode = 'priv'; st.curIf = null; st.curVlan = null; return []; }
+    if (cmd === 'hostname' && parts[1]) { st.hostname = parts[1]; return []; }
+    if (cmd === 'interface' || cmd === 'int') {
+      var ifn = cliNormIf(parts.slice(1).join(' '));
+      if (!ifn) return ['% Invalid interface — try: interface g0/0 | interface g0/1 | interface s0/0/0'];
+      st.mode = 'if'; st.curIf = ifn; return [];
+    }
+    if (cmd === 'vlan' && parts[1]) {
+      var vid = parseInt(parts[1], 10);
+      if (isNaN(vid) || vid < 2 || vid > 4094) return ['% Invalid VLAN ID (2-4094).'];
+      if (!st.vlans[vid]) st.vlans[vid] = { name: 'VLAN' + String('000' + vid).slice(-4) };
+      st.mode = 'vlan'; st.curVlan = vid; return [];
+    }
+    if (cmd === 'ip' && parts[1] === 'route' && parts.length >= 5) {
+      var net = parts[2], mask = parts[3], next = parts[4];
+      if (ipToInt(net) === null || ipToInt(mask) === null || ipToInt(next) === null) return ['% Invalid IP address in route command.'];
+      var pfx2 = 32 - Math.round(Math.log2(4294967296 - (ipToInt(mask) >>> 0)));
+      st.routes.push({ net: net, mask: mask, pfx: pfx2, next: next });
+      return [];
+    }
+    if (cmd === 'no' && parts[1] === 'ip' && parts[2] === 'route') {
+      st.routes = st.routes.filter(function (r) { return r.net !== parts[3]; });
+      return [];
+    }
+    return unknown;
+  }
+  if (st.mode === 'if') {
+    if (lower === 'end') { st.mode = 'priv'; st.curIf = null; return []; }
+    if (lower === 'exit') { st.mode = 'config'; st.curIf = null; return []; }
+    if (cmd === 'ip' && parts[1] === 'address' && parts.length >= 4) {
+      var f = st.ifaces[st.curIf];
+      if (ipToInt(parts[2]) === null || ipToInt(parts[3]) === null) return ['% Invalid IP address or mask.'];
+      f.ip = parts[2]; f.mask = parts[3];
+      return [];
+    }
+    if (lower === 'no ip address') { var f2 = st.ifaces[st.curIf]; f2.ip = ''; f2.mask = ''; return []; }
+    if (lower === 'no shutdown') {
+      st.ifaces[st.curIf].up = true;
+      return ['%LINK-5-CHANGED: Interface ' + st.curIf + ', changed state to up'];
+    }
+    if (lower === 'shutdown') {
+      st.ifaces[st.curIf].up = false;
+      return ['%LINK-5-CHANGED: Interface ' + st.curIf + ', changed state to administratively down'];
+    }
+    if (cmd === 'description') { st.ifaces[st.curIf].desc = parts.slice(1).join(' '); return []; }
+    return unknown;
+  }
+  if (st.mode === 'vlan') {
+    if (lower === 'end') { st.mode = 'priv'; st.curVlan = null; return []; }
+    if (lower === 'exit') { st.mode = 'config'; st.curVlan = null; return []; }
+    if (cmd === 'name' && parts[1]) { st.vlans[st.curVlan].name = parts.slice(1).join(' '); return []; }
+    return unknown;
+  }
+  return unknown;
+}
+/* ---- CLI lessons ---- */
+var CLI_LESSONS = [
+  { id: 'l1', title: 'تكوين واجهة راوتر — Configure a router interface', steps: [
+    { hint: 'الخطوة 1/7: ادخل الوضع المميز — اكتب: enable', re: /^enable$/ },
+    { hint: 'الخطوة 2/7: ادخل وضع الإعدادات — اكتب: configure terminal', re: /^(configure terminal|conf t)$/ },
+    { hint: 'الخطوة 3/7: ادخل إعدادات الواجهة — اكتب: interface gigabitethernet0/0', re: /^(interface|int)\s+(gigabitethernet0\/0|gi0\/0|g0\/0)$/ },
+    { hint: 'الخطوة 4/7: عيّن عنوان IP — اكتب: ip address 192.168.1.1 255.255.255.0', re: /^ip address 192\.168\.1\.1 255\.255\.255\.0$/ },
+    { hint: 'الخطوة 5/7: شغّل الواجهة — اكتب: no shutdown', re: /^no shutdown$/ },
+    { hint: 'الخطوة 6/7: اخرج من وضع الإعدادات — اكتب: end', re: /^end$/ },
+    { hint: 'الخطوة 7/7: اعرض حالة الواجهات — اكتب: show ip interface brief', re: /^show ip interface brief$/ }
+  ] },
+  { id: 'l2', title: 'تغيير اسم الجهاز — Change the hostname', steps: [
+    { hint: 'الخطوة 1/4: ادخل الوضع المميز — اكتب: enable', re: /^enable$/ },
+    { hint: 'الخطوة 2/4: ادخل وضع الإعدادات — اكتب: configure terminal', re: /^(configure terminal|conf t)$/ },
+    { hint: 'الخطوة 3/4: غيّر الاسم — اكتب: hostname R1', re: /^hostname\s+\S+$/ },
+    { hint: 'الخطوة 4/4: اخرج — اكتب: end', re: /^end$/ }
+  ] },
+  { id: 'l3', title: 'إضافة مسار ثابت — Add a static route', steps: [
+    { hint: 'الخطوة 1/5: ادخل الوضع المميز — اكتب: enable', re: /^enable$/ },
+    { hint: 'الخطوة 2/5: ادخل وضع الإعدادات — اكتب: configure terminal', re: /^(configure terminal|conf t)$/ },
+    { hint: 'الخطوة 3/5: أضف المسار — اكتب: ip route 10.0.0.0 255.0.0.0 192.168.1.2', re: /^ip route 10\.0\.0\.0 255\.0\.0\.0 192\.168\.1\.2$/ },
+    { hint: 'الخطوة 4/5: اخرج — اكتب: end', re: /^end$/ },
+    { hint: 'الخطوة 5/5: اعرض جدول التوجيه — اكتب: show ip route', re: /^show ip route$/ }
+  ] },
+  { id: 'l4', title: 'إنشاء VLAN — Create a VLAN', steps: [
+    { hint: 'الخطوة 1/6: ادخل الوضع المميز — اكتب: enable', re: /^enable$/ },
+    { hint: 'الخطوة 2/6: ادخل وضع الإعدادات — اكتب: configure terminal', re: /^(configure terminal|conf t)$/ },
+    { hint: 'الخطوة 3/6: أنشئ VLAN رقم 30 — اكتب: vlan 30', re: /^vlan 30$/ },
+    { hint: 'الخطوة 4/6: سمّها — اكتب: name Marketing', re: /^name\s+\S+$/ },
+    { hint: 'الخطوة 5/6: اخرج — اكتب: end', re: /^end$/ },
+    { hint: 'الخطوة 6/6: اعرض الـ VLANs — اكتب: show vlan brief', re: /^show vlan brief$/ }
+  ] }
+];
+var cliLessonId = '', cliStepIdx = 0;
+function cliPrint(lines, cls) {
+  var out = document.getElementById('cliOut');
+  if (!out) return;
+  lines.forEach(function (l) {
+    var div = document.createElement('div');
+    if (cls) div.className = cls;
+    div.textContent = l;
+    out.appendChild(div);
+  });
+  out.scrollTop = out.scrollHeight;
+  var p = document.getElementById('cliPrompt');
+  if (p) p.textContent = cliPrompt(cliState);
+}
+function cliReset() {
+  cliState = cliNewState();
+  cliLessonId = ''; cliStepIdx = 0;
+  var sel = document.getElementById('cliLesson');
+  if (sel) sel.value = '';
+  var step = document.getElementById('cliStep');
+  if (step) step.textContent = '';
+  var out = document.getElementById('cliOut');
+  if (out) out.innerHTML = '';
+  cliPrint(['Cisco IOS Software, C1900 Software (C1900-UNIVERSALK9-M), Version 15.2(4)M3', 'Router simulator — محاكاة جهاز سيسكو. اكتب ؟ لعرض الأوامر المتاحة.', ''], 't-dim');
+  var p = document.getElementById('cliPrompt');
+  if (p) p.textContent = cliPrompt(cliState);
+}
+function cliStartLesson() {
+  var sel = document.getElementById('cliLesson');
+  cliLessonId = sel ? sel.value : '';
+  cliStepIdx = 0;
+  cliState = cliNewState();
+  var out = document.getElementById('cliOut');
+  if (out) out.innerHTML = '';
+  var lesson = CLI_LESSONS.find(function (l) { return l.id === cliLessonId; });
+  var step = document.getElementById('cliStep');
+  if (!lesson) { if (step) step.textContent = ''; cliPrint(['تدريب حر — اكتب أي أمر IOS. جرّب: enable ثم show ip interface brief', ''], 't-dim'); }
+  else {
+    cliPrint(['📘 الدرس: ' + lesson.title, 'اتبع الخطوات بالترتيب — اكتب الأمر المطلوب في كل خطوة.', ''], 't-warn');
+    if (step) step.textContent = lesson.steps[0].hint;
+  }
+  var p = document.getElementById('cliPrompt');
+  if (p) p.textContent = cliPrompt(cliState);
+}
+function cliSend() {
+  var inp = document.getElementById('cliIn');
+  if (!inp) return;
+  var raw = inp.value;
+  if (!raw.trim()) return;
+  inp.value = '';
+  cliPrint([cliPrompt(cliState) + ' ' + raw], 't-dim');
+  var out = cliRun(cliState, raw);
+  cliPrint(out);
+  var step = document.getElementById('cliStep');
+  var lesson = CLI_LESSONS.find(function (l) { return l.id === cliLessonId; });
+  if (lesson) {
+    var norm = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (lesson.steps[cliStepIdx] && lesson.steps[cliStepIdx].re.test(norm)) {
+      cliStepIdx++;
+      if (cliStepIdx >= lesson.steps.length) {
+        cliPrint(['✅ أحسنت! أكملت الدرس: ' + lesson.title, 'جرّب درسًا آخر من القائمة أو انتقل للتدريب الحر.'], 't-ok');
+        if (step) step.textContent = '✅ الدرس مكتمل — اختر درسًا آخر أو انتقل للتدريب الحر.';
+        cliLessonId = '';
+      } else if (step) step.textContent = lesson.steps[cliStepIdx].hint;
+    } else if (step) {
+      step.textContent = '⚠ الأمر نُفذ، لكن الخطوة الحالية تطلب: ' + lesson.steps[cliStepIdx].hint;
+    }
+  }
+}
+
+/* ================= BATCH 2: Mock interview simulator ================= */
+var MOCK_KEY = 'nettools-mock-v1';
+var MOCK_QS = [
+  { q: 'How many usable hosts are in a /26 network?', ar: 'كم عدد الأجهزة (hosts) التي يمكن استخدامها في شبكة /26؟', topic: 'Subnetting', model: 'الشبكة /26 تترك 6 بتات للأجهزة: 2^6 = 64 عنوانًا، نطرح عنوان الشبكة وعنوان البث فيتبقى 62 جهازًا صالحًا للاستخدام.' },
+  { q: 'What is the default subnet mask of a Class C address?', ar: 'ما هو قناع الشبكة الافتراضي لعنوان من الفئة C؟', topic: 'Subnetting', model: '255.255.255.0 أي /24 — أول 3 أوكتت للشبكة والأوكتت الأخير للأجهزة.' },
+  { q: 'What is the broadcast address of 192.168.1.0/24?', ar: 'ما هو عنوان البث (broadcast) للشبكة 192.168.1.0/24؟', topic: 'Subnetting', model: '192.168.1.255 — آخر عنوان في الشبكة، حيث كل بتات الأجهزة = 1.' },
+  { q: 'What is the network address of 10.5.5.23/16?', ar: 'ما هو عنوان الشبكة للعنوان 10.5.5.23/16؟', topic: 'Subnetting', model: '10.5.0.0 — مع /16 أول أوكتتين للشبكة، فنصفّر بتات الأجهزة: 10.5.0.0.' },
+  { q: 'What does DHCP do?', ar: 'ما وظيفة DHCP؟', topic: 'DHCP / DNS', model: 'بروتوكول يوزع عناوين IP تلقائيًا على الأجهزة (العنوان، القناع، البوابة، DNS) بدلًا من التكوين اليدوي. يعمل على منفذي UDP 67/68.' },
+  { q: 'What does DNS resolve?', ar: 'ماذا يحلّل DNS؟', topic: 'DHCP / DNS', model: 'يحول أسماء النطاقات (مثل google.com) إلى عناوين IP. يعمل على منفذ UDP 53.' },
+  { q: 'What is the difference between TCP and UDP?', ar: 'ما الفرق بين TCP و UDP؟', topic: 'OSI / TCP-IP', model: 'TCP موثوق وموجه للاتصال: تأكيد استلام وإعادة إرسال (مثل تصفح الويب). UDP سريع وبدون اتصال ولا تأكيد (مثل البث والـ DNS) — قد يفقد حزمًا لكنه أسرع.' },
+  { q: 'At which OSI layer does a switch operate? And a router?', ar: 'في أي طبقة من طبقات OSI يعمل السويتش؟ والراوتر؟', topic: 'OSI / TCP-IP', model: 'السويتش يعمل في الطبقة الثانية (Data Link) ويوجه حسب MAC. الراوتر يعمل في الطبقة الثالثة (Network) ويوجه حسب IP بين الشبكات.' },
+  { q: 'What is a VLAN?', ar: 'ما هي الـ VLAN؟', topic: 'VLANs', model: 'تقسيم منطقي للشبكة إلى نطاقات بث منفصلة داخل نفس السويتش — تفصل الأقسام عن بعضها وتقلل البث وتحسن الأمان، دون الحاجة لسويتشات منفصلة.' },
+  { q: 'What is the default gateway?', ar: 'ما هي البوابة الافتراضية (Default Gateway)؟', topic: 'Routing', model: 'عنوان واجهة الراوتر على الشبكة المحلية، وهو الذي يرسل إليه الجهاز أي حركة موجهة خارج شبكته المحلية.' },
+  { q: 'What is the purpose of NAT?', ar: 'ما وظيفة NAT؟', topic: 'Routing', model: 'ترجمة العناوين الخاصة (Private) إلى عنوان عام (Public) عند الخروج للإنترنت، فيسمح لأجهزة كثيرة بمشاركة عنوان عام واحد ويخفي الشبكة الداخلية.' },
+  { q: 'What does the command "show ip route" display?', ar: 'ماذا يعرض الأمر show ip route؟', topic: 'Routing', model: 'يعرض جدول التوجيه: الشبكات المعروفة، وكيف يصل إليها الراوتر (متصلة مباشرة C، ثابتة S، أو عبر بروتوكول توجيه)، والواجهة والـ next-hop.' },
+  { q: 'What is the difference between static and dynamic routing?', ar: 'ما الفرق بين التوجيه الثابت والديناميكي؟', topic: 'Routing', model: 'الثابت يكتبه المسؤول يدويًا (ip route) ولا يتكيف مع التغيرات. الديناميكي تستخدم فيه بروتوكولات مثل OSPF لتبادل المسارات تلقائيًا والتكيف مع الأعطال.' },
+  { q: 'What is OSPF?', ar: 'ما هو OSPF؟', topic: 'Routing', model: 'بروتوكول توجيه ديناميكي من نوع link-state يجمع معلومات حالة الروابط ويحسب أقصر مسار (خوارزمية Dijkstra)، ويستخدم في الشبكات المتوسطة والكبيرة.' },
+  { q: 'Which command shows the IP configuration on a Windows PC?', ar: 'ما الأمر الذي يعرض إعدادات IP على جهاز ويندوز؟', topic: 'Troubleshooting', model: 'ipconfig — و ipconfig /all لعرض التفاصيل الكاملة (MAC، DHCP، DNS، البوابة).' },
+  { q: 'What does ping test?', ar: 'ماذا يختبر الأمر ping؟', topic: 'Troubleshooting', model: 'يختبر الوصول (reachability) لجهاز آخر عبر ICMP: هل الجهاز موجود على الشبكة ويرد؟ ويفيد في تحديد مكان العطل (محلي أم بعيد).' },
+  { q: 'A user can access local files but not the internet. What do you check first?', ar: 'مستخدم يصل للملفات المحلية لكن لا يصل للإنترنت. ماذا تفحص أولًا؟', topic: 'Troubleshooting', model: 'أفحص البوابة والـ DNS: أعمل ping للبوابة، ثم ping لـ 8.8.8.8 (للتأكد أن الإنترنت يعمل)، ثم nslookup لموقع — إن نجح الـ ping وفشل الاسم فالمشكلة DNS.' },
+  { q: 'What is the first step when a user reports "no internet"?', ar: 'ما أول خطوة عندما يبلغ مستخدم بانقطاع الإنترنت؟', topic: 'Troubleshooting', model: 'أسأل ماذا تغير، أتأكد من الكابل أو الواي فاي، أفحص ipconfig (هل يوجد IP صحيح أم APIPA)، ثم ping البوابة ثم ping 8.8.8.8 لتحديد مكان العطل خطوة بخطوة.' },
+  { q: 'What is an IP address conflict and how do you fix it?', ar: 'ما هو تعارض عناوين IP وكيف تصلحه؟', topic: 'Troubleshooting', model: 'جهازان بنفس عنوان IP. الحل: تحرير وتجديد العنوان (ipconfig /release ثم /renew) أو تغيير العنوان الثابت لأحدهما، والتأكد أن DHCP لا يوزع عنوانًا محجوزًا.' },
+  { q: 'What is ARP?', ar: 'ما هو ARP؟', topic: 'OSI / TCP-IP', model: 'بروتوكول يحلّل عنوان IP إلى عنوان MAC داخل الشبكة المحلية، حتى يستطيع الجهاز إرسال الإطار (frame) للجهاز الصحيح.' },
+  { q: 'What is the APIPA address range?', ar: 'ما هو نطاق عناوين APIPA؟', topic: 'DHCP / DNS', model: '169.254.0.0/16 — يعيّنها الجهاز لنفسه تلقائيًا عندما يفشل في الحصول على عنوان من DHCP.' },
+  { q: 'What ports do HTTP, HTTPS, DNS and SSH use?', ar: 'ما المنافذ التي تستخدمها HTTP و HTTPS و DNS و SSH؟', topic: 'OSI / TCP-IP', model: 'HTTP: 80، HTTPS: 443، DNS: 53 (UDP)، SSH: 22. ومن المهم أيضًا: FTP 21، SMTP 25، RDP 3389، DHCP 67/68.' },
+  { q: 'What is a firewall?', ar: 'ما هو جدار الحماية (Firewall)؟', topic: 'Security', model: 'نظام يفحص حركة الشبكة ويسمح بها أو يمنعها حسب قواعد محددة — يحمي الشبكة من الوصول غير المصرح به والهجمات.' },
+  { q: 'What is the difference between a public and a private IP address?', ar: 'ما الفرق بين عنوان IP العام والخاص؟', topic: 'OSI / TCP-IP', model: 'العام قابل للتوجيه على الإنترنت ويمنحه مزود الخدمة. الخاص يعمل داخل الشبكات المحلية فقط (10.0.0.0/8، 172.16.0.0/12، 192.168.0.0/16) ولا يُوجَّه على الإنترنت.' },
+  { q: 'What is the difference between a hub, a switch and a router?', ar: 'ما الفرق بين الـ Hub والـ Switch والـ Router؟', topic: 'OSI / TCP-IP', model: 'الـ Hub يبث كل حركة لكل المنافذ (طبقة 1). السويتش يوجّه الإطارات حسب MAC لشبكة واحدة (طبقة 2). الراوتر يوجّه الحزم حسب IP بين شبكات مختلفة (طبقة 3).' },
+  { q: 'What is Active Directory?', ar: 'ما هو Active Directory؟', topic: 'Windows / AD', model: 'خدمة دليل من مايكروسوفت تدير المستخدمين والأجهزة والسياسات في شبكة ويندوز — تسجيل دخول موحد، صلاحيات، و Group Policies تطبق على الجميع.' },
+  { q: 'How do you join a computer to a domain?', ar: 'كيف تضم جهازًا إلى نطاق (Domain)؟', topic: 'Windows / AD', model: 'من إعدادات النظام أغيّر العضوية من Workgroup إلى Domain وأكتب اسم النطاق وبيانات حساب مسؤول النطاق، ثم أعيد تشغيل الجهاز. يجب أن يصل الجهاز لمتحكم النطاق وأن يكون الـ DNS صحيحًا.' },
+  { q: 'What is PoE?', ar: 'ما هو PoE؟', topic: 'VLANs', model: 'Power over Ethernet — تزويد الأجهزة بالكهرباء عبر كابل الشبكة نفسه، مثل كاميرات المراقبة ونقاط الوصول اللاسلكية وهواتف الـ IP، دون محول كهرباء منفصل.' },
+  { q: 'What is a subnet mask?', ar: 'ما هو قناع الشبكة (Subnet Mask)؟', topic: 'Subnetting', model: 'قيمة 32 بت تحدد أي جزء من عنوان IP يخص الشبكة وأي جزء يخص الأجهزة — مثل 255.255.255.0 للشبكة /24.' },
+  { q: 'How do you handle an angry user who lost their work?', ar: 'كيف تتعامل مع مستخدم غاضب فقد عمله؟', topic: 'Customer Service', model: 'أهدئه وأستمع له دون مقاطعة، أعتذر عن المشكلة وأوضح أني سأساعد، أتحقق من النسخ الاحتياطية أو الملفات المؤقتة أو سلة المحذوفات، وأشرح له ببساطة ما حدث وكيف نتجنبه مستقبلًا.' }
+];
+var mockList = [], mockIdx = 0, mockLeft = 0, mockPerQ = 60, mockTimer = null, mockAnswers = [], mockQStart = 0, mockTotalUsed = 0;
+function mockBest() { try { return JSON.parse(localStorage.getItem(MOCK_KEY) || 'null'); } catch (e) { return null; } }
+function mockSaveBest(pct) {
+  var b = mockBest();
+  if (!b || pct > b.best) { try { localStorage.setItem(MOCK_KEY, JSON.stringify({ best: pct, date: new Date().toISOString().slice(0, 10) })); } catch (e) {} }
+}
+function mockRenderBest() {
+  var el = document.getElementById('mockBest');
+  if (!el) return;
+  var b = mockBest();
+  el.textContent = b ? ('أفضل نتيجة: ' + b.best + '% — ' + b.date) : 'لم تجرِ مقابلة بعد';
+}
+function mockShuffle(a) {
+  var arr = a.slice();
+  for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  return arr;
+}
+function mockStart() {
+  var count = parseInt(document.getElementById('mockCount').value, 10);
+  mockPerQ = parseInt(document.getElementById('mockSecs').value, 10);
+  mockList = mockShuffle(MOCK_QS).slice(0, count);
+  mockIdx = 0; mockAnswers = []; mockTotalUsed = 0;
+  document.getElementById('mockSetup').style.display = 'none';
+  document.getElementById('mockReport').style.display = 'none';
+  document.getElementById('mockRun').style.display = 'block';
+  mockShowQ();
+}
+function mockShowQ() {
+  var q = mockList[mockIdx];
+  document.getElementById('mockCounter').textContent = 'سؤال ' + (mockIdx + 1) + ' من ' + mockList.length;
+  document.getElementById('mockTopic').innerHTML = '<span class="topic-tag">' + q.topic + '</span>';
+  document.getElementById('mockQ').textContent = q.q;
+  document.getElementById('mockQAr').textContent = q.ar;
+  document.getElementById('mockAns').value = '';
+  mockLeft = mockPerQ;
+  mockQStart = Date.now();
+  mockTickUI();
+  clearInterval(mockTimer);
+  mockTimer = setInterval(function () {
+    mockLeft--;
+    mockTickUI();
+    if (mockLeft <= 0) mockNext(true);
+  }, 1000);
+}
+function mockTickUI() {
+  var t = document.getElementById('mockTimerText');
+  if (t) t.textContent = '⏱ ' + mockLeft + ' ثانية';
+  var bar = document.getElementById('mockTimerBar');
+  if (bar) {
+    bar.style.width = Math.max(0, (mockLeft / mockPerQ) * 100) + '%';
+    bar.classList.toggle('low', mockLeft <= 10);
+  }
+}
+function mockNext(timedOut) {
+  clearInterval(mockTimer);
+  mockTotalUsed += Math.min(mockPerQ, Math.round((Date.now() - mockQStart) / 1000));
+  var ans = document.getElementById('mockAns').value.trim();
+  mockAnswers.push({ q: mockList[mockIdx], answer: ans, timedOut: !!timedOut, rating: ans ? 2 : 0 });
+  mockIdx++;
+  if (mockIdx >= mockList.length) mockFinish();
+  else mockShowQ();
+}
+function mockQuit() {
+  clearInterval(mockTimer);
+  if (mockAnswers.length) mockFinish();
+  else {
+    document.getElementById('mockRun').style.display = 'none';
+    document.getElementById('mockSetup').style.display = 'block';
+  }
+}
+function mockScore() {
+  var total = 0;
+  mockAnswers.forEach(function (a) { total += a.rating; });
+  return { points: total, max: mockAnswers.length * 3, pct: mockAnswers.length ? Math.round((total / (mockAnswers.length * 3)) * 100) : 0 };
+}
+function mockWeakTopics() {
+  var byTopic = {};
+  mockAnswers.forEach(function (a) {
+    var t = a.q.topic;
+    byTopic[t] = byTopic[t] || { sum: 0, n: 0 };
+    byTopic[t].sum += a.rating; byTopic[t].n++;
+  });
+  return Object.keys(byTopic).filter(function (t) { return (byTopic[t].sum / byTopic[t].n) < 2; });
+}
+function mockRate(i, v) {
+  mockAnswers[i].rating = v;
+  mockRenderReport();
+}
+function mockRenderReport() {
+  var s = mockScore();
+  var weak = mockWeakTopics();
+  var answered = mockAnswers.filter(function (a) { return a.answer; }).length;
+  var mins = Math.floor(mockTotalUsed / 60), secs = mockTotalUsed % 60;
+  var h = '<div class="card"><h2>📋 تقرير المقابلة — Interview Report</h2>';
+  h += '<div class="stat-grid"><div class="stat"><div class="num">' + s.pct + '%</div><div class="lbl">النتيجة</div></div>';
+  h += '<div class="stat"><div class="num">' + answered + '/' + mockAnswers.length + '</div><div class="lbl">أسئلة أُجيب عليها</div></div>';
+  h += '<div class="stat"><div class="num">' + mins + ':' + (secs < 10 ? '0' : '') + secs + '</div><div class="lbl">الوقت المستغرق</div></div>';
+  h += '<div class="stat"><div class="num">' + s.points + '/' + s.max + '</div><div class="lbl">النقاط</div></div></div>';
+  h += '<div class="ar" style="margin-top:12px;line-height:1.8">' + (s.pct >= 80 ? 'ممتاز! أداء قوي — راجع المواضيع الضعيفة فقط.' : s.pct >= 60 ? 'جيد — راجع المواضيع الضعيفة أدناه ثم أعد المحاولة.' : 'تحتاج مراجعة — راجع الإجابات النموذجية ثم أعد المقابلة.') + '</div>';
+  if (weak.length) h += '<div class="ar" style="margin-top:10px"><b>📌 مواضيع تحتاج مراجعة:</b> ' + weak.join('، ') + '</div>';
+  h += '</div>';
+  mockAnswers.forEach(function (a, i) {
+    h += '<div class="card"><div class="quiz-meta"><span>' + a.q.topic + '</span><span>سؤال ' + (i + 1) + '</span></div>';
+    h += '<div class="q-text" style="font-size:.95rem">' + a.q.q + '</div><div class="ar" style="color:var(--muted);font-size:.88rem;margin-bottom:10px">' + a.q.ar + '</div>';
+    h += '<div style="font-size:.88rem"><b>إجابتك:</b> ' + (a.answer ? a.answer.replace(/</g, '&lt;') : '<i style="color:var(--muted)">لم تجب' + (a.timedOut ? ' (انتهى الوقت)' : '') + '</i>') + '</div>';
+    h += '<div style="font-size:.88rem;margin-top:8px"><b>الإجابة النموذجية:</b> <span class="ar">' + a.q.model + '</span></div>';
+    h += '<div class="rate-row"><span style="font-size:.85rem;color:var(--muted);align-self:center">قيّم إجابتك:</span>' +
+      ['لم أجب', 'ضعيفة', 'جيدة', 'ممتازة'].map(function (lbl, v) {
+        return '<button type="button" class="' + (a.rating === v ? 'on' : '') + '" onclick="mockRate(' + i + ',' + v + ')">' + lbl + '</button>';
+      }).join('') + '</div></div>';
+  });
+  h += '<button class="btn" type="button" onclick="mockBackToSetup()">↩ مقابلة جديدة</button>';
+  document.getElementById('mockReport').innerHTML = h;
+}
+function mockFinish() {
+  clearInterval(mockTimer);
+  var s = mockScore();
+  mockSaveBest(s.pct);
+  mockRenderReport();
+  document.getElementById('mockRun').style.display = 'none';
+  document.getElementById('mockReport').style.display = 'block';
+  mockRenderBest();
+}
+function mockBackToSetup() {
+  document.getElementById('mockReport').style.display = 'none';
+  document.getElementById('mockSetup').style.display = 'block';
+  mockRenderBest();
+}
+
+/* ================= BATCH 2: Salary calculator ================= */
+var SALARY_DATA = {
+  eg: { label: 'مصر', cur: 'جنيه / شهريًا', base: [[8000, 12000], [12000, 18000], [18000, 28000], [25000, 40000]] },
+  sa: { label: 'السعودية', cur: 'ر.س / شهريًا', base: [[4000, 6000], [5000, 8000], [7000, 11000], [10000, 16000]] },
+  kw: { label: 'الكويت', cur: 'د.ك / شهريًا', base: [[300, 450], [400, 600], [550, 800], [750, 1100]] },
+  bh: { label: 'البحرين', cur: 'د.ب / شهريًا', base: [[300, 450], [400, 600], [550, 800], [750, 1100]] },
+  qa: { label: 'قطر', cur: 'ر.ق / شهريًا', base: [[4000, 6000], [5000, 8000], [7000, 11000], [10000, 16000]] }
+};
+var CERT_MULT = { none: 1, aplus: 1.1, netplus: 1.15, ccna: 1.35, ccnp: 1.6 };
+function salaryEstimate(country, expIdx, cert) {
+  var d = SALARY_DATA[country] || SALARY_DATA.eg;
+  var m = CERT_MULT[cert] || 1;
+  var b = d.base[expIdx] || d.base[0];
+  var step = (country === 'kw' || country === 'bh') ? 10 : 500;
+  function round(v) { return Math.round(v / step) * step; }
+  return { low: round(b[0] * m), high: round(b[1] * m), cur: d.cur, label: d.label };
+}
+function salCalc() {
+  var c = document.getElementById('salCountry').value;
+  var e = parseInt(document.getElementById('salExp').value, 10);
+  var cert = document.getElementById('salCert').value;
+  var r = salaryEstimate(c, e, cert);
+  var certName = { none: 'بدون شهادات', aplus: 'CompTIA A+', netplus: 'CompTIA Network+', ccna: 'Cisco CCNA', ccnp: 'Cisco CCNP' }[cert];
+  var expName = ['0 – 1 سنة', '1 – 3 سنوات', '3 – 5 سنوات', '+5 سنوات'][e];
+  document.getElementById('salResult').innerHTML =
+    '<div class="sal-big">' + r.low.toLocaleString('en-US') + ' – ' + r.high.toLocaleString('en-US') + ' ' + r.cur + '</div>' +
+    '<div class="sal-cur">تقدير تقريبي — ' + r.label + ' • خبرة ' + expName + ' • ' + certName + '</div>';
+}
+
+/* ================= Batch 2 init ================= */
+function initBatch2() {
+  labLoad();
+  labRender();
+  labBindDrag();
+  var sel = document.getElementById('cliLesson');
+  if (sel) {
+    CLI_LESSONS.forEach(function (l) {
+      var o = document.createElement('option');
+      o.value = l.id; o.textContent = l.title;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', cliStartLesson);
+  }
+  var cliIn = document.getElementById('cliIn');
+  if (cliIn) cliIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') cliSend(); });
+  cliReset();
+  mockRenderBest();
+}
+
+
+
 /* ================= DOM wiring (skipped in node tests) ================= */
 if (typeof document !== 'undefined') {
   // populate CIDR select
@@ -1081,7 +2220,7 @@ if (typeof document !== 'undefined') {
   }
 
   window.showPanel = function (name) {
-    var panels = ['calc', 'quiz', 'practice', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat'];
+    var panels = ['calc', 'quiz', 'practice', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat', 'sim', 'design', 'bank', 'interview', 'daily', 'lessons', 'lab', 'cli', 'mock', 'salary'];
     panels.forEach(function (n) {
       var p = document.getElementById('panel-' + n);
       if (p) p.classList.toggle('active', n === name);
@@ -1627,6 +2766,794 @@ if (typeof document !== 'undefined') {
     newBinary();
   };
 
+/* ================= Batch 1: CCNA question bank (100+ questions, Arabic explanations) ================= */
+var CCNA_BANK = [
+/* ---- Subnetting ---- */
+{t:'Subnetting',q:'What is the network address of 192.168.10.65/26?',o:['192.168.10.0','192.168.10.64','192.168.10.32','192.168.10.128'],a:1,e:'البادئة /26 تعني أن آخر 6 بتات للمضيفين، وحجم الشبكة الفرعية 64 عنوانًا. 65 يقع في النطاق 64-127، فعنوان الشبكة هو 192.168.10.64.'},
+{t:'Subnetting',q:'How many usable host addresses are in a /28 subnet?',o:['16','14','30','32'],a:1,e:'/28 يترك 4 بتات للمضيفين: 2^4 = 16 عنوانًا إجماليًا، ناقص عنوان الشبكة والبث = 14 عنوانًا صالحًا للاستخدام.'},
+{t:'Subnetting',q:'What is the broadcast address of 10.1.1.0/25?',o:['10.1.1.127','10.1.1.128','10.1.1.255','10.1.1.126'],a:0,e:'/25 يقسم الشبكة إلى نصفين كل منهما 128 عنوانًا. النطاق الأول 0-127، فعنوان البث هو 10.1.1.127.'},
+{t:'Subnetting',q:'Which subnet mask gives 62 usable hosts per subnet?',o:['255.255.255.192','255.255.255.224','255.255.255.128','255.255.255.240'],a:0,e:'نحتاج 64 عنوانًا إجماليًا (62 + الشبكة + البث) أي 6 بتات للمضيفين، وهذا يعني /26 وقناعه 255.255.255.192.'},
+{t:'Subnetting',q:'What is the first usable host address in 172.16.5.0/26?',o:['172.16.5.0','172.16.5.1','172.16.5.64','172.16.5.65'],a:1,e:'عنوان الشبكة هو 172.16.5.0، وأول عنوان صالح للاستخدام هو التالي مباشرة: 172.16.5.1.'},
+{t:'Subnetting',q:'How many subnets does borrowing 3 bits from the host portion of a Class C network create?',o:['3','6','8','16'],a:2,e:'استعارة 3 بتات تعني 2^3 = 8 شبكات فرعية.'},
+{t:'Subnetting',q:'What is the wildcard mask for 255.255.255.224?',o:['0.0.0.31','0.0.0.32','0.0.0.224','0.0.0.15'],a:0,e:'قناع wildcard هو معكوس قناع الشبكة: 255-224 = 31 في الأوكتت الأخير، فيكون 0.0.0.31.'},
+{t:'Subnetting',q:'A network needs 1000 usable hosts. What is the smallest subnet that fits?',o:['/22','/21','/23','/20'],a:0,e:'نحتاج 1024 عنوانًا إجماليًا على الأقل (1000 + 2)، أي 10 بتات للمضيفين، فيكون البادئة /22.'},
+{t:'Subnetting',q:'What is the range of usable hosts in 192.168.1.128/26?',o:['192.168.1.129 - 192.168.1.190','192.168.1.128 - 192.168.1.191','192.168.1.129 - 192.168.1.191','192.168.1.130 - 192.168.1.190'],a:0,e:'عنوان الشبكة 192.168.1.128 والبث 192.168.1.191، والأول الصالح 129 والأخير الصالح 190.'},
+{t:'Subnetting',q:'Which address is a valid host address in the 10.0.0.0/8 network?',o:['10.0.0.0','10.255.255.255','10.0.0.1','10.0.0.256'],a:2,e:'10.0.0.0 عنوان شبكة، و10.255.255.255 عنوان بث، و256 ليس رقمًا صالحًا في أوكتت. 10.0.0.1 عنوان مضيف صالح.'},
+/* ---- VLANs ---- */
+{t:'VLANs',q:'What is the default VLAN on a Cisco switch?',o:['VLAN 0','VLAN 1','VLAN 100','VLAN 99'],a:1,e:'VLAN 1 هي الافتراضية في سويتشات سيسكو، وكل المنافذ تنتمي إليها ما لم تُغيَّر.'},
+{t:'VLANs',q:'Which protocol adds a tag to Ethernet frames on a trunk link?',o:['802.1Q','802.11','802.3','ISL only'],a:0,e:'بروتوكول 802.1Q يضيف وسمًا (tag) من 4 بايت لإطار الإيثرنت لتحديد الـ VLAN على خط الـ trunk.'},
+{t:'VLANs',q:'What is the purpose of the native VLAN on a trunk port?',o:['To carry untagged traffic','To block all traffic','To carry only VLAN 1','To encrypt traffic'],a:0,e:'الـ native VLAN تحمل الحركة غير الموسومة (untagged) على الـ trunk، وافتراضيًا هي VLAN 1.'},
+{t:'VLANs',q:'Which command assigns switch port Fa0/5 to VLAN 20?',o:['switchport mode access','switchport access vlan 20','vlan 20 access','switchport vlan 20'],a:1,e:'الأمر الصحيح هو switchport access vlan 20، بعد تعيين المنفذ وضع access بالأمر switchport mode access.'},
+{t:'VLANs',q:'What is a trunk port?',o:['A port that connects to one host','A port that carries traffic for multiple VLANs','A port that is shut down','A port for wireless clients'],a:1,e:'منفذ الـ trunk يحمل حركة عدة VLANs بين سويتشين أو بين سويتش وراوتر، باستخدام الوسوم.'},
+{t:'VLANs',q:'Which VLAN range is the normal range on Cisco switches?',o:['1-1005','1-4094','1006-4094','0-100'],a:0,e:'النطاق العادي (normal range) هو 1 إلى 1005 ويُخزَّن في ملف vlan.dat. من 1006 إلى 4094 هو النطاق الموسع (extended).'},
+{t:'VLANs',q:'What problem does a VLAN help solve?',o:['It increases cable length','It reduces the size of broadcast domains','It replaces routers','It speeds up the CPU'],a:1,e:'كل VLAN هي نطاق بث مستقل، فتقسيم الشبكة إلى VLANs يقلل حركة البث ويحسّن الأمان.'},
+{t:'VLANs',q:'Which command shows the VLANs configured on a switch?',o:['show vlan brief','show ip route','show running-config vlan','show mac address-table'],a:0,e:'الأمر show vlan brief يعرض الـ VLANs والمنافذ المنتمية لكل منها وحالتها.'},
+{t:'VLANs',q:'What happens to traffic between two hosts in different VLANs without a router or Layer 3 switch?',o:['It is forwarded by the switch','It is blocked — VLANs cannot communicate directly','It is broadcast to all VLANs','It is tagged and delivered'],a:1,e:'الـ VLANs معزولة عن بعضها في الطبقة الثانية، والاتصال بينها يحتاج توجيهًا (router on a stick أو سويتش طبقة ثالثة).'},
+{t:'VLANs',q:'What is the 802.1Q tag size added to an Ethernet frame?',o:['2 bytes','4 bytes','8 bytes','12 bytes'],a:1,e:'وسم 802.1Q يضيف 4 بايت إلى الإطار (معرف البروتوكول 2 بايت + معلومات التحكم 2 بايت).'},
+/* ---- Routing / Static ---- */
+{t:'Routing',q:'What does a router use to choose the best path to a destination?',o:['The lowest administrative distance, then the lowest metric','The highest bandwidth only','The first route learned','The longest prefix match last'],a:0,e:'الراوتر يختار أولًا أقل Administrative Distance، وعند التساوي يختار أقل Metric. وأطول تطابق للبادئة (longest prefix match) له الأولوية في جدول التوجيه.'},
+{t:'Routing',q:'What is the administrative distance of a static route?',o:['0','1','90','110'],a:1,e:'المسافة الإدارية للمسار الثابت (static route) هي 1، وهي أقل من OSPF (110) وEIGRP (90)، لذلك تُفضَّل عند وجود عدة مسارات.'},
+{t:'Routing',q:'What is the administrative distance of a directly connected network?',o:['0','1','20','90'],a:0,e:'الشبكة المتصلة مباشرة بالراوتر لها مسافة إدارية 0، وهي الأكثر موثوقية.'},
+{t:'Routing',q:'Which command creates a default static route?',o:['ip route 0.0.0.0 0.0.0.0 192.168.1.1','ip route 192.168.1.0 255.255.255.0 0.0.0.0','ip default-route 192.168.1.1','router static 0.0.0.0'],a:0,e:'المسار الافتراضي يستخدم الشبكة 0.0.0.0 والقناع 0.0.0.0 مع عنوان الـ next-hop، فيطابق أي وجهة غير موجودة في الجدول.'},
+{t:'Routing',q:'What is a floating static route?',o:['A static route with a higher administrative distance used as backup','A route that changes every minute','A route learned by OSPF','A route to a wireless network'],a:0,e:'المسار الثابت العائم (floating) يُعطى مسافة إدارية أعلى من المسار الأساسي (مثل 10)، فيبقى احتياطيًا ويُستخدم فقط عند سقوط المسار الأساسي.'},
+{t:'Routing',q:'Which command displays the IPv4 routing table?',o:['show ip route','show ip interface brief','show running-config','show arp'],a:0,e:'الأمر show ip route يعرض جدول التوجيه: الشبكات المعروفة ومصدرها والمسافة الإدارية والمتريك وواجهة الخروج.'},
+{t:'Routing',q:'What is the next-hop address in a static route?',o:['The destination host address','The IP address of the next router on the path','The broadcast address','The router own loopback'],a:1,e:'عنوان الـ next-hop هو عنوان الراوتر التالي في الطريق إلى الوجهة، ويجب أن يكون على شبكة متصلة مباشرة.'},
+{t:'Routing',q:'When does a router drop a packet?',o:['When it has no route to the destination','When the packet is too small','When the TTL is 255','When the source is local'],a:0,e:'إذا لم يجد الراوتر مسارًا مطابقًا للوجهة ولا مسارًا افتراضيًا، يسقط الحزمة ويرسل رسالة ICMP Destination Unreachable.'},
+{t:'Routing',q:'What is the purpose of the default gateway on a host?',o:['To resolve hostnames','To forward traffic destined for other networks','To assign IP addresses','To block broadcasts'],a:1,e:'البوابة الافتراضية هي الراوتر الذي يرسل إليه المضيف الحركة المتجهة إلى شبكات أخرى، وتُضبط عادة على أول عنوان صالح في الشبكة.'},
+{t:'Routing',q:'Which routing protocol is a distance-vector protocol?',o:['OSPF','RIP','BGP','IS-IS'],a:1,e:'RIP بروتوكول distance-vector يعتمد على عدد القفزات (hop count) بحد أقصى 15 قفزة. OSPF هو link-state، وBGP هو path-vector.'},
+/* ---- OSPF ---- */
+{t:'OSPF',q:'What is the default administrative distance of OSPF?',o:['90','100','110','120'],a:2,e:'المسافة الإدارية لـ OSPF هي 110.'},
+{t:'OSPF',q:'What multicast address do OSPF routers use to send hello packets?',o:['224.0.0.5','224.0.0.9','224.0.0.10','224.0.0.1'],a:0,e:'راوترات OSPF ترسل حزم Hello إلى العنوان 224.0.0.5 (AllSPFRouters)، و224.0.0.6 للـ DR/BDR.'},
+{t:'OSPF',q:'What does the DR (Designated Router) do in OSPF?',o:['It forwards all user traffic','It reduces adjacencies on multiaccess networks by centralizing LSA exchange','It assigns IP addresses','It encrypts OSPF packets'],a:1,e:'الـ DR يقلل عدد العلاقات (adjacencies) في الشبكات متعددة الوصول: كل راوتر يتبادل مع الـ DR والـ BDR بدلًا من التبادل مع كل راوتر.'},
+{t:'OSPF',q:'Which OSPF area must all other areas connect to?',o:['Area 1','Area 0 (backbone)','Area 100','Area 51'],a:1,e:'المنطقة 0 (backbone area) هي المركز، وكل المناطق الأخرى يجب أن تتصل بها مباشرة أو عبر virtual link.'},
+{t:'OSPF',q:'What metric does OSPF use to choose the best path?',o:['Hop count','Bandwidth (cost = reference bandwidth / link bandwidth)','Delay','Load'],a:1,e:'OSPF يستخدم التكلفة (Cost) = عرض النطاق المرجعي (100 ميغابت افتراضيًا) ÷ عرض نطاق الرابط. الرابط الأسرع تكلفته أقل.'},
+{t:'OSPF',q:'What is the default OSPF cost of a 100 Mbps link?',o:['1','10','100','1000'],a:0,e:'التكلفة = 100,000,000 ÷ 100,000,000 = 1. لذلك كل الروابط بسرعة 100 ميغابت أو أعلى لها تكلفة 1 افتراضيًا ما لم يُغيَّر الـ reference-bandwidth.'},
+{t:'OSPF',q:'Which command enables OSPF process 1 and advertises 192.168.1.0/24 in area 0?',o:['router ospf 1 / network 192.168.1.0 0.0.0.255 area 0','router ospf 1 / network 192.168.1.0 255.255.255.0 area 0','ospf enable 1 / network 192.168.1.0 area 0','router ospf 1 / network 192.168.1.0 0.0.0.255 area 1'],a:0,e:'أمر network في OSPF يستخدم قناع wildcard (0.0.0.255 لشبكة /24) ويحدد المنطقة. انتبه: القناع هنا wildcard وليس subnet mask.'},
+{t:'OSPF',q:'What is the OSPF hello interval on broadcast networks by default?',o:['5 seconds','10 seconds','30 seconds','40 seconds'],a:1,e:'فاصل Hello الافتراضي في شبكات البث (broadcast) هو 10 ثوانٍ، وفاصل الـ Dead هو 40 ثانية (4 أضعاف).'},
+{t:'OSPF',q:'Which OSPF state means two routers have fully exchanged LSAs?',o:['Init','2-Way','ExStart','Full'],a:3,e:'حالة Full تعني اكتمال تبادل قواعد بيانات حالة الرابط (LSDB) بين الراوترين، وهي الحالة المطلوبة للعلاقة الكاملة.'},
+{t:'OSPF',q:'What does OSPF use to identify a router uniquely?',o:['MAC address','Router ID (highest loopback or active IP)','Hostname','Serial number'],a:1,e:'الـ Router ID يحدد الراوتر بشكل فريد، ويُختار من أعلى عنوان loopback، أو أعلى عنوان IP نشط إذا لم يوجد loopback.'},
+/* ---- NAT ---- */
+{t:'NAT',q:'What is the main purpose of NAT?',o:['To encrypt traffic','To translate private IP addresses to public ones','To speed up DNS','To create VLANs'],a:1,e:'NAT يحوّل العناوين الخاصة (RFC 1918) إلى عنوان عام واحد أو أكثر عند الخروج للإنترنت، فيوفّر العناوين العامة ويخفي الشبكة الداخلية.'},
+{t:'NAT',q:'What is PAT (Port Address Translation)?',o:['NAT with a different port for each internal host','Static NAT for servers','NAT without ports','A type of VPN'],a:0,e:'PAT (المعروف أيضًا بـ NAT overload) يشارك عنوانًا عامًا واحدًا بين عدة مضيفين داخليين بتمييز كل اتصال برقم منفذ مصدر مختلف.'},
+{t:'NAT',q:'Which command shows active NAT translations?',o:['show ip nat translations','show nat status','show ip route nat','show running-config nat'],a:0,e:'الأمر show ip nat translations يعرض جدول الترجمات النشطة: العنوان الداخلي والخارجي والمنافذ.'},
+{t:'NAT',q:'What is inside NAT vs outside NAT?',o:['Inside = public, outside = private','Inside = the private LAN, outside = the Internet','Inside = the DMZ only','They are the same'],a:1,e:'الواجهة inside تواجه الشبكة المحلية الخاصة، والواجهة outside تواجه الإنترنت. تُضبط بالأمرين ip nat inside و ip nat outside.'},
+{t:'NAT',q:'Which NAT type maps one private address to one public address permanently?',o:['Dynamic NAT','PAT','Static NAT','NAT overload'],a:2,e:'الـ Static NAT يربط عنوانًا خاصًا بعنوان عام محدد بشكل دائم، ويُستخدم عادة لخوادم يجب الوصول إليها من الإنترنت.'},
+{t:'NAT',q:'What is the NAT overload command for an interface pool?',o:['ip nat inside source list 1 interface Gig0/0 overload','ip nat outside overload','ip nat pool overload','nat pat enable'],a:0,e:'هذا الأمر يفعّل PAT: قائمة الوصول (ACL) تحدد الحركة المسموح ترجمتها، والواجهة الخارجية توفّر العنوان العام، وكلمة overload تفعّل مشاركة المنفذ.'},
+{t:'NAT',q:'Why is NAT useful for IPv4?',o:['It slows down IPv4 exhaustion by sharing public addresses','It replaces IPv6','It removes the need for routers','It encrypts packets'],a:0,e:'بفضل NAT تستطيع شبكة كاملة استخدام عنوان عام واحد، وهذا أخّر نفاد عناوين IPv4 سنوات طويلة.'},
+{t:'NAT',q:'In NAT terminology, what is the global address?',o:['The private address inside the LAN','The address as seen on the public Internet','The DNS server address','The gateway address'],a:1,e:'العنوان global هو العنوان كما يظهر على الإنترنت (العام)، بينما local هو العنوان داخل الشبكة الخاصة.'},
+{t:'NAT',q:'Which port does PAT use to distinguish sessions?',o:['The destination port only','The source port number','The IP protocol number','The MAC address'],a:1,e:'PAT يميّز كل جلسة برقم منفذ المصدر الفريد الذي يخصصه لكل اتصال صادر، فيعيد الردود إلى المضيف الصحيح.'},
+{t:'NAT',q:'What happens if a NAT pool runs out of public addresses in dynamic NAT (without overload)?',o:['New sessions are dropped until an address frees up','PAT starts automatically','The router reboots','Traffic is sent untranslated'],a:0,e:'في Dynamic NAT بدون overload، كل ترجمة تستهلك عنوانًا عامًا كاملًا، وعند نفاد العناوين تُسقط الجلسات الجديدة حتى يتحرر عنوان.'},
+/* ---- ACLs ---- */
+{t:'ACLs',q:'What does a standard ACL filter traffic by?',o:['Source IP address only','Destination IP only','Source and destination ports','Protocol type'],a:0,e:'الـ Standard ACL ترشّح حسب عنوان المصدر فقط، وتوضع عادة قرب الوجهة.'},
+{t:'ACLs',q:'What does an extended ACL filter traffic by?',o:['Source IP only','Source and destination IP, protocol, and ports','MAC address only','VLAN only'],a:1,e:'الـ Extended ACL ترشّح حسب المصدر والوجهة والبروتوكول (TCP/UDP) ورقم المنفذ، وتوضع عادة قرب المصدر.'},
+{t:'ACLs',q:'What is the implicit rule at the end of every ACL?',o:['Permit all','Deny all','Permit TCP only','Log all'],a:1,e:'كل ACL تنتهي ضمنيًا بـ deny ip any any: أي حركة لا تطابق أي سطر تُرفض. لذلك يجب كتابة permit صريح للحركة المسموحة.'},
+{t:'ACLs',q:'What is the number range for standard numbered ACLs?',o:['1-99','100-199','1000-1099','2000-2699'],a:0,e:'الـ Standard المرقمة من 1 إلى 99 (و1300-1999 للنطاق الموسع منها). الـ Extended المرقمة من 100 إلى 199 (و2000-2699).'},
+{t:'ACLs',q:'Which command applies ACL 10 to inbound traffic on interface Gig0/0?',o:['ip access-group 10 in','access-list 10 in','ip access-list 10 in','apply acl 10 inbound'],a:0,e:'الأمر ip access-group 10 in يطبّق القائمة على الواجهة في اتجاه الدخول (in). كلمة out تعني اتجاه الخروج.'},
+{t:'ACLs',q:'What does the wildcard mask 0.0.0.255 mean in an ACL?',o:['Match the first 24 bits exactly','Match only the last octet exactly','Match nothing','Match the whole address'],a:0,e:'في wildcard mask، 0 تعني "يجب أن يطابق" و1 تعني "لا يهم". 0.0.0.255 يعني طابق أول 3 أوكتتات وتجاهل الأخير — أي شبكة /24 كاملة.'},
+{t:'ACLs',q:'Where should a standard ACL normally be placed?',o:['As close to the source as possible','As close to the destination as possible','On the core switch only','On the DNS server'],a:1,e:'لأن الـ Standard ترشّح بالمصدر فقط، توضع قرب الوجهة حتى لا تحجب حركة كان يجب أن تمر عبر أجزاء أخرى من الشبكة.'},
+{t:'ACLs',q:'Which command creates a named extended ACL?',o:['ip access-list extended WEB-FILTER','access-list extended WEB-FILTER','ip acl extended WEB-FILTER','named acl WEB-FILTER'],a:0,e:'الأمر ip access-list extended NAME ينشئ قائمة موسعة مسماة، ثم تُكتب سطور permit/deny داخلها.'},
+{t:'ACLs',q:'What does "established" mean in an extended ACL rule?',o:['The connection was initiated from inside','It matches return traffic of an existing TCP connection (ACK/RST set)','The ACL is saved','The interface is up'],a:1,e:'كلمة established تطابق حزم TCP العائدة لاتصال قائم (بت ACK أو RST مضبوط)، وتُستخدم للسماح بالردود دون فتح الشبكة بالكامل.'},
+{t:'ACLs',q:'Can an ACL filter traffic based on the time of day?',o:['No, never','Yes, with a time-range applied to the ACE','Only on switches','Only with named ACLs'],a:1,e:'يمكن ربط سطر في ACL بنطاق زمني (time-range) فيُفعَّل الحكم فقط في الأوقات المحددة، مثل منع موقع معين أثناء ساعات العمل.'},
+/* ---- IPv6 ---- */
+{t:'IPv6',q:'How many bits is an IPv6 address?',o:['32','64','128','256'],a:2,e:'عنوان IPv6 طوله 128 بت، مقابل 32 بت في IPv4، وهذا يوفّر عددًا هائلًا من العناوين.'},
+{t:'IPv6',q:'What is the compressed form of 2001:0db8:0000:0000:0000:ff00:0042:8329?',o:['2001:db8::ff00:42:8329','2001:db8:0:0:0:ff00:42:8329','2001:db8::ff00:42:832','2001:db8::ff00:42:8329:0'],a:0,e:'تحذف الأصفار البادئة من كل مجموعة، وتُستبدل أطول سلسلة مجموعات صفرية متتالية بـ :: مرة واحدة فقط.'},
+{t:'IPv6',q:'What is the IPv6 loopback address?',o:['::1','fe80::1','::ffff','127.0.0.1'],a:0,e:'عنوان loopback في IPv6 هو ::1، ويقابل 127.0.0.1 في IPv4.'},
+{t:'IPv6',q:'Which IPv6 address type starts with fe80::?',o:['Global unicast','Link-local','Multicast','Unique local'],a:1,e:'العناوين fe80::/10 هي link-local: صالحة فقط داخل الرابط المحلي وتُستخدم للاكتشاف وبروتوكولات التوجيه.'},
+{t:'IPv6',q:'What replaces ARP in IPv6?',o:['DHCPv6','Neighbor Discovery Protocol (NDP)','ICMPv6 echo','SLAAC only'],a:1,e:'NDP (جزء من ICMPv6) يحل محل ARP: يكتشف الجيران ويحل العناوين إلى MAC ويكتشف الراوترات.'},
+{t:'IPv6',q:'What does SLAAC stand for and do?',o:['Stateless Address Autoconfiguration — hosts configure their own IPv6 address from the router prefix','A DHCP server mode','A security protocol','A routing protocol'],a:0,e:'SLAAC يتيح للمضيف تكوين عنوان IPv6 بنفسه من البادئة التي يعلنها الراوتر، دون خادم DHCP.'},
+{t:'IPv6',q:'What is the IPv6 address range for unique local addresses (ULA)?',o:['fc00::/7','fe80::/10','ff00::/8','2000::/3'],a:0,e:'العناوين المحلية الفريدة ULA في النطاق fc00::/7، وهي مقابل العناوين الخاصة RFC 1918 في IPv4.'},
+{t:'IPv6',q:'How many groups of hexadecimal digits are in a full IPv6 address?',o:['4','6','8','16'],a:2,e:'عنوان IPv6 الكامل يتكون من 8 مجموعات، كل مجموعة 4 أرقام ست عشرية، مفصولة بنقطتين.'},
+{t:'IPv6',q:'What is the IPv6 multicast prefix?',o:['ff00::/8','fe80::/10','2001::/16','::/128'],a:0,e:'عناوين البث المتعدد (multicast) في IPv6 تبدأ بـ ff00::/8.'},
+{t:'IPv6',q:'Which command shows IPv6 neighbors (like ARP table)?',o:['show ipv6 neighbors','show arp ipv6','show ip arp','show ipv6 route'],a:0,e:'الأمر show ipv6 neighbors يعرض جدول الجيران (IPv6 إلى MAC)، وهو مقابل show ip arp في IPv4.'},
+/* ---- Wireless ---- */
+{t:'Wireless',q:'Which Wi-Fi standard operates in the 5 GHz band and supports up to about 1.3 Gbps?',o:['802.11b','802.11g','802.11ac','802.11a only'],a:2,e:'802.11ac (Wi-Fi 5) يعمل في نطاق 5 GHz ويدعم سرعات نظرية حتى نحو 1.3 Gbps وأكثر مع قنوات أعرض و MU-MIMO.'},
+{t:'Wireless',q:'What does SSID stand for?',o:['Service Set Identifier — the name of a wireless network','Secure Signal ID','System Service ID','Single Station Identifier'],a:0,e:'SSID هو اسم الشبكة اللاسلكية الذي يراه المستخدمون عند البحث عن شبكات Wi-Fi.'},
+{t:'Wireless',q:'Which wireless security protocol is currently the strongest for home/small business use?',o:['WEP','WPA','WPA2','WPA3'],a:3,e:'WPA3 هو الأحدث والأقوى: تشفير أقوى وحماية ضد هجمات التخمين (SAE) وحماية أفضل للشبكات المفتوحة.'},
+{t:'Wireless',q:'What is the main disadvantage of the 2.4 GHz band compared to 5 GHz?',o:['Shorter range','More interference and slower speeds, but longer range','It cannot pass through walls','It needs a license'],a:1,e:'نطاق 2.4 GHz مداه أطول واختراقه للجدران أفضل، لكنه مزدحم (بلوتوث وأفران ميكروويف) وقنواته غير المتداخلة 3 فقط، فسرعته أقل.'},
+{t:'Wireless',q:'How many non-overlapping channels are in the 2.4 GHz band?',o:['1','3','11','14'],a:1,e:'في نطاق 2.4 GHz القنوات غير المتداخلة هي 1 و6 و11 فقط، لذلك تُستخدم هذه القنوات الثلاث عند تخطيط شبكات لاسلكية.'},
+{t:'Wireless',q:'What is a wireless access point (AP)?',o:['A device that connects wireless clients to the wired network','A type of router port','A firewall rule','A DHCP server'],a:0,e:'نقطة الوصول اللاسلكية تربط الأجهزة اللاسلكية بالشبكة السلكية، وتعمل كجسر بين الإذاعة والإيثرنت.'},
+{t:'Wireless',q:'What does WPA2 use for encryption?',o:['RC4','AES (CCMP)','DES','TKIP only'],a:1,e:'WPA2 يستخدم تشفير AES مع بروتوكول CCMP، وهو أقوى بكثير من TKIP/RC4 المستخدمين في WPA الأصلي.'},
+{t:'Wireless',q:'What is the purpose of a wireless controller (WLC)?',o:['To provide internet access','To centrally manage and configure multiple access points','To replace switches','To assign public IPs'],a:1,e:'المتحكم اللاسلكي يدير نقاط الوصول مركزيًا: الإعدادات والأمان والتجوال بين النقاط، وهو أساس شبكات المؤسسات.'},
+{t:'Wireless',q:'Which 802.11 standard introduced MIMO?',o:['802.11a','802.11b','802.11g','802.11n'],a:3,e:'802.11n (Wi-Fi 4) قدّم MIMO (هوائيات متعددة) وقنوات 40 MHz، فرفع السرعة النظرية إلى 600 Mbps.'},
+{t:'Wireless',q:'What happens during wireless roaming?',o:['The client disconnects from Wi-Fi entirely','The client moves from one AP to another while staying connected','The AP changes its SSID','The channel changes to 5 GHz'],a:1,e:'التجوال (roaming) هو انتقال العميل من نقطة وصول إلى أخرى في نفس الشبكة مع استمرار الاتصال، ويعتمد على قوة الإشارة.'},
+/* ---- Network Security ---- */
+{t:'Security',q:'What is the main purpose of a firewall?',o:['To speed up the network','To control traffic entering and leaving based on rules','To assign IP addresses','To encrypt Wi-Fi'],a:1,e:'جدار الحماية يفحص الحركة الداخلة والخارجة ويمنع أو يسمح حسب قواعد محددة، وهو خط الدفاع الأول للشبكة.'},
+{t:'Security',q:'What is a DMZ in network security?',o:['A zone for internal users only','A semi-trusted zone between the internal network and the internet for public servers','A type of VPN','A backup data center'],a:1,e:'الـ DMZ منطقة شبه موثوقة بين الشبكة الداخلية والإنترنت توضع فيها الخوادم العامة (ويب وبريد)، فلو اخترق خادم لا يصل المهاجم للشبكة الداخلية.'},
+{t:'Security',q:'What does a VPN do?',o:['It speeds up downloads','It creates an encrypted tunnel over a public network','It blocks all traffic','It replaces the firewall'],a:1,e:'الـ VPN ينشئ نفقًا مشفرًا عبر شبكة عامة مثل الإنترنت، فيتيح الوصول الآمن لشبكة الشركة من بعيد.'},
+{t:'Security',q:'What is a man-in-the-middle attack?',o:['An attack where the attacker secretly intercepts communication between two parties','A virus that deletes files','A flood of traffic','A password guessing attack'],a:0,e:'في هجوم الرجل في المنتصف يعترض المهاجم الاتصال بين طرفين ويقرأه أو يعدّله دون علمهما — والتشفير (HTTPS/VPN) هو الدفاع الأساسي.'},
+{t:'Security',q:'What is the purpose of port security on a switch?',o:['To speed up ports','To limit which MAC addresses can connect to a port','To assign VLANs automatically','To enable PoE'],a:1,e:'أمان المنافذ (port security) يحدد عناوين MAC المسموح لها بالاتصال بمنفذ معين، ويغلق المنفذ أو يقيّد الحركة عند مخالفة ذلك.'},
+{t:'Security',q:'What is a brute-force attack?',o:['Trying many passwords until one works','Flooding a server with traffic','Spoofing a MAC address','Eavesdropping on Wi-Fi'],a:0,e:'هجوم القوة الغاشمة يجرب كلمات مرور كثيرة حتى يجد الصحيحة. الدفاع: كلمات مرور قوية + قفل الحساب بعد محاولات فاشلة + مصادقة ثنائية.'},
+{t:'Security',q:'What does AAA stand for in network security?',o:['Authentication, Authorization, Accounting','Access, Administration, Auditing','Anti-virus, Anti-spam, Anti-malware','Address, Area, AS number'],a:0,e:'AAA تعني: المصادقة (من أنت؟)، والتفويض (ماذا يُسمح لك؟)، والمحاسبة (ماذا فعلت؟) — وتطبَّق بخوادم مثل RADIUS وTACACS+.'},
+{t:'Security',q:'What is the difference between a virus and a worm?',o:['A worm needs a host file, a virus does not','A worm spreads by itself across networks, a virus needs a host file to run','They are identical','A virus only affects routers'],a:1,e:'الدودة (worm) تنتشر ذاتيًا عبر الشبكة دون ملف مضيف، بينما الفيروس يحتاج ملفًا مضيفًا ليعمل وينتشر.'},
+{t:'Security',q:'Which protocol provides secure remote CLI access to a device?',o:['Telnet','SSH','FTP','HTTP'],a:1,e:'SSH يوفّر وصولًا آمنًا مشفرًا لسطر الأوامر (منفذ 22)، بينما Telnet يرسل كل شيء كنص واضح بما فيه كلمات المرور.'},
+{t:'Security',q:'What is the purpose of a honeypot?',o:['To speed up the network','To attract and study attackers away from real systems','To store passwords','To back up data'],a:1,e:'الـ honeypot نظام وهمي مصمم لجذب المهاجمين ومراقبة أساليبهم بعيدًا عن الأنظمة الحقيقية، فيساعد على فهم التهديدات.'},
+/* ---- OSI / TCP-IP ---- */
+{t:'OSI',q:'How many layers does the OSI model have?',o:['4','5','7','9'],a:2,e:'نموذج OSI من 7 طبقات: فيزيائية، ربط البيانات، شبكة، نقل، جلسة، عرض، تطبيق.'},
+{t:'OSI',q:'At which OSI layer does an IP address operate?',o:['Layer 2','Layer 3','Layer 4','Layer 7'],a:1,e:'عنوان IP يعمل في طبقة الشبكة (Layer 3)، وهي المسؤولة عن التوجيه بين الشبكات.'},
+{t:'OSI',q:'Which layer is responsible for reliable delivery with TCP?',o:['Network layer','Transport layer','Data link layer','Application layer'],a:1,e:'طبقة النقل (Layer 4) توفّر النقل الموثوق عبر TCP (إقرارات وإعادة إرسال)، بينما UDP غير موثوق لكنه أسرع.'},
+{t:'OSI',q:'What is the order of the OSI layers from bottom to top?',o:['Physical, Data Link, Network, Transport, Session, Presentation, Application','Application, Presentation, Session, Transport, Network, Data Link, Physical','Physical, Network, Data Link, Transport, Session, Presentation, Application','Data Link, Physical, Network, Transport, Session, Presentation, Application'],a:0,e:'الترتيب من الأسفل: فيزيائية (1)، ربط بيانات (2)، شبكة (3)، نقل (4)، جلسة (5)، عرض (6)، تطبيق (7).'},
+{t:'OSI',q:'Which protocol operates at the Application layer?',o:['IP','TCP','HTTP','Ethernet'],a:2,e:'HTTP بروتوكول طبقة التطبيق (Layer 7) لنقل صفحات الويب. IP في الطبقة 3، وTCP في الطبقة 4، وEthernet في الطبقة 2.'},
+{t:'OSI',q:'What is the PDU at Layer 3 called?',o:['Frame','Packet','Segment','Bit'],a:1,e:'وحدة بيانات البروتوكول: بت في الطبقة 1، وإطار (frame) في الطبقة 2، وحزمة (packet) في الطبقة 3، ومقطع (segment) في الطبقة 4.'},
+{t:'OSI',q:'Which TCP/IP model layer combines the OSI Session, Presentation and Application layers?',o:['Network Access','Internet','Transport','Application'],a:3,e:'نموذج TCP/IP من 4 طبقات: الوصول للشبكة، الإنترنت، النقل، والتطبيق — وطبقة التطبيق فيه تجمع الطبقات 5 و6 و7 من OSI.'},
+{t:'OSI',q:'What is encapsulation?',o:['Removing headers as data goes up the layers','Adding headers (and a trailer) as data goes down the layers','Encrypting data','Compressing data'],a:1,e:'التغليف (encapsulation): أثناء نزول البيانات عبر الطبقات يُضاف رأس لكل طبقة (ومقطع ذيل في الطبقة 2)، وتُزال أثناء الصعود (de-encapsulation).'},
+{t:'OSI',q:'Which device operates at Layer 2 of the OSI model?',o:['Router','Switch','Hub','Firewall'],a:1,e:'السويتش يعمل في الطبقة 2 ويعيد توجيه الإطارات حسب عناوين MAC. الراوتر في الطبقة 3، والـ Hub في الطبقة 1.'},
+{t:'OSI',q:'What port does HTTPS use by default?',o:['80','443','53','22'],a:1,e:'HTTPS يستخدم المنفذ 443 (HTTP العادي 80، وDNS 53، وSSH 22).'}
+];
+
+
+/* ================= Batch 1: Interview question bank (40 Q&A) ================= */
+var INTERVIEW_QS = [
+{en:'Tell me about yourself.',ar:'عرفنا بنفسك.',a:'اذكر اسمك، ودراستك (نظم معلومات الأعمال)، وخبرتك العملية باختصار (دعم فني، إدارة محل، شؤون عاملين)، ولماذا أنت مناسب للدور. اجعلها دقيقة واحدة، واختم بما تريد تعلمه.'},
+{en:'What is the difference between TCP and UDP?',ar:'ما الفرق بين TCP و UDP؟',a:'TCP موثوق: يتحقق من وصول البيانات ويعيد إرسال المفقود (مثل تصفح الويب والبريد). UDP سريع بدون تحقق (مثل البث المباشر والمكالمات). الاختيار يعتمد على التطبيق.'},
+{en:'What is DHCP and how does it work?',ar:'ما هو DHCP وكيف يعمل؟',a:'بروتوكول يوزع عناوين IP تلقائيًا على الأجهزة. العملية DORA: اكتشاف، عرض، طلب، تأكيد. المنافذ UDP 67/68.'},
+{en:'What is DNS?',ar:'ما هو DNS؟',a:'نظام يحول أسماء النطاقات (مثل google.com) إلى عناوين IP. يعمل على المنفذ 53، وأول خطوة عند مشكلة "الموقع لا يفتح" هي تجربة ping لعنوان IP ثم لاسم النطاق.'},
+{en:'A user says they have no internet. What do you do first?',ar:'مستخدم يقول إن الإنترنت لا يعمل. ماذا تفعل أولًا؟',a:'أتحقق من الأساسيات: الكابل/Wi-Fi، هل المشكلة لجهاز واحد أم للكل، ثم ping للبوابة ثم لعنوان خارجي ثم اسم نطاق — لتحديد مكان العطل بالضبط قبل أي إصلاح.'},
+{en:'What is a VLAN?',ar:'ما هي VLAN؟',a:'شبكة محلية افتراضية تقسم السويتش إلى نطاقات بث منفصلة لتحسين الأمان وتقليل حركة البث، وتُربط بين السويتشات بخط trunk وبروتوكول 802.1Q.'},
+{en:'What is the difference between a switch and a router?',ar:'ما الفرق بين السويتش والراوتر؟',a:'السويتش يعمل في الطبقة الثانية ويربط الأجهزة داخل الشبكة نفسها حسب MAC. الراوتر يعمل في الطبقة الثالثة ويربط بين الشبكات المختلفة حسب IP.'},
+{en:'What is subnetting and why do we use it?',ar:'ما هو الـ Subnetting ولماذا نستخدمه؟',a:'تقسيم شبكة كبيرة إلى شبكات فرعية أصغر لتقليل حركة البث وتحسين الأمان وإدارة العناوين بكفاءة. مثال: تقسيم 192.168.1.0/24 إلى أقسام لكل إدارة.'},
+{en:'How do you troubleshoot a printer that is not printing?',ar:'كيف تتعامل مع طابعة لا تطبع؟',a:'أتحقق من الطاقة والكابل/الشبكة، ثم من طابور الطباعة (ألغي المهام العالقة)، وأعيد تشغيل خدمة Print Spooler، وأتحقق من التعريف وعنوان IP الخاص بالطابعة.'},
+{en:'What is Active Directory?',ar:'ما هو Active Directory؟',a:'خدمة دليل من مايكروسوفت لإدارة المستخدمين والأجهزة والصلاحيات في الشبكة من مكان مركزي، مع سياسات المجموعة (Group Policy).'},
+{en:'What is the OSI model? Name its layers.',ar:'ما هو نموذج OSI؟ اذكر طبقاته.',a:'نموذج من 7 طبقات: فيزيائية، ربط بيانات، شبكة، نقل، جلسة، عرض، تطبيق. يُستخدم لوصف وتشخيص مشاكل الشبكة طبقةً طبقة.'},
+{en:'What is the difference between IPv4 and IPv6?',ar:'ما الفرق بين IPv4 و IPv6؟',a:'IPv4 عناوينه 32 بت (نحو 4 مليارات عنوان) وIPv6 عناوينه 128 بت. IPv6 لا يحتاج NAT، ويستخدم NDP بدل ARP، وSLAAC للتكوين التلقائي.'},
+{en:'What is NAT?',ar:'ما هو NAT؟',a:'تحويل العناوين الخاصة إلى عنوان عام عند الخروج للإنترنت. PAT يشارك عنوانًا واحدًا بين عدة أجهزة باستخدام أرقام المنافذ.'},
+{en:'How would you handle an angry user?',ar:'كيف تتعامل مع مستخدم غاضب؟',a:'أستمع بهدوء دون مقاطعة، وأتعاطف مع مشكلته، وأطمئنه أنني سأساعد، ثم أحل المشكلة خطوة بخطوة وأتابعه بعد الحل للتأكد من رضاه.'},
+{en:'What is a VPN and when would you use one?',ar:'ما هو VPN ومتى تستخدمه؟',a:'نفق مشفر عبر الإنترنت للوصول الآمن لشبكة الشركة عن بُعد، ويُستخدم للعمل من المنزل أو الفروع وحماية البيانات على الشبكات العامة.'},
+{en:'What is the difference between HTTP and HTTPS?',ar:'ما الفرق بين HTTP و HTTPS؟',a:'HTTPS هو HTTP مع تشفير TLS على المنفذ 443، فيحمي البيانات وكلمات المرور. HTTP على المنفذ 80 ويرسل البيانات كنص واضح.'},
+{en:'What is a firewall?',ar:'ما هو جدار الحماية؟',a:'نظام يفحص الحركة الداخلة والخارجة للشبكة ويمنع أو يسمح حسب قواعد، وهو خط الدفاع الأول ضد الوصول غير المصرح به.'},
+{en:'What do you know about RAID? Name common levels.',ar:'ماذا تعرف عن RAID؟ اذكر المستويات الشائعة.',a:'تقنية تجمع عدة أقراص: RAID 0 للسرعة بدون حماية، RAID 1 للمرآة، RAID 5 للتوازن بين السرعة والحماية بتوزيع بيانات التكافؤ (parity) على الأقراص، RAID 10 يجمع 1 و0.'},
+{en:'What is the command to check IP configuration on Windows?',ar:'ما الأمر لعرض إعدادات IP في ويندوز؟',a:'ipconfig في موجه الأوامر، وipconfig /all للتفاصيل الكاملة، وipconfig /release ثم /renew لتجديد العنوان من DHCP.'},
+{en:'How do you test connectivity to a server?',ar:'كيف تختبر الاتصال بخادم؟',a:'بأمر ping لعنوان IP ثم لاسم النطاق، ثم tracert لتتبع المسار ومعرفة أين يتوقف، ثم اختبار المنفذ المطلوب.'},
+{en:'What is a MAC address?',ar:'ما هو عنوان MAC؟',a:'عنوان فيزيائي فريد من 48 بت مكتوب على بطاقة الشبكة، يعمل في الطبقة الثانية، ويستخدمه السويتش لتوجيه الإطارات داخل الشبكة.'},
+{en:'What is the difference between a hub, a switch and a router?',ar:'ما الفرق بين Hub و Switch و Router؟',a:'Hub يبث لكل المنافذ (طبقة 1)، Switch يرسل للمنفذ الصحيح حسب MAC (طبقة 2)، Router يربط الشبكات ويوجه حسب IP (طبقة 3).'},
+{en:'What is Group Policy?',ar:'ما هي Group Policy؟',a:'سياسات مركزية في Active Directory تفرض إعدادات على المستخدمين والأجهزة (مثل كلمات المرور، خلفية سطح المكتب، تثبيت البرامج) دون الذهاب لكل جهاز.'},
+{en:'What is the difference between a virus and malware?',ar:'ما الفرق بين الفيروس والبرمجيات الخبيثة؟',a:'البرمجيات الخبيثة (malware) مصطلح عام يشمل الفيروسات والديدان وبرامج التجسس والفدية. الفيروس نوع منها يحتاج ملفًا مضيفًا ليعمل.'},
+{en:'How do you back up important data?',ar:'كيف تنسخ البيانات المهمة احتياطيًا؟',a:'أتبع قاعدة 3-2-1: ثلاث نسخ، على وسيطين مختلفين، ونسخة خارج الموقع. وأختبر الاستعادة دوريًا لأن نسخة لا تُختبر لا قيمة لها.'},
+{en:'What is DNS cache poisoning?',ar:'ما هو تسميم ذاكرة DNS؟',a:'هجوم يزرع سجلات DNS مزيفة في خادم أو جهاز، فيُعاد توجيه المستخدمين لمواقع خبيثة. الحل: DNSSEC وخوادم موثوقة ومسح الذاكرة.'},
+{en:'What is the default gateway?',ar:'ما هي البوابة الافتراضية؟',a:'عنوان الراوتر الذي يرسل إليه الجهاز الحركة المتجهة لشبكات أخرى، وغالبًا أول عنوان صالح في الشبكة.'},
+{en:'Explain the difference between POP3 and IMAP.',ar:'اشرح الفرق بين POP3 و IMAP.',a:'POP3 ينزّل البريد ويحذفه غالبًا من الخادم (جهاز واحد). IMAP يبقي البريد على الخادم ويزامنه بين الأجهزة. المنفذان 110 و143.'},
+{en:'What would you do if a computer is very slow?',ar:'ماذا تفعل إذا كان الحاسوب بطيئًا جدًا؟',a:'أفحص مدير المهام للعمليات المستهلكة للمعالج والذاكرة، ومساحة القرص، والبرامج التي تبدأ مع التشغيل، والفيروسات، ثم أقرر التنظيف أو الترقية (RAM/SSD).'},
+{en:'What is two-factor authentication (2FA)?',ar:'ما هي المصادقة الثنائية؟',a:'طبقة أمان إضافية: بعد كلمة المرور يُطلب رمز من الهاتف أو تطبيق، فحتى لو سُرقت كلمة المرور يبقى الحساب محميًا.'},
+{en:'What is the difference between a domain and a workgroup?',ar:'ما الفرق بين النطاق ومجموعة العمل؟',a:'في النطاق (domain) تُدار الحسابات والصلاحيات مركزيًا عبر خادم (Active Directory). في مجموعة العمل (workgroup) كل جهاز مستقل بإدارته.'},
+{en:'What is a proxy server?',ar:'ما هو خادم البروكسي؟',a:'وسيط بين المستخدمين والإنترنت: يمرر الطلبات نيابة عنهم، ويمكنه التخزين المؤقت (caching) والترشيح وإخفاء العناوين.'},
+{en:'How do you document an IT issue?',ar:'كيف توثق مشكلة تقنية؟',a:'أسجل: من أبلغ، ومتى، ووصف المشكلة، والخطوات التي جربتها، والحل، والوقت المستغرق. التوثيق الجيد يمنع تكرار المشكلة ويبني قاعدة معرفة.'},
+{en:'What is an IP conflict and how do you fix it?',ar:'ما هو تعارض عناوين IP وكيف تصلحه؟',a:'يحدث عندما يحمل جهازان نفس العنوان. الحل: أجد الجهازين (عادة واحد بعنوان ثابت والآخر من DHCP)، وأغيّر أحدهما أو أحجز العنوان في DHCP.'},
+{en:'What is the difference between a cold boot and a warm boot?',ar:'ما الفرق بين الإقلاع البارد والدافئ؟',a:'الإقلاع البارد (cold boot) تشغيل الجهاز من إيقاف كامل، أما الدافئ (warm boot) إعادة تشغيل دون فصل الطاقة. الإقلاع البارد يعيد فحص العتاد بالكامل.'},
+{en:'Why do you want to work in IT support?',ar:'لماذا تريد العمل في الدعم الفني؟',a:'لأنني أحب حل المشاكل ومساعدة الناس على إنجاز عملهم، ولدي خبرة عملية في صيانة الأجهزة والشبكات، وأتعلم باستمرار (أدرس CCNA) لأتطور في المجال.'},
+{en:'What are your strengths and weaknesses?',ar:'ما نقاط قوتك وضعفك؟',a:'نقاط قوتي: الصبر مع المستخدمين، وحل المشاكل خطوة بخطوة، والتعلم الذاتي السريع. نقطة ضعفي: لغتي الإنجليزية في المحادثة ما زالت تتطور، وأعمل على تحسينها يوميًا.'},
+{en:'What is a ticket system and why is it used?',ar:'ما هو نظام التذاكر ولماذا يُستخدم؟',a:'نظام لتسجيل طلبات الدعم وتتبعها وترتيب أولوياتها، فيضمن عدم ضياع أي طلب، ويقيس الأداء، ويبني قاعدة معرفة للحلول.'},
+{en:'What is the difference between 32-bit and 64-bit systems?',ar:'ما الفرق بين نظامي 32 بت و 64 بت؟',a:'نظام 64 بت يتعامل مع ذاكرة أكبر من 4 جيجابايت ويشغل برامج 64 بت الأسرع، بينما 32 بت محدود بـ 4 جيجابايت تقريبًا.'},
+{en:'Do you have experience with remote support tools?',ar:'هل لديك خبرة في أدوات الدعم عن بُعد؟',a:'نعم، استخدمت أدوات مثل AnyDesk وTeamViewer وQuick Assist للاتصال بأجهزة المستخدمين وحل مشاكلهم عن بُعد، مع شرح الخطوات لهم أثناء ذلك.'}
+];
+/* Approximate salary ranges — all figures are approximate (تقريبي) */
+var SALARY_RANGES = [
+{place:'مصر — دعم فني مبتدئ',range:'8,000 – 15,000 جنيه / شهريًا'},
+{place:'مصر — دعم فني (خبرة 1-3 سنوات)',range:'12,000 – 20,000 جنيه / شهريًا'},
+{place:'مصر — مسؤول شبكات',range:'15,000 – 30,000 جنيه / شهريًا'},
+{place:'مصر — مهندس شبكات (CCNA)',range:'20,000 – 35,000 جنيه / شهريًا'},
+{place:'السعودية — دعم فني',range:'4,000 – 7,000 ر.س / شهريًا'},
+{place:'السعودية — مسؤول شبكات',range:'6,000 – 10,000 ر.س / شهريًا'},
+{place:'الإمارات — دعم فني / شبكات',range:'4,000 – 8,000 د.إ / شهريًا'},
+{place:'الكويت — دعم فني / شبكات',range:'300 – 600 د.ك / شهريًا'},
+{place:'قطر — دعم فني / شبكات',range:'4,000 – 8,000 ر.ق / شهريًا'},
+{place:'البحرين — دعم فني / شبكات',range:'300 – 600 د.ب / شهريًا'}
+];
+
+
+/* ================= Batch 1: Troubleshooting simulator cases ================= */
+var SIM_CASES = [
+{title:'جهاز لا يصل إلى خادم الملفات',
+ topo:'PC-01 (192.168.1.50) ← SW-1 ← R-1 (192.168.1.1) ← SRV-01 (192.168.2.10) على شبكة أخرى.',
+ sym:'المستخدم يصل إلى الإنترنت وإلى زملائه، لكنه لا يفتح خادم الملفات SRV-01. زملاؤه في نفس الشبكة يصلون إليه بشكل طبيعي.',
+ quick:['ping 192.168.1.1','ping 8.8.8.8','ping 192.168.2.10','tracert 192.168.2.10','show ip route'],
+ term:{
+ 'ping 192.168.1.1':'Reply from 192.168.1.1: bytes=32 time=1ms TTL=64\nReply from 192.168.1.1: bytes=32 time=1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time=1ms TTL=64',
+ 'ping 8.8.8.8':'Reply from 8.8.8.8: bytes=32 time=18ms TTL=117\nReply from 8.8.8.8: bytes=32 time=17ms TTL=117\nReply from 8.8.8.8: bytes=32 time=19ms TTL=117\nReply from 8.8.8.8: bytes=32 time=18ms TTL=117',
+ 'ping 192.168.2.10':'Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.',
+ 'tracert 192.168.2.10':'Tracing route to 192.168.2.10\n  1    1 ms    1 ms    1 ms  192.168.1.1\n  2      *       *       *     Request timed out.\n  3      *       *       *     Request timed out.',
+ 'show ip route':'Gateway of last resort is 192.168.1.1\nC   192.168.1.0/24 is directly connected, GigabitEthernet0/0\nS*  0.0.0.0/0 [1/0] via 192.168.1.1\n(no route to 192.168.2.0/24 in the table)',
+ 'ipconfig':'IPv4 Address: 192.168.1.50\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.1\nDNS Servers: 8.8.8.8'},
+ diag:['البوابة الافتراضية خاطئة','الراوتر يفتقد مسارًا إلى شبكة الخادم 192.168.2.0/24','عنوان IP مكرر','كابل الشبكة تالف'],diagOk:1,
+ fix:['إضافة مسار ثابت: ip route 192.168.2.0 255.255.255.0 192.168.1.2','تغيير عنوان IP للجهاز','إعادة تشغيل السويتش','تغيير خادم DNS إلى 8.8.8.8'],fixOk:0,
+ explain:'الجهاز يصل إلى البوابة والإنترنت، لكن tracert يتوقف عند الراوتر وجدول التوجيه لا يحتوي مسارًا إلى 192.168.2.0/24. الحل: إضافة مسار ثابت إلى شبكة الخادم عبر الـ next-hop الصحيح.'},
+{title:'لا إنترنت في المكتب كله',
+ topo:'كل الأجهزة ← SW-1 ← R-1 ← مودم المزود (ISP) ← الإنترنت.',
+ sym:'كل أجهزة المكتب لا تفتح أي موقع، والشبكة الداخلية تعمل (الطابعة والملفات المشتركة تعمل).',
+ quick:['ping 192.168.1.1','ping 8.8.8.8','show ip interface brief','ipconfig'],
+ term:{
+ 'ping 192.168.1.1':'Reply from 192.168.1.1: bytes=32 time=1ms TTL=64\nReply from 192.168.1.1: bytes=32 time=1ms TTL=64\nReply from 192.168.1.1: bytes=32 time<1ms TTL=64\nReply from 192.168.1.1: bytes=32 time=1ms TTL=64',
+ 'ping 8.8.8.8':'Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.',
+ 'show ip interface brief':'Interface              IP-Address      Status  Protocol\nGigabitEthernet0/0   192.168.1.1     up      up\nGigabitEthernet0/1   84.22.10.5      down    down   <- WAN link',
+ 'ipconfig':'IPv4 Address: 192.168.1.50\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.1\nDNS Servers: 8.8.8.8',
+ 'tracert 8.8.8.8':'Tracing route to 8.8.8.8\n  1    1 ms    1 ms    1 ms  192.168.1.1\n  2      *       *       *     Request timed out.'},
+ diag:['خادم DNS متوقف','خط WAN (الإنترنت) متوقف — واجهة الراوتر الخارجية down','عنوان IP مكرر','عطل في السويتش الداخلي'],diagOk:1,
+ fix:['فحص كابل WAN وإعادة تشغيل المودم، ثم الاتصال بالمزود إن استمر العطل','تغيير عنوان IP لكل الأجهزة','إعادة ضبط السويتش','تثبيت خادم DNS جديد'],fixOk:0,
+ explain:'الشبكة الداخلية سليمة (ping للبوابة يعمل)، لكن واجهة WAN في الراوتر down والحركة تتوقف عند الراوتر. المشكلة خارجية: كابل المزود أو المودم أو انقطاع الخدمة.'},
+{title:'الشبكة بطيئة جدًا',
+ topo:'PC-07 متصل بمنفذ Fa0/12 في SW-1. باقي الأجهزة سرعتها طبيعية.',
+ sym:'جهاز واحد فقط بطيء جدًا في فتح الملفات والمواقع، مع انقطاعات متكررة، وباقي الأجهزة تعمل بسرعة طبيعية.',
+ quick:['ping 192.168.1.1','show ip interface brief','ping 192.168.1.50','ipconfig'],
+ term:{
+ 'ping 192.168.1.1':'Reply from 192.168.1.1: bytes=32 time=240ms TTL=64\nReply from 192.168.1.1: bytes=32 time=512ms TTL=64\nRequest timed out.\nReply from 192.168.1.1: bytes=32 time=380ms TTL=64',
+ 'show ip interface brief':'Interface          Status  Protocol\nFastEthernet0/12   up      up      (duplex: half, speed: 10 Mbps)\nFastEthernet0/1    up      up      (duplex: full, speed: 100 Mbps)',
+ 'ping 192.168.1.50':'Reply from 192.168.1.50: bytes=32 time<1ms TTL=128\nReply from 192.168.1.50: bytes=32 time<1ms TTL=128',
+ 'ipconfig':'IPv4 Address: 192.168.1.57\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.1'},
+ diag:['عدم تطابق الازدواجية (duplex mismatch) على منفذ الجهاز','خادم DNS بطيء','عنوان IP مكرر','فيروس على الجهاز'],diagOk:0,
+ fix:['ضبط المنفذ وبطاقة الشبكة على auto-negotiation أو full-duplex على الطرفين','تغيير عنوان IP','إعادة تثبيت ويندوز','شراء سويتش جديد'],fixOk:0,
+ explain:'زمن الاستجابة المرتفع وفقدان الحزم على جهاز واحد مع منفذ يعمل half-duplex بسرعة 10 Mbps يشير إلى عدم تطابق الازدواجية: أحد الطرفين full والآخر half فيحدث تصادم وإعادة إرسال. الحل: توحيد الإعداد على الطرفين.'},
+{title:'مستخدم لا يصل إلى خادم قسمه',
+ topo:'PC-22 في قسم المبيعات (VLAN 20) متصل بمنفذ Fa0/5. خادم المبيعات SRV-SALES على VLAN 20.',
+ sym:'موظف المبيعات لا يصل إلى خادم المبيعات، لكنه يصل إلى الإنترنت وخوادم الأقسام الأخرى.',
+ quick:['show vlan','ping 192.168.20.10','show ip interface brief','ipconfig'],
+ term:{
+ 'show vlan':'VLAN Name     Status    Ports\n---- ---------- --------- ------------------------------\n1    default    active    Fa0/1, Fa0/2, Fa0/3, Fa0/4\n10   HR         active    Fa0/5, Fa0/6\n20   Sales      active    Fa0/7, Fa0/8\n\nPort Fa0/5 is in VLAN 10 (HR), but PC-22 belongs to Sales (VLAN 20).',
+ 'ping 192.168.20.10':'Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.',
+ 'ping 192.168.1.1':'Reply from 192.168.1.1: bytes=32 time=1ms TTL=64\nReply from 192.168.1.1: bytes=32 time=1ms TTL=64',
+ 'ipconfig':'IPv4 Address: 192.168.20.22\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.20.1'},
+ diag:['المنفذ في VLAN خاطئة (VLAN 10 بدل VLAN 20)','البوابة الافتراضية خاطئة','خادم DNS متوقف','كابل تالف'],diagOk:0,
+ fix:['نقل المنفذ Fa0/5 إلى VLAN 20: switchport access vlan 20','تغيير عنوان IP إلى 192.168.10.22','إعادة تشغيل الراوتر','فتح منفذ trunk على Fa0/5'],fixOk:0,
+ explain:'الجهاز عنوانه من نطاق المبيعات 192.168.20.x لكن منفذه في VLAN 10 (الموارد البشرية)، فحركته لا تصل إلى خادم المبيعات في VLAN 20. الحل: تعيين المنفذ إلى VLAN 20.'},
+{title:'جهاز لا يخرج خارج شبكته',
+ topo:'PC-01 (192.168.1.50) ← SW-1 ← R-1 (192.168.1.1). باقي الأجهزة تعمل.',
+ sym:'المستخدم يصل إلى زملائه في نفس الشبكة، لكنه لا يصل إلى الإنترنت ولا إلى أي شبكة أخرى.',
+ quick:['ipconfig','ping 192.168.1.1','ping 8.8.8.8','ping 192.168.1.60'],
+ term:{
+ 'ipconfig':'IPv4 Address: 192.168.1.50\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.99',
+ 'ping 192.168.1.1':'Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.',
+ 'ping 192.168.1.60':'Reply from 192.168.1.60: bytes=32 time<1ms TTL=128\nReply from 192.168.1.60: bytes=32 time<1ms TTL=128',
+ 'ping 8.8.8.8':'Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.'},
+ diag:['البوابة الافتراضية خاطئة (192.168.1.99 غير موجودة)','عنوان IP مكرر','خادم DNS متوقف','السويتش متوقف'],diagOk:0,
+ fix:['تصحيح البوابة إلى 192.168.1.1','تغيير قناع الشبكة إلى 255.255.0.0','إعادة تشغيل السويتش','تغيير عنوان IP إلى 192.168.1.99'],fixOk:0,
+ explain:'الجهاز يصل لأجهزة شبكته (نفس نطاق البث) لكن البوابة المضبوطة 192.168.1.99 غير موجودة، فلا تخرج أي حزمة خارج الشبكة. الحل: تصحيح البوابة إلى 192.168.1.1.'},
+{title:'المواقع لا تفتح بالاسم',
+ topo:'PC-01 ← SW-1 ← R-1 ← الإنترنت. خادم DNS الداخلي 192.168.1.200.',
+ sym:'المواقع لا تفتح عند كتابة اسمها، لكن المستخدم يستطيع فتح موقع بعنوان IP مباشرة.',
+ quick:['ping 8.8.8.8','nslookup google.com','ping google.com','ipconfig'],
+ term:{
+ 'ping 8.8.8.8':'Reply from 8.8.8.8: bytes=32 time=18ms TTL=117\nReply from 8.8.8.8: bytes=32 time=17ms TTL=117\nReply from 8.8.8.8: bytes=32 time=19ms TTL=117\nReply from 8.8.8.8: bytes=32 time=18ms TTL=117',
+ 'nslookup google.com':'Server: 192.168.1.200\nDNS request timed out.\n    timeout was 2 seconds.\n*** Request to 192.168.1.200 timed out',
+ 'ping google.com':'Ping request could not find host google.com. Please check the name and try again.',
+ 'ipconfig':'IPv4 Address: 192.168.1.50\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.1\nDNS Servers: 192.168.1.200'},
+ diag:['خادم DNS الداخلي متوقف','البوابة الافتراضية خاطئة','كابل الشبكة تالف','عنوان IP مكرر'],diagOk:0,
+ fix:['تغيير خادم DNS إلى 8.8.8.8 مؤقتًا وإصلاح خادم DNS الداخلي','تغيير البوابة الافتراضية','إعادة تشغيل السويتش','تغيير عنوان IP'],fixOk:0,
+ explain:'ping لعنوان IP يعمل لكن تحويل الأسماء يفشل: المشكلة DNS وليست اتصالًا. خادم DNS الداخلي 192.168.1.200 لا يرد. الحل المؤقت: DNS عام (8.8.8.8)، ثم إصلاح الخادم الداخلي.'},
+{title:'تعارض في عنوان IP',
+ topo:'PC-01 و PC-02 على نفس الشبكة 192.168.1.0/24.',
+ sym:'الجهاز يتصل بالشبكة ثم ينقطع بشكل متقطع، وتظهر رسالة "There is an IP address conflict with another system on the network".',
+ quick:['ipconfig','ping 192.168.1.50','show ip interface brief','show ip route'],
+ term:{
+ 'ipconfig':'IPv4 Address: 192.168.1.50\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.1',
+ 'ping 192.168.1.50':'Reply from 192.168.1.50: bytes=32 time<1ms TTL=128\nReply from 192.168.1.50: bytes=32 time=45ms TTL=64\nReply from 192.168.1.50: bytes=32 time<1ms TTL=128\n(Note: TTL changes between replies — two different devices answer the same IP.)',
+ 'show ip interface brief':'All interfaces up/up. No errors on the switch ports.',
+ 'show ip route':'C 192.168.1.0/24 is directly connected, FastEthernet0/0\nS* 0.0.0.0/0 [1/0] via 192.168.1.1'},
+ diag:['عنوان IP مكرر على جهازين','البوابة الافتراضية خاطئة','خادم DNS متوقف','VLAN خاطئة'],diagOk:0,
+ fix:['إعطاء أحد الجهازين عنوانًا مختلفًا أو حجزه في DHCP، ثم ipconfig /release و /renew','تغيير البوابة الافتراضية','إعادة تشغيل السويتش','تغيير قناع الشبكة'],fixOk:0,
+ explain:'رسالة التعارض وتغير TTL في الردود تدل على أن جهازين يحملان نفس العنوان 192.168.1.50. الحل: تغيير عنوان أحدهما أو تحويله إلى DHCP مع حجز العنوان.'},
+{title:'جهاز لا يتصل بالشبكة نهائيًا',
+ topo:'PC-01 متصل بمنفذ Fa0/3 في SW-1 بكابل UTP.',
+ sym:'الجهاز لا يظهر أي اتصال بالشبكة، وأيقونة الشبكة تظهر "Network cable unplugged"، والمنفذ في السويتش لا يضيء.',
+ quick:['ipconfig','show ip interface brief','ping 192.168.1.1','show vlan'],
+ term:{
+ 'ipconfig':'Windows IP Configuration\n\nMedia State . . . . . . . . . . . : Media disconnected',
+ 'show ip interface brief':'Interface          IP-Address      Status  Protocol\nFastEthernet0/3    unassigned      down    down   <- no link\nFastEthernet0/1    unassigned      up      up',
+ 'ping 192.168.1.1':'PING: transmit failed. General failure.',
+ 'show vlan':'VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/1, Fa0/2, Fa0/3 (Fa0/3 down)'},
+ diag:['كابل الشبكة تالف أو غير موصول','البوابة الافتراضية خاطئة','خادم DHCP متوقف','عنوان IP مكرر'],diagOk:0,
+ fix:['فحص الكابل والموصلات واستبدال الكابل بآخر سليم','تغيير عنوان IP','إعادة تشغيل الراوتر','تغيير خادم DNS'],fixOk:0,
+ explain:'حالة Media disconnected والمنفذ down/down تعني غياب الاتصال الفيزيائي (الطبقة الأولى): الكابل غير موصول أو تالف أو الموصل معطوب. الحل يبدأ من الطبقة الفيزيائية: فحص الكابل واستبداله.'}
+];
+
+
+/* ================= Batch 1: Video lesson links =================
+   LESSON_LINKS maps each tool (panel) to its video lesson.
+   The channel does not exist yet: every URL is empty for now.
+   To publish a lesson later, just put the real YouTube URL in `url`. */
+var LESSON_LINKS = {
+  calc:     {title:'Subnet Calculator — حاسبة Subnet', url:''},
+  quiz:     {title:'CCNA Quiz — اختبار CCNA', url:''},
+  practice: {title:'Subnet Practice — تدريب Subnetting', url:''},
+  binary:   {title:'Binary Trainer — مدرب الثنائي', url:''},
+  vlsm:     {title:'VLSM Calculator — حاسبة VLSM', url:''},
+  wildcard: {title:'Wildcard Mask — القناع العكسي', url:''},
+  flash:    {title:'Flashcards — البطاقات التعليمية', url:''},
+  progress: {title:'My Progress — تقدمي', url:''},
+  ipv6:     {title:'IPv6 Calculator — حاسبة IPv6', url:''},
+  supernet: {title:'Supernet — تجميع الشبكات', url:''},
+  exam:     {title:'Exam Mode — وضع الامتحان', url:''},
+  ref:      {title:'Reference Tables — الجداول المرجعية', url:''},
+  cheat:    {title:'Cheat Sheet — ورقة الغش', url:''},
+  sim:      {title:'Troubleshooting Simulator — محاكي الأعطال', url:''},
+  design:   {title:'Company Network Designer — مصمم شبكة شركة', url:''},
+  bank:     {title:'CCNA Question Bank — بنك أسئلة CCNA', url:''},
+  interview:{title:'Interview Questions — أسئلة المقابلات', url:''},
+  daily:    {title:'Daily Challenge — التحدي اليومي', url:''},
+  lab:      {title:'Network Lab — المعمل التفاعلي', url:''},
+  cli:      {title:'CLI Trainer — مدرب أوامر سيسكو', url:''},
+  mock:     {title:'Mock Interview — محاكي المقابلات', url:''},
+  salary:   {title:'Salary Calculator — حاسبة الرواتب', url:''},
+  lessons:  {title:'Video Lessons — دروس الفيديو', url:''}
+};
+function showLesson(key) {
+  var l = LESSON_LINKS[key];
+  if (!l) return;
+  if (l.url) { window.open(l.url, '_blank'); return; }
+  document.getElementById('lessonTitle').textContent = l.title;
+  document.getElementById('lessonText').textContent = 'هذا الفيديو قادم قريبًا على قناة «شبكات مع عمرو» على يوتيوب. اشترك في القناة ليصلك فور نشره.';
+  document.getElementById('lessonOverlay').classList.add('open');
+}
+function closeLesson() { document.getElementById('lessonOverlay').classList.remove('open'); }
+function renderLessons() {
+  var wrap = document.getElementById('lessonsList');
+  if (!wrap) return;
+  var html = '';
+  Object.keys(LESSON_LINKS).forEach(function (k) {
+    if (k === 'lessons') return;
+    html += '<div class="review-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>' + LESSON_LINKS[k].title + '</b></div><button class="lesson-btn" style="margin:0;white-space:nowrap" type="button" onclick="showLesson(\'' + k + '\')">🎥 شاهد الشرح</button></div>';
+  });
+  wrap.innerHTML = html;
+}
+
+/* ================= Batch 1: Troubleshooting simulator ================= */
+var SIM_KEY = 'nettools-sim-v1';
+function loadSim() {
+  try { var s = JSON.parse(localStorage.getItem(SIM_KEY) || '{}'); return { correct: s.correct || 0, total: s.total || 0 }; } catch (e) { return { correct: 0, total: 0 }; }
+}
+function saveSim(s) { try { localStorage.setItem(SIM_KEY, JSON.stringify(s)); } catch (e) {} }
+var simIdx = 0, simDiagDone = false, simFixDone = false;
+function updateSimScore() {
+  var s = loadSim();
+  document.getElementById('simScore').textContent = 'Score: ' + s.correct + ' / ' + s.total;
+}
+function renderSimCases() {
+  var wrap = document.getElementById('simCases');
+  if (!wrap) return;
+  var html = '';
+  SIM_CASES.forEach(function (c, i) {
+    html += '<button class="chip' + (i === simIdx ? ' active' : '') + '" type="button" onclick="simLoad(' + i + ')">حالة ' + (i + 1) + ': ' + c.title + '</button>';
+  });
+  wrap.innerHTML = html;
+  updateSimScore();
+}
+function simPrint(text, cls) {
+  var t = document.getElementById('simTerm');
+  var div = document.createElement('div');
+  if (cls) div.className = cls;
+  div.textContent = text;
+  t.appendChild(div);
+  t.scrollTop = t.scrollHeight;
+}
+function simLoad(i) {
+  simIdx = i; simDiagDone = false; simFixDone = false;
+  var c = SIM_CASES[i];
+  document.getElementById('simCaseCard').style.display = 'block';
+  document.getElementById('simTitle').textContent = 'حالة ' + (i + 1) + ': ' + c.title;
+  document.getElementById('simTopo').textContent = 'التوصيل: ' + c.topo;
+  document.getElementById('simSymptoms').textContent = c.sym;
+  document.getElementById('simTerm').textContent = 'NetTools terminal — اكتب أمرًا أو اضغط على أحد الأوامر السريعة بالأسفل.\nType "help" لعرض الأوامر المتاحة.';
+  document.getElementById('simInput').value = '';
+  var q = '';
+  c.quick.forEach(function (cmd) { q += '<button class="chip" type="button" onclick="simQuickCmd(\'' + cmd.replace(/'/g, '') + '\')">' + cmd + '</button>'; });
+  document.getElementById('simQuick').innerHTML = q;
+  var d = '';
+  c.diag.forEach(function (opt, j) { d += '<button class="opt" type="button" onclick="simPickDiag(' + j + ')">' + opt + '</button>'; });
+  document.getElementById('simDiag').innerHTML = d;
+  document.getElementById('simFixWrap').style.display = 'none';
+  document.getElementById('simFix').innerHTML = '';
+  var ex = document.getElementById('simExplain');
+  ex.style.display = 'none'; ex.textContent = '';
+  document.getElementById('simNext').style.display = 'none';
+  renderSimCases();
+}
+function simQuickCmd(cmd) { document.getElementById('simInput').value = cmd; simRun(); }
+function simRun() {
+  var inp = document.getElementById('simInput');
+  var raw = inp.value.trim();
+  if (!raw) return;
+  var cmd = raw.toLowerCase();
+  simPrint('> ' + raw, 'cmd');
+  var c = SIM_CASES[simIdx];
+  if (cmd === 'help') {
+    simPrint('الأوامر المتاحة: ping <target> ، ipconfig ، ifconfig ، show ip interface brief ، show vlan ، show ip route ، nslookup <host> ، tracert <target> ، clear');
+  } else if (cmd === 'clear') {
+    document.getElementById('simTerm').textContent = '';
+  } else if (cmd === 'ifconfig' && c.term['ipconfig']) {
+    simPrint(c.term['ipconfig']);
+  } else if (c.term[cmd]) {
+    simPrint(c.term[cmd]);
+  } else if (cmd.indexOf('ping ') === 0) {
+    simPrint('Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.');
+  } else {
+    simPrint('Command not recognized in this simulation. Try: ping, ipconfig, show ip interface brief, show vlan, show ip route, nslookup, tracert', 'err');
+  }
+  inp.value = '';
+  document.getElementById('simInput').focus();
+}
+function simPickDiag(j) {
+  if (simDiagDone) return;
+  simDiagDone = true;
+  var c = SIM_CASES[simIdx];
+  var s = loadSim();
+  s.total++;
+  var btns = document.getElementById('simDiag').querySelectorAll('.opt');
+  btns.forEach(function (b, k) {
+    b.disabled = true;
+    if (k === c.diagOk) b.classList.add('correct');
+    if (k === j && k !== c.diagOk) b.classList.add('wrong');
+  });
+  if (j === c.diagOk) { s.correct++; simPrint('✔ تشخيص صحيح! +10 نقاط'); } else { simPrint('✘ تشخيص غير صحيح — التشخيص الصحيح مظلل بالأخضر.', 'err'); }
+  saveSim(s); updateSimScore();
+  var f = '';
+  c.fix.forEach(function (opt, k) { f += '<button class="opt" type="button" onclick="simPickFix(' + k + ')">' + opt + '</button>'; });
+  document.getElementById('simFix').innerHTML = f;
+  document.getElementById('simFixWrap').style.display = 'block';
+}
+function simPickFix(j) {
+  if (simFixDone) return;
+  simFixDone = true;
+  var c = SIM_CASES[simIdx];
+  var s = loadSim();
+  s.total++;
+  var btns = document.getElementById('simFix').querySelectorAll('.opt');
+  btns.forEach(function (b, k) {
+    b.disabled = true;
+    if (k === c.fixOk) b.classList.add('correct');
+    if (k === j && k !== c.fixOk) b.classList.add('wrong');
+  });
+  if (j === c.fixOk) { s.correct++; simPrint('✔ حل صحيح! +10 نقاط'); } else { simPrint('✘ هذا الحل لا يعالج السبب — الحل الصحيح مظلل بالأخضر.', 'err'); }
+  saveSim(s); updateSimScore();
+  var ex = document.getElementById('simExplain');
+  ex.innerHTML = '<b>الشرح:</b> ' + c.explain;
+  ex.style.display = 'block';
+  document.getElementById('simNext').style.display = 'block';
+}
+function simNextCase() { simLoad((simIdx + 1) % SIM_CASES.length); }
+
+/* ================= Batch 1: Company network designer ================= */
+function designPlan(baseStr, depts) {
+  var m = (baseStr || '').trim().match(/^(\d+\.\d+\.\d+\.\d+)\/(\d{1,2})$/);
+  if (!m) return { error: 'Invalid base network. Use the form 192.168.0.0/22' };
+  var baseIp = m[1], basePrefix = parseInt(m[2], 10);
+  var clean = depts.filter(function (d) { return d.name && d.hosts > 0; });
+  if (!clean.length) return { error: 'Add at least one department with hosts.' };
+  var sorted = clean.slice().sort(function (a, b) { return b.hosts - a.hosts; });
+  var res = vlsmAllocate(baseIp, basePrefix, sorted.map(function (d) { return d.hosts; }));
+  if (res.error) return { error: res.error };
+  var rows = res.subnets.map(function (s, i) {
+    var d = sorted[i];
+    return { dept: d.name, vlan: 10 * (i + 1), network: s.network + '/' + s.prefix, mask: s.mask, gateway: s.first, first: s.first, last: s.last, broadcast: s.broadcast, usable: s.usable, dns: '8.8.8.8' };
+  });
+  var used = res.subnets.reduce(function (a, s) { return a + Math.pow(2, 32 - s.prefix); }, 0);
+  var total = Math.pow(2, 32 - basePrefix);
+  return { rows: rows, base: res.baseNetwork + '/' + res.basePrefix, used: used, total: total, free: total - used, needed: clean.reduce(function (a, d) { return a + d.hosts; }, 0) };
+}
+var DES_PRESETS = {
+  office: [{ name: 'الإدارة', hosts: 10 }, { name: 'المبيعات', hosts: 25 }, { name: 'الدعم الفني', hosts: 15 }, { name: 'الموارد البشرية', hosts: 8 }],
+  school: [{ name: 'الإدارة', hosts: 12 }, { name: 'المعلمون', hosts: 40 }, { name: 'معمل الحاسوب 1', hosts: 30 }, { name: 'معمل الحاسوب 2', hosts: 30 }, { name: 'المكتبة', hosts: 10 }],
+  company: [{ name: 'الإدارة', hosts: 20 }, { name: 'المبيعات', hosts: 60 }, { name: 'تقنية المعلومات', hosts: 30 }, { name: 'المالية', hosts: 25 }, { name: 'الموارد البشرية', hosts: 15 }, { name: 'الضيوف (واي فاي)', hosts: 50 }]
+};
+function desRenderRows(list) {
+  var wrap = document.getElementById('desDepts');
+  var html = '';
+  list.forEach(function (d, i) {
+    html += '<div class="dept-row"><input type="text" placeholder="اسم القسم" value="' + d.name.replace(/"/g, '&quot;') + '" data-des-name="' + i + '"><input type="number" min="1" max="10000" placeholder="عدد الأجهزة" value="' + d.hosts + '" data-des-hosts="' + i + '"><button class="btn secondary" style="width:auto;margin-top:0;padding:8px 14px" type="button" onclick="desRemoveDept(' + i + ')">✕</button></div>';
+  });
+  wrap.innerHTML = html;
+}
+function desReadRows() {
+  var names = document.querySelectorAll('[data-des-name]');
+  var out = [];
+  names.forEach(function (el) {
+    var i = el.getAttribute('data-des-name');
+    var h = document.querySelector('[data-des-hosts="' + i + '"]');
+    out.push({ name: el.value.trim(), hosts: parseInt(h.value, 10) || 0 });
+  });
+  return out;
+}
+function desAddDept() {
+  var rows = desReadRows();
+  rows.push({ name: '', hosts: 10 });
+  desRenderRows(rows);
+}
+function desRemoveDept(i) {
+  var rows = desReadRows();
+  rows.splice(i, 1);
+  desRenderRows(rows.length ? rows : [{ name: '', hosts: 10 }]);
+}
+function desPreset(kind) {
+  desRenderRows(DES_PRESETS[kind].map(function (d) { return { name: d.name, hosts: d.hosts }; }));
+}
+function desGenerate() {
+  var err = document.getElementById('desError');
+  var plan = designPlan(document.getElementById('desBase').value, desReadRows());
+  if (plan.error) {
+    err.textContent = plan.error;
+    err.style.display = 'block';
+    document.getElementById('desResults').style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  var html = '';
+  plan.rows.forEach(function (r) {
+    html += '<tr><td>' + r.dept + '</td><td class="mono">VLAN ' + r.vlan + '</td><td>' + r.network + '</td><td>' + r.mask + '</td><td>' + r.gateway + '</td><td>' + r.dns + '</td><td>' + r.usable + '</td></tr>';
+  });
+  document.getElementById('desBody').innerHTML = html;
+  document.getElementById('desSummary').innerHTML = '<b>الشبكة الأساسية:</b> ' + plan.base + ' &nbsp;•&nbsp; <b>إجمالي الأجهزة المطلوبة:</b> ' + plan.needed + ' &nbsp;•&nbsp; <b>عناوين مستخدمة:</b> ' + plan.used + ' من ' + plan.total + ' &nbsp;•&nbsp; <b>عناوين حرة متبقية:</b> ' + plan.free;
+  document.getElementById('desNotes').innerHTML = 'البوابة (Gateway) لكل قسم هي أول عنوان صالح في شبكته. DNS الأساسي 8.8.8.8 والاحتياطي 1.1.1.1. يُنصح بحجز أول 10 عناوين في كل شبكة للخوادم والطابعات.';
+  document.getElementById('desResults').style.display = 'block';
+  document.getElementById('desCopyMsg').textContent = '';
+}
+function desCopy() {
+  var plan = designPlan(document.getElementById('desBase').value, desReadRows());
+  if (plan.error) return;
+  var lines = ['Network Plan — خطة الشبكة (' + plan.base + ')', ''];
+  plan.rows.forEach(function (r) {
+    lines.push(r.dept + ' — VLAN ' + r.vlan + ' — ' + r.network + ' — Mask ' + r.mask + ' — Gateway ' + r.gateway + ' — DNS ' + r.dns + ' — Usable ' + r.usable + ' (First ' + r.first + ' / Last ' + r.last + ' / Broadcast ' + r.broadcast + ')');
+  });
+  lines.push('', 'Total hosts needed: ' + plan.needed + ' | Addresses used: ' + plan.used + ' / ' + plan.total + ' | Free: ' + plan.free);
+  var text = lines.join('\n');
+  function done() { document.getElementById('desCopyMsg').textContent = 'تم نسخ الخطة بنجاح ✔'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { desCopyFallback(text); done(); });
+  } else { desCopyFallback(text); done(); }
+}
+function desCopyFallback(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+/* ================= Batch 1: CCNA question bank ================= */
+var CCNA_KEY = 'nettools-ccna-v1';
+function loadCcnaStats() {
+  try { return JSON.parse(localStorage.getItem(CCNA_KEY) || '{}'); } catch (e) { return {}; }
+}
+function saveCcnaStats(s) { try { localStorage.setItem(CCNA_KEY, JSON.stringify(s)); } catch (e) {} }
+var bankTopic = 'All', bankPool = [], bankIdx = 0, bankScore = 0, bankAnswers = [];
+function bankTopicList() {
+  var seen = {};
+  CCNA_BANK.forEach(function (q) { seen[q.t] = (seen[q.t] || 0) + 1; });
+  return seen;
+}
+function renderBankTopics() {
+  var counts = bankTopicList();
+  var topics = Object.keys(counts);
+  var html = '<button class="chip' + (bankTopic === 'All' ? ' active' : '') + '" type="button" onclick="bankSetTopic(\'All\')">الكل (' + CCNA_BANK.length + ')</button>';
+  topics.forEach(function (t) {
+    html += '<button class="chip' + (bankTopic === t ? ' active' : '') + '" type="button" onclick="bankSetTopic(\'' + t + '\')">' + t + ' (' + counts[t] + ')</button>';
+  });
+  document.getElementById('bankTopics').innerHTML = html;
+  document.getElementById('bankCount').textContent = CCNA_BANK.length + ' questions';
+  renderBankStats();
+}
+function bankSetTopic(t) { bankTopic = t; renderBankTopics(); }
+function renderBankStats() {
+  var stats = loadCcnaStats();
+  var topics = Object.keys(bankTopicList());
+  var html = '<b>نتيجتك حسب الموضوع:</b><div style="margin-top:8px">';
+  topics.forEach(function (t) {
+    var s = stats[t];
+    html += '<div style="display:flex;justify-content:space-between;font-size:.88rem;padding:4px 0;border-bottom:1px solid var(--line)"><span>' + t + '</span><span>' + (s ? s.c + ' / ' + s.t + ' (' + Math.round(s.c / s.t * 100) + '%)' : 'لم تبدأ بعد') + '</span></div>';
+  });
+  html += '</div>';
+  document.getElementById('bankStats').innerHTML = html;
+}
+function bankStart() {
+  var pool = CCNA_BANK.filter(function (q) { return bankTopic === 'All' || q.t === bankTopic; });
+  bankPool = shuffle(pool.slice()).slice(0, 10);
+  bankIdx = 0; bankScore = 0; bankAnswers = [];
+  document.getElementById('bankReview').style.display = 'none';
+  document.getElementById('bankQuizCard').style.display = 'block';
+  bankRenderQ();
+}
+function bankRenderQ() {
+  var q = bankPool[bankIdx];
+  document.getElementById('bankCounter').textContent = 'Question ' + (bankIdx + 1) + ' of ' + bankPool.length + ' — ' + q.t;
+  document.getElementById('bankScore').textContent = 'Score: ' + bankScore;
+  document.getElementById('bankProgress').style.width = (bankIdx / bankPool.length * 100) + '%';
+  document.getElementById('bankQ').textContent = q.q;
+  var html = '';
+  q.o.forEach(function (opt, i) { html += '<button class="opt" type="button" onclick="bankPick(' + i + ')">' + opt + '</button>'; });
+  document.getElementById('bankOpts').innerHTML = html;
+  var ex = document.getElementById('bankExplain');
+  ex.style.display = 'none'; ex.textContent = '';
+  document.getElementById('bankNext').style.display = 'none';
+}
+function bankPick(i) {
+  var q = bankPool[bankIdx];
+  var stats = loadCcnaStats();
+  var st = stats[q.t] || { c: 0, t: 0 };
+  st.t++;
+  var btns = document.getElementById('bankOpts').querySelectorAll('.opt');
+  btns.forEach(function (b, k) {
+    b.disabled = true;
+    if (k === q.a) b.classList.add('correct');
+    if (k === i && k !== q.a) b.classList.add('wrong');
+  });
+  var ok = (i === q.a);
+  if (ok) { bankScore++; st.c++; }
+  stats[q.t] = st; saveCcnaStats(stats);
+  bankAnswers.push({ q: q, picked: i, ok: ok });
+  var ex = document.getElementById('bankExplain');
+  ex.innerHTML = '<b>' + (ok ? 'إجابة صحيحة ✔' : 'إجابة غير صحيحة ✘ — الإجابة الصحيحة: ' + q.o[q.a]) + '</b><br>' + q.e;
+  ex.style.display = 'block';
+  document.getElementById('bankScore').textContent = 'Score: ' + bankScore;
+  document.getElementById('bankNext').style.display = 'block';
+  renderBankStats();
+}
+function bankNext() {
+  bankIdx++;
+  if (bankIdx < bankPool.length) { bankRenderQ(); return; }
+  document.getElementById('bankQuizCard').style.display = 'none';
+  var rev = document.getElementById('bankReview');
+  var html = '<div class="score-box"><div class="big">' + bankScore + ' / ' + bankPool.length + '</div><div class="msg">' + (bankScore === bankPool.length ? 'ممتاز! علامة كاملة 🎉' : bankScore >= bankPool.length * 0.7 ? 'نتيجة جيدة — راجع الأخطاء بالأسفل.' : 'لا بأس — راجع الشرح لكل سؤال وحاول مرة أخرى.') + '</div></div>';
+  bankAnswers.forEach(function (a, i) {
+    html += '<div class="review-item ' + (a.ok ? 'correct' : 'wrong') + '"><b>' + (i + 1) + '. ' + a.q.q + '</b><div class="ra">إجابتك: <b>' + a.q.o[a.picked] + '</b> — الإجابة الصحيحة: <b>' + a.q.o[a.q.a] + '</b></div><div class="ra">' + a.q.e + '</div></div>';
+  });
+  html += '<button class="btn" onclick="bankStart()">إعادة الاختبار (10 أسئلة جديدة)</button>';
+  rev.innerHTML = html;
+  rev.style.display = 'block';
+}
+
+/* ================= Batch 1: Interview questions bank ================= */
+function renderInterview() {
+  var list = document.getElementById('intList');
+  if (!list) return;
+  var q = (document.getElementById('intSearch').value || '').toLowerCase();
+  var html = '';
+  var shown = 0;
+  INTERVIEW_QS.forEach(function (item, i) {
+    if (q && item.en.toLowerCase().indexOf(q) === -1 && item.ar.indexOf(q) === -1 && item.a.indexOf(q) === -1) return;
+    shown++;
+    html += '<details class="review-item"><summary style="cursor:pointer;font-weight:700">' + (i + 1) + '. ' + item.en + '<br><span style="color:var(--muted);font-weight:400">' + item.ar + '</span></summary><div class="ra" style="margin-top:8px"><b>إجابة نموذجية:</b> ' + item.a + '</div></details>';
+  });
+  list.innerHTML = html || '<div style="color:var(--muted)">لا توجد نتائج مطابقة.</div>';
+  document.getElementById('intCount').textContent = shown + ' / ' + INTERVIEW_QS.length + ' questions';
+  var sal = document.getElementById('intSalary');
+  if (sal && !sal.dataset.done) {
+    var s = '<table class="ref-table" style="width:100%"><thead><tr><th>المكان / الدور</th><th>الراتب الشهري (تقريبي)</th></tr></thead><tbody>';
+    SALARY_RANGES.forEach(function (r) { s += '<tr><td>' + r.place + '</td><td class="mono">' + r.range + '</td></tr>'; });
+    s += '</tbody></table>';
+    sal.innerHTML = s;
+    sal.dataset.done = '1';
+  }
+}
+
+/* ================= Batch 1: Daily subnetting challenge ================= */
+var DAILY_KEY = 'nettools-daily-v1';
+function dailyHash(str) {
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++) { h = (h ^ str.charCodeAt(i)) * 16777619 >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function todayStr(d) {
+  d = d || new Date();
+  var m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+}
+function yesterdayStr() {
+  var d = new Date();
+  d.setDate(d.getDate() - 1);
+  return todayStr(d);
+}
+function dailyQuestionForDate(dateStr) {
+  var rng = mulberry32(dailyHash(dateStr));
+  var type = Math.floor(rng() * 5);
+  var fam = Math.floor(rng() * 3);
+  var ip;
+  if (fam === 0) { ip = '10.' + Math.floor(rng() * 256) + '.' + Math.floor(rng() * 256) + '.' + (1 + Math.floor(rng() * 254)); }
+  else if (fam === 1) { ip = '172.' + (16 + Math.floor(rng() * 16)) + '.' + Math.floor(rng() * 256) + '.' + (1 + Math.floor(rng() * 254)); }
+  else { ip = '192.168.' + Math.floor(rng() * 256) + '.' + (1 + Math.floor(rng() * 254)); }
+  var prefix = 22 + Math.floor(rng() * 7);
+  var info = subnetInfo(ip, prefix);
+  var q, answer;
+  if (type === 0) { q = 'ما عنوان الشبكة (Network address) لهذا العنوان؟'; answer = info.network; }
+  else if (type === 1) { q = 'ما عنوان البث (Broadcast address) لهذا العنوان؟'; answer = info.broadcast; }
+  else if (type === 2) { q = 'كم عدد العناوين الصالحة للاستخدام (usable hosts) في هذه الشبكة؟'; answer = String(parseInt(info.hosts.replace(/,/g, ''), 10)); }
+  else if (type === 3) { q = 'ما أول عنوان صالح للاستخدام (first usable host) في هذه الشبكة؟'; answer = info.first; }
+  else {
+    var need = 5 + Math.floor(rng() * 200);
+    var p = smallestPrefixForHosts(need);
+    q = 'ما أصغر بادئة (prefix) تستوعب ' + need + ' مضيفًا صالحًا؟ أجب مثل /26';
+    answer = '/' + p;
+    return { date: dateStr, type: type, ip: ip, prefix: prefix, q: q, answer: answer, need: need };
+  }
+  return { date: dateStr, type: type, ip: ip, prefix: prefix, q: q, answer: answer };
+}
+function levelForXp(xp) {
+  if (xp < 50) return { name: 'مبتدئ', next: 50, base: 0 };
+  if (xp < 150) return { name: 'متوسط', next: 150, base: 50 };
+  if (xp < 300) return { name: 'متقدم', next: 300, base: 150 };
+  return { name: 'خبير شبكات', next: null, base: 300 };
+}
+function loadDaily() {
+  try { var s = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}'); return { lastDate: s.lastDate || '', streak: s.streak || 0, xp: s.xp || 0, answered: s.answered || {} }; } catch (e) { return { lastDate: '', streak: 0, xp: 0, answered: {} }; }
+}
+function saveDaily(s) { try { localStorage.setItem(DAILY_KEY, JSON.stringify(s)); } catch (e) {} }
+var dailyQ = null;
+function renderDaily() {
+  var s = loadDaily();
+  var today = todayStr();
+  dailyQ = dailyQuestionForDate(today);
+  document.getElementById('dailyDate').textContent = today;
+  document.getElementById('dailyStreak').textContent = s.streak + ' 🔥';
+  document.getElementById('dailyXp').textContent = s.xp + ' XP';
+  var lv = levelForXp(s.xp);
+  document.getElementById('dailyLevel').textContent = lv.name;
+  var pct = lv.next === null ? 100 : Math.round((s.xp - lv.base) / (lv.next - lv.base) * 100);
+  document.getElementById('dailyXpBar').style.width = pct + '%';
+  document.getElementById('dailyQ').textContent = dailyQ.q;
+  document.getElementById('dailyNet').textContent = dailyQ.type === 4 ? 'شبكة تستوعب ' + dailyQ.need + ' مضيفًا' : dailyQ.ip + '/' + dailyQ.prefix;
+  var done = !!s.answered[today];
+  document.getElementById('dailyAns').disabled = done;
+  document.getElementById('dailyCheck').disabled = done;
+  var fb = document.getElementById('dailyFeedback');
+  var ex = document.getElementById('dailyExplain');
+  if (done) {
+    fb.innerHTML = '<span class="ok">✔ أجبت على تحدي اليوم — عُد غدًا لتحدٍّ جديد!</span>';
+    ex.style.display = 'none';
+  } else {
+    fb.textContent = '';
+    ex.style.display = 'none';
+  }
+}
+function dailyCheck() {
+  var s = loadDaily();
+  var today = todayStr();
+  if (s.answered[today]) return;
+  var raw = document.getElementById('dailyAns').value.trim().replace(/\s+/g, '');
+  var fb = document.getElementById('dailyFeedback');
+  var ex = document.getElementById('dailyExplain');
+  if (!raw) { fb.innerHTML = '<span class="bad">اكتب إجابتك أولًا.</span>'; return; }
+  var ok = false;
+  if (dailyQ.type === 4) {
+    ok = (raw === dailyQ.answer) || (raw === dailyQ.answer.slice(1));
+  } else if (dailyQ.type === 2) {
+    ok = (parseInt(raw, 10) === parseInt(dailyQ.answer, 10));
+  } else {
+    ok = (raw === dailyQ.answer);
+  }
+  s.answered[today] = true;
+  s.lastDate = today;
+  var fbMsg = '';
+  if (ok) {
+    s.xp += 10;
+    // streak continues only if yesterday was also answered, otherwise restart at 1
+    var prevState = loadDaily();
+    s.streak = prevState.answered[yesterdayStr()] ? prevState.streak + 1 : 1;
+    fbMsg = '<span class="ok">✔ إجابة صحيحة! +10 XP 🎉</span>';
+  } else {
+    fbMsg = '<span class="bad">✘ إجابة غير صحيحة — الإجابة الصحيحة: ' + dailyQ.answer + '</span>';
+  }
+  saveDaily(s);
+  renderDaily();
+  // set feedback AFTER renderDaily, so it is not wiped by the re-render
+  fb.innerHTML = fbMsg;
+  var info = subnetInfo(dailyQ.ip, dailyQ.prefix);
+  ex.innerHTML = '<b>شرح:</b> الشبكة ' + dailyQ.ip + '/' + dailyQ.prefix + ' — عنوان الشبكة ' + info.network + '، البث ' + info.broadcast + '، أول مضيف ' + info.first + '، آخر مضيف ' + info.last + '، عناوين صالحة ' + info.hosts + '.';
+  ex.style.display = 'block';
+}
+
+
+/* ================= Batch 1 init ================= */
+function initBatch1() {
+  renderSimCases();
+  simLoad(0);
+  desRenderRows(DES_PRESETS.office);
+  renderBankTopics();
+  renderInterview();
+  renderDaily();
+  renderLessons();
+}
+
+
   window.restartQuiz = startQuiz;
   startQuiz();
   calculate(); // prefill an example result
@@ -1634,12 +3561,28 @@ if (typeof document !== 'undefined') {
   newBinary();
   fcOrder = FLASHCARDS.map(function (_, i) { return i; });
   renderCard();
+  initBatch1();
+  initBatch2();
   if (location.hash === '#quiz') showPanel('quiz');
+}
+
+/* ---------- Theme (dark / light) ---------- */
+if (typeof document !== 'undefined') {
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    document.body.classList.toggle('light', t === 'light');
+    if (themeBtn) themeBtn.textContent = t === 'light' ? 'Dark mode' : 'Light mode';
+    try { localStorage.setItem('nettools-theme', t); } catch (e) {}
+  }
+  var savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('nettools-theme') || 'dark'; } catch (e) {}
+  if (themeBtn) themeBtn.onclick = function () { applyTheme(document.body.classList.contains('light') ? 'dark' : 'light'); };
+  applyTheme(savedTheme);
 }
 
 /* node test export */
 if (typeof module !== 'undefined') {
-  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks };
+  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate };
 }
 </script>
 </body>
