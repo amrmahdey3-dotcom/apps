@@ -2,68 +2,144 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Job Hunt Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1b2430;--mute:#667085;--line:#e3e7ee;--bg:#f4f6fa;--brand:#1f4e8c;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:var(--brand);color:#fff;padding:14px 18px}header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:12px;opacity:.85}
-nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
-nav button{border:0;background:none;padding:12px 16px;font-size:14px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
-nav button.on{color:var(--brand);border-color:var(--brand);font-weight:600}
-main{max-width:1180px;margin:0 auto;padding:16px}
-.tab{display:none}.tab.on{display:block}
+:root{
+  --navy-950:#0a1b33; --navy-900:#10233f; --navy-800:#16365c; --navy-700:#1f4e8c; --navy-600:#2e6db4; --navy-500:#3e84c7;
+  --sky-500:#0ea5e9; --sky-100:#e0f2fe;
+  --gold:#ffd666; --gold-500:#e9b949; --gold-soft:#fef3c7; --gold-text:#92600a;
+  --brand:#1f4e8c; --brand-2:#2e6db4; --brand-deep:#16365c; --accent:#0ea5e9; --accent-soft:#e0f2fe;
+  --bg:#eef2f7; --surface:#ffffff; --surface-2:#f5f8fb; --ink:#17222e; --muted:#5b6b7c; --mute:#5b6b7c;
+  --line:#dbe2ea; --line-strong:#c3cedb; --input-bg:#ffffff;
+  --good:#067647; --good-bg:#dcfae6; --warn:#b54708; --warn-bg:#fffaeb; --bad:#b42318; --bad-bg:#fef3f2;
+  --warn-line:#f0d58a; --due-bg:#fff3cd; --soon-bg:#e6f4ea; --header-text:#cfe0f2; --white:#ffffff;
+  --fs-display:22px; --fs-section:20px; --fs-card-title:16px; --fs-body:15px; --fs-label:12px; --fs-small:13px; --fs-stat-num:28px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);
+  --shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);
+  --shadow-lg:0 8px 28px rgba(16,24,40,.14);
+  --shadow:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);
+  --radius:16px;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+body.dark{
+  --brand:#3b82f6; --brand-2:#60a5fa; --brand-deep:#93c5fd; --accent:#38bdf8; --accent-soft:#0c2f45;
+  --bg:#0b1424; --surface:#152238; --surface-2:#1b2c47; --ink:#e6edf5; --muted:#93a3b8; --mute:#93a3b8;
+  --line:#27394f; --line-strong:#3a4f6a; --input-bg:#0e1a2e;
+  --good:#4ade80; --good-bg:#14532d; --warn:#fbbf24; --warn-bg:#451a03; --bad:#f87171; --bad-bg:#450a0a;
+  --warn-line:#92400e; --due-bg:#422006; --soon-bg:#14532d; --header-text:#cfe0f2;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);
+  --shadow-md:0 4px 18px rgba(0,0,0,.35);
+  --shadow-lg:0 8px 28px rgba(0,0,0,.5);
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 var(--font);color:var(--ink);background:var(--bg)}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:20}
+header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-600));color:var(--white);border-bottom:2px solid var(--accent)}
+.h-inner{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.h-title{min-width:0}
+header h1{margin:0;font-size:var(--fs-display);font-weight:800;letter-spacing:.2px}
+header p{margin:4px 0 0;font-size:13px;color:var(--header-text)}
+header p.credit{color:var(--gold);font-weight:600}
+.h-controls{display:flex;align-items:center;gap:8px;flex:none}
+.theme-btn{height:36px;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s ease}
+.theme-btn:hover{background:rgba(255,255,255,.22)}
+nav{display:flex;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;padding:0 10px;scrollbar-width:none;scroll-snap-type:inline mandatory;mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+nav::-webkit-scrollbar{display:none}
+[dir="rtl"] nav{mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+nav button{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0 16px;height:44px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap;scroll-snap-align:start;transition:color .15s ease,background-color .15s ease}
+nav button:hover{color:var(--ink);background:var(--surface-2)}
+nav button.on{color:var(--brand);font-weight:700}
+nav button.on::after{content:"";position:absolute;bottom:0;inset-inline:12px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+.ic{width:18px;height:18px;flex:none}
+nav button .ic{width:20px;height:20px}
+button.b .ic,button.g .ic,.view-toggle button .ic{width:18px;height:18px}
+main{max-width:1180px;margin:0 auto;padding:20px 16px}
+.tab{display:none}
+.tab.on{display:block}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
-.card h2{font-size:15px;margin:0 0 10px}
-label{display:block;font-size:12px;color:var(--mute);margin:8px 0 2px}
-input,textarea,select{width:100%;padding:8px;border:1px solid #cfd5df;border-radius:6px;font:inherit;background:#fff}
-textarea{min-height:70px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.card h2{display:flex;align-items:center;gap:10px;font-size:var(--fs-card-title);margin:0 0 12px;font-weight:700;letter-spacing:.1px}
+.card h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
+.card h3{font-size:15px;font-weight:700;margin:16px 0 8px}
+label{display:block;font-size:var(--fs-label);color:var(--muted);margin:8px 0 4px;font-weight:600}
+input,textarea,select{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--input-bg);color:var(--ink)}
+textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.25)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
-button.b{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}
-button.g{background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
-button.x{background:none;border:0;color:#b42318;cursor:pointer;font-size:13px}
-.item{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#fafbfd}
-.note{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:14px}
+button.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:var(--white);border:0;border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+button.b:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.b:active{transform:translateY(0)}
+button.g{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600;transition:background-color .15s ease,transform .15s ease}
+button.g:hover{background:var(--surface-2)}
+button.x{background:none;border:0;color:var(--bad);cursor:pointer;font-size:13px;font-weight:600;border-radius:var(--r-sm);padding:4px 8px;transition:background-color .15s ease}
+button.x:hover{background:var(--bad-bg)}
+.item{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-bottom:10px;background:var(--surface-2)}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 14px;font-size:13px;margin-bottom:14px;color:var(--warn)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .tools input,.tools select{width:auto}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
-th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#eef2f8;font-size:12px}
-td input,td select{padding:4px;font-size:13px;min-width:90px}
-.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.stat span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px}
-.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
-.dash .d{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.dash .d b{display:block;font-size:22px;color:var(--brand)}
-.dash .d span{font-size:12px;color:var(--mute)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:middle}
+th{background:var(--surface-2);font-size:var(--fs-label);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line-strong)}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+td input,td select{padding:4px;font-size:13px;min-width:90px;height:32px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat span{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 10px;font-size:12px;font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--warn-bg);color:var(--warn);margin-top:4px}
+.badge-good{background:var(--good-bg);color:var(--good)}
+.badge-bad{background:var(--bad-bg);color:var(--bad)}
+td textarea{min-height:44px;font-size:13px;padding:6px 8px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.dash .d{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease}
+.dash .d:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.dash .d::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--brand-deep),var(--brand),var(--accent))}
+.dash .d .d-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--brand);margin-bottom:8px}
+.dash .d .d-ic .ic{width:22px;height:22px}
+.dash .d b{display:block;font-size:var(--fs-stat-num);line-height:1.15;color:var(--brand);font-weight:800}
+.dash .d span{font-size:13px;color:var(--muted)}
 .fbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.fbtns button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--mute)}
-.fbtns button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-tr.due td{background:#fff3cd}
-tr.soon td{background:#e6f4ea}
+.fbtns button{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);height:32px;padding:0 14px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+.fbtns button:hover{border-color:var(--brand);color:var(--brand)}
+.fbtns button.on{background:var(--brand);color:var(--white);border-color:var(--brand)}
+tr.due td{background:var(--due-bg)}
+tr.soon td{background:var(--soon-bg)}
 .due-list{list-style:none;margin:0;padding:0}
-.due-list li{padding:8px 10px;border:1px solid #f0d58a;border-radius:8px;margin-bottom:8px;background:#fff8e1;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.tpl{white-space:pre-wrap;background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.5 system-ui,Segoe UI,Arial,sans-serif;margin:0 0 8px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.due-list li{padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:var(--r-md);margin-bottom:8px;background:var(--surface-2);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tpl{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;font:13px/1.5 var(--font);margin:0 0 8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 @media(max-width:520px){.row3{grid-template-columns:1fr}}
 .kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
-.kcol{flex:0 0 220px;background:#f4f6fa;border:1px solid var(--line);border-radius:10px;padding:10px}
-.kcol h3{margin:0 0 8px;font-size:13px}
-.kcol h3 span{color:var(--mute);font-weight:400}
-.kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.kcol{flex:0 0 240px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;box-shadow:var(--shadow-sm)}
+.kcol h3{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;padding:0 2px;font-size:13px}
+.kcol h3 span{color:var(--brand);font-weight:700;background:var(--accent-soft);border-radius:var(--r-pill);padding:1px 8px;font-size:11px}
+.kcard{background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--brand-2);border-radius:var(--r-md);padding:12px;margin-bottom:8px;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
 .kcard b{display:block;font-size:13px}
-.kcard span{font-size:12px;color:var(--mute)}
-.kcard:hover{border-color:var(--brand)}
+.kcard span{font-size:12px;color:var(--muted)}
+.kcard:hover{border-color:var(--brand);border-inline-start-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .view-toggle{display:flex;gap:6px}
-.view-toggle button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--mute)}
-.view-toggle button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.goalbar{height:10px;background:#e3e7ee;border-radius:6px;overflow:hidden;margin:6px 0}
-.goalbar i{display:block;height:100%;background:var(--brand)}
+.view-toggle button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);height:32px;padding:0 14px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+.view-toggle button.on{background:var(--brand);color:var(--white);border-color:var(--brand)}
+.goalbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.goalbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent))}
 .check-list label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);margin:0 0 8px}
-.check-list input{width:auto;margin-top:3px}
+.check-list input{width:auto;height:auto;margin-top:3px}
 .qa textarea{min-height:56px}
 tr.flash td{outline:2px solid var(--brand);outline-offset:-2px}
-.ai-note{text-align:center;font-size:12px;color:var(--mute);background:#fff;border-bottom:1px solid var(--line);margin:0;padding:6px 12px}
-footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
+.app-note{text-align:center;font-size:12px;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--line);margin:0;padding:6px 12px}
+#noapps{background:var(--surface-2);border:1.5px dashed var(--line-strong);border-radius:var(--r-lg);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--ink);font-size:13px;font-weight:600;padding:24px 10px;border-top:1px solid var(--line)}
+#paperwrap{position:sticky;top:124px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
 /* CV paper */
 #paperwrap{position:sticky;top:56px}
 #cv{background:#fff;color:#1b2430;padding:34px 38px;box-shadow:0 2px 14px rgba(0,0,0,.12);font:12.5px/1.45 Calibri,"Segoe UI",Arial,sans-serif}
@@ -71,20 +147,43 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
 #cv .t{font-size:14px;color:#1f4e8c;font-weight:600;margin-bottom:4px}
 #cv .ct{font-size:11.5px;color:#4a5565;padding-bottom:8px;border-bottom:2px solid #1f4e8c;margin-bottom:6px}
 #cv h3{margin:12px 0 4px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#14365f;border-bottom:1px solid #d5dbe5;padding-bottom:2px}
-#cv .hd{display:flex;justify-content:space-between;gap:10px;font-weight:600}#cv .hd span:last-child{font-weight:400;color:#4a5565;text-align:right}
-#cv .sub{color:#4a5565;font-size:11.5px}#cv ul{margin:2px 0 6px;padding-left:18px}#cv p{margin:3px 0}
+#cv .hd{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+#cv .hd span:last-child{font-weight:400;color:#4a5565;text-align:right}
+#cv .sub{color:#4a5565;font-size:11.5px}
+#cv ul{margin:2px 0 6px;padding-left:18px}
+#cv p{margin:3px 0}
 #cv a{color:inherit;text-decoration:none}
+@media(max-width:520px){
+  .h-inner{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 12px;min-height:0}
+  header h1{font-size:19px}
+  header p{font-size:12.5px}
+  main{padding:14px 12px}
+  .card{padding:16px}
+  #cv{padding:22px 18px}
+  #paperwrap{position:static}
+  nav{padding:0 8px}
+  nav button{padding:0 12px;font-size:13px}
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kcol{flex-basis:200px}
+  .stat span{font-size:12px}
+}
 @media print{
  @page{size:A4;margin:12mm}
- body{background:#fff}header,nav,footer,.ai-note,.noprint,#tab-profile .edit{display:none!important}
- .tab{display:none!important}#tab-profile{display:block!important}
- .grid{display:block}#paperwrap{position:static}main{padding:0;max-width:none}
+ body{background:#fff}
+ body.dark{--bg:#fff;--surface:#fff;--ink:#1b2430;--muted:#667085;--line:#e3e7ee}
+ header,nav,footer,.app-note,.noprint,#tab-profile .edit{display:none!important}
+ .tab{display:none!important}
+ #tab-profile{display:block!important}
+ .grid{display:block}
+ #paperwrap{position:static}
+ main{padding:0;max-width:none}
  #cv{box-shadow:none;padding:0}
 }
+
 </style></head><body>
-<header><h1>Job Hunt Hub</h1><p>Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p><p>Developed by Amr Mahdey</p></header>
+<div class="topbar"><header><div class="h-inner"><div class="h-title"><h1>Job Hunt Hub</h1><p>Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p><p class="credit">Developed by Amr Mahdey</p></div><div class="h-controls"><button id="themeBtn" class="theme-btn" type="button">Dark mode</button></div></div></header>
 <nav id="nav">
-<button data-t="profile" class="on">Profile &amp; CV</button><button data-t="apps">Applications</button><button data-t="tpls">Email Templates</button><button data-t="prep">Interview Prep</button><button data-t="accts">Accounts</button><button data-t="data">Backup</button></nav>
+<button data-t="profile" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile &amp; CV</button><button data-t="apps"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Applications</button><button data-t="iv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Interviews</button><button data-t="tpls"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Templates</button><button data-t="prep"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Interview Prep</button><button data-t="accts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Accounts</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backup</button></nav></div>
 <main>
 
 <section class="tab on" id="tab-profile"><div class="grid">
@@ -95,10 +194,10 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
   <div class="row"><div><label>Email</label><input data-k="email"></div><div><label>LinkedIn URL</label><input data-k="linkedin"></div></div>
   <label>GitHub URL</label><input data-k="github">
   <label>Professional summary</label><textarea data-k="summary" style="min-height:130px"></textarea></div>
- <div class="card"><h2>Core skills</h2><div id="l-skills"></div><button class="g" onclick="addItem('skills')">+ Add skill group</button></div>
- <div class="card"><h2>Work experience</h2><div id="l-exp"></div><button class="g" onclick="addItem('exp')">+ Add job</button></div>
- <div class="card"><h2>Additional experience &amp; projects</h2><div id="l-proj"></div><button class="g" onclick="addItem('proj')">+ Add entry</button></div>
- <div class="card"><h2>Education</h2><div id="l-edu"></div><button class="g" onclick="addItem('edu')">+ Add education</button></div>
+ <div class="card"><h2>Core skills</h2><div id="l-skills"></div><button class="g" onclick="addItem('skills')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add skill group</button></div>
+ <div class="card"><h2>Work experience</h2><div id="l-exp"></div><button class="g" onclick="addItem('exp')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add job</button></div>
+ <div class="card"><h2>Additional experience &amp; projects</h2><div id="l-proj"></div><button class="g" onclick="addItem('proj')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add entry</button></div>
+ <div class="card"><h2>Education</h2><div id="l-edu"></div><button class="g" onclick="addItem('edu')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add education</button></div>
  <div class="card"><h2>More</h2>
   <label>Professional development</label><textarea data-k="dev"></textarea>
   <label>Languages</label><textarea data-k="langs"></textarea>
@@ -114,7 +213,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
   <div id="doc-links" style="margin-top:10px"></div></div>
  <button class="g" onclick="if(confirm('Reset the profile to the approved CV text?')){S.p=clone(DEF.p);save();renderAll()}">Reset profile to approved CV</button>
 </div>
-<div id="paperwrap"><div class="tools noprint"><button class="b" onclick="window.print()">Print / Save as PDF</button><span style="font-size:12px;color:var(--mute)">In the print dialog choose "Save as PDF", A4, no headers.</span></div><div id="cv"></div></div>
+<div id="paperwrap"><div class="tools noprint"><button class="b" onclick="window.print()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / Save as PDF</button><span style="font-size:12px;color:var(--mute)">In the print dialog choose "Save as PDF", A4, no headers.</span></div><div id="cv"></div></div>
 </div></section>
 
 <section class="tab" id="tab-apps">
@@ -126,22 +225,38 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
   <div class="goalbar"><i id="goal-bar" style="width:0%"></i></div>
   <p id="goal-msg" style="font-size:12px;color:var(--mute);margin:0"></p></div>
  <div class="dash" id="stats"></div>
+ <div class="card" id="insights-card"><h2>Reply insights</h2>
+ <p id="insights-avg" style="font-size:14px;margin:0 0 12px"></p>
+ <div class="tw"><table><thead><tr><th>Source</th><th>Applications</th><th>Replies</th><th>Reply rate</th></tr></thead><tbody id="insights-src"></tbody></table></div></div>
  <div class="card"><h2>Add application</h2>
   <div class="row"><div><label>Company</label><input id="a-company"></div><div><label>Job title</label><input id="a-title"></div></div>
   <div class="row"><div><label>Site</label><select id="a-site"></select></div><div><label>Date applied</label><input type="date" id="a-date"></div></div>
   <div class="row"><div><label>Status</label><select id="a-status"></select></div><div><label>Job link (optional)</label><input id="a-link"></div></div>
   <div class="row3"><div><label>Follow up on (optional)</label><input type="date" id="a-fu"></div><div><label>Interview date (optional)</label><input type="date" id="a-iv"></div><div><label>Interview time (optional)</label><input type="time" id="a-ivt"></div></div>
+  <div class="row"><div><label>First reply date (optional)</label><input type="date" id="a-reply"></div><div><label>&nbsp;</label><p style="font-size:12px;color:var(--mute);margin:0;padding-top:10px">Used to calculate your average days to a first reply.</p></div></div>
   <div class="row3"><div><label>Offered salary (optional)</label><input id="a-sal" placeholder="e.g. 15000"></div><div><label>Currency</label><select id="a-cur"><option>EGP</option><option>SAR</option><option>KWD</option><option>BHD</option><option>QAR</option><option>USD</option><option>EUR</option></select></div><div><label>Work mode</label><select id="a-mode"><option></option><option>On-site</option><option>Remote</option><option>Hybrid</option></select></div></div>
   <div class="row"><div><label>Offer location (optional)</label><input id="a-loc" placeholder="City, Country"></div><div><label>Benefits notes (optional)</label><input id="a-ben" placeholder="e.g. health insurance, transport"></div></div>
   <label>Notes (answers given, contact, next step)</label><textarea id="a-notes"></textarea>
-  <p style="margin:10px 0 0"><button class="b" onclick="addApp()">Add</button></p></div>
- <div class="tools"><input id="f-q" placeholder="Search company or title" oninput="renderApps()"><select id="f-s" onchange="renderApps()"></select><button class="g" onclick="exportCSV()">Export CSV</button></div>
+  <p style="margin:10px 0 0"><button class="b" onclick="addApp()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add application</button></p></div>
+ <div class="tools"><input id="f-q" placeholder="Search company or title" oninput="renderApps()"><select id="f-s" onchange="renderApps()"></select><button class="g" onclick="exportCSV()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Export CSV</button></div>
  <div class="fbtns" id="fbtns"></div>
- <div class="tools"><div class="view-toggle"><button id="v-table" class="on" onclick="setView('table')">Table</button><button id="v-board" onclick="setView('board')">Board</button></div><span style="font-size:12px;color:var(--mute)">Board: one column per status. Click a card to jump to it in the table.</span></div>
+ <div class="tools"><div class="view-toggle"><button id="v-table" class="on" onclick="setView('table')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Table</button><button id="v-board" onclick="setView('board')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>Board</button></div><span style="font-size:12px;color:var(--mute)">Board: one column per status. Click a card to jump to it in the table.</span></div>
  <div id="board" class="kanban" style="display:none"></div>
- <div id="tablewrap"><div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Site</th><th>Date</th><th>Status</th><th>Follow up</th><th>Interview</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div></div>
- <p id="noapps" style="color:var(--mute)">No applications yet. <button class="g" onclick="loadDemo()">Load demo data</button> to see how it looks.</p>
+ <div id="tablewrap"><div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Site</th><th>Date</th><th>Status</th><th>Reply</th><th>Follow up</th><th>Interview</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div></div>
+ <p id="noapps" style="color:var(--mute)">No applications yet. <button class="g" onclick="loadDemo()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Load demo data</button> to see how it looks.</p>
  <div class="card" id="compare-card" style="margin-top:14px"><h2>Compare offers</h2><div id="compare"></div></div>
+</section>
+
+<section class="tab" id="tab-iv">
+ <div class="card"><h2>Log an interview</h2>
+  <div class="row"><div><label>Date</label><input type="date" id="i-date"></div><div><label>Company</label><input id="i-company" list="i-companies"></div></div>
+  <datalist id="i-companies"></datalist>
+  <div class="row"><div><label>Role / job title</label><input id="i-role"></div><div><label>Linked application (optional)</label><select id="i-app"></select></div></div>
+  <label>Questions asked (one per line)</label><textarea id="i-qs" placeholder="Tell me about yourself..."></textarea>
+  <div class="row"><div><label>Outcome</label><select id="i-outcome"><option>Waiting</option><option>Offer</option><option>Rejected</option></select></div><div><label>Notes</label><input id="i-notes"></div></div>
+  <p style="margin:10px 0 0"><button class="b" onclick="addIv()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add interview</button></p></div>
+ <div class="tw"><table><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Application</th><th>Questions asked</th><th>Outcome</th><th>Notes</th><th></th></tr></thead><tbody id="ivs"></tbody></table></div>
+ <p id="noivs" style="color:var(--mute)">No interviews logged yet. Add one above to keep track of what was asked and how it went.</p>
 </section>
 
 <section class="tab" id="tab-prep">
@@ -160,22 +275,28 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
   <div class="row"><div><label>Site name</label><input id="c-name"></div><div><label>Link</label><input id="c-url" placeholder="https://"></div></div>
   <div class="row"><div><label>Username / email (optional, not a password)</label><input id="c-user"></div><div><label>Profile complete?</label><select id="c-ok"><option>Unknown</option><option>Yes</option><option>No</option></select></div></div>
   <label>Notes</label><textarea id="c-notes" style="min-height:50px"></textarea>
-  <p style="margin:10px 0 0"><button class="b" onclick="addAcct()">Add</button></p></div>
+  <p style="margin:10px 0 0"><button class="b" onclick="addAcct()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add site</button></p></div>
  <div class="tw"><table><thead><tr><th>Site</th><th>Username</th><th>Profile</th><th>Applications</th><th>Notes</th><th></th></tr></thead><tbody id="accts"></tbody></table></div>
 </section>
 
 <section class="tab" id="tab-data"><div class="card"><h2>Backup</h2>
- <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device.</p>
- <button class="b" onclick="exportJSON()">Download backup</button>
- <button class="g" onclick="loadDemo()" style="margin-left:8px">Load demo data</button>
+ <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device. Backups include applications, interviews and follow-ups.</p>
+ <button class="b" onclick="exportJSON()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download backup</button>
+ <button class="g" onclick="exportCSV()" style="margin-left:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download full CSV</button>
+ <button class="g" onclick="loadDemo()" style="margin-left:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Load demo data</button>
  <p style="font-size:13px;color:var(--mute)">Demo data fills the app with clearly-labelled sample applications (companies like "Example Corp") so you can see how it looks. It only loads when you click the button — never automatically. If you already have applications, you will be asked to confirm first.</p>
  <label style="margin-top:14px">Restore from backup file</label><input type="file" accept=".json" onchange="importJSON(this)">
- <p style="margin-top:14px"><button class="x" onclick="if(confirm('Delete ALL data in this app?')){localStorage.removeItem(KEY);location.reload()}">Clear all data</button></p></div></section>
+ <p style="margin-top:14px"><button class="x" onclick="clearAllData()">Clear all data</button></p></div></section>
 </main>
 <footer>Developed by Amr Mahdey</footer>
 
 <script>
 const KEY='jobhunthub.v1';
+const IKEY='jobhunthub-interviews-v1';
+let IV=[];
+try{IV=JSON.parse(localStorage.getItem(IKEY))||[]}catch(e){IV=[]}
+if(!Array.isArray(IV))IV=[];
+function saveIv(){try{localStorage.setItem(IKEY,JSON.stringify(IV))}catch(e){}}
 const STATUSES=['Applied','Viewed','Interview','Offer','Rejected','No reply','Withdrawn'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const DEF={p:{
@@ -191,7 +312,7 @@ skills:[
 {a:'HR and Administration',b:'Employee records and contracts, attendance and leave tracking, payroll inputs, Excel reporting, employee documents, hiring support, working knowledge of labour law.'},
 {a:'Professional Skills',b:'Problem diagnosis and fixing, teamwork, time management, working under pressure.'}],
 exp:[
-{a:'HR and Personnel Specialist',b:'Al-Ahram for Industrial Development',c:'Sep 2025 - Present',d:'Sadat City, Egypt',e:'Maintain employee files, contracts and records for factory staff across multiple sites, and take part in hiring procedures.\nTrack attendance, leave and shifts, and produce attendance reports from fingerprint device data.\nPrepare payroll inputs (overtime, allowances, penalties, advances) and periodic Excel reports.\nTroubleshoot fingerprint attendance devices, printers and computers.\nBuilt a prototype HR web application using AI tools (attendance, leave, overtime, advances, reports); prototype only, not in use.'},
+{a:'HR and Personnel Specialist',b:'Al-Ahram for Industrial Development',c:'Sep 2025 - Present',d:'Sadat City, Egypt',e:'Maintain employee files, contracts and records for factory staff across multiple sites, and take part in hiring procedures.\nTrack attendance, leave and shifts, and produce attendance reports from fingerprint device data.\nPrepare payroll inputs (overtime, allowances, penalties, advances) and periodic Excel reports.\nTroubleshoot fingerprint attendance devices, printers and computers.\nBuilt a prototype HR web application (attendance, leave, overtime, advances, reports); prototype only, not in use.'},
 {a:'Owner, Gaming Cyber and PlayStation',b:'',c:'2022 - Jun 2023',d:'Al-Shohada, Menoufia, Egypt',e:'Owned and ran the venue day to day, overseeing PCs, consoles, customers and technical issues.\nAssembled and maintained custom gaming PCs, installed and updated games and software, and set up and monitored a CCBoot diskless client system with central storage.'},
 {a:'Manager, PlayStation Venue',b:'',c:'2021 - 2022',d:'Shebin El Kom, Menoufia, Egypt',e:'Managed the venue day to day, covering consoles, customers and daily problem solving.'},
 {a:'Freelance Computer Technician - PC Maintenance and Internet Setup',b:'',c:'2017 - 2021',d:'Menoufia, Egypt',e:'Started in a computer shop and built hands-on repair and troubleshooting skills.\nMaintained the PCs of local gaming cafes independently: Windows installation, drivers and software, and dust cleaning.\nAssembled and disassembled PCs, diagnosed hardware and software faults (boot problems, blue screens), replaced RAM, upgraded HDDs and SSDs, replaced CMOS batteries and configured BIOS.\nInstalled and configured routers and resolved internet issues for customers.'}],
@@ -200,7 +321,7 @@ proj:[
 {a:'Inventory, Sales and Purchase Management System',b:'Microsoft Access - University Project',e:'Designed the database in Access with related tables and linked records for items, suppliers, customers, employees, and sales and purchase operations.\nBuilt data-entry forms for employees, suppliers and customers, with automated calculations for discounts and profits and stock tracking with a red alert when an item runs out.\nCreated printable reports with a print button for any report, sale or purchase, using Access queries, macros and VBA, and basic SQL queries.\nDemonstrates the ability to design relational databases, build forms and reports, and manage business data in Access.'}],
 edu:[{a:'Bachelor of Business Information Systems (BIS)',b:'Egyptian Institute, Alexandria Academy for Management and Accounting, Egypt',c:'2021 - 2025',e:'Grade: Good.'}],
 dev:'Currently studying IT Support, Networking and Security, including cybersecurity fundamentals and malware types. No certificates yet.',
-langs:'Arabic: Native.\nEnglish: Basic to intermediate reading and writing, uses translation, AI and IT tools effectively; speaking and listening are currently limited and improving daily.',
+langs:'Arabic: Native.\nEnglish: Basic to intermediate reading and writing, uses translation and IT tools effectively; speaking and listening are currently limited and improving daily.',
 more:'Video shooting: 12 years of hands-on experience.'},
 apps:[],
 accts:[
@@ -218,7 +339,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:'';
 // tabs
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-'+b.dataset.t).classList.add('on');renderAll()});
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'});document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-'+b.dataset.t).classList.add('on');renderAll()});
 // profile
 const LISTS={skills:{box:'l-skills',f:[['a','Group'],['b','Details','t']]},
 exp:{box:'l-exp',f:[['a','Job title'],['b','Employer'],['c','Dates'],['d','Place'],['e','Bullets (one per line)','t']]},
@@ -255,17 +376,25 @@ function fillSelects(){const sites=S.accts.map(a=>a.n);
  $('a-status').innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join('');
  const f=$('f-s').value||'All';$('f-s').innerHTML=['All'].concat(STATUSES).map(s=>`<option>${s}</option>`).join('');$('f-s').value=f}
 function addApp(){const c=$('a-company').value.trim(),t=$('a-title').value.trim();if(!c||!t){alert('Company and job title are required.');return}
- S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim(),fu:$('a-fu').value,iv:$('a-iv').value,ivt:$('a-ivt').value,sal:$('a-sal').value.trim(),cur:$('a-cur').value,loc:$('a-loc').value.trim(),mode:$('a-mode').value,ben:$('a-ben').value.trim()});
- ['a-company','a-title','a-link','a-notes','a-fu','a-iv','a-ivt','a-sal','a-loc','a-ben'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
-function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();renderDue();if(f=='status'||f=='site'){renderStats();renderAccts()}if(f=='fu'||f=='iv'||f=='ivt'||f=='status'){renderApps()}}}
+ S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim(),reply:$('a-reply').value,fuDone:'',fu:$('a-fu').value,iv:$('a-iv').value,ivt:$('a-ivt').value,sal:$('a-sal').value.trim(),cur:$('a-cur').value,loc:$('a-loc').value.trim(),mode:$('a-mode').value,ben:$('a-ben').value.trim()});
+ ['a-company','a-title','a-link','a-notes','a-reply','a-fu','a-iv','a-ivt','a-sal','a-loc','a-ben'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
+function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();renderDue();if(f=='status'||f=='site'){renderStats();renderAccts()}if(f=='reply'){renderStats()}if(f=='fu'||f=='iv'||f=='ivt'||f=='status'){renderApps()}}}
 function delApp(id){if(confirm('Remove this application?')){S.apps=S.apps.filter(x=>x.id!==id);save();renderApps();renderAccts()}}
+const IC={
+ briefcase:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+ send:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+ mic:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>',
+ check:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+ xcircle:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+ clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+ trend:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>'};
 function renderStats(){const c={};S.apps.forEach(a=>c[a.status]=(c[a.status]||0)+1);
  const total=S.apps.length;
  const waiting=(c['Applied']||0)+(c['Viewed']||0)+(c['No reply']||0);
  const responded=(c['Interview']||0)+(c['Offer']||0)+(c['Rejected']||0);
  const rate=total?Math.round(responded/total*100)+'%':'\u2014';
- const card=(n,l)=>`<div class="d"><b>${n}</b><span>${l}</span></div>`;
- $('stats').innerHTML=card(total,'Total applications')+card(c['Applied']||0,'Applied')+card(c['Interview']||0,'Interview')+card(c['Offer']||0,'Offer')+card(c['Rejected']||0,'Rejected')+card(waiting,'Waiting for a reply')+card(rate,'Response rate')}
+ const card=(ic,n,l)=>`<div class="d"><span class="d-ic">${ic}</span><b>${n}</b><span>${l}</span></div>`;
+ $('stats').innerHTML=card(IC.briefcase,total,'Total applications')+card(IC.send,c['Applied']||0,'Applied')+card(IC.mic,c['Interview']||0,'Interview')+card(IC.check,c['Offer']||0,'Offer')+card(IC.xcircle,c['Rejected']||0,'Rejected')+card(IC.clock,waiting,'Waiting for a reply')+card(IC.trend,rate,'Response rate');renderInsights()}
 function isDue(a){return a.fu&&a.fu<=new Date().toISOString().slice(0,10)}
 function isSoon(a){if(!a.iv)return false;const t=new Date().toISOString().slice(0,10);const days=Math.round((new Date(a.iv+'T00:00:00')-new Date(t+'T00:00:00'))/86400000);return days>=0&&days<=7}
 function renderApps(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'All';
@@ -275,21 +404,57 @@ function renderApps(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'A
   return `<tr class="${cls}" data-id="${a.id}"><td>${a.link&&safeUrl(a.link)?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.company)}</a>`:esc(a.company)}</td><td>${esc(a.title)}</td>
  <td><select onchange="upd(${a.id},'site',this.value)">${siteOpts(a)}</select></td><td><input type="date" value="${esc(a.date)}" onchange="upd(${a.id},'date',this.value)"></td>
  <td><select onchange="upd(${a.id},'status',this.value)">${STATUSES.map(s=>`<option ${s==a.status?'selected':''}>${s}</option>`).join('')}</select></td>
- <td><input type="date" value="${esc(a.fu||'')}" onchange="upd(${a.id},'fu',this.value)"></td>
+ <td><input type="date" value="${esc(a.reply||'')}" onchange="upd(${a.id},'reply',this.value)"></td>
+ <td><input type="date" value="${esc(a.fu||'')}" onchange="upd(${a.id},'fu',this.value)">${needsFollowUp(a)?'<br><span class="badge">Follow up needed</span>':''}</td>
  <td><input type="date" value="${esc(a.iv||'')}" onchange="upd(${a.id},'iv',this.value)" style="margin-bottom:4px"><input type="time" value="${esc(a.ivt||'')}" onchange="upd(${a.id},'ivt',this.value)"></td>
  <td><input value="${esc(a.notes)}" onchange="upd(${a.id},'notes',this.value)"></td><td><button class="x" onclick="delApp(${a.id})">Remove</button></td></tr>`}).join('');
  $('noapps').style.display=rows.length?'none':'block';renderStats();renderDue();renderFilterBtns();renderGoal();renderCompare();if(viewMode=='board')renderBoard()}
 function renderDue(){const today=new Date().toISOString().slice(0,10);
  const due=S.apps.filter(a=>a.fu&&a.fu<=today).sort((x,y)=>x.fu<y.fu?-1:1);
- $('due-card').style.display=due.length?'block':'none';
- $('due-list').innerHTML=due.map(a=>`<li><span><b>${esc(a.company)}</b> \u2014 ${esc(a.title)} <span style="color:var(--mute)">(follow up ${esc(a.fu)})</span></span><button class="g" onclick="clearFu(${a.id})">Done</button></li>`).join('')}
+ const need=S.apps.filter(a=>needsFollowUp(a)&&!(a.fu&&a.fu<=today)).sort((x,y)=>(x.fuDone||x.date)<(y.fuDone||y.date)?-1:1);
+ const total=due.length+need.length;
+ $('due-card').style.display=total?'block':'none';
+ $('due-card').querySelector('h2').textContent='Follow-ups due ('+total+')';
+ $('due-list').innerHTML=due.map(a=>`<li><span><b>${esc(a.company)}</b> \u2014 ${esc(a.title)} <span style="color:var(--mute)">(follow up ${esc(a.fu)})</span></span><button class="g" onclick="clearFu(${a.id})">Done</button></li>`).join('')+
+ need.map(a=>`<li><span><b>${esc(a.company)}</b> \u2014 ${esc(a.title)} <span style="color:var(--mute)">(waiting ${daysSince(a.fuDone||a.date)} days, no follow-up)</span></span><button class="g" onclick="markFollowedUp(${a.id})">Mark as followed up</button></li>`).join('')}
 function clearFu(id){const a=S.apps.find(x=>x.id===id);if(a){a.fu='';save();renderApps()}}
+// follow-up reminders (7+ days waiting, no recent follow-up)
+function daysSince(d){if(!d)return 0;const t=new Date().toISOString().slice(0,10);return Math.max(0,Math.round((new Date(t+'T00:00:00')-new Date(d+'T00:00:00'))/86400000))}
+function daysBetween(d1,d2){if(!d1||!d2)return null;return Math.round((new Date(d2+'T00:00:00')-new Date(d1+'T00:00:00'))/86400000)}
+function needsFollowUp(a){if(!['Applied','Viewed','No reply'].includes(a.status))return false;if(!a.date)return false;return daysSince(a.fuDone||a.date)>=7}
+function markFollowedUp(id){const a=S.apps.find(x=>x.id===id);if(!a)return;a.fuDone=new Date().toISOString().slice(0,10);a.fu='';save();renderApps()}
+// reply insights
+function renderInsights(){
+ const replied=S.apps.filter(a=>['Interview','Offer','Rejected'].includes(a.status));
+ const withReply=replied.filter(a=>a.reply&&a.date&&a.reply>=a.date);
+ const avg=withReply.length?Math.round(withReply.reduce((s,a)=>s+daysBetween(a.date,a.reply),0)/withReply.length):null;
+ $('insights-avg').innerHTML=avg===null?'Average days to first reply: <b>\u2014</b> <span style="color:var(--mute)">(add a first-reply date to an application to calculate this)</span>':'Average days to first reply: <b>'+avg+' day'+(avg==1?'':'s')+'</b> <span style="color:var(--mute)">(based on '+withReply.length+' repl'+(withReply.length==1?'y':'ies')+')</span>';
+ const bySite={};S.apps.forEach(a=>{const s=a.site||'Other';if(!bySite[s])bySite[s]={apps:0,replies:0};bySite[s].apps++;if(['Interview','Offer','Rejected'].includes(a.status))bySite[s].replies++});
+ const rows=Object.keys(bySite).sort((x,y)=>{const rx=bySite[x].replies/bySite[x].apps,ry=bySite[y].replies/bySite[y].apps;return ry-rx||bySite[y].apps-bySite[x].apps}).map(s=>{const b=bySite[s];return `<tr><td>${esc(s)}</td><td>${b.apps}</td><td>${b.replies}</td><td>${b.apps?Math.round(b.replies/b.apps*100)+'%':'\u2014'}</td></tr>`}).join('');
+ $('insights-src').innerHTML=rows||'<tr><td colspan="4" style="color:var(--mute)">No applications yet.</td></tr>'}
+// interviews log
+const IV_OUTCOMES=['Waiting','Offer','Rejected'];
+function fillIvForm(){const sel=$('i-app');const cur=sel.value;sel.innerHTML='<option value="">\u2014 None \u2014</option>'+S.apps.slice().sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(a=>`<option value="${a.id}">${esc(a.company)} \u2014 ${esc(a.title)}</option>`).join('');if(cur)sel.value=cur;
+ $('i-companies').innerHTML=[...new Set(S.apps.map(a=>a.company).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}
+function addIv(){const date=$('i-date').value,company=$('i-company').value.trim();if(!date||!company){alert('Date and company are required.');return}
+ IV.unshift({id:Date.now(),date,company,role:$('i-role').value.trim(),appId:$('i-app').value?Number($('i-app').value):'',questions:$('i-qs').value.trim(),outcome:$('i-outcome').value,notes:$('i-notes').value.trim()});
+ ['i-date','i-company','i-role','i-qs','i-notes'].forEach(i=>$(i).value='');$('i-outcome').value='Waiting';saveIv();renderIv()}
+function updIv(id,f,v){const x=IV.find(y=>y.id===id);if(!x)return;x[f]=f=='appId'?(v?Number(v):''):v;saveIv();renderIv()}
+function delIv(id){if(confirm('Remove this interview?')){IV=IV.filter(x=>x.id!==id);saveIv();renderIv()}}
+function ivAppRaw(x){if(!x.appId)return '';const a=S.apps.find(y=>y.id===x.appId);return a?a.company+' \u2014 '+a.title:''}
+function renderIv(){fillIvForm();
+ $('ivs').innerHTML=IV.map(x=>`<tr><td><input type="date" value="${esc(x.date)}" onchange="updIv(${x.id},'date',this.value)"></td><td><input value="${esc(x.company)}" onchange="updIv(${x.id},'company',this.value)"></td><td><input value="${esc(x.role)}" onchange="updIv(${x.id},'role',this.value)"></td><td><select onchange="updIv(${x.id},'appId',this.value)"><option value="">\u2014</option>${S.apps.map(a=>`<option value="${a.id}" ${a.id===x.appId?'selected':''}>${esc(a.company)} \u2014 ${esc(a.title)}</option>`).join('')}</select></td><td><textarea onchange="updIv(${x.id},'questions',this.value)">${esc(x.questions)}</textarea></td><td><select onchange="updIv(${x.id},'outcome',this.value)">${IV_OUTCOMES.map(o=>`<option ${o==x.outcome?'selected':''}>${o}</option>`).join('')}</select></td><td><input value="${esc(x.notes)}" onchange="updIv(${x.id},'notes',this.value)"></td><td><button class="x" onclick="delIv(${x.id})">Remove</button></td></tr>`).join('');
+ $('noivs').style.display=IV.length?'none':'block'}
 function renderFilterBtns(){const cur=$('f-s').value||'All';
  $('fbtns').innerHTML=['All'].concat(STATUSES).map(s=>`<button class="${s==cur?'on':''}" onclick="setFilter('${s}')">${s}</button>`).join('')}
 function setFilter(s){$('f-s').value=s;renderApps()}
 function exportCSV(){const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
- const r=[['Company','Title','Site','Date','Status','Follow up','Interview date','Interview time','Salary','Currency','Location','Work mode','Benefits','Link','Notes']].concat(S.apps.map(a=>[a.company,a.title,a.site,a.date,a.status,a.fu||'',a.iv||'',a.ivt||'',a.sal||'',a.cur||'',a.loc||'',a.mode||'',a.ben||'',a.link,a.notes]));
- dl(r.map(x=>x.map(q).join(',')).join('\r\n'),'applications.csv','text/csv')}
+ const sec=(t,h,rows)=>[t,h.map(q).join(',')].concat(rows.map(r=>r.map(q).join(','))).join('\r\n');
+ const appRows=S.apps.map(a=>[a.company,a.title,a.site,a.date,a.status,a.reply||'',a.fu||'',a.fuDone||'',a.iv||'',a.ivt||'',a.sal||'',a.cur||'',a.loc||'',a.mode||'',a.ben||'',a.link,a.notes]);
+ const ivRows=IV.map(x=>[x.date,x.company,x.role,ivAppRaw(x),x.questions,x.outcome,x.notes]);
+ const fuRows=S.apps.filter(a=>a.fu||a.fuDone).map(a=>[a.company,a.title,a.date,a.status,a.fu||'',a.fuDone||'']);
+ dl([sec('Applications',['Company','Title','Site','Date','Status','First reply','Follow up','Last follow-up','Interview date','Interview time','Salary','Currency','Location','Work mode','Benefits','Link','Notes'],appRows),'',sec('Interviews',['Date','Company','Role','Linked application','Questions asked','Outcome','Notes'],ivRows),'',sec('Follow-ups',['Company','Title','Date applied','Status','Follow up on','Last follow-up'],fuRows)].join('\r\n'),'job-hunt-hub-full-export.csv','text/csv')}
+
 // accounts
 const SECRET=/(password|passcode|pass:|pwd|pin\b|\bcvv\b)\s*[:=]/i;
 function addAcct(){const n=$('c-name').value.trim();if(!n){alert('Site name is required.');return}
@@ -305,8 +470,15 @@ function renderAccts(){$('accts').innerHTML=S.accts.map((a,i)=>{const n=S.apps.f
  <td>${n}</td><td><input value="${esc(a.notes)}" onchange="updA(${i},'notes',this.value)"></td><td><button class="x" onclick="delA(${i})">Remove</button></td></tr>`}).join('')}
 // backup
 function dl(t,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;a.click()}
-function exportJSON(){dl(JSON.stringify(S,null,1),'job-hunt-hub-backup.json','application/json')}
-function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.p||!Array.isArray(d.apps)||!Array.isArray(d.accts))throw 0;S=d;save();renderAll();alert('Restored.')}catch(e){alert('Not a valid backup file.')}};r.readAsText(f)}
+function exportJSON(){dl(JSON.stringify({version:2,data:S,interviews:IV},null,1),'job-hunt-hub-backup.json','application/json')}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);let data=null,ivs=null;
+ if(d&&d.data&&d.data.p&&Array.isArray(d.data.apps)&&Array.isArray(d.data.accts)){data=d.data;ivs=d.interviews}
+ else if(d&&d.p&&Array.isArray(d.apps)&&Array.isArray(d.accts)){data=d}
+ else throw 0;
+ if(!confirm('Replace all current data (applications, interviews and follow-ups) with this backup?'))return;
+ S=data;if(Array.isArray(ivs)){IV=ivs.filter(x=>x&&x.id&&x.company&&x.date);saveIv()}
+ save();renderAll();alert('Restored.')}catch(e){alert('Not a valid backup file.')}};r.readAsText(f)}
+function clearAllData(){if(confirm('Delete ALL data in this app (applications, interviews and follow-ups)?')){localStorage.removeItem(KEY);localStorage.removeItem(IKEY);location.reload()}}
 const TEMPLATES=[
 {name:'Application email',subj:'Subject: Application for [Job Title] \u2013 [Your Name]',body:`Dear Hiring Manager,
 
@@ -341,7 +513,7 @@ Please let me know if you need anything else from me.
 Best regards,
 [Your Name]
 [Phone] | [Email]`}];
-function renderTpls(){$('tpl-list').innerHTML=TEMPLATES.map((t,i)=>`<div class="card"><h2>${esc(t.name)}</h2><div class="tpl">${esc(t.subj)}\n\n${esc(t.body)}</div><button class="g" onclick="copyTpl(${i})">Copy template</button></div>`).join('')}
+function renderTpls(){$('tpl-list').innerHTML=TEMPLATES.map((t,i)=>`<div class="card"><h2>${esc(t.name)}</h2><div class="tpl">${esc(t.subj)}\n\n${esc(t.body)}</div><button class="g" onclick="copyTpl(${i})"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy template</button></div>`).join('')}
 function copyTpl(i){const t=TEMPLATES[i].subj+'\n\n'+TEMPLATES[i].body;
  const done=()=>{alert('Template copied. Replace the [placeholders] with your details before sending.')};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done))}else fallbackCopy(t,done)}
@@ -355,6 +527,9 @@ function loadDemo(){if(S.apps.length&&!confirm('You already have applications sa
  {id:now+3,company:'Demo Health Inc',title:'IT Help Desk Analyst',site:'LinkedIn',date:d(-20),status:'Offer',link:'',fu:'',iv:'',ivt:'',notes:'DEMO \u2014 offer received, deciding.'},
  {id:now+4,company:'Example Retail Group',title:'Technical Support Engineer',site:'Indeed',date:d(-15),status:'Rejected',link:'',fu:'',iv:'',ivt:'',notes:'DEMO \u2014 polite rejection by email.'},
  {id:now+5,company:'Sample Logistics Co',title:'IT Support Technician',site:'GulfTalent',date:d(-3),status:'Applied',link:'',fu:d(4),iv:'',ivt:'',notes:'DEMO \u2014 waiting for a reply.'}];
+ if(!IV.length){IV=[
+ {id:now+11,date:d(2),company:'Example Corp',role:'IT Support Specialist',appId:now+1,questions:'Tell me about yourself.\nHow do you troubleshoot a PC that will not boot?\nExplain DHCP and DNS in simple terms.',outcome:'Waiting',notes:'DEMO \u2014 on-site interview.'},
+ {id:now+12,date:d(-5),company:'Demo Health Inc',role:'IT Help Desk Analyst',appId:now+3,questions:'How do you handle an angry user?\nWhat is the difference between TCP and UDP?',outcome:'Offer',notes:'DEMO \u2014 offer received, deciding.'}];saveIv()}
  save();renderAll();
  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));document.querySelector('[data-t="apps"]').classList.add('on');
  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-apps').classList.add('on')}
@@ -411,7 +586,22 @@ function renderCompare(){const offers=S.apps.filter(a=>a.status=='Offer');
  if(!offers.length){$('compare').innerHTML='<p style="font-size:13px;color:var(--mute);margin:0">No offers yet. Change an application\u2019s status to Offer to compare it here.</p>';return}
  const cell=(a,f,ph)=>`<input value="${esc(a[f]||'')}" placeholder="${ph}" onchange="upd(${a.id},'${f}',this.value)" style="min-width:80px">`;
  $('compare').innerHTML=`<div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Salary</th><th>Currency</th><th>Location</th><th>Work mode</th><th>Benefits</th></tr></thead><tbody>${offers.map(a=>`<tr><td><b>${esc(a.company)}</b></td><td>${esc(a.title)}</td><td>${cell(a,'sal','e.g. 15000')}</td><td><select onchange="upd(${a.id},'cur',this.value)">${['EGP','SAR','KWD','BHD','QAR','USD','EUR'].map(c=>`<option ${c==(a.cur||'EGP')?'selected':''}>${c}</option>`).join('')}</select></td><td>${cell(a,'loc','City, Country')}</td><td><select onchange="upd(${a.id},'mode',this.value)">${['','On-site','Remote','Hybrid'].map(m=>`<option value="${m}" ${m==(a.mode||'')?'selected':''}>${m||'\u2014'}</option>`).join('')}</select></td><td>${cell(a,'ben','e.g. health insurance')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:12px;color:var(--mute)">Tip: salaries are shown as entered, in their own currencies \u2014 convert them yourself before deciding.</p>`}
-function normalize(){if(!S.prep)S.prep={check:{},answers:{}};if(!S.goal)S.goal={target:3}}
-function renderAll(){normalize();renderForm();renderCV();fillSelects();renderApps();renderAccts();renderTpls();renderPrep()}
+function normalize(){if(!S.prep)S.prep={check:{},answers:{}};if(!S.goal)S.goal={target:3};if(!Array.isArray(S.apps))S.apps=[];S.apps.forEach(a=>{if(a.fuDone===undefined)a.fuDone='';if(a.reply===undefined)a.reply=''})}
+function renderAll(){normalize();renderForm();renderCV();fillSelects();renderApps();renderAccts();renderTpls();renderPrep();renderIv()}
+/* ---------- Theme (light / dark) ---------- */
+if (typeof document !== 'undefined') {
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    document.body.classList.toggle('dark', t === 'dark');
+    if (themeBtn) themeBtn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    try { localStorage.setItem('jobhunthub-theme', t); } catch (e) {}
+  }
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('jobhunthub-theme') || 'light'; } catch (e) {}
+  if (themeBtn) themeBtn.onclick = function () { applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark'); };
+  applyTheme(savedTheme);
+}
+
+
 renderAll();
 </script></body></html>

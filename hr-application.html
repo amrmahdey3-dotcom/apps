@@ -4,93 +4,151 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تطبيق الموارد البشرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Design System v2 ("Pro") — tokens per design-system.md §1-§4 */
   :root{
-    --bg:#f2f4f8; --card:#ffffff; --ink:#1b2430; --muted:#667085; --line:#e3e7ee;
-    --brand:#1f4e8c; --brand2:#2e6db4; --good:#067647; --goodbg:#dcfae6;
-    --warn:#b54708; --warnbg:#fffaeb; --bad:#b42318; --badbg:#fef3f2; --accent:#0e7490;
+    --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --navy-700:#1F4E8C; --navy-600:#2E6DB4; --navy-500:#3E84C7;
+    --sky-500:#0EA5E9; --sky-100:#E0F2FE;
+    --brand:#1F4E8C; --brand-2:#2E6DB4; --brand-deep:#16365C; --accent:#0EA5E9; --accent-soft:#E0F2FE;
+    --gold:#FFD666; --gold-500:#E9B949; --gold-soft:#FEF3C7; --gold-text:#92600A;
+    --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#17222E; --muted:#5B6B7C;
+    --line:#DBE2EA; --line-strong:#C3CEDB; --input-bg:#FFFFFF;
+    --good:#067647; --good-bg:#DCFAE6; --warn:#B54708; --warn-bg:#FFFAEB; --bad:#B42318; --bad-bg:#FEF3F2;
+    --warn-line:#F0D58A; --due-bg:#FFF3CD; --soon-bg:#E6F4EA; --header-text:#CFE0F2;
+    --late:#93370D; --late-bg:#FEF0C7; --on-brand:#FFFFFF; --select-option-ink:#1B2430;
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+    --fs-display:22px; --fs-section:20px; --fs-card-title:16px; --fs-body:15px; --fs-label:12px; --fs-small:13px; --fs-stat-num:28px;
+    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+    --shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);
+    --shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);
+    --shadow-lg:0 8px 28px rgba(16,24,40,.14);
+    --shadow:var(--shadow-md);
+    --font:"Cairo","Segoe UI",Tahoma,system-ui,Arial,sans-serif;
   }
   *{box-sizing:border-box}
-  body{margin:0;font:15px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-  header{background:var(--brand);color:#fff;padding:18px 20px;text-align:center}
-  header h1{margin:0;font-size:22px}
-  header p{margin:4px 0 0;font-size:13px;opacity:.9}
-  header .credit{margin:6px 0 0;font-size:13px;font-weight:600;color:#ffd666}
-  nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto;padding:0 10px}
-  nav button{border:0;background:none;padding:13px 16px;font-size:14px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit}
-  nav button.on{color:var(--brand);border-color:var(--brand);font-weight:700}
-  main{max-width:1100px;margin:0 auto;padding:16px}
+  body{margin:0;font:var(--fs-body)/1.6 var(--font);color:var(--ink);background:var(--bg)}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* ---- Sticky app bar (§6 header): header + nav stay pinned together ---- */
+  .appbar{position:sticky;top:0;z-index:20}
+  header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-600));color:var(--on-brand);padding:var(--sp-4) var(--sp-5);border-bottom:2px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+  .head-title{min-width:0}
+  header h1{margin:0;font-size:var(--fs-display);font-weight:800;line-height:1.3}
+  header p{margin:4px 0 0;font-size:var(--fs-small);color:var(--header-text)}
+  header .credit{margin:6px 0 0;font-size:var(--fs-small);font-weight:600;color:var(--gold);letter-spacing:.4px}
+  /* ---- Tab navigation (§6): underline indicator, scroll-snap, fade edges ---- */
+  nav{display:flex;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;overflow-x:auto;padding:0 var(--sp-3);box-shadow:var(--shadow-sm);scroll-snap-type:inline mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent)}
+  html[dir="rtl"] nav{-webkit-mask-image:linear-gradient(to left,transparent,black 24px,black calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,black 24px,black calc(100% - 24px),transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav button{position:relative;border:0;background:none;height:44px;padding:0 var(--sp-4);font-size:14px;cursor:pointer;color:var(--muted);white-space:nowrap;font-weight:600;transition:color .15s ease,background-color .15s ease;display:inline-flex;align-items:center;gap:var(--sp-2);scroll-snap-align:start}
+  nav button:hover{color:var(--ink);background:var(--surface-2)}
+  nav button.on{color:var(--brand);font-weight:700}
+  nav button.on::after{content:"";position:absolute;bottom:0;inset-inline:12px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+  main{max-width:1100px;margin:0 auto;padding:var(--sp-5) var(--sp-4)}
   .tab{display:none}
   .tab.on{display:block}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-  .card h2{font-size:17px;margin:0 0 12px}
-  .card h3{font-size:15px;margin:16px 0 8px}
-  label{display:block;font-size:12px;color:var(--muted);margin:8px 0 2px}
-  input,select,textarea{width:100%;padding:9px;border:1px solid #cfd5df;border-radius:8px;font:inherit;background:#fff}
-  textarea{min-height:70px;resize:vertical}
+  /* ---- Cards (§6) ---- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);margin-bottom:var(--sp-4);box-shadow:var(--shadow-sm)}
+  .card h2{display:flex;align-items:center;gap:10px;font-size:var(--fs-card-title);margin:0 0 12px;font-weight:700}
+  .card h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
+  .card h3{font-size:var(--fs-body);margin:var(--sp-4) 0 var(--sp-2);font-weight:700}
+  /* ---- Forms (§6) ---- */
+  label{display:block;font-size:var(--fs-label);color:var(--muted);margin:var(--sp-2) 0 4px;font-weight:600}
+  input,select,textarea{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--input-bg);color:var(--ink)}
+  textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.25)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
   @media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
-  button{font-family:inherit;cursor:pointer}
-  .btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px}
-  .btn:hover{background:var(--brand2)}
-  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
-  .btn.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}
-  .btn.small{padding:5px 10px;font-size:13px}
-  .btn.ok{background:var(--good);color:#fff}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-  .stat b{display:block;font-size:26px;color:var(--brand)}
-  .stat span{font-size:13px;color:var(--muted)}
-  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
-  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:middle}
-  th{background:#eef2f8;font-size:12px;color:var(--muted)}
-  .wrap{overflow-x:auto}
-  .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700}
-  .badge.pending{background:var(--warnbg);color:var(--warn)}
-  .badge.approved,.badge.present{background:var(--goodbg);color:var(--good)}
-  .badge.rejected,.badge.absent{background:var(--badbg);color:var(--bad)}
-  .badge.late{background:#fef0c7;color:#93370d}
-  .demo-banner{background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px}
-  .muted{color:var(--muted);font-size:13px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 10px}
-  footer strong{color:var(--ink)}
+  /* ---- Buttons (§5): solid primary, no gradient ---- */
+  .btn{height:40px;background:var(--brand);color:var(--on-brand);border:0;border-radius:10px;padding:0 18px;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+  .btn:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:var(--surface);color:var(--brand);border:1px solid var(--brand);box-shadow:none;font-weight:600}
+  .btn.ghost:hover{background:var(--surface-2)}
+  .btn.danger{background:var(--surface);color:var(--bad);border:1px solid var(--bad);box-shadow:none;font-weight:600}
+  .btn.danger:hover{background:var(--bad-bg)}
+  .btn.small{height:32px;padding:0 12px;font-size:13px}
+  .btn.ok{background:var(--good);color:var(--on-brand)}
+  .btn.ok:hover{background:var(--good)}
+  /* ---- Stat cards (§6) ---- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:var(--sp-4)}
+  .stat{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px;text-align:center;box-shadow:var(--shadow-sm)}
+  .stat::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+  .stat b{display:block;font-size:var(--fs-stat-num);font-weight:800;color:var(--brand);line-height:1.2}
+  .stat span{font-size:var(--fs-small);color:var(--muted)}
+  /* ---- Tables (§6) ---- */
+  table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+  th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:start;vertical-align:middle}
+  th{background:var(--surface-2);font-size:var(--fs-label);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line-strong)}
+  tbody tr:hover{background:var(--surface-2)}
+  tbody tr:last-child td{border-bottom:0}
+  .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);background:var(--surface)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;letter-spacing:.2px}
+  .badge.pending{background:var(--warn-bg);color:var(--warn)}
+  .badge.approved,.badge.present{background:var(--good-bg);color:var(--good)}
+  .badge.rejected,.badge.absent{background:var(--bad-bg);color:var(--bad)}
+  .badge.late{background:var(--late-bg);color:var(--late)}
+  .demo-banner{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-small);margin-bottom:var(--sp-4);color:var(--warn)}
+  .muted{color:var(--muted);font-size:var(--fs-small)}
+  footer{text-align:center;color:var(--muted);font-size:var(--fs-small);padding:24px 10px;border-top:1px solid var(--line)}
+  footer strong{color:var(--ink);font-weight:600}
   .search{max-width:320px;margin-bottom:12px}
+  /* ---- Alerts (§6): mini-cards with semantic inline-start bar ---- */
   .alerts{list-style:none;margin:0;padding:0}
-  .alerts li{padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
-  .alerts li:last-child{border-bottom:0}
-  .alerts li.bad{color:var(--bad)}
-  .alerts li.warn{color:var(--warn)}
-  .alerts li.ok{color:var(--good)}
-  .payslip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;max-width:640px;margin:0 auto}
+  .alerts li{padding:12px 14px;font-size:14px;border:1px solid var(--line);border-inline-start:3px solid var(--line-strong);border-radius:var(--r-md);margin-bottom:var(--sp-2);background:var(--surface-2)}
+  .alerts li:last-child{margin-bottom:0}
+  .alerts li.bad{color:var(--bad);font-weight:600;border-inline-start-color:var(--bad)}
+  .alerts li.warn{color:var(--warn);font-weight:600;border-inline-start-color:var(--warn)}
+  .alerts li.ok{color:var(--good);border-inline-start-color:var(--good)}
+
+  .payslip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;max-width:640px;margin:0 auto;box-shadow:var(--shadow)}
   .payslip h2{text-align:center;margin:0 0 4px}
   .payslip .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
   .payslip table td:first-child{color:var(--muted)}
   .payslip .total td{font-weight:700;border-top:2px solid var(--ink)}
   td input,td select{padding:5px;font-size:13px;min-width:80px}
-  .toolbar{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-  .toolbar button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 14px;font-size:13px}
-  .toolbar button:hover{background:rgba(255,255,255,.28)}
-  .toolbar select{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 10px;font-size:13px;width:auto}
-  .toolbar select option{color:#1b2430}
+  td input,td select{height:32px}
+  .toolbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .toolbar button{height:36px;background:rgba(255,255,255,.12);color:var(--on-brand);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;transition:background-color .15s ease;display:inline-flex;align-items:center;gap:var(--sp-2)}
+  .toolbar button:hover{background:rgba(255,255,255,.22)}
+  .toolbar select{height:36px;background:rgba(255,255,255,.12);color:var(--on-brand);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;width:auto}
+  .toolbar select option{color:var(--select-option-ink)}
   .checkline{display:flex;gap:6px;align-items:center;font-size:14px}
-  .checkline input{width:auto}
-  html[dir="ltr"] th,html[dir="ltr"] td{text-align:left}
-  html[dir="ltr"] .checkline{flex-direction:row}
-  body.dark{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--line:#334155;--brand:#3b82f6;--brand2:#60a5fa;--good:#4ade80;--goodbg:#14532d;--warn:#fbbf24;--warnbg:#451a03;--bad:#f87171;--badbg:#450a0a;--accent:#22d3ee}
-  body.dark header{background:#0b2545}
-  body.dark nav{background:#1e293b}
-  body.dark nav button{color:#94a3b8}
-  body.dark nav button.on{color:#60a5fa;border-color:#60a5fa}
-  body.dark input,body.dark select,body.dark textarea{background:#0f172a;color:#e2e8f0;border-color:#475569}
-  body.dark table{background:#1e293b}
-  body.dark th{background:#0f172a}
-  body.dark .stat{background:#1e293b}
-  body.dark .btn.ghost{background:#1e293b;color:#60a5fa;border-color:#60a5fa}
-  body.dark .btn.danger{background:#1e293b}
-  body.dark .demo-banner{background:#422006;border-color:#92400e;color:#fde68a}
-  body.dark .payslip{background:#1e293b}
-  body.dark footer strong{color:#e2e8f0}
+  .checkline input{width:auto;height:auto}
+  body.dark{
+    --brand:#3B82F6; --brand-2:#60A5FA; --brand-deep:#93C5FD; --accent:#38BDF8; --accent-soft:#0C2F45;
+    --bg:#0B1424; --surface:#152238; --surface-2:#1B2C47; --ink:#E6EDF5; --muted:#93A3B8;
+    --line:#27394F; --line-strong:#3A4F6A; --input-bg:#0E1A2E;
+    --good:#4ADE80; --good-bg:#14532D; --warn:#FBBF24; --warn-bg:#451A03; --bad:#F87171; --bad-bg:#450A0A;
+    --warn-line:#92400E; --due-bg:#422006; --soon-bg:#14532D; --header-text:#CFE0F2;
+    --late:#FBBF24; --late-bg:#451A03;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.35);
+    --shadow-md:0 4px 18px rgba(0,0,0,.35);
+    --shadow-lg:0 8px 28px rgba(0,0,0,.45);
+  }
+  body.dark header{background:linear-gradient(135deg,var(--navy-950),var(--navy-800) 60%,var(--navy-600))}
+  @media(max-width:640px){
+    header{padding:14px;flex-direction:column;align-items:stretch;gap:12px}
+    header h1{font-size:19px}
+    .toolbar{justify-content:flex-start}
+    main{padding:14px 12px}
+    .card{padding:16px}
+    .payslip{padding:16px}
+    .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+    .stat{padding:14px 10px 12px}
+    .stat b{font-size:24px}
+    .stat-ic{width:34px;height:34px}
+    nav{padding:0 8px}
+    nav button{height:40px;padding:0 12px;font-size:13px}
+    table{font-size:13.5px}
+    th,td{padding:8px}
+    .btn{padding:0 14px}
+    body{font-size:14.5px}
+  }
   @media print{
     header,nav,footer,.noprint,.demo-banner{display:none!important}
     body{background:#fff}
@@ -101,14 +159,91 @@
     body.print-payslip section#tab-payroll{display:block!important}
     body.print-payslip section#tab-payroll .card{display:none!important}
     body.print-payslip section#tab-payroll #paySlipCard{display:block!important}
+    body.print-bulk section.tab{display:none!important}
+    body.print-bulk section#tab-payroll{display:block!important}
+    body.print-bulk section#tab-payroll .card{display:none!important}
+    body.print-bulk section#tab-payroll #bulkPayCard{display:block!important}
   }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none!important;transform:none!important}
+  }
+
+  /* ---- Icons (§7): Lucide, 24x24 viewBox, stroke-width 2, data-URI ::before ---- */
+  /* (kept as ::before data-URIs: applyLang()/updateDarkBtn() overwrite button textContent) */
+  #nav button::before{content:"";flex:none;width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .toolbar button::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .btn[data-i18n="btn_save_emp"]::before,.btn[data-i18n="btn_dept_save"]::before,.btn[data-i18n="btn_rc_save"]::before,.btn[data-i18n="btn_set_save"]::before,.btn[data-i18n="btn_ad_save"]::before,.btn[data-i18n="btn_ot_save"]::before,.btn[data-i18n="btn_doc_save"]::before,.btn[data-i18n="btn_ev_save"]::before,.btn[data-i18n="btn_pen_save"]::before,.btn[data-i18n="btn_lv_submit"]::before,.btn[data-i18n="btn_exp_emp"]::before,.btn[data-i18n="btn_exp_pay"]::before,.btn[data-i18n="btn_exp_att"]::before,.btn[data-i18n="btn_print_ps"]::before,.btn[data-i18n="btn_print_rep"]::before,.btn[data-i18n="btn_bulk_run"]::before,.btn[data-i18n="btn_bulk_print"]::before,.btn[data-i18n="btn_att_import"]::before,.btn[data-i18n="btn_att_template"]::before,.btn[data-i18n="btn_emp_file"]::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  #nav button[data-t="dashboard"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="employees"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="attendance"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m8.5%2012.3%202.4%202.4%204.6-4.9%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="leaves"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22m9%2016%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="advances"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2220%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M6%2012h.01%22%2F%3E%3Cpath%20d%3D%22M18%2012h.01%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="payroll"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%202v20l2-1%202%201%202-1%202%201%202-1%202%201%202-1%202%201V2l-2%201-2-1-2%201-2-1-2%201-2-1-2%201Z%22%2F%3E%3Cpath%20d%3D%22M8%207h8%22%2F%3E%3Cpath%20d%3D%22M8%2011h8%22%2F%3E%3Cpath%20d%3D%22M8%2015h5%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="overtime"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3Cpath%20d%3D%22M19%203v4%22%2F%3E%3Cpath%20d%3D%22M17%205h4%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="departments"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2220%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2022v-4h6v4%22%2F%3E%3Cpath%20d%3D%22M8%206h.01%22%2F%3E%3Cpath%20d%3D%22M16%206h.01%22%2F%3E%3Cpath%20d%3D%22M12%206h.01%22%2F%3E%3Cpath%20d%3D%22M12%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M16%2010h.01%22%2F%3E%3Cpath%20d%3D%22M16%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2010h.01%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="documents"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="penalties"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3Z%22%2F%3E%3Cpath%20d%3D%22M12%209v4%22%2F%3E%3Cpath%20d%3D%22M12%2017h.01%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="evaluations"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%2212%202%2015.09%208.26%2022%209.27%2017%2014.14%2018.18%2021.02%2012%2017.77%205.82%2021.02%207%2014.14%202%209.27%208.91%208.26%2012%202%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="reports"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3Cpath%20d%3D%22M18%2017V9%22%2F%3E%3Cpath%20d%3D%22M13%2017V5%22%2F%3E%3Cpath%20d%3D%22M8%2017v-3%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="recruitment"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021a8%208%200%200%201%2013.292-6%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%228%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M19%2016v6%22%2F%3E%3Cpath%20d%3D%22M22%2019h-6%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="settings"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12.22%202h-.44a2%202%200%200%200-2%202v.18a2%202%200%200%201-1%201.73l-.43.25a2%202%200%200%201-2%200l-.15-.08a2%202%200%200%200-2.73.73l-.22.38a2%202%200%200%200%20.73%202.73l.15.1a2%202%200%200%201%201%201.72v.51a2%202%200%200%201-1%201.74l-.15.09a2%202%200%200%200-.73%202.73l.22.38a2%202%200%200%200%202.73.73l.15-.08a2%202%200%200%201%202%200l.43.25a2%202%200%200%201%201%201.73V20a2%202%200%200%200%202%202h.44a2%202%200%200%200%202-2v-.18a2%202%200%200%201%201-1.73l.43-.25a2%202%200%200%201%202%200l.15.08a2%202%200%200%200%202.73-.73l.22-.39a2%202%200%200%200-.73-2.73l-.15-.08a2%202%200%200%201-1-1.74v-.5a2%202%200%200%201%201-1.74l.15-.09a2%202%200%200%200%20.73-2.73l-.22-.38a2%202%200%200%200-2.73-.73l-.15.08a2%202%200%200%201-2%200l-.43-.25a2%202%200%200%201-1-1.73V4a2%202%200%200%200-2-2z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_save_emp"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_dept_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_rc_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_set_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_ad_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_ot_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_doc_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_ev_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_pen_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_lv_submit"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_exp_emp"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_exp_pay"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_exp_att"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_print_ps"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_print_rep"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_bulk_run"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%226%203%2020%2012%206%2021%206%203%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_bulk_print"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_att_import"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%2217%208%2012%203%207%208%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%223%22%20x2%3D%2212%22%20y2%3D%2215%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_att_template"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="btn_emp_file"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012s3.5-7%2010-7%2010%207%2010%207-3.5%207-10%207-10-7-10-7Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="dash_demo"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%226%203%2020%2012%206%2021%206%203%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="dash_clear"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18%22%2F%3E%3Cpath%20d%3D%22M19%206v14a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V6%22%2F%3E%3Cpath%20d%3D%22M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2%22%2F%3E%3Cline%20x1%3D%2210%22%20y1%3D%2211%22%20x2%3D%2210%22%20y2%3D%2217%22%2F%3E%3Cline%20x1%3D%2214%22%20y1%3D%2211%22%20x2%3D%2214%22%20y2%3D%2217%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="dash_backup"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%2220%22%20height%3D%225%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M4%208v11a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8%22%2F%3E%3Cpath%20d%3D%22M10%2012h4%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="dash_import"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%2217%208%2012%203%207%208%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%223%22%20x2%3D%2212%22%20y2%3D%2215%22%2F%3E%3C%2Fsvg%3E")}
+  #langBtn::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%202a14.5%2014.5%200%200%200%200%2020%2014.5%2014.5%200%200%200%200-20%22%2F%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3C%2Fsvg%3E")}
+  #darkBtn::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a6%206%200%200%200%209%209%209%209%200%201%201-9-9Z%22%2F%3E%3C%2Fsvg%3E")}
+  .stat-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--brand);margin-bottom:8px}
+  .stat-ic svg{width:22px;height:22px;flex:none}
+  tbody td.muted{text-align:center!important;padding:24px 16px;font-size:14px;background:var(--surface-2)}
+  /* ---- Bulk payroll + attendance import + employee file (v2.1) ---- */
+  .alerts li[data-tab]{cursor:pointer}
+  .alerts li[data-tab]:hover{background:var(--surface)}
+  .totals{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .totals .tchip{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;font-size:14px}
+  .totals .tchip b{display:block;font-size:18px;font-weight:800;color:var(--brand)}
+  .totals .tchip span{font-size:12px;color:var(--muted);font-weight:600}
+  .modal-overlay{position:fixed;inset:0;background:rgba(10,27,51,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+  .modal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);max-width:760px;width:100%;padding:var(--sp-5);margin:auto 0}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .modal-head h2{margin:0;font-size:var(--fs-card-title);font-weight:700}
+  .modal h3{font-size:var(--fs-body);margin:var(--sp-4) 0 var(--sp-2);font-weight:700}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 16px}
+  .kv div{font-size:14px}
+  .kv b{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .imp-report{margin-top:12px}
+  .imp-report ul{margin:8px 0 0;padding-inline-start:18px;font-size:14px}
+  .imp-report li{margin-bottom:4px}
 </style>
 </head>
 <body>
+<div class="appbar">
 <header>
+  <div class="head-title">
   <h1 data-i18n="app_title">تطبيق الموارد البشرية</h1>
   <p data-i18n="app_sub">الموظفون • الحضور • الإجازات • السلف • الرواتب • الساعات الإضافية • الأقسام • المستندات • الجزاءات والمكافآت • التقييم • التقارير الشهرية</p>
   <p class="credit">Developed by Amr Mahdey</p>
+  </div>
   <div class="toolbar noprint">
     <button id="langBtn" onclick="toggleLang()">English</button>
     <button id="darkBtn" onclick="toggleDark()">الوضع الليلي</button>
@@ -135,16 +270,17 @@
   <button data-t="recruitment" data-i18n="nav_recruitment" onclick="showTab('recruitment')">التوظيف</button>
   <button data-t="settings" data-i18n="nav_settings" onclick="showTab('settings')">الإعدادات</button>
 </nav>
+</div>
 <main>
   <div id="demoBanner" class="demo-banner" data-i18n="demo_note" style="display:none">هذه <strong>بيانات تجريبية</strong> للعرض التوضيحي فقط — يمكنك مسحها وإضافة بيانات شركتك من الأسفل.</div>
 
   <!-- ============ Dashboard ============ -->
   <section class="tab on" id="tab-dashboard">
     <div class="stats">
-      <div class="stat"><b id="stEmp">0</b><span data-i18n="stat_emp">إجمالي الموظفين</span></div>
-      <div class="stat"><b id="stPresent">0</b><span data-i18n="stat_present">حاضرون اليوم</span></div>
-      <div class="stat"><b id="stPending">0</b><span data-i18n="stat_pending">طلبات إجازة معلّقة</span></div>
-      <div class="stat"><b id="stAdv">0</b><span data-i18n="stat_adv">سلف نشطة</span></div>
+      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b id="stEmp">0</b><span data-i18n="stat_emp">إجمالي الموظفين</span></div>
+      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></span><b id="stPresent">0</b><span data-i18n="stat_present">حاضرون اليوم</span></div>
+      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b id="stPending">0</b><span data-i18n="stat_pending">طلبات إجازة معلّقة</span></div>
+      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></span><b id="stAdv">0</b><span data-i18n="stat_adv">سلف نشطة</span></div>
     </div>
     <div class="card">
       <h2 data-i18n="dash_alerts">التنبيهات</h2>
@@ -235,6 +371,14 @@
         <tbody id="attRows"></tbody>
       </table></div>
     </div>
+    <div class="card noprint">
+      <h2 data-i18n="att_import_title">استيراد الحضور من ملف CSV</h2>
+      <p class="muted" data-i18n="att_import_note">ارفع ملف CSV بأعمدة: التاريخ (YYYY-MM-DD)، الموظف (الاسم كما هو مسجَّل)، الحالة (حاضر/غائب/متأخر)، وقت الحضور، وقت الانصراف، ساعات إضافية. السجلات الموجودة لنفس الموظف والتاريخ تُحدَّث بدلاً من التكرار، والصفوف غير الصالحة تُعرض في تقرير بالأخطاء ولا تُستورَد.</p>
+      <p><button class="btn ghost" onclick="downloadAttTemplate()" data-i18n="btn_att_template">تحميل قالب CSV</button>
+      <button class="btn" onclick="document.getElementById('attImportFile').click()" data-i18n="btn_att_import">استيراد ملف CSV</button>
+      <input type="file" id="attImportFile" accept=".csv,text/csv" style="display:none" onchange="importAttendanceFile(event)"></p>
+      <div id="attImportReport" class="imp-report"></div>
+    </div>
   </section>
 
   <!-- ============ Leaves ============ -->
@@ -292,7 +436,7 @@
       <h2 data-i18n="pay_title">كشف الرواتب الشهري</h2>
       <div class="row">
         <div><label data-i18n="lbl_month">اختر الشهر</label><input type="month" id="payMonth" onchange="renderPayroll()"></div>
-        <div><label>&nbsp;</label><p><button class="btn ghost" onclick="exportPayrollCSV()" data-i18n="btn_exp_pay">تصدير كشف الرواتب CSV</button></p></div>
+        <div><label>&nbsp;</label><p><button class="btn ghost" onclick="exportPayrollCSV()" data-i18n="btn_exp_pay">تصدير كشف الرواتب CSV</button> <button class="btn" onclick="runBulkPayroll()" data-i18n="btn_bulk_run">تشغيل الرواتب الجماعية</button></p></div>
       </div>
       <p class="muted" data-i18n="pay_note">أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية = أجر الساعة × 1.5. التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر.</p>
     </div>
@@ -302,6 +446,15 @@
         <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_salary">الراتب</th><th data-i18n="th_allow">البدلات</th><th data-i18n="th_ot">ساعات إضافية</th><th data-i18n="th_ot_pay">أجر إضافي</th><th data-i18n="th_ins">التأمينات</th><th data-i18n="th_tax">ضريبة الدخل</th><th data-i18n="th_pen">الجزاءات</th><th data-i18n="th_bon">المكافآت</th><th data-i18n="th_inst">قسط السلفة</th><th data-i18n="th_net">صافي الراتب</th><th></th></tr></thead>
         <tbody id="payRows"></tbody>
       </table></div>
+    </div>
+    <div class="card" id="bulkPayCard" style="display:none">
+      <h2 id="bulkPayTitle" data-i18n="bulk_pay_summary">ملخص كشف الرواتب الجماعي</h2>
+      <div class="totals" id="bulkPayTotals"></div>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_salary">الراتب</th><th data-i18n="th_allow">البدلات</th><th data-i18n="th_ot">ساعات إضافية</th><th data-i18n="th_ot_pay">أجر إضافي</th><th data-i18n="th_ins">التأمينات</th><th data-i18n="th_tax">ضريبة الدخل</th><th data-i18n="th_pen">الجزاءات</th><th data-i18n="th_bon">المكافآت</th><th data-i18n="th_inst">قسط السلفة</th><th data-i18n="th_net">صافي الراتب</th><th></th></tr></thead>
+        <tbody id="bulkPayRows"></tbody>
+      </table></div>
+      <p class="noprint" style="text-align:center;margin-top:12px"><button class="btn" onclick="printBulkPayroll()" data-i18n="btn_bulk_print">طباعة الكشف الجماعي</button></p>
     </div>
     <div class="card" id="paySlipCard" style="display:none">
       <div class="payslip" id="paySlipBody"></div>
@@ -556,6 +709,13 @@
       <input type="file" id="importFile2" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
     </div>
   </section>
+  <!-- Employee file modal -->
+  <div id="empFileModal" class="modal-overlay noprint" style="display:none" onclick="if(event.target===this) closeEmpFile()">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h2 id="empFileTitle"></h2><button class="btn small ghost" onclick="closeEmpFile()" data-i18n="btn_close">إغلاق</button></div>
+      <div id="empFileBody"></div>
+    </div>
+  </div>
 </main>
 <footer>
   Developed by Amr Mahdey
@@ -768,6 +928,8 @@ function showTab(name){
   document.getElementById('tab-'+name).classList.add('on');
   var btns = document.querySelectorAll('#nav button');
   for (var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-t')===name);
+  var activeBtn = document.querySelector('#nav button.on');
+  if (activeBtn && activeBtn.scrollIntoView) activeBtn.scrollIntoView({inline:'center', block:'nearest'});
   if (name==='dashboard') renderDashboard();
   if (name==='employees') renderEmployees();
   if (name==='attendance') renderAttendance();
@@ -909,10 +1071,102 @@ function renderEmployees(){
     if (q && e.name.indexOf(q)===-1 && dname.indexOf(q)===-1) continue;
     if (deptFilter && e.deptId!==deptFilter) continue;
     rows += '<tr><td>'+esc(e.name)+'</td><td>'+esc(e.title)+'</td><td>'+esc(dname)+'</td><td>'+esc(shiftLabel(e))+'</td><td>'+e.salary+'</td><td>'+e.leaveBalance+'</td>' +
-      '<td><button class="btn small ghost" onclick="editEmployee(\''+e.id+'\')">'+t('btn_edit')+'</button> ' +
+      '<td><button class="btn small" data-i18n="btn_emp_file" onclick="showEmpFile(\''+e.id+'\')">'+t('btn_emp_file')+'</button> ' +
+      '<button class="btn small ghost" onclick="editEmployee(\''+e.id+'\')">'+t('btn_edit')+'</button> ' +
       '<button class="btn small danger" onclick="deleteEmployee(\''+e.id+'\')">'+t('btn_delete')+'</button></td></tr>';
   }
   document.getElementById('empRows').innerHTML = rows || '<tr><td colspan="7" class="muted">'+t('emp_empty')+'</td></tr>';
+}
+
+/* ---------- Employee file (full record, read-only, from existing data) ---------- */
+function attSummary(empId, month){
+  var present=0, absent=0, late=0, ot=0;
+  for (var i=0;i<data.attendance.length;i++){
+    var a = data.attendance[i];
+    if (a.empId!==empId || a.date.indexOf(month)!==0) continue;
+    if (a.status==='present') present++;
+    else if (a.status==='absent') absent++;
+    else if (a.status==='late'){ late++; present++; }
+    ot += (+a.overtime||0);
+  }
+  return {present:present, absent:absent, late:late, ot:ot};
+}
+function prevMonth(m, back){
+  var y = +m.slice(0,4), mo = +m.slice(5,7) - back;
+  while (mo<=0){ mo+=12; y--; }
+  return y + '-' + ('0'+mo).slice(-2);
+}
+function showEmpFile(id){
+  var e = empById(id); if (!e) return;
+  var m = monthStr();
+  document.getElementById('empFileTitle').textContent = t('emp_file_title') + ' — ' + e.name;
+  var h = '';
+  h += '<h3>'+t('emp_file_personal')+'</h3><div class="kv">' +
+    '<div><b>'+t('lbl_name')+'</b>'+esc(e.name)+'</div>' +
+    '<div><b>'+t('lbl_title')+'</b>'+esc(e.title||'—')+'</div>' +
+    '<div><b>'+t('lbl_dept')+'</b>'+esc(deptNameOf(e))+'</div>' +
+    '<div><b>'+t('lbl_shift')+'</b>'+esc(shiftLabel(e))+'</div>' +
+    '<div><b>'+t('lbl_salary')+'</b>'+fmt(e.salary||0)+' '+t('unit_egp')+'</div>' +
+    '<div><b>'+t('lbl_allowances')+'</b>'+fmt(e.allowances||0)+' '+t('unit_egp')+'</div>' +
+    '<div><b>'+t('lbl_ins_wage')+'</b>'+((e.insWage!==undefined && e.insWage!=='' && e.insWage!==null) ? fmt(e.insWage) : '—')+'</div>' +
+    '<div><b>'+t('lbl_contract_end')+'</b>'+(e.contractEnd||'—')+'</div>' +
+    '<div><b>'+t('lbl_leave_bal')+'</b>'+(e.leaveBalance||0)+' '+t('unit_day')+'</div>' +
+    '</div>';
+  var docs = data.documents.filter(function(d){ return d.empId===e.id; });
+  h += '<h3>'+t('emp_file_docs')+'</h3>';
+  if (!docs.length) h += '<p class="muted">'+t('doc_empty')+'</p>';
+  else {
+    h += '<div class="wrap"><table><thead><tr><th>'+t('th_type')+'</th><th>'+t('th_issue')+'</th><th>'+t('th_expiry')+'</th><th>'+t('th_status')+'</th></tr></thead><tbody>';
+    for (var i=0;i<docs.length;i++){ var st = docStatus(docs[i]); h += '<tr><td>'+esc(docs[i].type)+'</td><td>'+(docs[i].issueDate||'—')+'</td><td>'+(docs[i].expiryDate||'—')+'</td><td><span class="badge '+st.cls+'">'+st.label+'</span></td></tr>'; }
+    h += '</tbody></table></div>';
+  }
+  var as = attSummary(e.id, m);
+  h += '<h3>'+t('emp_file_att')+' ('+m+')</h3><div class="kv">' +
+    '<div><b>'+t('th_present_d')+'</b>'+as.present+'</div>' +
+    '<div><b>'+t('th_absent_d')+'</b>'+as.absent+'</div>' +
+    '<div><b>'+t('th_late_c')+'</b>'+as.late+'</div>' +
+    '<div><b>'+t('th_ot')+'</b>'+as.ot+' '+t('unit_hour')+'</div>' +
+    '</div>';
+  var lvs = data.leaves.filter(function(l){ return l.empId===e.id; }).sort(function(a,b){ return a.from<b.from?1:-1; });
+  h += '<h3>'+t('emp_file_leaves')+'</h3>';
+  if (!lvs.length) h += '<p class="muted">'+t('lv_empty')+'</p>';
+  else {
+    h += '<div class="wrap"><table><thead><tr><th>'+t('th_type')+'</th><th>'+t('th_from')+'</th><th>'+t('th_to')+'</th><th>'+t('th_days')+'</th><th>'+t('th_status')+'</th></tr></thead><tbody>';
+    for (var j=0;j<lvs.length;j++){ var lv=lvs[j]; h += '<tr><td>'+esc(lv.type)+'</td><td>'+lv.from+'</td><td>'+lv.to+'</td><td>'+daysBetween(lv.from, lv.to)+'</td><td>'+stx(lv.status)+'</td></tr>'; }
+    h += '</tbody></table></div>';
+  }
+  var ads = data.advances.filter(function(a){ return a.empId===e.id; });
+  h += '<h3>'+t('emp_file_adv')+'</h3>';
+  if (!ads.length) h += '<p class="muted">'+t('ad_empty')+'</p>';
+  else {
+    h += '<div class="wrap"><table><thead><tr><th>'+t('th_date')+'</th><th>'+t('th_amount')+'</th><th>'+t('th_inst')+'</th><th>'+t('th_paid')+'</th><th>'+t('th_remaining')+'</th></tr></thead><tbody>';
+    for (var k=0;k<ads.length;k++){ var ad=ads[k]; var paid=Math.min(ad.paidCount*ad.installment, ad.amount); h += '<tr><td>'+ad.date+'</td><td>'+ad.amount+'</td><td>'+ad.installment+'</td><td>'+paid+'</td><td>'+(ad.amount-paid)+'</td></tr>'; }
+    h += '</tbody></table></div>';
+  }
+  h += '<h3>'+t('emp_file_pay')+'</h3><div class="wrap"><table><thead><tr><th>'+t('lbl_month')+'</th><th>'+t('th_salary')+'</th><th>'+t('th_ot_pay')+'</th><th>'+t('th_ins')+'</th><th>'+t('th_tax')+'</th><th>'+t('th_net')+'</th></tr></thead><tbody>';
+  for (var b=0;b<3;b++){ var mm = prevMonth(m, b); var p = payrollFor(e.id, mm); if (!p) continue; h += '<tr><td>'+mm+'</td><td>'+fmt(p.basic)+'</td><td>'+fmt(p.otPay)+'</td><td>'+fmt(p.insurance)+'</td><td>'+fmt(p.tax)+'</td><td><strong>'+fmt(p.net)+'</strong></td></tr>'; }
+  h += '</tbody></table></div>';
+  var pens = data.penalties.filter(function(x){ return x.empId===e.id; }).sort(function(a,b){ return a.date<b.date?1:-1; }).slice(0,10);
+  h += '<h3>'+t('emp_file_pen')+'</h3>';
+  if (!pens.length) h += '<p class="muted">'+t('pen_empty')+'</p>';
+  else {
+    h += '<div class="wrap"><table><thead><tr><th>'+t('th_date')+'</th><th>'+t('th_type')+'</th><th>'+t('th_amount')+'</th><th>'+t('th_reason')+'</th></tr></thead><tbody>';
+    for (var n=0;n<pens.length;n++){ var pn=pens[n]; h += '<tr><td>'+pn.date+'</td><td>'+stx(pn.kind)+'</td><td>'+pn.amount+'</td><td>'+esc(pn.reason||'')+'</td></tr>'; }
+    h += '</tbody></table></div>';
+  }
+  var evs = data.evaluations.filter(function(x){ return x.empId===e.id; }).sort(function(a,b){ return a.date<b.date?1:-1; });
+  h += '<h3>'+t('emp_file_ev')+'</h3>';
+  if (!evs.length) h += '<p class="muted">'+t('ev_empty')+'</p>';
+  else {
+    h += '<div class="wrap"><table><thead><tr><th>'+t('th_date')+'</th><th>'+t('th_period')+'</th><th>'+t('th_avg')+'</th><th>'+t('th_notes')+'</th></tr></thead><tbody>';
+    for (var q=0;q<evs.length;q++){ var ev=evs[q]; h += '<tr><td>'+ev.date+'</td><td>'+esc(ev.period)+'</td><td><strong>'+evAverage(ev).toFixed(1)+'</strong></td><td>'+esc(ev.notes||'')+'</td></tr>'; }
+    h += '</tbody></table></div>';
+  }
+  document.getElementById('empFileBody').innerHTML = h;
+  document.getElementById('empFileModal').style.display = 'flex';
+}
+function closeEmpFile(){
+  document.getElementById('empFileModal').style.display = 'none';
 }
 
 /* ---------- Attendance ---------- */
@@ -951,6 +1205,116 @@ function setAtt(id, field, value){
   }
   data.demo = false;
   save();
+}
+
+/* ---------- Attendance import (CSV) ---------- */
+function parseCSVLine(line){
+  var out = [], cur = '', inQ = false;
+  for (var i=0;i<line.length;i++){
+    var ch = line[i];
+    if (inQ){
+      if (ch==='"'){ if (line[i+1]==='"'){ cur+='"'; i++; } else inQ=false; }
+      else cur+=ch;
+    } else if (ch==='"') inQ=true;
+    else if (ch===','){ out.push(cur); cur=''; }
+    else cur+=ch;
+  }
+  out.push(cur);
+  return out;
+}
+function attStatusFrom(v){
+  var s = String(v||'').trim();
+  if (s==='حاضر' || s==='present' || s==='Present') return 'present';
+  if (s==='غائب' || s==='absent' || s==='Absent') return 'absent';
+  if (s==='متأخر' || s==='late' || s==='Late') return 'late';
+  return null;
+}
+function attTimeNorm(v){
+  var s = String(v||'').trim();
+  if (!s) return '';
+  var m = s.match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return null;
+  var h = +m[1], mi = +m[2];
+  if (h<0 || h>23 || mi<0 || mi>59) return null;
+  return ('0'+h).slice(-2)+':'+('0'+mi).slice(-2);
+}
+function attDateValid(date){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  var p = date.split('-');
+  var d = new Date(date+'T00:00:00');
+  return !isNaN(d.getTime()) && d.getFullYear()===+p[0] && d.getMonth()+1===+p[1] && d.getDate()===+p[2];
+}
+function importAttendanceText(text){
+  var lines = String(text||'').replace(/^\uFEFF/,'').split(/\r\n|\r|\n/);
+  var errors = [], ok = 0, upd = 0;
+  var report = document.getElementById('attImportReport');
+  if (!lines.length || !lines[0].trim()){
+    report.innerHTML = '<p class="muted">'+t('att_imp_empty')+'</p>';
+    return {ok:0, updated:0, errors:errors};
+  }
+  var header = parseCSVLine(lines[0]).map(function(h){ return String(h||'').replace(/^\uFEFF/,'').trim().toLowerCase(); });
+  var ci = {date:-1, emp:-1, status:-1, inTime:-1, outTime:-1, ot:-1};
+  for (var h=0;h<header.length;h++){
+    var v = header[h];
+    if (v==='التاريخ' || v==='date') ci.date = h;
+    else if (v==='الموظف' || v==='employee' || v==='name' || v==='الاسم') ci.emp = h;
+    else if (v==='الحالة' || v==='status') ci.status = h;
+    else if (v==='وقت الحضور' || v==='check-in' || v==='checkin' || v==='in') ci.inTime = h;
+    else if (v==='وقت الانصراف' || v==='check-out' || v==='checkout' || v==='out') ci.outTime = h;
+    else if (v==='ساعات إضافية' || v==='overtime' || v==='overtime hours') ci.ot = h;
+  }
+  if (ci.date<0 || ci.emp<0){
+    report.innerHTML = '<p style="color:var(--bad);font-weight:600">'+t('att_imp_bad_header')+'</p>';
+    return {ok:0, updated:0, errors:[{row:1, reason:t('att_imp_bad_header')}]};
+  }
+  for (var r=1;r<lines.length;r++){
+    if (!lines[r].trim()) continue;
+    var cols = parseCSVLine(lines[r]);
+    var rowNo = r+1;
+    var get = function(idx){ return idx>=0 && idx<cols.length ? cols[idx].trim() : ''; };
+    var date = get(ci.date);
+    if (!attDateValid(date)){ errors.push({row:rowNo, reason:t('att_err_date')}); continue; }
+    var empName = get(ci.emp);
+    var emp = null;
+    for (var e=0;e<data.employees.length;e++){ if (data.employees[e].name.trim()===empName || data.employees[e].id===empName){ emp = data.employees[e]; break; } }
+    if (!emp){ errors.push({row:rowNo, reason:tf('att_err_emp', {name:empName})}); continue; }
+    var status = attStatusFrom(get(ci.status));
+    if (!status){ errors.push({row:rowNo, reason:t('att_err_status')}); continue; }
+    var inT = attTimeNorm(get(ci.inTime));
+    if (inT===null){ errors.push({row:rowNo, reason:t('att_err_time')}); continue; }
+    var outT = attTimeNorm(get(ci.outTime));
+    if (outT===null){ errors.push({row:rowNo, reason:t('att_err_time')}); continue; }
+    var otRaw = get(ci.ot);
+    var ot = 0;
+    if (otRaw!==''){ ot = parseFloat(otRaw); if (isNaN(ot) || ot<0){ errors.push({row:rowNo, reason:t('att_err_ot')}); continue; } }
+    var existing = null;
+    for (var a=0;a<data.attendance.length;a++){ if (data.attendance[a].date===date && data.attendance[a].empId===emp.id){ existing = data.attendance[a]; break; } }
+    if (existing){ existing.status=status; if (inT) existing.inTime=inT; if (outT) existing.outTime=outT; existing.overtime=ot; upd++; }
+    else { data.attendance.push({id:uid(), date:date, empId:emp.id, status:status, inTime:inT||'08:00', outTime:outT||'17:00', overtime:ot}); ok++; }
+  }
+  data.demo = false;
+  save(); renderAttendance(); renderDashboard();
+  var html = '';
+  if (ok+upd>0) html += '<p style="color:var(--good);font-weight:600">'+tf('att_imp_ok', {ok:ok+upd, upd:upd})+'</p>';
+  if (errors.length){
+    html += '<p style="color:var(--bad);font-weight:600">'+tf('att_imp_err_title', {n:errors.length})+'</p><ul>';
+    for (var k=0;k<errors.length;k++) html += '<li>'+tf('att_imp_row', {n:errors[k].row, reason:errors[k].reason})+'</li>';
+    html += '</ul>';
+  }
+  if (!html) html = '<p class="muted">'+t('att_imp_none')+'</p>';
+  report.innerHTML = html;
+  return {ok:ok+upd, updated:upd, errors:errors};
+}
+function importAttendanceFile(ev){
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ importAttendanceText(r.result); };
+  r.readAsText(f, 'UTF-8');
+  ev.target.value = '';
+}
+function downloadAttTemplate(){
+  downloadCSV('attendance-template.csv', ['التاريخ','الموظف','الحالة','وقت الحضور','وقت الانصراف','ساعات إضافية'], [['2026-11-28','موظف تجريبي ١','حاضر','08:00','17:00','2']]);
 }
 
 /* ---------- Leaves ---------- */
@@ -1143,6 +1507,11 @@ function hasContractDoc(empId){
   for (var i=0;i<data.documents.length;i++) if (data.documents[i].empId===empId && data.documents[i].type==='عقد عمل') return true;
   return false;
 }
+function goAlert(tab, id){
+  showTab(tab);
+  if (tab==='recruitment' && id) editCandidate(id);
+  else if (tab==='employees' && id) editEmployee(id);
+}
 function renderAlerts(){
   var items = [];
   var today = todayStr();
@@ -1151,47 +1520,54 @@ function renderAlerts(){
     if (!d.expiryDate) continue;
     var e = empById(d.empId);
     var name = e ? e.name : '—';
-    if (d.expiryDate < today) items.push({cls:'bad', text:tf('al_doc_exp', {type:d.type, name:name, date:d.expiryDate})});
+    if (d.expiryDate < today) items.push({cls:'bad', tab:'documents', id:d.id, text:tf('al_doc_exp', {type:d.type, name:name, date:d.expiryDate})});
     else {
       var diff = Math.round((new Date(d.expiryDate+'T00:00:00') - new Date(today+'T00:00:00'))/86400000);
-      if (diff <= 30) items.push({cls:'warn', text:tf('al_doc_soon', {type:d.type, name:name, n:diff, date:d.expiryDate})});
+      if (diff <= 30) items.push({cls:'warn', tab:'documents', id:d.id, text:tf('al_doc_soon', {type:d.type, name:name, n:diff, date:d.expiryDate})});
     }
   }
   for (var j=0;j<data.employees.length;j++){
     var emp = data.employees[j];
-    if (emp.contractEnd && !hasContractDoc(emp.id)){
-      if (emp.contractEnd < today) items.push({cls:'bad', text:tf('al_con_exp', {name:emp.name, date:emp.contractEnd})});
-      else {
-        var diff2 = Math.round((new Date(emp.contractEnd+'T00:00:00') - new Date(today+'T00:00:00'))/86400000);
-        if (diff2 <= 30) items.push({cls:'warn', text:tf('al_con_soon', {name:emp.name, n:diff2, date:emp.contractEnd})});
+    if (!hasContractDoc(emp.id)){
+      if (emp.contractEnd){
+        if (emp.contractEnd < today) items.push({cls:'bad', tab:'employees', id:emp.id, text:tf('al_con_exp', {name:emp.name, date:emp.contractEnd})});
+        else {
+          var diff2 = Math.round((new Date(emp.contractEnd+'T00:00:00') - new Date(today+'T00:00:00'))/86400000);
+          if (diff2 <= 30) items.push({cls:'warn', tab:'employees', id:emp.id, text:tf('al_con_soon', {name:emp.name, n:diff2, date:emp.contractEnd})});
+        }
+      } else {
+        items.push({cls:'warn', tab:'documents', id:'', text:tf('al_no_contract', {name:emp.name})});
       }
     }
-    if (emp.leaveBalance <= 3) items.push({cls:'warn', text:tf('al_leave_low', {name:emp.name, n:emp.leaveBalance})});
+    if (emp.leaveBalance <= 3) items.push({cls:'warn', tab:'employees', id:emp.id, text:tf('al_leave_low', {name:emp.name, n:emp.leaveBalance})});
   }
   for (var c=0;c<data.candidates.length;c++){
     var cd = data.candidates[c];
     var miss = missingDocs(cd);
-    if (miss.length && cd.status!=='rejected') items.push({cls:'warn', text:tf('al_cand_docs', {name:cd.name, docs:miss.join(listSep())})});
+    if (miss.length && cd.status!=='rejected') items.push({cls:'warn', tab:'recruitment', id:cd.id, text:tf('al_cand_docs', {name:cd.name, docs:miss.join(listSep())})});
     if (cd.probationEnd && (cd.status==='accepted' || cd.status==='hired')){
-      if (cd.probationEnd < today) items.push({cls:'bad', text:tf('al_prob_exp', {name:cd.name, date:cd.probationEnd})});
+      if (cd.probationEnd < today) items.push({cls:'bad', tab:'recruitment', id:cd.id, text:tf('al_prob_exp', {name:cd.name, date:cd.probationEnd})});
       else {
         var diff3 = Math.round((new Date(cd.probationEnd+'T00:00:00') - new Date(today+'T00:00:00'))/86400000);
-        if (diff3 <= 30) items.push({cls:'warn', text:tf('al_prob_soon', {name:cd.name, n:diff3, date:cd.probationEnd})});
+        if (diff3 <= 30) items.push({cls:'warn', tab:'recruitment', id:cd.id, text:tf('al_prob_soon', {name:cd.name, n:diff3, date:cd.probationEnd})});
       }
     }
   }
   var pending = 0;
   for (var k=0;k<data.leaves.length;k++) if (data.leaves[k].status==='pending') pending++;
-  if (pending) items.push({cls:'warn', text:tf('al_lv_pending', {n:pending})});
+  if (pending) items.push({cls:'warn', tab:'leaves', text:tf('al_lv_pending', {n:pending})});
   var activeAdv = 0;
   for (var n=0;n<data.advances.length;n++){ var ad = data.advances[n]; if (ad.amount - ad.paidCount*ad.installment > 0) activeAdv++; }
-  if (activeAdv) items.push({cls:'ok', text:tf('al_adv_active', {n:activeAdv})});
+  if (activeAdv) items.push({cls:'ok', tab:'advances', text:tf('al_adv_active', {n:activeAdv})});
   var html = '';
   if (!items.length) html = '<li class="ok">' + t('alert_none') + '</li>';
-  else for (var m=0;m<items.length;m++) html += '<li class="'+items[m].cls+'">'+esc(items[m].text)+'</li>';
+  else for (var m=0;m<items.length;m++){
+    var it = items[m];
+    var attr = it.tab ? ' data-tab="'+it.tab+'" onclick="goAlert(\''+it.tab+'\''+(it.id ? ',\''+it.id+'\'' : '')+')"' : '';
+    html += '<li class="'+it.cls+'"'+attr+'>'+esc(it.text)+'</li>';
+  }
   document.getElementById('alertList').innerHTML = html;
 }
-
 /* ---------- Payroll ---------- */
 function fmt(n){ return Math.round((+n||0)*100)/100; }
 function hourlyRate(e){ return (+e.salary||0) / 30 / 8; }
@@ -1235,6 +1611,7 @@ function payrollFor(empId, month){
 function renderPayroll(){
   var m = document.getElementById('payMonth').value || monthStr();
   document.getElementById('payTitle').textContent = t('pay_title_m') + ' ' + m;
+  if (bulkPayMonth){ bulkPayMonth = m; renderBulkPayroll(m); }
   var rows = '';
   for (var i=0;i<data.employees.length;i++){
     var p = payrollFor(data.employees[i].id, m);
@@ -1267,12 +1644,47 @@ function showPayslip(empId){
     '</tbody></table>';
   document.getElementById('paySlipBody').innerHTML = html;
   document.getElementById('paySlipCard').style.display = 'block';
-  document.getElementById('paySlipCard').scrollIntoView();
+  var slipCard = document.getElementById('paySlipCard');
+  if (slipCard && slipCard.scrollIntoView) slipCard.scrollIntoView();
 }
 function printPayslip(){
   document.body.classList.add('print-payslip');
   window.print();
   setTimeout(function(){ document.body.classList.remove('print-payslip'); }, 500);
+}
+
+/* ---------- Bulk payroll run (uses payrollFor — same formula, no duplicate) ---------- */
+var bulkPayMonth = '';
+function runBulkPayroll(){
+  var m = document.getElementById('payMonth').value || monthStr();
+  bulkPayMonth = m;
+  renderBulkPayroll(m);
+  document.getElementById('bulkPayCard').style.display = 'block';
+  var bulkCard = document.getElementById('bulkPayCard');
+  if (bulkCard && bulkCard.scrollIntoView) bulkCard.scrollIntoView();
+}
+function renderBulkPayroll(m){
+  document.getElementById('bulkPayTitle').textContent = t('bulk_pay_summary') + ' — ' + m;
+  var rows = '';
+  var tot = {n:0, basic:0, allow:0, otH:0, otPay:0, ins:0, tax:0, martyrs:0, pen:0, bon:0, inst:0, net:0, erIns:0};
+  for (var i=0;i<data.employees.length;i++){
+    var p = payrollFor(data.employees[i].id, m);
+    if (!p) continue;
+    tot.n++; tot.basic+=p.basic; tot.allow+=p.allowances; tot.otH+=p.otHours; tot.otPay+=p.otPay; tot.ins+=p.insurance; tot.tax+=p.tax; tot.martyrs+=p.martyrs; tot.pen+=p.penalties; tot.bon+=p.bonuses; tot.inst+=p.installment; tot.net+=p.net; tot.erIns+=p.employerInsurance;
+    rows += '<tr><td>'+esc(p.emp.name)+'</td><td>'+fmt(p.basic)+'</td><td>'+fmt(p.allowances)+'</td><td>'+p.otHours+'</td><td>'+fmt(p.otPay)+'</td><td>'+fmt(p.insurance)+'</td><td>'+fmt(p.tax)+'</td><td>'+fmt(p.penalties)+'</td><td>'+fmt(p.bonuses)+'</td><td>'+fmt(p.installment)+'</td><td><strong>'+fmt(p.net)+'</strong></td>' +
+      '<td><button class="btn small ghost" onclick="showPayslip(\''+p.emp.id+'\')">'+t('btn_payslip')+'</button></td></tr>';
+  }
+  rows += '<tr><td><strong>'+t('th_total')+'</strong></td><td><strong>'+fmt(tot.basic)+'</strong></td><td><strong>'+fmt(tot.allow)+'</strong></td><td><strong>'+tot.otH+'</strong></td><td><strong>'+fmt(tot.otPay)+'</strong></td><td><strong>'+fmt(tot.ins)+'</strong></td><td><strong>'+fmt(tot.tax)+'</strong></td><td><strong>'+fmt(tot.pen)+'</strong></td><td><strong>'+fmt(tot.bon)+'</strong></td><td><strong>'+fmt(tot.inst)+'</strong></td><td><strong>'+fmt(tot.net)+'</strong></td><td></td></tr>';
+  document.getElementById('bulkPayRows').innerHTML = rows || '<tr><td colspan="12" class="muted">'+t('pay_empty')+'</td></tr>';
+  document.getElementById('bulkPayTotals').innerHTML =
+    '<div class="tchip"><b>'+tot.n+'</b><span>'+t('bulk_emp_count')+'</span></div>' +
+    '<div class="tchip"><b>'+fmt(tot.net)+'</b><span>'+t('bulk_total_net')+'</span></div>' +
+    '<div class="tchip"><b>'+fmt(tot.erIns)+'</b><span>'+t('bulk_er_ins')+'</span></div>';
+}
+function printBulkPayroll(){
+  document.body.classList.add('print-bulk');
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('print-bulk'); }, 500);
 }
 
 /* ---------- Overtime (standalone log) ---------- */
@@ -1961,6 +2373,40 @@ var I18N = {
   btn_set_save:{ar:'حفظ الإعدادات', en:'Save settings'},
   set_backup:{ar:'النسخ الاحتياطي والاستعادة', en:'Backup & restore'},
   set_backup_note:{ar:'صدّر كل بيانات التطبيق في ملف JSON واحد، واستعدها لاحقاً من نفس الملف.', en:'Export all app data in a single JSON file, and restore it later from the same file.'},
+  bulk_pay_summary:{ar:'ملخص كشف الرواتب الجماعي', en:'Bulk payroll summary'},
+  btn_bulk_run:{ar:'تشغيل الرواتب الجماعية', en:'Run bulk payroll'},
+  btn_bulk_print:{ar:'طباعة الكشف الجماعي', en:'Print bulk payroll'},
+  bulk_emp_count:{ar:'عدد الموظفين', en:'Employees'},
+  bulk_total_net:{ar:'إجمالي الصافي', en:'Total net'},
+  bulk_er_ins:{ar:'إجمالي حصة صاحب العمل (تأمينات)', en:'Total employer insurance share'},
+  th_total:{ar:'الإجمالي', en:'Total'},
+  att_import_title:{ar:'استيراد الحضور من ملف CSV', en:'Import attendance from CSV'},
+  att_import_note:{ar:'ارفع ملف CSV بأعمدة: التاريخ (YYYY-MM-DD)، الموظف (الاسم كما هو مسجَّل)، الحالة (حاضر/غائب/متأخر)، وقت الحضور، وقت الانصراف، ساعات إضافية. السجلات الموجودة لنفس الموظف والتاريخ تُحدَّث بدلاً من التكرار، والصفوف غير الصالحة تُعرض في تقرير بالأخطاء ولا تُستورَد.', en:'Upload a CSV file with columns: Date (YYYY-MM-DD), Employee (name as registered), Status (present/absent/late), Check-in, Check-out, Overtime hours. Existing records for the same employee and date are updated instead of duplicated, and invalid rows are listed in an error report and not imported.'},
+  btn_att_import:{ar:'استيراد ملف CSV', en:'Import CSV file'},
+  btn_att_template:{ar:'تحميل قالب CSV', en:'Download CSV template'},
+  att_imp_ok:{ar:'تم استيراد {ok} سجل بنجاح (منها {upd} تحديث لسجلات موجودة).', en:'Imported {ok} records successfully ({upd} updated existing records).'},
+  att_imp_err_title:{ar:'صفوف لم تُستورَد ({n}):', en:'Rows not imported ({n}):'},
+  att_imp_row:{ar:'الصف {n}: {reason}', en:'Row {n}: {reason}'},
+  att_imp_empty:{ar:'الملف فارغ.', en:'The file is empty.'},
+  att_imp_none:{ar:'لا توجد صفوف صالحة للاستيراد في الملف.', en:'No valid rows to import in the file.'},
+  att_imp_bad_header:{ar:'صيغة الملف غير صحيحة — حمّل القالب وتأكد من وجود عمودي التاريخ والموظف.', en:'Invalid file format — download the template and make sure the Date and Employee columns exist.'},
+  att_err_date:{ar:'تاريخ غير صحيح (الصيغة المطلوبة YYYY-MM-DD)', en:'Invalid date (required format YYYY-MM-DD)'},
+  att_err_emp:{ar:'الموظف «{name}» غير موجود', en:'Employee "{name}" not found'},
+  att_err_status:{ar:'حالة غير صحيحة (حاضر/غائب/متأخر)', en:'Invalid status (present/absent/late)'},
+  att_err_time:{ar:'وقت غير صحيح (الصيغة HH:MM)', en:'Invalid time (format HH:MM)'},
+  att_err_ot:{ar:'عدد ساعات إضافية غير صحيح', en:'Invalid overtime hours'},
+  btn_emp_file:{ar:'ملف الموظف', en:'Employee file'},
+  btn_close:{ar:'إغلاق', en:'Close'},
+  emp_file_title:{ar:'ملف الموظف', en:'Employee file'},
+  emp_file_personal:{ar:'البيانات الشخصية', en:'Personal data'},
+  emp_file_docs:{ar:'المستندات', en:'Documents'},
+  emp_file_att:{ar:'ملخص الحضور', en:'Attendance summary'},
+  emp_file_leaves:{ar:'الإجازات', en:'Leaves'},
+  emp_file_adv:{ar:'السلف', en:'Advances'},
+  emp_file_pay:{ar:'سجل الرواتب (آخر 3 أشهر)', en:'Payroll history (last 3 months)'},
+  emp_file_pen:{ar:'الجزاءات والمكافآت', en:'Penalties & bonuses'},
+  emp_file_ev:{ar:'التقييمات', en:'Evaluations'},
+  al_no_contract:{ar:'لا يوجد عقد عمل مسجَّل للموظف {name} — أضف العقد من تبويب المستندات', en:'No employment contract recorded for {name} — add it from the Documents tab'},
   alert_none:{ar:'لا توجد تنبيهات حالياً.', en:'No alerts right now.'},
   shift_day:{ar:'صباحية (07:30 – 15:30)', en:'Day (07:30–15:30)'},
   shift_evening:{ar:'مسائية (15:30 – 23:30)', en:'Evening (15:30–23:30)'},
@@ -2053,6 +2499,7 @@ function toggleDark(){
 }
 
 /* ---------- Init ---------- */
+document.addEventListener('keydown', function(ev){ if (ev.key==='Escape') closeEmpFile(); });
 load();
 if (darkMode) document.body.classList.add('dark');
 applyLang();
