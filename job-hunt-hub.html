@@ -42,7 +42,7 @@ button{font-family:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .topbar{position:sticky;top:0;z-index:20}
 header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-600));color:var(--white);border-bottom:2px solid var(--accent)}
-.h-inner{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.h-inner{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .h-title{min-width:0}
 header h1{margin:0;font-size:var(--fs-display);font-weight:800;letter-spacing:.2px}
 header p{margin:4px 0 0;font-size:13px;color:var(--header-text)}
@@ -50,7 +50,7 @@ header p.credit{color:var(--gold);font-weight:600}
 .h-controls{display:flex;align-items:center;gap:8px;flex:none}
 .theme-btn{height:36px;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s ease}
 .theme-btn:hover{background:rgba(255,255,255,.22)}
-nav{display:flex;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;padding:0 10px;scrollbar-width:none;scroll-snap-type:inline mandatory;mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+nav{display:flex;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;padding:0 16px;scrollbar-width:none;scroll-snap-type:inline mandatory;mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 nav::-webkit-scrollbar{display:none}
 [dir="rtl"] nav{mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 nav button{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0 16px;height:44px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap;scroll-snap-align:start;transition:color .15s ease,background-color .15s ease}
@@ -59,8 +59,8 @@ nav button.on{color:var(--brand);font-weight:700}
 nav button.on::after{content:"";position:absolute;bottom:0;inset-inline:12px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
 .ic{width:18px;height:18px;flex:none}
 nav button .ic{width:20px;height:20px}
-button.b .ic,button.g .ic,.view-toggle button .ic{width:18px;height:18px}
-main{max-width:1180px;margin:0 auto;padding:20px 16px}
+button.b .ic,button.g .ic,button.s .ic,button.x .ic,.view-toggle button .ic{width:18px;height:18px}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
 .tab{display:none}
 .tab.on{display:block}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
@@ -70,19 +70,29 @@ main{max-width:1180px;margin:0 auto;padding:20px 16px}
 .card h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
 .card h3{font-size:15px;font-weight:700;margin:16px 0 8px}
 label{display:block;font-size:var(--fs-label);color:var(--muted);margin:8px 0 4px;font-weight:600}
-input,textarea,select{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--input-bg);color:var(--ink)}
+input,textarea,select{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);font:inherit;background:var(--input-bg);color:var(--ink)}
 textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.25)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 button.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:var(--white);border:0;border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
 button.b:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-button.b:active{transform:translateY(0)}
-button.g{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 16px;cursor:pointer;font-size:14px;font-weight:600;transition:background-color .15s ease,transform .15s ease}
-button.g:hover{background:var(--surface-2)}
-button.x{background:none;border:0;color:var(--bad);cursor:pointer;font-size:13px;font-weight:600;border-radius:var(--r-sm);padding:4px 8px;transition:background-color .15s ease}
-button.x:hover{background:var(--bad-bg)}
-.item{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-bottom:10px;background:var(--surface-2)}
+button.b:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.s{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+button.s:hover{background:var(--surface);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.s:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.g{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:background-color .15s ease,transform .15s ease,box-shadow .15s ease}
+button.g:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.g:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.x{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+button.x:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.x:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.b.sm,button.g.sm,button.s.sm,button.x.sm{height:32px;padding:0 12px;font-size:13px}
+button.b:disabled,button.g:disabled,button.s:disabled,button.x:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
+button.b:disabled:hover{background:var(--brand);transform:none;box-shadow:var(--shadow-sm)}
+button.g:disabled:hover,button.s:disabled:hover{background:var(--surface-2);transform:none;box-shadow:var(--shadow-sm)}
+button.x:disabled:hover{background:var(--surface);transform:none;box-shadow:var(--shadow-sm)}
+.item{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-bottom:12px;background:var(--surface-2)}
 .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 14px;font-size:13px;margin-bottom:14px;color:var(--warn)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .tools input,.tools select{width:auto}
@@ -92,13 +102,13 @@ th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vert
 th{background:var(--surface-2);font-size:var(--fs-label);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line-strong)}
 tbody tr:hover{background:var(--surface-2)}
 tbody tr:last-child td{border-bottom:0}
-td input,td select{padding:4px;font-size:13px;min-width:90px;height:32px}
-.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+td input,td select{padding:0 8px;font-size:13px;min-width:90px;height:32px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .stat span{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 10px;font-size:12px;font-weight:700}
 .badge{display:inline-block;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--warn-bg);color:var(--warn);margin-top:4px}
 .badge-good{background:var(--good-bg);color:var(--good)}
 .badge-bad{background:var(--bad-bg);color:var(--bad)}
-td textarea{min-height:44px;font-size:13px;padding:6px 8px}
+td textarea{min-height:44px;font-size:13px;padding:8px}
 .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .dash .d{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease}
 .dash .d:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -107,36 +117,41 @@ td textarea{min-height:44px;font-size:13px;padding:6px 8px}
 .dash .d .d-ic .ic{width:22px;height:22px}
 .dash .d b{display:block;font-size:var(--fs-stat-num);line-height:1.15;color:var(--brand);font-weight:800}
 .dash .d span{font-size:13px;color:var(--muted)}
-.fbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .fbtns button{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);height:32px;padding:0 14px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
 .fbtns button:hover{border-color:var(--brand);color:var(--brand)}
 .fbtns button.on{background:var(--brand);color:var(--white);border-color:var(--brand)}
 tr.due td{background:var(--due-bg)}
 tr.soon td{background:var(--soon-bg)}
 .due-list{list-style:none;margin:0;padding:0}
-.due-list li{padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:var(--r-md);margin-bottom:8px;background:var(--surface-2);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.due-list li{padding:12px 14px;border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:var(--r-md);margin-bottom:8px;background:var(--surface-2);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .tpl{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;font:13px/1.5 var(--font);margin:0 0 8px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 @media(max-width:520px){.row3{grid-template-columns:1fr}}
-.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
 .kcol{flex:0 0 240px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;box-shadow:var(--shadow-sm)}
-.kcol h3{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;padding:0 2px;font-size:13px}
-.kcol h3 span{color:var(--brand);font-weight:700;background:var(--accent-soft);border-radius:var(--r-pill);padding:1px 8px;font-size:11px}
+.kcol h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:0 2px;font-size:13px}
+.kcol h3 span{color:var(--brand);font-weight:700;background:var(--accent-soft);border-radius:var(--r-pill);padding:3px 10px;font-size:11px}
 .kcard{background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--brand-2);border-radius:var(--r-md);padding:12px;margin-bottom:8px;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
 .kcard b{display:block;font-size:13px}
 .kcard span{font-size:12px;color:var(--muted)}
 .kcard:hover{border-color:var(--brand);border-inline-start-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.view-toggle{display:flex;gap:6px}
+.view-toggle{display:flex;gap:8px}
 .view-toggle button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);height:32px;padding:0 14px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
 .view-toggle button.on{background:var(--brand);color:var(--white);border-color:var(--brand)}
-.goalbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.goalbar{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
 .goalbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent))}
 .check-list label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);margin:0 0 8px}
 .check-list input{width:auto;height:auto;margin-top:3px}
 .qa textarea{min-height:56px}
 tr.flash td{outline:2px solid var(--brand);outline-offset:-2px}
-.app-note{text-align:center;font-size:12px;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--line);margin:0;padding:6px 12px}
+.app-note{text-align:center;font-size:12px;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--line);margin:0;padding:8px 12px}
 #noapps{background:var(--surface-2);border:1.5px dashed var(--line-strong);border-radius:var(--r-lg);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}
+.page-head{margin:0 0 16px}
+.page-head h2{font-size:var(--fs-section);font-weight:700;margin:0 0 4px}
+.page-head p{margin:0;font-size:13px;color:var(--muted)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+.empty{background:var(--surface-2);border:1.5px dashed var(--line-strong);border-radius:var(--r-lg);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}
 footer{text-align:center;color:var(--ink);font-size:13px;font-weight:600;padding:24px 10px;border-top:1px solid var(--line)}
 #paperwrap{position:sticky;top:124px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
@@ -154,7 +169,7 @@ footer{text-align:center;color:var(--ink);font-size:13px;font-weight:600;padding
 #cv p{margin:3px 0}
 #cv a{color:inherit;text-decoration:none}
 @media(max-width:520px){
-  .h-inner{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 12px;min-height:0}
+  .h-inner{flex-direction:column;align-items:flex-start;gap:12px;padding:14px 12px;min-height:0}
   header h1{font-size:19px}
   header p{font-size:12.5px}
   main{padding:14px 12px}
@@ -179,14 +194,51 @@ footer{text-align:center;color:var(--ink);font-size:13px;font-weight:600;padding
  main{padding:0;max-width:none}
  #cv{box-shadow:none;padding:0}
 }
+@media print{
+ body.print-weekly #tab-profile{display:none!important}
+ body.print-weekly .tab{display:none!important}
+ body.print-weekly #tab-weekly{display:block!important}
+ body.print-weekly #tab-weekly .noprint-weekly{display:none!important}
+ body.print-weekly main{padding:0;max-width:none}
+ body.print-weekly #weekly-report{box-shadow:none;border:0}
+}
+
+/* Security — lock screen */
+#lockOverlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-600));padding:16px}
+#lockOverlay .lock-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:28px 24px;max-width:360px;width:100%;text-align:center}
+#lockOverlay .lock-ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--brand);margin-bottom:12px}
+#lockOverlay .lock-ic .ic{width:24px;height:24px}
+#lockOverlay h2{margin:0 0 8px;font-size:20px;font-weight:700}
+#lockOverlay p{font-size:13px;color:var(--muted);margin:0 0 12px}
+#lockOverlay input{width:100%;text-align:center;font-size:20px;letter-spacing:8px}
+#lockOverlay input.plain{letter-spacing:0;font-size:15px;text-align:left}
+#lockOverlay .lock-err{color:var(--bad);font-weight:600}
+#lockOverlay a{color:var(--brand);font-size:13px}
+body.locked{overflow:hidden}
+.sec-warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 14px;font-size:13px;color:var(--warn);margin:0 0 12px}
+.sec-ok{background:var(--good-bg);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-size:13px;color:var(--good);margin:0 0 12px}
 
 </style></head><body>
+<div id="lockOverlay">
+ <div class="lock-card">
+  <span class="lock-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+  <h2 id="lockTitle">Locked</h2>
+  <p id="lockSub">Enter your PIN to unlock Job Hunt Hub.</p>
+  <input id="lockInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••">
+  <p id="lockErr" class="lock-err" style="display:none"></p>
+  <p id="lockTries" style="display:none"></p>
+  <p id="lockCount" class="lock-err" style="display:none"></p>
+  <p style="margin-top:12px"><button class="b" id="lockBtn" onclick="tryUnlock()">Unlock</button></p>
+  <p id="lockForgotWrap"><a href="#" onclick="return forgotPin()">Forgot PIN? Wipe all app data</a></p>
+  <p id="lockWipeWrap" style="display:none"><button class="x" onclick="wipeAllData()">Wipe all app data</button></p>
+ </div>
+</div>
 <div class="topbar"><header><div class="h-inner"><div class="h-title"><h1>Job Hunt Hub</h1><p>Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p><p class="credit">Developed by Amr Mahdey</p></div><div class="h-controls"><button id="themeBtn" class="theme-btn" type="button">Dark mode</button></div></div></header>
 <nav id="nav">
-<button data-t="profile" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile &amp; CV</button><button data-t="apps"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Applications</button><button data-t="iv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Interviews</button><button data-t="tpls"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Templates</button><button data-t="prep"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Interview Prep</button><button data-t="accts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Accounts</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backup</button></nav></div>
+<button data-t="profile" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile &amp; CV</button><button data-t="apps"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Applications</button><button data-t="iv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Interviews</button><button data-t="tpls"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Templates</button><button data-t="prep"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Interview Prep</button><button data-t="practice"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>Practice</button><button data-t="salary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>Salary</button><button data-t="contacts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>Contacts</button><button data-t="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</button><button data-t="weekly"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Weekly Plan</button><button data-t="ats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>ATS Check</button><button data-t="star"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>STAR Answers</button><button data-t="analytics"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Analytics</button><button data-t="accts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Accounts</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backup</button></nav></div>
 <main>
 
-<section class="tab on" id="tab-profile"><div class="grid">
+<section class="tab on" id="tab-profile"><div class="page-head noprint"><h2>Profile &amp; CV</h2><p>Edit your profile on the left — the CV paper updates as you type.</p></div><div class="grid">
 <div class="edit">
  <div class="card"><h2>Basics</h2>
   <div class="row"><div><label>Full name</label><input data-k="name"></div><div><label>Job title</label><input data-k="title"></div></div>
@@ -210,14 +262,15 @@ footer{text-align:center;color:var(--ink);font-size:13px;font-weight:600;padding
   <label>LinkedIn</label><input data-k="docLinkedIn">
   <label>GitHub</label><input data-k="docGitHub">
   <label>Portfolio</label><input data-k="docPortfolio">
-  <div id="doc-links" style="margin-top:10px"></div></div>
- <button class="g" onclick="if(confirm('Reset the profile to the approved CV text?')){S.p=clone(DEF.p);save();renderAll()}">Reset profile to approved CV</button>
+  <div id="doc-links" style="margin-top:12px"></div>
+  <p class="btn-row"><button class="s" onclick="if(confirm('Reset the profile to the approved CV text?')){S.p=clone(DEF.p);save();renderAll()}">Reset profile to approved CV</button></p></div>
 </div>
 <div id="paperwrap"><div class="tools noprint"><button class="b" onclick="window.print()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / Save as PDF</button><span style="font-size:12px;color:var(--mute)">In the print dialog choose "Save as PDF", A4, no headers.</span></div><div id="cv"></div></div>
 </div></section>
 
-<section class="tab" id="tab-apps">
+<section class="tab" id="tab-apps"><div class="page-head noprint"><h2>Applications</h2><p>Track every application, follow-up and deadline in one place.</p></div>
  <div class="card" id="due-card" style="display:none"><h2>Follow-ups due</h2><ul class="due-list" id="due-list"></ul></div>
+ <div class="card" id="dl-card" style="display:none"><h2>Application deadlines</h2><ul class="due-list" id="dl-list"></ul></div>
  <div class="card" id="goal-card"><h2>Today's goal</h2>
   <div class="row3"><div><label>Target applications per day</label><input type="number" id="goal-target" min="1" max="20" value="3" onchange="setGoalTarget(this.value)"></div>
   <div><label>Today</label><div id="goal-today" style="font-size:18px;font-weight:600;padding-top:8px"></div></div>
@@ -233,70 +286,541 @@ footer{text-align:center;color:var(--ink);font-size:13px;font-weight:600;padding
   <div class="row"><div><label>Site</label><select id="a-site"></select></div><div><label>Date applied</label><input type="date" id="a-date"></div></div>
   <div class="row"><div><label>Status</label><select id="a-status"></select></div><div><label>Job link (optional)</label><input id="a-link"></div></div>
   <div class="row3"><div><label>Follow up on (optional)</label><input type="date" id="a-fu"></div><div><label>Interview date (optional)</label><input type="date" id="a-iv"></div><div><label>Interview time (optional)</label><input type="time" id="a-ivt"></div></div>
+  <div class="row"><div><label>Deadline to apply (optional)</label><input type="date" id="a-dl"></div><div><label>&nbsp;</label><p style="font-size:12px;color:var(--mute);margin:0;padding-top:10px">The closing date of the job posting. You will see a countdown and an urgent badge when it is near.</p></div></div>
   <div class="row"><div><label>First reply date (optional)</label><input type="date" id="a-reply"></div><div><label>&nbsp;</label><p style="font-size:12px;color:var(--mute);margin:0;padding-top:10px">Used to calculate your average days to a first reply.</p></div></div>
   <div class="row3"><div><label>Offered salary (optional)</label><input id="a-sal" placeholder="e.g. 15000"></div><div><label>Currency</label><select id="a-cur"><option>EGP</option><option>SAR</option><option>KWD</option><option>BHD</option><option>QAR</option><option>USD</option><option>EUR</option></select></div><div><label>Work mode</label><select id="a-mode"><option></option><option>On-site</option><option>Remote</option><option>Hybrid</option></select></div></div>
   <div class="row"><div><label>Offer location (optional)</label><input id="a-loc" placeholder="City, Country"></div><div><label>Benefits notes (optional)</label><input id="a-ben" placeholder="e.g. health insurance, transport"></div></div>
   <label>Notes (answers given, contact, next step)</label><textarea id="a-notes"></textarea>
-  <p style="margin:10px 0 0"><button class="b" onclick="addApp()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add application</button></p></div>
+  <p class="btn-row"><button class="b" onclick="addApp()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add application</button></p></div>
+ <div class="card" id="company-card"><h2>Company file</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Research notes for a company: Glassdoor rating, what is good and bad, and red flags. Red flags show as a badge on the application row.</p>
+  <div class="row"><div><label>Company</label><select id="cf-company" onchange="renderCompanyFile()"></select></div><div><label>Or add a new company</label><div style="display:flex;gap:8px"><input id="cf-new" placeholder="Company name"><button class="g" type="button" onclick="addCompanyFile()">Add</button></div></div></div>
+  <div id="cf-form"></div></div>
+ <div class="card"><h2>Applications</h2>
  <div class="tools"><input id="f-q" placeholder="Search company or title" oninput="renderApps()"><select id="f-s" onchange="renderApps()"></select><button class="g" onclick="exportCSV()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Export CSV</button></div>
  <div class="fbtns" id="fbtns"></div>
  <div class="tools"><div class="view-toggle"><button id="v-table" class="on" onclick="setView('table')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Table</button><button id="v-board" onclick="setView('board')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>Board</button></div><span style="font-size:12px;color:var(--mute)">Board: one column per status. Click a card to jump to it in the table.</span></div>
  <div id="board" class="kanban" style="display:none"></div>
- <div id="tablewrap"><div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Site</th><th>Date</th><th>Status</th><th>Reply</th><th>Follow up</th><th>Interview</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div></div>
- <p id="noapps" style="color:var(--mute)">No applications yet. <button class="g" onclick="loadDemo()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Load demo data</button> to see how it looks.</p>
- <div class="card" id="compare-card" style="margin-top:14px"><h2>Compare offers</h2><div id="compare"></div></div>
+ <div id="tablewrap"><div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Site</th><th>Date</th><th>Status</th><th>Reply</th><th>Follow up</th><th>Interview</th><th>Deadline</th><th>Notes</th><th></th></tr></thead><tbody id="apps"></tbody></table></div></div>
+ <p id="noapps" style="color:var(--mute)">No applications yet. <button class="g" onclick="loadDemo()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Load demo data</button> to see how it looks.</p></div>
+ <div class="card" id="compare-card"><h2>Compare offers</h2><div id="compare"></div></div>
 </section>
 
-<section class="tab" id="tab-iv">
+<section class="tab" id="tab-iv"><div class="page-head noprint"><h2>Interviews</h2><p>Log interviews and what was asked, linked to your applications.</p></div>
  <div class="card"><h2>Log an interview</h2>
   <div class="row"><div><label>Date</label><input type="date" id="i-date"></div><div><label>Company</label><input id="i-company" list="i-companies"></div></div>
   <datalist id="i-companies"></datalist>
   <div class="row"><div><label>Role / job title</label><input id="i-role"></div><div><label>Linked application (optional)</label><select id="i-app"></select></div></div>
   <label>Questions asked (one per line)</label><textarea id="i-qs" placeholder="Tell me about yourself..."></textarea>
   <div class="row"><div><label>Outcome</label><select id="i-outcome"><option>Waiting</option><option>Offer</option><option>Rejected</option></select></div><div><label>Notes</label><input id="i-notes"></div></div>
-  <p style="margin:10px 0 0"><button class="b" onclick="addIv()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add interview</button></p></div>
- <div class="tw"><table><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Application</th><th>Questions asked</th><th>Outcome</th><th>Notes</th><th></th></tr></thead><tbody id="ivs"></tbody></table></div>
- <p id="noivs" style="color:var(--mute)">No interviews logged yet. Add one above to keep track of what was asked and how it went.</p>
+  <p class="btn-row"><button class="b" onclick="addIv()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add interview</button></p></div>
+ <div class="card"><h2>Logged interviews</h2><div class="tw"><table><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Application</th><th>Questions asked</th><th>Outcome</th><th>Notes</th><th></th></tr></thead><tbody id="ivs"></tbody></table></div>
+ <p id="noivs" class="empty">No interviews logged yet. Add one above to keep track of what was asked and how it went.</p></div>
 </section>
 
-<section class="tab" id="tab-prep">
+<section class="tab" id="tab-prep"><div class="page-head noprint"><h2>Interview Prep</h2><p>A checklist and common questions — write your own answers.</p></div>
  <div class="card"><h2>Interview checklist</h2><div class="check-list" id="prep-check"></div><p id="prep-progress" style="font-size:12px;color:var(--mute);margin:0"></p></div>
  <div class="card"><h2>Common IT Support interview questions</h2><p style="font-size:12px;color:var(--mute)">Write your own answer under each question. Answers are saved in this browser only.</p><div id="prep-qa"></div></div>
 </section>
 
-<section class="tab" id="tab-tpls">
+<section class="tab" id="tab-practice"><div class="page-head noprint"><h2>Practice</h2><p>Timed mock interviews from your prep questions.</p></div>
+ <div class="card"><h2>Interview practice simulator</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Timed mock questions from your interview prep list. Answer out loud or type a short answer, then rate yourself honestly. Your score and history are saved in this browser only.</p>
+  <div id="prac-setup">
+   <div class="row"><div><label>Questions per session</label><select id="prac-n"><option>5</option><option>10</option><option selected>12</option></select></div><div><label>Seconds per question</label><select id="prac-secs"><option>60</option><option selected>90</option><option>120</option></select></div></div>
+   <p class="btn-row"><button class="b" onclick="startPractice()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Start practice session</button></p>
+  </div>
+  <div id="prac-run" style="display:none">
+   <p id="prac-count" style="font-size:13px;color:var(--muted);margin:0"></p>
+   <div class="goalbar"><i id="prac-bar" style="width:100%"></i></div>
+   <p id="prac-timer" style="font-size:13px;font-weight:700;margin:0 0 8px"></p>
+   <h3 id="prac-q" style="margin:8px 0"></h3>
+   <label>Your answer (optional — type a short version, or answer out loud)</label>
+   <textarea id="prac-ans" placeholder="Type your answer here..."></textarea>
+   <div class="tools" style="margin-top:12px"><span style="font-size:13px;font-weight:600">Rate your answer:</span>
+    <button class="g" onclick="rateAnswer(2)">Strong</button>
+    <button class="g" onclick="rateAnswer(1)">OK</button>
+    <button class="g" onclick="rateAnswer(0)">Weak</button>
+    <button class="x" onclick="skipQuestion()">Skip</button>
+   </div>
+   <p class="btn-row"><button class="x" onclick="endPractice()">End session</button></p>
+  </div>
+  <div id="prac-result" style="display:none"></div>
+ </div>
+ <div class="card"><h2>Practice history</h2><div id="prac-history"></div></div>
+</section>
+
+<section class="tab" id="tab-salary"><div class="page-head noprint"><h2>Salary</h2><p>Ranges, a counter-offer calculator and negotiation scripts.</p></div>
+ <div class="card"><h2>Salary ranges — IT Support</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Indicative figures only — from the market report and real listings Amr has seen. They are not salary promises. Check each real offer, and edit the figures below as you learn more.</p>
+  <div class="tw"><table><thead><tr><th>Region</th><th>Role</th><th>Indicative (per month)</th><th>Note</th></tr></thead><tbody id="ranges"></tbody></table></div>
+  <p class="btn-row"><button class="s" onclick="resetRanges()">Reset ranges to defaults</button></p></div>
+ <div class="card"><h2>Counter-offer calculator</h2>
+  <div class="row"><div><label>Offered salary</label><input type="number" id="neg-offer" min="0" oninput="calcNeg()"></div><div><label>Currency</label><select id="neg-cur" onchange="calcNeg()"><option>EGP</option><option>SAR</option><option>KWD</option><option>BHD</option><option>QAR</option><option>USD</option><option>EUR</option></select></div></div>
+  <div class="row"><div><label>Your target salary</label><input type="number" id="neg-target" min="0" oninput="calcNeg()"></div><div><label>Current salary (optional)</label><input type="number" id="neg-current" min="0" oninput="calcNeg()"></div></div>
+  <label>Extra benefits value per month (optional, same currency)</label><input type="number" id="neg-ben" min="0" oninput="calcNeg()">
+  <div id="neg-out" style="margin-top:12px"></div></div>
+ <div class="card"><h2>Negotiation script builder</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Fill in the details, pick a situation and a tone — the script uses the numbers from the calculator above. English and Arabic versions, ready to copy.</p>
+  <div class="row"><div><label>Company</label><input id="neg-company"></div><div><label>Role</label><input id="neg-role"></div></div>
+  <div class="row"><div><label>Situation</label><select id="neg-sit"><option value="low">Offer is below my target</option><option value="justify">They asked me to justify my number</option><option value="benefits">Salary cannot move — ask for benefits instead</option></select></div><div><label>Tone</label><select id="neg-tone"><option value="polite">Polite</option><option value="firm">Firm</option></select></div></div>
+  <p class="btn-row"><button class="b" onclick="buildScript()">Build my script</button></p>
+  <div id="neg-script" style="margin-top:12px"></div></div>
+
+ <div class="card"><h2>Currency &amp; cost of living — indicative only</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">These figures are <b>rough estimates, not live rates and not a surveyed index</b>. Edit them to match today's exchange rates and what you know about living costs. They are used only by the total-compensation comparison.</p>
+  <h3>Exchange rates to EGP</h3>
+  <div class="tw"><table><thead><tr><th>Currency</th><th>EGP per 1 unit</th></tr></thead><tbody id="fx-rows"></tbody></table></div>
+  <h3>Cost-of-living factors (Egypt = 1.0)</h3>
+  <div class="tw"><table><thead><tr><th>Place</th><th>Factor</th><th>Meaning</th></tr></thead><tbody id="col-rows"></tbody></table></div>
+  <p class="btn-row"><button class="s" onclick="resetFxCol()">Reset rates &amp; factors to defaults</button></p></div>
+</section>
+
+<section class="tab" id="tab-contacts"><div class="page-head noprint"><h2>Contacts</h2><p>Recruiters, hiring managers and other IT people you meet.</p></div>
+ <div class="card" id="ct-due-card" style="display:none"><h2>Contact follow-ups due</h2><ul class="due-list" id="ct-due-list"></ul></div>
+ <div class="card"><h2>Add a contact</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">People you meet at events, interviews, or online — recruiters, hiring managers, other IT people. A contact today can be a referral tomorrow.</p>
+  <div class="row"><div><label>Name</label><input id="c-name2"></div><div><label>Company</label><input id="c-company"></div></div>
+  <div class="row"><div><label>Role</label><input id="c-role"></div><div><label>Where you met</label><input id="c-where" placeholder="e.g. job fair, LinkedIn, interview"></div></div>
+  <div class="row"><div><label>Date met</label><input type="date" id="c-date"></div><div><label>Next follow-up on</label><input type="date" id="c-next"></div></div>
+  <label>Notes</label><textarea id="c-notes2" style="min-height:50px"></textarea>
+  <p class="btn-row"><button class="b" onclick="addContact()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add contact</button></p></div>
+ <div class="card"><h2>Contacts</h2><div class="tw"><table><thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Where met</th><th>Date</th><th>Next follow-up</th><th>Notes</th><th></th></tr></thead><tbody id="contacts"></tbody></table></div>
+ <p id="nocontacts" class="empty">No contacts yet. Add the people you meet — even one recruiter can change a job search.</p></div>
+</section>
+
+<section class="tab" id="tab-tpls"><div class="page-head noprint"><h2>Email Templates</h2><p>Ready-to-send emails for applications, follow-ups and thank-yous.</p></div>
  <div class="note">Placeholders like [Company] and [Your Name] — replace them with your own details before sending. No personal data is stored in these templates.</div>
  <div id="tpl-list"></div>
 </section>
 
-<section class="tab" id="tab-accts">
+<section class="tab" id="tab-accts"><div class="page-head noprint"><h2>Accounts</h2><p>Job sites and logins — links and notes only, never passwords.</p></div>
  <div class="note"><b>No passwords here.</b> This list holds site links and notes only. Logins live in your password vault. Write "login in vault" in the note instead of any secret.</div>
  <div class="card"><h2>Add site</h2>
   <div class="row"><div><label>Site name</label><input id="c-name"></div><div><label>Link</label><input id="c-url" placeholder="https://"></div></div>
   <div class="row"><div><label>Username / email (optional, not a password)</label><input id="c-user"></div><div><label>Profile complete?</label><select id="c-ok"><option>Unknown</option><option>Yes</option><option>No</option></select></div></div>
   <label>Notes</label><textarea id="c-notes" style="min-height:50px"></textarea>
-  <p style="margin:10px 0 0"><button class="b" onclick="addAcct()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add site</button></p></div>
- <div class="tw"><table><thead><tr><th>Site</th><th>Username</th><th>Profile</th><th>Applications</th><th>Notes</th><th></th></tr></thead><tbody id="accts"></tbody></table></div>
+  <p class="btn-row"><button class="b" onclick="addAcct()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add site</button></p></div>
+ <div class="card"><h2>Saved sites</h2><div class="tw"><table><thead><tr><th>Site</th><th>Username</th><th>Profile</th><th>Applications</th><th>Notes</th><th></th></tr></thead><tbody id="accts"></tbody></table></div></div>
 </section>
 
-<section class="tab" id="tab-data"><div class="card"><h2>Backup</h2>
- <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device. Backups include applications, interviews and follow-ups.</p>
- <button class="b" onclick="exportJSON()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download backup</button>
- <button class="g" onclick="exportCSV()" style="margin-left:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download full CSV</button>
- <button class="g" onclick="loadDemo()" style="margin-left:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Load demo data</button>
+<section class="tab" id="tab-data"><div class="page-head noprint"><h2>Backup &amp; Security</h2><p>Back up your data, lock the app with a PIN, and manage encryption.</p></div><div class="card"><h2>Backup</h2>
+ <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device. Backups include applications, interviews, contacts, practice sessions, company files, weekly plan, STAR answers and follow-ups.</p>
+ <p class="btn-row"><button class="b" onclick="exportJSON()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download backup</button>
+ <button class="g" onclick="exportCSV()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download full CSV</button>
+ <button class="g" onclick="loadDemo()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Load demo data</button></p>
  <p style="font-size:13px;color:var(--mute)">Demo data fills the app with clearly-labelled sample applications (companies like "Example Corp") so you can see how it looks. It only loads when you click the button — never automatically. If you already have applications, you will be asked to confirm first.</p>
- <label style="margin-top:14px">Restore from backup file</label><input type="file" accept=".json" onchange="importJSON(this)">
- <p style="margin-top:14px"><button class="x" onclick="clearAllData()">Clear all data</button></p></div></section>
+ <label style="margin-top:12px">Restore from backup file</label><input type="file" accept=".json" onchange="importJSON(this)">
+ <p class="btn-row"><button class="x" onclick="clearAllData()">Clear all data</button></p></div>
+<div class="card"><h2>Security</h2>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Lock this app with a PIN and optionally encrypt the data saved in this browser. The PIN and the encryption passphrase live only on this device. If you forget them, nobody can recover your data — the only recovery is wiping all app data.</p>
+ <div id="sec-status" style="margin-bottom:12px"></div>
+ <h3>Lock PIN</h3>
+ <div id="sec-pin"></div>
+ <h3>Auto-lock</h3>
+ <div class="row"><div><label>Lock after inactivity</label><select id="sec-autolock" onchange="setAutoLock(this.value)"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="0">Off</option></select></div><div><label>&nbsp;</label><p id="sec-autolock-note" style="font-size:12px;color:var(--muted);margin:0;padding-top:10px"></p></div></div>
+ <p style="margin:10px 0 0"><button class="g" onclick="lockApp()">Lock now</button></p>
+ <h3>Data encryption</h3>
+ <div id="sec-enc"></div>
+ <h3>Encrypted backup</h3>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 12px">An encrypted backup can only be opened with its passphrase. Keep the passphrase somewhere safe.</p>
+ <div class="row"><div><label>Passphrase for encrypted export / import (min 8 characters)</label><input type="password" id="sec-enc-pass" placeholder="Passphrase" autocomplete="off"></div></div>
+ <p style="margin:10px 0 0"><button class="b" onclick="exportEncrypted()">Download encrypted backup (.json.enc)</button> <button class="g" onclick="document.getElementById('sec-enc-file').click()">Import encrypted backup</button><input type="file" id="sec-enc-file" accept=".json.enc,application/json" style="display:none" onchange="importEncrypted(this)"></p>
+ <h3>Delete all my data</h3>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Permanently deletes everything in Job Hunt Hub on this device (profile, applications, interviews, contacts, practice sessions) and the lock PIN. This cannot be undone.</p>
+ <p style="margin:0"><button class="x" onclick="wipeAllData()">Delete all my data</button></p>
+ <p id="sec-msg" style="font-size:13px;color:var(--muted);margin:12px 0 0"></p>
+</div>
+</section>
+
+<section class="tab" id="tab-li"><div class="page-head noprint"><h2>LinkedIn</h2><p>Messages for connection requests, follow-ups and thank-yous.</p></div>
+ <div class="card"><h2>LinkedIn message generator</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Pick a contact or fill in the details — the message is written for you in English and Arabic, ready to copy into LinkedIn. Connection notes on LinkedIn are limited to 300 characters, so keep that one short.</p>
+  <div class="row"><div><label>Use a saved contact</label><select id="li-contact" onchange="fillLiContact()"><option value="">— Enter details manually —</option></select></div><div><label>Your name</label><input id="li-me"></div></div>
+  <div class="row"><div><label>Person's name</label><input id="li-name" placeholder="e.g. Sara Ahmed"></div><div><label>Company</label><input id="li-company" placeholder="e.g. Example Corp"></div></div>
+  <div class="row"><div><label>Their role</label><input id="li-role" placeholder="e.g. IT Manager"></div><div><label>Job title you applied for</label><input id="li-job" placeholder="e.g. IT Support Specialist"></div></div>
+  <div class="row"><div><label>Message type</label><select id="li-type"><option value="connect">Connection request</option><option value="followup">Follow-up after applying</option><option value="thanks">Thank-you after an interview</option><option value="referral">Asking for a referral / advice</option></select></div></div>
+  <p class="btn-row"><button class="b" onclick="buildLiMessage()">Generate message</button></p>
+  <div id="li-out" style="margin-top:12px"></div></div>
+</section>
+
+<section class="tab" id="tab-weekly"><div class="page-head noprint"><h2>Weekly Plan</h2><p>Set a weekly target and see how this week is going.</p></div>
+ <div class="card noprint-weekly"><h2>Weekly job-search plan</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Set a target for applications per week. Progress counts the applications you added this week (Monday to Sunday).</p>
+  <div class="row"><div><label>Target applications per week</label><input type="number" id="wk-target" min="1" max="50" onchange="setWeekTarget(this.value)"></div><div><label>This week</label><div id="wk-now" style="font-size:18px;font-weight:600;padding-top:8px"></div></div></div>
+  <div class="goalbar"><i id="wk-bar" style="width:0%"></i></div>
+  <p id="wk-msg" style="font-size:12px;color:var(--mute);margin:0"></p></div>
+ <div class="card noprint-weekly"><h2>Week by week</h2>
+  <div class="tw"><table><thead><tr><th>Week starting</th><th>Target</th><th>Applications</th><th>Interviews</th><th>Replies</th><th>Target met</th></tr></thead><tbody id="wk-history"></tbody></table></div></div>
+ <div class="card" id="weekly-report">
+  <h2>Weekly report</h2>
+  <div id="wk-report"></div>
+  <p class="btn-row"><button class="b noprint" onclick="printWeeklyReport()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / Save as PDF</button></p></div>
+</section>
+
+<section class="tab" id="tab-ats"><div class="page-head noprint"><h2>ATS Check</h2><p>Compare your CV with a job description and see what is missing.</p></div>
+ <div class="card"><h2>ATS CV checker</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Paste your CV text and the job description. The checker compares the words the job asks for with the words in your CV and shows what is missing. The score is an <b>estimate only</b> — real ATS systems score differently, and a low score never means you are unqualified.</p>
+  <div class="row"><div><label>Your CV text</label><textarea id="ats-cv" style="min-height:160px" placeholder="Paste your CV text here..."></textarea></div><div><label>Job description</label><textarea id="ats-jd" style="min-height:160px" placeholder="Paste the job description here..."></textarea></div></div>
+  <p class="btn-row"><button class="b" onclick="fillAtsCv()">Use my profile CV</button><button class="b" onclick="runAtsCheck()">Check match</button><button class="g" onclick="clearAts()">Clear</button></p>
+  <div id="ats-out" style="margin-top:12px"></div></div>
+</section>
+
+<section class="tab" id="tab-star"><div class="page-head noprint"><h2>STAR Answers</h2><p>Behavioural questions with model answers — write your own version.</p></div>
+ <div class="card"><h2>STAR interview answers bank</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Behavioural interview questions with a model STAR answer (Situation — Task — Action — Result). The model answers are <b>examples</b>: read them, then write your own version under each question from your real experience, and copy it into your interview notes. Your answers are saved in this browser only.</p>
+  <div id="star-list"></div></div>
+</section>
+
+<section class="tab" id="tab-analytics"><div class="page-head noprint"><h2>Analytics</h2><p>Your job search at a glance, computed live from your applications.</p></div>
+ <div class="card"><h2>Job-search analytics</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Computed live from your applications — nothing extra is stored. The funnel counts each application once, at the furthest stage it reached.</p>
+  <div id="analytics-funnel"></div></div>
+ <div class="card"><h2>Applications per week — last 8 weeks</h2><div id="analytics-weeks"></div></div>
+ <div class="card"><h2>Source effectiveness</h2><div class="tw"><table><thead><tr><th>Source</th><th>Applications</th><th>Interviews</th><th>Offers</th><th>Reply rate</th></tr></thead><tbody id="analytics-src"></tbody></table></div></div>
+</section>
 </main>
 <footer>Developed by Amr Mahdey</footer>
 
 <script>
 const KEY='jobhunthub.v1';
 const IKEY='jobhunthub-interviews-v1';
-let IV=[];
-try{IV=JSON.parse(localStorage.getItem(IKEY))||[]}catch(e){IV=[]}
-if(!Array.isArray(IV))IV=[];
-function saveIv(){try{localStorage.setItem(IKEY,JSON.stringify(IV))}catch(e){}}
+/* ---------- Security: PIN lock, auto-lock, encryption ---------- */
+const SECKEY='jobhunthub-security-v1';
+let SEC={pinHash:'',pinSalt:'',fails:0,lockedUntil:0,autoLockMin:5,encOn:false,encSalt:''};
+try{const _s=JSON.parse(localStorage.getItem(SECKEY));if(_s&&typeof _s==='object')SEC=Object.assign(SEC,_s)}catch(e){}
+function saveSec(){try{localStorage.setItem(SECKEY,JSON.stringify(SEC))}catch(e){}}
+/* SHA-256 (pure JavaScript, ASCII input) — PIN hashing only. */
+function sha256Hex(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a))}
+  var maxWord=Math.pow(2,32),i,j,result='';
+  var words=[],asciiBitLength=ascii.length*8;
+  var hash=sha256Hex.h=sha256Hex.h||[],k=sha256Hex.k=sha256Hex.k||[];
+  var primeCounter=k.length,isComposite={};
+  for(var candidate=2;primeCounter<64;candidate++){
+    if(!isComposite[candidate]){
+      for(i=0;i<313;i+=candidate){isComposite[i]=candidate}
+      hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+      k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii+='\x80';
+  while(ascii.length%64-56)ascii+='\x00';
+  for(i=0;i<ascii.length;i++){
+    j=ascii.charCodeAt(i);if(j>>8)return '';
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=(asciiBitLength/maxWord)|0;
+  words[words.length]=(asciiBitLength);
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16),oldHash=hash;
+    hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2];
+      var a=hash[0],e=hash[4];
+      var temp1=hash[7]
+        +(rr(e,6)^rr(e,11)^rr(e,25))
+        +((e&hash[5])^((~e)&hash[6]))
+        +k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(temp1+temp2)|0].concat(hash);
+      hash[4]=(hash[4]+temp1)|0;
+    }
+    for(i=0;i<8;i++){hash[i]=(hash[i]+oldHash[i])|0}
+  }
+  for(i=0;i<8;i++){
+    for(j=3;j+1;j--){
+      var b=(hash[i]>>(j*8))&255;
+      result+=((b<16)?0:'')+b.toString(16);
+    }
+  }
+  return result;
+}
+function randBytes(n){var a=new Uint8Array(n);if(typeof crypto!=='undefined'&&crypto.getRandomValues){crypto.getRandomValues(a)}else{for(var i=0;i<n;i++)a[i]=Math.floor(Math.random()*256)}return a}
+function randHex(n){return Array.prototype.map.call(randBytes(n),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function b64enc(u8){var s='';for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)}
+function b64dec(b){var s=atob(b);var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function parseStored(s){if(s==null)return null;try{return JSON.parse(s)}catch(e){return null}}
+function isEnv(v){return !!v&&typeof v==='object'&&v.enc===1&&typeof v.ct==='string'&&typeof v.iv==='string'}
+function cryptoAvailable(){return typeof crypto!=='undefined'&&!!crypto.subtle&&!!crypto.subtle.encrypt&&!!crypto.subtle.decrypt}
+async function deriveKey(pass,saltB64){
+  var salt=b64dec(saltB64);
+  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encryptEnvelope(val,key){
+  var iv=randBytes(12);
+  var data=new TextEncoder().encode(JSON.stringify(val));
+  var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,data);
+  return {enc:1,alg:'AES-GCM',iv:b64enc(iv),ct:b64enc(new Uint8Array(ct))};
+}
+async function decryptEnvelope(env,key){
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64dec(env.iv)},key,b64dec(env.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+let encKey=null,encOn=false,encBackupDownloaded=false;
+var writeSeq={};
+function persist(key,val){
+  if(encOn&&encKey){
+    var seq=(writeSeq[key]=(writeSeq[key]||0)+1);
+    encryptEnvelope(val,encKey).then(function(env){if(writeSeq[key]!==seq)return;try{localStorage.setItem(key,JSON.stringify(env))}catch(e){}}).catch(function(){});
+  }
+  else if(encOn&&!encKey){return}
+  else{try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+}
+function writeEnc(key,val){return encryptEnvelope(val,encKey).then(function(env){try{localStorage.setItem(key,JSON.stringify(env))}catch(e){}})}
+/* PIN */
+function verifyPin(pin){return !!SEC.pinHash&&sha256Hex(SEC.pinSalt+':'+pin)===SEC.pinHash}
+function setPinFromUI(){
+  var a=($('sec-pin-new')||{}).value||'',b=($('sec-pin-confirm')||{}).value||'';
+  if(!/^\d{4,6}$/.test(a)){secMsg('The PIN must be 4–6 digits.',true);return}
+  if(a!==b){secMsg('The PINs do not match.',true);return}
+  SEC.pinSalt=randHex(16);SEC.pinHash=sha256Hex(SEC.pinSalt+':'+a);SEC.fails=0;SEC.lockedUntil=0;saveSec();
+  renderSecurity();secMsg('PIN set. The app will ask for it on every load.');startIdleTimer();
+}
+function changePinFromUI(){
+  var cur=($('sec-pin-cur')||{}).value||'',a=($('sec-pin-new')||{}).value||'',b=($('sec-pin-confirm')||{}).value||'';
+  if(!verifyPin(cur)){secMsg('The current PIN is wrong.',true);return}
+  if(!/^\d{4,6}$/.test(a)){secMsg('The new PIN must be 4–6 digits.',true);return}
+  if(a!==b){secMsg('The new PINs do not match.',true);return}
+  SEC.pinSalt=randHex(16);SEC.pinHash=sha256Hex(SEC.pinSalt+':'+a);SEC.fails=0;saveSec();
+  renderSecurity();secMsg('PIN changed.');
+}
+function removePinFromUI(){
+  var cur=($('sec-pin-cur')||{}).value||'';
+  if(!verifyPin(cur)){secMsg('The current PIN is wrong.',true);return}
+  SEC.pinHash='';SEC.pinSalt='';SEC.fails=0;SEC.lockedUntil=0;saveSec();
+  renderSecurity();secMsg('PIN removed. The app is no longer locked.');startIdleTimer();
+}
+/* Lock overlay */
+let lockMode='pin',lockResolver=null,lockCountTimer=null,lockInputBound=false;
+function lockVisible(){var o=$('lockOverlay');return !!o&&o.style.display==='flex'}
+function lockErr(m){var e=$('lockErr');e.textContent=m;e.style.display='block'}
+function showLock(mode){
+  lockMode=mode;stopIdleTimer();
+  var o=$('lockOverlay'),inp=$('lockInput'),t=$('lockTitle'),s=$('lockSub'),btn=$('lockBtn'),fw=$('lockForgotWrap'),ww=$('lockWipeWrap');
+  o.style.display='flex';document.body.classList.add('locked');
+  inp.style.display='';btn.style.display='';
+  inp.disabled=false;btn.disabled=false;
+  $('lockErr').style.display='none';$('lockTries').style.display='none';$('lockCount').style.display='none';
+  inp.value='';
+  if(mode==='pin'){
+    t.textContent='Locked';s.textContent='Enter your PIN to unlock Job Hunt Hub.';
+    inp.type='password';inp.inputMode='numeric';inp.maxLength=6;inp.placeholder='••••';inp.classList.remove('plain');
+    btn.textContent='Unlock';fw.style.display='block';ww.style.display='none';
+    refreshLockUI();
+  }else if(mode==='pass'){
+    t.textContent='Encrypted data';s.textContent='Enter your encryption passphrase to decrypt your data.';
+    inp.type='password';inp.inputMode='';inp.maxLength=524288;inp.placeholder='Passphrase';inp.classList.add('plain');
+    btn.textContent='Decrypt & unlock';fw.style.display='none';ww.style.display='none';
+  }else{
+    t.textContent='Encryption settings missing';s.textContent='Your data is encrypted, but the security settings needed to decrypt it are missing. The only recovery is to wipe all app data.';
+    inp.style.display='none';btn.style.display='none';fw.style.display='none';ww.style.display='block';
+  }
+  if(!lockInputBound){lockInputBound=true;inp.addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock()})}
+  setTimeout(function(){try{inp.focus()}catch(e){}},50);
+}
+function hideLock(){var o=$('lockOverlay');o.style.display='none';document.body.classList.remove('locked');if(lockCountTimer){clearTimeout(lockCountTimer);lockCountTimer=null}}
+function refreshLockUI(){
+  var inp=$('lockInput'),btn=$('lockBtn'),cnt=$('lockCount');
+  if(lockCountTimer){clearTimeout(lockCountTimer);lockCountTimer=null}
+  var left=SEC.lockedUntil-Date.now();
+  if(left>0){
+    inp.disabled=true;btn.disabled=true;cnt.style.display='block';
+    $('lockErr').style.display='none';
+    var tick=function(){var l=SEC.lockedUntil-Date.now();
+      if(l>0){cnt.textContent='Too many wrong attempts. Locked for '+Math.ceil(l/1000)+'s.';lockCountTimer=setTimeout(tick,250)}
+      else{SEC.lockedUntil=0;saveSec();inp.disabled=false;btn.disabled=false;cnt.style.display='none';$('lockErr').style.display='none';inp.value='';try{inp.focus()}catch(e){}}};
+    tick();
+  }else{
+    inp.disabled=false;btn.disabled=false;cnt.style.display='none';
+  }
+}
+function tryUnlock(){
+  if(lockMode==='pass'){unlockWithPassphrase($('lockInput').value);return}
+  if(lockMode==='broken'){return}
+  if(SEC.lockedUntil>Date.now()){refreshLockUI();return}
+  var pin=$('lockInput').value;
+  if(!/^\d{4,6}$/.test(pin)){lockErr('Enter your 4–6 digit PIN.');return}
+  if(verifyPin(pin)){
+    SEC.fails=0;saveSec();
+    $('lockErr').style.display='none';$('lockTries').style.display='none';
+    hideLock();
+    if(lockResolver){var r=lockResolver;lockResolver=null;r(true)}
+  }else{
+    SEC.fails++;
+    if(SEC.fails>=5){SEC.lockedUntil=Date.now()+60000;SEC.fails=0;saveSec();refreshLockUI();return}
+    saveSec();
+    lockErr('Wrong PIN. '+(5-SEC.fails)+' attempt'+((5-SEC.fails)===1?'':'s')+' remaining.');
+    $('lockInput').value='';try{$('lockInput').focus()}catch(e){}
+  }
+}
+async function unlockWithPassphrase(p){
+  var showErr=function(m){var e=$('lockErr');e.textContent=m;e.style.display='block'};
+  if(!p){showErr('Enter your passphrase.');return}
+  var key;
+  try{key=await deriveKey(p,SEC.encSalt)}catch(e){showErr('Encryption is unavailable in this preview.');return}
+  try{
+    var decS=isEnv(S)?await decryptEnvelope(S,key):S;
+    var decIV=isEnv(IV)?await decryptEnvelope(IV,key):IV;
+    var decCT=isEnv(CT)?await decryptEnvelope(CT,key):CT;
+    var decPR=isEnv(PR)?await decryptEnvelope(PR,key):PR;
+    var decSTAR=isEnv(STAR)?await decryptEnvelope(STAR,key):STAR;
+    if(!decS||!decS.p)throw new Error('bad data');
+    encKey=key;S=decS;IV=decIV;CT=decCT;PR=decPR;STAR=decSTAR;
+  }catch(e){showErr('Wrong passphrase — try again.');return}
+  $('lockErr').style.display='none';
+  if(SEC.pinHash){showLock('pin');await new Promise(function(res){lockResolver=res})}
+  else hideLock();
+  renderAll();startIdleTimer();
+}
+function lockApp(){if(SEC.pinHash)showLock('pin');else if(encOn)showLock('pass');else secMsg('Set a PIN first to lock the app.')}
+function forgotPin(){wipeAllData();return false}
+/* Auto-lock */
+let idleTimer=null;
+function startIdleTimer(){stopIdleTimer();if(!SEC.pinHash&&!encOn)return;var m=SEC.autoLockMin;if(!m||m<=0)return;idleTimer=setTimeout(lockApp,m*60000)}
+function stopIdleTimer(){if(idleTimer){clearTimeout(idleTimer);idleTimer=null}}
+function resetIdleTimer(){if(lockVisible())return;startIdleTimer()}
+if(typeof document!=='undefined'){['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){document.addEventListener(ev,resetIdleTimer,{passive:true})})}
+/* Encryption enable / disable */
+function secMsg(m,isErr){var el=$('sec-msg');if(!el)return;el.textContent=m;el.style.color=isErr?'var(--bad)':'var(--muted)'}
+function secDownloadBackup(){exportJSON();encBackupDownloaded=true;renderSecurity();secMsg('Unencrypted backup downloaded. Now set a passphrase and enable encryption.')}
+function enableEncryptionFromUI(){enableEncryption(($('sec-enc-new')||{}).value||'',($('sec-enc-confirm')||{}).value||'')}
+async function enableEncryption(pass,confirm){
+  if(!cryptoAvailable()){secMsg('Encryption is unavailable in this preview — this browser does not support WebCrypto.',true);return false}
+  if(!encBackupDownloaded){secMsg('Download an unencrypted backup first (step 1).',true);return false}
+  if(!pass||pass.length<8){secMsg('The passphrase must be at least 8 characters.',true);return false}
+  if(pass!==confirm){secMsg('The passphrases do not match.',true);return false}
+  try{
+    SEC.encSalt=b64enc(randBytes(16));
+    var key=await deriveKey(pass,SEC.encSalt);
+    encKey=key;encOn=true;SEC.encOn=true;saveSec();
+    await Promise.all([writeEnc(KEY,S),writeEnc(IKEY,IV),writeEnc(CKEY,CT),writeEnc(PKEY,PR),writeEnc(STARKEY,STAR)]);
+    renderSecurity();secMsg('Encryption is ON. Your saved data is now stored encrypted on this device.');
+    return true;
+  }catch(e){secMsg('Encryption failed. This browser may not support WebCrypto.',true);return false}
+}
+function disableEncryptionFromUI(){disableEncryption(($('sec-enc-off')||{}).value||'')}
+async function disableEncryption(pass){
+  if(!encOn){secMsg('Encryption is already off.');return false}
+  if(!pass){secMsg('Enter your passphrase to turn encryption off.',true);return false}
+  try{
+    var key=await deriveKey(pass,SEC.encSalt);
+    var env=parseStored(localStorage.getItem(KEY));
+    if(isEnv(env)){await decryptEnvelope(env,key)}
+    encKey=null;encOn=false;SEC.encOn=false;saveSec();
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    try{localStorage.setItem(IKEY,JSON.stringify(IV))}catch(e){}
+    try{localStorage.setItem(CKEY,JSON.stringify(CT))}catch(e){}
+    try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}
+    try{localStorage.setItem(STARKEY,JSON.stringify(STAR))}catch(e){}
+    renderSecurity();secMsg('Encryption is off. Your data is saved in plain form again.');
+    return true;
+  }catch(e){secMsg('Wrong passphrase — encryption is still on.',true);return false}
+}
+/* Encrypted export / import */
+async function exportEncrypted(){
+  if(!cryptoAvailable()){secMsg('Encryption is unavailable in this preview — this browser does not support WebCrypto.',true);return}
+  var payload=JSON.stringify({version:3,data:S,interviews:IV,contacts:CT,practice:PR,star:STAR});
+  var key,salt;
+  if(encOn&&encKey){key=encKey;salt=SEC.encSalt}
+  else{
+    var p=($('sec-enc-pass')||{}).value||'';
+    if(!p||p.length<8){secMsg('Enter a passphrase of at least 8 characters for the encrypted export.',true);return}
+    salt=b64enc(randBytes(16));
+    try{key=await deriveKey(p,salt)}catch(e){secMsg('Encryption is unavailable in this preview.',true);return}
+  }
+  try{
+    var iv=randBytes(12);
+    var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(payload));
+    dl(JSON.stringify({enc:1,format:'jobhunthub-backup-enc-v1',salt:salt,iv:b64enc(iv),ct:b64enc(new Uint8Array(ct))}),'job-hunt-hub-backup.json.enc','application/json');
+    secMsg('Encrypted backup downloaded.');
+  }catch(e){secMsg('Encrypted export failed.',true)}
+}
+async function importEncrypted(inp){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  var text;try{text=await f.text()}catch(e){alert('Could not read this file.');return}
+  var env;try{env=JSON.parse(text)}catch(e){alert('Not an encrypted backup file.');return}
+  if(!env||env.enc!==1||env.format!=='jobhunthub-backup-enc-v1'||!env.salt||!env.iv||!env.ct){alert('Not an encrypted backup file.');return}
+  var p=($('sec-enc-pass')||{}).value||'';
+  if(!p){alert('Enter the passphrase for this encrypted backup in the field above first.');return}
+  try{
+    var key=await deriveKey(p,env.salt);
+    var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64dec(env.iv)},key,b64dec(env.ct));
+    var d=JSON.parse(new TextDecoder().decode(pt));
+    applyBackupData(d);
+  }catch(e){alert('Wrong passphrase or corrupted file.')}
+}
+function applyBackupData(d){
+  var data=null,ivs=null;
+  if(d&&d.data&&d.data.p&&Array.isArray(d.data.apps)&&Array.isArray(d.data.accts)){data=d.data;ivs=d.interviews}
+  else if(d&&d.p&&Array.isArray(d.apps)&&Array.isArray(d.accts)){data=d}
+  else throw 0;
+  if(!confirm('Replace all current data (applications, interviews, contacts and practice sessions) with this backup?'))return;
+  S=data;if(Array.isArray(ivs)){IV=ivs.filter(function(x){return x&&x.id&&x.company&&x.date});saveIv()}
+  if(d.version===3){if(Array.isArray(d.contacts)){CT=d.contacts.filter(function(x){return x&&x.id&&x.name});saveCt()}if(Array.isArray(d.practice)){PR=d.practice.filter(function(x){return x&&x.id&&x.date});savePr()}if(d.star&&typeof d.star==='object'){STAR=d.star;saveStar()}}else{CT=[];PR=[];STAR={};saveCt();savePr();saveStar()}
+  save();renderAll();alert('Restored.');
+}
+/* Wipe */
+function wipeAllData(){
+  if(!confirm('The only recovery for a forgotten PIN or passphrase is to DELETE ALL app data (applications, interviews, contacts, practice sessions, profile). This cannot be undone. Continue?'))return;
+  if(!confirm('This will permanently erase everything in Job Hunt Hub on this device. Are you sure?'))return;
+  [KEY,IKEY,CKEY,PKEY,STARKEY,SECKEY,'jobhunthub-theme'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  location.reload();
+}
+/* Security settings UI */
+function setAutoLock(v){SEC.autoLockMin=parseInt(v)||0;saveSec();renderSecurity();startIdleTimer()}
+function renderSecurity(){
+  var st=$('sec-status');if(!st)return;
+  st.innerHTML=(SEC.pinHash?'<span class="badge badge-good">PIN lock ON</span> ':'<span class="badge">PIN lock off</span> ')+(encOn?'<span class="badge badge-good">Encryption ON</span>':'<span class="badge">Encryption off</span>');
+  var pin=$('sec-pin');
+  if(!SEC.pinHash){
+    pin.innerHTML='<div class="sec-warn">Set a 4–6 digit PIN to lock this app. If you forget the PIN, the only recovery is wiping all app data — nobody can recover it.</div>'
+    +'<div class="row"><div><label>New PIN (4–6 digits)</label><input type="password" id="sec-pin-new" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"></div><div><label>Confirm PIN</label><input type="password" id="sec-pin-confirm" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"></div></div>'
+    +'<p style="margin:10px 0 0"><button class="b" onclick="setPinFromUI()">Set PIN</button></p>';
+  }else{
+    pin.innerHTML='<p style="font-size:13px;color:var(--muted);margin:0 0 12px">PIN lock is on. The app locks on load and after inactivity.</p>'
+    +'<div class="row"><div><label>Current PIN</label><input type="password" id="sec-pin-cur" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"></div><div><label>New PIN (4–6 digits)</label><input type="password" id="sec-pin-new" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"></div></div>'
+    +'<div class="row"><div><label>Confirm new PIN</label><input type="password" id="sec-pin-confirm" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"></div></div>'
+    +'<p style="margin:10px 0 0"><button class="b" onclick="changePinFromUI()">Change PIN</button> <button class="g" onclick="removePinFromUI()">Remove PIN</button></p>';
+  }
+  var sel=$('sec-autolock');sel.value=String(SEC.autoLockMin);
+  var dis=!SEC.pinHash&&!encOn;
+  sel.disabled=dis;
+  $('sec-autolock-note').textContent=dis?'Set a PIN to use auto-lock.':(SEC.autoLockMin===0?'Auto-lock is off.':'The app locks automatically after this long without use.');
+  var enc=$('sec-enc');
+  if(!encOn){
+    if(!cryptoAvailable()){
+      enc.innerHTML='<div class="sec-warn">Encryption is unavailable in this preview — this browser does not support WebCrypto. Your data is still saved only in this browser, and the PIN lock works.</div>';
+    }else{
+      enc.innerHTML='<div class="sec-warn"><b>Warning:</b> encryption uses a passphrase. If you forget the passphrase, your data cannot be recovered by anyone — not even from an encrypted backup. Download an unencrypted backup first (step 1 below) and keep it somewhere safe.</div>'
+      +'<p style="margin:0 0 8px"><button class="g" onclick="secDownloadBackup()">1. Download unencrypted backup</button> <span id="sec-bk-done" style="font-size:13px;color:var(--good);font-weight:600">'+(encBackupDownloaded?'Backup downloaded.':'')+'</span></p>'
+      +'<div class="row"><div><label>Encryption passphrase (min 8 characters)</label><input type="password" id="sec-enc-new" autocomplete="off" placeholder="Passphrase"></div><div><label>Confirm passphrase</label><input type="password" id="sec-enc-confirm" autocomplete="off" placeholder="Passphrase"></div></div>'
+      +'<p style="margin:10px 0 0"><button class="b" id="sec-enc-enable" onclick="enableEncryptionFromUI()" '+(encBackupDownloaded?'':'disabled')+'>2. Enable encryption</button></p>';
+    }
+  }else{
+    enc.innerHTML='<div class="sec-ok">Encryption is ON. Your saved data is stored encrypted on this device.</div>'
+    +'<div class="row"><div><label>Passphrase (to turn encryption off)</label><input type="password" id="sec-enc-off" autocomplete="off" placeholder="Passphrase"></div></div>'
+    +'<p style="margin:10px 0 0"><button class="g" onclick="disableEncryptionFromUI()">Turn off encryption</button></p>';
+  }
+}
+/* Boot */
+async function boot(){
+  encOn=[S,IV,CT,PR,STAR].some(isEnv);
+  if(encOn){
+    if(!SEC.encSalt){showLock('broken');return}
+    showLock('pass');
+    return;
+  }
+  renderAll();
+  if(SEC.pinHash)showLock('pin');
+  startIdleTimer();
+}
+
+let IV=parseStored(localStorage.getItem(IKEY));
+if(!IV||(!isEnv(IV)&&!Array.isArray(IV)))IV=[];
+function saveIv(){persist(IKEY,IV)}
 const STATUSES=['Applied','Viewed','Interview','Offer','Rejected','No reply','Withdrawn'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const DEF={p:{
@@ -331,15 +855,14 @@ accts:[
 {n:'NaukriGulf',u:'https://www.naukrigulf.com',user:'',ok:'Unknown',notes:'Login in vault.'},
 {n:'LinkedIn',u:'https://www.linkedin.com',user:'',ok:'Unknown',notes:'Use only on your own devices.'},
 {n:'Indeed',u:'https://eg.indeed.com',user:'',ok:'Unknown',notes:'Login in vault.'}]};
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.p)S=clone(DEF);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=parseStored(localStorage.getItem(KEY));
+if(!S||(!isEnv(S)&&!S.p))S=clone(DEF);
+function save(){persist(KEY,S)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:'';
 // tabs
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'});document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-'+b.dataset.t).classList.add('on');renderAll()});
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(typeof stopPracticeTimer==='function'){stopPracticeTimer();if(b.dataset.t==='practice')resumePracticeTimer()}if(b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'});document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-'+b.dataset.t).classList.add('on');renderAll()});
 // profile
 const LISTS={skills:{box:'l-skills',f:[['a','Group'],['b','Details','t']]},
 exp:{box:'l-exp',f:[['a','Job title'],['b','Employer'],['c','Dates'],['d','Place'],['e','Bullets (one per line)','t']]},
@@ -350,7 +873,7 @@ function delItem(k,i){S.p[k].splice(i,1);save();renderForm();renderCV()}
 function mv(k,i,d){const a=S.p[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();renderForm();renderCV()}
 function renderForm(){
  document.querySelectorAll('[data-k]').forEach(el=>{el.value=S.p[el.dataset.k]||'';el.oninput=()=>{S.p[el.dataset.k]=el.value;save();renderCV();if(el.dataset.k.slice(0,3)=='doc')renderDocs()}});
- for(const k in LISTS){const L=LISTS[k];$(L.box).innerHTML=S.p[k].map((it,i)=>`<div class="item">${L.f.map(([f,lab,t])=>`<label>${lab}</label>${t?`<textarea data-l="${k}" data-i="${i}" data-f="${f}">${esc(it[f])}</textarea>`:`<input data-l="${k}" data-i="${i}" data-f="${f}" value="${esc(it[f])}">`}`).join('')}<div style="margin-top:6px"><button class="x" style="color:var(--brand)" onclick="mv('${k}',${i},-1)">Up</button> <button class="x" style="color:var(--brand)" onclick="mv('${k}',${i},1)">Down</button> <button class="x" onclick="delItem('${k}',${i})">Remove</button></div></div>`).join('')}
+ for(const k in LISTS){const L=LISTS[k];$(L.box).innerHTML=S.p[k].map((it,i)=>`<div class="item">${L.f.map(([f,lab,t])=>`<label>${lab}</label>${t?`<textarea data-l="${k}" data-i="${i}" data-f="${f}">${esc(it[f])}</textarea>`:`<input data-l="${k}" data-i="${i}" data-f="${f}" value="${esc(it[f])}">`}`).join('')}<div class="btn-row" style="margin-top:8px"><button class="s sm" onclick="mv('${k}',${i},-1)">Up</button><button class="s sm" onclick="mv('${k}',${i},1)">Down</button><button class="x sm" onclick="delItem('${k}',${i})">Remove</button></div></div>`).join('')}
  document.querySelectorAll('[data-l]').forEach(el=>el.oninput=()=>{S.p[el.dataset.l][el.dataset.i][el.dataset.f]=el.value;save();renderCV()});
  renderDocs();
 }
@@ -376,9 +899,9 @@ function fillSelects(){const sites=S.accts.map(a=>a.n);
  $('a-status').innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join('');
  const f=$('f-s').value||'All';$('f-s').innerHTML=['All'].concat(STATUSES).map(s=>`<option>${s}</option>`).join('');$('f-s').value=f}
 function addApp(){const c=$('a-company').value.trim(),t=$('a-title').value.trim();if(!c||!t){alert('Company and job title are required.');return}
- S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim(),reply:$('a-reply').value,fuDone:'',fu:$('a-fu').value,iv:$('a-iv').value,ivt:$('a-ivt').value,sal:$('a-sal').value.trim(),cur:$('a-cur').value,loc:$('a-loc').value.trim(),mode:$('a-mode').value,ben:$('a-ben').value.trim()});
- ['a-company','a-title','a-link','a-notes','a-reply','a-fu','a-iv','a-ivt','a-sal','a-loc','a-ben'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
-function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();renderDue();if(f=='status'||f=='site'){renderStats();renderAccts()}if(f=='reply'){renderStats()}if(f=='fu'||f=='iv'||f=='ivt'||f=='status'){renderApps()}}}
+ S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim(),reply:$('a-reply').value,fuDone:'',fu:$('a-fu').value,iv:$('a-iv').value,ivt:$('a-ivt').value,dl:$('a-dl').value,sal:$('a-sal').value.trim(),cur:$('a-cur').value,loc:$('a-loc').value.trim(),mode:$('a-mode').value,ben:$('a-ben').value.trim()});
+ ['a-company','a-title','a-link','a-notes','a-reply','a-fu','a-iv','a-ivt','a-dl','a-sal','a-loc','a-ben'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
+function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();renderDue();if(f=='status'||f=='site'){renderStats();renderAccts()}if(f=='reply'){renderStats()}if(f=='fu'||f=='iv'||f=='ivt'||f=='dl'||f=='status'){renderApps()}if(f=='sal'||f=='cur'||f=='hous'||f=='trans'||f=='med'||f=='bonus'||f=='colf'||f=='loc'){renderCompare()}}}
 function delApp(id){if(confirm('Remove this application?')){S.apps=S.apps.filter(x=>x.id!==id);save();renderApps();renderAccts()}}
 const IC={
  briefcase:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
@@ -401,14 +924,15 @@ function renderApps(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'A
  const rows=S.apps.filter(a=>(fs=='All'||a.status==fs)&&(a.company+' '+a.title).toLowerCase().includes(q));
  const siteOpts=a=>S.accts.map(x=>x.n).concat(['Other']).map(s=>`<option ${s==a.site?'selected':''}>${esc(s)}</option>`).join('');
  $('apps').innerHTML=rows.map(a=>{const cls=isDue(a)?'due':(isSoon(a)?'soon':'');
-  return `<tr class="${cls}" data-id="${a.id}"><td>${a.link&&safeUrl(a.link)?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.company)}</a>`:esc(a.company)}</td><td>${esc(a.title)}</td>
+  return `<tr class="${cls}" data-id="${a.id}"><td>${a.link&&safeUrl(a.link)?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.company)}</a>`:esc(a.company)}${companyBadge(a.company)}</td><td>${esc(a.title)}</td>
  <td><select onchange="upd(${a.id},'site',this.value)">${siteOpts(a)}</select></td><td><input type="date" value="${esc(a.date)}" onchange="upd(${a.id},'date',this.value)"></td>
  <td><select onchange="upd(${a.id},'status',this.value)">${STATUSES.map(s=>`<option ${s==a.status?'selected':''}>${s}</option>`).join('')}</select></td>
  <td><input type="date" value="${esc(a.reply||'')}" onchange="upd(${a.id},'reply',this.value)"></td>
  <td><input type="date" value="${esc(a.fu||'')}" onchange="upd(${a.id},'fu',this.value)">${needsFollowUp(a)?'<br><span class="badge">Follow up needed</span>':''}</td>
  <td><input type="date" value="${esc(a.iv||'')}" onchange="upd(${a.id},'iv',this.value)" style="margin-bottom:4px"><input type="time" value="${esc(a.ivt||'')}" onchange="upd(${a.id},'ivt',this.value)"></td>
- <td><input value="${esc(a.notes)}" onchange="upd(${a.id},'notes',this.value)"></td><td><button class="x" onclick="delApp(${a.id})">Remove</button></td></tr>`}).join('');
- $('noapps').style.display=rows.length?'none':'block';renderStats();renderDue();renderFilterBtns();renderGoal();renderCompare();if(viewMode=='board')renderBoard()}
+ <td><input type="date" value="${esc(a.dl||'')}" onchange="upd(${a.id},'dl',this.value)">${dlBadge(a.dl)}</td>
+ <td><input value="${esc(a.notes)}" onchange="upd(${a.id},'notes',this.value)"></td><td><button class="x sm" onclick="delApp(${a.id})">Remove</button></td></tr>`}).join('');
+ $('noapps').style.display=rows.length?'none':'block';renderStats();renderDue();renderDeadlines();renderFilterBtns();renderGoal();renderCompare();if(viewMode=='board')renderBoard()}
 function renderDue(){const today=new Date().toISOString().slice(0,10);
  const due=S.apps.filter(a=>a.fu&&a.fu<=today).sort((x,y)=>x.fu<y.fu?-1:1);
  const need=S.apps.filter(a=>needsFollowUp(a)&&!(a.fu&&a.fu<=today)).sort((x,y)=>(x.fuDone||x.date)<(y.fuDone||y.date)?-1:1);
@@ -443,17 +967,19 @@ function updIv(id,f,v){const x=IV.find(y=>y.id===id);if(!x)return;x[f]=f=='appId
 function delIv(id){if(confirm('Remove this interview?')){IV=IV.filter(x=>x.id!==id);saveIv();renderIv()}}
 function ivAppRaw(x){if(!x.appId)return '';const a=S.apps.find(y=>y.id===x.appId);return a?a.company+' \u2014 '+a.title:''}
 function renderIv(){fillIvForm();
- $('ivs').innerHTML=IV.map(x=>`<tr><td><input type="date" value="${esc(x.date)}" onchange="updIv(${x.id},'date',this.value)"></td><td><input value="${esc(x.company)}" onchange="updIv(${x.id},'company',this.value)"></td><td><input value="${esc(x.role)}" onchange="updIv(${x.id},'role',this.value)"></td><td><select onchange="updIv(${x.id},'appId',this.value)"><option value="">\u2014</option>${S.apps.map(a=>`<option value="${a.id}" ${a.id===x.appId?'selected':''}>${esc(a.company)} \u2014 ${esc(a.title)}</option>`).join('')}</select></td><td><textarea onchange="updIv(${x.id},'questions',this.value)">${esc(x.questions)}</textarea></td><td><select onchange="updIv(${x.id},'outcome',this.value)">${IV_OUTCOMES.map(o=>`<option ${o==x.outcome?'selected':''}>${o}</option>`).join('')}</select></td><td><input value="${esc(x.notes)}" onchange="updIv(${x.id},'notes',this.value)"></td><td><button class="x" onclick="delIv(${x.id})">Remove</button></td></tr>`).join('');
+ $('ivs').innerHTML=IV.map(x=>`<tr><td><input type="date" value="${esc(x.date)}" onchange="updIv(${x.id},'date',this.value)"></td><td><input value="${esc(x.company)}" onchange="updIv(${x.id},'company',this.value)"></td><td><input value="${esc(x.role)}" onchange="updIv(${x.id},'role',this.value)"></td><td><select onchange="updIv(${x.id},'appId',this.value)"><option value="">\u2014</option>${S.apps.map(a=>`<option value="${a.id}" ${a.id===x.appId?'selected':''}>${esc(a.company)} \u2014 ${esc(a.title)}</option>`).join('')}</select></td><td><textarea onchange="updIv(${x.id},'questions',this.value)">${esc(x.questions)}</textarea></td><td><select onchange="updIv(${x.id},'outcome',this.value)">${IV_OUTCOMES.map(o=>`<option ${o==x.outcome?'selected':''}>${o}</option>`).join('')}</select></td><td><input value="${esc(x.notes)}" onchange="updIv(${x.id},'notes',this.value)"></td><td><button class="x sm" onclick="delIv(${x.id})">Remove</button></td></tr>`).join('');
  $('noivs').style.display=IV.length?'none':'block'}
 function renderFilterBtns(){const cur=$('f-s').value||'All';
  $('fbtns').innerHTML=['All'].concat(STATUSES).map(s=>`<button class="${s==cur?'on':''}" onclick="setFilter('${s}')">${s}</button>`).join('')}
 function setFilter(s){$('f-s').value=s;renderApps()}
 function exportCSV(){const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
  const sec=(t,h,rows)=>[t,h.map(q).join(',')].concat(rows.map(r=>r.map(q).join(','))).join('\r\n');
- const appRows=S.apps.map(a=>[a.company,a.title,a.site,a.date,a.status,a.reply||'',a.fu||'',a.fuDone||'',a.iv||'',a.ivt||'',a.sal||'',a.cur||'',a.loc||'',a.mode||'',a.ben||'',a.link,a.notes]);
+ const appRows=S.apps.map(a=>[a.company,a.title,a.site,a.date,a.status,a.reply||'',a.fu||'',a.fuDone||'',a.iv||'',a.ivt||'',a.dl||'',a.sal||'',a.cur||'',a.loc||'',a.mode||'',a.ben||'',a.link,a.notes]);
  const ivRows=IV.map(x=>[x.date,x.company,x.role,ivAppRaw(x),x.questions,x.outcome,x.notes]);
  const fuRows=S.apps.filter(a=>a.fu||a.fuDone).map(a=>[a.company,a.title,a.date,a.status,a.fu||'',a.fuDone||'']);
- dl([sec('Applications',['Company','Title','Site','Date','Status','First reply','Follow up','Last follow-up','Interview date','Interview time','Salary','Currency','Location','Work mode','Benefits','Link','Notes'],appRows),'',sec('Interviews',['Date','Company','Role','Linked application','Questions asked','Outcome','Notes'],ivRows),'',sec('Follow-ups',['Company','Title','Date applied','Status','Follow up on','Last follow-up'],fuRows)].join('\r\n'),'job-hunt-hub-full-export.csv','text/csv')}
+ const ctRows=CT.map(x=>[x.name,x.company,x.role,x.where,x.date,x.next||'',x.lastFu||'',x.notes]);
+ const prRows=PR.map(s=>[s.date,s.n,s.score,s.max,s.pct+'%']);
+ dl([sec('Applications',['Company','Title','Site','Date','Status','First reply','Follow up','Last follow-up','Interview date','Interview time','Deadline','Salary','Currency','Location','Work mode','Benefits','Link','Notes'],appRows),'',sec('Interviews',['Date','Company','Role','Linked application','Questions asked','Outcome','Notes'],ivRows),'',sec('Follow-ups',['Company','Title','Date applied','Status','Follow up on','Last follow-up'],fuRows),'',sec('Contacts',['Name','Company','Role','Where met','Date met','Next follow-up','Last follow-up','Notes'],ctRows),'',sec('Practice sessions',['Date','Questions','Score','Max','Result'],prRows)].join('\r\n'),'job-hunt-hub-full-export.csv','text/csv')}
 
 // accounts
 const SECRET=/(password|passcode|pass:|pwd|pin\b|\bcvv\b)\s*[:=]/i;
@@ -467,18 +993,12 @@ function renderAccts(){$('accts').innerHTML=S.accts.map((a,i)=>{const n=S.apps.f
  return `<tr><td>${safeUrl(a.u)?`<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.n)}</a>`:esc(a.n)}</td>
  <td><input value="${esc(a.user)}" onchange="updA(${i},'user',this.value)"></td>
  <td><select onchange="updA(${i},'ok',this.value)">${['Unknown','Yes','No'].map(s=>`<option ${s==a.ok?'selected':''}>${s}</option>`).join('')}</select></td>
- <td>${n}</td><td><input value="${esc(a.notes)}" onchange="updA(${i},'notes',this.value)"></td><td><button class="x" onclick="delA(${i})">Remove</button></td></tr>`}).join('')}
+ <td>${n}</td><td><input value="${esc(a.notes)}" onchange="updA(${i},'notes',this.value)"></td><td><button class="x sm" onclick="delA(${i})">Remove</button></td></tr>`}).join('')}
 // backup
 function dl(t,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;a.click()}
-function exportJSON(){dl(JSON.stringify({version:2,data:S,interviews:IV},null,1),'job-hunt-hub-backup.json','application/json')}
-function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);let data=null,ivs=null;
- if(d&&d.data&&d.data.p&&Array.isArray(d.data.apps)&&Array.isArray(d.data.accts)){data=d.data;ivs=d.interviews}
- else if(d&&d.p&&Array.isArray(d.apps)&&Array.isArray(d.accts)){data=d}
- else throw 0;
- if(!confirm('Replace all current data (applications, interviews and follow-ups) with this backup?'))return;
- S=data;if(Array.isArray(ivs)){IV=ivs.filter(x=>x&&x.id&&x.company&&x.date);saveIv()}
- save();renderAll();alert('Restored.')}catch(e){alert('Not a valid backup file.')}};r.readAsText(f)}
-function clearAllData(){if(confirm('Delete ALL data in this app (applications, interviews and follow-ups)?')){localStorage.removeItem(KEY);localStorage.removeItem(IKEY);location.reload()}}
+function exportJSON(){dl(JSON.stringify({version:3,data:S,interviews:IV,contacts:CT,practice:PR,star:STAR},null,1),'job-hunt-hub-backup.json','application/json')}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);applyBackupData(d)}catch(e){alert('Not a valid backup file.')}};r.readAsText(f)}
+function clearAllData(){if(confirm('Delete ALL data in this app (applications, interviews, contacts and practice sessions)?')){localStorage.removeItem(KEY);localStorage.removeItem(IKEY);localStorage.removeItem(CKEY);localStorage.removeItem(PKEY);localStorage.removeItem(STARKEY);localStorage.removeItem(SECKEY);localStorage.removeItem('jobhunthub-theme');location.reload()}}
 const TEMPLATES=[
 {name:'Application email',subj:'Subject: Application for [Job Title] \u2013 [Your Name]',body:`Dear Hiring Manager,
 
@@ -522,14 +1042,18 @@ function loadDemo(){if(S.apps.length&&!confirm('You already have applications sa
  const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
  const now=Date.now();
  S.apps=[
- {id:now+1,company:'Example Corp',title:'IT Support Specialist',site:'Wuzzuf',date:d(-12),status:'Interview',link:'',fu:d(-1),iv:d(2),ivt:'10:00',notes:'DEMO \u2014 phone screen done, on-site interview next.'},
- {id:now+2,company:'Sample Tech Ltd',title:'Help Desk Engineer',site:'Bayt',date:d(-9),status:'Applied',link:'',fu:d(0),iv:'',ivt:'',notes:'DEMO \u2014 follow up today.'},
+ {id:now+1,company:'Example Corp',title:'IT Support Specialist',site:'Wuzzuf',date:d(-12),status:'Interview',link:'',fu:d(-1),dl:d(2),iv:d(2),ivt:'10:00',notes:'DEMO \u2014 phone screen done, on-site interview next.'},
+ {id:now+2,company:'Sample Tech Ltd',title:'Help Desk Engineer',site:'Bayt',date:d(-9),status:'Applied',link:'',fu:d(0),dl:d(5),iv:'',ivt:'',notes:'DEMO \u2014 follow up today.'},
  {id:now+3,company:'Demo Health Inc',title:'IT Help Desk Analyst',site:'LinkedIn',date:d(-20),status:'Offer',link:'',fu:'',iv:'',ivt:'',notes:'DEMO \u2014 offer received, deciding.'},
  {id:now+4,company:'Example Retail Group',title:'Technical Support Engineer',site:'Indeed',date:d(-15),status:'Rejected',link:'',fu:'',iv:'',ivt:'',notes:'DEMO \u2014 polite rejection by email.'},
- {id:now+5,company:'Sample Logistics Co',title:'IT Support Technician',site:'GulfTalent',date:d(-3),status:'Applied',link:'',fu:d(4),iv:'',ivt:'',notes:'DEMO \u2014 waiting for a reply.'}];
+ {id:now+5,company:'Sample Logistics Co',title:'IT Support Technician',site:'GulfTalent',date:d(-3),status:'Applied',link:'',fu:d(4),dl:d(12),iv:'',ivt:'',notes:'DEMO \u2014 waiting for a reply.'}];
  if(!IV.length){IV=[
  {id:now+11,date:d(2),company:'Example Corp',role:'IT Support Specialist',appId:now+1,questions:'Tell me about yourself.\nHow do you troubleshoot a PC that will not boot?\nExplain DHCP and DNS in simple terms.',outcome:'Waiting',notes:'DEMO \u2014 on-site interview.'},
  {id:now+12,date:d(-5),company:'Demo Health Inc',role:'IT Help Desk Analyst',appId:now+3,questions:'How do you handle an angry user?\nWhat is the difference between TCP and UDP?',outcome:'Offer',notes:'DEMO \u2014 offer received, deciding.'}];saveIv()}
+ if(!CT.length){CT=[
+ {id:now+21,name:'Example Recruiter',company:'Example Corp',role:'Recruiter',where:'LinkedIn',date:d(-10),next:d(1),notes:'DEMO \u2014 met after applying; asked about the IT Support role.',lastFu:''},
+ {id:now+22,name:'Sample Hiring Manager',company:'Demo Health Inc',role:'IT Manager',where:'Job fair',date:d(-20),next:d(-1),notes:'DEMO \u2014 follow-up overdue.',lastFu:''}];saveCt()}
+ if(!S.companies||!Object.keys(S.companies).length){S.companies={'Example Corp':{rating:'3',pros:'DEMO \u2014 large IT team, structured onboarding.',cons:'DEMO \u2014 mixed reviews about shift patterns.',notes:'DEMO \u2014 check Glassdoor before the on-site interview.',flags:['Unclear salary']}}}
  save();renderAll();
  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));document.querySelector('[data-t="apps"]').classList.add('on');
  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-apps').classList.add('on')}
@@ -581,13 +1105,373 @@ function renderBoard(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'
   return `<div class="kcol"><h3>${esc(s)} <span>(${list.length})</span></h3>`+list.map(a=>`<div class="kcard" onclick="jumpToApp(${a.id})"><b>${esc(a.company)}</b><span>${esc(a.title)}</span><br><span>${esc(a.date||'')}</span></div>`).join('')+'</div>'}).join('')}
 function jumpToApp(id){setView('table');$('f-s').value='All';$('f-q').value='';renderApps();
  const tr=document.querySelector('tr[data-id="'+id+'"]');if(tr){tr.classList.add('flash');tr.scrollIntoView({block:'center'});setTimeout(()=>tr.classList.remove('flash'),2500)}}
-// compare offers
+// compare offers — basic table + total-compensation comparison
+const FX_CURS=['EGP','SAR','KWD','BHD','QAR','USD','EUR'];
+const DEF_FX={EGP:1,SAR:12.8,KWD:156,BHD:127,QAR:13.2,USD:48,EUR:56};
+const DEF_COL={'Egypt':1.0,'Saudi Arabia':1.6,'Kuwait':1.8,'Bahrain':1.7,'Qatar':1.9,'UAE':2.0,'Other':1.0};
+function getFx(){if(!S.fx||typeof S.fx!=='object')S.fx=Object.assign({},DEF_FX);FX_CURS.forEach(c=>{if(typeof S.fx[c]!=='number'||!(S.fx[c]>0))S.fx[c]=DEF_FX[c]});return S.fx}
+function getCol(){if(!S.col||typeof S.col!=='object')S.col=Object.assign({},DEF_COL);Object.keys(DEF_COL).forEach(p=>{if(typeof S.col[p]!=='number'||!(S.col[p]>0))S.col[p]=DEF_COL[p]});return S.col}
+function updFx(c,v){const n=parseFloat(v);if(!(n>0))return;getFx()[c]=n;save();renderCompare()}
+function updCol(p,v){const n=parseFloat(v);if(!(n>0))return;getCol()[p]=n;save();renderCompare()}
+function resetFxCol(){if(confirm('Reset the exchange rates and cost-of-living factors to the default indicative figures?')){S.fx=Object.assign({},DEF_FX);S.col=Object.assign({},DEF_COL);save();renderFxCol();renderCompare()}}
+function renderFxCol(){const fx=getFx(),col=getCol();
+ $('fx-rows').innerHTML=FX_CURS.map(c=>`<tr><td><b>${c}</b></td><td><input type="number" min="0" step="any" value="${fx[c]}" onchange="updFx('${c}',this.value)"></td></tr>`).join('');
+ const meaning={'Egypt':'Baseline — living costs at home','Saudi Arabia':'Roughly 60% more than Egypt','Kuwait':'Roughly 80% more than Egypt','Bahrain':'Roughly 70% more than Egypt','Qatar':'Roughly 90% more than Egypt','UAE':'Roughly double Egypt','Other':'Same as Egypt unless you change it'};
+ $('col-rows').innerHTML=Object.keys(DEF_COL).map(p=>`<tr><td><b>${esc(p)}</b></td><td><input type="number" min="0.1" step="0.1" value="${col[p]}" onchange="updCol('${esc(p)}',this.value)"></td><td style="font-size:13px;color:var(--muted)">${meaning[p]}</td></tr>`).join('')}
+function colFactorFor(loc){const l=String(loc||'').toLowerCase();const col=getCol();
+ if(/egypt|cairo|giza|menouf|alexandria|tanta|shebin/.test(l))return col['Egypt'];
+ if(/saudi|riyadh|jeddah|dammam|khobar|mecca|medina|al madina/.test(l))return col['Saudi Arabia'];
+ if(/kuwait/.test(l))return col['Kuwait'];
+ if(/bahrain|manama/.test(l))return col['Bahrain'];
+ if(/qatar|doha/.test(l))return col['Qatar'];
+ if(/uae|dubai|abu dhabi|sharjah/.test(l))return col['UAE'];
+ return col['Other']}
+function offerComp(a){const fx=getFx();const cur=a.cur||'EGP';const rate=fx[cur]||1;
+ const base=parseFloat(a.sal)||0,hous=parseFloat(a.hous)||0,trans=parseFloat(a.trans)||0,med=parseFloat(a.med)||0,bonus=(parseFloat(a.bonus)||0)/12;
+ const total=base+hous+trans+med+bonus;
+ const colf=(a.colf!==undefined&&a.colf!==''&&parseFloat(a.colf)>0)?parseFloat(a.colf):colFactorFor(a.loc);
+ return {cur:cur,base:base,hous:hous,trans:trans,med:med,bonus:bonus,total:total,egp:total*rate,colf:colf,adj:(total*rate)/colf}}
 function renderCompare(){const offers=S.apps.filter(a=>a.status=='Offer');
  if(!offers.length){$('compare').innerHTML='<p style="font-size:13px;color:var(--mute);margin:0">No offers yet. Change an application\u2019s status to Offer to compare it here.</p>';return}
  const cell=(a,f,ph)=>`<input value="${esc(a[f]||'')}" placeholder="${ph}" onchange="upd(${a.id},'${f}',this.value)" style="min-width:80px">`;
- $('compare').innerHTML=`<div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Salary</th><th>Currency</th><th>Location</th><th>Work mode</th><th>Benefits</th></tr></thead><tbody>${offers.map(a=>`<tr><td><b>${esc(a.company)}</b></td><td>${esc(a.title)}</td><td>${cell(a,'sal','e.g. 15000')}</td><td><select onchange="upd(${a.id},'cur',this.value)">${['EGP','SAR','KWD','BHD','QAR','USD','EUR'].map(c=>`<option ${c==(a.cur||'EGP')?'selected':''}>${c}</option>`).join('')}</select></td><td>${cell(a,'loc','City, Country')}</td><td><select onchange="upd(${a.id},'mode',this.value)">${['','On-site','Remote','Hybrid'].map(m=>`<option value="${m}" ${m==(a.mode||'')?'selected':''}>${m||'\u2014'}</option>`).join('')}</select></td><td>${cell(a,'ben','e.g. health insurance')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:12px;color:var(--mute)">Tip: salaries are shown as entered, in their own currencies \u2014 convert them yourself before deciding.</p>`}
-function normalize(){if(!S.prep)S.prep={check:{},answers:{}};if(!S.goal)S.goal={target:3};if(!Array.isArray(S.apps))S.apps=[];S.apps.forEach(a=>{if(a.fuDone===undefined)a.fuDone='';if(a.reply===undefined)a.reply=''})}
-function renderAll(){normalize();renderForm();renderCV();fillSelects();renderApps();renderAccts();renderTpls();renderPrep();renderIv()}
+ const numCell=(a,f,ph)=>`<input type="number" min="0" value="${esc(a[f]||'')}" placeholder="${ph}" onchange="upd(${a.id},'${f}',this.value)" style="min-width:80px">`;
+ let h=`<div class="tw"><table><thead><tr><th>Company</th><th>Title</th><th>Salary</th><th>Currency</th><th>Location</th><th>Work mode</th><th>Benefits</th></tr></thead><tbody>${offers.map(a=>`<tr><td><b>${esc(a.company)}</b></td><td>${esc(a.title)}</td><td>${cell(a,'sal','e.g. 15000')}</td><td><select onchange="upd(${a.id},'cur',this.value)">${['EGP','SAR','KWD','BHD','QAR','USD','EUR'].map(c=>`<option ${c==(a.cur||'EGP')?'selected':''}>${c}</option>`).join('')}</select></td><td>${cell(a,'loc','City, Country')}</td><td><select onchange="upd(${a.id},'mode',this.value)">${['','On-site','Remote','Hybrid'].map(m=>`<option value="${m}" ${m==(a.mode||'')?'selected':''}>${m||'\u2014'}</option>`).join('')}</select></td><td>${cell(a,'ben','e.g. health insurance')}</td></tr>`).join('')}</tbody></table></div><p style="font-size:12px;color:var(--mute)">Tip: salaries are shown as entered, in their own currencies \u2014 convert them yourself before deciding.</p>`;
+ const comps=offers.map(a=>({a:a,c:offerComp(a)}));
+ const best=comps.reduce((m,x)=>x.c.adj>(m?m.c.adj:-Infinity)?x:m,null);
+ h+=`<h3>Total compensation \u2014 per month</h3><div class="tw"><table><thead><tr><th>Company</th><th>Base</th><th>Housing</th><th>Transport</th><th>Medical</th><th>Annual bonus</th><th>Currency</th><th>Total / month</th><th>Total / month (EGP)</th><th>Cost-of-living factor</th><th>Adjusted value (EGP)</th><th></th></tr></thead><tbody>${comps.map(function(x){const a=x.a,c=x.c;return `<tr><td><b>${esc(a.company)}</b></td><td>${numCell(a,'sal','Base')}</td><td>${numCell(a,'hous','Housing')}</td><td>${numCell(a,'trans','Transport')}</td><td>${numCell(a,'med','Medical')}</td><td>${numCell(a,'bonus','Annual bonus')}</td><td>${esc(c.cur)}</td><td><b>${fmtNum(c.total,c.cur)}</b></td><td><b>${fmtNum(c.egp,'EGP')}</b></td><td><input type="number" min="0.1" step="0.1" value="${c.colf}" onchange="upd(${a.id},'colf',this.value)" style="min-width:70px"></td><td><b>${fmtNum(c.adj,'EGP')}</b></td><td>${best===x?'<span class="badge badge-good">Best value</span>':''}</td></tr>`}).join('')}</tbody></table></div>`
+  +'<p style="font-size:12px;color:var(--muted)">Total = base + housing + transport + medical + (annual bonus \u00f7 12). Converted to EGP with the indicative exchange rates in the Salary tab \u2014 edit them to today\u2019s rates. Adjusted value = total in EGP \u00f7 cost-of-living factor: it compares what the money is worth where you would live. The factor is guessed from the offer location and you can change it. All figures are estimates, not promises.</p>';
+ $('compare').innerHTML=h}
+// ---- deadlines & countdown ----
+function daysLeft(d){if(!d)return null;const t=new Date().toISOString().slice(0,10);return Math.round((new Date(d+'T00:00:00')-new Date(t+'T00:00:00'))/86400000)}
+function dlBadge(d){const n=daysLeft(d);if(n===null)return '';if(n<0)return '<br><span class="badge badge-bad">Overdue '+(-n)+'d</span>';if(n===0)return '<br><span class="badge badge-bad">Due today</span>';if(n<=3)return '<br><span class="badge badge-bad">'+n+'d left — urgent</span>';if(n<=7)return '<br><span class="badge">'+n+'d left</span>';return '<br><span style="font-size:12px;color:var(--muted)">'+n+'d left</span>'}
+function dlBadgeText(n){if(n<0)return '<span class="badge badge-bad">Overdue '+(-n)+'d</span>';if(n===0)return '<span class="badge badge-bad">Due today</span>';if(n<=3)return '<span class="badge badge-bad">'+n+'d left — urgent</span>';return '<span class="badge">'+n+'d left</span>'}
+function renderDeadlines(){const list=S.apps.filter(a=>a.dl).slice().sort((x,y)=>x.dl<y.dl?-1:1);
+ $('dl-card').style.display=list.length?'block':'none';
+ $('dl-list').innerHTML=list.map(a=>`<li><span><b>${esc(a.company)}</b> — ${esc(a.title)} <span style="color:var(--mute)">(deadline ${esc(a.dl)})</span> ${dlBadgeText(daysLeft(a.dl))}</span><button class="g" onclick="jumpToApp(${a.id})">View</button></li>`).join('')}
+// ---- salary ranges (indicative figures only) ----
+const DEF_RANGES=[
+ {id:'eg',region:'Egypt',role:'IT Support (junior)',val:'EGP 8,000 – 20,000 / month',note:'Market report, Nov 2026 (junior roles)'},
+ {id:'sa',region:'Saudi Arabia',role:'IT Support',val:'about SAR 5,000 / month',note:'Amr\u2019s target; a recent listing also offered SAR 5,000'},
+ {id:'kw',region:'Kuwait',role:'IT Support',val:'about KWD 400 / month',note:'Amr\u2019s target — not a surveyed range'},
+ {id:'bh',region:'Bahrain',role:'IT Support',val:'about BHD 500 / month',note:'Amr\u2019s target — not a surveyed range'},
+ {id:'qa',region:'Qatar',role:'IT Support',val:'about QAR 5,000 / month',note:'Amr\u2019s target — not a surveyed range'}];
+function getRanges(){if(!Array.isArray(S.ranges)||!S.ranges.length)S.ranges=clone(DEF_RANGES);return S.ranges}
+function renderRanges(){$('ranges').innerHTML=getRanges().map((r,i)=>`<tr><td><b>${esc(r.region)}</b></td><td>${esc(r.role)}</td><td><input value="${esc(r.val)}" onchange="updRange(${i},'val',this.value)"></td><td><input value="${esc(r.note)}" onchange="updRange(${i},'note',this.value)"></td></tr>`).join('')}
+function updRange(i,f,v){const r=getRanges()[i];if(!r)return;r[f]=v;save()}
+function resetRanges(){if(confirm('Reset the salary ranges to the default indicative figures?')){S.ranges=clone(DEF_RANGES);save();renderRanges()}}
+// ---- counter-offer calculator ----
+function fmtNum(n,cur){return (cur?cur+' ':'')+Math.round(n).toLocaleString('en-US')}
+function calcNeg(){
+ const o=parseFloat($('neg-offer').value)||0,t=parseFloat($('neg-target').value)||0,c=parseFloat($('neg-current').value)||0,b=parseFloat($('neg-ben').value)||0,cur=$('neg-cur').value;
+ if(!S.neg)S.neg={};S.neg={offer:o,cur:cur,target:t,current:c,ben:b};save();
+ if(!o||!t){$('neg-out').innerHTML='<p style="font-size:13px;color:var(--muted);margin:0">Enter the offered salary and your target salary to see the gap and a suggested counter-offer.</p>';return}
+ const gap=t-o,mid=Math.round((o+t)/2),pct=o?Math.round(gap/o*100):0;
+ $('neg-out').innerHTML='<div class="dash" style="margin-bottom:0">'
+  +'<div class="d"><span>Gap to target</span><b>'+fmtNum(gap,cur)+'</b><span>'+pct+'% above the offer</span></div>'
+  +'<div class="d"><span>Suggested counter</span><b>'+fmtNum(mid,cur)+'</b><span>midpoint of offer and target</span></div>'
+  +'<div class="d"><span>Counter + benefits</span><b>'+fmtNum(mid+b,cur)+'</b><span>per month incl. benefits</span></div>'
+  +'<div class="d"><span>Annual (counter)</span><b>'+fmtNum(mid*12,cur)+'</b><span>per year</span></div></div>'
+  +(c?'<p style="font-size:13px;margin:12px 0 0">Your current salary is '+fmtNum(c,cur)+' — the counter is '+(mid>=c?fmtNum(mid-c,cur)+' more per month than now':fmtNum(c-mid,cur)+' less per month than now')+'.</p>':'')
+  +'<p style="font-size:12px;color:var(--muted);margin:8px 0 0">The counter is a starting point, not a rule — adjust it to the role, the company and what you learn in the conversation.</p>'}
+function renderNeg(){if(!S.neg)S.neg={offer:'',cur:'EGP',target:'',current:'',ben:''};
+ $('neg-offer').value=S.neg.offer==null?'':S.neg.offer;$('neg-cur').value=S.neg.cur||'EGP';$('neg-target').value=S.neg.target==null?'':S.neg.target;$('neg-current').value=S.neg.current==null?'':S.neg.current;$('neg-ben').value=S.neg.ben==null?'':S.neg.ben;
+ if(!$('neg-role').value)$('neg-role').value=S.p.title||'';calcNeg()}
+// ---- negotiation script builder (English + Arabic) ----
+const NEG_SCRIPTS={
+ low:{polite:{
+  en:(c,r,o,t,m)=>`Thank you so much for the offer — I'm really excited about the ${r} position at ${c}. The role and the team are exactly what I'm looking for. The offered salary of ${o} is a bit below what I was expecting based on the market range for this role. Would it be possible to meet at ${m}? I'm flexible on the rest of the package, and I'm happy to discuss how we can make it work.`,
+  ar:(c,r,o,t,m)=>`شكرًا جزيلًا على العرض — أنا متحمس جدًا لوظيفة ${r} في ${c}. الدور والفريق هما بالضبط ما أبحث عنه. الراتب المعروض ${o} أقل قليلًا مما كنت أتوقع بناءً على متوسط السوق لهذه الوظيفة. هل من الممكن أن نلتقي عند ${m}؟ أنا مرن بخصوص باقي الحزمة، ويسعدني أن نناقش كيف نصل إلى اتفاق.`},
+  firm:{
+  en:(c,r,o,t,m)=>`Thank you for the offer. I appreciate it, and I'm keen to join ${c} as ${r}. Based on the market range and my experience, I was expecting ${t}. The offer of ${o} is below that. Can we agree on ${m}? I'm ready to accept quickly once we agree on the number.`,
+  ar:(c,r,o,t,m)=>`شكرًا على العرض. أقدّره، وأنا حريص على الانضمام إلى ${c} في وظيفة ${r}. بناءً على متوسط السوق وخبرتي، كنت أتوقع ${t}. العرض البالغ ${o} أقل من ذلك. هل يمكننا الاتفاق على ${m}؟ أنا مستعد للقبول بسرعة بمجرد اتفاقنا على الرقم.`}},
+ justify:{polite:{
+  en:(c,r,o,t,m)=>`Thank you for asking. For the ${r} position at ${c}, my number is based on the market range for this role and on what I bring: hands-on IT support experience, hardware and networking skills, and experience running a small technical operation day to day. My target is ${t}, and I believe ${m} is a fair middle ground that works for both of us.`,
+  ar:(c,r,o,t,m)=>`شكرًا على سؤالك. بالنسبة لوظيفة ${r} في ${c}، رقمي مبني على متوسط السوق لهذه الوظيفة وعلى ما أقدّمه: خبرة عملية في الدعم الفني، ومهارات في الأجهزة والشبكات، وخبرة في إدارة عملية فنية صغيرة يومًا بيوم. هدفي هو ${t}، وأعتقد أن ${m} حل وسط عادل يناسب الطرفين.`},
+  firm:{
+  en:(c,r,o,t,m)=>`Happy to explain. For the ${r} position at ${c}, the market range supports ${t}, and my experience — four years of hands-on IT support, hardware, networking and running a venue's technical side — matches what the role needs. ${m} is my minimum for accepting, and I can start as soon as we agree.`,
+  ar:(c,r,o,t,m)=>`يسعدني أن أوضح. بالنسبة لوظيفة ${r} في ${c}، متوسط السوق يدعم ${t}، وخبرتي — أربع سنوات من الدعم الفني العملي والأجهزة والشبكات وإدارة الجانب الفني لمكان — تطابق ما تحتاجه الوظيفة. ${m} هو الحد الأدنى لقبولي، ويمكنني البدء فور اتفاقنا.`}},
+ benefits:{polite:{
+  en:(c,r,o,t,m)=>`Thank you for the offer for the ${r} position at ${c}. The salary of ${o} is below my target of ${t}, but I understand budgets can be tight. If the salary cannot move, could we look at other parts of the package — for example, a transport allowance, a review after three months, or extra leave days? That would help me accept.`,
+  ar:(c,r,o,t,m)=>`شكرًا على العرض لوظيفة ${r} في ${c}. راتب ${o} أقل من هدفي ${t}، لكنني أفهم أن الميزانية قد تكون محدودة. إذا لم يكن بالإمكان رفع الراتب، هل يمكننا النظر في أجزاء أخرى من الحزمة — مثل بدل مواصلات، أو مراجعة بعد ثلاثة أشهر، أو أيام إجازة إضافية؟ هذا سيساعدني على القبول.`},
+  firm:{
+  en:(c,r,o,t,m)=>`Thank you for the offer for the ${r} position at ${c}. The salary of ${o} does not meet my target of ${t}. If the number itself cannot change, I would need the difference made up in the package — a transport allowance, a written review after three months, or additional leave. Otherwise I would have to pass on the offer.`,
+  ar:(c,r,o,t,m)=>`شكرًا على العرض لوظيفة ${r} في ${c}. راتب ${o} لا يلبي هدفي ${t}. إذا كان الرقم نفسه لا يمكن تغييره، فسأحتاج إلى تعويض الفرق في الحزمة — بدل مواصلات، أو مراجعة مكتوبة بعد ثلاثة أشهر، أو إجازة إضافية. وإلا سأضطر إلى رفض العرض.`}}
+};
+function buildScript(){
+ const c=$('neg-company').value.trim()||'[Company]',r=$('neg-role').value.trim()||'[Job Title]';
+ const o=parseFloat($('neg-offer').value)||0,t=parseFloat($('neg-target').value)||0,cur=$('neg-cur').value;
+ const m=(o&&t)?fmtNum(Math.round((o+t)/2),cur):'[Counter]';
+ const oS=o?fmtNum(o,cur):'[Offer]',tS=t?fmtNum(t,cur):'[Target]';
+ const s=NEG_SCRIPTS[$('neg-sit').value][$('neg-tone').value];
+ $('neg-script').innerHTML='<h3>English</h3><div class="tpl" id="neg-en">'+esc(s.en(c,r,oS,tS,m))+'</div><p style="margin:0 0 12px"><button class="g" onclick="copyText(\'neg-en\')">Copy English script</button></p>'
+  +'<h3>العربية</h3><div class="tpl" id="neg-ar" dir="rtl" style="text-align:right">'+esc(s.ar(c,r,oS,tS,m))+'</div><p style="margin:0"><button class="g" onclick="copyText(\'neg-ar\')">Copy Arabic script</button></p>'}
+function copyText(id){const t=$(id).textContent;const done=()=>alert('Script copied.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done))}else fallbackCopy(t,done)}
+// ---- networking contacts ----
+const CKEY='jobhunthub-contacts-v1';
+let CT=parseStored(localStorage.getItem(CKEY));
+if(!CT||(!isEnv(CT)&&!Array.isArray(CT)))CT=[];
+function saveCt(){persist(CKEY,CT)}
+function addContact(){const n=$('c-name2').value.trim();if(!n){alert('Contact name is required.');return}
+ CT.unshift({id:Date.now(),name:n,company:$('c-company').value.trim(),role:$('c-role').value.trim(),where:$('c-where').value.trim(),date:$('c-date').value,next:$('c-next').value,notes:$('c-notes2').value.trim(),lastFu:''});
+ ['c-name2','c-company','c-role','c-where','c-date','c-next','c-notes2'].forEach(i=>$(i).value='');saveCt();renderContacts()}
+function updCt(id,f,v){const x=CT.find(y=>y.id===id);if(!x)return;x[f]=v;saveCt();renderCtDue()}
+function delCt(id){if(confirm('Remove this contact?')){CT=CT.filter(x=>x.id!==id);saveCt();renderContacts()}}
+function markCtDone(id){const x=CT.find(y=>y.id===id);if(!x)return;x.lastFu=new Date().toISOString().slice(0,10);x.next='';saveCt();renderContacts()}
+function ctBadge(x){const n=daysLeft(x.next);if(n===null)return '';if(n<0)return '<br><span class="badge badge-bad">Overdue '+(-n)+'d</span>';if(n===0)return '<br><span class="badge badge-bad">Due today</span>';if(n<=3)return '<br><span class="badge badge-bad">'+n+'d left</span>';return '<br><span class="badge">'+n+'d left</span>'}
+function renderCtDue(){const today=new Date().toISOString().slice(0,10);
+ const due=CT.filter(x=>x.next&&x.next<=today).sort((a,b)=>a.next<b.next?-1:1);
+ $('ct-due-card').style.display=due.length?'block':'none';
+ $('ct-due-list').innerHTML=due.map(x=>`<li><span><b>${esc(x.name)}</b>${x.company?' — '+esc(x.company):''} <span style="color:var(--mute)">(follow up ${esc(x.next)})</span></span><button class="g" onclick="markCtDone(${x.id})">Done</button></li>`).join('')}
+function renderContacts(){renderCtDue();
+ $('contacts').innerHTML=CT.map(x=>`<tr><td><input value="${esc(x.name)}" onchange="updCt(${x.id},'name',this.value)"></td><td><input value="${esc(x.company)}" onchange="updCt(${x.id},'company',this.value)"></td><td><input value="${esc(x.role)}" onchange="updCt(${x.id},'role',this.value)"></td><td><input value="${esc(x.where)}" onchange="updCt(${x.id},'where',this.value)"></td><td><input type="date" value="${esc(x.date)}" onchange="updCt(${x.id},'date',this.value)"></td><td><input type="date" value="${esc(x.next||'')}" onchange="updCt(${x.id},'next',this.value)">${ctBadge(x)}${x.lastFu?`<br><span style="font-size:12px;color:var(--mute)">Last: ${esc(x.lastFu)}</span>`:''}</td><td><input value="${esc(x.notes)}" onchange="updCt(${x.id},'notes',this.value)"></td><td><button class="x sm" onclick="delCt(${x.id})">Remove</button></td></tr>`).join('');
+ $('nocontacts').style.display=CT.length?'none':'block'}
+// ---- interview practice simulator ----
+const PKEY='jobhunthub-practice-v1';
+let PR=parseStored(localStorage.getItem(PKEY));
+if(!PR||(!isEnv(PR)&&!Array.isArray(PR)))PR=[];
+function savePr(){persist(PKEY,PR)}
+let prac={active:false,qs:[],i:0,secs:90,left:0,timer:null,scores:[],answers:[]};
+function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function stopPracticeTimer(){if(prac.timer){clearInterval(prac.timer);prac.timer=null}}
+function startPracticeTimer(){stopPracticeTimer();prac.timer=setInterval(()=>{prac.left--;updatePracTimer();if(prac.left<=0){stopPracticeTimer();prac.scores.push(0);prac.answers.push('(time ran out)');nextPracQ()}},1000)}
+function resumePracticeTimer(){if(!prac.active||prac.timer||$('prac-run').style.display==='none')return;startPracticeTimer()}
+function startPractice(){
+ const n=parseInt($('prac-n').value)||5,secs=parseInt($('prac-secs').value)||90;
+ prac={active:true,qs:shuffleArr(PREP_QA).slice(0,Math.min(n,PREP_QA.length)),i:0,secs:secs,left:secs,timer:null,scores:[],answers:[]};
+ $('prac-setup').style.display='none';$('prac-result').style.display='none';$('prac-run').style.display='block';
+ showPracQ()}
+function showPracQ(){
+ $('prac-count').textContent='Question '+(prac.i+1)+' of '+prac.qs.length+'  ·  Session score so far: '+prac.scores.reduce((s,v)=>s+v,0)+' / '+(prac.i*2);
+ $('prac-q').textContent=prac.qs[prac.i];$('prac-ans').value='';
+ prac.left=prac.secs;updatePracTimer();startPracticeTimer()}
+function updatePracTimer(){$('prac-timer').textContent='Time left: '+prac.left+'s';$('prac-bar').style.width=Math.max(0,Math.round(prac.left/prac.secs*100))+'%'}
+function rateAnswer(pts){stopPracticeTimer();prac.scores.push(pts);prac.answers.push($('prac-ans').value.trim());nextPracQ()}
+function skipQuestion(){stopPracticeTimer();prac.scores.push(0);prac.answers.push('(skipped)');nextPracQ()}
+function nextPracQ(){prac.i++;if(prac.i>=prac.qs.length){finishPractice()}else showPracQ()}
+function finishPractice(){stopPracticeTimer();prac.active=false;
+ const total=prac.scores.reduce((s,v)=>s+v,0),max=prac.qs.length*2,pct=max?Math.round(total/max*100):0;
+ const msg=pct>=80?'Excellent — you are interview-ready.':pct>=60?'Good — a little more practice on the weak answers will help.':pct>=40?'Getting there — review the weak answers and try again.':'Keep practising — read your prep answers and try another session.';
+ PR.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),n:prac.qs.length,score:total,max:max,pct:pct});savePr();
+ $('prac-run').style.display='none';$('prac-result').style.display='block';
+ $('prac-result').innerHTML='<h3>Session result: '+total+' / '+max+' ('+pct+'%)</h3><p>'+msg+'</p>'
+  +prac.qs.map((q,i)=>{const s=prac.scores[i];const lbl=s===2?'Strong':s===1?'OK':'Weak';const cls=s===2?'badge-good':s===1?'':'badge-bad';
+  return '<div class="item"><b>'+esc(q)+'</b><br><span class="badge '+cls+'">'+lbl+'</span> <span style="font-size:13px;color:var(--muted)">'+esc(prac.answers[i]||'')+'</span></div>'}).join('')
+  +'<p class="btn-row"><button class="b" onclick="resetPractice()">Practice again</button></p>';
+ renderPracHistory()}
+function endPractice(){stopPracticeTimer();prac.active=false;resetPractice()}
+function resetPractice(){$('prac-run').style.display='none';$('prac-result').style.display='none';$('prac-setup').style.display='block';renderPracHistory()}
+function renderPracHistory(){
+ const best=PR.length?Math.max.apply(null,PR.map(s=>s.pct)):null;
+ $('prac-history').innerHTML=(best===null?'<p style="font-size:13px;color:var(--muted);margin:0">No practice sessions yet. Start one above.</p>':'<p style="font-size:14px;margin:0 0 12px">Best score: <b>'+best+'%</b> <span style="color:var(--muted)">(over '+PR.length+' session'+(PR.length==1?'':'s')+')</span></p>')
+  +PR.map(s=>'<div class="item"><b>'+esc(s.date)+'</b> — '+s.score+' / '+s.max+' ('+s.pct+'%) · '+s.n+' question'+(s.n==1?'':'s')+'</div>').join('')}
+// ---- company file ----
+const RED_FLAGS=['Bad reviews','Unclear salary','High turnover','No clear contract','Unpaid trial period','Rude interview experience'];
+function getCompanies(){if(!S.companies||typeof S.companies!=='object')S.companies={};return S.companies}
+function companyList(){const fromApps=S.apps.map(a=>a.company).filter(Boolean);return [...new Set([...fromApps,...Object.keys(getCompanies())])].sort()}
+function companyBadge(c){const f=getCompanies()[c];if(!f||!Array.isArray(f.flags)||!f.flags.length)return '';const r=f.rating?'<br><span style="font-size:12px;color:var(--muted)">Glassdoor: '+esc(f.rating)+'/5</span>':'';return r+'<br><span class="badge badge-bad" style="cursor:pointer" onclick="openCompanyFile(\''+String(c).replace(/\\/g,'\\\\').replace(/\'/g,"\\'")+'\')">Red flags ('+f.flags.length+')</span>'}
+function openCompanyFile(c){const sel=$('cf-company');if(sel){sel.value=c}renderCompanyFile();const card=$('company-card');if(card&&card.scrollIntoView)card.scrollIntoView({block:'start'})}
+function addCompanyFile(){const n=$('cf-new').value.trim();if(!n){alert('Enter a company name first.');return}const cs=getCompanies();if(!cs[n])cs[n]={rating:'',pros:'',cons:'',notes:'',flags:[]};$('cf-new').value='';save();renderCompanyFile(n);const sel=$('cf-company');if(sel)sel.value=n}
+function renderCompanyFile(selName){
+ const cs=getCompanies();const list=companyList();
+ const sel=$('cf-company');const cur=selName||sel.value||list[0]||'';
+ sel.innerHTML=list.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('')||'<option value="">— No companies yet —</option>';
+ if(!cur){$('cf-form').innerHTML='<p style="font-size:13px;color:var(--muted);margin:0">Add an application first, or add a company above, to start a company file.</p>';return}
+ const f=cs[cur]||(cs[cur]={rating:'',pros:'',cons:'',notes:'',flags:[]});
+ $('cf-form').innerHTML=`
+  <div class="row"><div><label>Glassdoor rating (1–5)</label><select id="cf-rating" onchange="updCompanyFile('rating',this.value)"><option value="">Not rated</option>${[1,2,3,4,5].map(n=>`<option ${String(n)===String(f.rating)?'selected':''}>${n}</option>`).join('')}</select></div><div><label>Red flags</label><div class="check-list">${RED_FLAGS.map(fl=>`<label><input type="checkbox" ${f.flags.includes(fl)?'checked':''} onchange="toggleCompanyFlag('${esc(fl)}',this.checked)"><span>${esc(fl)}</span></label>`).join('')}</div></div></div>
+  <label>What is good (pros)</label><textarea id="cf-pros" onchange="updCompanyFile('pros',this.value)">${esc(f.pros)}</textarea>
+  <label>What is bad (cons)</label><textarea id="cf-cons" onchange="updCompanyFile('cons',this.value)">${esc(f.cons)}</textarea>
+  <label>Research notes</label><textarea id="cf-notes" onchange="updCompanyFile('notes',this.value)">${esc(f.notes)}</textarea>
+  <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Saved automatically in this browser.</p>`}
+function updCompanyFile(f,v){const c=$('cf-company').value;if(!c)return;const cs=getCompanies();if(!cs[c])cs[c]={rating:'',pros:'',cons:'',notes:'',flags:[]};cs[c][f]=v;save()}
+function toggleCompanyFlag(fl,on){const c=$('cf-company').value;if(!c)return;const cs=getCompanies();if(!cs[c])cs[c]={rating:'',pros:'',cons:'',notes:'',flags:[]};cs[c].flags=cs[c].flags.filter(x=>x!==fl);if(on)cs[c].flags.push(fl);save();renderApps()}
+// ---- LinkedIn message generator (English + Arabic) ----
+const LI_TYPES={
+ connect:{label:'Connection request',en:(en,ar,c,r,j,me)=>`Hi ${en}, I'm ${me}, an IT Support Specialist. I came across ${c} and your role as ${r}. I'd love to connect and learn more about opportunities on your team. Thank you!`,
+  ar:(en,ar,c,r,j,me)=>`${ar?'مرحبًا '+ar+'،':'مرحبًا،'} أنا ${me}، أخصائي دعم تقنية المعلومات. اطّلعت على ${c} وعلى دورك كـ ${r}، ويسعدني التواصل معك والتعرّف أكثر على فرص العمل في فريقك. شكرًا لك!`},
+ followup:{label:'Follow-up after applying',en:(en,ar,c,r,j,me)=>`Hi ${en}, I hope you're well. I recently applied for the ${j} position at ${c} and wanted to introduce myself. I'm an IT Support Specialist with hands-on experience in hardware, networking, and user support. I'd be glad to share my CV or answer any questions. Thank you for your time, ${me}`,
+  ar:(en,ar,c,r,j,me)=>`${ar?'مرحبًا '+ar+'،':'مرحبًا،'} أتمنى أن تكون بخير. تقدّمت مؤخرًا لوظيفة ${j} في ${c}، وأردت أن أعرّف بنفسي. أنا أخصائي دعم تقنية المعلومات ولديّ خبرة عملية في الأجهزة والشبكات ودعم المستخدمين. يسعدني إرسال سيرتي الذاتية أو الإجابة عن أي أسئلة. شكرًا لوقتك، ${me}`},
+ thanks:{label:'Thank-you after an interview',en:(en,ar,c,r,j,me)=>`Hi ${en}, Thank you for taking the time to interview me for the ${j} position at ${c}. I enjoyed learning more about the team and the role, and I'm even more excited about the opportunity. Please let me know if you need anything else from me. Best regards, ${me}`,
+  ar:(en,ar,c,r,j,me)=>`${ar?'مرحبًا '+ar+'،':'مرحبًا،'} شكرًا على وقتك في مقابلتي لوظيفة ${j} في ${c}. استمتعت بالتعرّف أكثر على الفريق والدور، وأصبحت أكثر حماسًا لهذه الفرصة. أخبرني إذا احتجت أي شيء آخر مني. مع خالص التحيات، ${me}`},
+ referral:{label:'Asking for a referral / advice',en:(en,ar,c,r,j,me)=>`Hi ${en}, I hope you're doing well. I'm an IT Support Specialist looking for my next role, and I really admire the work ${c} does. If you know of any openings on your team, or have any advice for someone building a career in IT support, I'd be very grateful. Thank you, ${me}`,
+  ar:(en,ar,c,r,j,me)=>`${ar?'مرحبًا '+ar+'،':'مرحبًا،'} أتمنى أن تكون بخير. أنا أخصائي دعم تقنية المعلومات وأبحث عن دوري التالي، ويعجبني كثيرًا عمل ${c}. إذا كنت تعرف أي وظائف شاغرة في فريقك، أو لديك أي نصيحة لشخص يبني مسيرته في الدعم الفني، سأكون ممتنًا جدًا. شكرًا لك، ${me}`}
+};
+function fillLiContact(){const id=$('li-contact').value;if(!id)return;const x=CT.find(y=>String(y.id)===id);if(!x)return;$('li-name').value=x.name||'';$('li-company').value=x.company||'';$('li-role').value=x.role||''}
+function renderLi(){const sel=$('li-contact');const cur=sel.value;sel.innerHTML='<option value="">— Enter details manually —</option>'+CT.map(x=>`<option value="${x.id}">${esc(x.name)}${x.company?' — '+esc(x.company):''}</option>`).join('');if(cur)sel.value=cur;if(!$('li-me').value)$('li-me').value=S.p.name||'Amr Osama Mahdey';if(!$('li-job').value)$('li-job').value=S.p.title||'IT Support Specialist'}
+function buildLiMessage(){
+ const name=$('li-name').value.trim(),company=$('li-company').value.trim()||'[Company]',role=$('li-role').value.trim()||'[Role]',job=$('li-job').value.trim()||'[Job Title]',me=$('li-me').value.trim()||'Amr Osama Mahdey';
+ const t=LI_TYPES[$('li-type').value];
+ const enName=name||'there';
+ const en=t.en(enName,name,company,role,job,me);
+ const ar=t.ar(enName,name,company,role,job,me);
+ $('li-out').innerHTML='<h3>English</h3><div class="tpl" id="li-en">'+esc(en)+'</div><p style="margin:0 0 12px"><button class="g" onclick="copyText(\'li-en\')">Copy English message</button></p>'
+  +'<h3>العربية</h3><div class="tpl" id="li-ar" dir="rtl" style="text-align:right">'+esc(ar)+'</div><p style="margin:0"><button class="g" onclick="copyText(\'li-ar\')">Copy Arabic message</button></p>'
+  +($('li-type').value==='connect'?'<p style="font-size:12px;color:var(--muted);margin:8px 0 0">Connection notes on LinkedIn are limited to 300 characters — this message is '+en.length+' characters.</p>':'')}
+// ---- weekly job-search plan & report ----
+function weekMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
+function fmtD(d){return d.toISOString().slice(0,10)}
+function inWeek(dateStr,mon){if(!dateStr)return false;const s=fmtD(mon);const e=new Date(mon);e.setDate(e.getDate()+6);return dateStr>=s&&dateStr<=fmtD(e)}
+function weekStats(mon){const apps=S.apps.filter(a=>inWeek(a.date,mon));const ivs=IV.filter(x=>inWeek(x.date,mon));const replies=S.apps.filter(a=>a.reply&&inWeek(a.reply,mon));const today=fmtD(new Date());const due=S.apps.filter(a=>a.fu&&a.fu<=today);return {apps,ivs,replies,due}}
+function getWeekTarget(){if(!S.weekplan)S.weekplan={target:10};return Math.max(1,parseInt(S.weekplan.target)||10)}
+function setWeekTarget(v){if(!S.weekplan)S.weekplan={target:10};S.weekplan.target=Math.max(1,parseInt(v)||10);save();renderWeekly()}
+function renderWeekly(){
+ const target=getWeekTarget();
+ const mon=weekMonday(new Date());
+ const st=weekStats(mon);
+ const sun=new Date(mon);sun.setDate(sun.getDate()+6);
+ $('wk-target').value=target;
+ $('wk-now').textContent=st.apps.length+' / '+target;
+ $('wk-bar').style.width=Math.min(100,Math.round(st.apps.length/target*100))+'%';
+ $('wk-msg').textContent=st.apps.length>=target?'Weekly target reached — well done.':(target-st.apps.length)+' more application'+((target-st.apps.length)==1?'':'s')+' to reach this week\u2019s target. Week: '+fmtD(mon)+' to '+fmtD(sun)+'.';
+ let rows='';
+ for(let w=0;w<8;w++){const m=new Date(mon);m.setDate(m.getDate()-7*w);const s=weekStats(m);const met=s.apps.length>=target;
+  rows+=`<tr><td>${fmtD(m)}</td><td>${target}</td><td>${s.apps.length}</td><td>${s.ivs.length}</td><td>${s.replies.length}</td><td>${w===0?'<span style="color:var(--muted)">in progress</span>':(met?'<span class="badge badge-good">Yes</span>':'<span class="badge">No</span>')}</td></tr>`}
+ $('wk-history').innerHTML=rows;
+ renderWeeklyReport(mon,st)}
+function renderWeeklyReport(mon,st){
+ const sun=new Date(mon);sun.setDate(sun.getDate()+6);
+ const target=getWeekTarget();
+ const pct=target?Math.round(st.apps.length/target*100):0;
+ $('wk-report').innerHTML=`
+ <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Week of ${fmtD(mon)} to ${fmtD(sun)} · Prepared by ${esc(S.p.name||'Amr Osama Mahdey')} · ${esc(S.p.title||'IT Support Specialist')} · Generated ${fmtD(new Date())}</p>
+ <div class="dash" style="margin-bottom:12px">
+ <div class="d"><span>Applications added</span><b>${st.apps.length} / ${target}</b><span>${pct}% of weekly target</span></div>
+ <div class="d"><span>Interviews</span><b>${st.ivs.length}</b><span>this week</span></div>
+ <div class="d"><span>Replies received</span><b>${st.replies.length}</b><span>this week</span></div>
+ <div class="d"><span>Follow-ups due</span><b>${st.due.length}</b><span>to do now</span></div></div>
+ <h3>Applications added this week</h3>
+ ${st.apps.length?'<ul>'+st.apps.map(a=>`<li><b>${esc(a.company)}</b> — ${esc(a.title)} <span style="color:var(--muted)">(${esc(a.status)}, ${esc(a.date)})</span></li>`).join('')+'</ul>':'<p style="font-size:13px;color:var(--muted)">No applications added this week yet.</p>'}
+ <h3>Interviews this week</h3>
+ ${st.ivs.length?'<ul>'+st.ivs.map(x=>`<li><b>${esc(x.company)}</b> — ${esc(x.role)} <span style="color:var(--muted)">(${esc(x.date)}, ${esc(x.outcome)})</span></li>`).join('')+'</ul>':'<p style="font-size:13px;color:var(--muted)">No interviews this week.</p>'}
+ <h3>Replies this week</h3>
+ ${st.replies.length?'<ul>'+st.replies.map(a=>`<li><b>${esc(a.company)}</b> — ${esc(a.title)} <span style="color:var(--muted)">(replied ${esc(a.reply)}, ${esc(a.status)})</span></li>`).join('')+'</ul>':'<p style="font-size:13px;color:var(--muted)">No replies this week.</p>'}
+ <h3>Follow-ups due</h3>
+ ${st.due.length?'<ul>'+st.due.map(a=>`<li><b>${esc(a.company)}</b> — ${esc(a.title)} <span style="color:var(--muted)">(follow up ${esc(a.fu)})</span></li>`).join('')+'</ul>':'<p style="font-size:13px;color:var(--muted)">Nothing overdue.</p>'}`}
+function printWeeklyReport(){renderWeekly();document.body.classList.add('print-weekly');const done=()=>document.body.classList.remove('print-weekly');window.addEventListener('afterprint',done,{once:true});try{window.print()}catch(e){}setTimeout(done,1000)}
+function normalize(){if(!S.prep)S.prep={check:{},answers:{}};if(!S.goal)S.goal={target:3};if(!S.companies||typeof S.companies!=='object')S.companies={};if(!S.weekplan)S.weekplan={target:10};if(!Array.isArray(S.apps))S.apps=[];S.apps.forEach(a=>{if(a.fuDone===undefined)a.fuDone='';if(a.reply===undefined)a.reply='';if(a.dl===undefined)a.dl=''})}
+function renderAll(){normalize();renderForm();renderCV();fillSelects();renderApps();renderAccts();renderTpls();renderPrep();renderIv();renderRanges();renderContacts();renderPracHistory();renderNeg();renderCompanyFile();renderWeekly();renderLi();renderSecurity();renderStar();renderAnalytics();renderFxCol()}
+
+// ---- ATS CV checker ----
+const ATS_STOP=new Set('the a an and or of to in for with on at by is are was were be been being you your we our they their it its this that from as will can should must have has had do does did not no per via into over under more most other some any all each when where which who whom what how why if then than so such about between through after before during without within upon out up down off own same too very just also'.split(' '));
+const ATS_PHRASES=['active directory','it support','help desk','customer service','microsoft office','microsoft 365','office 365','windows 10','windows 11','technical support','remote support','ticketing system','network troubleshooting','hardware troubleshooting','software installation','data entry','problem solving','communication skills','time management'];
+function atsNorm(t){return String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function atsTokens(t){const norm=atsNorm(t);const words=norm.split(' ').filter(w=>w.length>=3&&!ATS_STOP.has(w));return {norm:norm,words:new Set(words)}}
+function atsKeywords(jd){const t=atsTokens(jd);const kws=new Set(t.words);ATS_PHRASES.forEach(p=>{if(t.norm.indexOf(p)>=0)kws.add(p)});return kws}
+function fillAtsCv(){const p=S.p;const parts=[p.summary||''];
+ p.skills.forEach(x=>parts.push((x.a||'')+' '+(x.b||'')));
+ p.exp.forEach(x=>parts.push((x.a||'')+' '+(x.b||'')+' '+(x.e||'')));
+ p.proj.forEach(x=>parts.push((x.a||'')+' '+(x.b||'')+' '+(x.e||'')));
+ p.edu.forEach(x=>parts.push((x.a||'')+' '+(x.b||'')));
+ [p.dev,p.langs,p.more].forEach(x=>{if(x)parts.push(x)});
+ $('ats-cv').value=parts.filter(Boolean).join('\n');}
+function clearAts(){$('ats-cv').value='';$('ats-jd').value='';$('ats-out').innerHTML=''}
+function copyAtsMissing(){const t=$('ats-missing-text');if(!t)return;const txt=t.value||t.textContent;const done=()=>alert('Missing keywords copied.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,done))}else fallbackCopy(txt,done)}
+function runAtsCheck(){
+ const cv=$('ats-cv').value,jd=$('ats-jd').value;
+ if(!cv.trim()||!jd.trim()){$('ats-out').innerHTML='<div class="sec-warn">Paste both your CV text and the job description first.</div>';return}
+ const kws=atsKeywords(jd);
+ if(!kws.size){$('ats-out').innerHTML='<div class="sec-warn">The job description has no usable keywords — try pasting the full description text.</div>';return}
+ const cvT=atsTokens(cv);
+ const matched=[],missing=[];
+ kws.forEach(k=>{const hit=k.indexOf(' ')>=0?cvT.norm.indexOf(k)>=0:cvT.words.has(k);(hit?matched:missing).push(k)});
+ const score=Math.round(matched.length/kws.size*100);
+ const band=score>=80?{label:'Strong match',text:'Your CV covers most of what this job asks for.'}:score>=60?{label:'Good match',text:'A few keywords are missing — see below.'}:score>=40?{label:'Partial match',text:'Several keywords are missing. Add the ones you genuinely have.'}:{label:'Weak match',text:'Many of the words this job asks for are not in your CV. Review the missing list — add only skills you actually have.'};
+ const chip=(w,cls)=>`<span class="badge ${cls}" style="margin:0 4px 4px 0">${esc(w)}</span>`;
+ const showList=(arr,cls,cap)=>arr.length>cap?arr.slice(0,cap).map(w=>chip(w,cls)).join('')+`<span style="font-size:13px;color:var(--muted)">+${arr.length-cap} more</span>`:arr.map(w=>chip(w,cls)).join('');
+ $('ats-out').innerHTML=`
+ <div class="dash" style="margin-bottom:12px"><div class="d"><span>Match score (estimate)</span><b>${score}%</b><span>${matched.length} of ${kws.size} keywords found</span></div><div class="d"><span>Verdict</span><b style="font-size:20px">${band.label}</b><span>${band.text}</span></div></div>
+ <h3>Matched keywords (${matched.length})</h3><p>${matched.length?showList(matched,'badge-good',60):'<span style="font-size:13px;color:var(--muted)">None matched.</span>'}</p>
+ <h3>Missing keywords (${missing.length})</h3><p>${missing.length?showList(missing,'badge-bad',40):'<span style="font-size:13px;color:var(--muted)">Nothing missing — every keyword in the description appears in your CV.</span>'}</p>
+ ${missing.length?`<textarea id="ats-missing-text" style="display:none">${esc(missing.join(', '))}</textarea><p style="margin:8px 0"><button class="g" onclick="copyAtsMissing()">Copy missing keywords</button></p>`:''}
+ ${missing.length?`<h3>What to do next</h3><ul>${missing.slice(0,8).map(w=>`<li style="font-size:14px">Add <b>${esc(w)}</b> to your CV — <b>only if you genuinely have that skill or experience</b>. Use the employer's own words: if the job says "${esc(w)}", write it the same way.</li>`).join('')}</ul><p style="font-size:12px;color:var(--muted)">Never add a skill you do not have — it will come up in the interview. This score is an estimate only; real ATS systems also weigh formatting, dates and section headings.</p>`:''}`}
+// ---- STAR interview answers bank ----
+const STARKEY='jobhunthub-star-v1';
+let STAR=parseStored(localStorage.getItem(STARKEY));
+if(!STAR||(!isEnv(STAR)&&typeof STAR!=='object'))STAR={};
+function saveStar(){persist(STARKEY,STAR)}
+const STAR_QS=[
+{q:'Tell me about a time you solved a difficult technical problem.',
+ s:'At the gaming venue I ran, several PCs started freezing during the busiest evening hours, and customers were waiting.',
+ t:'I had to find the cause and get the PCs working again the same evening, without closing the venue.',
+ a:'I checked the PCs one by one and found the same pattern: they all froze when the diskless system loaded the game. I restarted the server service, cleared the cache, and tested each PC before letting customers use it again.',
+ r:'All the PCs were back in service within an hour, no customer asked for a refund, and I wrote down the steps so I could fix it faster next time.'},
+{q:'Tell me about a time you dealt with an angry or upset user.',
+ s:'A customer at the venue lost an unsaved game session when a PC restarted unexpectedly, and he was very upset.',
+ t:'I needed to calm the situation, explain what happened, and give him a fair solution.',
+ a:'I listened first without interrupting, apologised for the lost session, and explained in simple words why the PC restarted. I offered him free play time on another PC and checked the machine so it would not happen again.',
+ r:'The customer stayed, played the rest of the evening, and came back the next week. He later recommended the venue to his friends.'},
+{q:'Describe a time you had to learn a new tool or system quickly.',
+ s:'At my current job, the company started using a new fingerprint attendance system and I was asked to support it.',
+ t:'I had to learn how the devices and the software worked so I could install them, fix problems, and teach the staff.',
+ a:'I read the device manual, watched the vendor setup videos, and practised on one device before installing the rest. I wrote a short one-page guide for the team in simple steps.',
+ r:'The devices were installed on time, attendance reports worked from the first month, and colleagues now come to me when a device has a problem.'},
+{q:'Tell me about a time you worked under pressure with a deadline.',
+ s:'Before a big weekend at the venue, three PCs failed at the same time and a group of customers had booked them for the evening.',
+ t:'I had to get all three PCs working before the booking time, with no spare machines.',
+ a:'I listed the symptoms for each PC, fixed the fastest one first — a loose RAM stick — then reinstalled the system on the second and replaced a faulty hard drive on the third. I tested each one before the customers arrived.',
+ r:'All three PCs were ready on time, the booking went ahead, and the customers did not notice anything was wrong.'},
+{q:'Describe a time you worked as part of a team to fix a problem.',
+ s:'At work, the payroll inputs were late because attendance data from two sites did not match the fingerprint reports.',
+ t:'I worked with the HR team to find the missing records and prepare the payroll file before the deadline.',
+ a:'I exported the attendance data from both sites, compared it with the fingerprint logs, and found the shifts that had not been recorded. I shared the corrected list with the team and double-checked the totals together.',
+ r:'The payroll file was ready on time, the missing shifts were recorded correctly, and the team now checks both sites before closing the month.'},
+{q:'Tell me about a time you made a mistake at work. How did you handle it?',
+ s:'While updating a PC at the venue, I installed the wrong driver and the screen went black.',
+ t:'I had to admit the mistake, fix the PC, and make sure it did not happen again.',
+ a:'I told the owner what happened, booted the PC in safe mode, removed the wrong driver, and installed the correct one from the manufacturer website. I tested the PC fully before returning it to service.',
+ r:'The PC was working again the same day. I started keeping a list of the correct drivers for each PC model, and I have not made the same mistake since.'},
+{q:'Describe a time you improved a process or found a better way of doing something.',
+ s:'At work, attendance was tracked on paper and it took hours every month to prepare the reports.',
+ t:'I wanted to make the monthly attendance report faster and more accurate.',
+ a:'I built a simple Excel sheet that takes the fingerprint export and calculates attendance, late arrivals and overtime automatically. I showed the team how to use it step by step.',
+ r:'The monthly report now takes less than an hour instead of a full day, and the numbers have fewer errors. The same sheet is still used every month.'},
+{q:'Tell me about a time you had to explain a technical problem to someone non-technical.',
+ s:'A colleague could not print, and she thought the printer was broken.',
+ t:'I had to explain the real problem in plain words and fix it without confusing her with technical terms.',
+ a:'I checked the printer and found it was a network cable that had come loose, not the printer itself. I explained it like this: the printer is fine, but the cable that connects it to the network was unplugged — like a phone charger that is not plugged in. I plugged it back in and printed a test page with her.',
+ r:'She understood the problem, the printer worked again, and she now checks the cable herself before calling for help.'},
+{q:'Describe a time you had to prioritise several urgent problems at once.',
+ s:'One morning at work, three problems arrived at the same time: a printer was down, a manager could not log in, and the fingerprint device stopped recording.',
+ t:'I had to decide the order, because I could only fix one thing at a time.',
+ a:'I fixed the fingerprint device first, because it affects the attendance of all staff. Then I helped the manager log in, because his work was blocked. The printer came last, because another printer was available nearby. I told each person what I was doing and when I would reach them.',
+ r:'All three problems were fixed before lunch, nobody\u2019s work was blocked for long, and nobody had to ask me twice for an update.'},
+{q:'Tell me about a time you went the extra mile for a user or a colleague.',
+ s:'A new colleague joined and was struggling with the computer system on her first day.',
+ t:'I wanted her to feel confident and be able to do her job without waiting for help.',
+ a:'After finishing my own tasks, I sat with her for half an hour, showed her the main programs step by step, and wrote a short guide with screenshots that she could keep at her desk.',
+ r:'She was working independently by the next day, and the guide is now given to every new colleague when they start.'}];
+function starModelText(i){const m=STAR_QS[i];return 'Situation: '+m.s+'\nTask: '+m.t+'\nAction: '+m.a+'\nResult: '+m.r}
+function renderStar(){
+ $('star-list').innerHTML=STAR_QS.map((m,i)=>{
+  const mine=(STAR[i]&&STAR[i].answer)||'';
+  return `<div class="card" style="margin-bottom:12px"><h2>${esc(m.q)}</h2>
+  <h3>Model answer (example — adapt it to your own experience)</h3>
+  <div class="tpl" id="star-model-${i}"><b>Situation:</b> ${esc(m.s)}\n<b>Task:</b> ${esc(m.t)}\n<b>Action:</b> ${esc(m.a)}\n<b>Result:</b> ${esc(m.r)}</div>
+  <p class="btn-row" style="margin:0 0 12px"><button class="g" onclick="copyText('star-model-${i}')">Copy model answer</button><button class="g" onclick="useStarModel(${i})">Use model as my answer</button></p>
+  <label>Your answer</label><textarea oninput="saveStarAnswer(${i},this.value)" placeholder="Write your own version, from your real experience...">${esc(mine)}</textarea></div>`}).join('')}
+function saveStarAnswer(i,v){if(!STAR[i])STAR[i]={};STAR[i].answer=v;saveStar()}
+function useStarModel(i){const t=starModelText(i);if(!STAR[i])STAR[i]={};STAR[i].answer=t;saveStar();renderStar()}
+// ---- job-search analytics dashboard ----
+function funnelStages(){const apps=S.apps;
+ const applied=apps.length;
+ const viewed=apps.filter(a=>['Viewed','Interview','Offer','Rejected'].includes(a.status)).length;
+ const interview=apps.filter(a=>['Interview','Offer'].includes(a.status)).length;
+ const offer=apps.filter(a=>a.status=='Offer').length;
+ return [{label:'Applied',n:applied},{label:'Viewed / replied',n:viewed},{label:'Interview',n:interview},{label:'Offer',n:offer}]}
+function renderAnalytics(){
+ const stages=funnelStages();const total=stages[0].n;
+ if(!total){$('analytics-funnel').innerHTML='<p style="font-size:13px;color:var(--muted);margin:0">No applications yet. Add some applications to see your funnel.</p>';$('analytics-weeks').innerHTML='';$('analytics-src').innerHTML='<tr><td colspan="5" style="color:var(--mute)">No applications yet.</td></tr>';return}
+ $('analytics-funnel').innerHTML=stages.map((s,i)=>{const pct=total?Math.round(s.n/total*100):0;const conv=i===0?'':(stages[i-1].n?Math.round(s.n/stages[i-1].n*100)+'% of previous stage':'\u2014');
+  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${esc(s.label)}</b><span>${s.n} \u00b7 ${pct}% of applied${conv?' \u00b7 '+conv:''}</span></div><div class="goalbar" style="margin:4px 0 0"><i style="width:${pct}%"></i></div></div>`}).join('')
+  +'<p style="font-size:12px;color:var(--muted)">Overall: '+stages[3].n+' offer'+(stages[3].n==1?'':'s')+' from '+total+' applications ('+(total?Math.round(stages[3].n/total*100):0)+'%).</p>';
+ const mon=weekMonday(new Date());let weeks=[];
+ for(let w=7;w>=0;w--){const m=new Date(mon);m.setDate(m.getDate()-7*w);weeks.push({mon:m,n:S.apps.filter(a=>inWeek(a.date,m)).length})}
+ const max=Math.max.apply(null,weeks.map(w=>w.n).concat([1]));
+ $('analytics-weeks').innerHTML='<div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:8px">'+weeks.map(w=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0"><span style="font-size:12px;font-weight:700">${w.n}</span><div style="width:100%;max-width:40px;height:${Math.max(4,Math.round(w.n/max*90))}px;background:linear-gradient(180deg,var(--brand),var(--accent));border-radius:6px 6px 0 0"></div><span style="font-size:11px;color:var(--muted)">${fmtD(w.mon).slice(5)}</span></div>`).join('')+'</div><p style="font-size:12px;color:var(--muted)">Week starting (month-day). Bars show applications added that week.</p>';
+ const bySite={};S.apps.forEach(a=>{const s=a.site||'Other';if(!bySite[s])bySite[s]={apps:0,iv:0,off:0,rep:0};bySite[s].apps++;if(['Interview','Offer'].includes(a.status))bySite[s].iv++;if(a.status=='Offer')bySite[s].off++;if(['Interview','Offer','Rejected'].includes(a.status))bySite[s].rep++});
+ const rows=Object.keys(bySite).sort((x,y)=>bySite[y].apps-bySite[x].apps).map(s=>{const b=bySite[s];return `<tr><td><b>${esc(s)}</b></td><td>${b.apps}</td><td>${b.iv}</td><td>${b.off}</td><td>${b.apps?Math.round(b.rep/b.apps*100)+'%':'\u2014'}</td></tr>`}).join('');
+ $('analytics-src').innerHTML=rows||'<tr><td colspan="5" style="color:var(--mute)">No applications yet.</td></tr>'}
+
 /* ---------- Theme (light / dark) ---------- */
 if (typeof document !== 'undefined') {
   var themeBtn = document.getElementById('themeBtn');
@@ -603,5 +1487,5 @@ if (typeof document !== 'undefined') {
 }
 
 
-renderAll();
+boot();
 </script></body></html>
