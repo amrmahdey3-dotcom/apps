@@ -170,8 +170,30 @@
     #designPrint, #designPrint *{visibility:visible}
     #designPrint{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
     #designPrint table{color:#000}
+    #cvPrintArea, #cvPrintArea *{visibility:visible}
+    #cvPrintArea{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
+    #wbPrint, #wbPrint *{visibility:visible}
+    #wbPrint{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
+    #refPrint, #refPrint *{visibility:visible}
+    #refPrint{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
+    #reportPrint, #reportPrint *{visibility:visible}
+    #reportPrint{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
   }
 
+
+  /* ============ BATCH 5: Workbooks / Report / PWA / Language ============ */
+  .lang-btn{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s}
+  .lang-btn:hover{background:rgba(255,255,255,.28)}
+  .offline-badge{position:absolute;top:52px;inset-inline-end:14px;background:#b91c1c;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;display:none}
+  .offline-badge.show{display:block}
+  .wb-table{width:100%;border-collapse:collapse;font-size:.88rem}
+  .wb-table th,.wb-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:start}
+  .wb-table th{color:var(--muted);font-weight:600}
+  .wb-locked{opacity:.85;border:1px dashed var(--line-strong);border-radius:12px;padding:14px;margin-top:12px}
+  .report-head{text-align:center;border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:14px}
+  .report-head h2{margin:0}
+  .report-head p{color:var(--muted);font-size:.85rem;margin-top:4px}
+  .pwa-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 
   /* ============ BATCH 2: Lab / CLI / Mock / Salary ============ */
   .lab-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -219,43 +241,90 @@
   .tick-row{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
   .tick-row input{margin-top:0}
 
+  /* ============ BATCH 4: Syllabus / CV / Roadmap / Championship / Contact ============ */
+  .syl-domain{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--surface-2)}
+  .syl-domain h4{margin:0 0 6px;font-size:1rem}
+  .syl-topic{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line)}
+  .syl-topic:last-child{border-bottom:none}
+  .syl-topic input{width:auto;margin:0}
+  .syl-topic label{flex:1;cursor:pointer;font-size:.92rem}
+  .syl-topic.done label{text-decoration:line-through;color:var(--muted)}
+  .syl-tool{font-size:.78rem;white-space:nowrap}
+  .road-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.road-cards{grid-template-columns:1fr}}
+  .road-card{border:1px solid var(--line-strong);border-radius:12px;padding:14px;cursor:pointer;background:var(--surface-2);text-align:center}
+  .road-card.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  .road-card .rn{font-size:1.15rem;font-weight:800}
+  .road-card .rt{color:var(--muted);font-size:.85rem;margin-top:4px}
+  .road-arrow{text-align:center;font-size:1.4rem;color:var(--muted);margin:2px 0}
+  .cv-doc{background:#fff;color:#111;border-radius:8px;padding:22px;border:1px solid var(--line-strong)}
+  .cv-doc h2{color:#111;margin:0;font-size:1.4rem}
+  .cv-doc h3{color:#1f4e8c;border-bottom:2px solid #1f4e8c;padding-bottom:4px;margin:18px 0 8px;font-size:1rem}
+  .cv-doc p,.cv-doc li{color:#222;font-size:.9rem;line-height:1.6}
+  .cv-doc .cv-contact{color:#444;font-size:.85rem;margin-top:4px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media (max-width:520px){.contact-grid{grid-template-columns:1fr}}
+  .contact-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line-strong);border-radius:12px;padding:14px;background:var(--surface-2);color:var(--ink);text-decoration:none}
+  .contact-card:hover{border-color:var(--accent)}
+  .contact-card b{display:block;font-size:.95rem}
+  .contact-card span{font-size:.85rem;color:var(--muted);word-break:break-all}
+  .contact-ico{font-size:1.6rem}
+  textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
+
 </style>
+<link rel="manifest" id="pwaManifestLink">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NetTools">
+<meta name="theme-color" content="#122a47">
 </head>
 <body>
 <header>
   <h1>Net<span>Tools</span></h1>
-  <p>Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice</p>
+  <p data-en="Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice" data-ar="حاسبات Subnet وIPv6 وVLSM والأقنعة العكسية وتدريب CCNA">Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice</p>
   <p style="color:var(--accent);font-size:0.85rem;margin-top:4px">Developed by <strong>Amr Mahdey</strong></p>
   <button id="themeBtn" class="theme-btn" type="button">Light mode</button>
+  <button id="langBtn" class="lang-btn" type="button" onclick="toggleLang()">عربي</button>
+  <span id="offlineBadge" class="offline-badge">Offline — أوفلاين</span>
   <nav>
-    <button id="tabCalc" class="active" onclick="showPanel('calc')">Subnet Calculator</button>
-    <button id="tabQuiz" onclick="showPanel('quiz')">CCNA Quiz</button>
-    <button id="tabPractice" onclick="showPanel('practice')">Subnet Practice</button>
-    <button id="tabBinary" onclick="showPanel('binary')">Binary Trainer</button>
-    <button id="tabVlsm" onclick="showPanel('vlsm')">VLSM</button>
-    <button id="tabWildcard" onclick="showPanel('wildcard')">Wildcard Mask</button>
-    <button id="tabFlash" onclick="showPanel('flash')">Flashcards</button>
-    <button id="tabProgress" onclick="showPanel('progress')">My Progress</button>
-    <button id="tabIpv6" onclick="showPanel('ipv6')">IPv6 Calculator</button>
-    <button id="tabSupernet" onclick="showPanel('supernet')">Supernet</button>
-    <button id="tabExam" onclick="showPanel('exam')">Exam Mode</button>
-    <button id="tabRef" onclick="showPanel('ref')">Reference</button>
-    <button id="tabCheat" onclick="showPanel('cheat')">Cheat Sheet</button>
-    <button id="tabSim" onclick="showPanel('sim')">Troubleshooting</button>
-    <button id="tabDesign" onclick="showPanel('design')">Network Designer</button>
-    <button id="tabBank" onclick="showPanel('bank')">CCNA Bank</button>
-    <button id="tabInterview" onclick="showPanel('interview')">Interview Prep</button>
-    <button id="tabDaily" onclick="showPanel('daily')">Daily Challenge</button>
-    <button id="tabLessons" onclick="showPanel('lessons')">Video Lessons</button>
-    <button id="tabLab" onclick="showPanel('lab')">Network Lab</button>
-    <button id="tabCli" onclick="showPanel('cli')">CLI Trainer</button>
-    <button id="tabMock" onclick="showPanel('mock')">Mock Interview</button>
-    <button id="tabSalary" onclick="showPanel('salary')">Salary Calculator</button>
-    <button id="tabScanner" onclick="showPanel('scanner')">LAN Scanner</button>
-    <button id="tabTickets" onclick="showPanel('tickets')">Helpdesk Log</button>
-    <button id="tabDiag" onclick="showPanel('diag')">Diagnosis</button>
-    <button id="tabBandwidth" onclick="showPanel('bandwidth')">Bandwidth Calc</button>
-    <button id="tabCables" onclick="showPanel('cables')">Cables &amp; Ports</button>
+    <button id="tabCalc" class="active" onclick="showPanel('calc')" data-en="Subnet Calculator" data-ar="حاسبة Subnet">Subnet Calculator</button>
+    <button id="tabQuiz" onclick="showPanel('quiz')" data-en="CCNA Quiz" data-ar="اختبار CCNA">CCNA Quiz</button>
+    <button id="tabPractice" onclick="showPanel('practice')" data-en="Subnet Practice" data-ar="تدريب Subnetting">Subnet Practice</button>
+    <button id="tabBinary" onclick="showPanel('binary')" data-en="Binary Trainer" data-ar="مدرب الثنائي">Binary Trainer</button>
+    <button id="tabVlsm" onclick="showPanel('vlsm')" data-en="VLSM" data-ar="VLSM">VLSM</button>
+    <button id="tabWildcard" onclick="showPanel('wildcard')" data-en="Wildcard Mask" data-ar="القناع العكسي">Wildcard Mask</button>
+    <button id="tabFlash" onclick="showPanel('flash')" data-en="Flashcards" data-ar="البطاقات التعليمية">Flashcards</button>
+    <button id="tabProgress" onclick="showPanel('progress')" data-en="My Progress" data-ar="تقدمي">My Progress</button>
+    <button id="tabIpv6" onclick="showPanel('ipv6')" data-en="IPv6 Calculator" data-ar="حاسبة IPv6">IPv6 Calculator</button>
+    <button id="tabSupernet" onclick="showPanel('supernet')" data-en="Supernet" data-ar="تجميع الشبكات">Supernet</button>
+    <button id="tabExam" onclick="showPanel('exam')" data-en="Exam Mode" data-ar="وضع الامتحان">Exam Mode</button>
+    <button id="tabRef" onclick="showPanel('ref')" data-en="Reference" data-ar="الجداول المرجعية">Reference</button>
+    <button id="tabCheat" onclick="showPanel('cheat')" data-en="Cheat Sheet" data-ar="ورقة الغش">Cheat Sheet</button>
+    <button id="tabSim" onclick="showPanel('sim')" data-en="Troubleshooting" data-ar="محاكي الأعطال">Troubleshooting</button>
+    <button id="tabDesign" onclick="showPanel('design')" data-en="Network Designer" data-ar="مصمم الشبكات">Network Designer</button>
+    <button id="tabBank" onclick="showPanel('bank')" data-en="CCNA Bank" data-ar="بنك أسئلة CCNA">CCNA Bank</button>
+    <button id="tabInterview" onclick="showPanel('interview')" data-en="Interview Prep" data-ar="أسئلة المقابلات">Interview Prep</button>
+    <button id="tabDaily" onclick="showPanel('daily')" data-en="Daily Challenge" data-ar="التحدي اليومي">Daily Challenge</button>
+    <button id="tabLessons" onclick="showPanel('lessons')" data-en="Video Lessons" data-ar="دروس الفيديو">Video Lessons</button>
+    <button id="tabLab" onclick="showPanel('lab')" data-en="Network Lab" data-ar="المعمل التفاعلي">Network Lab</button>
+    <button id="tabCli" onclick="showPanel('cli')" data-en="CLI Trainer" data-ar="مدرب أوامر سيسكو">CLI Trainer</button>
+    <button id="tabMock" onclick="showPanel('mock')" data-en="Mock Interview" data-ar="محاكي المقابلات">Mock Interview</button>
+    <button id="tabSalary" onclick="showPanel('salary')" data-en="Salary Calculator" data-ar="حاسبة الرواتب">Salary Calculator</button>
+    <button id="tabScanner" onclick="showPanel('scanner')" data-en="LAN Scanner" data-ar="ماسح الشبكة">LAN Scanner</button>
+    <button id="tabTickets" onclick="showPanel('tickets')" data-en="Helpdesk Log" data-ar="سجل الأعطال">Helpdesk Log</button>
+    <button id="tabDiag" onclick="showPanel('diag')" data-en="Diagnosis" data-ar="مخططات التشخيص">Diagnosis</button>
+    <button id="tabBandwidth" onclick="showPanel('bandwidth')" data-en="Bandwidth Calc" data-ar="حاسبة الباندويث">Bandwidth Calc</button>
+    <button id="tabCables" onclick="showPanel('cables')" data-en="Cables & Ports" data-ar="الكابلات والبورتات">Cables &amp; Ports</button>
+    <button id="tabSyllabus" onclick="showPanel('syllabus')" data-en="CCNA Tracker" data-ar="متتبع منهج CCNA">CCNA Tracker</button>
+    <button id="tabCvbuilder" onclick="showPanel('cvbuilder')" data-en="CV Builder" data-ar="باني السيرة الذاتية">CV Builder</button>
+    <button id="tabRoadmap" onclick="showPanel('roadmap')" data-en="Cert Roadmap" data-ar="خريطة الشهادات">Cert Roadmap</button>
+    <button id="tabChamp" onclick="showPanel('champ')" data-en="Monthly Championship" data-ar="البطولة الشهرية">Monthly Championship</button>
+    <button id="tabContact" onclick="showPanel('contact')" data-en="Contact Us" data-ar="تواصل معانا">تواصل معانا</button>
+    <button id="tabWorkbooks" onclick="showPanel('workbooks')" data-en="PDF Workbooks" data-ar="كتيبات PDF">PDF Workbooks</button>
+    <button id="tabCcnaref" onclick="showPanel('ccnaref')" data-en="CCNA Reference" data-ar="مرجع CCNA السريع">CCNA Reference</button>
+    <button id="tabReport" onclick="showPanel('report')" data-en="Branded Report" data-ar="تقرير بعلامتك">Branded Report</button>
+    <button id="tabConsult" onclick="showPanel('consult')" data-en="Book Consultation" data-ar="احجز استشارة">Book Consultation</button>
+    <button id="tabPwa" onclick="showPanel('pwa')" data-en="Install App" data-ar="تثبيت التطبيق">Install App</button>
   </nav>
 </header>
 
@@ -675,6 +744,7 @@ Type "help" لعرض الأوامر المتاحة.</div>
       <div class="no-print" style="display:flex;gap:8px;margin-top:14px">
         <button class="btn secondary" style="flex:1" type="button" onclick="window.print()">🖨️ Print plan</button>
         <button class="btn secondary" style="flex:1" type="button" onclick="desCopy()">📋 Copy plan</button>
+        <button class="btn secondary" style="flex:1" type="button" onclick="repGo()">📄 Branded report</button>
       </div>
       <div class="feedback" id="desCopyMsg"></div>
     </div>
@@ -686,6 +756,7 @@ Type "help" لعرض الأوامر المتاحة.</div>
     <div class="card">
       <div class="quiz-meta"><span>CCNA Question Bank — بنك أسئلة CCNA</span><span id="bankCount"></span></div>
       <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7">أكثر من 100 سؤال بمستوى CCNA 200-301 مع شرح كل إجابة بالعربي. اختر موضوعًا أو اختبر نفسك في كل المواضيع.</div>
+      <div class="ar" style="color:var(--muted);font-size:.85rem;margin-bottom:8px" data-en="Questions are in Arabic with English technical terms." data-ar="الأسئلة بالعربي مع المصطلحات الإنجليزية.">Questions are in Arabic with English technical terms.</div>
       <div id="bankTopics" style="margin-top:12px"></div>
       <button class="btn" type="button" onclick="bankStart()">Start quiz (10 questions)</button>
       <div id="bankStats" style="margin-top:14px"></div>
@@ -706,6 +777,7 @@ Type "help" لعرض الأوامر المتاحة.</div>
     <button class="lesson-btn" type="button" onclick="showLesson('interview')">🎥 شاهد الشرح</button>
     <div class="card">
       <div class="quiz-meta"><span>Interview Questions — أسئلة المقابلات</span><span id="intCount"></span></div>
+      <div class="ar" style="color:var(--muted);font-size:.85rem;margin-bottom:8px" data-en="Questions are in Arabic with English technical terms." data-ar="الأسئلة بالعربي مع المصطلحات الإنجليزية.">Questions are in Arabic with English technical terms.</div>
       <input id="intSearch" type="text" placeholder="Search questions... / ابحث عن سؤال" oninput="renderInterview()">
       <div id="intList" style="margin-top:12px"></div>
     </div>
@@ -1075,6 +1147,267 @@ Ready — add devices, connect them, then test with ping.</div>
       <div id="connTable"></div>
       <h3 style="margin-top:20px">🚪 أشهر أرقام البورتات (Well-known Ports)</h3>
       <div id="portTable"></div>
+    </div>
+  </section>
+  <section id="panel-syllabus" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('syllabus')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>CCNA Tracker — متتبع منهج CCNA 200-301</span><span>6 مجالات • 34 موضوعًا</span></div>
+      <div class="ar lab-hint">علّم على كل موضوع تذاكره، وسيُحفظ تقدمك على جهازك. النسبة بجانب كل مجال هي وزن المجال في الامتحان الرسمي.</div>
+      <div class="stat-grid" style="margin-bottom:14px">
+        <div class="stat"><div class="num" id="sylOverallPct">0%</div><div class="lbl">إجمالي التقدم</div></div>
+        <div class="stat"><div class="num" id="sylOverallCount">0 / 34</div><div class="lbl">موضوع مكتمل</div></div>
+      </div>
+      <div class="progress"><div id="sylOverallBar" style="width:0%"></div></div>
+      <div id="sylList"></div>
+      <button class="btn" type="button" onclick="sylReset()" style="background:linear-gradient(180deg,#b91c1c,#7f1d1d)">↺ إعادة تعيين التقدم</button>
+    </div>
+  </section>
+  <section id="panel-cvbuilder" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('cvbuilder')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>CV Builder — باني السيرة الذاتية</span><span>ATS-friendly • عمود واحد</span></div>
+      <div class="ar lab-hint">املأ بياناتك وستظهر معاينة لسيرة ذاتية احترافية بعمود واحد، مناسبة لأنظمة تتبع المتقدمين (ATS). لا نملأ أي بيانات نيابة عنك — اكتب بياناتك بنفسك.</div>
+      <div class="row">
+        <div><label>الاسم الكامل</label><input id="cvName" type="text" placeholder="مثال: أحمد محمد علي"></div>
+        <div><label>المسمى الوظيفي</label><input id="cvTitle" type="text" placeholder="مثال: IT Support Specialist"></div>
+      </div>
+      <div class="row">
+        <div><label>الهاتف</label><input id="cvPhone" type="text" placeholder="مثال: 01xxxxxxxxx"></div>
+        <div><label>البريد الإلكتروني</label><input id="cvEmail" type="text" placeholder="name@example.com"></div>
+      </div>
+      <div class="row">
+        <div><label>LinkedIn</label><input id="cvLinkedin" type="text" placeholder="linkedin.com/in/username"></div>
+        <div><label>المدينة / البلد</label><input id="cvCity" type="text" placeholder="مثال: القاهرة، مصر"></div>
+      </div>
+      <div><label>نبذة مختصرة (Summary)</label><textarea id="cvSummary" rows="3" placeholder="سطر أو سطران عن خبرتك وهدفك المهني..."></textarea></div>
+      <div><label>المهارات — افصل بينها بفاصلة</label><input id="cvSkills" type="text" placeholder="مثال: Windows, Active Directory, TCP/IP, CCNA"></div>
+      <h3 style="margin-top:16px">💼 الخبرة العملية</h3>
+      <div class="row">
+        <div><label>المسمى الوظيفي (1)</label><input id="cvExp1Title" type="text" placeholder="مثال: IT Support Specialist"></div>
+        <div><label>الشركة (1)</label><input id="cvExp1Co" type="text" placeholder="اسم الشركة"></div>
+      </div>
+      <div class="row">
+        <div><label>الفترة (1)</label><input id="cvExp1Dates" type="text" placeholder="مثال: 2023 — حتى الآن"></div>
+        <div><label>وصف مختصر (1)</label><input id="cvExp1Desc" type="text" placeholder="أهم مهامك وإنجازاتك"></div>
+      </div>
+      <div class="row">
+        <div><label>المسمى الوظيفي (2)</label><input id="cvExp2Title" type="text" placeholder="اختياري"></div>
+        <div><label>الشركة (2)</label><input id="cvExp2Co" type="text" placeholder="اختياري"></div>
+      </div>
+      <div class="row">
+        <div><label>الفترة (2)</label><input id="cvExp2Dates" type="text" placeholder="اختياري"></div>
+        <div><label>وصف مختصر (2)</label><input id="cvExp2Desc" type="text" placeholder="اختياري"></div>
+      </div>
+      <div class="row">
+        <div><label>المسمى الوظيفي (3)</label><input id="cvExp3Title" type="text" placeholder="اختياري"></div>
+        <div><label>الشركة (3)</label><input id="cvExp3Co" type="text" placeholder="اختياري"></div>
+      </div>
+      <div class="row">
+        <div><label>الفترة (3)</label><input id="cvExp3Dates" type="text" placeholder="اختياري"></div>
+        <div><label>وصف مختصر (3)</label><input id="cvExp3Desc" type="text" placeholder="اختياري"></div>
+      </div>
+      <h3 style="margin-top:16px">🎓 التعليم</h3>
+      <div class="row">
+        <div><label>الدرجة العلمية</label><input id="cvEduDegree" type="text" placeholder="مثال: بكالوريوس نظم معلومات الأعمال"></div>
+        <div><label>الجامعة / المعهد</label><input id="cvEduSchool" type="text" placeholder="مثال: المعهد المصري..."></div>
+      </div>
+      <div class="row">
+        <div><label>سنة التخرج</label><input id="cvEduYear" type="text" placeholder="مثال: 2025"></div>
+        <div><label>الشهادات — افصل بينها بفاصلة</label><input id="cvCerts" type="text" placeholder="مثال: CCNA, CompTIA A+"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" type="button" onclick="cvRender()">👁️ عرض المعاينة</button>
+        <button class="btn" type="button" onclick="cvPrint()">🖨️ طباعة / حفظ PDF</button>
+        <button class="btn" type="button" onclick="cvCopyText()">📋 نسخ النص</button>
+      </div>
+      <div id="cvPrintArea" style="margin-top:16px"></div>
+      <div id="cvMsg" class="ar" style="margin-top:8px;color:var(--muted);font-size:.85rem"></div>
+    </div>
+  </section>
+  <section id="panel-roadmap" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('roadmap')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Cert Roadmap — خريطة الشهادات والرواتب</span><span>جميع الأرقام تقريبية ⚠</span></div>
+      <div class="ar lab-hint">المسار المقترح من البداية حتى الاحتراف. اضغط على أي شهادة لعرض تفاصيلها: مدة المذاكرة، تكلفة الامتحان التقريبية، الوظائف التي تؤهلك لها، ومتوسط الرواتب في مصر والخليج. الأسعار والرواتب تقديرات تقريبية تتغير مع الوقت والسوق.</div>
+      <div id="roadCards" class="road-cards"></div>
+      <div id="roadDetail" style="margin-top:14px"></div>
+    </div>
+  </section>
+  <section id="panel-champ" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('champ')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Monthly Championship — بطولة Subnetting الشهرية</span><span id="champMonthLabel"></span></div>
+      <div class="ar lab-hint">كل شهر مجموعة أسئلة Subnetting جديدة، نفس المجموعة للجميع. أجب على 10 أسئلة (45 ثانية لكل سؤال)، وسجّل نتيجتك في لوحة المتصدرين، واحصل على شهادة إنجاز باسمك.</div>
+      <div id="champHome">
+        <div class="stat-grid">
+          <div class="stat"><div class="num" id="champBest">—</div><div class="lbl">أفضل نتيجة لك</div></div>
+          <div class="stat"><div class="num" id="champCount">0</div><div class="lbl">مشاركون هذا الشهر</div></div>
+        </div>
+        <button class="btn" type="button" onclick="champStart()" style="margin-top:14px">🏆 ابدأ البطولة (10 أسئلة)</button>
+      </div>
+      <div id="champPlay" style="display:none">
+        <div class="quiz-meta"><span id="champQLabel"></span><span id="champTimer">⏱ 45</span></div>
+        <div class="progress"><div id="champBar" style="width:0%"></div></div>
+        <h3 id="champQ"></h3>
+        <div class="row"><div><label>إجابتك</label><input id="champAns" type="text" placeholder="اكتب الإجابة هنا"></div></div>
+        <button class="btn" type="button" onclick="champAnswer()">✅ تأكيد الإجابة</button>
+        <div id="champFeed" class="ar" style="margin-top:10px"></div>
+        <button class="btn" type="button" id="champNextBtn" style="display:none;margin-top:10px" onclick="champNext()">التالي ←</button>
+      </div>
+      <div id="champResult" style="display:none"></div>
+      <div id="champBoard" style="margin-top:16px"></div>
+    </div>
+  </section>
+  <section id="panel-contact" class="panel">
+    <div class="card">
+      <div class="quiz-meta"><span>تواصل معانا — Contact Us</span><span>يسعدنا تواصلك 💬</span></div>
+      <div class="ar lab-hint">عندك سؤال عن الشبكات أو الـ CCNA؟ أو اقتراح لميزة جديدة في التطبيق؟ أو ملاحظة على أي أداة؟ راسلنا في أي وقت وسنرد عليك بأقرب وقت.</div>
+      <div class="contact-grid">
+        <a class="contact-card" href="tel:+201099163280">
+          <div class="contact-ico">📞</div>
+          <div><b data-en="Phone" data-ar="الهاتف">الهاتف</b><span dir="ltr">01099163280</span></div>
+        </a>
+        <a class="contact-card" href="mailto:amr.osama.mehdy@gmail.com">
+          <div class="contact-ico">✉️</div>
+          <div><b data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</b><span dir="ltr">amr.osama.mehdy@gmail.com</span></div>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/amr-osama-mahdey-029868418" target="_blank" rel="noopener">
+          <div class="contact-ico">💼</div>
+          <div><b data-en="LinkedIn" data-ar="LinkedIn">LinkedIn</b><span dir="ltr">linkedin.com/in/amr-osama-mahdey-029868418</span></div>
+        </a>
+        <a class="contact-card" href="https://github.com/amrmahdey3-dotcom/it-support-portfolio" target="_blank" rel="noopener">
+          <div class="contact-ico">💻</div>
+          <div><b data-en="GitHub" data-ar="GitHub">GitHub</b><span dir="ltr">github.com/amrmahdey3-dotcom/it-support-portfolio</span></div>
+        </a>
+        <a class="contact-card" href="https://wa.me/201099163280" target="_blank" rel="noopener">
+          <div class="contact-ico">💬</div>
+          <div><b data-en="WhatsApp" data-ar="واتساب">WhatsApp</b><span dir="ltr">wa.me/201099163280</span></div>
+        </a>
+        <a class="contact-card" href="https://amrmahdey3-dotcom.github.io/apps/" target="_blank" rel="noopener">
+          <div class="contact-ico">🌐</div>
+          <div><b data-en="Apps Site" data-ar="موقع التطبيقات">Apps Site</b><span dir="ltr">amrmahdey3-dotcom.github.io/apps/</span></div>
+        </a>
+        <a class="contact-card" href="https://mehdymind.gumroad.com" target="_blank" rel="noopener">
+          <div class="contact-ico">🛒</div>
+          <div><b data-en="Gumroad Store" data-ar="متجر Gumroad">Gumroad Store</b><span dir="ltr">mehdymind.gumroad.com</span></div>
+        </a>
+        <a class="contact-card" href="https://muse.ai/s/amr-mahdey-portfolio-xqxz6xor60hgrxq/KCSvY-xELXgqlXu4Vs9enkOywJjLrQD7CehrQBjGRR4" target="_blank" rel="noopener">
+          <div class="contact-ico">🖼️</div>
+          <div><b data-en="Portfolio" data-ar="البورتفوليو">Portfolio</b><span dir="ltr">muse.ai/s/amr-mahdey-portfolio</span></div>
+        </a>
+      </div>
+      <div class="card" style="margin-top:12px;background:var(--surface-2)">
+        <b data-en="Need personal help?" data-ar="تحتاج مساعدة شخصية؟">Need personal help?</b>
+        <div class="ar" style="color:var(--muted);font-size:.9rem;margin:6px 0 10px" data-en="Book a one-to-one consultation with Amr for network help or CV review." data-ar="احجز استشارة فردية مع عمرو للمساعدة في الشبكات أو مراجعة السيرة الذاتية.">Book a one-to-one consultation with Amr for network help or CV review.</div>
+        <button class="btn" type="button" onclick="showPanel('consult')" data-en="📅 Book a consultation" data-ar="📅 احجز استشارة">📅 Book a consultation</button>
+      </div>
+      <p class="ar" style="margin-top:14px;color:var(--muted);font-size:.85rem">NetTools — تطبيق تعليمي مجاني لدعم طلاب الشبكات وفنيي الدعم الفني.</p>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 5: PDF Workbooks ============ -->
+  <section id="panel-workbooks" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('workbooks')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span data-en="Subnetting Workbook — Practice Problems" data-ar="كتيب تدريب Subnetting — مسائل تدريبية">Subnetting Workbook — Practice Problems</span><span data-en="Free sample: 10 problems" data-ar="عينة مجانية: 10 مسائل">Free sample: 10 problems</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="40 practice problems with verified answers. The first 10 are free — solve them, then reveal the answer key. The full workbook is coming soon on Gumroad." data-ar="40 مسألة تدريبية بإجابات موثقة. أول 10 مسائل مجانية — حلّها ثم أظهر مفتاح الإجابات. الكتيب الكامل قادم قريبًا على Gumroad.">40 practice problems with verified answers. The first 10 are free — solve them, then reveal the answer key. The full workbook is coming soon on Gumroad.</div>
+      <div id="wbPrint" style="margin-top:12px">
+        <div id="wbList"></div>
+        <div id="wbAnswers" style="display:none;margin-top:12px"></div>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn secondary" type="button" onclick="wbToggleAnswers()" data-en="Show answer key" data-ar="إظهار مفتاح الإجابات">Show answer key</button>
+        <button class="btn secondary" type="button" onclick="wbNewSet()" data-en="New problem set" data-ar="مجموعة مسائل جديدة">New problem set</button>
+        <button class="btn" type="button" onclick="wbPrint()" data-en="🖨️ Print / Save as PDF" data-ar="🖨️ طباعة / حفظ PDF">🖨️ Print / Save as PDF</button>
+      </div>
+      <div class="wb-locked">
+        <b data-en="Full workbook — coming soon on Gumroad" data-ar="الكتيب الكامل — قادم قريبًا على Gumroad">Full workbook — coming soon on Gumroad</b>
+        <div data-en="Problems 11–40 of the full workbook will be available soon on Gumroad. The sample above (problems 1–10) is free." data-ar="المسائل 11–40 من الكتيب الكامل ستكون متاحة قريبًا على Gumroad. العينة أعلاه (المسائل 1–10) مجانية.">Problems 11–40 of the full workbook will be available soon on Gumroad. The sample above (problems 1–10) is free.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 5: CCNA Quick Reference ============ -->
+  <section id="panel-ccnaref" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('ccnaref')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span data-en="CCNA Quick Reference — 200-301" data-ar="مرجع CCNA السريع — 200-301">CCNA Quick Reference — 200-301</span><span data-en="Print it" data-ar="اطبعه">Print it</span></div>
+      <div id="refPrint">
+        <h3 data-en="Private IP ranges (RFC 1918)" data-ar="النطاقات الخاصة (RFC 1918)">Private IP ranges (RFC 1918)</h3>
+        <table class="wb-table"><thead><tr><th data-en="Range" data-ar="النطاق">Range</th><th data-en="Prefix" data-ar="البادئة">Prefix</th><th data-en="Addresses" data-ar="العناوين">Addresses</th></tr></thead><tbody>
+        <tr><td>10.0.0.0 – 10.255.255.255</td><td>/8</td><td>16,777,216</td></tr>
+        <tr><td>172.16.0.0 – 172.31.255.255</td><td>/12</td><td>1,048,576</td></tr>
+        <tr><td>192.168.0.0 – 192.168.255.255</td><td>/16</td><td>65,536</td></tr>
+        <tr><td>169.254.0.0 – 169.254.255.255 (APIPA)</td><td>/16</td><td>65,536</td></tr>
+        </tbody></table>
+        <h3 data-en="Subnet masks /24 – /30" data-ar="أقنعة الشبكة /24 – /30">Subnet masks /24 – /30</h3>
+        <div id="refMaskTable"></div>
+        <h3 data-en="Common ports" data-ar="المنافذ الشائعة">Common ports</h3>
+        <div id="refPortTable"></div>
+        <h3 data-en="OSI model — 7 layers" data-ar="نموذج OSI — 7 طبقات">OSI model — 7 layers</h3>
+        <table class="wb-table"><thead><tr><th>#</th><th data-en="Layer" data-ar="الطبقة">Layer</th><th data-en="Examples" data-ar="أمثلة">Examples</th></tr></thead><tbody>
+        <tr><td>7</td><td>Application</td><td>HTTP, DNS, FTP, SMTP</td></tr>
+        <tr><td>6</td><td>Presentation</td><td>SSL/TLS, JPEG, encryption</td></tr>
+        <tr><td>5</td><td>Session</td><td>NetBIOS, sessions</td></tr>
+        <tr><td>4</td><td>Transport</td><td>TCP, UDP</td></tr>
+        <tr><td>3</td><td>Network</td><td>IP, ICMP, routers</td></tr>
+        <tr><td>2</td><td>Data Link</td><td>Ethernet, switches, MAC</td></tr>
+        <tr><td>1</td><td>Physical</td><td>Cables, hubs, signals</td></tr>
+        </tbody></table>
+      </div>
+      <div class="no-print" style="margin-top:12px"><button class="btn" type="button" onclick="window.print()" data-en="🖨️ Print / Save as PDF" data-ar="🖨️ طباعة / حفظ PDF">🖨️ Print / Save as PDF</button></div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 5: Branded Network Report ============ -->
+  <section id="panel-report" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('report')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span data-en="Branded Network Report" data-ar="تقرير شبكة بعلامتك">Branded Network Report</span><span>Amr Mahdey</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Generate a clean, printable report of your designed network, headed with your name — ready to hand to a client or manager. First generate the plan in the Network Designer tab." data-ar="أنشئ تقريرًا نظيفًا قابلًا للطباعة لشبكتك المصممة، برأس يحمل اسمك — جاهز لتسليمه لعميل أو مدير. أنشئ الخطة أولًا من تبويب مصمم الشبكات.">Generate a clean, printable report of your designed network, headed with your name — ready to hand to a client or manager. First generate the plan in the Network Designer tab.</div>
+      <div id="reportPrint" style="margin-top:12px">
+        <div class="report-head"><h2>Prepared by Amr Mahdey — NetTools</h2><p id="repDate"></p></div>
+        <div id="repBody"><p style="color:var(--muted)" data-en="No report yet — generate a network plan first." data-ar="لا يوجد تقرير بعد — أنشئ خطة شبكة أولًا.">No report yet — generate a network plan first.</p></div>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" type="button" onclick="repGenerate()" data-en="Generate branded report" data-ar="إنشاء التقرير بعلامتك">Generate branded report</button>
+        <button class="btn secondary" type="button" onclick="repPrint()" data-en="🖨️ Print / Save as PDF" data-ar="🖨️ طباعة / حفظ PDF">🖨️ Print / Save as PDF</button>
+      </div>
+      <div class="feedback" id="repMsg"></div>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 5: Consultation Booking ============ -->
+  <section id="panel-consult" class="panel">
+    <div class="card">
+      <div class="quiz-meta"><span data-en="Book a Consultation with Amr" data-ar="احجز استشارة مع عمرو">Book a Consultation with Amr</span><span data-en="شبكات • CV" data-ar="شبكات • CV">شبكات • CV</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Need help with a network problem, a design, or a review of your CV for IT support and network jobs? Reach Amr directly by email or phone." data-ar="تحتاج مساعدة في مشكلة شبكة أو تصميم أو مراجعة سيرتك الذاتية لوظائف الدعم الفني والشبكات؟ تواصل مع عمرو مباشرة بالبريد أو الهاتف.">Need help with a network problem, a design, or a review of your CV for IT support and network jobs? Reach Amr directly by email or phone.</div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:amr.osama.mehdy@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%B4%D8%A8%D9%83%D8%A7%D8%AA">
+          <div class="contact-ico">✉️</div>
+          <div><b data-en="Email Amr" data-ar="راسل عمرو">Email Amr</b><span dir="ltr">amr.osama.mehdy@gmail.com</span></div>
+        </a>
+        <a class="contact-card" href="tel:+201099163280">
+          <div class="contact-ico">📞</div>
+          <div><b data-en="Call Amr" data-ar="اتصل بعمرو">Call Amr</b><span dir="ltr">01099163280</span></div>
+        </a>
+      </div>
+      <p class="ar" style="margin-top:14px;color:var(--muted);font-size:.85rem" data-en="Online booking opens soon — for now, email or call directly." data-ar="الحجز أونلاين يفتح قريبًا — حاليًا راسل أو اتصل مباشرة.">Online booking opens soon — for now, email or call directly.</p>
+    </div>
+  </section>
+
+  <!-- ============ BATCH 5: PWA Install + Offline ============ -->
+  <section id="panel-pwa" class="panel">
+    <div class="card">
+      <div class="quiz-meta"><span data-en="Install the App — Works Offline" data-ar="تثبيت التطبيق — يعمل أوفلاين">Install the App — Works Offline</span><span>PWA</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Install NetTools on your phone's home screen and keep using it with no internet — your calculators, question banks and saved progress stay on the device." data-ar="ثبّت NetTools على شاشة هاتفك الرئيسية واستخدمه من غير إنترنت — حاسباتك وبنوك أسئلتك وتقدمك المحفوظ تبقى على جهازك.">Install NetTools on your phone's home screen and keep using it with no internet — your calculators, question banks and saved progress stay on the device.</div>
+      <div class="pwa-row">
+        <button class="btn" id="pwaInstallBtn" type="button" onclick="pwaInstall()" data-en="📲 Install app" data-ar="📲 تثبيت التطبيق">📲 Install app</button>
+        <span id="pwaStatus" style="color:var(--muted);font-size:.9rem"></span>
+      </div>
+      <div class="ar" style="margin-top:12px;font-size:.9rem;line-height:1.7" data-en="If no install prompt appears: open the browser menu on your phone and choose “Add to Home screen”. Offline mode works once the app has been opened online at least once." data-ar="إذا لم تظهر نافذة التثبيت: افتح قائمة متصفح هاتفك واختر «إضافة إلى الشاشة الرئيسية». وضع أوفلاين يعمل بعد فتح التطبيق أونلاين مرة واحدة على الأقل.">If no install prompt appears: open the browser menu on your phone and choose “Add to Home screen”. Offline mode works once the app has been opened online at least once.</div>
+      <div style="margin-top:12px"><b data-en="Connection status: " data-ar="حالة الاتصال: ">Connection status: </b><span id="pwaOnline"></span></div>
     </div>
   </section>
 
@@ -2415,7 +2748,7 @@ if (typeof document !== 'undefined') {
   }
 
   window.showPanel = function (name) {
-    var panels = ['calc', 'quiz', 'practice', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat', 'sim', 'design', 'bank', 'interview', 'daily', 'lessons', 'lab', 'cli', 'mock', 'salary', 'scanner', 'tickets', 'diag', 'bandwidth', 'cables'];
+    var panels = ['calc', 'quiz', 'practice', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat', 'sim', 'design', 'bank', 'interview', 'daily', 'lessons', 'lab', 'cli', 'mock', 'salary', 'scanner', 'tickets', 'diag', 'bandwidth', 'cables', 'syllabus', 'cvbuilder', 'roadmap', 'champ', 'contact', 'workbooks', 'ccnaref', 'report', 'consult', 'pwa'];
     panels.forEach(function (n) {
       var p = document.getElementById('panel-' + n);
       if (p) p.classList.toggle('active', n === name);
@@ -3270,6 +3603,15 @@ var LESSON_LINKS = {
   diag:     {title:'Diagnosis — مخططات التشخيص', url:''},
   bandwidth:{title:'Bandwidth Calculator — حاسبة الباندويث', url:''},
   cables:   {title:'Cables & Ports — دليل الكابلات والبورتات', url:''},
+  syllabus: {title:'CCNA Tracker — متتبع منهج CCNA', url:''},
+  cvbuilder:{title:'CV Builder — باني السيرة الذاتية', url:''},
+  roadmap:  {title:'Cert Roadmap — خريطة الشهادات والرواتب', url:''},
+  champ:    {title:'Monthly Championship — بطولة Subnetting الشهرية', url:''},
+  workbooks:{title:'PDF Workbooks — كتيبات PDF', url:''},
+  ccnaref: {title:'CCNA Reference — مرجع CCNA السريع', url:''},
+  report:  {title:'Branded Report — تقرير بعلامتك', url:''},
+  consult: {title:'Book Consultation — احجز استشارة', url:''},
+  pwa:     {title:'Install App — تثبيت التطبيق', url:''},
   lessons:  {title:'Video Lessons — دروس الفيديو', url:''}
 };
 function showLesson(key) {
@@ -4310,9 +4652,643 @@ function initBatch3() {
 /* Batch 3 init runs here (after all Batch 3 data is defined) */
 if (typeof document !== 'undefined') { initBatch3(); }
 
+/* ================= Batch 4: Syllabus / CV Builder / Roadmap / Championship / Contact ================= */
+
+/* ---------- CCNA 200-301 syllabus tracker ----------
+   Domains and weights follow Cisco's official CCNA 200-301 exam topics:
+   Network Fundamentals 20%, Network Access 20%, IP Connectivity 25%,
+   IP Services 10%, Security Fundamentals 15%, Automation & Programmability 10%. */
+var SYL_KEY = 'nettools-syllabus-v1';
+var SYLLABUS = [
+  { id: 'd1', name: 'أساسيات الشبكات — Network Fundamentals', weight: 20, topics: [
+    { id: '1-1', t: 'نموذج OSI ونموذج TCP/IP — وظيفة كل طبقة', tool: 'ref' },
+    { id: '1-2', t: 'عنونة IPv4 والتقسيم إلى Subnets', tool: 'calc' },
+    { id: '1-3', t: 'عنونة IPv6 وأنواعها (Global / Link-Local / Unique Local)', tool: 'ipv6' },
+    { id: '1-4', t: 'أساسيات الشبكات اللاسلكية — SSID والنطاقات والقنوات', tool: 'ref' },
+    { id: '1-5', t: 'أساسيات التبديل — جدول MAC وتمرير الإطارات', tool: 'lab' },
+    { id: '1-6', t: 'أنواع الكابلات والموصلات — نحاس وفايبر', tool: 'cables' },
+    { id: '1-7', t: 'الافتراضية ومفاهيم الحوسبة السحابية', tool: 'ref' }
+  ]},
+  { id: 'd2', name: 'الوصول للشبكة — Network Access', weight: 20, topics: [
+    { id: '2-1', t: 'VLANs — إنشاء وتعيين والتحقق', tool: 'lab' },
+    { id: '2-2', t: 'Trunking وبروتوكول 802.1Q', tool: 'cli' },
+    { id: '2-3', t: 'EtherChannel و LACP', tool: 'cli' },
+    { id: '2-4', t: 'Spanning Tree (STP) و RSTP', tool: 'lab' },
+    { id: '2-5', t: 'Port Security', tool: 'cli' },
+    { id: '2-6', t: 'CDP و LLDP', tool: 'cli' },
+    { id: '2-7', t: 'بنية الشبكات اللاسلكية — WLC وأوضاع AP و CAPWAP', tool: 'ref' }
+  ]},
+  { id: 'd3', name: 'الاتصال عبر IP — IP Connectivity', weight: 25, topics: [
+    { id: '3-1', t: 'مكونات جدول التوجيه Routing Table', tool: 'lab' },
+    { id: '3-2', t: 'التوجيه الثابت Static Routing — IPv4 و IPv6', tool: 'cli' },
+    { id: '3-3', t: 'OSPFv2 في منطقة واحدة — الجيران و DR/BDR', tool: 'cli' },
+    { id: '3-4', t: 'Administrative Distance والـ Metric', tool: 'ref' },
+    { id: '3-5', t: 'التكرار عند البوابة الأولى — FHRP / HSRP', tool: 'ref' }
+  ]},
+  { id: 'd4', name: 'خدمات IP — IP Services', weight: 10, topics: [
+    { id: '4-1', t: 'NAT — Static و Dynamic و PAT', tool: 'lab' },
+    { id: '4-2', t: 'NTP — مزامنة الوقت', tool: 'ref' },
+    { id: '4-3', t: 'DHCP و DHCP Relay', tool: 'lab' },
+    { id: '4-4', t: 'DNS', tool: 'ref' },
+    { id: '4-5', t: 'SNMP و Syslog', tool: 'ref' },
+    { id: '4-6', t: 'أساسيات QoS — التصنيف والطوابير', tool: 'ref' }
+  ]},
+  { id: 'd5', name: 'أساسيات الأمان — Security Fundamentals', weight: 15, topics: [
+    { id: '5-1', t: 'قوائم التحكم ACLs — Standard و Extended', tool: 'cli' },
+    { id: '5-2', t: 'AAA — المصادقة والتفويض والمحاسبة', tool: 'ref' },
+    { id: '5-3', t: 'أمن الشبكات اللاسلكية — WPA2 و WPA3', tool: 'ref' },
+    { id: '5-4', t: 'أساسيات VPN', tool: 'ref' },
+    { id: '5-5', t: 'تحصين الأجهزة — SSH بدل Telnet وكلمات المرور', tool: 'cli' }
+  ]},
+  { id: 'd6', name: 'الأتمتة والبرمجة — Automation & Programmability', weight: 10, topics: [
+    { id: '6-1', t: 'REST APIs و JSON', tool: 'ref' },
+    { id: '6-2', t: 'أدوات إدارة الإعدادات — Ansible و Puppet و Chef', tool: 'ref' },
+    { id: '6-3', t: 'SDN والشبكات المعتمدة على المتحكم', tool: 'ref' },
+    { id: '6-4', t: 'Cisco DNA Center', tool: 'ref' }
+  ]}
+];
+function sylTotal() { var n = 0; SYLLABUS.forEach(function (d) { n += d.topics.length; }); return n; }
+function loadSyllabus() { try { return JSON.parse(localStorage.getItem(SYL_KEY) || '{}'); } catch (e) { return {}; } }
+function saveSyllabus(s) { try { localStorage.setItem(SYL_KEY, JSON.stringify(s)); } catch (e) {} }
+function sylRender() {
+  var el = document.getElementById('sylList'); if (!el) return;
+  var done = loadSyllabus();
+  var total = sylTotal(), checked = 0, h = '';
+  SYLLABUS.forEach(function (d) {
+    var dc = 0;
+    d.topics.forEach(function (tp) { if (done[tp.id]) dc++; });
+    checked += dc;
+    var pct = d.topics.length ? Math.round(dc / d.topics.length * 100) : 0;
+    h += '<div class="syl-domain"><h4>' + escapeHtml(d.name) + ' <span style="color:var(--muted);font-size:.8rem">(' + d.weight + '% من الامتحان)</span></h4>';
+    h += '<div class="progress" style="margin-bottom:8px"><div style="width:' + pct + '%"></div></div>';
+    h += '<div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">' + dc + ' / ' + d.topics.length + ' موضوع — ' + pct + '%</div>';
+    d.topics.forEach(function (tp) {
+      h += '<div class="syl-topic' + (done[tp.id] ? ' done' : '') + '"><input type="checkbox" id="syl-' + tp.id + '" ' + (done[tp.id] ? 'checked' : '') + ' onchange="sylToggle(\'' + tp.id + '\')"><label for="syl-' + tp.id + '">' + escapeHtml(tp.t) + '</label>';
+      if (tp.tool) h += '<button class="lesson-btn syl-tool" type="button" onclick="showPanel(\'' + tp.tool + '\')">🔧 الأداة</button>';
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  el.innerHTML = h;
+  var opct = total ? Math.round(checked / total * 100) : 0;
+  var p = document.getElementById('sylOverallPct'); if (p) p.textContent = opct + '%';
+  var c = document.getElementById('sylOverallCount'); if (c) c.textContent = checked + ' / ' + total;
+  var b = document.getElementById('sylOverallBar'); if (b) b.style.width = opct + '%';
+}
+function sylToggle(id) {
+  var s = loadSyllabus();
+  if (s[id]) delete s[id]; else s[id] = true;
+  saveSyllabus(s);
+  sylRender();
+}
+function sylReset() {
+  if (window.confirm && !confirm('هل تريد مسح كل تقدم المتتبع؟')) return;
+  saveSyllabus({});
+  sylRender();
+}
+
+/* ---------- CV builder (ATS-friendly, single column) ---------- */
+function cvVal(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function cvData() {
+  var exps = [];
+  [1, 2, 3].forEach(function (n) {
+    var t = cvVal('cvExp' + n + 'Title');
+    if (t) exps.push({ title: t, co: cvVal('cvExp' + n + 'Co'), dates: cvVal('cvExp' + n + 'Dates'), desc: cvVal('cvExp' + n + 'Desc') });
+  });
+  return {
+    name: cvVal('cvName'), title: cvVal('cvTitle'), phone: cvVal('cvPhone'), email: cvVal('cvEmail'),
+    linkedin: cvVal('cvLinkedin'), city: cvVal('cvCity'), summary: cvVal('cvSummary'),
+    skills: cvVal('cvSkills').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+    exps: exps,
+    eduDegree: cvVal('cvEduDegree'), eduSchool: cvVal('cvEduSchool'), eduYear: cvVal('cvEduYear'),
+    certs: cvVal('cvCerts').split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+  };
+}
+function cvPlainText(d) {
+  var L = [];
+  L.push(d.name || '');
+  L.push(d.title || '');
+  var contact = [d.phone, d.email, d.linkedin, d.city].filter(Boolean).join(' | ');
+  if (contact) L.push(contact);
+  L.push('');
+  if (d.summary) { L.push('SUMMARY'); L.push(d.summary); L.push(''); }
+  if (d.skills.length) { L.push('SKILLS'); L.push(d.skills.join(', ')); L.push(''); }
+  if (d.exps.length) {
+    L.push('EXPERIENCE');
+    d.exps.forEach(function (e) {
+      L.push(e.title + (e.co ? ' — ' + e.co : '') + (e.dates ? ' (' + e.dates + ')' : ''));
+      if (e.desc) L.push(e.desc);
+      L.push('');
+    });
+  }
+  if (d.eduDegree || d.eduSchool) { L.push('EDUCATION'); L.push([d.eduDegree, d.eduSchool, d.eduYear].filter(Boolean).join(' — ')); L.push(''); }
+  if (d.certs.length) { L.push('CERTIFICATIONS'); L.push(d.certs.join(', ')); }
+  return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function cvRender() {
+  var d = cvData();
+  var area = document.getElementById('cvPrintArea'); if (!area) return;
+  if (!d.name && !d.title) { area.innerHTML = '<p class="ar" style="color:var(--muted)">املأ الاسم والمسمى الوظيفي على الأقل لعرض المعاينة.</p>'; return; }
+  var h = '<div class="cv-doc">';
+  h += '<h2>' + escapeHtml(d.name || '—') + '</h2>';
+  if (d.title) h += '<p style="margin:2px 0"><b>' + escapeHtml(d.title) + '</b></p>';
+  var contact = [d.phone, d.email, d.linkedin, d.city].filter(Boolean).join(' • ');
+  if (contact) h += '<p class="cv-contact">' + escapeHtml(contact) + '</p>';
+  if (d.summary) { h += '<h3>نبذة مختصرة</h3><p>' + escapeHtml(d.summary) + '</p>'; }
+  if (d.skills.length) { h += '<h3>المهارات</h3><p>' + escapeHtml(d.skills.join(' • ')) + '</p>'; }
+  if (d.exps.length) {
+    h += '<h3>الخبرة العملية</h3>';
+    d.exps.forEach(function (e) {
+      h += '<p><b>' + escapeHtml(e.title) + '</b>' + (e.co ? ' — ' + escapeHtml(e.co) : '') + (e.dates ? ' <span style="color:#555">(' + escapeHtml(e.dates) + ')</span>' : '') + '</p>';
+      if (e.desc) h += '<p>' + escapeHtml(e.desc) + '</p>';
+    });
+  }
+  if (d.eduDegree || d.eduSchool) { h += '<h3>التعليم</h3><p>' + escapeHtml([d.eduDegree, d.eduSchool, d.eduYear].filter(Boolean).join(' — ')) + '</p>'; }
+  if (d.certs.length) { h += '<h3>الشهادات</h3><p>' + escapeHtml(d.certs.join(' • ')) + '</p>'; }
+  h += '</div>';
+  area.innerHTML = h;
+  var m = document.getElementById('cvMsg'); if (m) m.textContent = 'تم إنشاء المعاينة. يمكنك الطباعة أو حفظها PDF أو نسخ النص.';
+}
+function cvCopyText() {
+  var txt = cvPlainText(cvData());
+  var m = document.getElementById('cvMsg');
+  function done(ok) { if (m) m.textContent = ok ? 'تم نسخ نص السيرة الذاتية.' : 'تعذر النسخ التلقائي — انسخ النص من المعاينة.'; }
+  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); }
+  else { try { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(true); } catch (e) { done(false); } }
+}
+function cvPrint() { cvRender(); window.print(); }
+
+/* ---------- Certificates & salary roadmap ----------
+   Exam costs are approximate list prices (USD) and salaries are approximate
+   monthly ranges — all labelled تقريبي in the UI. */
+var ROADMAP = [
+  { id: 'aplus', name: 'CompTIA A+', tag: 'البداية — الدعم الفني', study: '2–3 أشهر', exam: 'اختباران (220-1101 و 220-1102) — حوالي $253 لكل اختبار (الإجمالي حوالي $500)', jobs: 'فني دعم فني / Help Desk / IT Support', eg: 'EGP 8,000–15,000', gulf: 'SAR 2,500–4,500', desc: 'أفضل بداية لمن يريد دخول مجال الدعم الفني: العتاد، أنظمة التشغيل، الشبكات الأساسية، والتعامل مع المستخدمين. لا تتطلب خبرة سابقة.' },
+  { id: 'netplus', name: 'CompTIA Network+', tag: 'أساسيات الشبكات', study: '2–3 أشهر', exam: 'اختبار واحد (N10-009) — حوالي $358', jobs: 'فني شبكات / NOC Technician', eg: 'EGP 10,000–18,000', gulf: 'SAR 4,000–7,000', desc: 'تغطي أساسيات الشبكات بعمق: البروتوكولات، التوجيه والتبديل، الشبكات اللاسلكية، وأمن الشبكات. خطوة تمهيدية ممتازة قبل CCNA.' },
+  { id: 'ccna', name: 'CCNA 200-301', tag: 'الشهادة الأهم لمهندس الشبكات', study: '3–6 أشهر', exam: 'اختبار واحد (200-301) — $300', jobs: 'مهندس شبكات / مسؤول شبكات / Network Administrator', eg: 'EGP 15,000–30,000', gulf: 'SAR 5,000–10,000', desc: 'الشهادة الأكثر طلبًا لوظائف الشبكات: Subnetting و VLANs والتوجيه و OSPF والأمان والأتمتة. هذا التطبيق كله مبني لتدريبك عليها.' },
+  { id: 'ccnp', name: 'CCNP Enterprise', tag: 'المستوى الاحترافي', study: '6–12 شهرًا', exam: 'اختبار Core ‏$400 + اختبار Concentration ‏$300', jobs: 'مهندس شبكات أول / Senior Network Engineer', eg: 'EGP 30,000–60,000', gulf: 'SAR 10,000–20,000', desc: 'للمحترفين: تصميم وتنفيذ شبكات المؤسسات الكبيرة، التوجيه المتقدم، وخدمات البنية التحتية. تتطلب خبرة عملية ويفضل الحصول على CCNA أولًا.' }
+];
+function roadRender() {
+  var el = document.getElementById('roadCards'); if (!el) return;
+  var h = '';
+  ROADMAP.forEach(function (c, i) {
+    h += '<div class="road-card" id="road-' + c.id + '" onclick="roadShow(\'' + c.id + '\')"><div class="rn">' + escapeHtml(c.name) + '</div><div class="rt">' + escapeHtml(c.tag) + '</div><div class="rt" style="margin-top:6px">⏱ ' + escapeHtml(c.study) + '</div></div>';
+    if (i < ROADMAP.length - 1) h += '<div class="road-arrow">⬇</div>';
+  });
+  el.innerHTML = h;
+  roadShow('ccna');
+}
+function roadShow(id) {
+  var c = null;
+  ROADMAP.forEach(function (x) { if (x.id === id) c = x; });
+  if (!c) return;
+  ROADMAP.forEach(function (x) { var el = document.getElementById('road-' + x.id); if (el) el.classList.toggle('on', x.id === id); });
+  var d = document.getElementById('roadDetail'); if (!d) return;
+  d.innerHTML = '<div class="card" style="margin:0"><h3>' + escapeHtml(c.name) + ' — ' + escapeHtml(c.tag) + '</h3>'
+    + '<p class="ar">' + escapeHtml(c.desc) + '</p>'
+    + '<div class="results" style="margin-top:10px"><table style="width:100%">'
+    + '<tr><td><b>مدة المذاكرة</b></td><td>' + escapeHtml(c.study) + '</td></tr>'
+    + '<tr><td><b>تكلفة الامتحان (تقريبي)</b></td><td>' + escapeHtml(c.exam) + '</td></tr>'
+    + '<tr><td><b>الوظائف بعدها</b></td><td>' + escapeHtml(c.jobs) + '</td></tr>'
+    + '<tr><td><b>الراتب في مصر (تقريبي)</b></td><td>' + escapeHtml(c.eg) + ' / شهريًا</td></tr>'
+    + '<tr><td><b>الراتب في الخليج (تقريبي)</b></td><td>' + escapeHtml(c.gulf) + ' / شهريًا</td></tr>'
+    + '</table></div><p class="ar" style="font-size:.82rem;color:var(--muted);margin-top:8px">⚠ جميع الأسعار والرواتب تقديرات تقريبية تتغير حسب السوق وسنة الامتحان والخبرة.</p></div>';
+}
+
+/* ---------- Monthly subnetting championship ---------- */
+var CHAMP_KEY = 'nettools-champ-v1';
+var CHAMP_MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+function champMonthKey(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function champMonthName(d) { d = d || new Date(); return CHAMP_MONTHS_AR[d.getMonth()] + ' ' + d.getFullYear(); }
+function champSeed(d) { d = d || new Date(); return d.getFullYear() * 12 + d.getMonth(); }
+function champRng(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function champMakeQuestions(seed, count) {
+  var rnd = champRng(seed);
+  var types = ['network', 'broadcast', 'hosts', 'mask'];
+  var qs = [];
+  for (var i = 0; i < count; i++) {
+    var prefix = 24 + Math.floor(rnd() * 5);
+    var ip = '192.168.' + Math.floor(rnd() * 256) + '.' + Math.floor(rnd() * 256);
+    var info = subnetInfo(ip, prefix);
+    var type = types[Math.floor(rnd() * types.length)];
+    var q = { ip: ip, prefix: prefix, type: type, ask: '', answer: '' };
+    if (type === 'network') { q.ask = 'ما عنوان الشبكة (Network Address) للعنوان ' + ip + '/' + prefix + '؟'; q.answer = info.network; }
+    else if (type === 'broadcast') { q.ask = 'ما عنوان البث (Broadcast) للعنوان ' + ip + '/' + prefix + '؟'; q.answer = info.broadcast; }
+    else if (type === 'hosts') { q.ask = 'كم عدد الأجهزة القابلة للاستخدام (Usable Hosts) في الشبكة ' + ip + '/' + prefix + '؟'; q.answer = String(info.hosts).replace(/,/g, ''); }
+    else { q.ask = 'ما قناع الشبكة (Subnet Mask) للعنوان ' + ip + '/' + prefix + '؟'; q.answer = info.mask; }
+    qs.push(q);
+  }
+  return qs;
+}
+function champCheck(q, ans) {
+  if (!q || ans === undefined || ans === null) return false;
+  var a = String(ans).trim();
+  if (q.type === 'hosts') return a.replace(/,/g, '') === q.answer;
+  return a === q.answer;
+}
+function champLoadBoard() { try { return JSON.parse(localStorage.getItem(CHAMP_KEY) || '[]'); } catch (e) { return []; } }
+function champSaveBoard(b) { try { localStorage.setItem(CHAMP_KEY, JSON.stringify(b)); } catch (e) {} }
+var champState = null;
+var champTimer = null;
+function champStopTimer() { if (champTimer) { clearInterval(champTimer); champTimer = null; } }
+function champStart() {
+  var qs = champMakeQuestions(champSeed(), 10);
+  champState = { qs: qs, idx: 0, correct: 0, left: 45, answered: false };
+  var h = document.getElementById('champHome'); if (h) h.style.display = 'none';
+  var r = document.getElementById('champResult'); if (r) r.style.display = 'none';
+  var p = document.getElementById('champPlay'); if (p) p.style.display = 'block';
+  champRenderQ();
+}
+function champRenderQ() {
+  var s = champState; if (!s) return;
+  var q = s.qs[s.idx];
+  s.answered = false; s.left = 45;
+  var l = document.getElementById('champQLabel'); if (l) l.textContent = 'السؤال ' + (s.idx + 1) + ' من ' + s.qs.length;
+  var qq = document.getElementById('champQ'); if (qq) qq.textContent = q.ask;
+  var a = document.getElementById('champAns'); if (a) { a.value = ''; a.disabled = false; a.focus(); }
+  var f = document.getElementById('champFeed'); if (f) f.textContent = '';
+  var n = document.getElementById('champNextBtn'); if (n) n.style.display = 'none';
+  var bar = document.getElementById('champBar'); if (bar) bar.style.width = Math.round(s.idx / s.qs.length * 100) + '%';
+  champStopTimer();
+  var t0 = document.getElementById('champTimer'); if (t0) t0.textContent = '⏱ 45';
+  champTimer = setInterval(function () {
+    s.left--;
+    var t = document.getElementById('champTimer'); if (t) t.textContent = '⏱ ' + s.left;
+    if (s.left <= 0) { champStopTimer(); champAnswer(true); }
+  }, 1000);
+}
+function champAnswer(timeout) {
+  var s = champState; if (!s || s.answered) return;
+  s.answered = true; champStopTimer();
+  var q = s.qs[s.idx];
+  var ans = timeout ? '' : (document.getElementById('champAns') || { value: '' }).value;
+  var ok = champCheck(q, ans);
+  if (ok) s.correct++;
+  var a = document.getElementById('champAns'); if (a) a.disabled = true;
+  var f = document.getElementById('champFeed');
+  if (f) f.innerHTML = ok ? '<b style="color:var(--good)">✅ إجابة صحيحة!</b>' : '<b style="color:var(--bad)">❌ إجابة غير صحيحة.</b> الإجابة الصحيحة: <b dir="ltr">' + escapeHtml(q.answer) + '</b>' + (timeout ? ' (انتهى الوقت)' : '');
+  var n = document.getElementById('champNextBtn'); if (n) { n.style.display = 'inline-block'; n.textContent = s.idx + 1 >= s.qs.length ? 'عرض النتيجة 🏁' : 'التالي ←'; }
+}
+function champNext() {
+  var s = champState; if (!s) return;
+  if (s.idx + 1 >= s.qs.length) { champFinish(); return; }
+  s.idx++;
+  champRenderQ();
+}
+function champFinish() {
+  var s = champState; if (!s) return;
+  champStopTimer();
+  var p = document.getElementById('champPlay'); if (p) p.style.display = 'none';
+  var r = document.getElementById('champResult'); if (!r) return;
+  r.style.display = 'block';
+  var pct = Math.round(s.correct / s.qs.length * 100);
+  r.innerHTML = '<div class="card" style="margin:0">'
+    + '<h3>🏁 نتيجتك في بطولة ' + escapeHtml(champMonthName()) + '</h3>'
+    + '<div class="stat-grid"><div class="stat"><div class="num">' + s.correct + ' / ' + s.qs.length + '</div><div class="lbl">إجابات صحيحة</div></div>'
+    + '<div class="stat"><div class="num">' + pct + '%</div><div class="lbl">النسبة</div></div></div>'
+    + '<p class="ar" style="margin-top:12px">' + (pct >= 80 ? '🎉 ممتاز! مستوى خبير Subnetting.' : pct >= 50 ? '👍 جيد جدًا! راجع الأخطاء وحاول مرة أخرى.' : '💪 بداية جيدة — تدرّب أكثر في حاسبة Subnetting ثم أعد المحاولة.') + '</p>'
+    + '<div class="row"><div><label>اسمك للوحة المتصدرين والشهادة</label><input id="champName" type="text" placeholder="اكتب اسمك هنا"></div></div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" onclick="champSaveScore()">💾 حفظ نتيجتي</button>'
+    + '<button class="btn" type="button" onclick="champCert()">🎓 إصدار شهادتي</button></div>'
+    + '<div id="champCertArea" style="margin-top:14px"></div>'
+    + '<div id="champMsg" class="ar" style="margin-top:8px;color:var(--muted);font-size:.85rem"></div></div>';
+  champRenderBoard();
+}
+function champSaveScore() {
+  var s = champState; if (!s) return;
+  var nameEl = document.getElementById('champName');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { var m = document.getElementById('champMsg'); if (m) m.textContent = 'اكتب اسمك أولًا لحفظ النتيجة.'; return; }
+  var b = champLoadBoard();
+  b.push({ name: name, score: s.correct, total: s.qs.length, month: champMonthKey(), date: new Date().toISOString().slice(0, 10) });
+  champSaveBoard(b);
+  var m2 = document.getElementById('champMsg'); if (m2) m2.textContent = 'تم حفظ نتيجتك في لوحة المتصدرين 🏆';
+  champRenderBoard();
+}
+function champRenderBoard() {
+  var el = document.getElementById('champBoard'); if (!el) return;
+  var month = champMonthKey();
+  var all = champLoadBoard();
+  var b = all.filter(function (x) { return x.month === month; });
+  b.sort(function (a, b) { return b.score - a.score; });
+  var best = 0;
+  all.forEach(function (x) { if (x.score > best) best = x.score; });
+  var be = document.getElementById('champBest'); if (be) be.textContent = best ? best + ' / 10' : '—';
+  var ce = document.getElementById('champCount'); if (ce) ce.textContent = String(b.length);
+  var ml = document.getElementById('champMonthLabel'); if (ml) ml.textContent = 'بطولة ' + champMonthName();
+  var old = all.filter(function (x) { return x.month !== month; }).length;
+  var h = '<h3 style="margin-top:4px">🏆 لوحة المتصدرين — ' + escapeHtml(champMonthName()) + '</h3>';
+  if (!b.length) h += '<p class="ar" style="color:var(--muted)">لا توجد نتائج بعد هذا الشهر — كن أول المتصدرين!</p>';
+  else {
+    h += '<table class="results" style="width:100%"><tr><th style="text-align:right">#</th><th style="text-align:right">الاسم</th><th style="text-align:right">النتيجة</th><th style="text-align:right">التاريخ</th></tr>';
+    b.slice(0, 10).forEach(function (x, i) {
+      h += '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(x.name) + '</td><td><b>' + x.score + ' / ' + x.total + '</b></td><td>' + escapeHtml(x.date) + '</td></tr>';
+    });
+    h += '</table>';
+  }
+  if (old) h += '<p class="ar" style="font-size:.82rem;color:var(--muted);margin-top:6px">الأرشيف: ' + old + ' نتيجة من شهور سابقة.</p>';
+  el.innerHTML = h;
+}
+function champCert() {
+  var s = champState; if (!s) return;
+  var nameEl = document.getElementById('champName');
+  var name = nameEl ? nameEl.value.trim() : '';
+  var area = document.getElementById('champCertArea'); if (!area) return;
+  if (!name) { var m = document.getElementById('champMsg'); if (m) m.textContent = 'اكتب اسمك أولًا لإصدار الشهادة.'; return; }
+  var pct = Math.round(s.correct / s.qs.length * 100);
+  var h = '<div class="cv-doc" style="text-align:center;border:3px solid #c9a227">'
+    + '<h2 style="color:#1f4e8c">🏆 شهادة إنجاز</h2>'
+    + '<p style="margin-top:10px">تشهد منصة <b>NetTools — شبكات مع عمرو</b> بأن</p>'
+    + '<p style="font-size:1.3rem"><b>' + escapeHtml(name) + '</b></p>'
+    + '<p>أكمل بطولة Subnetting الشهرية — ' + escapeHtml(champMonthName()) + ' بنتيجة</p>'
+    + '<p style="font-size:1.2rem"><b>' + s.correct + ' / ' + s.qs.length + ' (' + pct + '%)</b></p>'
+    + '<p style="color:#555;font-size:.85rem">' + new Date().toISOString().slice(0, 10) + '</p></div>'
+    + '<canvas id="champCanvas" width="900" height="600" style="display:none"></canvas>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+    + '<a id="champDownload" class="btn" style="text-decoration:none;display:none" download="nettools-certificate.png">⬇️ تحميل الشهادة كصورة (PNG)</a>'
+    + '<button class="btn" type="button" onclick="champCopyShare()">📣 نسخ رسالة المشاركة</button></div>'
+    + '<div id="champCertMsg" class="ar" style="margin-top:8px;color:var(--muted);font-size:.85rem"></div>';
+  area.innerHTML = h;
+  // draw PNG version when a real 2d context exists (browser; jsdom has none)
+  try {
+    var cv = document.getElementById('champCanvas');
+    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+    if (ctx) {
+      var g = ctx.createLinearGradient(0, 0, 900, 0);
+      g.addColorStop(0, '#122a47'); g.addColorStop(1, '#2470b8');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 900, 600);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 110);
+      ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 8; ctx.strokeRect(14, 14, 872, 572);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 44px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Certificate of Achievement', 450, 72);
+      ctx.fillStyle = '#1f4e8c'; ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('NetTools — شبكات مع عمرو', 450, 180);
+      ctx.fillStyle = '#222222'; ctx.font = '26px sans-serif';
+      ctx.fillText('This certifies that', 450, 240);
+      ctx.font = 'bold 44px sans-serif'; ctx.fillText(name, 450, 310);
+      ctx.font = '26px sans-serif';
+      ctx.fillText('completed the Monthly Subnetting Championship — ' + champMonthName(), 450, 370);
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('Score: ' + s.correct + ' / ' + s.qs.length + ' (' + pct + '%)', 450, 430);
+      ctx.font = '22px sans-serif'; ctx.fillStyle = '#555555';
+      ctx.fillText(new Date().toISOString().slice(0, 10), 450, 500);
+      var link = document.getElementById('champDownload');
+      if (link) { link.href = cv.toDataURL('image/png'); link.style.display = 'inline-block'; }
+    } else {
+      var cm = document.getElementById('champCertMsg');
+      if (cm) cm.textContent = 'ملاحظة: تحميل الشهادة كصورة يعمل في المتصفح — يمكنك أيضًا أخذ لقطة شاشة للشهادة أعلاه.';
+    }
+  } catch (e) {
+    var cm2 = document.getElementById('champCertMsg');
+    if (cm2) cm2.textContent = 'ملاحظة: تحميل الشهادة كصورة يعمل في المتصفح.';
+  }
+}
+function champCopyShare() {
+  var s = champState; if (!s) return;
+  var nameEl = document.getElementById('champName');
+  var name = nameEl ? nameEl.value.trim() : 'أنا';
+  var txt = '🏆 ' + name + ' حصل على ' + s.correct + ' / ' + s.qs.length + ' في بطولة Subnetting الشهرية (' + champMonthName() + ') — NetTools | شبكات مع عمرو';
+  var m = document.getElementById('champCertMsg');
+  function done(ok) { if (m) m.textContent = ok ? 'تم نسخ رسالة المشاركة.' : 'تعذر النسخ التلقائي.'; }
+  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); }
+  else { try { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(true); } catch (e) { done(false); } }
+}
+
+/* ================= Batch 4 init ================= */
+function initBatch4() {
+  sylRender();
+  roadRender();
+  champRenderBoard();
+}
+
+/* Batch 4 init runs here (after all Batch 4 data is defined) */
+if (typeof document !== 'undefined') { initBatch4(); }
+
+
+
+/* ================= Batch 5: Language toggle ================= */
+var LANG_KEY = 'nettools-lang-v1';
+var currentLang = 'en';
+function applyLang(lang) {
+  currentLang = (lang === 'ar') ? 'ar' : 'en';
+  try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+  if (typeof document !== 'undefined') {
+    var els = document.querySelectorAll('[data-en]');
+    for (var i = 0; i < els.length; i++) {
+      var v = els[i].getAttribute(currentLang === 'ar' ? 'data-ar' : 'data-en');
+      if (v !== null) els[i].textContent = v;
+    }
+    var b = document.getElementById('langBtn');
+    if (b) b.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+    document.documentElement.setAttribute('lang', currentLang);
+  }
+  try { if (typeof wbRender === 'function') wbRender(); } catch (e) {}
+  try { if (typeof refRender === 'function') refRender(); } catch (e) {}
+}
+function toggleLang() { applyLang(currentLang === 'ar' ? 'en' : 'ar'); }
+
+/* ================= Batch 5: PDF workbooks ================= */
+var WB_SEED = 20260228;
+var wbSeed = WB_SEED;
+var wbProblems = [];
+var wbAnswersShown = false;
+var WB_TYPES = ['network', 'broadcast', 'first', 'last', 'hosts', 'mask'];
+function wbRng(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function wbMakeProblems(seed, count) {
+  var rnd = wbRng(seed);
+  var out = [];
+  for (var i = 0; i < count; i++) {
+    var fam = Math.floor(rnd() * 3), ip;
+    if (fam === 0) ip = '10.' + Math.floor(rnd() * 256) + '.' + Math.floor(rnd() * 256) + '.' + (1 + Math.floor(rnd() * 254));
+    else if (fam === 1) ip = '172.' + (16 + Math.floor(rnd() * 16)) + '.' + Math.floor(rnd() * 256) + '.' + (1 + Math.floor(rnd() * 254));
+    else ip = '192.168.' + Math.floor(rnd() * 256) + '.' + (1 + Math.floor(rnd() * 254));
+    var prefix = 22 + Math.floor(rnd() * 7);
+    var info = subnetInfo(ip, prefix);
+    var type = WB_TYPES[i % WB_TYPES.length];
+    var ask = '', answer = '';
+    if (type === 'network') { ask = 'ما عنوان الشبكة (Network Address) للعنوان '; answer = info.network; }
+    else if (type === 'broadcast') { ask = 'ما عنوان البث (Broadcast Address) للعنوان '; answer = info.broadcast; }
+    else if (type === 'first') { ask = 'ما أول عنوان صالح (First Usable Host) للعنوان '; answer = info.first; }
+    else if (type === 'last') { ask = 'ما آخر عنوان صالح (Last Usable Host) للعنوان '; answer = info.last; }
+    else if (type === 'hosts') { ask = 'كم عدد الأجهزة القابلة للاستخدام (Usable Hosts) في الشبكة '; answer = String(info.hosts).replace(/,/g, ''); }
+    else { ask = 'ما قناع الشبكة (Subnet Mask) للعنوان '; answer = info.mask; }
+    out.push({ n: i + 1, ip: ip, prefix: prefix, type: type, ask: ask + ip + '/' + prefix + '؟', answer: answer });
+  }
+  return out;
+}
+function wbRender() {
+  if (typeof document === 'undefined') return;
+  var wrap = document.getElementById('wbList');
+  if (!wrap) return;
+  wbProblems = wbMakeProblems(wbSeed, 40);
+  var free = wbProblems.slice(0, 10);
+  var th1 = currentLang === 'ar' ? 'المسألة' : 'Problem';
+  var th2 = currentLang === 'ar' ? 'الإجابة' : 'Answer';
+  var html = '<table class="wb-table"><thead><tr><th>#</th><th>' + th1 + '</th><th>' + th2 + '</th></tr></thead><tbody>';
+  free.forEach(function (q) {
+    html += '<tr><td>' + q.n + '</td><td>' + q.ask + '</td><td class="wb-ans" style="display:' + (wbAnswersShown ? 'table-cell' : 'none') + '">' + q.answer + '</td></tr>';
+  });
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+  var ans = document.getElementById('wbAnswers');
+  if (ans) {
+    var ah = '<h3>' + (currentLang === 'ar' ? 'مفتاح الإجابات — العينة المجانية' : 'Answer key — free sample') + '</h3><table class="wb-table"><thead><tr><th>#</th><th>' + th1 + '</th><th>' + th2 + '</th></tr></thead><tbody>';
+    free.forEach(function (q) { ah += '<tr><td>' + q.n + '</td><td>' + q.ask + '</td><td>' + q.answer + '</td></tr>'; });
+    ah += '</tbody></table>';
+    ans.innerHTML = ah;
+    ans.style.display = wbAnswersShown ? 'block' : 'none';
+  }
+}
+function wbToggleAnswers() { wbAnswersShown = !wbAnswersShown; wbRender(); }
+function wbNewSet() { wbSeed += 1; wbAnswersShown = false; wbRender(); }
+function wbPrint() {
+  wbAnswersShown = true;
+  wbRender();
+  if (typeof window !== 'undefined' && window.print) window.print();
+}
+
+/* ================= Batch 5: CCNA quick reference ================= */
+function refRender() {
+  if (typeof document === 'undefined') return;
+  var mt = document.getElementById('refMaskTable');
+  if (mt) {
+    var html = '<table class="wb-table"><thead><tr><th>Prefix</th><th>Mask</th><th>Wildcard</th><th>Usable hosts</th></tr></thead><tbody>';
+    for (var p = 24; p <= 30; p++) {
+      var info = subnetInfo('192.168.1.0', p);
+      html += '<tr><td>/' + p + '</td><td>' + info.mask + '</td><td>' + info.wildcard + '</td><td>' + info.hosts + '</td></tr>';
+    }
+    html += '</tbody></table>';
+    mt.innerHTML = html;
+  }
+  var pt = document.getElementById('refPortTable');
+  if (pt && typeof PORT_INFO !== 'undefined') {
+    var keys = Object.keys(PORT_INFO).map(Number).sort(function (a, b) { return a - b; });
+    var ph = '<table class="wb-table"><thead><tr><th>Port</th><th>Service</th><th>' + (currentLang === 'ar' ? 'الاستخدام' : 'Use') + '</th></tr></thead><tbody>';
+    keys.forEach(function (k) { ph += '<tr><td>' + k + '</td><td>' + PORT_INFO[k].service + '</td><td>' + PORT_INFO[k].desc + '</td></tr>'; });
+    ph += '</tbody></table>';
+    pt.innerHTML = ph;
+  }
+}
+
+/* ================= Batch 5: Branded network report ================= */
+function repBuildHtml(plan, dateStr) {
+  var rows = '';
+  plan.rows.forEach(function (r) {
+    rows += '<tr><td>' + r.dept + '</td><td>VLAN ' + r.vlan + '</td><td>' + r.network + '</td><td>' + r.mask + '</td><td>' + r.gateway + '</td><td>' + r.dns + '</td><td>' + r.usable + '</td></tr>';
+  });
+  return '<p><b>Base network:</b> ' + plan.base + ' &nbsp;•&nbsp; <b>Hosts needed:</b> ' + plan.needed + ' &nbsp;•&nbsp; <b>Addresses used:</b> ' + plan.used + ' / ' + plan.total + ' &nbsp;•&nbsp; <b>Free:</b> ' + plan.free + '</p>'
+    + '<table class="wb-table"><thead><tr><th>Department</th><th>VLAN</th><th>Network</th><th>Mask</th><th>Gateway</th><th>DNS</th><th>Usable</th></tr></thead><tbody>' + rows + '</tbody></table>'
+    + '<p style="color:var(--muted);font-size:.85rem;margin-top:10px">Gateway is the first usable address of each subnet. Primary DNS 8.8.8.8, secondary 1.1.1.1. Report generated on ' + dateStr + '.</p>';
+}
+function repGenerate() {
+  if (typeof document === 'undefined') return;
+  var msg = document.getElementById('repMsg');
+  var plan = designPlan(document.getElementById('desBase').value, desReadRows());
+  if (plan.error) {
+    if (msg) msg.textContent = 'Generate a network plan in the Network Designer tab first.';
+    return;
+  }
+  var dateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('repDate').textContent = dateStr;
+  document.getElementById('repBody').innerHTML = repBuildHtml(plan, dateStr);
+  if (msg) msg.textContent = '';
+}
+function repGo() { if (typeof document !== 'undefined') { showPanel('report'); repGenerate(); } }
+function repPrint() { if (typeof window !== 'undefined' && window.print) window.print(); }
+
+/* ================= Batch 5: PWA install + offline ================= */
+var PWA_ICON_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'><rect width='512' height='512' rx='96' fill='#122a47'/><text x='256' y='330' font-size='210' font-family='Arial,sans-serif' font-weight='bold' fill='#ffffff' text-anchor='middle'>NT</text></svg>";
+function pwaManifest() {
+  var icon = 'data:image/svg+xml,' + encodeURIComponent(PWA_ICON_SVG);
+  return {
+    name: 'NetTools — شبكات مع عمرو',
+    short_name: 'NetTools',
+    description: 'Subnet calculators, IPv6, VLSM and CCNA practice',
+    start_url: './nettools.html',
+    scope: './',
+    display: 'standalone',
+    background_color: '#122a47',
+    theme_color: '#122a47',
+    icons: [
+      { src: icon, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+      { src: icon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
+    ]
+  };
+}
+var pwaDeferred = null;
+function pwaNetStatus() {
+  if (typeof document === 'undefined') return;
+  var online = (typeof navigator !== 'undefined') ? navigator.onLine !== false : true;
+  var badge = document.getElementById('offlineBadge');
+  if (badge) badge.classList.toggle('show', !online);
+  var st = document.getElementById('pwaOnline');
+  if (st) st.textContent = online ? (currentLang === 'ar' ? 'متصل بالإنترنت' : 'Online') : (currentLang === 'ar' ? 'أوفلاين — التطبيق يعمل من النسخة المحفوظة' : 'Offline — running from the saved copy');
+}
+function pwaSetup() {
+  if (typeof document === 'undefined') return;
+  try {
+    var link = document.getElementById('pwaManifestLink');
+    if (link && typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+      var blob = new Blob([JSON.stringify(pwaManifest())], { type: 'application/manifest+json' });
+      link.href = URL.createObjectURL(blob);
+    }
+  } catch (e) {}
+  try {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      pwaDeferred = e;
+      var s = document.getElementById('pwaStatus');
+      if (s) s.textContent = currentLang === 'ar' ? 'التثبيت متاح — اضغط زر التثبيت.' : 'Install is available — tap the install button.';
+    });
+    window.addEventListener('online', pwaNetStatus);
+    window.addEventListener('offline', pwaNetStatus);
+  } catch (e) {}
+  try {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('nettools-sw.js').catch(function () {});
+    }
+  } catch (e) {}
+  pwaNetStatus();
+}
+function pwaInstall() {
+  if (typeof document === 'undefined') return;
+  var s = document.getElementById('pwaStatus');
+  if (pwaDeferred) {
+    pwaDeferred.prompt();
+    pwaDeferred = null;
+    if (s) s.textContent = currentLang === 'ar' ? 'تم عرض نافذة التثبيت.' : 'Install prompt shown.';
+  } else if (s) {
+    s.textContent = currentLang === 'ar' ? 'من متصفح هاتفك: القائمة ← "إضافة إلى الشاشة الرئيسية" لتثبيت التطبيق.' : 'From your phone browser menu choose "Add to Home screen" to install the app.';
+  }
+}
+
+/* ================= Batch 5 init ================= */
+function initBatch5() {
+  var savedLang = 'en';
+  try { savedLang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
+  applyLang(savedLang);
+  wbRender();
+  refRender();
+  pwaSetup();
+}
+if (typeof document !== 'undefined') { initBatch5(); }
+
 /* node test export */
 if (typeof module !== 'undefined') {
-  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate, scanHash: scanHash, parseScanNetwork: parseScanNetwork, scanDevices: scanDevices, PORT_INFO: PORT_INFO, SCAN_VENDORS: SCAN_VENDORS, loadTickets: loadTickets, ticketStats: ticketStats, DIAG_TREES: DIAG_TREES, diagNext: diagNext, BW_RATES: BW_RATES, bwEstimate: bwEstimate, CABLE_TABLE: CABLE_TABLE, FIBER_TABLE: FIBER_TABLE, CONN_TABLE: CONN_TABLE, cableFor: cableFor };
+  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate, scanHash: scanHash, parseScanNetwork: parseScanNetwork, scanDevices: scanDevices, PORT_INFO: PORT_INFO, SCAN_VENDORS: SCAN_VENDORS, loadTickets: loadTickets, ticketStats: ticketStats, DIAG_TREES: DIAG_TREES, diagNext: diagNext, BW_RATES: BW_RATES, bwEstimate: bwEstimate, CABLE_TABLE: CABLE_TABLE, FIBER_TABLE: FIBER_TABLE, CONN_TABLE: CONN_TABLE, cableFor: cableFor, SYLLABUS: SYLLABUS, sylTotal: sylTotal, loadSyllabus: loadSyllabus, saveSyllabus: saveSyllabus, cvPlainText: cvPlainText, ROADMAP: ROADMAP, champMakeQuestions: champMakeQuestions, champCheck: champCheck, champMonthKey: champMonthKey, champMonthName: champMonthName, champSeed: champSeed, champLoadBoard: champLoadBoard, champSaveBoard: champSaveBoard, champRng: champRng, wbMakeProblems: wbMakeProblems, pwaManifest: pwaManifest, repBuildHtml: repBuildHtml };
 }
 </script>
 </body>
