@@ -209,6 +209,16 @@
   .rate-row button{padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:.82rem;font-weight:700;cursor:pointer}
   .rate-row button.on{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;border-color:transparent}
 
+  .scan-bar{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:14px}
+  .scan-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .15s}
+  .port-tag{display:inline-block;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:999px;padding:3px 9px;font-size:.78rem;font-family:var(--mono);margin:2px 2px 2px 0;white-space:nowrap}
+  .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:700;margin-inline-start:4px;background:var(--surface-2);border:1px solid var(--line-strong)}
+  .badge-good{background:var(--good-bg);color:var(--good);border-color:transparent}
+  .badge-warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+  .badge-bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+  .tick-row{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+  .tick-row input{margin-top:0}
+
 </style>
 </head>
 <body>
@@ -241,6 +251,11 @@
     <button id="tabCli" onclick="showPanel('cli')">CLI Trainer</button>
     <button id="tabMock" onclick="showPanel('mock')">Mock Interview</button>
     <button id="tabSalary" onclick="showPanel('salary')">Salary Calculator</button>
+    <button id="tabScanner" onclick="showPanel('scanner')">LAN Scanner</button>
+    <button id="tabTickets" onclick="showPanel('tickets')">Helpdesk Log</button>
+    <button id="tabDiag" onclick="showPanel('diag')">Diagnosis</button>
+    <button id="tabBandwidth" onclick="showPanel('bandwidth')">Bandwidth Calc</button>
+    <button id="tabCables" onclick="showPanel('cables')">Cables &amp; Ports</button>
   </nav>
 </header>
 
@@ -882,6 +897,186 @@ Ready — add devices, connect them, then test with ping.</div>
     </div>
   </section>
 
+
+  <section id="panel-scanner" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('scanner')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>LAN Scanner — ماسح الشبكة</span><span>محاكاة تعليمية ⚠</span></div>
+      <div class="ar lab-hint">اكتب عنوان شبكة (مثال: 192.168.1.0/24) وسيعرض الماسح الأجهزة الموجودة عليها: العنوان، الـ MAC، الشركة المصنعة، المنافذ المفتوحة ومعنى كل منفذ. هذه <b>محاكاة للتعلم</b> بنتائج ثابتة لنفس الشبكة — وليست فحصًا حقيقيًا لشبكتك.</div>
+      <div class="row">
+        <div>
+          <label>عنوان الشبكة — Network (مثال 192.168.1.0/24)</label>
+          <input id="scanNet" type="text" value="192.168.1.0/24" dir="ltr" style="text-align:left">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="scanRun()">🔍 افحص الشبكة</button>
+      <div id="scanBar" class="scan-bar" style="display:none"><div id="scanFill" class="scan-fill"></div></div>
+      <div id="scanStatus" class="lab-hint" style="margin-top:10px"></div>
+      <div id="scanResult"></div>
+      <div class="ar" style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-top:14px">
+        <b>كيف تفحص شبكة حقيقية؟</b> على جهازك استخدم <span dir="ltr">nmap -sn 192.168.1.0/24</span> لاكتشاف الأجهزة المتصلة، أو تطبيقًا مثل Advanced IP Scanner أو Fing على الهاتف. المنفذ المفتوح يعني أن الجهاز يستمع على خدمة ما — وكلما قلّت المنافذ المفتوحة كان الجهاز أكثر أمانًا. لا تفحص أبدًا شبكة لا تملكها أو لا تعمل عليها.
+      </div>
+    </div>
+  </section>
+  <section id="panel-tickets" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('tickets')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Helpdesk — سجل أعطال IT</span><span id="tickStats">0 مفتوح</span></div>
+      <div class="ar lab-hint">سجّل الأعطال التي تقابلها في الشغل، تابع حالتها، واكتب الحل — حتى تبني خبرة موثقة. البيانات تُحفظ في متصفحك فقط.</div>
+      <div class="row">
+        <div>
+          <label>عنوان العطل — Title</label>
+          <input id="tickTitle" type="text" placeholder="مثال: الطابعة في الدور الثاني لا تطبع">
+        </div>
+        <div>
+          <label>التصنيف — Category</label>
+          <select id="tickCat">
+            <option value="network">🌐 شبكة</option>
+            <option value="printer">🖨️ طابعة</option>
+            <option value="software">💻 برامج</option>
+            <option value="hardware">🔧 عتاد</option>
+            <option value="account">👤 حسابات</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>الأولوية — Priority</label>
+          <select id="tickPri">
+            <option value="low">منخفضة</option>
+            <option value="medium" selected>متوسطة</option>
+            <option value="high">عالية</option>
+            <option value="urgent">عاجلة</option>
+          </select>
+        </div>
+        <div>
+          <label>ملاحظات — Notes</label>
+          <input id="tickNotes" type="text" placeholder="تفاصيل العطل (اختياري)">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="tickAdd()">➕ إضافة عطل</button>
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label>تصفية بالحالة — Status</label>
+          <select id="tickFilterStatus" onchange="tickRender()">
+            <option value="all">الكل</option>
+            <option value="open">مفتوح</option>
+            <option value="progress">قيد المعالجة</option>
+            <option value="resolved">تم الحل</option>
+          </select>
+        </div>
+        <div>
+          <label>تصفية بالتصنيف — Category</label>
+          <select id="tickFilterCat" onchange="tickRender()">
+            <option value="all">الكل</option>
+            <option value="network">شبكة</option>
+            <option value="printer">طابعة</option>
+            <option value="software">برامج</option>
+            <option value="hardware">عتاد</option>
+            <option value="account">حسابات</option>
+          </select>
+        </div>
+      </div>
+      <label>بحث — Search</label>
+      <input id="tickSearch" type="text" placeholder="ابحث في العناوين والملاحظات..." oninput="tickRender()">
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn secondary" type="button" onclick="tickExportCsv()" style="margin-top:0">⬇️ تصدير CSV</button>
+        <button class="btn secondary" type="button" onclick="tickClearResolved()" style="margin-top:0">🧹 مسح المحلولة</button>
+      </div>
+      <div id="tickList" style="margin-top:14px"></div>
+    </div>
+  </section>
+  <section id="panel-diag" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('diag')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Diagnosis — مخططات التشخيص</span><span>خطوة بخطوة 🧭</span></div>
+      <div class="ar lab-hint">اختر المشكلة، وأجب عن الأسئلة خطوة بخطوة حتى تصل إلى السبب المحتمل والحل. هذه نفس طريقة التشخيص التي يستخدمها فني الدعم في الشغل: ابدأ من الطبقة الفيزيائية وتقدّم للأعلى.</div>
+      <label>اختر المشكلة — Choose a problem</label>
+      <select id="diagTree" onchange="diagStart()">
+        <option value="nointernet">🚫 لا يوجد إنترنت نهائيًا</option>
+        <option value="slow">🐢 الشبكة بطيئة</option>
+        <option value="printer">🖨️ الطابعة لا تطبع</option>
+        <option value="website">🌐 موقع لا يفتح</option>
+        <option value="wifinointernet">📶 متصل بالواي فاي لكن لا يوجد إنترنت</option>
+      </select>
+      <div id="diagBox" style="margin-top:14px"></div>
+      <button class="btn secondary" type="button" onclick="diagStart()">↺ إعادة من البداية</button>
+    </div>
+  </section>
+  <section id="panel-bandwidth" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('bandwidth')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Bandwidth Calculator — حاسبة الباندويث</span><span>تقديرات تقريبية ⚠</span></div>
+      <div class="ar lab-hint">اكتب عدد الأجهزة والخدمات في المكتب أو الشركة، وستحصل على تقدير للباندويث المطلوبة (تحميل ورفع) مع تفصيل لكل خدمة وترشيح لسرعة الإنترنت المناسبة. الأرقام تقديرات مبنية على الاستخدام النموذجي لكل خدمة.</div>
+      <div class="row">
+        <div><label>أجهزة تصفح وبريد — Browsing PCs</label><input id="bwBrowsing" type="number" min="0" value="10"></div>
+        <div><label>مكالمات فيديو HD في نفس الوقت</label><input id="bwCalls" type="number" min="0" value="3"></div>
+      </div>
+      <div class="row">
+        <div><label>كاميرات مراقبة 1080p</label><input id="bwCam1080" type="number" min="0" value="4"></div>
+        <div><label>كاميرات مراقبة 4K</label><input id="bwCam4k" type="number" min="0" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label>بث فيديو 4K (شاشات/قاعات)</label><input id="bwStream4k" type="number" min="0" value="0"></div>
+        <div><label>بث فيديو HD</label><input id="bwStreamHd" type="number" min="0" value="2"></div>
+      </div>
+      <div class="row">
+        <div><label>هواتف VoIP</label><input id="bwVoip" type="number" min="0" value="5"></div>
+        <div><label>مستخدمو تحميل/رفع ثقيل</label><input id="bwHeavy" type="number" min="0" value="2"></div>
+      </div>
+      <div class="row">
+        <div><label>ألعاب أونلاين 🎮</label><input id="bwGaming" type="number" min="0" value="0"></div>
+        <div><label>نسخ احتياطي سحابي متزامن</label><input id="bwBackup" type="number" min="0" value="1"></div>
+      </div>
+      <button class="btn" type="button" onclick="bwCalc()">📊 احسب الباندويث المطلوبة</button>
+      <div id="bwResult"></div>
+    </div>
+  </section>
+  <section id="panel-cables" class="panel">
+    <button class="lesson-btn" type="button" onclick="showLesson('cables')">🎥 شاهد الشرح</button>
+    <div class="card">
+      <div class="quiz-meta"><span>Cables &amp; Ports — دليل الكابلات والبورتات</span><span>مرجع سريع 📚</span></div>
+      <h3>🔌 أي كابل لأي توصيلة؟</h3>
+      <div class="row">
+        <div>
+          <label>من — From</label>
+          <select id="cabFrom">
+            <option value="pc">💻 كمبيوتر / لابتوب</option>
+            <option value="switch">🔀 سويتش</option>
+            <option value="router">📡 راوتر</option>
+            <option value="modem">🌐 مودم / ONT</option>
+            <option value="ap">📶 نقطة وصول Wi-Fi</option>
+            <option value="printer">🖨️ طابعة شبكية</option>
+            <option value="camera">🎥 كاميرا مراقبة</option>
+            <option value="server">🖥️ سيرفر</option>
+          </select>
+        </div>
+        <div>
+          <label>إلى — To</label>
+          <select id="cabTo">
+            <option value="switch">🔀 سويتش</option>
+            <option value="pc">💻 كمبيوتر / لابتوب</option>
+            <option value="router">📡 راوتر</option>
+            <option value="modem">🌐 مودم / ONT</option>
+            <option value="ap">📶 نقطة وصول Wi-Fi</option>
+            <option value="printer">🖨️ طابعة شبكية</option>
+            <option value="camera">🎥 كاميرا مراقبة</option>
+            <option value="server">🖥️ سيرفر</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="cabWizard()">🔍 ما الكابل المناسب؟</button>
+      <div id="cabResult"></div>
+      <h3 style="margin-top:20px">🧵 كابلات النحاس (Twisted Pair)</h3>
+      <div id="cableTable"></div>
+      <h3 style="margin-top:20px">🔦 كابلات الفايبر (Fiber Optic)</h3>
+      <div id="fiberTable"></div>
+      <h3 style="margin-top:20px">🔌 الموصلات (Connectors)</h3>
+      <div id="connTable"></div>
+      <h3 style="margin-top:20px">🚪 أشهر أرقام البورتات (Well-known Ports)</h3>
+      <div id="portTable"></div>
+    </div>
+  </section>
 
 </main>
 
@@ -2220,7 +2415,7 @@ if (typeof document !== 'undefined') {
   }
 
   window.showPanel = function (name) {
-    var panels = ['calc', 'quiz', 'practice', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat', 'sim', 'design', 'bank', 'interview', 'daily', 'lessons', 'lab', 'cli', 'mock', 'salary'];
+    var panels = ['calc', 'quiz', 'practice', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat', 'sim', 'design', 'bank', 'interview', 'daily', 'lessons', 'lab', 'cli', 'mock', 'salary', 'scanner', 'tickets', 'diag', 'bandwidth', 'cables'];
     panels.forEach(function (n) {
       var p = document.getElementById('panel-' + n);
       if (p) p.classList.toggle('active', n === name);
@@ -3070,6 +3265,11 @@ var LESSON_LINKS = {
   cli:      {title:'CLI Trainer — مدرب أوامر سيسكو', url:''},
   mock:     {title:'Mock Interview — محاكي المقابلات', url:''},
   salary:   {title:'Salary Calculator — حاسبة الرواتب', url:''},
+  scanner:  {title:'LAN Scanner — ماسح الشبكة', url:''},
+  tickets:  {title:'Helpdesk Log — سجل أعطال IT', url:''},
+  diag:     {title:'Diagnosis — مخططات التشخيص', url:''},
+  bandwidth:{title:'Bandwidth Calculator — حاسبة الباندويث', url:''},
+  cables:   {title:'Cables & Ports — دليل الكابلات والبورتات', url:''},
   lessons:  {title:'Video Lessons — دروس الفيديو', url:''}
 };
 function showLesson(key) {
@@ -3580,9 +3780,539 @@ if (typeof document !== 'undefined') {
   applyTheme(savedTheme);
 }
 
+
+/* ================= Batch 3: LAN Scanner simulator =================
+   Simulated scan: deterministic pseudo-random results seeded by the
+   network string (same network = same devices). Educational only. */
+var PORT_INFO = {
+  20:  {service:'FTP-Data', desc:'نقل ملفات FTP (بيانات)'},
+  21:  {service:'FTP', desc:'نقل ملفات FTP (التحكم)'},
+  22:  {service:'SSH', desc:'إدارة عن بُعد آمنة (سطر أوامر)'},
+  23:  {service:'Telnet', desc:'إدارة عن بُعد غير مشفرة — تجنبها'},
+  25:  {service:'SMTP', desc:'إرسال البريد الإلكتروني'},
+  53:  {service:'DNS', desc:'ترجمة أسماء النطاقات إلى عناوين IP'},
+  67:  {service:'DHCP-Server', desc:'توزيع عناوين IP على الأجهزة'},
+  68:  {service:'DHCP-Client', desc:'طلب عنوان IP من خادم DHCP'},
+  80:  {service:'HTTP', desc:'صفحات الويب (غير مشفرة)'},
+  110: {service:'POP3', desc:'استقبال البريد الإلكتروني'},
+  123: {service:'NTP', desc:'مزامنة الوقت'},
+  143: {service:'IMAP', desc:'استقبال البريد الإلكتروني'},
+  161: {service:'SNMP', desc:'مراقبة وإدارة أجهزة الشبكة'},
+  389: {service:'LDAP', desc:'دليل المستخدمين (Active Directory)'},
+  443: {service:'HTTPS', desc:'صفحات الويب المشفرة'},
+  445: {service:'SMB', desc:'مشاركة الملفات والطابعات (ويندوز)'},
+  515: {service:'LPD', desc:'الطباعة عبر الشبكة (قديم)'},
+  554: {service:'RTSP', desc:'بث الفيديو (كاميرات المراقبة)'},
+  587: {service:'SMTP-Submission', desc:'إرسال البريد (المنفذ الحديث)'},
+  631: {service:'IPP', desc:'الطباعة عبر الإنترنت'},
+  993: {service:'IMAPS', desc:'استقبال البريد المشفر'},
+  995: {service:'POP3S', desc:'استقبال البريد المشفر'},
+  1433:{service:'MS SQL', desc:'قاعدة بيانات Microsoft SQL'},
+  3306:{service:'MySQL', desc:'قاعدة بيانات MySQL'},
+  3389:{service:'RDP', desc:'سطح المكتب البعيد (ويندوز)'},
+  5060:{service:'SIP', desc:'مكالمات VoIP'},
+  8080:{service:'HTTP-Alt', desc:'ويب بديل (إدارة أجهزة غالبًا)'},
+  8443:{service:'HTTPS-Alt', desc:'ويب مشفر بديل'},
+  9100:{service:'JetDirect/RAW', desc:'الطباعة المباشرة (RAW)'},
+  62078:{service:'Apple Sync', desc:'مزامنة أجهزة Apple عبر Wi-Fi'}
+};
+var SCAN_VENDORS = [
+  {oui:'00:1B:2A', vendor:'Cisco', types:['router','switch']},
+  {oui:'00:1A:2F', vendor:'Cisco', types:['router','switch']},
+  {oui:'00:50:56', vendor:'VMware', types:['server']},
+  {oui:'00:1C:23', vendor:'Dell', types:['pc']},
+  {oui:'00:1B:78', vendor:'Hewlett Packard', types:['pc','printer']},
+  {oui:'00:1F:5B', vendor:'Apple', types:['phone','pc']},
+  {oui:'00:12:FB', vendor:'Samsung', types:['phone']},
+  {oui:'00:1D:0F', vendor:'TP-Link', types:['router','ap','camera']},
+  {oui:'00:1B:21', vendor:'Intel', types:['pc']},
+  {oui:'00:27:22', vendor:'Ubiquiti', types:['ap','camera','router']},
+  {oui:'00:09:5B', vendor:'Netgear', types:['router','switch']},
+  {oui:'00:1B:A9', vendor:'Brother', types:['printer']},
+  {oui:'B8:27:EB', vendor:'Raspberry Pi', types:['iot']},
+  {oui:'00:1E:10', vendor:'Huawei', types:['phone','router']}
+];
+var SCAN_TYPE_META = {
+  router:  {label:'راوتر', icon:'📡', ports:[80,443,53,67]},
+  switch:  {label:'سويتش', icon:'🔀', ports:[80,443]},
+  pc:      {label:'كمبيوتر', icon:'💻', ports:[445,3389]},
+  phone:   {label:'هاتف', icon:'📱', ports:[62078]},
+  printer: {label:'طابعة', icon:'🖨️', ports:[9100,631,80,515]},
+  camera:  {label:'كاميرا مراقبة', icon:'🎥', ports:[80,554]},
+  ap:      {label:'نقطة وصول Wi-Fi', icon:'📶', ports:[80,443]},
+  server:  {label:'سيرفر', icon:'🖥️', ports:[22,80,443]},
+  iot:     {label:'جهاز ذكي / IoT', icon:'💡', ports:[80]}
+};
+function scanHash(str) {
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function scanRand(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function parseScanNetwork(input) {
+  var m = /^\s*(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\s*\/\s*(\d{1,2})\s*$/.exec(input || '');
+  if (!m) return {error:'اكتب الشبكة بصيغة مثل 192.168.1.0/24'};
+  var octets = [1,2,3,4].map(function (i) { return parseInt(m[i], 10); });
+  for (var i = 0; i < 4; i++) if (octets[i] > 255) return {error:'كل رقم في عنوان IP يجب أن يكون بين 0 و 255'};
+  var prefix = parseInt(m[5], 10);
+  if (prefix < 16 || prefix > 30) return {error:'البادئة المدعومة في المحاكاة من /16 إلى /30 (مثال /24)'};
+  var base = (octets[0] << 24 | octets[1] << 16 | octets[2] << 8 | octets[3]) >>> 0;
+  var mask = prefix === 0 ? 0 : (0xFFFFFFFF << (32 - prefix)) >>> 0;
+  var network = (base & mask) >>> 0;
+  var hostBits = 32 - prefix;
+  var totalHosts = Math.pow(2, hostBits) - 2;
+  if (totalHosts < 2) return {error:'الشبكة صغيرة جدًا — لا توجد عناوين أجهزة كافية'};
+  return {base: network, prefix: prefix, totalHosts: totalHosts, networkStr: intToIp(network) + '/' + prefix};
+}
+function scanDevices(networkInput) {
+  var parsed = parseScanNetwork(networkInput);
+  if (parsed.error) return parsed;
+  var rnd = scanRand(scanHash(parsed.networkStr));
+  var devices = [];
+  var used = {};
+  function nextHost(min, max) {
+    var h;
+    do { h = min + Math.floor(rnd() * (max - min + 1)); } while (used[h]);
+    used[h] = true; return h;
+  }
+  function makeMac(vendorEntry) {
+    var tail = [];
+    for (var i = 0; i < 3; i++) tail.push(('0' + Math.floor(rnd() * 256).toString(16).toUpperCase()).slice(-2));
+    return vendorEntry.oui + ':' + tail.join(':');
+  }
+  function makeDevice(host, type, vendorEntry, name) {
+    var meta = SCAN_TYPE_META[type];
+    var ip = intToIp((parsed.base + host) >>> 0);
+    var ports = meta.ports.slice();
+    if (type === 'phone' && vendorEntry.vendor === 'Samsung') ports = [];
+    return {ip: ip, mac: makeMac(vendorEntry), vendor: vendorEntry.vendor, hostname: name, type: type, typeLabel: meta.label, icon: meta.icon, ports: ports};
+  }
+  var gwVendors = SCAN_VENDORS.filter(function (v) { return v.types.indexOf('router') !== -1; });
+  var gw = gwVendors[Math.floor(rnd() * gwVendors.length)];
+  devices.push(makeDevice(1, 'router', gw, 'gateway'));
+  var hostMax = Math.min(parsed.totalHosts, 254);
+  var count = 7 + Math.floor(rnd() * 6);
+  count = Math.min(count, hostMax - 1); // never request more hosts than exist (small subnets like /29, /30)
+  var pool = SCAN_VENDORS.filter(function (v) { return v.types.indexOf('router') === -1; });
+  var names = {pc:['DESKTOP','LAPTOP','WORKSTATION'], phone:['IPHONE','GALAXY','MOBILE'], printer:['PRINTER','HP-LaserJet','Brother-HL'], camera:['CAM','NVR-CAM','CCTV'], ap:['AP','WIFI-AP'], server:['SERVER','NAS','VM-HOST'], iot:['RPI','SMART-TV','IOT']};
+  for (var i = 0; i < count; i++) {
+    var v = pool[Math.floor(rnd() * pool.length)];
+    var possible = v.types.filter(function (t) { return t !== 'router'; });
+    var type = possible[Math.floor(rnd() * possible.length)];
+    var host = nextHost(2, hostMax);
+    var nm = names[type][Math.floor(rnd() * names[type].length)];
+    devices.push(makeDevice(host, type, v, nm + '-' + ('0' + (i + 1)).slice(-2)));
+  }
+  devices.sort(function (a, b) { return ipToInt(a.ip) - ipToInt(b.ip); });
+  return {base: parsed.base, prefix: parsed.prefix, totalHosts: parsed.totalHosts, networkStr: parsed.networkStr, devices: devices};
+}
+function scanRender(net) {
+  var wrap = document.getElementById('scanResult');
+  if (!wrap) return;
+  var st = document.getElementById('scanStatus');
+  if (st) st.textContent = 'تم العثور على ' + net.devices.length + ' جهازًا في ' + net.networkStr + ' (من أصل ' + net.totalHosts + ' عنوانًا متاحًا). النتائج محاكاة ثابتة لنفس الشبكة.';
+  var h = '<table class="results" style="width:100%"><tr><th style="text-align:right">الجهاز</th><th style="text-align:right">IP</th><th style="text-align:right">MAC / الشركة</th><th style="text-align:right">المنافذ المفتوحة</th></tr>';
+  net.devices.forEach(function (d) {
+    var ports = d.ports.length ? d.ports.map(function (p) {
+      var info = PORT_INFO[p];
+      return '<span class="port-tag" title="' + (info ? info.desc : '') + '">' + p + ' ' + (info ? info.service : '') + '</span>';
+    }).join(' ') : '<span style="color:var(--muted)">لا توجد منافذ مفتوحة</span>';
+    h += '<tr><td>' + d.icon + ' ' + d.hostname + '<br><span style="color:var(--muted);font-size:.82rem">' + d.typeLabel + '</span></td><td style="font-family:var(--mono)">' + d.ip + '</td><td style="font-family:var(--mono);font-size:.85rem">' + d.mac + '<br><span style="color:var(--muted)">' + d.vendor + '</span></td><td>' + ports + '</td></tr>';
+  });
+  h += '</table>';
+  wrap.innerHTML = h;
+}
+function scanRun() {
+  var input = document.getElementById('scanNet').value;
+  var parsed = parseScanNetwork(input);
+  var st = document.getElementById('scanStatus');
+  var bar = document.getElementById('scanBar');
+  var fill = document.getElementById('scanFill');
+  document.getElementById('scanResult').innerHTML = '';
+  if (parsed.error) { if (st) st.textContent = parsed.error; if (bar) bar.style.display = 'none'; return; }
+  if (st) st.textContent = 'جارٍ فحص ' + parsed.networkStr + ' ...';
+  if (bar) { bar.style.display = 'block'; fill.style.width = '5%'; }
+  var pct = 5;
+  var iv = setInterval(function () {
+    pct += 15 + Math.floor(Math.random() * 10);
+    if (pct >= 100) {
+      pct = 100; clearInterval(iv);
+      if (bar) setTimeout(function () { bar.style.display = 'none'; }, 400);
+      var net = scanDevices(input);
+      if (!net.error) scanRender(net);
+    }
+    if (fill) fill.style.width = pct + '%';
+  }, 160);
+}
+
+/* ================= Batch 3: Mini Helpdesk incident log ================= */
+var TICKET_KEY = 'nettools-tickets-v1';
+var TICKET_CATS = {network:'🌐 شبكة', printer:'🖨️ طابعة', software:'💻 برامج', hardware:'🔧 عتاد', account:'👤 حسابات'};
+var TICKET_PRIS = {low:'منخفضة', medium:'متوسطة', high:'عالية', urgent:'عاجلة'};
+var TICKET_STATUSES = {open:'مفتوح', progress:'قيد المعالجة', resolved:'تم الحل'};
+function loadTickets() {
+  try { var t = JSON.parse(localStorage.getItem(TICKET_KEY) || '[]'); return Array.isArray(t) ? t : []; } catch (e) { return []; }
+}
+function saveTickets(t) { try { localStorage.setItem(TICKET_KEY, JSON.stringify(t)); } catch (e) {} }
+function ticketStats(tickets) {
+  var now = new Date();
+  var ym = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+  var open = 0, resolvedMonth = 0;
+  tickets.forEach(function (t) {
+    if (t.status !== 'resolved') open++;
+    if (t.status === 'resolved' && t.resolvedDate && t.resolvedDate.slice(0, 7) === ym) resolvedMonth++;
+  });
+  return {open: open, resolvedMonth: resolvedMonth, total: tickets.length};
+}
+function tickAdd() {
+  var title = document.getElementById('tickTitle').value.trim();
+  if (!title) { document.getElementById('tickTitle').focus(); return; }
+  var t = loadTickets();
+  t.unshift({id: Date.now(), title: title, cat: document.getElementById('tickCat').value, pri: document.getElementById('tickPri').value, status: 'open', date: new Date().toISOString().slice(0, 10), notes: document.getElementById('tickNotes').value.trim(), solution: ''});
+  saveTickets(t);
+  document.getElementById('tickTitle').value = '';
+  document.getElementById('tickNotes').value = '';
+  tickRender();
+}
+function tickSetStatus(id, status) {
+  var t = loadTickets();
+  var it = t.find(function (x) { return x.id === id; });
+  if (!it) return;
+  it.status = status;
+  if (status === 'resolved' && !it.resolvedDate) it.resolvedDate = new Date().toISOString().slice(0, 10);
+  if (status !== 'resolved') it.resolvedDate = '';
+  saveTickets(t); tickRender();
+}
+function tickDelete(id) {
+  saveTickets(loadTickets().filter(function (x) { return x.id !== id; }));
+  tickRender();
+}
+function tickSaveSolution(id) {
+  var el = document.getElementById('tickSol-' + id);
+  if (!el) return;
+  var t = loadTickets();
+  var it = t.find(function (x) { return x.id === id; });
+  if (it) { it.solution = el.value.trim(); saveTickets(t); tickRender(); }
+}
+function tickFiltered() {
+  var t = loadTickets();
+  var fs = document.getElementById('tickFilterStatus').value;
+  var fc = document.getElementById('tickFilterCat').value;
+  var q = (document.getElementById('tickSearch').value || '').trim().toLowerCase();
+  return t.filter(function (x) {
+    if (fs !== 'all' && x.status !== fs) return false;
+    if (fc !== 'all' && x.cat !== fc) return false;
+    if (q && (x.title + ' ' + (x.notes || '') + ' ' + (x.solution || '')).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+}
+function tickRender() {
+  var list = document.getElementById('tickList');
+  var statsEl = document.getElementById('tickStats');
+  var all = loadTickets();
+  var st = ticketStats(all);
+  if (statsEl) statsEl.textContent = st.open + ' مفتوح • ' + st.resolvedMonth + ' محلول هذا الشهر';
+  if (!list) return;
+  var t = tickFiltered();
+  if (!t.length) { list.innerHTML = '<div class="lab-hint">لا توجد أعطال مطابقة. أضف أول عطل من النموذج أعلاه.</div>'; return; }
+  var h = '';
+  t.forEach(function (x) {
+    var badge = x.status === 'resolved' ? 'badge-good' : (x.status === 'progress' ? 'badge-warn' : 'badge-bad');
+    h += '<div class="tick-row"><div style="flex:1"><b>' + escapeHtml(x.title) + '</b> <span class="badge ' + badge + '">' + TICKET_STATUSES[x.status] + '</span> <span class="badge">' + TICKET_CATS[x.cat] + '</span> <span class="badge">أولوية: ' + TICKET_PRIS[x.pri] + '</span><div class="ar" style="font-size:.82rem;color:var(--muted);margin-top:4px">' + x.date + (x.notes ? ' — ' + escapeHtml(x.notes) : '') + '</div>';
+    if (x.solution) h += '<div class="ar" style="font-size:.85rem;margin-top:4px">✅ الحل: ' + escapeHtml(x.solution) + '</div>';
+    h += '<div style="margin-top:6px"><input id="tickSol-' + x.id + '" type="text" placeholder="اكتب الحل هنا..." value="' + escapeAttr(x.solution || '') + '" style="padding:7px 10px;font-size:.9rem"></div>';
+    h += '</div><div style="display:flex;flex-direction:column;gap:6px;min-width:110px">';
+    if (x.status !== 'progress') h += '<button class="btn secondary" style="margin-top:0;padding:7px 10px;font-size:.85rem" type="button" onclick="tickSetStatus(' + x.id + ',\'progress\')">قيد المعالجة</button>';
+    if (x.status !== 'resolved') h += '<button class="btn secondary" style="margin-top:0;padding:7px 10px;font-size:.85rem" type="button" onclick="tickSetStatus(' + x.id + ',\'resolved\')">✓ تم الحل</button>';
+    if (x.status === 'resolved') h += '<button class="btn secondary" style="margin-top:0;padding:7px 10px;font-size:.85rem" type="button" onclick="tickSetStatus(' + x.id + ',\'open\')">↺ إعادة فتح</button>';
+    h += '<button class="btn secondary" style="margin-top:0;padding:7px 10px;font-size:.85rem" type="button" onclick="tickSaveSolution(' + x.id + ')">💾 حفظ الحل</button>';
+    h += '<button class="btn secondary" style="margin-top:0;padding:7px 10px;font-size:.85rem" type="button" onclick="tickDelete(' + x.id + ')">🗑️ حذف</button>';
+    h += '</div></div>';
+  });
+  list.innerHTML = h;
+}
+function tickExportCsv() {
+  var t = loadTickets();
+  if (!t.length) { alert('لا توجد أعطال لتصديرها.'); return; }
+  var rows = [['id','title','category','priority','status','date','notes','solution','resolvedDate']];
+  t.forEach(function (x) {
+    rows.push([x.id, x.title, TICKET_CATS[x.cat] || x.cat, TICKET_PRIS[x.pri] || x.pri, TICKET_STATUSES[x.status] || x.status, x.date, x.notes || '', x.solution || '', x.resolvedDate || '']);
+  });
+  var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+  var blob = new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nettools-tickets.csv';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+}
+function tickClearResolved() {
+  saveTickets(loadTickets().filter(function (x) { return x.status !== 'resolved'; }));
+  tickRender();
+}
+function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
+
+/* ================= Batch 3: Interactive diagnosis flowcharts ================= */
+var DIAG_TREES = {
+  nointernet: {title:'🚫 لا يوجد إنترنت نهائيًا', nodes:{
+    n1:{q:'هل جهازك متصل بالشبكة (Wi-Fi أو كابل إيثرنت)؟', options:[{label:'نعم، متصل', next:'n2'},{label:'لا، غير متصل', next:'r1'}]},
+    n2:{q:'هل الأجهزة الأخرى في نفس المكان لديها إنترنت؟', options:[{label:'نعم، عندها إنترنت', next:'n3'},{label:'لا، كلها بدون إنترنت', next:'n4'}]},
+    n3:{q:'جرّب فتح موقع آخر وأعد تشغيل جهازك — هل عاد الإنترنت؟', options:[{label:'نعم، اشتغل', next:'r2'},{label:'لا، ما زال متوقفًا', next:'r3'}]},
+    n4:{q:'هل لمبة الإنترنت / DSL في الراوتر مضيئة وثابتة؟', options:[{label:'نعم، مضيئة', next:'n5'},{label:'لا، مطفأة أو تومض', next:'r4'}]},
+    n5:{q:'أعد تشغيل الراوتر وانتظر دقيقتين — هل عاد الإنترنت؟', options:[{label:'نعم، عاد', next:'r5'},{label:'لا، ما زال متوقفًا', next:'r6'}]},
+    r1:{cause:'الجهاز غير متصل بالشبكة', fix:'تأكد أن الواي فاي مفعّل والشبكة الصحيحة مختارة، أو أن كابل الإيثرنت موصول جيدًا في الجهاز والراوتر/السويتش. جرّب منفذًا آخر أو كابلًا آخر.'},
+    r2:{cause:'مشكلة مؤقتة في الجهاز أو المتصفح', fix:'أعد تشغيل الجهاز وامسح ذاكرة المتصفح المؤقتة (Cache). إذا تكررت المشكلة، حدّث تعريف كارت الشبكة.'},
+    r3:{cause:'إعدادات DNS أو الشبكة في جهازك', fix:'نفّذ الأمر ipconfig /flushdns ثم جرّب DNS عام مثل 8.8.8.8 و 1.1.1.1. تأكد أن الجهاز يحصل على IP تلقائيًا (DHCP) وليس عنوانًا ثابتًا خاطئًا.'},
+    r4:{cause:'خط الإنترنت نفسه متوقف', fix:'تأكد من كابل الهاتف/الفايبر الواصل للراوتر. إذا استمرت المشكلة اتصل بشركة الاتصالات — قد يكون عطلًا في الخط أو انقطاع خدمة في منطقتك.'},
+    r5:{cause:'الراوتر كان معلّقًا (Hang)', fix:'إعادة تشغيل الراوتر حلّت المشكلة. إذا تكرر التعليق، حدّث Firmware الراوتر أو استبدله إذا كان قديمًا.'},
+    r6:{cause:'مشكلة في إعدادات الراوتر أو الخط', fix:'راجع إعدادات الراوتر (اسم المستخدم وكلمة المرور الخاصة بالخط إن وجدت)، ثم اتصل بالدعم الفني لشركة الاتصالات وأخبرهم أن لمبة الإنترنت مضيئة لكن لا توجد خدمة.'}
+  }},
+  slow: {title:'🐢 الشبكة بطيئة', nodes:{
+    n1:{q:'البطء في جهاز واحد أم في كل الأجهزة؟', options:[{label:'جهاز واحد فقط', next:'n2'},{label:'كل الأجهزة', next:'n3'}]},
+    n2:{q:'هل يعمل الجهاز تحديثات أو تحميلات أو نسخًا احتياطيًا في الخلفية؟', options:[{label:'نعم', next:'r1'},{label:'لا', next:'n3'}]},
+    n3:{q:'قِس السرعة بكابل إيثرنت مباشر — هل السرعة طبيعية بالكابل؟', options:[{label:'نعم، طبيعية بالكابل', next:'n4'},{label:'لا، بطيئة حتى بالكابل', next:'n5'}]},
+    n4:{q:'هل أنت بعيد عن الراوتر أو تفصلك عنه جدران؟', options:[{label:'نعم', next:'r2'},{label:'لا، قريب منه', next:'n5'}]},
+    n5:{q:'هل السرعة بطيئة في أوقات معينة فقط (المساء مثلًا)؟', options:[{label:'نعم، في أوقات الذروة', next:'r3'},{label:'لا، بطيئة دائمًا', next:'r4'}]},
+    r1:{cause:'استهلاك خلفية في الجهاز', fix:'أوقف التحديثات والتحميلات والنسخ الاحتياطي السحابي مؤقتًا، وتحقق من مدير المهام (Task Manager) لمعرفة التطبيق الذي يستهلك الشبكة.'},
+    r2:{cause:'إشارة Wi-Fi ضعيفة أو قناة مزدحمة', fix:'قرّب الجهاز من الراوتر، أو غيّر قناة الواي فاي إلى قناة أقل ازدحامًا (1 أو 6 أو 11 على 2.4GHz)، أو استخدم نطاق 5GHz إن كان متاحًا.'},
+    r3:{cause:'ازدحام في أوقات الذروة', fix:'السرعة تنخفض عندما يستخدم الجيران الشبكة بكثافة. جرّب العمل في أوقات أقل ازدحامًا، أو اسأل شركة الاتصالات عن باقة أسرع أو خط مخصص.'},
+    r4:{cause:'الباقة أو الراوتر أو الخط', fix:'قارن نتيجة قياس السرعة بالباقة المتعاقد عليها. إذا كانت أقل بكثير دائمًا، راجع شركة الاتصالات؛ وتأكد أن الراوتر يدعم سرعة الباقة وأن الكابل Cat5e على الأقل.'}
+  }},
+  printer: {title:'🖨️ الطابعة لا تطبع', nodes:{
+    n1:{q:'هل الطابعة شغالة (لمبة الطاقة مضيئة)؟', options:[{label:'نعم، شغالة', next:'n2'},{label:'لا، مطفأة', next:'r1'}]},
+    n2:{q:'الطابعة متصلة كيف؟', options:[{label:'كابل USB', next:'n3'},{label:'بالشبكة (Wi-Fi / إيثرنت)', next:'n4'}]},
+    n3:{q:'جرّب كابل USB آخر ومنفذ USB آخر — هل اشتغلت؟', options:[{label:'نعم، اشتغلت', next:'r2'},{label:'لا، ما زالت لا تطبع', next:'n5'}]},
+    n4:{q:'هل تستطيع عمل Ping لعنوان IP الخاص بالطابعة؟', options:[{label:'نعم، يرد على Ping', next:'n5'},{label:'لا، لا يرد', next:'r3'}]},
+    n5:{q:'هل توجد مهام عالقة في قائمة الطباعة (Print Queue)؟', options:[{label:'نعم، توجد مهام عالقة', next:'r4'},{label:'لا، القائمة فارغة', next:'r5'}]},
+    r1:{cause:'الطابعة بلا طاقة', fix:'تأكد من كابل الطاقة والمقبس، وجرّب مقبسًا آخر. إذا لم تعمل نهائيًا قد يكون مصدر الطاقة أو الطابعة نفسها معطوبًا.'},
+    r2:{cause:'كابل USB أو منفذ تالف', fix:'استبدل الكابل التالف، وتجنب استخدام وصلات USB طويلة أو محولات رديئة. ثبّت الطابعة مرة أخرى بعد تغيير الكابل.'},
+    r3:{cause:'الطابعة فقدت اتصال الشبكة', fix:'أعد تشغيل الطابعة والراوتر، وتأكد أنها متصلة بنفس الشبكة. اطبع صفحة إعدادات الشبكة من الطابعة لتعرف عنوان IP الحالي — فقد يكون قد تغير (استخدم IP ثابتًا للطابعات).'},
+    r4:{cause:'مهام عالقة في قائمة الطباعة', fix:'امسح كل المهام من قائمة الطباعة، وأعد تشغيل خدمة Print Spooler (من services.msc)، ثم أعد إرسال مهمة طباعة واحدة للتجربة.'},
+    r5:{cause:'تعريف الطابعة (Driver)', fix:'احذف الطابعة وأعد تثبيت أحدث تعريف من موقع الشركة المصنعة (وليس من قرص قديم). تأكد أن التعريف مناسب لنظام التشغيل وإصداره (64-bit).'}
+  }},
+  website: {title:'🌐 موقع لا يفتح', nodes:{
+    n1:{q:'هل المواقع الأخرى تفتح بشكل طبيعي؟', options:[{label:'نعم، المواقع الأخرى تفتح', next:'n2'},{label:'لا، لا شيء يفتح', next:'r1'}]},
+    n2:{q:'جرّب متصفحًا آخر أو وضع التصفح الخفي — هل فتح الموقع؟', options:[{label:'نعم، فتح', next:'r2'},{label:'لا، لم يفتح', next:'n3'}]},
+    n3:{q:'جرّب فتح الموقع من جهاز آخر على نفس الشبكة — هل فتح؟', options:[{label:'نعم، فتح من جهاز آخر', next:'n4'},{label:'لا، لم يفتح من أي جهاز', next:'n5'}]},
+    n4:{q:'نفّذ ipconfig /flushdns وغيّر DNS إلى 8.8.8.8 — هل فتح؟', options:[{label:'نعم، فتح', next:'r3'},{label:'لا، ما زال لا يفتح', next:'r4'}]},
+    n5:{q:'هل الموقع يعمل من بيانات الهاتف (خارج الشبكة)؟', options:[{label:'نعم، يعمل من الهاتف', next:'r5'},{label:'لا، لا يعمل من الهاتف أيضًا', next:'r6'}]},
+    r1:{cause:'مشكلة إنترنت عامة وليست في الموقع', fix:'المشكلة في اتصالك بالإنترنت وليس في الموقع. ارجع إلى مخطط «لا يوجد إنترنت نهائيًا».'},
+    r2:{cause:'إضافات أو ذاكرة مؤقتة في المتصفح', fix:'امسح ذاكرة التخزين المؤقت والكوكيز، وعطّل الإضافات مؤقتًا — خاصة مانعات الإعلانات وشبكات VPN المدمجة في المتصفح.'},
+    r3:{cause:'مشكلة DNS في جهازك', fix:'غيّر خادم DNS إلى 8.8.8.8 أو 1.1.1.1، ونفّذ ipconfig /flushdns. إذا استمرت المشكلة راجع ملف hosts في جهازك.'},
+    r4:{cause:'إعدادات شبكة أو بروكسي في جهازك', fix:'تأكد أنه لا يوجد Proxy أو VPN مفعّل في إعدادات النظام، وجرّب تعطيل جدار الحماية مؤقتًا للاختبار (ثم أعد تفعيله).'},
+    r5:{cause:'حجب أو فلترة من الراوتر أو شركة الاتصالات', fix:'الموقع محجوب على شبكتك: راجع إعدادات الرقابة الأبوية/الفلترة في الراوتر، أو جرّب DNS مختلفًا. إذا كان الحجب من الشركة فالموقع قد يكون محظورًا في بلدك.'},
+    r6:{cause:'الموقع نفسه متوقف', fix:'الموقع معطّل من جهة الخادم — تحقق من مواقع حالة الخدمة (مثل DownDetector) وانتظر، أو جرّب لاحقًا.'}
+  }},
+  wifinointernet: {title:'📶 متصل بالواي فاي لكن لا يوجد إنترنت', nodes:{
+    n1:{q:'هل الأجهزة الأخرى على نفس الواي فاي لديها إنترنت؟', options:[{label:'نعم، عندها إنترنت', next:'n2'},{label:'لا، كلها بدون إنترنت', next:'n3'}]},
+    n2:{q:'انسَ الشبكة (Forget) وأعد الاتصال بها — هل اشتغل الإنترنت؟', options:[{label:'نعم، اشتغل', next:'r1'},{label:'لا، ما زال متوقفًا', next:'n3'}]},
+    n3:{q:'هل تظهر رسالة «متصل، لا يوجد إنترنت» (Connected, no internet)؟', options:[{label:'نعم', next:'n4'},{label:'لا، رسالة أخرى أو بلا رسالة', next:'r2'}]},
+    n4:{q:'هل عنوان IP في جهازك يبدأ بـ 169.254؟', options:[{label:'نعم، يبدأ بـ 169.254', next:'r3'},{label:'لا، عنوان طبيعي (192.168...)', next:'n5'}]},
+    n5:{q:'أعد تشغيل الراوتر وانتظر دقيقتين — هل عاد الإنترنت؟', options:[{label:'نعم، عاد', next:'r4'},{label:'لا، ما زال متوقفًا', next:'r5'}]},
+    r1:{cause:'بيانات اتصال قديمة أو تالفة في الجهاز', fix:'نسيان الشبكة وإعادة الاتصال أعاد ضبط بيانات الاتصال. إذا تكررت المشكلة حدّث تعريف كارت الواي فاي.'},
+    r2:{cause:'إعدادات الشبكة في الجهاز', fix:'تأكد أن الجهاز يحصل على IP وDNS تلقائيًا (DHCP)، وأنه لا يوجد IP ثابت قديم أو Proxy مفعّل. جرّب تعطيل الواي فاي وتفعيله من جديد.'},
+    r3:{cause:'الجهاز لم يحصل على عنوان IP من DHCP', fix:'العنوان 169.254.x.x يعني أن خادم DHCP لم يرد. أعد تشغيل الراوتر، وتأكد أن DHCP مفعّل فيه وأن نطاق العناوين لم ينفد (قلل عدد الأجهزة المتصلة).'},
+    r4:{cause:'الراوتر كان معلّقًا', fix:'إعادة التشغيل حلّت المشكلة مؤقتًا. إذا تكررت، حدّث Firmware الراوتر أو فكّر في استبداله.'},
+    r5:{cause:'مشكلة في خط الإنترنت', fix:'لمبة الواي فاي تعمل لكن الإنترنت نفسه متوقف: راجع لمبة Internet/DSL في الراوتر، واتصل بشركة الاتصالات إذا كانت مطفأة أو حمراء.'}
+  }}
+};
+function diagNext(treeId, nodeId, choiceIdx) {
+  var tree = DIAG_TREES[treeId];
+  if (!tree) return null;
+  var node = tree.nodes[nodeId];
+  if (!node || !node.options) return null;
+  var opt = node.options[choiceIdx];
+  if (!opt) return null;
+  return opt.next;
+}
+function diagRenderNode(treeId, nodeId, pathLen) {
+  var box = document.getElementById('diagBox');
+  if (!box) return;
+  var tree = DIAG_TREES[treeId];
+  var node = tree.nodes[nodeId];
+  if (node.options) {
+    var h = '<div class="q-text" style="margin-bottom:6px">الخطوة ' + (pathLen + 1) + ' — ' + tree.title + '</div>';
+    h += '<div class="ar" style="font-size:1.05rem;font-weight:700;margin-bottom:12px">' + node.q + '</div>';
+    node.options.forEach(function (o, i) {
+      h += '<button class="opt" type="button" onclick="diagAnswer(' + i + ')">' + o.label + '</button>';
+    });
+    box.innerHTML = h;
+  } else {
+    box.innerHTML = '<div class="score-box"><div class="big" style="font-size:1.6rem">🔍 السبب المحتمل</div><div class="ar" style="font-size:1.05rem;font-weight:700;margin:10px 0">' + node.cause + '</div><div class="ar" style="color:var(--muted);line-height:1.7">' + node.fix + '</div></div>';
+  }
+}
+var diagState = {tree: 'nointernet', node: 'n1', steps: 0};
+function diagStart() {
+  diagState = {tree: document.getElementById('diagTree').value, node: 'n1', steps: 0};
+  diagRenderNode(diagState.tree, 'n1', 0);
+}
+function diagAnswer(i) {
+  var next = diagNext(diagState.tree, diagState.node, i);
+  if (!next) return;
+  diagState.node = next;
+  diagState.steps++;
+  diagRenderNode(diagState.tree, next, diagState.steps);
+}
+
+/* ================= Batch 3: Bandwidth calculator =================
+   Per-unit figures are typical values (Mbps). Totals get 20% headroom. */
+var BW_RATES = {
+  browsing:  {down: 1.0, up: 0.3, label:'تصفح وبريد'},
+  calls:     {down: 2.5, up: 2.5, label:'مكالمات فيديو HD'},
+  cam1080:   {down: 0.1, up: 3.0, label:'كاميرات 1080p'},
+  cam4k:     {down: 0.1, up: 10.0, label:'كاميرات 4K'},
+  stream4k:  {down: 20.0, up: 0.1, label:'بث 4K'},
+  streamHd:  {down: 5.0, up: 0.1, label:'بث HD'},
+  voip:      {down: 0.1, up: 0.1, label:'هواتف VoIP'},
+  heavy:     {down: 10.0, up: 1.0, label:'تحميل/رفع ثقيل'},
+  gaming:    {down: 0.3, up: 0.3, label:'ألعاب أونلاين'},
+  backup:    {down: 1.0, up: 5.0, label:'نسخ احتياطي سحابي'}
+};
+function bwEstimate(input) {
+  var breakdown = [];
+  var down = 0, up = 0;
+  Object.keys(BW_RATES).forEach(function (k) {
+    var n = Math.max(0, Math.floor(Number(input[k]) || 0));
+    if (n === 0) return;
+    var r = BW_RATES[k];
+    var d = n * r.down, u = n * r.up;
+    down += d; up += u;
+    breakdown.push({label: r.label, count: n, down: d, up: u});
+  });
+  var downRaw = down, upRaw = up;
+  down = Math.ceil(down * 1.2); up = Math.ceil(up * 1.2);
+  var tier;
+  if (down <= 25) tier = '25 Mbps';
+  else if (down <= 50) tier = '50 Mbps';
+  else if (down <= 100) tier = '100 Mbps';
+  else if (down <= 200) tier = '200 Mbps';
+  else if (down <= 500) tier = '300 – 500 Mbps';
+  else tier = '1 Gbps (فايبر)';
+  return {down: down, up: up, downRaw: downRaw, upRaw: upRaw, tier: tier, breakdown: breakdown};
+}
+function bwCalc() {
+  var input = {
+    browsing: document.getElementById('bwBrowsing').value,
+    calls: document.getElementById('bwCalls').value,
+    cam1080: document.getElementById('bwCam1080').value,
+    cam4k: document.getElementById('bwCam4k').value,
+    stream4k: document.getElementById('bwStream4k').value,
+    streamHd: document.getElementById('bwStreamHd').value,
+    voip: document.getElementById('bwVoip').value,
+    heavy: document.getElementById('bwHeavy').value,
+    gaming: document.getElementById('bwGaming').value,
+    backup: document.getElementById('bwBackup').value
+  };
+  var r = bwEstimate(input);
+  var el = document.getElementById('bwResult');
+  if (!r.breakdown.length) { el.innerHTML = '<div class="lab-hint" style="margin-top:12px">أدخل عددًا واحدًا على الأقل من الأجهزة أو الخدمات.</div>'; return; }
+  var h = '<table class="results" style="width:100%;margin-top:14px"><tr><th style="text-align:right">الخدمة</th><th style="text-align:right">العدد</th><th style="text-align:right">تحميل ↓</th><th style="text-align:right">رفع ↑</th></tr>';
+  r.breakdown.forEach(function (b) {
+    h += '<tr><td>' + b.label + '</td><td>' + b.count + '</td><td>' + (b.down % 1 ? b.down.toFixed(1) : b.down) + ' Mbps</td><td>' + (b.up % 1 ? b.up.toFixed(1) : b.up) + ' Mbps</td></tr>';
+  });
+  h += '<tr><td><b>المجموع قبل الهامش</b></td><td></td><td><b>' + r.downRaw + ' Mbps</b></td><td><b>' + r.upRaw + ' Mbps</b></td></tr></table>';
+  h += '<div class="score-box" style="margin-top:14px"><div class="big" style="font-size:1.5rem">⬇ ' + r.down + ' Mbps &nbsp;•&nbsp; ⬆ ' + r.up + ' Mbps</div><div class="msg">شامل هامش أمان 20% لذروة الاستخدام</div><div style="font-size:1.05rem;font-weight:700">السرعة المناسبة المقترحة: <span style="color:var(--accent)">' + r.tier + '</span></div></div>';
+  h += '<div class="ar" style="font-size:.85rem;color:var(--muted);line-height:1.7">ملاحظات: الكاميرات تستهلك الرفع (Upload) أكثر من التحميل لأنها ترسل الفيديو للسيرفر أو السحابة. مكالمة الفيديو HD تحتاج نحو 2.5 ميجابت في كل اتجاه، وبث 4K نحو 20 ميجابت تحميل. إذا كان الرفع عندك أقل من المطلوب، فعّل QoS في الراوتر وأعطِ الأولوية للمكالمات والكاميرات.</div>';
+  el.innerHTML = h;
+}
+
+/* ================= Batch 3: Cables & ports guide ================= */
+var CABLE_TABLE = [
+  {cable:'Cat5e', bw:'100 MHz', speed:'1 Gbps (حتى 2.5 Gbps)', dist:'100 m', use:'شبكات قديمة وميزانيات محدودة'},
+  {cable:'Cat6', bw:'250 MHz', speed:'1 Gbps — و 10 Gbps حتى 37–55 m', dist:'100 m', use:'الخيار الافتراضي للمكاتب الصغيرة'},
+  {cable:'Cat6a', bw:'500 MHz', speed:'10 Gbps كاملة', dist:'100 m', use:'مكاتب جديدة، نقاط وصول Wi-Fi 6، PoE'},
+  {cable:'Cat7', bw:'600 MHz', speed:'10 Gbps', dist:'100 m', use:'مُدرّع (Shielded) — استخدام محدود'},
+  {cable:'Cat8', bw:'2000 MHz', speed:'25 / 40 Gbps', dist:'30 m فقط', use:'غرف السيرفرات (سويتش ← سيرفر)'}
+];
+var FIBER_TABLE = [
+  {type:'OM3 (Multimode 50µm)', speed:'10 Gbps', dist:'300 m', color:'Aqua (فيروزي)', use:'روابط قصيرة بين السويتشات'},
+  {type:'OM4 (Multimode 50µm)', speed:'10 Gbps', dist:'400 m', color:'Aqua / بنفسجي', use:'روابط قصيرة — الأفضل للمباني'},
+  {type:'OS2 (Single-mode 9µm)', speed:'10 Gbps وأكثر', dist:'10 km (مع 10GBASE-LR)', color:'أصفر', use:'بين المباني والمسافات الطويلة'},
+  {type:'1000BASE-SX (Multimode)', speed:'1 Gbps', dist:'550 m', color:'—', use:'جيجابت ضوئي قصير المدى'},
+  {type:'1000BASE-LX (Single-mode)', speed:'1 Gbps', dist:'5 km', color:'—', use:'جيجابت ضوئي طويل المدى'}
+];
+var CONN_TABLE = [
+  {conn:'RJ45 (8P8C)', use:'إيثرنت — كابلات النحاس Cat5e/6/6a'},
+  {conn:'RJ11 (6P2C)', use:'هاتف أرضي / DSL'},
+  {conn:'LC', use:'فايبر — الأكثر شيوعًا في السويتشات الحديثة'},
+  {conn:'SC', use:'فايبر — قديم نسبيًا، يُستخدم في معدات الاتصالات'},
+  {conn:'ST', use:'فايبر — قفل Bayonet، معدات قديمة'},
+  {conn:'MPO/MTP', use:'فايبر متعدد الألياف — روابط 40/100G'},
+  {conn:'BNC', use:'كابل Coax — معدات قديمة وأنظمة مراقبة قديمة'},
+  {conn:'Console (RJ45 → USB)', use:'كابل الإدارة (Rollover) — إعداد السويتشات والراوترات من منفذ Console بسرعة 9600'}
+];
+var CABLE_RULES = [
+  {a:['pc'], b:['switch'], cable:'كابل Cat6 UTP — Straight-through (T568B من الطرفين)', note:'التوصيلة الأكثر شيوعًا في المكاتب. حد أقصى 100 متر.'},
+  {a:['switch'], b:['switch'], cable:'كابل Cat6 UTP — Straight-through', note:'السويتشات الحديثة تدعم Auto-MDIX فلا حاجة لكابل Crossover. لمسافات طويلة أو بين مبانٍ استخدم فايبر.'},
+  {a:['router'], b:['switch'], cable:'كابل Cat6 UTP — Straight-through', note:'منفذ LAN في الراوتر إلى أي منفذ في السويتش.'},
+  {a:['pc'], b:['pc'], cable:'كابل Crossover (أو Straight مع Auto-MDIX)', note:'توصيل جهازين مباشرة بدون سويتش. معظم كروت الشبكة الحديثة تقبل الكابل العادي بفضل Auto-MDIX.'},
+  {a:['switch'], b:['ap'], cable:'كابل Cat6 UTP — Straight-through + PoE', note:'نقطة الوصول تُغذى بالطاقة عبر نفس الكابل (PoE 802.3af/at). حد أقصى 100 متر.'},
+  {a:['switch'], b:['camera'], cable:'كابل Cat6 UTP — Straight-through + PoE', note:'الكاميرا تُغذى بالطاقة عبر الكابل (PoE). لكاميرات 4K أو مسافات طويلة استخدم Cat6a.'},
+  {a:['server'], b:['switch'], cable:'كابل Cat6a (لـ 10G) أو DAC / فايبر OM4', note:'للسيرفرات السريعة: Cat6a حتى 100 متر، أو كابل DAC النحاسي القصير (حتى 7 م)، أو فايبر LC-LC.'},
+  {a:['router'], b:['modem'], cable:'كابل Cat6 UTP — Straight-through', note:'من منفذ WAN في الراوتر إلى المودم أو وحدة ONT الفايبر.'},
+  {a:['pc'], b:['router'], cable:'كابل Console (Rollover) RJ45 ← USB', note:'ليس كابل شبكة! يُستخدم لإعداد الراوتر من منفذ Console بسرعة 9600 baud عبر برنامج مثل PuTTY.'},
+  {a:['switch'], b:['printer'], cable:'كابل Cat6 UTP — Straight-through', note:'الطابعة الشبكية تُوصَّل بأي منفذ في السويتش، ويفضل تثبيت عنوان IP لها.'},
+  {a:['switch'], b:['server'], cable:'كابل Cat6a (لـ 10G) أو DAC / فايبر OM4', note:'للسيرفرات السريعة: Cat6a حتى 100 متر، أو كابل DAC النحاسي القصير (حتى 7 م)، أو فايبر LC-LC.'}
+];
+function cableFor(a, b) {
+  if (a === b) {
+    if (a === 'switch') return {cable:'كابل Cat6 UTP — Straight-through', note:'السويتشات الحديثة تدعم Auto-MDIX فلا حاجة لكابل Crossover. لمسافات طويلة أو بين مبانٍ استخدم فايبر.'};
+    return {cable:'نفس نوع الجهاز — لا توجد توصيلة مباشرة معتادة', note:'اختر جهازين مختلفين، أو راجع الجداول أدناه.'};
+  }
+  for (var i = 0; i < CABLE_RULES.length; i++) {
+    var r = CABLE_RULES[i];
+    if ((r.a.indexOf(a) !== -1 && r.b.indexOf(b) !== -1) || (r.a.indexOf(b) !== -1 && r.b.indexOf(a) !== -1)) return {cable: r.cable, note: r.note};
+  }
+  return {cable:'كابل Cat6 UTP — Straight-through', note:'التوصيلة القياسية لمعظم أجهزة الشبكة. لمسافات فوق 100 متر استخدم فايبر.'};
+}
+function cabWizard() {
+  var a = document.getElementById('cabFrom').value;
+  var b = document.getElementById('cabTo').value;
+  var r = cableFor(a, b);
+  document.getElementById('cabResult').innerHTML = '<div class="score-box" style="margin-top:14px"><div class="big" style="font-size:1.25rem">' + r.cable + '</div><div class="msg" style="color:var(--ink)">' + r.note + '</div></div>';
+}
+function renderCableTables() {
+  var h = '<table class="results" style="width:100%"><tr><th style="text-align:right">الكابل</th><th style="text-align:right">التردد</th><th style="text-align:right">السرعة</th><th style="text-align:right">المسافة</th><th style="text-align:right">الاستخدام</th></tr>';
+  CABLE_TABLE.forEach(function (c) { h += '<tr><td><b>' + c.cable + '</b></td><td>' + c.bw + '</td><td>' + c.speed + '</td><td>' + c.dist + '</td><td>' + c.use + '</td></tr>'; });
+  h += '</table>';
+  var el = document.getElementById('cableTable'); if (el) el.innerHTML = h;
+  h = '<table class="results" style="width:100%"><tr><th style="text-align:right">النوع</th><th style="text-align:right">السرعة</th><th style="text-align:right">المسافة</th><th style="text-align:right">لون الغلاف</th><th style="text-align:right">الاستخدام</th></tr>';
+  FIBER_TABLE.forEach(function (f) { h += '<tr><td><b>' + f.type + '</b></td><td>' + f.speed + '</td><td>' + f.dist + '</td><td>' + f.color + '</td><td>' + f.use + '</td></tr>'; });
+  h += '</table>';
+  el = document.getElementById('fiberTable'); if (el) el.innerHTML = h;
+  h = '<table class="results" style="width:100%"><tr><th style="text-align:right">الموصل</th><th style="text-align:right">الاستخدام</th></tr>';
+  CONN_TABLE.forEach(function (c) { h += '<tr><td><b>' + c.conn + '</b></td><td>' + c.use + '</td></tr>'; });
+  h += '</table>';
+  el = document.getElementById('connTable'); if (el) el.innerHTML = h;
+  var ports = Object.keys(PORT_INFO).map(function (p) { return parseInt(p, 10); }).sort(function (a, b) { return a - b; });
+  h = '<table class="results" style="width:100%"><tr><th style="text-align:right">البورت</th><th style="text-align:right">الخدمة</th><th style="text-align:right">الوصف</th></tr>';
+  ports.forEach(function (p) { h += '<tr><td style="font-family:var(--mono)"><b>' + p + '</b></td><td>' + PORT_INFO[p].service + '</td><td>' + PORT_INFO[p].desc + '</td></tr>'; });
+  h += '</table>';
+  el = document.getElementById('portTable'); if (el) el.innerHTML = h;
+}
+
+/* ================= Batch 3 init ================= */
+function initBatch3() {
+  tickRender();
+  diagStart();
+  renderCableTables();
+}
+
+/* Batch 3 init runs here (after all Batch 3 data is defined) */
+if (typeof document !== 'undefined') { initBatch3(); }
+
 /* node test export */
 if (typeof module !== 'undefined') {
-  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate };
+  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate, scanHash: scanHash, parseScanNetwork: parseScanNetwork, scanDevices: scanDevices, PORT_INFO: PORT_INFO, SCAN_VENDORS: SCAN_VENDORS, loadTickets: loadTickets, ticketStats: ticketStats, DIAG_TREES: DIAG_TREES, diagNext: diagNext, BW_RATES: BW_RATES, bwEstimate: bwEstimate, CABLE_TABLE: CABLE_TABLE, FIBER_TABLE: FIBER_TABLE, CONN_TABLE: CONN_TABLE, cableFor: cableFor };
 }
 </script>
 </body>
