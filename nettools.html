@@ -456,7 +456,8 @@
   </div>
 </header>
 <nav>
-    <button id="tabCalc" class="active" onclick="showPanel('calc')" data-en="Subnet Calculator" data-ar="حاسبة Subnet"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="9" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="15" y1="11" x2="15" y2="11.01"/><line x1="9" y1="15" x2="9" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="15" y1="15" x2="15" y2="15.01"/></svg><span class="lbl">Subnet Calculator</span></button>
+    <button id="tabHome" class="active" onclick="showPanel('home')" data-en="Home" data-ar="الرئيسية"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">الرئيسية</span></button>
+    <button id="tabCalc" onclick="showPanel('calc')" data-en="Subnet Calculator" data-ar="حاسبة Subnet"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="9" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="15" y1="11" x2="15" y2="11.01"/><line x1="9" y1="15" x2="9" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="15" y1="15" x2="15" y2="15.01"/></svg><span class="lbl">Subnet Calculator</span></button>
     <button id="tabQuiz" onclick="showPanel('quiz')" data-en="CCNA Quiz" data-ar="اختبار CCNA"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1 1-1.1 1.9"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg><span class="lbl">CCNA Quiz</span></button>
     <button id="tabPractice" onclick="showPanel('practice')" data-en="Subnet Practice" data-ar="تدريب Subnetting"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L8 19l-4 1z"/></svg><span class="lbl">Subnet Practice</span></button>
     <button id="tabTrainer" onclick="showPanel('trainer')" data-en="Infinite Trainer" data-ar="مدرب لا نهائي"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="lbl">Infinite Trainer</span></button>
@@ -513,46 +514,130 @@
     <button id="tabPowershell" class="g6" onclick="showPanel('powershell')" data-en="PowerShell Trainer" data-ar="مدرب PowerShell"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M12 15h5"/></svg><span class="lbl">مدرب PowerShell</span></button>
     <button id="tabCctv" class="g6" onclick="showPanel('cctv')" data-en="CCTV Planner" data-ar="مخطط الكاميرات"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="lbl">مخطط الكاميرات</span></button>
     <button id="tabAssets" class="g6" onclick="showPanel('assets')" data-en="Asset Inventory" data-ar="جرد الأصول"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="lbl">جرد الأصول</span></button>
+    <button id="tabCareer" class="g6" onclick="showPanel('career')" data-en="Career Simulator" data-ar="محاكي بداية المسار"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="lbl">محاكي بداية المسار</span></button>
+    <button id="tabAbout" onclick="showPanel('about')" data-en="About" data-ar="عن المشروع"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg><span class="lbl">عن المشروع</span></button>
   </nav>
 </div>
 
 <main>
-  <!-- ============ ABOUT THIS PROJECT ============ -->
-  <div class="card about">
-    <h2>About this project</h2>
-    <p>NetTools is a hands-on networking toolkit built by Amr Mahdey, an IT support specialist studying for the CCNA. It turns networking fundamentals into tools you can actually use: calculate subnets, design VLSM schemes, work with IPv6, convert binary, and test yourself with quizzes, flashcards, and a timed exam. Everything runs entirely in your browser — no accounts, no servers, and no data ever leaves your device.</p>
-    <h2 style="margin-top:20px">Networking work in this project</h2>
-    <div class="about-list">
-      <div class="about-item"><b>IPv4 subnetting</b> — <span>The Subnet Calculator finds the network and broadcast addresses, subnet and wildcard masks, first and last usable hosts, IP class and address type for any IPv4 address. It demonstrates the core skill every network technician uses daily: splitting a network into subnets.</span></div>
-      <div class="about-item"><b>Subnetting practice</b> — <span>The Subnet Practice tool generates random networks and asks you to work out the network, broadcast, hosts and mask by hand, then checks every answer. It shows you can do subnet math without a calculator.</span></div>
-      <div class="about-item"><b>Binary conversion</b> — <span>The Binary Trainer drills decimal to 8-bit binary conversion in both directions — the maths behind subnet masks, wildcard masks and IP addressing.</span></div>
-      <div class="about-item"><b>VLSM</b> — <span>The VLSM calculator carves one base network into right-sized subnets based on the hosts each one needs, largest first. It demonstrates variable-length subnet masking and efficient address planning.</span></div>
-      <div class="about-item"><b>Wildcard masks</b> — <span>The Wildcard Mask tool converts a subnet mask (dotted or CIDR) into its inverse mask and shows the network and broadcast addresses — the masks used in access control lists and OSPF network statements.</span></div>
-      <div class="about-item"><b>CIDR aggregation (supernets)</b> — <span>The Supernet tool combines two or more contiguous networks into the smallest single summary route, and explains clearly when networks cannot be aggregated. It demonstrates route summarisation, a key skill for keeping routing tables small.</span></div>
-      <div class="about-item"><b>IPv6 addressing</b> — <span>The IPv6 Calculator handles compressed (::) notation and shows the network address, first and last addresses, total address count, prefix and full mask form, plus the address type — global unicast, link-local, unique local or multicast.</span></div>
-      <div class="about-item"><b>OSI model</b> — <span>The Reference section explains all 7 OSI layers, what each layer does, and which protocols and devices live there — the model used to describe and troubleshoot every network problem.</span></div>
-      <div class="about-item"><b>Common ports and protocols</b> — <span>A reference table of the ports a support technician meets every day: HTTP 80, HTTPS 443, DNS 53, DHCP 67/68, SSH 22, Telnet 23, FTP 21, SMTP 25 and SNMP 161.</span></div>
-      <div class="about-item"><b>Cable types</b> — <span>A reference for straight-through vs crossover cables, Cat5e and Cat6 copper, and single-mode vs multi-mode fiber — when to use each one and what speeds and distances they support.</span></div>
-      <div class="about-item"><b>Private vs public addressing</b> — <span>A reference for the RFC 1918 private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), CGNAT, loopback and link-local addresses, and what counts as public.</span></div>
-      <div class="about-item"><b>DHCP and DNS fundamentals</b> — <span>How hosts get their addresses automatically (the DORA process, UDP 67/68) and how names resolve to IP addresses (UDP/TCP 53) — covered in the quiz, the flashcards and the reference tables.</span></div>
-      <div class="about-item"><b>CCNA practice</b> — <span>A 30-question CCNA quiz with explanations, a timed 20-question exam mode with a full per-question review, 14 flashcards, and progress tracking saved in the browser — a complete self-study loop for CCNA fundamentals.</span></div>
-      <div class="about-item"><b>Subnetting cheat sheet</b> — <span>A quick table of /16, /20 and /24 to /30 with subnet masks, subnets per /24 and usable hosts — the numbers a technician needs at a glance.</span></div>
-      <div class="about-item"><b>Troubleshooting simulator</b> — <span>Eight realistic network-fault cases with a simulated terminal (ping, ipconfig, show commands, nslookup, tracert). Diagnose the fault and pick the fix, then read the explanation in Arabic.</span></div>
-      <div class="about-item"><b>Company network designer</b> — <span>Enter departments and host counts (or use a preset) and get a full VLSM plan with VLANs, gateways and DNS, printable and copyable.</span></div>
-      <div class="about-item"><b>CCNA question bank</b> — <span>More than 100 CCNA 200-301 questions across 10 topics, each with an Arabic explanation, plus per-topic score tracking.</span></div>
-      <div class="about-item"><b>Interview questions bank</b> — <span>Real IT support and networking interview questions in English and Arabic with model answers, plus approximate salary ranges for Egypt and the Gulf.</span></div>
-      <div class="about-item"><b>Daily subnetting challenge</b> — <span>One new subnetting question every day, with a streak counter, XP points and levels from beginner to network expert.</span></div>
-      <div class="about-item"><b>Active Directory lab</b> — <span>A simulated domain (corp.local) with five guided scenarios: create users and OUs, manage groups, join computers to the domain, and link Group Policies — with the real Windows rules checked (sAMAccountName, password policy, NetBIOS names).</span></div>
-      <div class="about-item"><b>PowerShell trainer</b> — <span>Interactive lessons and a practice terminal for the commands an IT support technician uses daily: Get-Service, Get-Process, Test-Connection, event logs, network info, and disks — with aliases and instant feedback.</span></div>
-      <div class="about-item"><b>CCTV / IP camera planner</b> — <span>Enter camera count, resolution, FPS and retention days and get the PoE power budget, switch ports, bandwidth and storage (TB) needed, with editable bitrate and power assumptions.</span></div>
-      <div class="about-item"><b>IT asset inventory</b> — <span>Track every device with purchase date, warranty end, assignment and lifecycle status (in use / spare / retired), with automatic warranty expiry alerts and CSV export.</span></div>
-      <div class="about-item"><b>Video lessons</b> — <span data-en="Every tool links to its video lesson on the «شبكات مع عمرو» channel — coming soon." data-ar="Every tool links to its video lesson on the «شبكات مع عمرو» channel — coming soon.">Every tool links to its video lesson on the «شبكات مع عمرو» channel — coming soon.</span></div>
+  <!-- ============ HOME ============ -->
+  <section id="panel-home" class="panel active">
+    <div class="card">
+      <h2 data-en="Home" data-ar="الرئيسية">الرئيسية</h2>
+      <div class="ar" style="font-size:1.15rem;font-weight:700;line-height:1.7" data-en="Your first job in IT — choose your own specialization. IT support is one door into IT, not the only door." data-ar="أول شغل لك في مجال الـ IT — اختر تخصصك بنفسك. الدعم الفني باب واحد من أبواب الـ IT، مش الباب الوحيد.">أول شغل لك في مجال الـ IT — اختر تخصصك بنفسك. الدعم الفني باب واحد من أبواب الـ IT، مش الباب الوحيد.</div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7;margin-top:8px" data-en="This app gives you the tools to learn networking hands-on and to enter the IT field: calculators, labs, question banks, and a career simulator that starts by helping you choose your specialization — support, networking, system administration, cybersecurity, cloud, databases, or fast-entry BPO phone support — and then walks you through the IT-support path step by step." data-ar="التطبيق ده بيديك أدوات تتعلم بيها الشبكات عمليًا وتدخل مجال الـ IT: حاسبات ومعامل وبنوك أسئلة، ومحاكي مسار وظيفي بيبدأ بمساعدتك تختار تخصصك — دعم فني، شبكات، إدارة أنظمة، أمن سيبراني، سحابة، قواعد بيانات، أو دعم هاتفي BPO كدخول سريع — وبعدين يمشي معاك في مسار الدعم الفني خطوة بخطوة.">التطبيق ده بيديك أدوات تتعلم بيها الشبكات عمليًا وتدخل مجال الـ IT: حاسبات ومعامل وبنوك أسئلة، ومحاكي مسار وظيفي بيبدأ بمساعدتك تختار تخصصك — دعم فني، شبكات، إدارة أنظمة، أمن سيبراني، سحابة، قواعد بيانات، أو دعم هاتفي BPO كدخول سريع — وبعدين يمشي معاك في مسار الدعم الفني خطوة بخطوة.</div>
+      <div class="stat-grid" style="margin-top:16px">
+        <div class="stat"><div class="num">200</div><div class="lbl" data-en="CCNA bank questions" data-ar="سؤال في بنك CCNA">سؤال في بنك CCNA</div></div>
+        <div class="stat"><div class="num">60</div><div class="lbl" data-en="Full-exam questions" data-ar="سؤال في الامتحان الكامل">سؤال في الامتحان الكامل</div></div>
+        <div class="stat"><div class="num">14</div><div class="lbl" data-en="Troubleshooting cases" data-ar="حالة في محاكي الأعطال">حالة في محاكي الأعطال</div></div>
+        <div class="stat"><div class="num">14</div><div class="lbl" data-en="Flashcards" data-ar="بطاقة تعليمية">بطاقة تعليمية</div></div>
+      </div>
     </div>
-  </div>
+    <div class="card">
+      <h2 data-en="Start here — your path in 4 steps" data-ar="ابدأ من هنا — طريقك في 4 خطوات">ابدأ من هنا — طريقك في 4 خطوات</h2>
+      <div style="display:flex;gap:12px;margin-top:14px;align-items:flex-start"><div class="num" style="font-size:1.4rem;font-weight:800;color:var(--brand);flex:none">1</div><div style="flex:1"><div style="font-weight:700" data-en="Choose your specialization first" data-ar="اختر تخصصك أولًا">اختر تخصصك أولًا</div><div class="ar" style="color:var(--muted);font-size:.9rem;line-height:1.6" data-en="Open the Career Simulator, read the seven specialization cards, and pick the one that fits you." data-ar="افتح محاكي بداية المسار واقرأ بطاقات التخصصات السبع، واختار اللي يناسبك.">افتح محاكي بداية المسار واقرأ بطاقات التخصصات السبع، واختار اللي يناسبك.</div><div style="margin-top:8px"><button class="btn" type="button" onclick="showPanel('career')" data-en="Open the Career Simulator" data-ar="افتح محاكي بداية المسار">افتح محاكي بداية المسار</button></div></div></div>
+      <div style="display:flex;gap:12px;margin-top:14px;align-items:flex-start"><div class="num" style="font-size:1.4rem;font-weight:800;color:var(--brand);flex:none">2</div><div style="flex:1"><div style="font-weight:700" data-en="Build your CV" data-ar="ابنِ سيرتك الذاتية">ابنِ سيرتك الذاتية</div><div class="ar" style="color:var(--muted);font-size:.9rem;line-height:1.6" data-en="A one-page, ATS-friendly CV with the exact keywords job ads ask for." data-ar="سيرة من صفحة واحدة، متوافقة مع ATS، بالكلمات المفتاحية اللي الإعلانات بتطلبها.">سيرة من صفحة واحدة، متوافقة مع ATS، بالكلمات المفتاحية اللي الإعلانات بتطلبها.</div><div style="margin-top:8px"><button class="btn" type="button" onclick="showPanel('cvbuilder')" data-en="Open the CV Builder" data-ar="افتح باني السيرة الذاتية">افتح باني السيرة الذاتية</button></div></div></div>
+      <div style="display:flex;gap:12px;margin-top:14px;align-items:flex-start"><div class="num" style="font-size:1.4rem;font-weight:800;color:var(--brand);flex:none">3</div><div style="flex:1"><div style="font-weight:700" data-en="Practise interviews" data-ar="اتدرب على المقابلات">اتدرب على المقابلات</div><div class="ar" style="color:var(--muted);font-size:.9rem;line-height:1.6" data-en="Real technical questions and scenarios with model answers — plus a full mock interview." data-ar="أسئلة تقنية وسيناريوهات حقيقية بإجابات نموذجية — ومحاكي مقابلة كامل.">أسئلة تقنية وسيناريوهات حقيقية بإجابات نموذجية — ومحاكي مقابلة كامل.</div><div style="margin-top:8px"><button class="btn" type="button" onclick="showPanel('interview')" data-en="Open Interview Questions" data-ar="افتح أسئلة المقابلات">افتح أسئلة المقابلات</button></div></div></div>
+      <div style="display:flex;gap:12px;margin-top:14px;align-items:flex-start"><div class="num" style="font-size:1.4rem;font-weight:800;color:var(--brand);flex:none">4</div><div style="flex:1"><div style="font-weight:700" data-en="Know your salary before you accept" data-ar="اعرف راتبك قبل ما توافق">اعرف راتبك قبل ما توافق</div><div class="ar" style="color:var(--muted);font-size:.9rem;line-height:1.6" data-en="A salary calculator with ranges verified from November 2026 job ads — and know the minimum wage." data-ar="حاسبة رواتب بنطاقات موثّقة من إعلانات نوفمبر 2026 — واعرف الحد الأدنى للأجور.">حاسبة رواتب بنطاقات موثّقة من إعلانات نوفمبر 2026 — واعرف الحد الأدنى للأجور.</div><div style="margin-top:8px"><button class="btn" type="button" onclick="showPanel('salary')" data-en="Open the Salary Calculator" data-ar="افتح حاسبة الرواتب">افتح حاسبة الرواتب</button></div></div></div>
+    </div>
+    <div class="card">
+      <h2 data-en="Calculators" data-ar="حاسبات">حاسبات</h2>
+      <div style="margin-top:2px"><span class="badge" data-en="8 tools" data-ar="8 أدوات">8 أدوات</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Every calculator you need in networking — from subnets to cost." data-ar="كل الحاسبات اللي بتحتاجها في الشبكات — من الـ Subnet لحد التكلفة.">كل الحاسبات اللي بتحتاجها في الشبكات — من الـ Subnet لحد التكلفة.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <button class="btn secondary" type="button" onclick="showPanel('calc')" data-en="Subnet Calculator" data-ar="حاسبة Subnet">حاسبة Subnet</button>
+        <button class="btn secondary" type="button" onclick="showPanel('ipv6')" data-en="IPv6 Calculator" data-ar="حاسبة IPv6">حاسبة IPv6</button>
+        <button class="btn secondary" type="button" onclick="showPanel('vlsm')" data-en="VLSM" data-ar="VLSM">VLSM</button>
+        <button class="btn secondary" type="button" onclick="showPanel('wildcard')" data-en="Wildcard Mask" data-ar="القناع العكسي">القناع العكسي</button>
+        <button class="btn secondary" type="button" onclick="showPanel('supernet')" data-en="Supernet" data-ar="تجميع الشبكات">تجميع الشبكات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('binary')" data-en="Binary Trainer" data-ar="مدرب الثنائي">مدرب الثنائي</button>
+        <button class="btn secondary" type="button" onclick="showPanel('bandwidth')" data-en="Bandwidth Calculator" data-ar="حاسبة الباندويث">حاسبة الباندويث</button>
+        <button class="btn secondary" type="button" onclick="showPanel('cost')" data-en="Cost Calculator" data-ar="حاسبة التكلفة">حاسبة التكلفة</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-en="Training" data-ar="تدريب">تدريب</h2>
+      <div style="margin-top:2px"><span class="badge" data-en="14 tools" data-ar="14 أداة">14 أداة</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Train and test yourself: CCNA questions, exams, flashcards and a daily challenge." data-ar="اتدرب واختبر نفسك: أسئلة CCNA، امتحانات، بطاقات، وتحدي يومي.">اتدرب واختبر نفسك: أسئلة CCNA، امتحانات، بطاقات، وتحدي يومي.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <button class="btn secondary" type="button" onclick="showPanel('quiz')" data-en="CCNA Quiz" data-ar="اختبار CCNA">اختبار CCNA</button>
+        <button class="btn secondary" type="button" onclick="showPanel('bank')" data-en="CCNA Question Bank" data-ar="بنك أسئلة CCNA">بنك أسئلة CCNA</button>
+        <button class="btn secondary" type="button" onclick="showPanel('examsim')" data-en="Full Exam" data-ar="الامتحان الكامل">الامتحان الكامل</button>
+        <button class="btn secondary" type="button" onclick="showPanel('exam')" data-en="Exam Mode" data-ar="وضع الامتحان">وضع الامتحان</button>
+        <button class="btn secondary" type="button" onclick="showPanel('flash')" data-en="Flashcards" data-ar="البطاقات التعليمية">البطاقات التعليمية</button>
+        <button class="btn secondary" type="button" onclick="showPanel('practice')" data-en="Subnet Practice" data-ar="تدريب Subnetting">تدريب Subnetting</button>
+        <button class="btn secondary" type="button" onclick="showPanel('trainer')" data-en="Infinite Trainer" data-ar="مدرب لا نهائي">مدرب لا نهائي</button>
+        <button class="btn secondary" type="button" onclick="showPanel('daily')" data-en="Daily Challenge" data-ar="التحدي اليومي">التحدي اليومي</button>
+        <button class="btn secondary" type="button" onclick="showPanel('syllabus')" data-en="CCNA Tracker" data-ar="متتبع منهج CCNA">متتبع منهج CCNA</button>
+        <button class="btn secondary" type="button" onclick="showPanel('ccnaref')" data-en="CCNA Quick Reference" data-ar="مرجع CCNA السريع">مرجع CCNA السريع</button>
+        <button class="btn secondary" type="button" onclick="showPanel('cheat')" data-en="Cheat Sheet" data-ar="ورقة الغش">ورقة الغش</button>
+        <button class="btn secondary" type="button" onclick="showPanel('ref')" data-en="Reference Tables" data-ar="الجداول المرجعية">الجداول المرجعية</button>
+        <button class="btn secondary" type="button" onclick="showPanel('lessons')" data-en="Video Lessons" data-ar="دروس الفيديو">دروس الفيديو</button>
+        <button class="btn secondary" type="button" onclick="showPanel('worksheet')" data-en="Worksheets" data-ar="أوراق عمل">أوراق عمل</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-en="Labs" data-ar="معامل">معامل</h2>
+      <div style="margin-top:2px"><span class="badge" data-en="15 labs" data-ar="15 معملًا">15 معملًا</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Hands-on labs that mirror real work: faults, network design, Cisco commands." data-ar="معامل عملية تحاكي الشغل الحقيقي: أعطال، تصميم شبكات، أوامر سيسكو.">معامل عملية تحاكي الشغل الحقيقي: أعطال، تصميم شبكات، أوامر سيسكو.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <button class="btn secondary" type="button" onclick="showPanel('lab')" data-en="Interactive Lab" data-ar="المعمل التفاعلي">المعمل التفاعلي</button>
+        <button class="btn secondary" type="button" onclick="showPanel('advlab')" data-en="Advanced Lab" data-ar="المعمل المتقدم">المعمل المتقدم</button>
+        <button class="btn secondary" type="button" onclick="showPanel('sim')" data-en="Troubleshooting Simulator" data-ar="محاكي الأعطال">محاكي الأعطال</button>
+        <button class="btn secondary" type="button" onclick="showPanel('infgen')" data-en="Fault Generator" data-ar="مولّد الأعطال">مولّد الأعطال</button>
+        <button class="btn secondary" type="button" onclick="showPanel('design')" data-en="Network Designer" data-ar="مصمم الشبكات">مصمم الشبكات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('entdesign')" data-en="Enterprise Designer" data-ar="مصمم الشركات">مصمم الشركات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('ipv6plan')" data-en="IPv6 Planner" data-ar="مخطط IPv6">مخطط IPv6</button>
+        <button class="btn secondary" type="button" onclick="showPanel('topo')" data-en="Topology Lab" data-ar="مختبر الشبكة">مختبر الشبكة</button>
+        <button class="btn secondary" type="button" onclick="showPanel('cli')" data-en="CLI Trainer" data-ar="مدرب أوامر سيسكو">مدرب أوامر سيسكو</button>
+        <button class="btn secondary" type="button" onclick="showPanel('clisandbox')" data-en="CLI Sandbox" data-ar="مختبر CLI">مختبر CLI</button>
+        <button class="btn secondary" type="button" onclick="showPanel('adlab')" data-en="AD Lab" data-ar="معمل Active Directory">معمل Active Directory</button>
+        <button class="btn secondary" type="button" onclick="showPanel('powershell')" data-en="PowerShell Trainer" data-ar="مدرب PowerShell">مدرب PowerShell</button>
+        <button class="btn secondary" type="button" onclick="showPanel('pcap')" data-en="Packet Analyzer" data-ar="محلل الحزم">محلل الحزم</button>
+        <button class="btn secondary" type="button" onclick="showPanel('cfggen')" data-en="Config Generator" data-ar="مولّد الإعدادات">مولّد الإعدادات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('docgen')" data-en="Network Docs" data-ar="توثيق الشبكة">توثيق الشبكة</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-en="Career path" data-ar="مسار وظيفي">مسار وظيفي</h2>
+      <div style="margin-top:2px"><span class="badge" data-en="10 tools" data-ar="10 أدوات">10 أدوات</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="From choosing your specialization to your first job: CV, interviews, salaries and certs." data-ar="من اختيار تخصصك لحد أول شغل: سيرة ذاتية، مقابلات، رواتب، وشهادات.">من اختيار تخصصك لحد أول شغل: سيرة ذاتية، مقابلات، رواتب، وشهادات.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <button class="btn secondary" type="button" onclick="showPanel('career')" data-en="Career Simulator" data-ar="محاكي بداية المسار">محاكي بداية المسار</button>
+        <button class="btn secondary" type="button" onclick="showPanel('cvbuilder')" data-en="CV Builder" data-ar="باني السيرة الذاتية">باني السيرة الذاتية</button>
+        <button class="btn secondary" type="button" onclick="showPanel('interview')" data-en="Interview Questions" data-ar="أسئلة المقابلات">أسئلة المقابلات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('mock')" data-en="Mock Interview" data-ar="محاكي المقابلات">محاكي المقابلات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('oral')" data-en="Oral Exam" data-ar="الامتحان الشفوي">الامتحان الشفوي</button>
+        <button class="btn secondary" type="button" onclick="showPanel('salary')" data-en="Salary Calculator" data-ar="حاسبة الرواتب">حاسبة الرواتب</button>
+        <button class="btn secondary" type="button" onclick="showPanel('roadmap')" data-en="Cert Roadmap" data-ar="خريطة الشهادات">خريطة الشهادات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('champ')" data-en="Monthly Championship" data-ar="البطولة الشهرية">البطولة الشهرية</button>
+        <button class="btn secondary" type="button" onclick="showPanel('progress')" data-en="My Progress" data-ar="تقدمي">تقدمي</button>
+        <button class="btn secondary" type="button" onclick="showPanel('workbooks')" data-en="PDF Workbooks" data-ar="كتيبات PDF">كتيبات PDF</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-en="Tools" data-ar="أدوات">أدوات</h2>
+      <div style="margin-top:2px"><span class="badge" data-en="11 tools" data-ar="11 أداة">11 أداة</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Everyday IT support tools: network scanning, tickets, diagnosis and inventory." data-ar="أدوات شغل الدعم الفني اليومي: فحص الشبكة، تذاكر، تشخيص، وجرد.">أدوات شغل الدعم الفني اليومي: فحص الشبكة، تذاكر، تشخيص، وجرد.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <button class="btn secondary" type="button" onclick="showPanel('scanner')" data-en="LAN Scanner" data-ar="ماسح الشبكة">ماسح الشبكة</button>
+        <button class="btn secondary" type="button" onclick="showPanel('tickets')" data-en="Helpdesk Log" data-ar="سجل الأعطال">سجل الأعطال</button>
+        <button class="btn secondary" type="button" onclick="showPanel('diag')" data-en="Diagnosis" data-ar="مخططات التشخيص">مخططات التشخيص</button>
+        <button class="btn secondary" type="button" onclick="showPanel('cables')" data-en="Cables &amp; Ports" data-ar="الكابلات والبورتات">الكابلات والبورتات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('cctv')" data-en="CCTV Planner" data-ar="مخطط الكاميرات">مخطط الكاميرات</button>
+        <button class="btn secondary" type="button" onclick="showPanel('assets')" data-en="Asset Inventory" data-ar="جرد الأصول">جرد الأصول</button>
+        <button class="btn secondary" type="button" onclick="showPanel('report')" data-en="Branded Report" data-ar="تقرير بعلامتك">تقرير بعلامتك</button>
+        <button class="btn secondary" type="button" onclick="showPanel('consult')" data-en="Book Consultation" data-ar="احجز استشارة">احجز استشارة</button>
+        <button class="btn secondary" type="button" onclick="showPanel('contact')" data-en="Contact Us" data-ar="تواصل معانا">تواصل معانا</button>
+        <button class="btn secondary" type="button" onclick="showPanel('pwa')" data-en="Install App" data-ar="تثبيت التطبيق">تثبيت التطبيق</button>
+        <button class="btn secondary" type="button" onclick="showPanel('security')" data-en="Security" data-ar="الأمان">الأمان</button>
+      </div>
+    </div>
+  </section>
 
 
   <!-- ============ SUBNET CALCULATOR ============ -->
-  <section id="panel-calc" class="panel active">
+  <section id="panel-calc" class="panel">
     <button class="lesson-btn" type="button" onclick="showLesson('calc')" data-en="Watch the lesson" data-ar="شاهد الشرح"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="lbl">شاهد الشرح</span></button>
     <div class="card">
       <label for="ip">IP address</label>
@@ -1299,9 +1384,10 @@ Branch South</textarea>
       <button class="btn" type="button" onclick="salCalc()" data-en="Calculate estimated salary" data-ar="احسب الراتب التقديري"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg><span class="lbl">احسب الراتب التقديري</span></button>
       <div id="salResult"></div>
       <div class="sal-note ar" data-en="This is an approximate estimate based on published labour-market data, and it changes with the company, city, your actual skills and your English level. Use it as a guide for negotiation, not as a final figure." data-ar="هذا تقدير تقريبي مبني على بيانات سوق العمل المعلنة، ويتغير حسب الشركة والمدينة ومهاراتك الفعلية ومستوى الإنجليزية. استخدمه كدليل للتفاوض وليس كرقم نهائي.">هذا تقدير تقريبي مبني على بيانات سوق العمل المعلنة، ويتغير حسب الشركة والمدينة ومهاراتك الفعلية ومستوى الإنجليزية. استخدمه كدليل للتفاوض وليس كرقم نهائي.</div>
+      <div class="sec-note ar" style="margin-top:12px" data-en="Two different tracks in Egypt — do not mix them. (1) Internal Help Desk / IT support is a ladder, not one flat number: it starts from 5,000 EGP in some companies, from 7,000 in others, and from 8,500 in others — 8,500 EGP is the legal private-sector minimum wage from 1 January 2027 — and it climbs with experience and skills to 15,000 EGP (sometimes to 20,000 with 1–2 years). The 5,000 and 7,000 starting points are what November 2026 ads showed before the new minimum took effect; they are not legal starting points after 1 January 2027. (2) BPO phone support in English B2/C1 (e.g. Teleperformance, New Cairo): no tech experience or certificates required — from 19,000 to 19,500 EGP net including KPIs; French account up to 31,975 EGP net (a language premium, not a normal IT support salary). Kuwait and Bahrain figures are low-confidence guide estimates only — no November 2026 ad was found for them. Certificates are &quot;preferred / Plus&quot; in the ads, not mandatory, so this calculator adds no pay premium for holding one." data-ar="مساران مختلفان في مصر — لا تخلط بينهما. (1) الدعم الفني الداخلي / Help Desk سلّم مش رقم واحد ثابت: بيبدأ من 5,000 جنيه في بعض الشركات، ومن 7,000 في شركات تانية، ومن 8,500 في شركات تالتة — و8,500 جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027 — وبيزيد مع الخبرة والمهارات لحد 15,000 جنيه (وأحيانًا لحد 20,000 بخبرة 1–2 سنة). ونقطتا البداية 5,000 و7,000 هما اللي إعلانات نوفمبر 2026 أظهرتهما قبل سريان الحد الأدنى الجديد؛ ومش نقاط بداية قانونية بعد 1 يناير 2027. (2) الدعم الهاتفي BPO بإنجليزية B2/C1 (مثل Teleperformance في القاهرة الجديدة): لا خبرة تقنية ولا شهادات مطلوبة — من 19,000 إلى 19,500 جنيه صافي شامل KPIs؛ والحساب الفرنسي حتى 31,975 جنيه صافي (علاوة لغة، مش مرتب دعم فني عادي). وأرقام الكويت والبحرين تقديرات أدلة بثقة منخفضة فقط — لم يُعثر على إعلان نوفمبر 2026 لهما. والشهادات «مفضّلة» في الإعلانات مش إلزامية، فالحاسبة دي مش بتضيف أي علاوة راتب لحامل الشهادة.">مساران مختلفان في مصر — لا تخلط بينهما. (1) الدعم الفني الداخلي / Help Desk سلّم مش رقم واحد ثابت: بيبدأ من 5,000 جنيه في بعض الشركات، ومن 7,000 في شركات تانية، ومن 8,500 في شركات تالتة — و8,500 جنيه هو الحد الأدنى القانوني للقطاع الخاص من 1 يناير 2027 — وبيزيد مع الخبرة والمهارات لحد 15,000 جنيه (وأحيانًا لحد 20,000 بخبرة 1–2 سنة). ونقطتا البداية 5,000 و7,000 هما اللي إعلانات نوفمبر 2026 أظهرتهما قبل سريان الحد الأدنى الجديد؛ ومش نقاط بداية قانونية بعد 1 يناير 2027. (2) الدعم الهاتفي BPO بإنجليزية B2/C1 (مثل Teleperformance في القاهرة الجديدة): لا خبرة تقنية ولا شهادات مطلوبة — من 19,000 إلى 19,500 جنيه صافي شامل KPIs؛ والحساب الفرنسي حتى 31,975 جنيه صافي (علاوة لغة، مش مرتب دعم فني عادي). وأرقام الكويت والبحرين تقديرات أدلة بثقة منخفضة فقط — لم يُعثر على إعلان نوفمبر 2026 لهما. والشهادات «مفضّلة» في الإعلانات مش إلزامية، فالحاسبة دي مش بتضيف أي علاوة راتب لحامل الشهادة.</div>
       <h3 style="margin-top:16px" data-en="What raises your salary?" data-ar="ما الذي يرفع راتبك؟">ما الذي يرفع راتبك؟</h3>
       <ul class="sal-tips ar">
-        <li data-en-html="A <b>CCNA</b> certification clearly raises your expected salary in Egypt and the Gulf." data-ar-html="شهادة <b>CCNA</b> ترفع الراتب المتوقع بشكل واضح في مصر والخليج.">شهادة <b>CCNA</b> ترفع الراتب المتوقع بشكل واضح في مصر والخليج.</li>
+        <li data-en-html="A <b>CCNA</b> is usually required for network-engineer roles (which in the ads ask for 3+ years of experience) — it is not a requirement for Tier 1 support." data-ar-html="شهادة <b>CCNA</b> مطلوبة عادة لوظائف مهندس الشبكات (اللي الإعلانات بتطلب فيها خبرة 3+ سنوات) — ومش شرط لدعم المستوى الأول.">شهادة <b>CCNA</b> مطلوبة عادة لوظائف مهندس الشبكات (اللي الإعلانات بتطلب فيها خبرة 3+ سنوات) — ومش شرط لدعم المستوى الأول.</li>
         <li data-en="Strong English + hands-on experience (even projects and training) make a difference in the interview." data-ar="إنجليزية قوية + خبرة عملية (حتى لو مشاريع وتدريب) تفرق في المقابلة.">إنجليزية قوية + خبرة عملية (حتى لو مشاريع وتدريب) تفرق في المقابلة.</li>
         <li data-en="Extra skills in demand: Active Directory, Office 365, Cloud basics and Linux." data-ar="مهارات إضافية مطلوبة: Active Directory، Office 365، أساسيات Cloud وLinux.">مهارات إضافية مطلوبة: Active Directory، Office 365، أساسيات Cloud وLinux.</li>
         <li data-en="Record your achievements and numbers — e.g. resolving 30 support tickets a week — in your CV." data-ar="سجّل إنجازاتك وأرقامك (مثلاً: «حللت 30 تذكرة دعم أسبوعيًا») في السيرة الذاتية.">سجّل إنجازاتك وأرقامك (مثلاً: «حللت 30 تذكرة دعم أسبوعيًا») في السيرة الذاتية.</li>
@@ -2289,6 +2375,91 @@ Branch South</textarea>
         <div><button class="btn danger" type="button" onclick="assetClearAll()" data-en="Clear all" data-ar="مسح الكل">مسح الكل</button></div>
       </div>
     </div>
+  </section>
+  <!-- ============ CAREER START SIMULATOR ============ -->
+  <section id="panel-career" class="panel">
+    <div class="card">
+      <h2 data-en="Career Start Simulator" data-ar="محاكي بداية المسار">محاكي بداية المسار</h2>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="A complete journey from zero to your first job in IT — 9 stages. IT support is ONE door into IT, not the only door: stage 1 helps you choose your specialization freely — support, networking, system administration, cybersecurity, cloud, databases, or fast-entry BPO phone support — and stages 2–9 then walk you through the IT-support path in detail, as one of your options. Tick off each step you finish; your progress is saved in your browser. Every fact here comes from two source-checked research reports dated 29 November 2026, and anything not verified is labelled as such." data-ar="رحلة كاملة من الصفر إلى أول وظيفة في مجال الـ IT — 9 مراحل. الدعم الفني باب واحد من أبواب الـ IT، مش الباب الوحيد: المرحلة 1 بتساعدك تختار تخصصك بحرية — دعم فني، شبكات، إدارة أنظمة، أمن سيبراني، سحابة، قواعد بيانات، أو دعم هاتفي BPO كدخول سريع — والمراحل 2–9 بعدها بتمشي معاك في مسار الدعم الفني بالتفصيل، كواحد من اختياراتك. علّم على كل خطوة تنجزها وسيُحفظ تقدمك في متصفحك. كل الحقائق هنا من تقريري بحث موثَّقين بالمصادر بتاريخ 29 نوفمبر 2026، وأي معلومة لم يُتحقق منها موسومة كده صراحة.">رحلة كاملة من الصفر إلى أول وظيفة في مجال الـ IT — 9 مراحل. الدعم الفني باب واحد من أبواب الـ IT، مش الباب الوحيد: المرحلة 1 بتساعدك تختار تخصصك بحرية — دعم فني، شبكات، إدارة أنظمة، أمن سيبراني، سحابة، قواعد بيانات، أو دعم هاتفي BPO كدخول سريع — والمراحل 2–9 بعدها بتمشي معاك في مسار الدعم الفني بالتفصيل، كواحد من اختياراتك. علّم على كل خطوة تنجزها وسيُحفظ تقدمك في متصفحك. كل الحقائق هنا من تقريري بحث موثَّقين بالمصادر بتاريخ 29 نوفمبر 2026، وأي معلومة لم يُتحقق منها موسومة كده صراحة.</div>
+      <div id="careerProgress" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px">
+        <div><button class="btn secondary" type="button" onclick="careerReset()" data-en="Reset progress" data-ar="إعادة تعيين التقدم">إعادة تعيين التقدم</button></div>
+      </div>
+      <div class="sec-note" style="margin-top:12px" data-en="About the sources: prices in USD are from the US list and vary by country and tax — confirm on comptia.org / cisco.com before paying. Salaries are ranges from multiple sources that disagree with each other, not guarantees. Anything not verified is labelled Unverified." data-ar="ملاحظة عن المصادر: الأسعار بالدولار من القائمة الأمريكية وقد تختلف حسب البلد والضريبة — أكّدها على comptia.org / cisco.com قبل الدفع. الرواتب نطاقات من مصادر متعددة تختلف فيما بينها وليست ضمانات. وأي معلومة لم يُتحقق منها موسومة «غير مؤكد».">ملاحظة عن المصادر: الأسعار بالدولار من القائمة الأمريكية وقد تختلف حسب البلد والضريبة — أكّدها على comptia.org / cisco.com قبل الدفع. الرواتب نطاقات من مصادر متعددة تختلف فيما بينها وليست ضمانات. وأي معلومة لم يُتحقق منها موسومة «غير مؤكد».</div>
+    </div>
+    <div class="card">
+      <h2 data-en="The 9 stages" data-ar="المراحل التسع">المراحل التسع</h2>
+      <div id="careerNav"></div>
+    </div>
+    <div id="careerBody"></div>
+  </section>
+  <!-- ============ ABOUT THIS PROJECT ============ -->
+  <section id="panel-about" class="panel">
+  <div class="card about">
+    <h2 data-en="About this project" data-ar="عن المشروع">عن المشروع</h2>
+    <p data-en="NetTools is a hands-on networking toolkit built by Amr Mahdey, an IT support specialist studying for the CCNA. It turns networking fundamentals into tools you can actually use: calculate subnets, design VLSM schemes, work with IPv6, convert binary, and test yourself with quizzes, flashcards, and a timed exam. Everything runs entirely in your browser — no accounts, no servers, and no data ever leaves your device." data-ar="NetTools أداة شبكات عملية بناها عمرو مهدي، أخصائي دعم فني بيدرس CCNA. بتحوّل أساسيات الشبكات لأدوات تقدر تستخدمها فعلًا: احسب Subnet، وصمم VLSM، واشتغل مع IPv6، وحوّل ثنائي، واختبر نفسك باختبارات وبطاقات وامتحان مؤقت. كل حاجة بتشتغل في متصفحك بالكامل — من غير حسابات ولا خوادم، وبياناتك مش بتخرج من جهازك.">NetTools أداة شبكات عملية بناها عمرو مهدي، أخصائي دعم فني بيدرس CCNA. بتحوّل أساسيات الشبكات لأدوات تقدر تستخدمها فعلًا: احسب Subnet، وصمم VLSM، واشتغل مع IPv6، وحوّل ثنائي، واختبر نفسك باختبارات وبطاقات وامتحان مؤقت. كل حاجة بتشتغل في متصفحك بالكامل — من غير حسابات ولا خوادم، وبياناتك مش بتخرج من جهازك.</p>
+    <h2 style="margin-top:20px" data-en="Networking work in this project" data-ar="شغل الشبكات في المشروع ده">شغل الشبكات في المشروع ده</h2>
+    <div class="about-list">
+      <div class="about-item"><b data-en="Subnet Calculator" data-ar="حاسبة Subnet">حاسبة Subnet</b> — <span data-en="Finds network and broadcast addresses, masks, first/last usable hosts, IP class and address type for any IPv4 address." data-ar="بتحسب عنوان الشبكة والبث والأقنعة وأول وآخر جهاز صالح ونوع العنوان لأي عنوان IPv4.">بتحسب عنوان الشبكة والبث والأقنعة وأول وآخر جهاز صالح ونوع العنوان لأي عنوان IPv4.</span></div>
+      <div class="about-item"><b data-en="CCNA Quiz" data-ar="اختبار CCNA">اختبار CCNA</b> — <span data-en="A 30-question CCNA quiz with explanations for every answer." data-ar="اختبار CCNA من 30 سؤالًا مع شرح لكل إجابة.">اختبار CCNA من 30 سؤالًا مع شرح لكل إجابة.</span></div>
+      <div class="about-item"><b data-en="Subnet Practice" data-ar="تدريب Subnetting">تدريب Subnetting</b> — <span data-en="Random networks to solve by hand — network, broadcast, hosts and mask — with every answer checked." data-ar="شبكات عشوائية تحلها بنفسك — الشبكة والبث والأجهزة والقناع — مع تصحيح كل إجابة.">شبكات عشوائية تحلها بنفسك — الشبكة والبث والأجهزة والقناع — مع تصحيح كل إجابة.</span></div>
+      <div class="about-item"><b data-en="Infinite Trainer" data-ar="المدرب اللانهائي">المدرب اللانهائي</b> — <span data-en="Endless subnetting questions with XP points and levels, from beginner to network expert." data-ar="أسئلة Subnetting لا نهائية بنقاط XP ومستويات، من مبتدئ لخبير شبكات.">أسئلة Subnetting لا نهائية بنقاط XP ومستويات، من مبتدئ لخبير شبكات.</span></div>
+      <div class="about-item"><b data-en="Binary Trainer" data-ar="مدرب الثنائي">مدرب الثنائي</b> — <span data-en="Drills decimal to 8-bit binary conversion in both directions — the maths behind subnet masks." data-ar="تدريب على التحويل بين العشري والثنائي 8-bit في الاتجاهين — أساس أقنعة الـ Subnet.">تدريب على التحويل بين العشري والثنائي 8-bit في الاتجاهين — أساس أقنعة الـ Subnet.</span></div>
+      <div class="about-item"><b data-en="VLSM Calculator" data-ar="حاسبة VLSM">حاسبة VLSM</b> — <span data-en="Carves one base network into right-sized subnets based on the hosts each one needs, largest first." data-ar="بتقسم شبكة أساسية لشبكات فرعية بالمقاس الصح حسب عدد الأجهزة، من الأكبر للأصغر.">بتقسم شبكة أساسية لشبكات فرعية بالمقاس الصح حسب عدد الأجهزة، من الأكبر للأصغر.</span></div>
+      <div class="about-item"><b data-en="Wildcard Mask" data-ar="القناع العكسي">القناع العكسي</b> — <span data-en="Converts a subnet mask (dotted or CIDR) into its inverse mask, used in ACLs and OSPF." data-ar="بيحوّل قناع الشبكة (منقّط أو CIDR) للقناع العكسي المستخدم في ACLs وOSPF.">بيحوّل قناع الشبكة (منقّط أو CIDR) للقناع العكسي المستخدم في ACLs وOSPF.</span></div>
+      <div class="about-item"><b data-en="Flashcards" data-ar="البطاقات التعليمية">البطاقات التعليمية</b> — <span data-en="14 flashcards covering DHCP, DNS, OSI, ports and core networking terms." data-ar="14 بطاقة تعليمية عن DHCP وDNS وOSI والمنافذ وأساسيات الشبكات.">14 بطاقة تعليمية عن DHCP وDNS وOSI والمنافذ وأساسيات الشبكات.</span></div>
+      <div class="about-item"><b data-en="My Progress" data-ar="تقدمي">تقدمي</b> — <span data-en="Tracks your scores and progress across quizzes, labs and challenges, saved in your browser." data-ar="بيتتبع نتائجك وتقدمك في الاختبارات والمعامل والتحديات، ومحفوظ في متصفحك.">بيتتبع نتائجك وتقدمك في الاختبارات والمعامل والتحديات، ومحفوظ في متصفحك.</span></div>
+      <div class="about-item"><b data-en="IPv6 Calculator" data-ar="حاسبة IPv6">حاسبة IPv6</b> — <span data-en="Handles compressed (::) notation and shows network, first/last addresses, total count, prefix and address type." data-ar="بتتعامل مع الصيغة المختصرة (::) وبتعرض الشبكة وأول وآخر عنوان والعدد الكلي والبادئة ونوع العنوان.">بتتعامل مع الصيغة المختصرة (::) وبتعرض الشبكة وأول وآخر عنوان والعدد الكلي والبادئة ونوع العنوان.</span></div>
+      <div class="about-item"><b data-en="Supernet" data-ar="تجميع الشبكات">تجميع الشبكات</b> — <span data-en="Combines contiguous networks into the smallest single summary route, and explains when aggregation is impossible." data-ar="بتجمع الشبكات المتجاورة في أصغر مسار ملخّص واحد، وبتوضح إمتى التجميع مستحيل.">بتجمع الشبكات المتجاورة في أصغر مسار ملخّص واحد، وبتوضح إمتى التجميع مستحيل.</span></div>
+      <div class="about-item"><b data-en="Exam Mode" data-ar="وضع الامتحان">وضع الامتحان</b> — <span data-en="A timed 20-question exam (30 minutes) with a full per-question review at the end." data-ar="امتحان مؤقت من 20 سؤالًا (30 دقيقة) مع مراجعة كاملة لكل سؤال في النهاية.">امتحان مؤقت من 20 سؤالًا (30 دقيقة) مع مراجعة كاملة لكل سؤال في النهاية.</span></div>
+      <div class="about-item"><b data-en="Reference Tables" data-ar="الجداول المرجعية">الجداول المرجعية</b> — <span data-en="All 7 OSI layers, common ports and protocols, and the RFC 1918 private address ranges in one place." data-ar="طبقات OSI السبع، والمنافذ والبروتوكولات الشائعة، ونطاقات العناوين الخاصة RFC 1918 في مكان واحد.">طبقات OSI السبع، والمنافذ والبروتوكولات الشائعة، ونطاقات العناوين الخاصة RFC 1918 في مكان واحد.</span></div>
+      <div class="about-item"><b data-en="Cheat Sheet" data-ar="ورقة الغش">ورقة الغش</b> — <span data-en="A quick table of /16, /20 and /24 to /30 with masks, subnets per /24 and usable hosts at a glance." data-ar="جدول سريع لـ /16 و/20 و/24 حتى /30 بالأقنعة وعدد الشبكات والأجهزة الصالحة.">جدول سريع لـ /16 و/20 و/24 حتى /30 بالأقنعة وعدد الشبكات والأجهزة الصالحة.</span></div>
+      <div class="about-item"><b data-en="Troubleshooting Simulator" data-ar="محاكي الأعطال">محاكي الأعطال</b> — <span data-en="14 realistic network-fault cases with a simulated terminal (ping, ipconfig, nslookup, tracert) — diagnose the fault, pick the fix, read the explanation in Arabic." data-ar="14 حالة عطل واقعية بطرفية محاكاة (ping وipconfig وnslookup وtracert) — شخّص العطل واختار الحل واقرأ الشرح بالعربي.">14 حالة عطل واقعية بطرفية محاكاة (ping وipconfig وnslookup وtracert) — شخّص العطل واختار الحل واقرأ الشرح بالعربي.</span></div>
+      <div class="about-item"><b data-en="Network Designer" data-ar="مصمم الشبكات">مصمم الشبكات</b> — <span data-en="Enter departments and host counts (or use a preset) and get a full VLSM plan with VLANs, gateways and DNS, printable and copyable." data-ar="دخل الإدارات وعدد الأجهزة (أو استخدم إعداد جاهز) وخد خطة VLSM كاملة بـ VLANs والبوابات وDNS، قابلة للطباعة والنسخ.">دخل الإدارات وعدد الأجهزة (أو استخدم إعداد جاهز) وخد خطة VLSM كاملة بـ VLANs والبوابات وDNS، قابلة للطباعة والنسخ.</span></div>
+      <div class="about-item"><b data-en="CCNA Question Bank" data-ar="بنك أسئلة CCNA">بنك أسئلة CCNA</b> — <span data-en="200 CCNA 200-301 questions across 10 topics, each with an Arabic explanation, plus per-topic score tracking." data-ar="200 سؤال CCNA 200-301 في 10 مواضيع، كل سؤال بشرح عربي، مع تتبع النتيجة لكل موضوع.">200 سؤال CCNA 200-301 في 10 مواضيع، كل سؤال بشرح عربي، مع تتبع النتيجة لكل موضوع.</span></div>
+      <div class="about-item"><b data-en="Interview Questions" data-ar="أسئلة المقابلات">أسئلة المقابلات</b> — <span data-en="46 real IT support and networking interview questions in English and Arabic with model answers, plus salary ranges for Egypt and the Gulf." data-ar="46 سؤال مقابلة حقيقي للدعم الفني والشبكات بالإنجليزي والعربي مع إجابات نموذجية، ونطاقات رواتب لمصر والخليج.">46 سؤال مقابلة حقيقي للدعم الفني والشبكات بالإنجليزي والعربي مع إجابات نموذجية، ونطاقات رواتب لمصر والخليج.</span></div>
+      <div class="about-item"><b data-en="Daily Challenge" data-ar="التحدي اليومي">التحدي اليومي</b> — <span data-en="One new subnetting question every day, with a streak counter, XP points and levels." data-ar="سؤال Subnetting جديد كل يوم، مع عدّاد استمرارية ونقاط XP ومستويات.">سؤال Subnetting جديد كل يوم، مع عدّاد استمرارية ونقاط XP ومستويات.</span></div>
+      <div class="about-item"><b data-en="Video Lessons" data-ar="دروس الفيديو">دروس الفيديو</b> — <span data-en="Every tool links to its video lesson on the «شبكات مع عمرو» channel — coming soon." data-ar="كل أداة مرتبطة بدرس فيديو من قناة «شبكات مع عمرو» — قريبًا.">كل أداة مرتبطة بدرس فيديو من قناة «شبكات مع عمرو» — قريبًا.</span></div>
+      <div class="about-item"><b data-en="Network Lab" data-ar="المعمل التفاعلي">المعمل التفاعلي</b> — <span data-en="A drag-and-drop network lab: build a topology, connect devices, and test connectivity with ping." data-ar="معمل شبكات بالسحب والإفلات: ابنِ الشبكة ووصّل الأجهزة واختبر الاتصال بـ ping.">معمل شبكات بالسحب والإفلات: ابنِ الشبكة ووصّل الأجهزة واختبر الاتصال بـ ping.</span></div>
+      <div class="about-item"><b data-en="Full Exam Simulator" data-ar="محاكي الامتحان الكامل">محاكي الامتحان الكامل</b> — <span data-en="60 new questions covering all six CCNA domains, with a 90-minute countdown and a full per-domain report." data-ar="60 سؤالًا جديدًا تغطي مجالات CCNA الستة، مع عدّاد 90 دقيقة وتقرير كامل لكل مجال.">60 سؤالًا جديدًا تغطي مجالات CCNA الستة، مع عدّاد 90 دقيقة وتقرير كامل لكل مجال.</span></div>
+      <div class="about-item"><b data-en="Advanced Lab" data-ar="المعمل المتقدم">المعمل المتقدم</b> — <span data-en="Advanced OSPF, BGP and VLAN lab scenarios with guided steps and checks." data-ar="سيناريوهات معمل متقدمة لـ OSPF وBGP وVLAN بخطوات موجَّهة وفحص.">سيناريوهات معمل متقدمة لـ OSPF وBGP وVLAN بخطوات موجَّهة وفحص.</span></div>
+      <div class="about-item"><b data-en="Fault Generator" data-ar="مولّد الأعطال">مولّد الأعطال</b> — <span data-en="An infinite generator of troubleshooting scenarios — a new fault to diagnose every time." data-ar="مولّد لا نهائي لسيناريوهات الأعطال — عطل جديد تشخّصه كل مرة.">مولّد لا نهائي لسيناريوهات الأعطال — عطل جديد تشخّصه كل مرة.</span></div>
+      <div class="about-item"><b data-en="Enterprise Designer" data-ar="مصمم الشركات">مصمم الشركات</b> — <span data-en="Designs a full multi-site enterprise network: addressing, VLANs, routing and services." data-ar="بيصمم شبكة مؤسسة كاملة متعددة المواقع: عناوين وVLANs وتوجيه وخدمات.">بيصمم شبكة مؤسسة كاملة متعددة المواقع: عناوين وVLANs وتوجيه وخدمات.</span></div>
+      <div class="about-item"><b data-en="IPv6 Planner" data-ar="مخطط IPv6">مخطط IPv6</b> — <span data-en="Plans IPv6 addressing for a whole site: prefixes per segment, gateways and allocation." data-ar="بيخطط عناوين IPv6 لموقع كامل: بادئة لكل جزء وبوابات وتوزيع.">بيخطط عناوين IPv6 لموقع كامل: بادئة لكل جزء وبوابات وتوزيع.</span></div>
+      <div class="about-item"><b data-en="Packet Analyzer" data-ar="محلل الحزم">محلل الحزم</b> — <span data-en="A Wireshark-style packet analyzer trainer: read captures and answer what the traffic shows." data-ar="مدرب محلل حزم بأسلوب Wireshark: اقرأ اللقطات وجاوب على اللي بتقوله الحركة.">مدرب محلل حزم بأسلوب Wireshark: اقرأ اللقطات وجاوب على اللي بتقوله الحركة.</span></div>
+      <div class="about-item"><b data-en="Cost Calculator" data-ar="حاسبة التكلفة">حاسبة التكلفة</b> — <span data-en="Builds a network bill of materials — devices, cables and licences — and totals the cost." data-ar="بيبني قائمة كميات للشبكة — أجهزة وكابلات وتراخيص — ويحسب التكلفة الإجمالية.">بيبني قائمة كميات للشبكة — أجهزة وكابلات وتراخيص — ويحسب التكلفة الإجمالية.</span></div>
+      <div class="about-item"><b data-en="Worksheets" data-ar="أوراق عمل">أوراق عمل</b> — <span data-en="Generates printable subnetting worksheets with problems and an answer key." data-ar="بيولّد أوراق عمل Subnetting قابلة للطباعة بالمسائل ومفتاح الإجابة.">بيولّد أوراق عمل Subnetting قابلة للطباعة بالمسائل ومفتاح الإجابة.</span></div>
+      <div class="about-item"><b data-en="Oral Exam" data-ar="الامتحان الشفوي">الامتحان الشفوي</b> — <span data-en="A CCNA oral exam simulator: answer out loud and check your answer against the model." data-ar="محاكي امتحان شفوي لـ CCNA: جاوب بصوت عالٍ وقارن إجابتك بالإجابة النموذجية.">محاكي امتحان شفوي لـ CCNA: جاوب بصوت عالٍ وقارن إجابتك بالإجابة النموذجية.</span></div>
+      <div class="about-item"><b data-en="CLI Trainer" data-ar="مدرب أوامر سيسكو">مدرب أوامر سيسكو</b> — <span data-en="Guided Cisco CLI lessons with a practice terminal and instant feedback." data-ar="دروس موجَّهة لأوامر سيسكو CLI مع طرفية تدريب ورد فوري.">دروس موجَّهة لأوامر سيسكو CLI مع طرفية تدريب ورد فوري.</span></div>
+      <div class="about-item"><b data-en="Mock Interview" data-ar="محاكي المقابلات">محاكي المقابلات</b> — <span data-en="A full mock interview with timed questions and a score at the end." data-ar="محاكاة مقابلة كاملة بأسئلة مؤقتة ودرجة في النهاية.">محاكاة مقابلة كاملة بأسئلة مؤقتة ودرجة في النهاية.</span></div>
+      <div class="about-item"><b data-en="Salary Calculator" data-ar="حاسبة الرواتب">حاسبة الرواتب</b> — <span data-en="Estimates monthly IT support and networking pay by country, experience and certs, from November 2026 job ads." data-ar="بتقدّر الراتب الشهري للدعم الفني والشبكات حسب الدولة والخبرة والشهادات، من إعلانات نوفمبر 2026.">بتقدّر الراتب الشهري للدعم الفني والشبكات حسب الدولة والخبرة والشهادات، من إعلانات نوفمبر 2026.</span></div>
+      <div class="about-item"><b data-en="LAN Scanner" data-ar="ماسح الشبكة">ماسح الشبكة</b> — <span data-en="Simulates a LAN scan: discover devices, vendors and open ports on a network." data-ar="بيحاكي فحص شبكة محلية: اكتشف الأجهزة والشركات المصنعة والمنافذ المفتوحة.">بيحاكي فحص شبكة محلية: اكتشف الأجهزة والشركات المصنعة والمنافذ المفتوحة.</span></div>
+      <div class="about-item"><b data-en="Helpdesk Log" data-ar="سجل الأعطال">سجل الأعطال</b> — <span data-en="Log support tickets with status, priority and resolution, and track what is still open." data-ar="سجّل تذاكر الدعم بالحالة والأولوية والحل، وتتبع اللي لسه مفتوح.">سجّل تذاكر الدعم بالحالة والأولوية والحل، وتتبع اللي لسه مفتوح.</span></div>
+      <div class="about-item"><b data-en="Diagnosis" data-ar="مخططات التشخيص">مخططات التشخيص</b> — <span data-en="Step-by-step diagnosis flowcharts for the most common support problems." data-ar="مخططات تشخيص خطوة بخطوة لأشهر مشاكل الدعم الفني.">مخططات تشخيص خطوة بخطوة لأشهر مشاكل الدعم الفني.</span></div>
+      <div class="about-item"><b data-en="Bandwidth Calculator" data-ar="حاسبة الباندويث">حاسبة الباندويث</b> — <span data-en="Calculates the bandwidth a set of users and applications really needs." data-ar="بتحسب الباندويث اللي مجموعة مستخدمين وتطبيقات محتاجاه فعلًا.">بتحسب الباندويث اللي مجموعة مستخدمين وتطبيقات محتاجاه فعلًا.</span></div>
+      <div class="about-item"><b data-en="Cables &amp; Ports" data-ar="الكابلات والبورتات">الكابلات والبورتات</b> — <span data-en="Straight-through vs crossover, Cat5e/Cat6 copper, single-mode vs multi-mode fiber, and port types." data-ar="كابلات Straight-through مقابل Crossover، ونحاس Cat5e/Cat6، وألياف أحادية مقابل متعددة الأنماط، وأنواع المنافذ.">كابلات Straight-through مقابل Crossover، ونحاس Cat5e/Cat6، وألياف أحادية مقابل متعددة الأنماط، وأنواع المنافذ.</span></div>
+      <div class="about-item"><b data-en="CCNA Tracker" data-ar="متتبع منهج CCNA">متتبع منهج CCNA</b> — <span data-en="Track every CCNA 200-301 syllabus topic as you study it, with your progress saved." data-ar="تتبع كل موضوع في منهج CCNA 200-301 أثناء مذاكرتك، وتقدمك محفوظ.">تتبع كل موضوع في منهج CCNA 200-301 أثناء مذاكرتك، وتقدمك محفوظ.</span></div>
+      <div class="about-item"><b data-en="CV Builder" data-ar="باني السيرة الذاتية">باني السيرة الذاتية</b> — <span data-en="Builds a one-page, ATS-friendly CV with all sections, and checks it for ATS keywords." data-ar="بيبني سيرة ذاتية من صفحة واحدة متوافقة مع ATS بكل الأقسام، ويفحص كلماتها المفتاحية.">بيبني سيرة ذاتية من صفحة واحدة متوافقة مع ATS بكل الأقسام، ويفحص كلماتها المفتاحية.</span></div>
+      <div class="about-item"><b data-en="Cert Roadmap" data-ar="خريطة الشهادات">خريطة الشهادات</b> — <span data-en="The certification path in order — A+, Network+, CCNA, CCNP — with exam codes, prices and study time." data-ar="مسار الشهادات بالترتيب — A+ وNetwork+ وCCNA وCCNP — بأكواد الامتحانات والأسعار ومدة المذاكرة.">مسار الشهادات بالترتيب — A+ وNetwork+ وCCNA وCCNP — بأكواد الامتحانات والأسعار ومدة المذاكرة.</span></div>
+      <div class="about-item"><b data-en="Monthly Championship" data-ar="البطولة الشهرية">البطولة الشهرية</b> — <span data-en="A monthly subnetting championship with a leaderboard for the best scores." data-ar="بطولة Subnetting شهرية بلوحة صدارة لأفضل النتائج.">بطولة Subnetting شهرية بلوحة صدارة لأفضل النتائج.</span></div>
+      <div class="about-item"><b data-en="Contact Us" data-ar="تواصل معانا">تواصل معانا</b> — <span data-en="Send a message to Amr Mahdey about the app, the lessons, or the channel." data-ar="ابعت رسالة لعمرو مهدي عن التطبيق أو الدروس أو القناة.">ابعت رسالة لعمرو مهدي عن التطبيق أو الدروس أو القناة.</span></div>
+      <div class="about-item"><b data-en="PDF Workbooks" data-ar="كتيبات PDF">كتيبات PDF</b> — <span data-en="Downloadable subnetting practice workbooks as PDF files." data-ar="كتيبات تدريب Subnetting قابلة للتنزيل كملفات PDF.">كتيبات تدريب Subnetting قابلة للتنزيل كملفات PDF.</span></div>
+      <div class="about-item"><b data-en="CCNA Reference" data-ar="مرجع CCNA السريع">مرجع CCNA السريع</b> — <span data-en="A fast CCNA 200-301 reference: commands, tables and key facts on one screen." data-ar="مرجع سريع لـ CCNA 200-301: أوامر وجداول وحقائق أساسية في شاشة واحدة.">مرجع سريع لـ CCNA 200-301: أوامر وجداول وحقائق أساسية في شاشة واحدة.</span></div>
+      <div class="about-item"><b data-en="Branded Report" data-ar="تقرير بعلامتك">تقرير بعلامتك</b> — <span data-en="Builds a branded network report document with your name and the app identity." data-ar="بيبني مستند تقرير شبكات بعلامتك واسمك وهوية التطبيق.">بيبني مستند تقرير شبكات بعلامتك واسمك وهوية التطبيق.</span></div>
+      <div class="about-item"><b data-en="Book Consultation" data-ar="احجز استشارة">احجز استشارة</b> — <span data-en="Book a one-to-one consultation session about networking and your career path." data-ar="احجز جلسة استشارة فردية عن الشبكات ومسارك المهني.">احجز جلسة استشارة فردية عن الشبكات ومسارك المهني.</span></div>
+      <div class="about-item"><b data-en="Install App" data-ar="تثبيت التطبيق">تثبيت التطبيق</b> — <span data-en="Install NetTools on your phone home screen and keep using it offline." data-ar="ثبّت NetTools على شاشة هاتفك واستخدمه من غير إنترنت.">ثبّت NetTools على شاشة هاتفك واستخدمه من غير إنترنت.</span></div>
+      <div class="about-item"><b data-en="Security" data-ar="الأمان">الأمان</b> — <span data-en="A PIN lock and an encrypted vault that protect your saved data on this device." data-ar="قفل برقم سري وخزنة مشفرة بتحمي بياناتك المحفوظة على جهازك.">قفل برقم سري وخزنة مشفرة بتحمي بياناتك المحفوظة على جهازك.</span></div>
+      <div class="about-item"><b data-en="Config Generator" data-ar="مولّد الإعدادات">مولّد الإعدادات</b> — <span data-en="Generates ready Cisco IOS configurations for switches and routers from your inputs." data-ar="بيولّد إعدادات Cisco IOS جاهزة للسويتشات والراوترات من مدخلاتك.">بيولّد إعدادات Cisco IOS جاهزة للسويتشات والراوترات من مدخلاتك.</span></div>
+      <div class="about-item"><b data-en="Topology Lab" data-ar="مختبر الشبكة">مختبر الشبكة</b> — <span data-en="A visual topology lab: place devices, draw links, and trace the path between them." data-ar="مختبر شبكة مرئي: حط الأجهزة وارسم الوصلات وتتبع المسار بينها.">مختبر شبكة مرئي: حط الأجهزة وارسم الوصلات وتتبع المسار بينها.</span></div>
+      <div class="about-item"><b data-en="Network Docs" data-ar="توثيق الشبكة">توثيق الشبكة</b> — <span data-en="Generates network documentation: inventory, addressing tables and change notes." data-ar="بيولّد توثيق للشبكة: جرد وجداول عناوين وملاحظات تغييرات.">بيولّد توثيق للشبكة: جرد وجداول عناوين وملاحظات تغييرات.</span></div>
+      <div class="about-item"><b data-en="CLI Sandbox" data-ar="مختبر CLI">مختبر CLI</b> — <span data-en="A free Cisco CLI sandbox to practise commands without breaking anything." data-ar="مختبر أوامر سيسكو حر تتدرب فيه على الأوامر من غير ما تكسر حاجة.">مختبر أوامر سيسكو حر تتدرب فيه على الأوامر من غير ما تكسر حاجة.</span></div>
+      <div class="about-item"><b data-en="AD Lab" data-ar="معمل Active Directory">معمل Active Directory</b> — <span data-en="A simulated domain (corp.local) with guided scenarios: users, OUs, groups and Group Policy." data-ar="نطاق محاكى (corp.local) بسيناريوهات موجَّهة: مستخدمون وOUs ومجموعات وGroup Policy.">نطاق محاكى (corp.local) بسيناريوهات موجَّهة: مستخدمون وOUs ومجموعات وGroup Policy.</span></div>
+      <div class="about-item"><b data-en="PowerShell Trainer" data-ar="مدرب PowerShell">مدرب PowerShell</b> — <span data-en="Interactive lessons and a practice terminal for the PowerShell commands support uses daily." data-ar="دروس تفاعلية وطرفية تدريب لأوامر PowerShell اللي الدعم الفني بيستخدمها يوميًا.">دروس تفاعلية وطرفية تدريب لأوامر PowerShell اللي الدعم الفني بيستخدمها يوميًا.</span></div>
+      <div class="about-item"><b data-en="CCTV Planner" data-ar="مخطط الكاميرات">مخطط الكاميرات</b> — <span data-en="Enter camera count, resolution, FPS and retention days and get PoE power, ports, bandwidth and storage." data-ar="دخل عدد الكاميرات والدقة وFPS وأيام الاحتفاظ وخد الطاقة والمنافذ والباندويث والتخزين.">دخل عدد الكاميرات والدقة وFPS وأيام الاحتفاظ وخد الطاقة والمنافذ والباندويث والتخزين.</span></div>
+      <div class="about-item"><b data-en="Asset Inventory" data-ar="جرد الأصول">جرد الأصول</b> — <span data-en="Track every device with purchase date, warranty end, assignment and lifecycle status, with warranty alerts and CSV export." data-ar="تتبع كل جهاز بتاريخ الشراء ونهاية الضمان والمُسند إليه وحالة دورة الحياة، مع تنبيهات ضمان وتصدير CSV.">تتبع كل جهاز بتاريخ الشراء ونهاية الضمان والمُسند إليه وحالة دورة الحياة، مع تنبيهات ضمان وتصدير CSV.</span></div>
+      <div class="about-item"><b data-en="Career Simulator" data-ar="محاكي بداية المسار">محاكي بداية المسار</b> — <span data-en="A guided 9-stage journey: first choose your IT specialization from 7 paths, then follow the IT-support path in detail — learning, certifications, salaries, interviews and the first 90 days — built on two source-checked research reports from November 2026." data-ar="رحلة موجَّهة من 9 مراحل: اختر تخصصك في الـ IT من 7 مسارات أولًا، وبعدين امشِ في مسار الدعم الفني بالتفصيل — تعلّم وشهادات ورواتب ومقابلات وأول 90 يوم — مبنية على تقريري بحث موثَّقين بالمصادر من نوفمبر 2026.">رحلة موجَّهة من 9 مراحل: اختر تخصصك في الـ IT من 7 مسارات أولًا، وبعدين امشِ في مسار الدعم الفني بالتفصيل — تعلّم وشهادات ورواتب ومقابلات وأول 90 يوم — مبنية على تقريري بحث موثَّقين بالمصادر من نوفمبر 2026.</span></div>
+    </div>
+  </div>
   </section>
 </main>
 
@@ -3584,14 +3755,25 @@ function mockBackToSetup() {
 }
 
 /* ================= BATCH 2: Salary calculator ================= */
+/* Salary bands verified from November 2026 job ads (deep research 29 Nov 2026).
+   Egypt internal Help Desk is a LADDER, not a flat range: it starts at 5,000 in some
+   companies, 7,000 in others, 8,500 in others (8,500 is the legal private-sector minimum
+   wage from 1 Jan 2027), and climbs with experience and skills to 15,000 — sometimes
+   to 20,000 with 1-2 years. The 5,000 / 7,000 starting points are what Nov 2026 ads
+   showed BEFORE the new minimum took effect; they are not legal starting points after
+   1 Jan 2027. BPO phone support (English B2/C1) is a separate track: 19,000-19,500 net.
+   Kuwait / Bahrain figures are low-confidence guide estimates only (no Nov 2026 ad found).
+   CERT_MULT is 1 for every cert: in the Nov 2026 Egypt ads, certs are "preferred / Plus",
+   NOT mandatory, and no verified pay premium for holding one was found — so the
+   calculator adds no cert premium. */
 var SALARY_DATA = {
-  eg: { label: 'مصر', labelEn: 'Egypt', cur: 'جنيه / شهريًا', curEn: 'EGP / month', base: [[8000, 12000], [12000, 18000], [18000, 28000], [25000, 40000]] },
-  sa: { label: 'السعودية', labelEn: 'Saudi Arabia', cur: 'ر.س / شهريًا', curEn: 'SAR / month', base: [[4000, 6000], [5000, 8000], [7000, 11000], [10000, 16000]] },
-  kw: { label: 'الكويت', labelEn: 'Kuwait', cur: 'د.ك / شهريًا', curEn: 'KWD / month', base: [[300, 450], [400, 600], [550, 800], [750, 1100]] },
-  bh: { label: 'البحرين', labelEn: 'Bahrain', cur: 'د.ب / شهريًا', curEn: 'BHD / month', base: [[300, 450], [400, 600], [550, 800], [750, 1100]] },
-  qa: { label: 'قطر', labelEn: 'Qatar', cur: 'ر.ق / شهريًا', curEn: 'QAR / month', base: [[4000, 6000], [5000, 8000], [7000, 11000], [10000, 16000]] }
+  eg: { label: 'مصر', labelEn: 'Egypt', cur: 'جنيه / شهريًا', curEn: 'EGP / month', base: [[5000, 15000], [15000, 20000], [15000, 19500], [18000, 19500]] },
+  sa: { label: 'السعودية', labelEn: 'Saudi Arabia', cur: 'ر.س / شهريًا', curEn: 'SAR / month', base: [[4500, 7000], [7000, 10000], [6000, 12000], [6000, 12000]] },
+  kw: { label: 'الكويت', labelEn: 'Kuwait', cur: 'د.ك / شهريًا', curEn: 'KWD / month', base: [[250, 600], [250, 600], [250, 600], [250, 600]] },
+  bh: { label: 'البحرين', labelEn: 'Bahrain', cur: 'د.ب / شهريًا', curEn: 'BHD / month', base: [[200, 450], [200, 450], [280, 400], [280, 400]] },
+  qa: { label: 'قطر', labelEn: 'Qatar', cur: 'ر.ق / شهريًا', curEn: 'QAR / month', base: [[3000, 4500], [3000, 4500], [3000, 4500], [3000, 4500]] }
 };
-var CERT_MULT = { none: 1, aplus: 1.1, netplus: 1.15, ccna: 1.35, ccnp: 1.6 };
+var CERT_MULT = { none: 1, aplus: 1, netplus: 1, ccna: 1, ccnp: 1 };
 function salaryEstimate(country, expIdx, cert) {
   var d = SALARY_DATA[country] || SALARY_DATA.eg;
   var m = CERT_MULT[cert] || 1;
@@ -3608,7 +3790,7 @@ function salCalc() {
   var certName = { none: currentLang === 'ar' ? 'بدون شهادات' : 'No certifications', aplus: 'CompTIA A+', netplus: 'CompTIA Network+', ccna: 'Cisco CCNA', ccnp: 'Cisco CCNP' }[cert];
   var expName = [currentLang === 'ar' ? '0 – 1 سنة' : '0 – 1 year', currentLang === 'ar' ? '1 – 3 سنوات' : '1 – 3 years', currentLang === 'ar' ? '3 – 5 سنوات' : '3 – 5 years', currentLang === 'ar' ? '+5 سنوات' : '5+ years'][e];
   document.getElementById('salResult').innerHTML =
-    '<div class="sal-big">' + r.low.toLocaleString('en-US') + ' – ' + r.high.toLocaleString('en-US') + ' ' + r.cur + '</div>' +
+    '<div class="sal-big">' + (currentLang === 'ar' ? 'من ' : 'from ') + r.low.toLocaleString('en-US') + (currentLang === 'ar' ? ' إلى ' : ' to ') + r.high.toLocaleString('en-US') + ' ' + r.cur + '</div>' +
     '<div class="sal-cur">' + (currentLang === 'ar' ? 'تقدير تقريبي — ' : 'Approximate estimate — ') + r.label + ' • ' + (currentLang === 'ar' ? 'خبرة ' : 'Experience: ') + expName + ' • ' + certName + '</div>';
 }
 
@@ -3647,7 +3829,7 @@ if (typeof document !== 'undefined') {
   }
 
   window.showPanel = function (name) {
-    var panels = ['calc', 'quiz', 'practice', 'trainer', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat', 'sim', 'design', 'bank', 'interview', 'daily', 'lessons', 'lab', 'cli', 'mock', 'salary', 'scanner', 'tickets', 'diag', 'bandwidth', 'cables', 'syllabus', 'cvbuilder', 'roadmap', 'champ', 'contact', 'workbooks', 'ccnaref', 'report', 'consult', 'pwa', 'examsim', 'advlab', 'infgen', 'entdesign', 'ipv6plan', 'pcap', 'cost', 'worksheet', 'oral', 'security', 'cfggen', 'topo', 'docgen', 'clisandbox', 'adlab', 'powershell', 'cctv', 'assets'];
+    var panels = ['home', 'calc', 'quiz', 'practice', 'trainer', 'binary', 'vlsm', 'wildcard', 'flash', 'progress', 'ipv6', 'supernet', 'exam', 'ref', 'cheat', 'sim', 'design', 'bank', 'interview', 'daily', 'lessons', 'lab', 'cli', 'mock', 'salary', 'scanner', 'tickets', 'diag', 'bandwidth', 'cables', 'syllabus', 'cvbuilder', 'roadmap', 'champ', 'contact', 'workbooks', 'ccnaref', 'report', 'consult', 'pwa', 'examsim', 'advlab', 'infgen', 'entdesign', 'ipv6plan', 'pcap', 'cost', 'worksheet', 'oral', 'security', 'cfggen', 'topo', 'docgen', 'clisandbox', 'adlab', 'powershell', 'cctv', 'assets', 'career', 'about'];
     panels.forEach(function (n) {
       var p = document.getElementById('panel-' + n);
       if (p) p.classList.toggle('active', n === name);
@@ -3668,6 +3850,7 @@ if (typeof document !== 'undefined') {
     if (name === 'adlab' && typeof adlabRender === 'function') { try { adlabRender(); } catch (e) {} }
     if (name === 'powershell' && typeof psRenderLessons === 'function') { try { psRenderLessons(); psRenderProgress(); } catch (e) {} }
     if (name === 'assets' && typeof assetRender === 'function') { try { assetRender(); } catch (e) {} }
+    if (name === 'career' && typeof careerRender === 'function') { try { careerRender(); } catch (e) {} }
   };
 
   window.calculate = function () {
@@ -4437,7 +4620,7 @@ var INTERVIEW_QS = [
 {en:'What is the OSI model? Name its layers.',ar:'ما هو نموذج OSI؟ اذكر طبقاته.',a:'نموذج من 7 طبقات: فيزيائية، ربط بيانات، شبكة، نقل، جلسة، عرض، تطبيق. يُستخدم لوصف وتشخيص مشاكل الشبكة طبقةً طبقة.',aEn:'A model of 7 layers: physical, data link, network, transport, session, presentation, application. It is used to describe and diagnose network problems layer by layer.'},
 {en:'What is the difference between IPv4 and IPv6?',ar:'ما الفرق بين IPv4 و IPv6؟',a:'IPv4 عناوينه 32 بت (نحو 4 مليارات عنوان) وIPv6 عناوينه 128 بت. IPv6 لا يحتاج NAT، ويستخدم NDP بدل ARP، وSLAAC للتكوين التلقائي.',aEn:'IPv4 addresses are 32 bits (about 4 billion addresses) and IPv6 addresses are 128 bits. IPv6 needs no NAT, and uses NDP instead of ARP, and SLAAC for automatic configuration.'},
 {en:'What is NAT?',ar:'ما هو NAT؟',a:'تحويل العناوين الخاصة إلى عنوان عام عند الخروج للإنترنت. PAT يشارك عنوانًا واحدًا بين عدة أجهزة باستخدام أرقام المنافذ.',aEn:'Translating private addresses to a public address when going out to the Internet. PAT shares one address among several devices using port numbers.'},
-{en:'How would you handle an angry user?',ar:'كيف تتعامل مع مستخدم غاضب؟',a:'أستمع بهدوء دون مقاطعة، وأتعاطف مع مشكلته، وأطمئنه أنني سأساعد، ثم أحل المشكلة خطوة بخطوة وأتابعه بعد الحل للتأكد من رضاه.',aEn:'I listen calmly without interrupting, empathize with their problem, reassure them that I will help, then solve the problem step by step and follow up after the fix to make sure they are satisfied.'},
+{en:'How would you handle an angry user?',ar:'كيف تتعامل مع مستخدم غاضب؟',a:'أستمع بهدوء دون مقاطعة، وأعترف بمشاعره، وألخّص المشكلة بكلماتي، وأحدد الخطوات التالية والتزامًا بالمتابعة — ولا أطلب منه تكرار كل شيء من البداية لأنه حُوِّل أكثر من مرة.',aEn:'I listen calmly without interrupting, acknowledge their feelings, summarise the problem in my own words, and set the next steps plus a follow-up commitment — and I do not ask them to repeat everything from the start, because they have already been transferred more than once.'},
 {en:'What is a VPN and when would you use one?',ar:'ما هو VPN ومتى تستخدمه؟',a:'نفق مشفر عبر الإنترنت للوصول الآمن لشبكة الشركة عن بُعد، ويُستخدم للعمل من المنزل أو الفروع وحماية البيانات على الشبكات العامة.',aEn:'An encrypted tunnel over the Internet for secure access to the company network remotely, used for working from home or from branches, and for protecting data on public networks.'},
 {en:'What is the difference between HTTP and HTTPS?',ar:'ما الفرق بين HTTP و HTTPS؟',a:'HTTPS هو HTTP مع تشفير TLS على المنفذ 443، فيحمي البيانات وكلمات المرور. HTTP على المنفذ 80 ويرسل البيانات كنص واضح.',aEn:'HTTPS is HTTP with TLS encryption on port 443, protecting data and passwords. HTTP is on port 80 and sends data as plain text.'},
 {en:'What is a firewall?',ar:'ما هو جدار الحماية؟',a:'نظام يفحص الحركة الداخلة والخارجة للشبكة ويمنع أو يسمح حسب قواعد، وهو خط الدفاع الأول ضد الوصول غير المصرح به.',aEn:'A system that inspects the incoming and outgoing traffic of the network and blocks or allows it according to rules, and it is the first line of defense against unauthorized access.'},
@@ -4463,20 +4646,31 @@ var INTERVIEW_QS = [
 {en:'What are your strengths and weaknesses?',ar:'ما نقاط قوتك وضعفك؟',a:'نقاط قوتي: الصبر مع المستخدمين، وحل المشاكل خطوة بخطوة، والتعلم الذاتي السريع. نقطة ضعفي: لغتي الإنجليزية في المحادثة ما زالت تتطور، وأعمل على تحسينها يوميًا.',aEn:'My strengths: patience with users, solving problems step by step, and fast self-learning. My weakness: my spoken English is still developing, and I work on improving it every day.'},
 {en:'What is a ticket system and why is it used?',ar:'ما هو نظام التذاكر ولماذا يُستخدم؟',a:'نظام لتسجيل طلبات الدعم وتتبعها وترتيب أولوياتها، فيضمن عدم ضياع أي طلب، ويقيس الأداء، ويبني قاعدة معرفة للحلول.',aEn:'A system for recording support requests, tracking them, and prioritizing them, ensuring no request is lost, measuring performance, and building a knowledge base of solutions.'},
 {en:'What is the difference between 32-bit and 64-bit systems?',ar:'ما الفرق بين نظامي 32 بت و 64 بت؟',a:'نظام 64 بت يتعامل مع ذاكرة أكبر من 4 جيجابايت ويشغل برامج 64 بت الأسرع، بينما 32 بت محدود بـ 4 جيجابايت تقريبًا.',aEn:'A 64-bit system handles more than 4 GB of memory and runs faster 64-bit programs, while a 32-bit system is limited to about 4 GB.'},
-{en:'Do you have experience with remote support tools?',ar:'هل لديك خبرة في أدوات الدعم عن بُعد؟',a:'نعم، استخدمت أدوات مثل AnyDesk وTeamViewer وQuick Assist للاتصال بأجهزة المستخدمين وحل مشاكلهم عن بُعد، مع شرح الخطوات لهم أثناء ذلك.',aEn:'Yes, I have used tools such as AnyDesk, TeamViewer, and Quick Assist to connect to user devices and solve their problems remotely, explaining the steps to them as I go.'}
+{en:'Do you have experience with remote support tools?',ar:'هل لديك خبرة في أدوات الدعم عن بُعد؟',a:'نعم، استخدمت أدوات مثل AnyDesk وTeamViewer وQuick Assist للاتصال بأجهزة المستخدمين وحل مشاكلهم عن بُعد، مع شرح الخطوات لهم أثناء ذلك.',aEn:'Yes, I have used tools such as AnyDesk, TeamViewer, and Quick Assist to connect to user devices and solve their problems remotely, explaining the steps to them as I go.'},
+{en:'What does an IP address starting with 169.254 mean?',ar:'ماذا يعني عنوان IP يبدأ بـ 169.254؟',a:'ده عنوان APIPA: الجهاز مقدرش يوصل لخادم DHCP فعيّن لنفسه عنوانًا من النطاق 169.254.0.0/16. افحص: هل خادم DHCP شغال؟ هل الكابل أو الواي فاي متصل؟ جرّب ipconfig /release ثم /renew.',aEn:'That is an APIPA address: the device could not reach a DHCP server, so it assigned itself an address from 169.254.0.0/16. Check: is the DHCP server up? Is the cable or Wi-Fi connected? Try ipconfig /release then /renew.'},
+{en:'A website does not open. How do you tell whether it is a DNS problem or no connectivity at all?',ar:'موقع لا يفتح. كيف تفرّق بين مشكلة DNS وانقطاع الاتصال؟',a:'اختبر بـ ping للبوابة، ثم ping لعنوان IP عام، ثم ping لاسم نطاق: لو الـ IP يرد والاسم لا يرد فالمشكلة DNS — جرّب nslookup وipconfig /flushdns. ولو لا شيء يرد فالمشكلة اتصال.',aEn:'Test with ping to the gateway, then ping a public IP, then ping a domain name: if the IP replies and the name does not, it is a DNS problem — try nslookup and ipconfig /flushdns. If nothing replies, it is a connectivity problem.'},
+{en:'A user asks you to reset their password. What do you do first?',ar:'مستخدم يطلب إعادة تعيين كلمة مروره. ماذا تفعل أولًا؟',a:'أتحقق من الهوية أولًا عبر قناة معروفة — لا أقبل تاريخ الميلاد أو رقم الموظف وحده، ولا أستعجل لأن المتصل يقول «أنا المدير» أو «أنا في المطار». بعد التحقق أعيد التعيين وأوثّق الطلب.',aEn:'Verify identity first through a known channel — do not accept date of birth or employee number alone, and do not rush because the caller says "I am the manager" or "I am at the airport". After verifying, reset the password and document the request.'},
+{en:'A user clicked a phishing link and entered their password. What do you do?',ar:'مستخدم نقر رابط تصيّد وأدخل كلمة مروره. ماذا تفعل؟',a:'أشكره على سرعة الإبلاغ — الإبلاغ السريع ينقذ الموقف. أتبع إجراء الحادث المعتمد وأشرك فريق الأمن فورًا: تغيير كلمة المرور من قناة آمنة، وفحص الجهاز، وتوثيق ما حدث. ولا ألومه.',aEn:'Thank them for reporting fast — fast reporting saves the situation. Follow the approved incident procedure and involve the security team immediately: change the password through a safe channel, check the device, and document what happened. Do not blame them.'},
+{en:'You have 8–20 open tickets. Which do you handle first?',ar:'عندك 8–20 تذكرة مفتوحة. بأي واحدة تبدأ؟',a:'أرتّب حسب الأثر والإلحاح واتفاقية مستوى الخدمة (SLA) — لا حسب من يصرخ أعلى أو الأسهل. تذكرة توقف عمل فريق كامل قبل تذكرة جهاز واحد، وأوثّق الأولوية وأبلّغ المتأثرين.',aEn:'Prioritise by impact, urgency and SLA — not by who shouts loudest or what is easiest. A ticket stopping a whole team comes before a ticket for one device, and I document the priority and inform those affected.'},
+{en:'Describe a difficult customer you dealt with.',ar:'صِف موقفًا مع عميل صعب تعاملت معه.',a:'أستخدم STAR: الموقف (Situation) — المهمة (Task) — الإجراء (Action) — النتيجة (Result). أجهّز قصتين حقيقيتين قبل المقابلة: عميل غاضب، وموقف تعلّمت فيه شيئًا بسرعة.',aEn:'Use STAR: Situation — Task — Action — Result. Prepare two real stories before the interview: an angry customer, and a time you learned something fast.'}
 ];
 /* Approximate salary ranges — all figures are approximate */
+/* Salary ranges verified from November 2026 job ads (deep research 29 Nov 2026).
+   All ranges are written minimum-first as "from X to Y". Egypt internal Help Desk is a
+   ladder: starts from 5,000 / 7,000 / 8,500 EGP depending on the company (8,500 is the
+   legal private-sector minimum from 1 Jan 2027; the 5,000 / 7,000 starts are what Nov 2026
+   ads showed before the new minimum took effect) and climbs to 15,000 EGP. */
 var SALARY_RANGES = [
-{place:'مصر — دعم فني مبتدئ',range:'8,000 – 15,000 جنيه / شهريًا',placeEn:'Egypt - Junior IT support',rangeEn:'8,000 - 15,000 EGP / month'},
-{place:'مصر — دعم فني (خبرة 1-3 سنوات)',range:'12,000 – 20,000 جنيه / شهريًا',placeEn:'Egypt - IT support (1-3 years experience)',rangeEn:'12,000 - 20,000 EGP / month'},
-{place:'مصر — مسؤول شبكات',range:'15,000 – 30,000 جنيه / شهريًا',placeEn:'Egypt - Network administrator',rangeEn:'15,000 - 30,000 EGP / month'},
-{place:'مصر — مهندس شبكات (CCNA)',range:'20,000 – 35,000 جنيه / شهريًا',placeEn:'Egypt - Network engineer (CCNA)',rangeEn:'20,000 - 35,000 EGP / month'},
-{place:'السعودية — دعم فني',range:'4,000 – 7,000 ر.س / شهريًا',placeEn:'Saudi Arabia - IT support',rangeEn:'4,000 - 7,000 SAR / month'},
-{place:'السعودية — مسؤول شبكات',range:'6,000 – 10,000 ر.س / شهريًا',placeEn:'Saudi Arabia - Network administrator',rangeEn:'6,000 - 10,000 SAR / month'},
-{place:'الإمارات — دعم فني / شبكات',range:'4,000 – 8,000 د.إ / شهريًا',placeEn:'UAE - IT support / Networks',rangeEn:'4,000 - 8,000 AED / month'},
-{place:'الكويت — دعم فني / شبكات',range:'300 – 600 د.ك / شهريًا',placeEn:'Kuwait - IT support / Networks',rangeEn:'300 - 600 KWD / month'},
-{place:'قطر — دعم فني / شبكات',range:'4,000 – 8,000 ر.ق / شهريًا',placeEn:'Qatar - IT support / Networks',rangeEn:'4,000 - 8,000 QAR / month'},
-{place:'البحرين — دعم فني / شبكات',range:'300 – 600 د.ب / شهريًا',placeEn:'Bahrain - IT support / Networks',rangeEn:'300 - 600 BHD / month'}
+{place:'مصر — دعم فني داخلي (سلّم: البداية حسب الشركة)',range:'من 5,000 إلى 15,000 جنيه / شهريًا',placeEn:'Egypt - Internal Help Desk (ladder: starting point varies by company)',rangeEn:'from 5,000 to 15,000 EGP / month'},
+{place:'مصر — دعم فني داخلي (خبرة 1–2 سنة، أحيانًا)',range:'من 15,000 إلى 20,000 جنيه / شهريًا',placeEn:'Egypt - Internal Help Desk (1-2 years experience, sometimes)',rangeEn:'from 15,000 to 20,000 EGP / month'},
+{place:'مصر — دعم هاتفي BPO بإنجليزية B2/C1 (مثل Teleperformance)',range:'من 19,000 إلى 19,500 جنيه صافي شامل KPIs',placeEn:'Egypt - BPO phone support, English B2/C1 (e.g. Teleperformance)',rangeEn:'from 19,000 to 19,500 EGP net including KPIs'},
+{place:'مصر — دعم هاتفي بحساب فرنسي (B2 فرنسي + B1 إنجليزي)',range:'حتى 31,975 جنيه صافي',placeEn:'Egypt - BPO French account (B2 French + B1 English)',rangeEn:'up to 31,975 EGP net'},
+{place:'مصر — الحد الأدنى للأجور، قطاع خاص (من 1 يناير 2027)',range:'8,500 جنيه إجمالي / شهريًا',placeEn:'Egypt - Minimum wage, private sector (from 1 Jan 2027)',rangeEn:'8,500 EGP gross / month'},
+{place:'السعودية — دعم فني (إعلان الرياض، خبرة +سنة)',range:'من 7,000 إلى 10,000 ر.س إجمالي / شهريًا',placeEn:'Saudi Arabia - IT support (Riyadh ad, 1+ year experience)',rangeEn:'from 7,000 to 10,000 SAR total / month'},
+{place:'السعودية — دعم فني مبتدئ (تقدير أدلة)',range:'من 4,500 إلى 7,000 ر.س / شهريًا',placeEn:'Saudi Arabia - Entry-level IT support (guide estimate)',rangeEn:'from 4,500 to 7,000 SAR / month'},
+{place:'قطر — دعم فني (إعلان الدوحة؛ متوسط Indeed 4,214)',range:'من 3,000 إلى 4,500 ر.ق / شهريًا',placeEn:'Qatar - IT support (Doha ad; Indeed average 4,214)',rangeEn:'from 3,000 to 4,500 QAR / month'},
+{place:'الكويت — دعم فني (ثقة منخفضة — أدلة عامة فقط)',range:'من 250 إلى 600 د.ك / شهريًا',placeEn:'Kuwait - IT support (low confidence - general guides only)',rangeEn:'from 250 to 600 KWD / month'},
+{place:'البحرين — دعم فني (ثقة منخفضة — أدلة عامة فقط)',range:'من 200 إلى 450 د.ب / شهريًا',placeEn:'Bahrain - IT support (low confidence - general guides only)',rangeEn:'from 200 to 450 BHD / month'}
 ];
 
 
@@ -6503,10 +6697,10 @@ if (typeof document !== 'undefined') { cvInit(); }
    Exam costs are approximate list prices (USD) and salaries are approximate
    monthly ranges — all labelled approximate in the UI. */
 var ROADMAP = [
-  { id: 'aplus', name: 'CompTIA A+', tag: 'البداية — الدعم الفني', tagEn: 'The start — technical support', study: '2–3 أشهر', studyEn: '2–3 months', exam: 'اختباران (220-1101 و 220-1102) — حوالي $253 لكل اختبار (الإجمالي حوالي $500)', examEn: 'Two exams (220-1101 and 220-1102) — about $253 per exam (about $500 total)', jobs: 'فني دعم فني / Help Desk / IT Support', jobsEn: 'Technical support technician / Help Desk / IT Support', eg: 'EGP 8,000–15,000', gulf: 'SAR 2,500–4,500', desc: 'أفضل بداية لمن يريد دخول مجال الدعم الفني: العتاد، أنظمة التشغيل، الشبكات الأساسية، والتعامل مع المستخدمين. لا تتطلب خبرة سابقة.', descEn: 'The best start for anyone wanting to enter technical support: hardware, operating systems, basic networking, and dealing with users. No prior experience required.' },
-  { id: 'netplus', name: 'CompTIA Network+', tag: 'أساسيات الشبكات', tagEn: 'Networking basics', study: '2–3 أشهر', studyEn: '2–3 months', exam: 'اختبار واحد (N10-009) — حوالي $358', examEn: 'One exam (N10-009) — about $358', jobs: 'فني شبكات / NOC Technician', jobsEn: 'Network technician / NOC Technician', eg: 'EGP 10,000–18,000', gulf: 'SAR 4,000–7,000', desc: 'تغطي أساسيات الشبكات بعمق: البروتوكولات، التوجيه والتبديل، الشبكات اللاسلكية، وأمن الشبكات. خطوة تمهيدية ممتازة قبل CCNA.', descEn: 'Covers networking basics in depth: protocols, routing and switching, wireless networks, and network security. An excellent preparatory step before CCNA.' },
-  { id: 'ccna', name: 'CCNA 200-301', tag: 'الشهادة الأهم لمهندس الشبكات', tagEn: 'The most important certificate for a network engineer', study: '3–6 أشهر', studyEn: '3–6 months', exam: 'اختبار واحد (200-301) — $300', examEn: 'One exam (200-301) — $300', jobs: 'مهندس شبكات / مسؤول شبكات / Network Administrator', jobsEn: 'Network engineer / network administrator / Network Administrator', eg: 'EGP 15,000–30,000', gulf: 'SAR 5,000–10,000', desc: 'الشهادة الأكثر طلبًا لوظائف الشبكات: Subnetting و VLANs والتوجيه و OSPF والأمان والأتمتة. هذا التطبيق كله مبني لتدريبك عليها.', descEn: 'The most in-demand certificate for networking jobs: Subnetting, VLANs, routing, OSPF, security and automation. This whole app is built to train you for it.' },
-  { id: 'ccnp', name: 'CCNP Enterprise', tag: 'المستوى الاحترافي', tagEn: 'The professional level', study: '6–12 شهرًا', studyEn: '6–12 months', exam: 'اختبار Core ‏$400 + اختبار Concentration ‏$300', examEn: 'Core exam $400 + Concentration exam $300', jobs: 'مهندس شبكات أول / Senior Network Engineer', jobsEn: 'Senior network engineer / Senior Network Engineer', eg: 'EGP 30,000–60,000', gulf: 'SAR 10,000–20,000', desc: 'للمحترفين: تصميم وتنفيذ شبكات المؤسسات الكبيرة، التوجيه المتقدم، وخدمات البنية التحتية. تتطلب خبرة عملية ويفضل الحصول على CCNA أولًا.', descEn: 'For professionals: designing and implementing large enterprise networks, advanced routing, and infrastructure services. Requires hands-on experience, and getting CCNA first is preferred.' }
+  { id: 'aplus', name: 'CompTIA A+', tag: 'البداية — الدعم الفني', tagEn: 'The start — technical support', study: '2–3 أشهر', studyEn: '2–3 months', exam: 'اختباران (220-1201 و 220-1202) — $274 لكل اختبار (الإجمالي $548)', examEn: 'Two exams (220-1201 and 220-1202) — $274 per exam ($548 total)', jobs: 'فني دعم فني / Help Desk / IT Support', jobsEn: 'Technical support technician / Help Desk / IT Support', eg: 'من 5,000 إلى 15,000 جنيه', gulf: 'من 4,500 إلى 7,000 ر.س', desc: 'أفضل بداية لمن يريد دخول مجال الدعم الفني: العتاد، أنظمة التشغيل، الشبكات الأساسية، والتعامل مع المستخدمين. لا تتطلب خبرة سابقة. في إعلانات مصر (نوفمبر 2026) الشهادات «مفضّلة» لا «إلزامية». تحذير: 548 دولارًا لامتحاني A+ تعادل عدة أشهر من مرتب بداية مصري — لا تدفع قبل أن تتأكد أن إعلاناتك المستهدفة تطلبها فعلًا.', descEn: 'The best start for anyone wanting to enter technical support: hardware, operating systems, basic networking, and dealing with users. No prior experience required. In Egypt ads (Nov 2026) certificates are "preferred", not "required". Warning: $548 for both A+ exams equals several months of an Egyptian starting salary — do not pay before checking that your target ads actually ask for it.' },
+  { id: 'netplus', name: 'CompTIA Network+', tag: 'أساسيات الشبكات', tagEn: 'Networking basics', study: '2–3 أشهر', studyEn: '2–3 months', exam: 'اختبار واحد (N10-009) — $399', examEn: 'One exam (N10-009) — $399', jobs: 'فني شبكات / NOC Technician', jobsEn: 'Network technician / NOC Technician', eg: 'من 5,000 إلى 15,000 جنيه', gulf: 'من 4,500 إلى 7,000 ر.س', desc: 'تغطي أساسيات الشبكات بعمق: البروتوكولات، التوجيه والتبديل، الشبكات اللاسلكية، وأمن الشبكات. تأتي بعد A+ في التسلسل المتفق عليه (A+ ← Network+ ← Security+)، وCCNA بديل عنها إن كان هدفك الشبكات تحديدًا. لا يوجد نطاق مرتب موثّق خاص بحامل Network+ في إعلانات نوفمبر 2026 — النطاق أعلاه هو نطاق الدعم الداخلي.', descEn: 'Covers networking basics in depth: protocols, routing and switching, wireless networks, and network security. It comes after A+ in the agreed sequence (A+ → Network+ → Security+); CCNA is an alternative if your target is networking specifically. No verified salary range specific to Network+ holders was found in the Nov 2026 ads — the range above is the internal support range.' },
+  { id: 'ccna', name: 'CCNA 200-301', tag: 'الشهادة الأهم لمهندس الشبكات', tagEn: 'The most important certificate for a network engineer', study: '3–6 أشهر', studyEn: '3–6 months', exam: 'اختبار واحد (200-301) — $300 — v1.1 آخر اختبار 2 فبراير 2027، وv2.0 من 3 فبراير 2027', examEn: 'One exam (200-301) — $300 — v1.1 last test 2 Feb 2027, v2.0 from 3 Feb 2027', jobs: 'مهندس شبكات / مسؤول شبكات / Network Administrator', jobsEn: 'Network engineer / network administrator / Network Administrator', eg: 'من 5,000 إلى 15,000 جنيه', gulf: 'من 7,000 إلى 10,000 ر.س', desc: 'الشهادة الأكثر طلبًا لوظائف الشبكات: Subnetting و VLANs والتوجيه و OSPF والأمان والأتمتة. هذا التطبيق كله مبني لتدريبك عليها. أدوار مهندس الشبكات في الإعلانات تطلب عادة CCNA وخبرة 3+ سنوات، ولا يوجد نطاق مرتب موثّق خاص بمهندس شبكات مبتدئ في إعلانات نوفمبر 2026 — النطاق أعلاه هو نطاق الدعم الداخلي، ونطاق الخليج من إعلان الرياض (خبرة +سنة).', descEn: 'The most in-demand certificate for networking jobs: Subnetting, VLANs, routing, OSPF, security and automation. This whole app is built to train you for it. Network-engineer roles in the ads usually require CCNA and 3+ years of experience, and no verified salary range specific to a junior network engineer was found in the Nov 2026 ads — the range above is the internal support range, and the Gulf range is from the Riyadh ad (1+ year experience).' },
+  { id: 'ccnp', name: 'CCNP Enterprise', tag: 'المستوى الاحترافي', tagEn: 'The professional level', study: '6–12 شهرًا', studyEn: '6–12 months', exam: 'اختبار Core ‏$400 + اختبار Concentration ‏$300', examEn: 'Core exam $400 + Concentration exam $300', jobs: 'مهندس شبكات أول / Senior Network Engineer', jobsEn: 'Senior network engineer / Senior Network Engineer', eg: 'غير موثّق في إعلانات نوفمبر 2026', gulf: 'غير موثّق في إعلانات نوفمبر 2026', desc: 'للمحترفين: تصميم وتنفيذ شبكات المؤسسات الكبيرة، التوجيه المتقدم، وخدمات البنية التحتية. تتطلب خبرة عملية ويفضل الحصول على CCNA أولًا. لا توجد بيانات موثّقة عن مرتبات CCNP لحديث التخرج في بحثنا.', descEn: 'For professionals: designing and implementing large enterprise networks, advanced routing, and infrastructure services. Requires hands-on experience, and getting CCNA first is preferred. No verified data on CCNP salaries for fresh graduates was found in our research.' }
 ];
 function roadRender() {
   var el = document.getElementById('roadCards'); if (!el) return;
@@ -6530,8 +6724,8 @@ function roadShow(id) {
     + '<tr><td><b>' + (currentLang === 'ar' ? 'مدة المذاكرة' : 'Study duration') + '</b></td><td>' + escapeHtml(currentLang === 'ar' ? c.study : (c.studyEn || c.study)) + '</td></tr>'
     + '<tr><td><b>' + (currentLang === 'ar' ? 'تكلفة الامتحان (تقريبي)' : 'Exam cost (approximate)') + '</b></td><td>' + escapeHtml(currentLang === 'ar' ? c.exam : (c.examEn || c.exam)) + '</td></tr>'
     + '<tr><td><b>' + (currentLang === 'ar' ? 'الوظائف بعدها' : 'Jobs after it') + '</b></td><td>' + escapeHtml(currentLang === 'ar' ? c.jobs : (c.jobsEn || c.jobs)) + '</td></tr>'
-    + '<tr><td><b>' + (currentLang === 'ar' ? 'الراتب في مصر (تقريبي)' : 'Salary in Egypt (approximate)') + '</b></td><td>' + escapeHtml(c.eg) + (currentLang === 'ar' ? ' / شهريًا' : ' / month') + '</td></tr>'
-    + '<tr><td><b>' + (currentLang === 'ar' ? 'الراتب في الخليج (تقريبي)' : 'Salary in the Gulf (approximate)') + '</b></td><td>' + escapeHtml(c.gulf) + (currentLang === 'ar' ? ' / شهريًا' : ' / month') + '</td></tr>'
+    + '<tr><td><b>' + (currentLang === 'ar' ? 'الراتب في مصر (تقريبي)' : 'Salary in Egypt (approximate)') + '</b></td><td>' + escapeHtml(c.eg) + (/\d/.test(c.eg) ? (currentLang === 'ar' ? ' / شهريًا' : ' / month') : '') + '</td></tr>'
+    + '<tr><td><b>' + (currentLang === 'ar' ? 'الراتب في الخليج (تقريبي)' : 'Salary in the Gulf (approximate)') + '</b></td><td>' + escapeHtml(c.gulf) + (/\d/.test(c.gulf) ? (currentLang === 'ar' ? ' / شهريًا' : ' / month') : '') + '</td></tr>'
     + '</table></div><p class="ar" style="font-size:.82rem;color:var(--muted);margin-top:8px">' + (currentLang === 'ar' ? 'جميع الأسعار والرواتب تقديرات تقريبية تتغير حسب السوق وسنة الامتحان والخبرة.' : 'All prices and salaries are approximate estimates that change with the market, the exam year and experience.') + '</p></div>';
 }
 
@@ -6819,6 +7013,7 @@ function applyLang(lang) {
   try { if (typeof psRenderLessons === 'function') psRenderLessons(); } catch (e) {}
   try { if (typeof psRenderProgress === 'function') psRenderProgress(); } catch (e) {}
   try { if (typeof assetRender === 'function') assetRender(); } catch (e) {}
+  try { if (typeof careerRender === 'function') careerRender(); } catch (e) {}
   try {
     var __sel = document.getElementById('cliLesson');
     if (__sel && typeof CLI_LESSONS !== 'undefined') {
@@ -11480,9 +11675,483 @@ function assetExportCsv() {
 }
 function assetInit() { try { assetRender(); } catch (e) {} }
 
+/* ================= Career Start Simulator — محاكي بداية المسار =================
+   Facts: research report dated 2026-11-29
+   (~/workspace/research_notes/career-start-simulator-research-20261129-0933/report.md).
+   Every number, price and salary below comes from that report only.
+   Anything the report marks UNVERIFIED is labelled "غير مؤكد" / "Unverified" here. */
+var CAREER_KEY = 'nettools-career-v1';
+
+var CAREER_IV_QS = [
+  { q: { ar: "اشرح عملية تشخيص الأعطال.", en: "Walk me through your troubleshooting process." }, a: { ar: "حدّد المشكلة (ماذا يفشل، ومتى، ولمن) ← اعزل باختبار متغير واحد في كل مرة ← نفّذ الإصلاح ← تحقق أنه نجح ووثّقه.", en: "Define the problem (what fails, when, for whom) → isolate by testing one variable at a time → implement a fix → verify it worked and document it." } },
+  { q: { ar: "مكتب فقد الإنترنت. ماذا تفحص أولًا؟", en: "An office loses internet. What do you check first?" }, a: { ar: "اعمل من الداخل للخارج: هل المشكلة لشخص واحد أم للجميع؟ سلكي أم لاسلكي؟ هل تصل الأجهزة لبعضها محليًا؟ هل تصل للبوابة (ping)؟ هل تصل البوابة للإنترنت (ping 8.8.8.8)؟ إذا عملت عناوين IP وفشلت الأسماء، فالمشكلة DNS.", en: "Work inside-out: one person or everyone, wired or wireless? Can devices reach each other locally? Can they reach the gateway (ping)? Can the gateway reach the internet (ping 8.8.8.8)? If IPs work but names do not, it is DNS." } },
+  { q: { ar: "ما هو DNS وكيف يفسّر الاسم؟", en: "What is DNS and how does it resolve a name?" }, a: { ar: "DNS يترجم الأسماء المقروءة إلى عناوين IP؛ الجهاز يفحص ذاكرته، ثم يسأل محللًا (resolver) يستعلم خوادم الجذر ← ثم النطاق العلوي (TLD) ← ثم الخادم المخوَّل. قاعدة ذهبية: يعمل بـ IP ويفشل بالاسم = DNS تقريبًا دائمًا.", en: "DNS translates human-readable names into IP addresses; the machine checks its cache, then asks a resolver, which queries root → TLD → authoritative servers. Golden rule: works by IP, fails by name = DNS almost every time." } },
+  { q: { ar: "كيف يعمل DHCP؟", en: "How does DHCP work?" }, a: { ar: "DORA: اكتشاف (Discover) بث ← عرض (Offer) ← طلب (Request) ← تأكيد (Acknowledgement)؛ والاستئجار يمنح عنوان IP وقناع الشبكة والبوابة وخوادم DNS. جهاز Windows بعنوان 169.254.x.x لم يحصل على رد DHCP.", en: "DORA: Discover (broadcast) → Offer → Request → Acknowledgement; the lease gives IP, subnet mask, gateway and DNS servers. A Windows PC with a 169.254.x.x address got no DHCP answer." } },
+  { q: { ar: "TCP مقابل UDP؟", en: "TCP vs UDP?" }, a: { ar: "TCP موجَّه بالاتصال، مرتب، موثوق، يعيد إرسال الحزم المفقودة (ويب، بريد، SSH، نقل ملفات). UDP بلا اتصال، أسرع، بدون ضمان توصيل (استعلامات DNS، VoIP، بث الفيديو).", en: "TCP is connection-oriented, ordered, reliable, retransmits lost packets (web, email, SSH, file transfer). UDP is connectionless, faster, no delivery guarantee (DNS queries, VoIP, video streaming)." } },
+  { q: { ar: "ما طبقات نموذج OSI؟", en: "What are the OSI layers?" }, a: { ar: "فيزيائية، ربط البيانات، الشبكة، النقل، الجلسة، العرض، التطبيق. عمليًا: كابلات L1، MAC/سويتشات L2، IP/راوترات L3، TCP/UDP L4، HTTP/DNS L7.", en: "Physical, Data Link, Network, Transport, Session, Presentation, Application. In practice: cables L1, MAC/switches L2, IP/routers L3, TCP/UDP L4, HTTP/DNS L7." } },
+  { q: { ar: "Hub مقابل Switch مقابل Router؟", en: "Hub vs switch vs router?" }, a: { ar: "Hub يكرر الحركة لكل المنافذ؛ Switch يوجّه حسب عنوان MAC داخل الشبكة المحلية؛ Router يوجّه حسب عنوان IP بين الشبكات.", en: "Hub repeats traffic to all ports; switch forwards by MAC address within a LAN; router forwards by IP address between networks." } },
+  { q: { ar: "ما عنوان IP؟ وما النطاقات الخاصة؟", en: "What is an IP address? Private ranges?" }, a: { ar: "عنوان منطقي تستخدمه الأجهزة لإرسال واستقبال البيانات. النطاقات الخاصة (RFC 1918): 10.0.0.0/8، 172.16.0.0/12، 192.168.0.0/16؛ وNAT يتيح للعناوين الخاصة الوصول للإنترنت.", en: "A logical address devices use to send/receive data. Private (RFC 1918): 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; NAT lets private addresses reach the internet." } },
+  { q: { ar: "ما المنافذ التي يجب أن تعرفها؟", en: "Which ports should you know?" }, a: { ar: "SSH 22، DNS 53، HTTP 80، HTTPS 443، SMTP 25/587، RDP 3389، SMB 445.", en: "SSH 22, DNS 53, HTTP 80, HTTPS 443, SMTP 25/587, RDP 3389, SMB 445." } },
+  { q: { ar: "مستخدم يقول «جهازي بطيء» — ماذا تفعل؟", en: "A user says 'my computer is slow' — what do you do?" }, a: { ar: "اسأل ماذا يعني «بطيء» (الإقلاع؟ التطبيقات؟ الإنترنت؟)، ثم افحص مدير المهام (المعالج/RAM/القرص)، ومساحة القرص، والتحديثات، والبرمجيات الخبيثة، ثم الهاردوير (صحة الرام والقرص).", en: "Ask what 'slow' means (boot, apps, internet?), check Task Manager (CPU/RAM/disk), disk space, updates, malware, then hardware (RAM/disk health)." } },
+  { q: { ar: "ما Active Directory / Group Policy؟", en: "What is Active Directory / Group Policy?" }, a: { ar: "AD يمركز المستخدمين والأجهزة والصلاحيات في نطاق؛ وGroup Policy تدفع الإعدادات (قواعد كلمات المرور، البرامج، تعيين محركات الأقراص) لأجهزة كثيرة دفعة واحدة.", en: "AD centralises users, computers and permissions in a domain; Group Policy pushes settings (password rules, software, drive mappings) to many machines at once." } },
+  { q: { ar: "ما VPN؟", en: "What is a VPN?" }, a: { ar: "نفق مشفّر عبر الإنترنت يتيح للمستخدمين عن بُعد الوصول الآمن لشبكة الشركة.", en: "An encrypted tunnel over the internet letting remote users safely reach the company network." } },
+  { q: { ar: "ماذا يعني عنوان IP يبدأ بـ 169.254؟", en: "What does an IP address starting with 169.254 mean?" }, a: { ar: "ده عنوان APIPA: الجهاز مقدرش يوصل لخادم DHCP فعيّن لنفسه عنوانًا من النطاق 169.254.0.0/16. افحص: هل خادم DHCP شغال؟ هل الكابل أو الواي فاي متصل؟ جرّب ipconfig /release ثم /renew.", en: "That is an APIPA address: the device could not reach a DHCP server, so it assigned itself an address from 169.254.0.0/16. Check: is the DHCP server up? Is the cable or Wi-Fi connected? Try ipconfig /release then /renew." } },
+  { q: { ar: "موقع لا يفتح. كيف تفرّق بين مشكلة DNS وانقطاع الاتصال؟", en: "A website does not open. How do you tell whether it is a DNS problem or no connectivity at all?" }, a: { ar: "اختبر بـ ping للبوابة، ثم ping لعنوان IP عام، ثم ping لاسم نطاق: لو الـ IP يرد والاسم لا يرد فالمشكلة DNS — جرّب nslookup وipconfig /flushdns. ولو لا شيء يرد فالمشكلة اتصال.", en: "Test with ping to the gateway, then ping a public IP, then ping a domain name: if the IP replies and the name does not, it is a DNS problem — try nslookup and ipconfig /flushdns. If nothing replies, it is a connectivity problem." } },
+  { q: { ar: "مستخدم يطلب إعادة تعيين كلمة مروره. ماذا تفعل أولًا؟", en: "A user asks you to reset their password. What do you do first?" }, a: { ar: "أتحقق من الهوية أولًا عبر قناة معروفة — لا أقبل تاريخ الميلاد أو رقم الموظف وحده، ولا أستعجل لأن المتصل يقول «أنا المدير» أو «أنا في المطار». بعد التحقق أعيد التعيين وأوثّق الطلب.", en: "Verify identity first through a known channel — do not accept date of birth or employee number alone, and do not rush because the caller says \"I am the manager\" or \"I am at the airport\". After verifying, reset the password and document the request." } },
+  { q: { ar: "مستخدم نقر رابط تصيّد وأدخل كلمة مروره. ماذا تفعل؟", en: "A user clicked a phishing link and entered their password. What do you do?" }, a: { ar: "أشكره على سرعة الإبلاغ — الإبلاغ السريع ينقذ الموقف. أتبع إجراء الحادث المعتمد وأشرك فريق الأمن فورًا: تغيير كلمة المرور من قناة آمنة، وفحص الجهاز، وتوثيق ما حدث. ولا ألومه.", en: "Thank them for reporting fast — fast reporting saves the situation. Follow the approved incident procedure and involve the security team immediately: change the password through a safe channel, check the device, and document what happened. Do not blame them." } },
+  { q: { ar: "عندك 8–20 تذكرة مفتوحة. بأي واحدة تبدأ؟", en: "You have 8–20 open tickets. Which do you handle first?" }, a: { ar: "أرتّب حسب الأثر والإلحاح واتفاقية مستوى الخدمة (SLA) — لا حسب من يصرخ أعلى أو الأسهل. تذكرة توقف عمل فريق كامل قبل تذكرة جهاز واحد، وأوثّق الأولوية وأبلّغ المتأثرين.", en: "Prioritise by impact, urgency and SLA — not by who shouts loudest or what is easiest. A ticket stopping a whole team comes before a ticket for one device, and I document the priority and inform those affected." } },
+  { q: { ar: "صِف موقفًا مع عميل صعب تعاملت معه.", en: "Describe a difficult customer you dealt with." }, a: { ar: "أستخدم STAR: الموقف (Situation) — المهمة (Task) — الإجراء (Action) — النتيجة (Result). أجهّز قصتين حقيقيتين قبل المقابلة: عميل غاضب، وموقف تعلّمت فيه شيئًا بسرعة.", en: "Use STAR: Situation — Task — Action — Result. Prepare two real stories before the interview: an angry customer, and a time you learned something fast." } }
+];
+
+var CAREER_STAGES = [
+  { id: "choose", num: 1,
+    title: { ar: "اختر تخصصك", en: "Choose Your Specialization" },
+    time: { ar: "قبل أي كورس — 30 دقيقة تفكير", en: "Before any course — 30 minutes of thinking" },
+    intro: { ar: "إنت قدامك مجال IT كامل، مش وظيفة واحدة. الدعم الفني باب واحد — باب سريع وواضح للدخول — لكنه مش الباب الوحيد. اقرأ البطاقات السبع اللي تحت، واختار التخصص اللي يناسبك إنت: قدراتك وإنجليزيتك وهدفك. مفيش اختيار صح واختيار غلط — فيه اختيار مناسب لك. ولو مش متأكد، ابدأ بالدعم الفني: هو أوضح باب دخول، وتقدر تتحرك منه لأي تخصص بعدين.", en: "You are looking at a whole IT field, not a single job. IT support is one door — a fast, clear way in — but it is not the only door. Read the seven cards below and choose the specialization that fits YOU: your abilities, your English, and your goal. There is no right choice and wrong choice — there is a choice that fits you. And if you are not sure, start with IT support: it is the clearest way in, and you can move from it to any specialization later." },
+    sections: [
+      { h3: { ar: "(أ) الدعم الفني / Help Desk", en: "(a) IT Support / Help Desk" }, points: [
+        { ar: "شغلانتك: إنت اللي بتحل مشاكل المستخدمين — أجهزة، أنظمة، شبكات، طابعات — وبتوثّق كل حاجة في تذاكر.", en: "The job: you solve users’ problems — hardware, systems, networks, printers — and you document everything in tickets." },
+        { ar: "عشان تبدأ: بكالوريوس + 0–3 سنوات (إعلانات كتير بتكتب Entry Level وتطلب 1–3 سنوات في نفس الإعلان)؛ وإنجليزية أساسية–جيدة تكفي للدعم الداخلي.", en: "To start: a bachelor’s degree + 0–3 years (many ads write Entry Level and ask for 1–3 years in the same ad); basic-to-good English is enough for internal support." },
+        { ar: "أول خطوة: امشِ في مسار الدعم الفني في المحاكي ده (المراحل 2–9) — أساسيات + معمل منزلي + شهادة A+ (مفضّلة مش إلزامية).", en: "First step: follow the IT-support path in this simulator (stages 2–9) — foundations + a home lab + the A+ certificate (preferred, not mandatory)." },
+        { ar: "المرتبات (مصر، إعلانات نوفمبر 2026): الدعم الداخلي سلّم من 5,000 إلى 15,000 جنيه — البداية 5,000 أو 7,000 أو 8,500 حسب الشركة، و8,500 هو الحد الأدنى القانوني من 1 يناير 2027؛ وأحيانًا من 15,000 إلى 20,000 بخبرة 1–2 سنة.", en: "Pay (Egypt, Nov 2026 ads): internal support is a ladder from 5,000 to 15,000 EGP — starting at 5,000, 7,000 or 8,500 depending on the company, and 8,500 is the legal minimum from 1 Jan 2027; sometimes from 15,000 to 20,000 EGP with 1–2 years of experience." }
+      ] },
+      { h3: { ar: "(ب) الشبكات", en: "(b) Networking" }, points: [
+        { ar: "شغلانتك: إنت اللي بتصمم شبكات الشركات وتشغّلها — سويتشات وراوترات وVLANs وتوجيه OSPF وتشخيص أعطال الشبكة.", en: "The job: you design and run company networks — switches, routers, VLANs, OSPF routing, and network fault diagnosis." },
+        { ar: "عشان تبدأ: أساسيات شبكات قوية (Subnetting وDNS وDHCP وVLANs) + معامل عملية. أدوار مهندس الشبكات في الإعلانات تطلب عادة CCNA وخبرة 3+ سنوات.", en: "To start: strong networking foundations (subnetting, DNS, DHCP, VLANs) + hands-on labs. Network-engineer roles in the ads usually require CCNA and 3+ years of experience." },
+        { ar: "أول خطوة: A+ ثم Network+ (N10-009، $399) ثم CCNA 200-301 ($300) — أو CCNA بدل Network+ لو هدفك الشبكات تحديدًا.", en: "First step: A+, then Network+ (N10-009, $399), then CCNA 200-301 ($300) — or CCNA instead of Network+ if your target is networking specifically." },
+        { ar: "المرتبات: CCNA v1.1 آخر اختبار 2 فبراير 2027، وv2.0 من 3 فبراير 2027 — اللي بيبدأ دلوقتي هيجلس غالبًا v2.0. مرتبات مهندس شبكات مبتدئ: غير موثّقة في إعلانات نوفمبر 2026.", en: "Pay: CCNA v1.1 last test 2 Feb 2027, v2.0 from 3 Feb 2027 — anyone starting now will most likely sit v2.0. Junior network-engineer salaries: not verified in the Nov 2026 ads." }
+      ] },
+      { h3: { ar: "(ج) إدارة الأنظمة", en: "(c) System Administration" }, points: [
+        { ar: "شغلانتك: إنت اللي بتدير أجهزة الشركة وخوادمها وحسابات المستخدمين من مكان مركزي.", en: "The job: you manage the company’s devices, servers and user accounts from one central place." },
+        { ar: "عشان تبدأ: Active Directory وWindows Server وMicrosoft 365 وWindows 11 وأنظمة تذاكر (ServiceNow/Zendesk/Jira) وPowerShell — دي المهارات اللي إعلانات نوفمبر 2026 طلبتها فعلًا لأدوار الدعم والإدارة.", en: "To start: Active Directory, Windows Server, Microsoft 365, Windows 11, ticket systems (ServiceNow/Zendesk/Jira) and PowerShell — these are the skills the Nov 2026 ads actually asked for in support and administration roles." },
+        { ar: "أول خطوة: معمل منزلي — Domain Controller + Active Directory (OUs، مستخدمون، Group Policy) + إعادة تعيين كلمات مرور + خادم ملفات + طابعة شبكية — ووثّق كل ده على GitHub.", en: "First step: a home lab — Domain Controller + Active Directory (OUs, users, Group Policy) + password resets + a file server + a network printer — and document it all on GitHub." },
+        { ar: "المرتبات: A+ وNetwork+ أساس ليك. مرتبات مسؤول أنظمة مبتدئ: غير موثّقة في بحثنا — لم نجد نطاقًا خاصًا بيه في إعلانات نوفمبر 2026.", en: "Pay: A+ and Network+ are your foundation. Junior system-administrator salaries: not verified in our research — no range specific to this role was found in the Nov 2026 ads." }
+      ] },
+      { h3: { ar: "(د) الأمن السيبراني", en: "(d) Cybersecurity" }, points: [
+        { ar: "شغلانتك: إنت اللي بتحمي شبكات الشركة وبياناتها من الهجمات والاختراقات.", en: "The job: you protect the company’s networks and data from attacks and breaches." },
+        { ar: "عشان تبدأ — الموثّق فقط: Security+ بتيجي بعد Network+ في تسلسل CompTIA (A+ ← Network+ ← Security+).", en: "To start — verified only: Security+ comes after Network+ in the CompTIA sequence (A+ → Network+ → Security+)." },
+        { ar: "أول خطوة: خلّص أساسيات الشبكات وNetwork+ الأول — شهادة أمن من غير أساسيات شبكات مش هتصمد في مقابلة تقنية.", en: "First step: finish networking foundations and Network+ first — a security certificate without networking foundations will not survive a technical interview." },
+        { ar: "المرتبات والمتطلبات: غير موثّقة في بحثنا — لا مرتبات ولا متطلبات ولا مدة تحضير موثّقة للأمن السيبراني لحديث التخرج. متعتمدش على أي رقم تسمعه برّه التقريرين اللي اتبنى عليهم المحاكي ده.", en: "Pay and requirements: not verified in our research — no verified salaries, requirements or preparation times for cybersecurity for fresh graduates. Do not rely on any number you hear outside the two reports this simulator is built on." }
+      ] },
+      { h3: { ar: "(هـ) السحابة (Cloud)", en: "(e) Cloud" }, points: [
+        { ar: "شغلانتك: إنت اللي بتدير خدمات الشركة على السحابة بدل الخوادم اللي في مقرها.", en: "The job: you manage the company’s services in the cloud instead of the servers in its office." },
+        { ar: "عشان تبدأ: غير موثّق في بحثنا.", en: "To start: not verified in our research." },
+        { ar: "أول خطوة: ابدأ بالدعم الفني وأساسيات الشبكات — دي الأرضية اللي أي تخصص سحابي بيتبني عليها.", en: "First step: start with IT support and networking foundations — that is the ground any cloud specialization is built on." },
+        { ar: "المرتبات والشهادات والمتطلبات: لا توجد بيانات موثّقة عن السحابة في بحثنا إطلاقًا — لا مرتبات ولا شهادات ولا متطلبات ولا أرقام. لو حد قالك رقم، اسأله عن مصدره.", en: "Pay, certificates and requirements: there is no verified data about cloud in our research at all — no salaries, no certificates, no requirements, no numbers. If someone quotes you a number, ask them for the source." }
+      ] },
+      { h3: { ar: "(و) قواعد البيانات", en: "(f) Databases" }, points: [
+        { ar: "شغلانتك: إنت اللي بتدير قواعد بيانات الشركة وتستعلم منها وتضمن سلامتها.", en: "The job: you manage the company’s databases, query them, and keep them safe." },
+        { ar: "عشان تبدأ — الذكر الموثّق الوحيد في بحثنا: إعلان Wuzzuf واحد (Help Desk Specialist، 6 أكتوبر) طلب Microsoft Access + SQL + VBA — وده إعلان دعم فني مش وظيفة قواعد بيانات.", en: "To start — the only verified mention in our research: one Wuzzuf ad (Help Desk Specialist, 6 October) asked for Microsoft Access + SQL + VBA — and that was a support job ad, not a database job." },
+        { ar: "أول خطوة: لو مهتم، اتعلم SQL عمليًا على بيانات حقيقية ووثّق شغلك — لكن اعرف إن مفيش مسار DBA موثّق في بحثنا.", en: "First step: if you are interested, learn SQL hands-on with real data and document your work — but know that there is no verified DBA path in our research." },
+        { ar: "المرتبات والمتطلبات: غير موثّقة — مفيش مرتبات ولا متطلبات موثّقة لوظيفة قواعد بيانات لحديث التخرج في بحثنا.", en: "Pay and requirements: not verified — there are no verified salaries or requirements for a database job for fresh graduates in our research." }
+      ] },
+      { h3: { ar: "(ز) الدعم الهاتفي BPO — دخول سريع", en: "(g) BPO phone support — fast entry" }, points: [
+        { ar: "شغلانتك: إنت اللي بترد على عملاء دوليين بالتليفون وتحل مشاكلهم — دخول سريع من غير خبرة تقنية.", en: "The job: you answer international customers on the phone and solve their problems — a fast way in with no technical experience." },
+        { ar: "عشان تبدأ: إنجليزية B2/C1 + شهادة جامعية + مرونة للشيفتات الدوّارة والليلية. لا خبرة تقنية ولا شهادات مطلوبة.", en: "To start: English B2/C1 + a university degree + flexibility for rotating and night shifts. No technical experience and no certificates required." },
+        { ar: "أول خطوة: قدّم على Teleperformance/TP في القاهرة الجديدة — التقديم أونلاين، ومقابلة/تقييم قصير من التليفون، والعرض في حوالي 1–2 أسبوع («توظيف فوري» في إعلانات نوفمبر 2026).", en: "First step: apply to Teleperformance/TP in New Cairo — apply online, a short online interview/assessment from your phone, and an offer in about 1–2 weeks (\"instant hire\" in the Nov 2026 ads)." },
+        { ar: "المرتبات (إعلانات نوفمبر 2026): من 19,000 إلى 19,500 جنيه صافي شامل KPIs (أساسي ~13,500 + KPIs ~5,500، ومواصلات، ومكافأة ربع سنوية حتى 195 يورو)؛ والحساب الفرنسي حتى 31,975 جنيه صافي — دي علاوة لغة، مش مرتب دعم فني عادي.", en: "Pay (Nov 2026 ads): from 19,000 to 19,500 EGP net including KPIs (base ~13,500 + KPIs ~5,500, transport provided, quarterly bonus up to €195); the French account up to 31,975 EGP net — that is a language premium, not a normal IT support salary." }
+      ] },
+      { notes: [
+        { kind: "warn", ar: "قاعدة ذهبية: أي رقم أو وعد مش مكتوب في التقريرين اللي اتبنى عليهم المحاكي ده، اعتبره غير موثّق لحد ما تتأكد من مصدره بنفسك.", en: "Golden rule: any number or promise that is not written in the two reports this simulator is built on — treat it as unverified until you check its source yourself." }
+      ] }
+    ],
+    checks: [
+      { id: "s1", ar: "قرأت بطاقات التخصصات السبع", en: "I read all seven specialization cards" },
+      { id: "s2", ar: "اخترت تخصصي الأول — أو اخترت أبدأ بالدعم الفني وأقرر بعدين", en: "I chose my first specialization — or chose to start with IT support and decide later" },
+      { id: "s3", ar: "عرفت إيه اللي محتاجه تخصصي عشان أبدأ", en: "I know what my specialization needs to start" },
+      { id: "s4", ar: "فاهم إن الدعم الفني باب واحد مش الباب الوحيد", en: "I understand IT support is one door, not the only door" }
+    ],
+    links: [{ tab: "salary", ar: "حاسبة الراتب", en: "Salary Calculator" }, { tab: "roadmap", ar: "خارطة الشهادات", en: "Certificates Roadmap" }]
+  },
+  { id: "mindset", num: 2,
+    title: { ar: "التفكير والبداية", en: "Mindset & Starting Out" },
+    time: { ar: "قبل ما تبدأ", en: "Before you start" },
+    intro: { ar: "قبل أي كورس أو شهادة: افهم الشغلانة نفسها. فني الدعم الفني هو الشخص اللي بيحل مشاكل المستخدمين — أجهزة، أنظمة، شبكات، طابعات — وبيوثّق كل حاجة في تذاكر، وبيشتغل شيفتات متناوبة. والمراحل اللي جاية بتشرح مسار الدعم الفني بالتفصيل — لأنه أوضح باب دخول — لكنه واحد من اختياراتك، مش وجهتك الوحيدة. لو اخترت تخصص تاني في المرحلة 1، خد من هنا الأساسيات وطبّقها على تخصصك. الطريق الأسرع للوظيفة: أساسيات كمبيوتر ← أنظمة تشغيل ← أساسيات شبكات ← هاردوير وتشخيص أعطال ← معمل منزلي وتدريب على التذاكر ← شهادة A+ (اختيارية لكنها الأكثر ذكرًا) ← التقديم على وظائف Help Desk / المستوى الأول. المدة الكلية للوصول لجاهزية التوظيف: حوالي 4–9 أشهر بمعدل 10–15 ساعة أسبوعيًا.", en: "Before any course or certificate: understand the job itself. An IT support technician solves users’ problems — hardware, systems, networks, printers — documents everything in tickets, and works rotating shifts. The stages ahead explain the IT-support path in detail — because it is the clearest way in — but it is one of your options, not your only destination. If you chose a different specialization in stage 1, take the foundations from here and apply them to your specialization. The fastest realistic route: computer basics → operating systems → networking fundamentals → hardware & troubleshooting → home lab + ticketing practice → A+ (optional but the most-named cert) → apply for help-desk / Tier 1 roles. Total to hireable: roughly 4–9 months at 10–15 hours per week." },
+    sections: [
+      { h3: { ar: "حدّد هدفك أنت", en: "Set your own goal" }, points: [
+        { ar: "هدفك الأول: أول وظيفة في الـ IT — والدعم الفني / Help Desk مستوى أول هو أوضح باب دخول ليها، مش مهندس شبكات من أول يوم.", en: "Your first goal: a first job in IT — and Tier 1 help desk / IT support is the clearest way in, not network engineer on day one." },
+        { ar: "ثبّت وقت دراسة ثابت: 10–15 ساعة في الأسبوع — الاستمرارية أهم من الحماس المؤقت.", en: "Fix a steady study rhythm: 10–15 hours a week — consistency beats bursts of enthusiasm." },
+        { ar: "قيّم إنجليزيتك بصراحة: مسار BPO بيشترط B2/C1 ومرتبه أعلى (من 19,000 إلى 19,500 جنيه صافي)، أما الدعم الداخلي فيكتفي بإنجليزية أساسية–جيدة. ولو إنجليزيتك دون B2، فالإنجليزية أولوية أعلى من CCNA — لأنها بترفع المرتب أكتر.", en: "Assess your English honestly: the BPO track requires B2/C1 and pays more (from 19,000 to 19,500 EGP net), while internal support is fine with basic-to-good English. If your English is below B2, English is a higher priority than CCNA — because it raises the salary more." },
+        { ar: "الشغل ميداني وعملي: اللي بيتعلم من غير تطبيق بيقع في أول مقابلة تقنية.", en: "The work is hands-on: learning without practice fails at the first technical interview." }
+      ] },
+      { notes: [
+        { kind: "warn", ar: "مشاهدة كورس ورا كورس من غير أي تطبيق عملي — أكبر غلطة عند المبتدئين.", en: "Watching course after course with no practice — the number one beginner mistake." },
+        { kind: "warn", ar: "التنقل بين المجالات (شبكات ← سحابة ← أمن ← برمجة) من غير ما تخلّص مسار واحد.", en: "Jumping between fields (networking → cloud → security → programming) without finishing one path." },
+        { kind: "warn", ar: "دفع فلوس مقابل عرض شغل: صاحب العمل الشرعي في الخليج هو اللي بيرعى التأشيرة، ومحدش يدفع فلوس عشان يتقدم لوظيفة في مصر.", en: "Paying money for a job offer: a legitimate Gulf employer sponsors the visa, and nobody should pay to apply for a job in Egypt." }
+      ] }
+    ],
+    checks: [
+      { id: "m1", ar: "كتبت هدفي: أول وظيفة في الـ IT، والدعم الفني مستوى أول هو باب الدخول", en: "I wrote down my goal: first job in IT, Tier 1 IT support as the way in" },
+      { id: "m2", ar: "حددت 10–15 ساعة أسبوعيًا للدراسة والتطبيق", en: "I set aside 10–15 hours a week for study and practice" },
+      { id: "m3", ar: "فهمت طبيعة الشغل: تذاكر، مستخدمين، شيفتات متناوبة", en: "I understand the job: tickets, users, rotating shifts" },
+      { id: "m4", ar: "قيّمت إنجليزيتي بصراحة: هل هي B2/C1 لمسار BPO ولا أساسية–جيدة للدعم الداخلي؟", en: "I assessed my English honestly: B2/C1 for the BPO track, or basic-to-good for internal support?" }
+    ],
+    links: []
+  },
+  { id: "foundations", num: 3,
+    title: { ar: "التأسيس", en: "Foundations" },
+    time: { ar: "12 أسبوعًا — خطتك من الصفر لجاهزية التقديم", en: "12 weeks — your plan from zero to ready to apply" },
+    intro: { ar: "ده الجزء الخاص بمسار الدعم الفني: خطتك 12 أسبوعًا من الصفر لحد جاهزية التقديم. قاعدة ذهبية: لا تبدأ CCNA قبل ما تقدر تشرح IP وDNS والبوابة (Gateway) بكلمات بسيطة — اللي بيقفز لـ CCNA مباشرة بيتدفن في المصطلحات.", en: "This is the IT-support path part: your 12-week plan from zero to ready to apply. Golden rule: do not start CCNA before you can explain IP, DNS and the gateway in simple words — anyone who jumps straight to CCNA gets buried in terminology." },
+    sections: [
+      { h3: { ar: "خطتك الـ 12 أسبوعًا — أسبوع بأسبوع", en: "Your 12-week plan — week by week" }, points: [
+        { ar: "الأسابيع 1–2 — الأساس + الإنجليزية: حمّل أهداف امتحان A+ الرسمية (220-1201/220-1202) من CompTIA واستخدمها كقائمة مراجعة؛ ابدأ فيديوهات Professor Messer المجانية؛ وقيّم إنجليزيتك مقابل B2 — إن كنت دون B2، فالإنجليزية أولوية أعلى من CCNA.", en: "Weeks 1–2 — foundations + English: download the official A+ exam objectives (220-1201/220-1202) from CompTIA and use them as a checklist; start Professor Messer’s free videos; assess your English against B2 — if below B2, English is a higher priority than CCNA." },
+        { ar: "الأسابيع 3–6 — معمل موثّق: ثبّت VirtualBox + Windows 11 + Windows Server (نسخ تقييم)؛ أنشئ Domain Controller وActive Directory (OUs، مستخدمون، Group Policy)؛ مارس: إعادة تعيين كلمات مرور، خادم ملفات، طابعة شبكية، ipconfig/ping/nslookup، تشخيص بطء عبر Task Manager. ووثّق كل مختبر في OneNote ثم في مستودع GitHub.", en: "Weeks 3–6 — documented lab: install VirtualBox + Windows 11 + Windows Server (evaluation copies); create a Domain Controller and Active Directory (OUs, users, Group Policy); practise password resets, a file server, a network printer, ipconfig/ping/nslookup, and slow-PC diagnosis via Task Manager. Document every lab in OneNote, then in a GitHub repo." },
+        { ar: "الأسابيع 7–9 — التذاكر والأمن: اكتب 10 تذاكر نموذجية (المشكلة، الأعراض، ما فحصته، الحل، السبب الجذري)؛ تعلّم أساسيات Microsoft 365 وDNS/DHCP عمليًا؛ وابدأ Network+ أو CCNA فقط إن كان إعلانك المستهدف يذكرهما.", en: "Weeks 7–9 — tickets and security: write 10 sample tickets (problem, symptoms, what you checked, solution, root cause); learn Microsoft 365 and DNS/DHCP hands-on; start Network+ or CCNA ONLY if your target ads mention them." },
+        { ar: "الأسابيع 10–12 — السيرة والتقديم: سيرة صفحة واحدة PDF بالكلمات المفتاحية للإعلانات المستهدفة؛ ملف LinkedIn مكتمل برابط GitHub؛ قدّم لـ 10–20 وظيفة مناسبة أسبوعيًا (BPO + دعم داخلي) وتتبّعها في جدول؛ وتدرّب على 17 سؤالًا في ExamCert بصوت عالٍ (لا حفظًا).", en: "Weeks 10–12 — CV and applying: a one-page PDF CV with the target ads’ keywords; a complete LinkedIn profile with a GitHub link; apply to 10–20 SUITABLE jobs per week (BPO + internal support) and track them in a table; practise the 17 ExamCert questions OUT LOUD (not memorised)." }
+      ] },
+      { h3: { ar: "مصادر موثّقة — مجانية ومدفوعة", en: "Verified resources — free and paid" }, points: [
+        { ar: "Professor Messer — فيديوهات مجانية كاملة لـ A+ وNetwork+ وSecurity+ مطابقة لأهداف الامتحان الرسمية. وملاحظاته وامتحاناته التجريبية مدفوعة (~35 دولارًا وفق أدلة ثانوية).", en: "Professor Messer — complete free video courses for A+, Network+ and Security+, mapped to the official exam objectives. His notes and practice exams are paid (~$35 according to secondary guides)." },
+        { ar: "أهداف الامتحان الرسمية من CompTIA (ملفات PDF مجانية) — كل سؤال في الامتحان مرتبط بها؛ استخدمها كقائمة مراجعة.", en: "CompTIA official exam objectives (free PDFs) — every exam question ties back to them; use them as a checklist." },
+        { ar: "CBT Nuggets — مسارات A+ وNetwork+ وCCNA وSecurity+ بفيديوهات قصيرة + مختبرات افتراضية + امتحانات تجريبية: 49 دولارًا/شهر للأفراد (فوترة سنوية) و59 دولارًا/مقعد للفرق. ملاحظة مجتمعية (رأي مش حقيقة رسمية): بعض متعلمي CCNA شعروا بعدم الجاهزية.", en: "CBT Nuggets — A+, Network+, CCNA and Security+ paths with short videos + virtual labs + practice exams: $49/month individual (annual billing), $59/seat for teams. Community note (opinion, not official fact): some CCNA learners felt unready." },
+        { ar: "INE — يُمدح للمختبرات العملية والمسارات المنظمة. سعره الحالي لم يُتحقق منه في بحثنا — لا نذكر سعرًا.", en: "INE — praised for hands-on labs and structured paths. Its current price was NOT verified in our research — no price is quoted." },
+        { ar: "Pluralsight — مركز تحضير شهادات فيه 175+ مسارًا. مسار Network+ N10-009: 12 دورة، ~14 ساعة؛ وخطة Core Tech ~21 دولارًا/شهر بفوترة سنوية.", en: "Pluralsight — cert prep centre with 175+ paths. Network+ N10-009 path: 12 courses, ~14 hours; Core Tech plan ~$21/month annual billing." },
+        { ar: "كتب Mike Meyers وامتحانات Jason Dion التجريبية — خياران مدفوعان متكرران في توصيات المجتمع؛ وأسعارهما الحالية لم يُتحقق منها — لا نذكر سعرًا.", en: "Mike Meyers books and Jason Dion practice exams — two paid options that recur in community recommendations; their current prices were not verified — no price is quoted." },
+        { ar: "PortfolioDive — خارطة 90 يومًا لدعم فني (PDF مجاني): 12 أسبوعًا، 8–10 ساعات/أسبوع، 5 مختبرات، معمل منزلي، توثيق على GitHub، 10 سيناريوهات مقابلة.", en: "PortfolioDive — a 90-day IT support roadmap (free PDF): 12 weeks, 8–10 h/week, 5 labs, a home lab, GitHub documentation, 10 interview scenarios." }
+      ] },
+      { notes: [
+        { kind: "note", ar: "قرار الشهادة (اقتصادي): لا تدفع 548 دولارًا لـ A+ كاملة دفعة واحدة إن كانت ميزانيتك محدودة — البديل المجتمعي المتكرر: Messer مجانًا + امتحانات Dion التجريبية، وقدّم وأنت تدرس (كثير من Help Desks يوظفون بامتحان Core 1 ناجح والثاني محجوز — وفق أدلة 2026). وإن كان هدفك الشبكات حصرًا، فكّر في تخطّي A+ إلى CCNA (300 دولار، امتحان واحد) — لكن تذكّر أن CCNA v1.1 تنتهي 2 فبراير 2027، فمن يبدأ الآن سيجلس غالبًا v2.0.", en: "Cert decision (economics): do not pay $548 for full A+ at once if your budget is tight — the recurring community alternative: Messer free + Dion practice exams, and apply WHILE studying (many help desks hire with Core 1 passed and Core 2 booked — per 2026 guides). If your target is networking only, consider skipping A+ to CCNA ($300, one exam) — but remember CCNA v1.1 ends 2 Feb 2027, so anyone starting now will most likely sit v2.0." },
+        { kind: "warn", ar: "خطأ شائع: تخطّي أساسيات الشبكات — من غير عناوين IP وDNS وDHCP والمنافذ والتوجيه وNAT والجدران النارية، يصبح التشخيص تخمينًا.", en: "Common mistake: skipping networking fundamentals — without IP addressing, DNS, DHCP, ports, routing, NAT and firewalls, troubleshooting becomes guesswork." }
+      ] }
+    ],
+    checks: [
+      { id: "f1", ar: "خلصت أساسيات الكمبيوتر وأنظمة التشغيل", en: "Finished computer basics and operating systems" },
+      { id: "f2", ar: "أقدر أشرح IP وDNS والبوابة بكلمات بسيطة", en: "I can explain IP, DNS and the gateway in simple words" },
+      { id: "f3", ar: "بدأت فيديوهات Professor Messer المجانية لشهادتي الأولى", en: "I started Professor Messer’s free videos for my first cert" },
+      { id: "f4", ar: "أتقنت Subnetting وDNS وDHCP عمليًا", en: "I practised subnetting, DNS and DHCP hands-on" },
+      { id: "f5", ar: "جرّبت منهج التشخيص: حدّد ← اعزل ← اختبر ← أصلح ← وثّق", en: "I practised the troubleshooting method: define → isolate → test → fix → document" }
+    ],
+    links: [{ tab: "calc", ar: "حاسبة Subnet", en: "Subnet Calculator" }, { tab: "vlsm", ar: "VLSM", en: "VLSM" }, { tab: "ipv6", ar: "حاسبة IPv6", en: "IPv6 Calculator" }, { tab: "binary", ar: "مدرب الثنائي", en: "Binary Trainer" }, { tab: "flash", ar: "البطاقات التعليمية", en: "Flashcards" }, { tab: "ref", ar: "الجداول المرجعية", en: "Reference" }]
+  },
+  { id: "practice", num: 4,
+    title: { ar: "التطبيق العملي", en: "Hands-on Practice" },
+    time: { ar: "2–4 أسابيع للتجهيز، ثم مستمر", en: "2–4 weeks to set up, then ongoing" },
+    intro: { ar: "مشاهدة الكورسات من غير معامل هي الغلطة رقم 1 عند المبتدئين — لا تخلّص كورس من غير ما تنفّذ معملًا واحدًا منه على الأقل. ابنِ معملك المنزلي ومارس سيناريوهات حقيقية، واحتفظ بسجل لكل عطل حللته: فهذا السجل هو ما ستتحدث عنه في المقابلات.", en: "Watching courses without labs is the number one beginner mistake — do not finish a course without completing at least one practical lab from it. Build your home lab, practise real scenarios, and keep a log of every fault you solved: that log is what you will talk about in interviews." },
+    sections: [
+      { h3: { ar: "ابنِ معملك — خطوة بخطوة", en: "Build your lab — step by step" }, points: [
+        { ar: "معمل منزلي: VirtualBox + Windows 11 + Windows Server (نسخ تقييم) + جهاز Linux افتراضي.", en: "Home lab: VirtualBox + Windows 11 + Windows Server (evaluation copies) + a Linux VM." },
+        { ar: "Domain Controller + Active Directory: أنشئ OUs ومستخدمين وGroup Policy، ومارس إعادة تعيين كلمات المرور وخادم الملفات والطابعة الشبكية.", en: "Domain Controller + Active Directory: create OUs, users and Group Policy, and practise password resets, a file server and a network printer." },
+        { ar: "أوامر التشخيص عمليًا: ipconfig وping وnslookup وtracert وipconfig /flushdns — وتشخيص بطء الجهاز عبر Task Manager (المعالج/RAM/القرص، وبرامج بدء التشغيل، ومساحة القرص).", en: "Diagnosis commands hands-on: ipconfig, ping, nslookup, tracert and ipconfig /flushdns — and slow-PC diagnosis via Task Manager (CPU/RAM/Disk, startup programs, disk space)." },
+        { ar: "تدرّب على سير عمل التذاكر: استقبال طلب، تصنيف، حل، توثيق، متابعة — واكتب 10 تذاكر نموذجية (المشكلة، الأعراض، ما فحصته، الحل، السبب الجذري).", en: "Practise a ticketing workflow: receive a request, classify it, solve it, document it, follow up — and write 10 sample tickets (problem, symptoms, what you checked, solution, root cause)." },
+        { ar: "وثّق كل مختبر في OneNote ثم في مستودع GitHub — رأي مجتمعي متكرر: معمل موثّق على GitHub أقوى من شهادة بلا تطبيق.", en: "Document every lab in OneNote, then in a GitHub repo — a recurring community view: a documented lab on GitHub beats a certificate with no practice." }
+      ] },
+      { notes: [
+        { kind: "warn", ar: "خطأ شائع: دراسة CCNA من غير معامل، وحفظ الأوامر من غير فهم لماذا تعمل.", en: "Common mistake: studying CCNA without labs, and memorising commands without understanding why they work." }
+      ] }
+    ],
+    checks: [
+      { id: "p1", ar: "جهزت معملًا منزليًا (Windows + Linux افتراضي)", en: "Built a home lab (Windows + Linux VMs)" },
+      { id: "p2", ar: "نفذت معامل Packet Tracer للشبكات", en: "Completed Packet Tracer network labs" },
+      { id: "p3", ar: "حللت 5 حالات أعطال على الأقل في محاكي الأعطال", en: "Solved at least 5 cases in the Troubleshooting Simulator" },
+      { id: "p4", ar: "جرّبت أوامر PowerShell وCLI عمليًا", en: "Practised PowerShell and CLI commands hands-on" },
+      { id: "p5", ar: "عندي سجل مكتوب بالأعطال اللي حللتها", en: "I keep a written log of faults I solved" }
+    ],
+    links: [{ tab: "lab", ar: "المختبر التفاعلي", en: "Interactive Lab" }, { tab: "advlab", ar: "معمل OSPF/BGP/VLAN", en: "OSPF/BGP/VLAN Lab" }, { tab: "sim", ar: "محاكي الأعطال", en: "Troubleshooting Simulator" }, { tab: "infgen", ar: "مولّد الأعطال", en: "Fault Generator" }, { tab: "clisandbox", ar: "مختبر CLI", en: "CLI Sandbox" }, { tab: "powershell", ar: "مدرب PowerShell", en: "PowerShell Trainer" }, { tab: "adlab", ar: "معمل Active Directory", en: "AD Lab" }]
+  },
+  { id: "certs", num: 5,
+    title: { ar: "الشهادات", en: "Certifications" },
+    time: { ar: "2–3 أشهر لكل شهادة (A+ / Network+)، و3–6 أشهر لـ CCNA", en: "2–3 months per cert (A+ / Network+), 3–6 months for CCNA" },
+    intro: { ar: "الشهادة بتعدّي فلتر الـ HR، لكنها مش بديل عن الخبرة العملية. في مصر، A+ وNetwork+ وCCNA غالبًا «مفضّلة» مش «مطلوبة» لوظائف الدعم المبتدئة؛ وCCNA مطلوبة عادة لوظائف مهندس شبكات (خبرة 3+ سنوات)، مش لدعم المستوى الأول. الخلاصة: A+ أفضل شهادة أولى لتجاوز فلتر الـ HR لوظائف Help Desk؛ وNetwork+ الخطوة التالية للشبكات؛ وCCNA باب وظائف مسؤول الشبكات ومهندس الشبكات المبتدئ.", en: "A certificate can help you pass HR filters — it cannot replace practical experience. In Egypt, A+, Network+ and CCNA are usually ‘preferred’, not ‘required’, for entry-level support; CCNA is commonly required for network-engineer roles (3+ years of experience), not for Tier 1 support. Bottom line: A+ is the best first certificate for getting past HR filters for help desk; Network+ is the next step for networking; CCNA is the door-opener for network-admin and junior-engineer roles." },
+    sections: [
+      { table: {
+        head: [ { ar: "الشهادة", en: "Cert" }, { ar: "الامتحان", en: "Exam" }, { ar: "السعر", en: "Price" }, { ar: "التحضير (مبتدئ)", en: "Prep (beginner)" }, { ar: "تفاصيل الامتحان", en: "Exam details" } ],
+        rows: [
+          [ { ar: "CompTIA A+", en: "CompTIA A+" }, { ar: "امتحانان: Core 1 (220-1201) + Core 2 (220-1202) — إصدار V15 (أُطلق 25 مارس 2025)", en: "2 exams: Core 1 (220-1201) + Core 2 (220-1202) — V15 (launched 25 Mar 2025)" }, { ar: "$274 لكل امتحان = $548", en: "$274 each = $548" }, { ar: "2–3 أشهر", en: "2–3 months" }, { ar: "90 سؤالًا / 90 دقيقة لكل امتحان، نجاح 675/700", en: "90 questions / 90 min each, pass 675/700" } ],
+          [ { ar: "CompTIA Network+", en: "CompTIA Network+" }, { ar: "امتحان واحد: N10-009 (أُطلق 20 يونيو 2024)", en: "1 exam: N10-009 (launched 20 Jun 2024)" }, { ar: "$399", en: "$399" }, { ar: "2–3 أشهر", en: "2–3 months" }, { ar: "90 سؤالًا / 90 دقيقة، نجاح 720", en: "90 questions / 90 min, pass 720" } ],
+          [ { ar: "Cisco CCNA", en: "Cisco CCNA" }, { ar: "امتحان واحد: 200-301، 120 دقيقة، بدون متطلبات مسبقة، صالح 3 سنوات", en: "1 exam: 200-301, 120 min, no prerequisites, valid 3 years" }, { ar: "$300", en: "$300" }, { ar: "3–6 أشهر", en: "3–6 months" }, { ar: "v1.1 آخر اختبار 2 فبراير 2027، وv2.0 من 3 فبراير 2027", en: "v1.1 last test 2 Feb 2027, v2.0 from 3 Feb 2027" } ]
+        ] } },
+      { h3: { ar: "الترتيب الصح", en: "The right order" }, points: [
+        { ar: "A+ أولًا (إن لم يكن لديك تاريخ عمل في IT)، ثم Network+، ثم Security+؛ وCCNA بعد ذلك أو بدل Network+ لمن يستهدف الشبكات تحديدًا.", en: "A+ first (if you have no IT work history), then Network+, then Security+; CCNA after that, or instead of Network+ if you target networking specifically." },
+        { ar: "رأي مجتمعي متكرر (عبر ملخصات ثانوية، مش خيوط Reddit مباشرة — لم تُسترجع نصوصها مباشرة في بحثنا): A+ تستحقها إن لم يكن لديك تاريخ عمل في IT؛ وتخطَّها إن كنت تعمل في الدعم منذ سنتين فأكثر؛ والشهادة وحدها لا توظّفك.", en: "Recurring community view (via secondary summaries, not direct Reddit threads — their texts were not retrieved directly in our research): A+ is worth it if you have no IT work history; skip it if you have worked in support for 2+ years; a certificate alone does not get you hired." }
+      ] },
+      { h3: { ar: "مطلوبة أم مفضّلة في الإعلانات؟", en: "Required or preferred in job ads?" }, points: [
+        { ar: "مصر — مفضّلة غالبًا: في إعلانات نوفمبر 2026، A+ وCCNA «مفضّلة/Plus» أو «دورات تدريبية مكتملة»، وليست إلزامية في كل إعلان مبتدئ فُحص. وبعض الإعلانات تطلب دورات/تدريب CCNA مكتملًا، وليس بالضرورة الشهادة المعتمدة.", en: "Egypt — usually preferred: in the Nov 2026 ads, A+ and CCNA are ‘preferred/Plus’ or ‘completed courses/training’, not mandatory in every entry-level ad checked. Some ads ask for completed CCNA courses/training, not necessarily the certified exam." },
+        { ar: "الخليج: CCNA مطلوبة عادة لوظائف مهندس شبكات — مثلًا وظيفة مهندس شبكات في الرياض تشترط CCNA و3 سنوات خبرة كحد أدنى. وفي قطر يطلب أصحاب العمل عادة A+ أو Network+ أو شهادات مايكروسوفت لوظائف الدعم، وCCNA/CCNP لمهندسي الشبكات.", en: "Gulf: CCNA is commonly required for network-engineer roles — e.g. a Riyadh network-engineer posting requires CCNA and a minimum of 3 years’ experience. In Qatar employers usually want A+, Network+ or Microsoft certs for support roles and CCNA/CCNP for network engineers." }
+      ] },
+      { notes: [
+        { kind: "note", ar: "عن الأسعار: الأسعار بالدولار من القائمة الأمريكية وتختلف حسب البلد والضريبة — أكّد السعر على comptia.org / cisco.com قبل الدفع. وأسعار الشهادات بالجنيه المصري غير موثّقة — السعر الرسمي بالدولار.", en: "About prices: US list prices in dollars, varying by country and tax — confirm on comptia.org / cisco.com before paying. Certificate prices in EGP are unverified — the official price is in USD." },
+        { kind: "warn", ar: "تنبيه CCNA: آخر يوم لامتحان v1.1 هو 2 فبراير 2027، وv2.0 يبدأ 3 فبراير 2027 — ومن يبدأ الآن سيجلس غالبًا v2.0.", en: "CCNA warning: v1.1’s last test day is 2 Feb 2027; v2.0 goes live 3 Feb 2027 — anyone starting now will most likely sit v2.0." },
+        { kind: "warn", ar: "خطأ شائع: جمع الشهادات من غير بناء مهارات — الشهادة تساعدك على تجاوز فلتر الـ HR لكنها لا تحل محل الخبرة العملية؛ وشهادة سحابية من غير أساسيات شبكات لن تصمد في مقابلة تقنية.", en: "Common mistake: collecting certifications without building skills — a certificate can help you pass HR filters, but it cannot replace practical experience; a cloud cert without basic networking will not survive a technical interview." }
+      ] }
+    ],
+    checks: [
+      { id: "c1", ar: "قرأت أهداف الامتحان الرسمية لشهادتي الأولى", en: "I read the official exam objectives for my first cert" },
+      { id: "c2", ar: "اخترت شهادتي الأولى (الأنسب للبداية: A+)", en: "I chose my first cert (best first: A+)" },
+      { id: "c3", ar: "حليت أسئلة تدريب (Professor Messer / Jason Dion)", en: "I solved practice questions (Professor Messer / Jason Dion)" },
+      { id: "c4", ar: "حددت موعد الامتحان وطريقة أدائه", en: "I set an exam date and format" },
+      { id: "c5", ar: "أعرف الفرق بين «مطلوبة» و«مفضّلة» في الإعلانات", en: "I know the difference between ‘required’ and ‘preferred’ in job ads" }
+    ],
+    links: [{ tab: "bank", ar: "بنك أسئلة CCNA", en: "CCNA Bank" }, { tab: "quiz", ar: "اختبار CCNA", en: "CCNA Quiz" }, { tab: "examsim", ar: "محاكي الامتحان الكامل", en: "Full Exam Simulator" }, { tab: "roadmap", ar: "خارطة الشهادات", en: "Certificates Roadmap" }]
+  },
+  { id: "cv", num: 6,
+    title: { ar: "السيرة الذاتية", en: "CV" },
+    time: { ar: "أسبوع واحد", en: "One week" },
+    intro: { ar: "السي في للمبتدئ بلا خبرة يُبنى على المشاريع والمعامل، مش على الوظائف. وصفحة واحدة هي المعتاد لحديث التخرج — ومسؤول التوظيف بيراجعها في 5–7 ثوانٍ.", en: "A CV with no experience is built on projects and labs, not on jobs. One page is the norm for a fresh graduate — and a recruiter reviews it in 5–7 seconds." },
+    sections: [
+      { h3: { ar: "اكتب سيرتك كده — خطوة بخطوة", en: "Write your CV like this — step by step" }, points: [
+        { ar: "سيرة واحدة لكل وظيفة؟ لأ — خصّص سيرتك لكلمات كل إعلان: أنظمة ATS بتفرز بالكلمات المفتاحية قبل ما إنسان يشوفها.", en: "One CV for every job? No — tailor your CV to each ad’s keywords: ATS systems filter by keywords before any human sees it." },
+        { ar: "صفحة واحدة بس لحديث التخرج — ومسؤول التوظيف بيراجعها في 5–7 ثوانٍ.", en: "One page only for a fresh graduate — a recruiter reviews it in 5–7 seconds." },
+        { ar: "اكتب الكلمات المفتاحية حرفيًا: «CompTIA A+» بالاسم الكامل (مش «A+» وحدها)، واسم نظام التذاكر الفعلي (ServiceNow/Zendesk/Jira)، وActive Directory وMicrosoft 365 وWindows 11.", en: "Write the keywords literally: ‘CompTIA A+’ in full (not just ‘A+’), the real ticket-system name (ServiceNow/Zendesk/Jira), Active Directory, Microsoft 365 and Windows 11." },
+        { ar: "راجع الإملاء، واستخدم بريدًا مهنيًا، واحفظ PDF باسمك الحقيقي (مش «CV النهائي») — ومتسلّمش ملف Word.", en: "Check the spelling, use a professional email, and save a PDF with your real name (not ‘final CV’) — do not send a Word file." },
+        { ar: "بلاش معلومات شخصية غير ضرورية (الحالة الاجتماعية التفصيلية، الديانة، الرقم القومي) وصورة غير مهنية.", en: "No unnecessary personal information (detailed marital status, religion, national ID number) and no unprofessional photo." },
+        { ar: "اوصف إنجازات بأرقام مش مهام: «حللت 35 تذكرة/أسبوع في مختبر جامعي، 90% حل من أول اتصال» — وإن لم تكن لديك أرقام عمل، استخدم أرقام مشروع التخرج/التدريب/الـ Lab.", en: "Describe achievements WITH NUMBERS, not tasks: ‘solved 35 tickets/week in a university lab, 90% first-call resolution’ — if you have no work numbers, use graduation-project/training/lab numbers." },
+        { ar: "حط الشهادات والمهارات التقنية في الثلث العلوي — مش مخفية في الأسفل.", en: "Put certificates and technical skills in the TOP third — not hidden at the bottom." },
+        { ar: "قالب بسيط عمود واحد — القوالب الملوّنة بعمودين ورسوم كتير من أنظمة ATS بتقرأها غلط.", en: "A simple single-column template — colourful two-column templates with graphics are often read wrong by ATS systems." },
+        { ar: "متدّعيش مهارة لم تمارسها — هتتسأل عنها في المقابلة التقنية وتتكشف فورًا.", en: "Do not claim a skill you never practised — you WILL be asked about it in the technical interview." },
+        { ar: "استخدم عنوان الإعلان الوظيفي حرفيًا مرة واحدة على الأقل في الملخص.", en: "Use the ad’s job title literally at least once in the summary." }
+      ] },
+      { notes: [
+        { kind: "warn", ar: "خطأ شائع في التقديم: التقديم الجماعي بنسخة سي في واحدة عامة، ونسخ كل كلمة مفتاحية من الإعلان، أو ادعاء شهادة «مفضّلة» كما لو كنت حاصلًا عليها، والكذب بشأن الخبرة أو الشهادات.", en: "Common application mistakes: mass-applying with one generic CV, copying every keyword from a posting, or claiming a ‘preferred’ cert as if held; lying about experience or certs." }
+      ] }
+    ],
+    checks: [
+      { id: "v1", ar: "بنيت سيرتي الذاتية بقالب متوافق مع ATS (صفحة واحدة)", en: "I built my ATS-friendly CV (one page)" },
+      { id: "v2", ar: "كتبت مشروعين على الأقل: فعل + نطاق + طريقة + نتيجة", en: "I wrote at least two projects: action + scope + method + outcome" },
+      { id: "v3", ar: "مهاراتي مكتوبة كمهام قابلة للإثبات", en: "My skills are written as demonstrable tasks" },
+      { id: "v4", ar: "فرّقت بين الشهادات الحاصل عليها وتلك قيد الدراسة", en: "I distinguished earned certs from ones in progress" },
+      { id: "v5", ar: "راجعت السي في بأداة فحص ATS", en: "I checked my CV with the ATS checker" }
+    ],
+    links: [{ tab: "cvbuilder", ar: "باني السيرة الذاتية", en: "CV Builder" }]
+  },
+  { id: "apply", num: 7,
+    title: { ar: "التقديم", en: "Applying" },
+    time: { ar: "مستمر — قدّم كل يوم", en: "Ongoing — apply every day" },
+    intro: { ar: "قدّم حيث يبحث أصحاب العمل فعلًا: في مصر، مرشحو الدعم موجودون على Wuzzuf وForasna ومجموعات فيسبوك — وليس لينكدإن فقط؛ وفي الخليج: Bayt وGulfTalent ولينكدإن. والرواتب اللي تحت دي صورة مسار الدعم الفني — مش صورة كل الـ IT.", en: "Apply where employers actually look: in Egypt, support-role candidates are on Wuzzuf, Forasna and Facebook job groups, not LinkedIn alone; in the Gulf: Bayt, GulfTalent and LinkedIn. And the salaries below are the IT-support picture — not the picture of all of IT." },
+    sections: [
+      { h3: { ar: "رحلة التوظيف — إيه اللي يستناك", en: "The hiring journey — what to expect" }, points: [
+        { ar: "دعم BPO الكبير (مثل Teleperformance) هو الأسرع: تقديم أونلاين ← مقابلة/تقييم قصير أونلاين من التليفون ← العرض، في حوالي 1–2 أسبوع، و«توظيف فوري» في إعلانات نوفمبر 2026.", en: "Big BPO hiring (like Teleperformance) is the fastest: online application → short online interview/assessment from the phone → offer, in about 1–2 weeks, with ‘instant hire’ in the Nov 2026 ads." },
+        { ar: "التوظيف المصري العام أبطأ بكتير: 6 أسابيع إلى 5 أشهر إجمالًا، ووسيط 39 يومًا — دي أرقام عامة لكل الوظائف، مش خاصة بحديث تخرج في الدعم الفني، فمفيش رقم واحد مؤكد لحديثي التخرج في الدعم الفني.", en: "General Egyptian hiring is much slower: 6 weeks to 5 months overall, 39-day median — these are GENERAL figures for all jobs, not specific to fresh-grad IT support, so there is no single certain number for fresh-grad IT support." },
+        { ar: "الجولات المعتادة: (1) فحص HR هاتفي 15–30 دقيقة (التوفر، الشيفتات، توقعات المرتب، الإنجليزية)، (2) مقابلة سيناريوهات تقنية 30–60 دقيقة مع قائد Help Desk، (3) مقابلة مدير/لجنة 30–45 دقيقة (خدمة عملاء، موقف، تعلّم — وأحيانًا مكالمة دعم تمثيلية). وبعض أصحاب العمل بيضيفوا مكالمة وهمية أو اختبارًا عمليًا قصيرًا.", en: "The typical loop: (1) HR phone screen 15–30 min (availability, shifts, salary expectations, English), (2) technical scenario interview 30–60 min with a Help Desk lead, (3) manager/panel 30–45 min (customer service, attitude, learning — sometimes a mock support call). Some employers add a mock call or a short practical test." }
+      ] },
+      { table: {
+        head: [ { ar: "البلد / المسار", en: "Country / Track" }, { ar: "راتب المبتدئ شهريًا", en: "Entry-level pay / month" }, { ar: "ملاحظات", en: "Notes" } ],
+        rows: [
+          [ { ar: "مصر — دعم داخلي", en: "Egypt — internal support" }, { ar: "من 5,000 إلى 15,000 جنيه", en: "from 5,000 to 15,000 EGP" }, { ar: "سلّم مش رقم ثابت: البداية 5,000 أو 7,000 أو 8,500 حسب الشركة؛ و8,500 هو الحد الأدنى القانوني من 1 يناير 2027، ونقطتا 5,000 و7,000 من إعلانات نوفمبر 2026 قبل سريان الحد الجديد. وأحيانًا من 15,000 إلى 20,000 بخبرة 1–2 سنة.", en: "A ladder, not one flat number: starts at 5,000, 7,000 or 8,500 depending on the company; 8,500 is the legal minimum from 1 Jan 2027, and the 5,000 / 7,000 starts are from Nov 2026 ads before the new minimum took effect. Sometimes from 15,000 to 20,000 EGP with 1–2 years of experience." } ],
+          [ { ar: "مصر — دعم هاتفي BPO (إنجليزية B2/C1)", en: "Egypt — BPO phone support (English B2/C1)" }, { ar: "من 19,000 إلى 19,500 جنيه صافي شامل KPIs", en: "from 19,000 to 19,500 EGP net including KPIs" }, { ar: "أساسي ~13,500 + KPIs ~5,500؛ مواصلات؛ مكافأة ربع سنوية حتى 195 يورو. لا خبرة تقنية ولا شهادات مطلوبة.", en: "Base ~13,500 + KPIs ~5,500; transport provided; quarterly bonus up to €195. No tech experience and no certificates required." } ],
+          [ { ar: "مصر — حساب فرنسي (B2 فرنسي + B1 إنجليزي)", en: "Egypt — French account (B2 French + B1 English)" }, { ar: "حتى 31,975 جنيه صافي", en: "up to 31,975 EGP net" }, { ar: "علاوة لغة، مش مرتب دعم فني عادي.", en: "A language premium, not a normal IT support salary." } ],
+          [ { ar: "مصر — الحد الأدنى للأجور (قطاع خاص)", en: "Egypt — minimum wage (private sector)" }, { ar: "8,500 جنيه إجمالي من 1 يناير 2027", en: "8,500 EGP gross from 1 Jan 2027" }, { ar: "صافي من 7,000 إلى 7,500 جنيه بعد الاستقطاعات. ولا استثناءات داخل المنشآت الخاضعة للقانون؛ وعقوبة المخالفة من 2,000 إلى 20,000 جنيه عن كل عامل (مادة 287، قانون 14/2025).", en: "Net from 7,000 to 7,500 EGP after deductions. No exceptions inside covered establishments; violation penalty from 2,000 to 20,000 EGP per worker (Art. 287, Law 14/2025)." } ],
+          [ { ar: "السعودية", en: "Saudi Arabia" }, { ar: "من 7,000 إلى 10,000 ر.س إجمالي (إعلان الرياض، خبرة +سنة)؛ والمبتدئ من 4,500 إلى 7,000 (تقدير أدلة)", en: "from 7,000 to 10,000 SAR total (Riyadh ad, 1+ year experience); beginner from 4,500 to 7,000 SAR (guide estimate)" }, { ar: "Glassdoor: أساسي من 6,000 إلى 12,000، متوسط 8,000.", en: "Glassdoor: base from 6,000 to 12,000 SAR, average 8,000." } ],
+          [ { ar: "قطر", en: "Qatar" }, { ar: "من 3,000 إلى 4,500 ر.ق (إعلان الدوحة)؛ متوسط Indeed 4,214", en: "from 3,000 to 4,500 QAR (Doha ad); Indeed average 4,214" }, { ar: "الحد الأدنى القانوني 1,800 ر.ق إجمالي — أرضية قانونية مش مرتب دعم فني.", en: "Legal minimum 1,800 QAR total — a legal floor, NOT an IT support salary." } ],
+          [ { ar: "الكويت", en: "Kuwait" }, { ar: "من 250 إلى 600 د.ك", en: "from 250 to 600 KWD" }, { ar: "ثقة منخفضة — أدلة عامة فقط، لم يُعثر على إعلان نوفمبر 2026.", en: "Low confidence — general guides only, no Nov 2026 ad found." } ],
+          [ { ar: "البحرين", en: "Bahrain" }, { ar: "من 200 إلى 450 د.ب", en: "from 200 to 450 BHD" }, { ar: "ثقة منخفضة — أدلة عامة فقط؛ ودعم فني مبتدئ من 280 إلى 400 (دليل واحد).", en: "Low confidence — general guides only; entry IT support from 280 to 400 BHD (one guide)." } ]
+        ] } },
+      { h3: { ar: "قبل ما تقبل العرض — تأكد كتابةً", en: "Before you accept an offer — confirm in writing" }, points: [
+        { ar: "إجمالي ولا صافي؟ والأساسي مقابل KPIs؟ والمواصلات مشمولة؟ والتأمين من اليوم الأول ولا بعد فترة الاختبار؟ وفترة الاختبار ≤3 أشهر ومرة واحدة؟ والشيفتات؟", en: "Gross or net? Base vs KPIs? Is transport included? Is insurance from day 1 or after probation? Is probation ≤3 months and only once? What are the shifts?" },
+        { ar: "قارن أي عرض دون 8,500 جنيه إجمالي يبدأ بعد 1 يناير 2027 بالحد الأدنى الجديد.", en: "Compare any offer below 8,500 EGP gross starting after 1 Jan 2027 against the new minimum." },
+        { ar: "بدل السكن/الاغتراب لمن يعمل بعيدًا عن محافظته: غير موثّق — لا يوجد مصدر موثوق يثبته. لا تفترض وجوده؛ اسأل عنه صراحة في المقابلة واطلبه كتابةً في العرض.", en: "Housing/relocation allowance for working away from your governorate: UNVERIFIED — no reliable source proves it exists. Do not assume it; ask about it explicitly in the interview and get it in writing in the offer." }
+      ] },
+      { h3: { ar: "أسباب الرفض — إرشاد مش إحصاء", en: "Rejection reasons — guidance, not statistics" }, points: [
+        { ar: "مفيش مسح مصري يقيس أسباب رفض حديثي التخرج في الدعم الفني — اللي تحت ده استنتاج من الأدلة، مش إحصاء.", en: "There is no Egyptian survey measuring why fresh graduates get rejected in IT support — what follows is inference from guides, NOT statistics." },
+        { ar: "إنجليزية دون B2 في BPO — فلتر صريح في كل إعلانات TP/iQor.", en: "English below B2 in BPO — an explicit filter in every TP/iQor ad." },
+        { ar: "إجابات بلا منهجية: «أعيد تشغيل الراوتر» كأول خطوة لكل مشكلة، والتخمين العشوائي، وإعادة تعيين كلمة مرور بلا تحقق من الهوية.", en: "Answers with no method: ‘restart the router’ as the first step for everything, random guessing, password reset without identity check." },
+        { ar: "لا دليل عملي: سيرة بلا Lab ولا تدريب ولا مشروع ولا أرقام.", en: "No practical proof: a CV with no lab, no training, no project, no numbers." },
+        { ar: "رفض الشيفتات/الموقع؛ وسيرة عامة واحدة لكل الوظائف مع أخطاء لغوية.", en: "Refusing shifts/location; one generic CV for all jobs, with language errors." }
+      ] },
+      { notes: [
+        { kind: "warn", ar: "تنبيه مهم: المصادر تختلف 2–3 أضعاف لنفس الوظيفة، والأرقام أعلاه نطاقات للتخطيط وليست ضمانات — خصوصًا للكويت والبحرين حيث العينات صغيرة. ولا تستخدم رقم 26,600 جنيه (متوسط نمذجة من SpotSalary) كحد أدنى أبدًا — فهو نموذج تقديري يتعارض مع كل إعلانات نوفمبر 2026.", en: "Important caveat: sources disagree by 2–3x for the same role, and the figures above are planning ranges, not guarantees — especially for Kuwait and Bahrain, where samples are small. Never use the EGP 26,600 figure (a modelled average from SpotSalary) as a floor — it is a modelled estimate that contradicts all Nov 2026 ads." },
+        { kind: "warn", ar: "الخليج ليس مسار أول وظيفة لمعظم حديثي التخرج المصريين: لم يُعثر على إعلان خليجي واحد في نوفمبر 2026 يكتب «حديث تخرج بلا خبرة» في الدعم الفني صراحة — فالمسار الواقعي هو خبرة 1–3 سنوات في مصر أولًا. وكثير من إعلانات Bayt للخريجين في الرياض تشترط «سعودي الجنسية» صراحة — تحقق من شرط الجنسية قبل التقديم.", en: "The Gulf is not a first-job path for most Egyptian fresh graduates: no Gulf ad in Nov 2026 explicitly said ‘fresh graduate, no experience’ for IT support — the realistic path is 1–3 years in Egypt first. Many Bayt graduate ads in Riyadh explicitly require Saudi nationality — check the nationality condition before applying." },
+        { kind: "warn", ar: "لا تدفع أبدًا مقابل التقديم لوظيفة في مصر، ولا تدفع مقابل عرض شغل في الخليج — صاحب العمل الشرعي هو من يرعى التأشيرة.", en: "Never pay to apply for an Egyptian job, and never pay for a Gulf job offer — legitimate employers sponsor visas." },
+        { kind: "note", ar: "تكاليف المعيشة (أدلة عامة، مش مسح رسمي واحد): غرفة مشتركة شهريًا من 250 إلى 380 ر.س في السعودية، ومن 380 إلى 620 ر.ق في قطر، ومن 28 إلى 48 د.ك في الكويت، ومن 38 إلى 65 د.ب في البحرين. ولا ضريبة دخل شخصية في الدول الأربع؛ وضريبة القيمة المضافة: السعودية 15%، البحرين 10%، قطر والكويت 0%.", en: "Living costs (general guides, not one official survey): shared room per month from 250 to 380 SAR in Saudi Arabia, from 380 to 620 QAR in Qatar, from 28 to 48 KWD in Kuwait, from 38 to 65 BHD in Bahrain. No personal income tax in the four countries; VAT: Saudi Arabia 15%, Bahrain 10%, Qatar and Kuwait 0%." }
+      ] }
+    ],
+    checks: [
+      { id: "a1", ar: "أنشأت حسابات على Wuzzuf وForasna ولينكدإن", en: "Created accounts on Wuzzuf, Forasna and LinkedIn" },
+      { id: "a2", ar: "أنشأت حسابات على Bayt وGulfTalent للخليج", en: "Created accounts on Bayt and GulfTalent for the Gulf" },
+      { id: "a3", ar: "أخصص السي في لكل إعلان بدل نسخة واحدة عامة", en: "I tailor my CV for each posting instead of one generic copy" },
+      { id: "a4", ar: "أعرف نطاق الراتب الواقعي لبلدي المستهدف", en: "I know the realistic salary range for my target country" },
+      { id: "a5", ar: "أتتبع كل تقديم (الشركة، التاريخ، الحالة)", en: "I track every application (company, date, status)" }
+    ],
+    links: [{ tab: "salary", ar: "حاسبة الراتب", en: "Salary Calculator" }]
+  },
+  { id: "interview", num: 8,
+    title: { ar: "المقابلات", en: "Interviews" },
+    time: { ar: "قبل كل مقابلة", en: "Before every interview" },
+    intro: { ar: "في المقابلة التقنية، المنهج أهم من الحفظ: اشرح كيف تشخّص المشكلة خطوة بخطوة. وفي أسئلة الـ HR، الدليل أقوى من الادعاء. اضغط على أي سؤال تقني بالأسفل لرؤية الإجابة الصحيحة المختصرة، وحاول الإجابة بنفسك أولًا. والأسئلة دي لمقابلات الدعم الفني — لو تخصصك مختلف، خد منها المنهج وطبّقه على تخصصك.", en: "In a technical interview, the method matters more than memorisation: explain how you diagnose a problem step by step. In HR questions, evidence beats claims. Tap any technical question below to reveal the short correct answer — try answering it yourself first. These questions are for IT-support interviews — if your specialization is different, take the method from them and apply it to your specialization." },
+    sections: [
+      { h3: { ar: "الأسئلة التقنية الـ 18 — اضغط للكشف عن الإجابة", en: "The 18 technical questions — tap to reveal the answer" }, qa: true },
+      { h3: { ar: "أسئلة الـ HR — كيف تجيب", en: "HR questions — how to answer" }, points: [
+        { ar: "«عرّف بنفسك»: 60–90 ثانية: الشهادة ← ما تعلمته/بنيته (معمل، شهادة قيد الدراسة) ← لماذا هذه الوظيفة. ليست قصة حياتك.", en: "‘Tell me about yourself’: 60–90 seconds: degree → what you learned/built (lab, cert in progress) → why this role. Not your life story." },
+        { ar: "«لماذا الدعم الفني / لماذا هذه الشركة؟»: بيّن أنك تفهم الوظيفة (مساعدة المستخدمين، التذاكر، الشيفتات) واذكر شيئًا محددًا عن الشركة — «أحب الكمبيوتر» إجابة ضعيفة.", en: "‘Why IT support / why this company?’: show you understand the job (helping users, tickets, shifts) and name something specific about the company — generic ‘I love computers’ is weak." },
+        { ar: "«كيف تتعامل مع مستخدم غاضب حُوِّل 3 مرات؟»: استمع، اعترف بمشاعره، لخّص المشكلة، حدد الخطوات والتزامًا بالمتابعة، ولا تطلب منه تكرار كل شيء.", en: "‘How do you handle an angry user transferred 3 times?’: listen, acknowledge their feelings, summarise the problem, set steps plus a follow-up commitment, and do not ask them to repeat everything." },
+        { ar: "«ماذا تفعل إن لم تعرف الإجابة؟»: لا تخمّن أبدًا على جهاز المستخدم؛ ابحث في قاعدة المعرفة، ووثّق ما جرّبته، وصعّد بتفاصيل كافية.", en: "‘What do you do if you do not know the answer?’: never guess on a user’s machine; check the knowledge base, document what you tried, escalate with enough detail." },
+        { ar: "«متى تصعّد؟»: عندما يتجاوز الأمر صلاحياتك، أو يكون SLA في خطر، أو تستنفد مسار التشخيص — والتصعيد بلا ملاحظات هو الخطأ الكلاسيكي للمبتدئ.", en: "‘When do you escalate?’: when it is beyond your permissions, when the SLA is at risk, or when your diagnosis path is exhausted — escalating WITHOUT notes is the classic beginner mistake." },
+        { ar: "«نقاط القوة/الضعف؟»: قوة بمثال حقيقي (مثلًا: «أوثّق كل شيء — في معملي المنزلي احتفظت بسجل لكل إصلاح»). الضعف يجب أن يكون حقيقيًا وبسيطًا ويُظهر إجراءً.", en: "‘What are your strengths / weaknesses?’: strength with a real example (e.g. ‘I document everything — in my home lab I kept a log of every fix’). Weakness must be real, minor, and show action." },
+        { ar: "«أين ترى نفسك بعد 3–5 سنوات؟»: إدارة شبكات/أنظمة أو تخصص (أمن/سحابة) — طموح دون أن يبدو أنك ستترك العمل بعد 3 أشهر.", en: "‘Where do you see yourself in 3–5 years?’: network/system administration or a specialisation (security/cloud) — shows ambition without sounding like you will quit in three months." },
+        { ar: "«لماذا نوظفك بلا خبرة؟»: شهادة قيد الدراسة + معمل منزلي + مشاريع + استعداد للشيفتات والتعلم السريع. الدليل أقوى من الادعاء.", en: "‘Why should we hire you with no experience?’: cert in progress + home lab + projects + willingness to work shifts and learn fast. Evidence beats claims." },
+        { ar: "اشرح مفهومًا تقنيًا لشخص غير تقني: استخدم تشبيهات ولغة يومية، وتحقّق من الفهم.", en: "Explain a technical concept to a non-technical person: use analogies and everyday language, and check understanding." },
+        { ar: "صِف موقفًا مع عميل صعب: استخدم STAR — موقف، مهمة، إجراء، نتيجة.", en: "Describe a difficult customer: use STAR — Situation, Task, Action, Result." }
+      ] },
+      { h3: { ar: "التفاوض على الراتب لحديث التخرج", en: "Salary negotiation for a fresh graduate" }, points: [
+        { ar: "ما الواقعي طلبه (مصر — دعم داخلي): سلّم من 5,000 إلى 15,000 جنيه — البداية 5,000 أو 7,000 أو 8,500 حسب الشركة، و8,500 هو الحد الأدنى القانوني من 1 يناير 2027. ومسار BPO بإنجليزية B2/C1: من 19,000 إلى 19,500 جنيه صافي شامل KPIs. لا تذكر رقمًا واحدًا بدون بحث.", en: "What is realistic to ask for (Egypt — internal support): a ladder from 5,000 to 15,000 EGP — starting at 5,000, 7,000 or 8,500 depending on the company, and 8,500 is the legal minimum from 1 Jan 2027. And the BPO track with English B2/C1: from 19,000 to 19,500 EGP net including KPIs. Never give a single number without research." },
+        { ar: "حديث التخرج لديه نفوذ قليل على الراتب الأساسي؛ العناصر القابلة للتفاوض غالبًا: بدل الشيفتات، بدل النقل، التأمين الطبي، دعم التدريب/الشهادات، ودورة المراجعة.", en: "A fresh graduate has little leverage on base pay; the negotiable items are more often shift allowance, transport, medical insurance, training/certification support and the review cycle." },
+        { ar: "لدول الخليج: لا تقبل راتبًا رئيسيًا دون التحقق مما يشمله — السكن والنقل والطيران والتأمين الطبي ومكافأة نهاية الخدمة تغيّر القيمة الحقيقية كثيرًا، وبعض الأرقام «المرتفعة» في الأدلة هي حزم إجمالية وليست راتبًا أساسيًا.", en: "For the Gulf: do not accept a headline salary without checking what is included — housing, transport, flights, medical insurance and end-of-service benefits change the real value enormously, and some ‘high’ figures in guides are total packages, not base pay." },
+        { ar: "قبل ما تفاوض، افهم: إجمالي أم صافي؟ وما الأساسي؟ وما KPIs؟ وهل المواصلات والتأمين مشمولان؟", en: "Before you negotiate, understand: gross or net? What is the base? What are the KPIs? Are transport and insurance included?" }
+      ] },
+      { notes: [
+        { kind: "note", ar: "طريقة التفاوض العامة (غير مؤكدة خصيصًا لحديثي التخرج في الدعم الفني بمصر): ابحث في 3 مصادر، استخدم النطاق الأوسط كمرساة، اسأل عن النطاق المخصص للدور قبل تسمية رقم، قدّم نطاقًا بحد أدنى تقبله فعلًا، فاوض على الحزمة كاملة، واحصل على العرض النهائي كتابة. أصحاب العمل في مصر «يتوقعون جولة تفاوض قصيرة» ونادرًا ما يسحبون العروض بعد تفاوض مهني. — هذه الممارسة غير مؤكدة لحديثي التخرج في الدعم الفني تحديدًا.", en: "General negotiation method (unverified for IT-support fresh graduates in Egypt specifically): research three sources, use the middle band as your anchor, ask what band the role is budgeted at before naming a number, present a range with a floor you will actually accept, negotiate the whole package, and get the final offer in writing. Employers in Egypt ‘expect a short back-and-forth’ and rarely rescind offers after a professional negotiation. — No Egypt-specific data on fresh-graduate IT-support negotiation outcomes was found." },
+        { kind: "warn", ar: "خطأ شائع في المقابلات: حفظ التعريفات بدل شرح منهج التشخيص؛ وقول «أحب الكمبيوتر» من غير دليل؛ وعدم تجهيز نطاق راتب.", en: "Common interview mistakes: memorising definitions instead of explaining a troubleshooting method; saying ‘I love computers’ with no evidence; not preparing a salary range." }
+      ] }
+    ],
+    checks: [
+      { id: "i1", ar: "أجبت على الأسئلة التقنية الـ 18 من غير النظر للإجابة", en: "I answered all 18 technical questions without peeking" },
+      { id: "i2", ar: "جهزت إجابة «عرّف بنفسك» في 60–90 ثانية", en: "I prepared a 60–90 second ‘tell me about yourself’" },
+      { id: "i3", ar: "جهزت إجابة لمستخدم غاضب", en: "I prepared an angry-user answer" },
+      { id: "i4", ar: "حددت نطاق راتب (وليس رقمًا واحدًا) بناءً على السوق", en: "I set a salary range (not one number) based on the market" },
+      { id: "i5", ar: "جهزت أسئلة أسألها أنا للمحاوِر", en: "I prepared questions to ask the interviewer" }
+    ],
+    links: [{ tab: "interview", ar: "بنك أسئلة المقابلات", en: "Interview Question Bank" }, { tab: "mock", ar: "محاكي المقابلة", en: "Mock Interview" }, { tab: "salary", ar: "حاسبة الراتب", en: "Salary Calculator" }]
+  },
+  { id: "firstjob", num: 9,
+    title: { ar: "أول شغل والنجاح", en: "First Job & Success" },
+    time: { ar: "أول 90 يومًا", en: "First 90 days" },
+    intro: { ar: "أول 90 يومًا هي فترة الاختبار في معظم الشركات — خطط لها. وفي مصر، فترة الاختبار بحد أقصى 3 أشهر، ومرة واحدة بس لدى نفس صاحب العمل. والقواعد اللي تحت دي لأول شغل في الدعم الفني — ولو اخترت تخصص تاني، نفس القواعد تنطبق: لاحظ، ساهم، أنجز.", en: "The first 90 days are the probation period in most companies — plan for them. In Egypt, probation is capped at 3 months, and only once with the same employer. The rules below are for a first job in IT support — and if you chose a different specialization, the same rules apply: observe, contribute, deliver." },
+    sections: [
+      { h3: { ar: "خطة أول 90 يومًا", en: "First 90 days plan" }, points: [
+        { ar: "الأيام 1–30 — لاحظ وتعلّم وابنِ الثقة: تعرّف على الناس والعمليات والمنتج؛ تعلّم نظام التذاكر ومعايير التوثيق وإجراءات التصعيد؛ دوّن كل شيء؛ التقط مهام منخفضة المخاطر وانتصارات صغيرة؛ لا تستعجل تغيير كل شيء.", en: "Days 1–30 — observe, learn, build trust: learn the people, the process and the product; learn the ticketing system, documentation standards and escalation procedures; take notes on everything; pick up low-risk tasks and small wins; do not rush to prove yourself by changing everything." },
+        { ar: "الأيام 31–60 — ساهم: عالج التذاكر باستقلالية، وأبلغ عن التقدم، واطلب ملاحظات، وابدأ بتحسينات صغيرة (مثلًا: تحديث مقال في قاعدة المعرفة).", en: "Days 31–60 — contribute: handle tickets independently, communicate progress, ask for feedback, start owning small improvements (e.g. updating a knowledge-base article)." },
+        { ar: "الأيام 61–90 — أنجز وخطط: كن موثوقًا في اتفاقيات مستوى الخدمة (SLA)، وأظهر المبادرة، وناقش خطة تطويرك (الشهادة التالية) مع مديرك.", en: "Days 61–90 — deliver and plan: be reliable on SLAs, show initiative, discuss your development plan (next cert) with your manager." }
+      ] },
+      { h3: { ar: "قواعد تتكرر في الأدلة", en: "Rules that recur in the guides" }, points: [
+        { ar: "قبل سؤال زميل: اقضِ 5 دقائق في فحص الويكي/الوثائق بنفسك، ثم صِغ سؤالك بما جرّبته فعلًا.", en: "Before asking a colleague, spend five minutes checking the wiki/docs yourself, then frame the question with what you already tried." },
+        { ar: "لا تعد بما لا تستطيع: «هل أراجع المتطلبات وأرد عليك غدًا؟» أفضل من وعد زائف.", en: "Do not over-promise: ‘Can I review the requirements and get back to you tomorrow?’ beats a false promise." },
+        { ar: "وثّق كل شيء في مستند «ملاحظات ميدانية» خاص بك؛ وتعلّم الأسماء.", en: "Document everything in a private ‘field notes’ document; learn names." }
+      ] },
+      { notes: [
+        { kind: "note", ar: "فترة الاختبار في مصر — قانون العمل رقم 14 لسنة 2025 (المادة 90)، ساري من 1 سبتمبر 2025: فترة الاختبار في عقد العمل الفردي «لا تتجاوز 3 أشهر»، ولا يجوز وضع العامل تحت الاختبار أكثر من مرة لدى نفس صاحب العمل. وأثناء الاختبار يجوز لأي طرف إنهاء العقد دون إشعار أو تعويض. احصل على مدة الاختبار والراتب وساعات العمل والمزايا في العقد المكتوب قبل البدء، واحتفظ بنسختك. وبعض المزايا (مثل التأمين الطبي الخاص) تبدأ فقط بعد فترة الاختبار.", en: "Probation in Egypt — Labour Law No. 14 of 2025, Article 90, in force 1 September 2025: the probation period in an individual labour contract ‘shall not exceed three months’ and a worker ‘may not be placed on probation more than once with the same employer’. During probation either party may end the contract without notice or compensation. Get the probation length, salary, working hours and benefits in the written contract before starting, and keep your copy. Some benefits (such as private medical insurance) start only AFTER probation." }
+      ] },
+      { table: {
+        head: [ { ar: "الخطوة", en: "Step" }, { ar: "الخبرة المعتادة", en: "Typical experience" }, { ar: "الشهادة / المهارة التالية", en: "Next cert / skill" } ],
+        rows: [
+          [ { ar: "Help Desk / دعم فني / NOC مستوى أول", en: "Help Desk / IT Support / NOC L1" }, { ar: "0–2 سنة", en: "0–2 years" }, { ar: "A+، ITIL Foundation", en: "A+, ITIL Foundation" } ],
+          [ { ar: "مسؤول شبكات / مسؤول أنظمة / NOC مستوى ثانٍ", en: "Network Administrator / System Administrator / NOC L2" }, { ar: "2–5 سنوات", en: "2–5 years" }, { ar: "Network+، CCNA، أساسيات Microsoft 365", en: "Network+, CCNA, Microsoft 365 fundamentals" } ],
+          [ { ar: "مهندس شبكات / مسؤول أنظمة أول", en: "Network Engineer / Senior Sysadmin" }, { ar: "4–7 سنوات", en: "4–7 years" }, { ar: "CCNA ← CCNP، أتمتة (Python/Ansible)", en: "CCNA → CCNP, automation (Python/Ansible)" } ],
+          [ { ar: "مهندس شبكات أول / مهندس معماري للشبكات", en: "Senior Network Engineer / Network Architect" }, { ar: "7+ سنوات", en: "7+ years" }, { ar: "CCNP ← CCIE، التصميم", en: "CCNP → CCIE, design" } ],
+          [ { ar: "فرع: أمن سيبراني", en: "Branch: Cybersecurity" }, { ar: "غير موثّق في بحثنا", en: "Not verified in our research" }, { ar: "Security+ بعد Network+ فقط هو الموثّق — لا مرتبات ولا متطلبات موثّقة", en: "Only Security+ after Network+ is verified — no verified salaries or requirements" } ],
+          [ { ar: "فرع: سحابة", en: "Branch: Cloud" }, { ar: "غير موثّق في بحثنا", en: "Not verified in our research" }, { ar: "لا بيانات موثّقة إطلاقًا في بحثنا", en: "No verified data at all in our research" } ],
+          [ { ar: "فرع: قواعد بيانات", en: "Branch: Databases" }, { ar: "غير موثّق في بحثنا", en: "Not verified in our research" }, { ar: "الذكر الوحيد: إعلان Wuzzuf طلب Access + SQL + VBA لوظيفة دعم فني", en: "The only mention: a Wuzzuf ad asked for Access + SQL + VBA for a support job" } ]
+        ] } },
+      { notes: [
+        { kind: "note", ar: "نطاقات السنوات تقديرات من الأدلة وليست قواعد قانونية أو قواعد أصحاب عمل — من يتحرك بسرعة بمعامل وشهادات قوية قد ينتقل أسرع، والانتقال من مسؤول إلى مهندس يتعلق بالنطاق (التصميم مقابل التشغيل) وليس بالسنوات فقط.", en: "These year-ranges are guide estimates, not legal or employer rules — fast movers with strong labs/certs can move sooner, and the jump from admin to engineer is about scope (design vs. keep-running), not just years." }
+      ] }
+    ],
+    checks: [
+      { id: "j1", ar: "أعرف خطة أول 90 يومًا (لاحظ ← ساهم ← أنجز)", en: "I know the first-90-days plan (observe → contribute → deliver)" },
+      { id: "j2", ar: "أعرف حقوقي في فترة الاختبار (3 أشهر كحد أقصى، مرة واحدة)", en: "I know my probation rights (3 months maximum, once)" },
+      { id: "j3", ar: "سأطلب العقد مكتوبًا وأحتفظ بنسختي قبل البدء", en: "I will get the contract in writing and keep my copy before starting" },
+      { id: "j4", ar: "حددت خطوتي التالية في السلم المهني والشهادة التالية", en: "I set my next ladder step and next cert" },
+      { id: "j5", ar: "أوثّق كل ما أتعلمه في «ملاحظات ميدانية»", en: "I document everything I learn in field notes" }
+    ],
+    links: [{ tab: "roadmap", ar: "خارطة الشهادات", en: "Certificates Roadmap" }, { tab: "salary", ar: "حاسبة الراتب", en: "Salary Calculator" }]
+  }
+];
+
+function careerT(o) { return currentLang === 'ar' ? o.ar : (o.en || o.ar); }
+function careerDefault() { return { done: {} }; }
+function careerLoad() {
+  try {
+    var s = JSON.parse(localStorage.getItem(CAREER_KEY) || 'null');
+    if (s && typeof s === 'object' && s.done && typeof s.done === 'object') return s;
+  } catch (e) {}
+  return careerDefault();
+}
+function careerSave(s) { try { localStorage.setItem(CAREER_KEY, JSON.stringify(s)); } catch (e) {} }
+function careerTotalChecks() { var n = 0; CAREER_STAGES.forEach(function (st) { n += st.checks.length; }); return n; }
+function careerDoneCount(s) { var n = 0; CAREER_STAGES.forEach(function (st) { st.checks.forEach(function (c) { if (s.done && s.done[c.id]) n++; }); }); return n; }
+function careerStageDone(s, st) { var n = 0; st.checks.forEach(function (c) { if (s.done && s.done[c.id]) n++; }); return n; }
+function careerProgressOf(s) { var t = careerTotalChecks(), d = careerDoneCount(s); return { done: d, total: t, pct: t ? Math.round(d * 100 / t) : 0 }; }
+function careerToggle(id) { var s = careerLoad(); if (s.done[id]) { delete s.done[id]; } else { s.done[id] = true; } careerSave(s); careerRender(); }
+function careerReset() {
+  var msg = currentLang === 'ar' ? 'سيتم مسح كل تقدمك في المحاكي. متأكد؟' : 'This clears all your simulator progress. Are you sure?';
+  if (typeof confirm === 'function' && !confirm(msg)) return;
+  try { localStorage.removeItem(CAREER_KEY); } catch (e) {}
+  careerRender();
+}
+function careerGo(id) { var el = document.getElementById('career-stage-' + id); if (el && typeof el.scrollIntoView === 'function') { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }
+function careerToggleQa(i, btn) {
+  var el = document.getElementById('career-qa-' + i);
+  if (!el) return;
+  var show = el.style.display === 'none' || !el.style.display;
+  el.style.display = show ? 'block' : 'none';
+  if (btn) btn.textContent = show ? (currentLang === 'ar' ? 'إخفاء الإجابة ▲' : 'Hide answer ▲') : (currentLang === 'ar' ? 'إظهار الإجابة ▼' : 'Show answer ▼');
+}
+function careerQaAll(show) {
+  for (var i = 0; i < CAREER_IV_QS.length; i++) {
+    var el = document.getElementById('career-qa-' + i);
+    if (el) el.style.display = show ? 'block' : 'none';
+    var b = document.getElementById('career-qabtn-' + i);
+    if (b) b.textContent = show ? (currentLang === 'ar' ? 'إخفاء الإجابة ▲' : 'Hide answer ▲') : (currentLang === 'ar' ? 'إظهار الإجابة ▼' : 'Show answer ▼');
+  }
+}
+function careerTableHtml(t) {
+  var h = '<div class="vlsm-wrap"><table class="ref-table"><thead><tr>';
+  t.head.forEach(function (c) { h += '<th>' + careerT(c) + '</th>'; });
+  h += '</tr></thead><tbody>';
+  t.rows.forEach(function (r) { h += '<tr>'; r.forEach(function (c) { h += '<td>' + careerT(c) + '</td>'; }); h += '</tr>'; });
+  return h + '</tbody></table></div>';
+}
+function careerRender() {
+  var nav = document.getElementById('careerNav');
+  var body = document.getElementById('careerBody');
+  var prog = document.getElementById('careerProgress');
+  if (!nav || !body) return;
+  var s = careerLoad();
+  var p = careerProgressOf(s);
+  if (prog) {
+    prog.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>' + (currentLang === 'ar' ? 'تقدمك الكلي' : 'Your overall progress') + '</strong><span class="badge ' + (p.pct === 100 ? 'badge-good' : '') + '">' + p.done + ' / ' + p.total + ' — ' + p.pct + '%</span></div>'
+      + '<div style="height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;margin-top:8px;overflow:hidden"><div style="height:100%;width:' + p.pct + '%;background:var(--brand);border-radius:999px"></div></div>';
+  }
+  var nh = '';
+  CAREER_STAGES.forEach(function (st) {
+    var d = careerStageDone(s, st);
+    nh += '<button class="btn secondary" type="button" style="margin:4px" onclick="careerGo(\'' + st.id + '\')">' + st.num + ' — ' + careerT(st.title) + ' (' + d + '/' + st.checks.length + ')' + (d === st.checks.length ? ' ✓' : '') + '</button>';
+  });
+  nav.innerHTML = nh;
+  var h = '';
+  CAREER_STAGES.forEach(function (st) {
+    var d = careerStageDone(s, st);
+    h += '<div class="card" id="career-stage-' + st.id + '">';
+    h += '<h2>' + (currentLang === 'ar' ? 'المرحلة ' : 'Stage ') + st.num + ' — ' + careerT(st.title) + ' <span class="badge ' + (d === st.checks.length ? 'badge-good' : '') + '">' + d + '/' + st.checks.length + (d === st.checks.length ? ' ✓' : '') + '</span></h2>';
+    h += '<div style="color:var(--muted);font-size:.85rem;margin-bottom:8px">' + careerT(st.time) + '</div>';
+    h += '<div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7">' + careerT(st.intro) + '</div>';
+    st.sections.forEach(function (sec) {
+      if (sec.h3) h += '<h3 style="margin-top:16px">' + careerT(sec.h3) + '</h3>';
+      if (sec.points) {
+        h += '<ul>';
+        sec.points.forEach(function (pt) { h += '<li>' + careerT(pt) + '</li>'; });
+        h += '</ul>';
+      }
+      if (sec.table) h += careerTableHtml(sec.table);
+      if (sec.notes) {
+        sec.notes.forEach(function (nt) {
+          h += '<div class="sec-note" style="margin-top:10px">' + (nt.kind === 'warn' ? '<strong>' + (currentLang === 'ar' ? 'تنبيه: ' : 'Warning: ') + '</strong>' : '') + careerT(nt) + '</div>';
+        });
+      }
+      if (sec.qa) {
+        h += '<div class="row" style="margin:8px 0"><div><button class="btn secondary" type="button" onclick="careerQaAll(true)">' + (currentLang === 'ar' ? 'إظهار كل الإجابات' : 'Show all answers') + '</button></div><div><button class="btn secondary" type="button" onclick="careerQaAll(false)">' + (currentLang === 'ar' ? 'إخفاء كل الإجابات' : 'Hide all answers') + '</button></div></div>';
+        CAREER_IV_QS.forEach(function (qa, i) {
+          h += '<div class="card" style="margin-top:10px"><strong>' + (i + 1) + '. ' + careerT(qa.q) + '</strong>'
+            + '<div style="margin-top:8px"><button id="career-qabtn-' + i + '" class="btn secondary" type="button" onclick="careerToggleQa(' + i + ', this)">' + (currentLang === 'ar' ? 'إظهار الإجابة ▼' : 'Show answer ▼') + '</button></div>'
+            + '<div id="career-qa-' + i + '" class="sec-note" style="display:none;margin-top:10px">' + careerT(qa.a) + '</div></div>';
+        });
+      }
+    });
+    if (st.links && st.links.length) {
+      h += '<div class="row" style="margin-top:14px">';
+      st.links.forEach(function (lk) { h += '<div><button class="btn secondary" type="button" onclick="showPanel(\'' + lk.tab + '\')">' + (currentLang === 'ar' ? 'افتح: ' : 'Open: ') + careerT(lk) + '</button></div>'; });
+      h += '</div>';
+    }
+    h += '<h3 style="margin-top:16px">' + (currentLang === 'ar' ? 'قائمة تحقق — علّم ما أنجزته' : 'Checklist — tick what you finished') + '</h3>';
+    st.checks.forEach(function (c) {
+      var on = !!(s.done && s.done[c.id]);
+      h += '<div class="syl-topic' + (on ? ' done' : '') + '"><input type="checkbox" id="career-' + c.id + '" ' + (on ? 'checked' : '') + ' onchange="careerToggle(\'' + c.id + '\')"><label for="career-' + c.id + '">' + careerT(c) + '</label></div>';
+    });
+    h += '</div>';
+  });
+  body.innerHTML = h;
+}
+
 /* node test export */
 if (typeof module !== 'undefined') {
-  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate, scanHash: scanHash, parseScanNetwork: parseScanNetwork, scanDevices: scanDevices, PORT_INFO: PORT_INFO, SCAN_VENDORS: SCAN_VENDORS, loadTickets: loadTickets, ticketStats: ticketStats, DIAG_TREES: DIAG_TREES, diagNext: diagNext, BW_RATES: BW_RATES, bwEstimate: bwEstimate, CABLE_TABLE: CABLE_TABLE, FIBER_TABLE: FIBER_TABLE, CONN_TABLE: CONN_TABLE, cableFor: cableFor, SYLLABUS: SYLLABUS, sylTotal: sylTotal, loadSyllabus: loadSyllabus, saveSyllabus: saveSyllabus, cvPlainText: cvPlainText, cvAtsCheck: cvAtsCheck, cvWordHtml: cvWordHtml, cvBuildHtml: cvBuildHtml, ROADMAP: ROADMAP, champMakeQuestions: champMakeQuestions, champCheck: champCheck, champMonthKey: champMonthKey, champMonthName: champMonthName, champSeed: champSeed, champLoadBoard: champLoadBoard, champSaveBoard: champSaveBoard, champRng: champRng, wbMakeProblems: wbMakeProblems, pwaManifest: pwaManifest, repBuildHtml: repBuildHtml, trainerGenQuestion: trainerGenQuestion, trainerCheckAnswer: trainerCheckAnswer, loadTrainer: loadTrainer, saveTrainer: saveTrainer, TRAINER_KEY: TRAINER_KEY, BADGES: BADGES, dashCompute: dashCompute, dashCollect: dashCollect, renderDash: renderDash, EXAM_SIM_QS: EXAM_SIM_QS, ADVLAB_SCENARIOS: ADVLAB_SCENARIOS, infgenScenario: infgenScenario, INFGEN_FAULTS: INFGEN_FAULTS, entDesignPlan: entDesignPlan, entDesignParseDepts: entDesignParseDepts, ipv6SitePlan: ipv6SitePlan, PCAP_CAPTURES: PCAP_CAPTURES, pcapValidate: pcapValidate, COST_ITEMS: COST_ITEMS, costCompute: costCompute, wsMakeProblems: wsMakeProblems, ORAL_QS: ORAL_QS, oralValidate: oralValidate, oralScore: oralScore, sha256hex: sha256hex, secPinValid: secPinValid, secBuildPlainBackup: secBuildPlainBackup, secImportPlainData: secImportPlainData, secEncryptObj: secEncryptObj, secDecryptObj: secDecryptObj, secDeriveKey: secDeriveKey, secCollectData: secCollectData, secRestoreData: secRestoreData, secClearDataKeys: secClearDataKeys, secDataKeys: secDataKeys, cfggenBuild: cfggenBuild, cfggenWildcard: cfggenWildcard, topoTrace: topoTrace, docgenBuild: docgenBuild, sbxNew: sbxNew, sbxRun: sbxRun, sbxPrompt: sbxPrompt, adlabValidUserName: adlabValidUserName, adlabCheckPassword: adlabCheckPassword, adlabValidNetbios: adlabValidNetbios, adlabValidOuName: adlabValidOuName, adlabDefault: adlabDefault, PS_LESSONS: PS_LESSONS, psNorm: psNorm, psTotalTasks: psTotalTasks, cctvCompute: cctvCompute, CCTV_RATES: CCTV_RATES, assetWarrantyState: assetWarrantyState, assetAgeYears: assetAgeYears, assetStats: assetStats, assetCsv: assetCsv };
+  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate, scanHash: scanHash, parseScanNetwork: parseScanNetwork, scanDevices: scanDevices, PORT_INFO: PORT_INFO, SCAN_VENDORS: SCAN_VENDORS, loadTickets: loadTickets, ticketStats: ticketStats, DIAG_TREES: DIAG_TREES, diagNext: diagNext, BW_RATES: BW_RATES, bwEstimate: bwEstimate, CABLE_TABLE: CABLE_TABLE, FIBER_TABLE: FIBER_TABLE, CONN_TABLE: CONN_TABLE, cableFor: cableFor, SYLLABUS: SYLLABUS, sylTotal: sylTotal, loadSyllabus: loadSyllabus, saveSyllabus: saveSyllabus, cvPlainText: cvPlainText, cvAtsCheck: cvAtsCheck, cvWordHtml: cvWordHtml, cvBuildHtml: cvBuildHtml, ROADMAP: ROADMAP, champMakeQuestions: champMakeQuestions, champCheck: champCheck, champMonthKey: champMonthKey, champMonthName: champMonthName, champSeed: champSeed, champLoadBoard: champLoadBoard, champSaveBoard: champSaveBoard, champRng: champRng, wbMakeProblems: wbMakeProblems, pwaManifest: pwaManifest, repBuildHtml: repBuildHtml, trainerGenQuestion: trainerGenQuestion, trainerCheckAnswer: trainerCheckAnswer, loadTrainer: loadTrainer, saveTrainer: saveTrainer, TRAINER_KEY: TRAINER_KEY, BADGES: BADGES, dashCompute: dashCompute, dashCollect: dashCollect, renderDash: renderDash, EXAM_SIM_QS: EXAM_SIM_QS, ADVLAB_SCENARIOS: ADVLAB_SCENARIOS, infgenScenario: infgenScenario, INFGEN_FAULTS: INFGEN_FAULTS, entDesignPlan: entDesignPlan, entDesignParseDepts: entDesignParseDepts, ipv6SitePlan: ipv6SitePlan, PCAP_CAPTURES: PCAP_CAPTURES, pcapValidate: pcapValidate, COST_ITEMS: COST_ITEMS, costCompute: costCompute, wsMakeProblems: wsMakeProblems, ORAL_QS: ORAL_QS, oralValidate: oralValidate, oralScore: oralScore, sha256hex: sha256hex, secPinValid: secPinValid, secBuildPlainBackup: secBuildPlainBackup, secImportPlainData: secImportPlainData, secEncryptObj: secEncryptObj, secDecryptObj: secDecryptObj, secDeriveKey: secDeriveKey, secCollectData: secCollectData, secRestoreData: secRestoreData, secClearDataKeys: secClearDataKeys, secDataKeys: secDataKeys, cfggenBuild: cfggenBuild, cfggenWildcard: cfggenWildcard, topoTrace: topoTrace, docgenBuild: docgenBuild, sbxNew: sbxNew, sbxRun: sbxRun, sbxPrompt: sbxPrompt, adlabValidUserName: adlabValidUserName, adlabCheckPassword: adlabCheckPassword, adlabValidNetbios: adlabValidNetbios, adlabValidOuName: adlabValidOuName, adlabDefault: adlabDefault, PS_LESSONS: PS_LESSONS, psNorm: psNorm, psTotalTasks: psTotalTasks, cctvCompute: cctvCompute, CCTV_RATES: CCTV_RATES, assetWarrantyState: assetWarrantyState, assetAgeYears: assetAgeYears, assetStats: assetStats, assetCsv: assetCsv, CAREER_STAGES: CAREER_STAGES, CAREER_IV_QS: CAREER_IV_QS, careerDefault: careerDefault, careerTotalChecks: careerTotalChecks, careerProgressOf: careerProgressOf, careerStageDone: careerStageDone, careerDoneCount: careerDoneCount };
 }
 
 /* SECURITY init (lock screen on load when a PIN is set or the vault is locked).

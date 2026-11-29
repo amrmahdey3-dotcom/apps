@@ -55,6 +55,13 @@
   .card h2{display:flex;align-items:center;gap:12px;font-size:var(--fs-card-title);margin:0 0 12px;font-weight:700}
   .card h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
   .card h3{font-size:var(--fs-body);margin:var(--sp-4) 0 var(--sp-2);font-weight:700}
+  /* ---- Dashboard sections grid ---- */
+  .sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .sec-grid h3{margin:0}
+  .sec-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .sec-card h3{font-size:15px;font-weight:700;margin:0}
+  .sec-card p{margin:0;color:var(--muted);font-size:13px;flex:1}
+  .sec-card .actions{margin-top:4px}
   /* ---- Page titles (§11): first card's h2 is the tab title; dashboard gets a real page head ---- */
   .tab>.card:first-child>h2{font-size:var(--fs-section)}
   .page-head{margin-bottom:var(--sp-4)}
@@ -435,6 +442,51 @@
       <p><span data-i18n="dash_days">أيام الحضور المسجلة هذا الشهر:</span> <strong id="sumDays">0</strong> <span data-i18n="unit_day">يوم</span></p>
       <p><span data-i18n="dash_night">موظفو الوردية الليلية:</span> <strong id="sumNight">0</strong></p>
       <p class="muted"><span data-i18n="dash_today">التاريخ اليوم:</span> <span id="todayLbl"></span></p>
+    </div>
+    <div class="card" id="secGrid">
+      <h2 data-i18n="dash_sections">كل أقسام التطبيق</h2>
+      <h3 data-i18n="dash_grp_emp"></h3>
+      <div class="sec-grid">
+        <div class="sec-card"><h3 data-i18n="nav_dashboard">الرئيسية</h3><p data-i18n="dash_sec_dashboard"></p><div class="actions"><button class="btn secondary" onclick="showTab('dashboard')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_myfile">ملفي</h3><p data-i18n="dash_sec_myfile"></p><div class="actions"><button class="btn secondary" onclick="showTab('myfile')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_employees">الموظفون</h3><p data-i18n="dash_sec_employees"></p><div class="actions"><button class="btn secondary" onclick="showTab('employees')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_departments">الأقسام</h3><p data-i18n="dash_sec_departments"></p><div class="actions"><button class="btn secondary" onclick="showTab('departments')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_recruitment">التوظيف</h3><p data-i18n="dash_sec_recruitment"></p><div class="actions"><button class="btn secondary" onclick="showTab('recruitment')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_evaluations">تقييم الأداء</h3><p data-i18n="dash_sec_evaluations"></p><div class="actions"><button class="btn secondary" onclick="showTab('evaluations')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_training">التدريب والشهادات</h3><p data-i18n="dash_sec_training"></p><div class="actions"><button class="btn secondary" onclick="showTab('training')" data-i18n="dash_open">فتح</button></div></div>
+      </div>
+      <h3 data-i18n="dash_grp_att"></h3>
+      <div class="sec-grid">
+        <div class="sec-card"><h3 data-i18n="nav_attendance">الحضور</h3><p data-i18n="dash_sec_attendance"></p><div class="actions"><button class="btn secondary" onclick="showTab('attendance')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_leaves">الإجازات</h3><p data-i18n="dash_sec_leaves"></p><div class="actions"><button class="btn secondary" onclick="showTab('leaves')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_holidays">الإجازات الرسمية</h3><p data-i18n="dash_sec_holidays"></p><div class="actions"><button class="btn secondary" onclick="showTab('holidays')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_roster">جدول الورديات</h3><p data-i18n="dash_sec_roster"></p><div class="actions"><button class="btn secondary" onclick="showTab('roster')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_ramadan">مخطط رمضان والمواسم</h3><p data-i18n="dash_sec_ramadan"></p><div class="actions"><button class="btn secondary" onclick="showTab('ramadan')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_buslines">خطوط الباصات</h3><p data-i18n="dash_sec_buslines"></p><div class="actions"><button class="btn secondary" onclick="showTab('buslines')" data-i18n="dash_open">فتح</button></div></div>
+      </div>
+      <h3 data-i18n="dash_grp_pay"></h3>
+      <div class="sec-grid">
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_payroll">الرواتب</h3><p data-i18n="dash_sec_payroll"></p><div class="actions"><button class="btn secondary" onclick="showTab('payroll')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_overtime">الساعات الإضافية</h3><p data-i18n="dash_sec_overtime"></p><div class="actions"><button class="btn secondary" onclick="showTab('overtime')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_advances">السلف</h3><p data-i18n="dash_sec_advances"></p><div class="actions"><button class="btn secondary" onclick="showTab('advances')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_insurance">التأمينات الاجتماعية</h3><p data-i18n="dash_sec_insurance"></p><div class="actions"><button class="btn secondary" onclick="showTab('insurance')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_eos">نهاية الخدمة</h3><p data-i18n="dash_sec_eos"></p><div class="actions"><button class="btn secondary" onclick="showTab('eos')" data-i18n="dash_open">فتح</button></div></div>
+      </div>
+      <h3 data-i18n="dash_grp_legal"></h3>
+      <div class="sec-grid">
+        <div class="sec-card"><h3 data-i18n="nav_documents">المستندات والعقود</h3><p data-i18n="dash_sec_documents"></p><div class="actions"><button class="btn secondary" onclick="showTab('documents')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_contracts">عقود العمل</h3><p data-i18n="dash_sec_contracts"></p><div class="actions"><button class="btn secondary" onclick="showTab('contracts')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_laborfile">ملف مكتب العمل</h3><p data-i18n="dash_sec_laborfile"></p><div class="actions"><button class="btn secondary" onclick="showTab('laborfile')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_investigations">التحقيقات</h3><p data-i18n="dash_sec_investigations"></p><div class="actions"><button class="btn secondary" onclick="showTab('investigations')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_penalties">الجزاءات والمكافآت</h3><p data-i18n="dash_sec_penalties"></p><div class="actions"><button class="btn secondary" onclick="showTab('penalties')" data-i18n="dash_open">فتح</button></div></div>
+      </div>
+      <h3 data-i18n="dash_grp_tools"></h3>
+      <div class="sec-grid">
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_analytics">تحليلات الموارد البشرية</h3><p data-i18n="dash_sec_analytics"></p><div class="actions"><button class="btn secondary" onclick="showTab('analytics')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_reports">التقارير</h3><p data-i18n="dash_sec_reports"></p><div class="actions"><button class="btn secondary" onclick="showTab('reports')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_closing">إقفال الشهر</h3><p data-i18n="dash_sec_closing"></p><div class="actions"><button class="btn secondary" onclick="showTab('closing')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card" data-admin="1"><h3 data-i18n="nav_settings">الإعدادات</h3><p data-i18n="dash_sec_settings"></p><div class="actions"><button class="btn secondary" onclick="showTab('settings')" data-i18n="dash_open">فتح</button></div></div>
+      </div>
     </div>
     <div class="card noprint">
       <h2 data-i18n="dash_data">إدارة البيانات</h2>
@@ -1127,7 +1179,7 @@
   <section class="tab" id="tab-contracts">
     <div class="card noprint">
       <h2 data-i18n="ct_title">مولّد عقود العمل</h2>
-      <p class="sec-warn" data-i18n="ct_legal_note">تنبيه: هذا عقد نموذجي وفقًا لقانون العمل المصري رقم 12 لسنة 2003 — يجب مراجعته من الشؤون القانونية قبل التوقيع والاستخدام. التطبيق لا يقدم استشارة قانونية.</p>
+      <p class="sec-warn" data-i18n="ct_legal_note">تنبيه: هذا عقد نموذجي وفقًا لقانون العمل المصري رقم 14 لسنة 2025 (ساري منذ 1 سبتمبر 2025) — يجب مراجعته من الشؤون القانونية قبل التوقيع والاستخدام. التطبيق لا يقدم استشارة قانونية.</p>
       <div class="row">
         <div><label data-i18n="lbl_emp">الموظف</label><select id="ctEmp" onchange="fillContractEmp()"></select></div>
         <div><label data-i18n="ct_company">اسم الشركة</label><input id="ctCompany" data-i18n-ph="ph_ct_company" placeholder="اسم الشركة"></div>
@@ -4552,6 +4604,8 @@ function applyRole(){
     var tb = btns[i].getAttribute('data-t');
     btns[i].style.display = (isAdmin || hide.indexOf(tb)===-1) ? '' : 'none';
   }
+  var secCards = document.querySelectorAll('#secGrid [data-admin="1"]');
+  for (var k=0;k<secCards.length;k++) secCards[k].style.display = isAdmin ? '' : 'none';
   var sel = document.getElementById('roleSel');
   if (sel) sel.value = currentRole;
   if (currentRole==='employee'){
@@ -4602,6 +4656,40 @@ var I18N = {
   dash_clear:{ar:'مسح كل البيانات', en:'Clear all data'},
   dash_backup:{ar:'تصدير نسخة احتياطية JSON', en:'Export JSON backup'},
   dash_import:{ar:'استيراد نسخة احتياطية', en:'Import backup'},
+  dash_sections:{ar:'كل أقسام التطبيق', en:'All app sections'},
+  dash_open:{ar:'فتح', en:'Open'},
+  dash_grp_emp:{ar:'الموظفون', en:'Employees'},
+  dash_grp_att:{ar:'الحضور والإجازات', en:'Attendance & Leaves'},
+  dash_grp_pay:{ar:'الرواتب والمزايا', en:'Payroll & Benefits'},
+  dash_grp_legal:{ar:'المستندات والقانون', en:'Documents & Legal'},
+  dash_grp_tools:{ar:'أدوات الموارد البشرية', en:'HR Tools'},
+  dash_sec_dashboard:{ar:'نظرة عامة: مؤشرات اليوم وتنبيهاتك وملخص الشهر.', en:'Overview: today indicators, your alerts and the month summary.'},
+  dash_sec_myfile:{ar:'ملفك الشخصي وكشف راتبك وإجازاتك ومستنداتك.', en:'Your personal file, payslip, leaves and documents.'},
+  dash_sec_employees:{ar:'ملفات الموظفين وبياناتهم وعقودهم.', en:'Employee files, details and contracts.'},
+  dash_sec_departments:{ar:'أقسام الشركة وهيكلها التنظيمي.', en:'Company departments and structure.'},
+  dash_sec_recruitment:{ar:'المرشحون ومسوغات التعيين ومتابعة فترة الاختبار.', en:'Candidates, hiring documents and probation follow-up.'},
+  dash_sec_evaluations:{ar:'تقييم أداء الموظفين الدوري.', en:'Periodic employee performance evaluations.'},
+  dash_sec_training:{ar:'الدورات التدريبية والشهادات وتواريخ انتهائها.', en:'Training courses, certificates and expiry dates.'},
+  dash_sec_attendance:{ar:'تسجيل الحضور والانصراف اليومي.', en:'Daily check-in and check-out records.'},
+  dash_sec_leaves:{ar:'طلبات الإجازات وأرصدتها واعتمادها.', en:'Leave requests, balances and approvals.'},
+  dash_sec_holidays:{ar:'الإجازات الرسمية وتقويم العطلات.', en:'Public holidays and the holiday calendar.'},
+  dash_sec_roster:{ar:'جدول الورديات والمناوبات.', en:'Shift and rota schedules.'},
+  dash_sec_ramadan:{ar:'مواعيد رمضان وخطط العمل الموسمية.', en:'Ramadan timings and seasonal work plans.'},
+  dash_sec_buslines:{ar:'خطوط الباصات والسائقون والركاب.', en:'Bus lines, drivers and riders.'},
+  dash_sec_payroll:{ar:'حساب الرواتب الشهرية وكشوف الصرف.', en:'Monthly payroll calculation and payslips.'},
+  dash_sec_overtime:{ar:'تسجيل الساعات الإضافية وحساب قيمتها.', en:'Overtime hours recording and pay.'},
+  dash_sec_advances:{ar:'السلف والخصومات والأقساط الشهرية.', en:'Advances, deductions and monthly instalments.'},
+  dash_sec_insurance:{ar:'التأمينات الاجتماعية والأجور التأمينية.', en:'Social insurance and insurable wages.'},
+  dash_sec_eos:{ar:'حساب مكافأة نهاية الخدمة.', en:'End-of-service benefit calculation.'},
+  dash_sec_documents:{ar:'مستندات الموظفين وصلاحيتها.', en:'Employee documents and their validity.'},
+  dash_sec_contracts:{ar:'إنشاء عقود العمل وطباعتها.', en:'Create and print employment contracts.'},
+  dash_sec_laborfile:{ar:'ملف مكتب العمل ونسبة اكتماله.', en:'Labour office file and its completeness.'},
+  dash_sec_investigations:{ar:'التحقيقات والإنذارات والجزاءات الإدارية.', en:'Investigations, warnings and disciplinary actions.'},
+  dash_sec_penalties:{ar:'الجزاءات والمكافآت الشهرية.', en:'Monthly penalties and bonuses.'},
+  dash_sec_analytics:{ar:'تحليلات الموارد البشرية ومؤشراتها.', en:'HR analytics and indicators.'},
+  dash_sec_reports:{ar:'التقارير الشهرية والتصدير.', en:'Monthly reports and export.'},
+  dash_sec_closing:{ar:'إقفال الشهر ومراجعة الرواتب والحضور.', en:'Month-end closing and payroll and attendance review.'},
+  dash_sec_settings:{ar:'إعدادات الرواتب والتأمينات والأمان.', en:'Payroll, insurance and security settings.'},
   stat_emp:{ar:'إجمالي الموظفين', en:'Total employees'},
   stat_present:{ar:'حاضرون اليوم', en:'Present today'},
   stat_pending:{ar:'طلبات إجازة معلّقة', en:'Pending leave requests'},
@@ -5135,7 +5223,7 @@ var I18N = {
   an_turn_note:{ar:'معدل الدوران = العقود المنتهية خلال آخر 12 شهرًا ÷ (عدد الموظفين الحاليين + العقود المنتهية). حدّث تاريخ انتهاء العقد في ملف الموظف عند مغادرته.', en:'Turnover = contracts ended in the last 12 months ÷ (current headcount + ended contracts). Update the contract end date in the employee file when someone leaves.'},
   an_no_data:{ar:'لا توجد بيانات كافية لهذا الشهر بعد.', en:'Not enough data for this month yet.'},
   ct_title:{ar:'مولّد عقود العمل', en:'Employment contract generator'},
-  ct_legal_note:{ar:'تنبيه: هذا عقد نموذجي وفقًا لقانون العمل المصري رقم 12 لسنة 2003 — يجب مراجعته من الشؤون القانونية قبل التوقيع والاستخدام. التطبيق لا يقدم استشارة قانونية.', en:'Note: this is a template contract under Egyptian Labour Law 12/2003 — it must be reviewed by legal affairs before signing and use. The app does not provide legal advice.'},
+  ct_legal_note:{ar:'تنبيه: هذا عقد نموذجي وفقًا لقانون العمل المصري رقم 14 لسنة 2025 (ساري منذ 1 سبتمبر 2025) — يجب مراجعته من الشؤون القانونية قبل التوقيع والاستخدام. التطبيق لا يقدم استشارة قانونية.', en:'Note: this is a template contract under Egyptian Labour Law 14/2025 (in force since 1 September 2025) — it must be reviewed by legal affairs before signing and use. The app does not provide legal advice.'},
   ct_company:{ar:'اسم الشركة', en:'Company name'},
   ct_address:{ar:'عنوان الشركة', en:'Company address'},
   ct_rep:{ar:'ممثل الشركة (الموقّع)', en:'Company representative (signatory)'},
@@ -5168,7 +5256,7 @@ var I18N = {
   ct_a4_t:{ar:'المادة الرابعة: ساعات العمل', en:'Article 4: Working hours'},
   ct_a4_b:{ar:'ساعات العمل اليومية {hours} ساعات، وفقًا للائحة العمل بالشركة.'},
   ct_a5_t:{ar:'المادة الخامسة: فترة الاختبار', en:'Article 5: Probation period'},
-  ct_a5_b:{ar:'يخضع الطرف الثاني لفترة اختبار مدتها {prob} أشهر، يجوز خلالها لأي من الطرفين إنهاء العقد دون إخطار أو تعويض (بحد أقصى ثلاثة أشهر وفقًا لقانون العمل رقم 12 لسنة 2003).'},
+  ct_a5_b:{ar:'يخضع الطرف الثاني لفترة اختبار واحدة مدتها {prob} أشهر (بحد أقصى ثلاثة أشهر، ولمرة واحدة لدى صاحب العمل)، يجوز خلالها لأي من الطرفين إنهاء العقد دون إخطار أو تعويض، وفقًا للمادة 90 من قانون العمل رقم 14 لسنة 2025 (ساري منذ 1 سبتمبر 2025).', en:'The second party is subject to a single probation period of {prob} months (maximum three months, once per employer), during which either party may end the contract without notice or compensation, per Article 90 of Labour Law 14/2025 (in force since 1 September 2025).'},
   ct_a6_t:{ar:'المادة السادسة: الإجازات السنوية', en:'Article 6: Annual leave'},
   ct_a6_b:{ar:'يستحق الطرف الثاني إجازة سنوية مدتها {leave} يومًا، وفقًا لأحكام قانون العمل.'},
   ct_a7_t:{ar:'المادة السابعة: التأمينات الاجتماعية', en:'Article 7: Social insurance'},
@@ -5176,7 +5264,7 @@ var I18N = {
   ct_a8_t:{ar:'المادة الثامنة: إنهاء العقد', en:'Article 8: Termination'},
   ct_a8_b:{ar:'ينتهي هذا العقد وفقًا لأحكام قانون العمل رقم 12 لسنة 2003، وتُحسب مكافأة نهاية الخدمة وفقًا للمادة 122 من القانون.'},
   ct_a9_t:{ar:'المادة التاسعة: أحكام عامة', en:'Article 9: General provisions'},
-  ct_a9_b:{ar:'يخضع هذا العقد لأحكام قانون العمل رقم 12 لسنة 2003 وتعديلاته، ويختص مكتب العمل والمحكمة العمالية بنظر أي نزاع ينشأ عنه.'},
+  ct_a9_b:{ar:'يخضع هذا العقد لأحكام قانون العمل رقم 14 لسنة 2025، ويختص مكتب العمل والمحكمة العمالية بنظر أي نزاع ينشأ عنه.', en:'This contract is governed by Labour Law 14/2025, and the labour office and the labour court have jurisdiction over any dispute arising from it.'},
   ct_sig1:{ar:'الطرف الأول (عن الشركة)', en:'First party (for the company)'},
   ct_sig2:{ar:'الطرف الثاني (الموظف)', en:'Second party (employee)'},
   tr_new:{ar:'تسجيل دورة تدريبية / شهادة', en:'Add training course / certificate'},

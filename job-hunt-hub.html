@@ -218,6 +218,24 @@ body.locked{overflow:hidden}
 .sec-warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 14px;font-size:13px;color:var(--warn);margin:0 0 12px}
 .sec-ok{background:var(--good-bg);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-size:13px;color:var(--good);margin:0 0 12px}
 
+
+/* Business profile sheet */
+#profile-sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:20px}
+#profile-sheet h1{margin:0;font-size:22px;color:var(--ink)}
+#profile-sheet .ph-head{font-size:14px;color:var(--brand);font-weight:700;margin:2px 0 8px}
+#profile-sheet .ph-contact{font-size:12.5px;color:var(--muted);padding-bottom:8px;border-bottom:2px solid var(--brand);margin-bottom:10px}
+#profile-sheet h3{margin:14px 0 4px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--brand-deep);border-bottom:1px solid var(--line);padding-bottom:2px}
+#profile-sheet ul{margin:2px 0 6px;padding-left:18px}
+#profile-sheet p{margin:3px 0;font-size:14px}
+@media print{
+ body.print-profile #tab-profile{display:none!important}
+ body.print-profile .tab{display:none!important}
+ body.print-profile #tab-biz{display:block!important}
+ body.print-profile #tab-biz .noprint-profile{display:none!important}
+ body.print-profile #tab-biz .card{border:0;box-shadow:none;padding:0;margin:0}
+ body.print-profile main{padding:0;max-width:none}
+ body.print-profile #profile-sheet{box-shadow:none;border:0;padding:0}
+}
 </style></head><body>
 <div id="lockOverlay">
  <div class="lock-card">
@@ -235,10 +253,59 @@ body.locked{overflow:hidden}
 </div>
 <div class="topbar"><header><div class="h-inner"><div class="h-title"><h1>Job Hunt Hub</h1><p>Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p><p class="credit">Developed by Amr Mahdey</p></div><div class="h-controls"><button id="themeBtn" class="theme-btn" type="button">Dark mode</button></div></div></header>
 <nav id="nav">
-<button data-t="profile" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile &amp; CV</button><button data-t="apps"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Applications</button><button data-t="searches"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>Saved Searches</button><button data-t="iv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Interviews</button><button data-t="cal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>Interview Calendar</button><button data-t="tpls"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Templates</button><button data-t="followup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 17-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>Follow-up Emails</button><button data-t="prep"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Interview Prep</button><button data-t="practice"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>Practice</button><button data-t="salary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>Salary</button><button data-t="contacts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>Contacts</button><button data-t="refs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>References</button><button data-t="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</button><button data-t="weekly"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Weekly Plan</button><button data-t="ats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>ATS Check</button><button data-t="star"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>STAR Answers</button><button data-t="analytics"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Analytics</button><button data-t="accts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Accounts</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backup</button></nav></div>
+<button data-t="home" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button><button data-t="profile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile &amp; CV</button><button data-t="biz"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Business Profile</button><button data-t="apps"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Applications</button><button data-t="searches"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>Saved Searches</button><button data-t="iv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Interviews</button><button data-t="cal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>Interview Calendar</button><button data-t="tpls"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Templates</button><button data-t="followup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 17-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>Follow-up Emails</button><button data-t="prep"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Interview Prep</button><button data-t="practice"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>Practice</button><button data-t="salary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>Salary</button><button data-t="contacts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>Contacts</button><button data-t="refs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>References</button><button data-t="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</button><button data-t="weekly"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Weekly Plan</button><button data-t="ats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>ATS Check</button><button data-t="star"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>STAR Answers</button><button data-t="analytics"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Analytics</button><button data-t="accts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Accounts</button><button data-t="data"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backup</button></nav></div>
 <main>
 
-<section class="tab on" id="tab-profile"><div class="page-head noprint"><h2>Profile &amp; CV</h2><p>Edit your profile on the left — the CV paper updates as you type.</p></div><div class="grid">
+<section class="tab on" id="tab-home"><div class="page-head noprint"><h2>Home</h2><p>Your job-hunt command centre — start here.</p></div>
+ <div class="card"><h2>You just graduated and you want your first IT support job</h2>
+  <p style="margin:0 0 12px">This app is your job-hunt command centre — start here. It holds your CV, your applications, your interviews, your salary research and your weekly plan in one place, saved only in this browser. You do not need experience to start. You need a one-page CV that matches the ad, a lab you can talk about, and 10–20 suitable applications a week.</p>
+  <p style="margin:0"><b>Start here:</b></p>
+  <ol style="margin:8px 0 12px;padding-left:20px;font-size:14px">
+   <li><b>Business Profile</b> — build your headline, About and projects first.</li>
+   <li><b>ATS Check</b> — check your CV against a real job ad before you send it.</li>
+   <li><b>Applications</b> — apply to 10–20 suitable jobs a week and track every one.</li>
+   <li><b>Salary</b> — know your number before the interview, and what to ask for in writing.</li>
+   <li><b>Interview Prep + Practice</b> — practise the real questions out loud, then log every interview.</li>
+  </ol>
+  <p class="btn-row" style="margin:0"><button class="b" onclick="goTab('biz')">Start with your Business Profile</button> <button class="g" onclick="goTab('ats')">Check my CV against a job ad</button></p></div>
+ <div class="card"><h2>Your hunt right now</h2>
+  <div class="dash" id="home-stats"></div>
+  <div class="stat" id="home-status"></div>
+  <p style="font-size:13px;color:var(--muted);margin:0">Computed live from your applications and interviews — nothing extra is stored.</p></div>
+ <div class="grid">
+ <div>
+ <div class="card"><h2>Your profile</h2>
+  <div class="item"><b>Profile &amp; CV</b><br><span style="font-size:13px">Your one-page CV — edit it on the left, print it as a PDF on the right.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('profile')">Open Profile &amp; CV</button></p></div>
+  <div class="item"><b>Business Profile</b><br><span style="font-size:13px">Your headline, About, skills, projects and certifications — ready for LinkedIn.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('biz')">Open Business Profile</button></p></div>
+  <div class="item"><b>LinkedIn</b><br><span style="font-size:13px">Connection and follow-up messages in English and Arabic, ready to copy.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('li')">Open LinkedIn</button></p></div>
+  <div class="item" style="margin-bottom:0"><b>References</b><br><span style="font-size:13px">People who know your work and can recommend you — always ask them first.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('refs')">Open References</button></p></div></div>
+ <div class="card"><h2>Your interviews</h2>
+  <div class="item"><b>Interviews</b><br><span style="font-size:13px">Log every interview and what was asked, linked to your applications.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('iv')">Open Interviews</button></p></div>
+  <div class="item"><b>Interview Calendar</b><br><span style="font-size:13px">Upcoming interviews, meeting links and reminders in one place.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('cal')">Open Interview Calendar</button></p></div>
+  <div class="item"><b>Interview Prep</b><br><span style="font-size:13px">The real questions, with room to write your own answers.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('prep')">Open Interview Prep</button></p></div>
+  <div class="item"><b>Practice</b><br><span style="font-size:13px">Timed mock interviews from your prep questions — answer out loud.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('practice')">Open Practice</button></p></div>
+  <div class="item" style="margin-bottom:0"><b>STAR Answers</b><br><span style="font-size:13px">Behavioural questions with model STAR answers — write your own version.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('star')">Open STAR Answers</button></p></div></div>
+ <div class="card"><h2>Your money</h2>
+  <div class="item"><b>Salary</b><br><span style="font-size:13px">The two Egypt tracks, the minimum wage, cert costs, and what to ask for in writing before you accept.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('salary')">Open Salary</button></p></div>
+  <div class="item" style="margin-bottom:0"><b>Compare offers</b><br><span style="font-size:13px">Change an application&rsquo;s status to Offer and compare the offers side by side in Applications.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('apps')">Open Applications</button></p></div></div>
+ </div>
+ <div>
+ <div class="card"><h2>Your applications</h2>
+  <div class="item"><b>Applications</b><br><span style="font-size:13px">Track every application, follow-up and deadline in one place.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('apps')">Open Applications</button></p></div>
+  <div class="item"><b>Saved Searches</b><br><span style="font-size:13px">Save the job searches you run, and see which ones are due for another check.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('searches')">Open Saved Searches</button></p></div>
+  <div class="item"><b>Email Templates</b><br><span style="font-size:13px">Ready-to-send emails for applications, follow-ups and thank-yous.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('tpls')">Open Email Templates</button></p></div>
+  <div class="item"><b>Follow-up Emails</b><br><span style="font-size:13px">Follow up after applying, or say thank you after an interview — in English and Arabic.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('followup')">Open Follow-up Emails</button></p></div>
+  <div class="item"><b>ATS Check</b><br><span style="font-size:13px">Compare your CV with a job description and see what is missing.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('ats')">Open ATS Check</button></p></div>
+  <div class="item" style="margin-bottom:0"><b>Accounts</b><br><span style="font-size:13px">Job sites and logins — links and notes only, never passwords.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('accts')">Open Accounts</button></p></div></div>
+ <div class="card"><h2>Your plan</h2>
+  <div class="item"><b>Weekly Plan</b><br><span style="font-size:13px">Set a weekly target — 10–20 suitable applications a week — and see how this week is going.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('weekly')">Open Weekly Plan</button></p></div>
+  <div class="item"><b>Analytics</b><br><span style="font-size:13px">Your job search at a glance, computed live from your applications.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('analytics')">Open Analytics</button></p></div>
+  <div class="item"><b>Contacts</b><br><span style="font-size:13px">Recruiters, hiring managers and other IT people you meet — a contact today can be a referral tomorrow.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('contacts')">Open Contacts</button></p></div>
+  <div class="item" style="margin-bottom:0"><b>Backup</b><br><span style="font-size:13px">Back up your data, lock the app with a PIN, and manage encryption.</span><p class="btn-row" style="margin:8px 0 0"><button class="g sm" onclick="goTab('data')">Open Backup</button></p></div></div>
+ </div>
+ </div></section>
+
+<section class="tab" id="tab-profile"><div class="page-head noprint"><h2>Profile &amp; CV</h2><p>Edit your profile on the left — the CV paper updates as you type.</p></div><div class="grid">
 <div class="edit">
  <div class="card"><h2>Basics</h2>
   <div class="row"><div><label>Full name</label><input data-k="name"></div><div><label>Job title</label><input data-k="title"></div></div>
@@ -318,7 +385,7 @@ body.locked{overflow:hidden}
  <p id="noivs" class="empty">No interviews logged yet. Add one above to keep track of what was asked and how it went.</p></div>
 </section>
 
-<section class="tab" id="tab-prep"><div class="page-head noprint"><h2>Interview Prep</h2><p>A checklist and common questions — write your own answers.</p></div>
+<section class="tab" id="tab-prep"><div class="page-head noprint"><h2>Interview Prep</h2><p>A checklist and common questions — write your own answers. BPO hiring is the fastest route (about 1–2 weeks: online application, short online interview / assessment from your phone, then an offer); general Egyptian hiring is much slower. One rule for every technical question: never guess on a user&rsquo;s machine — if you do not know, say so, check the knowledge base, document what you tried, and escalate with enough detail. Escalating WITHOUT notes is the classic beginner mistake.</p></div>
  <div class="card"><h2>Interview checklist</h2><div class="check-list" id="prep-check"></div><p id="prep-progress" style="font-size:12px;color:var(--mute);margin:0"></p></div>
  <div class="card"><h2>Common IT Support interview questions</h2><p style="font-size:12px;color:var(--mute)">Write your own answer under each question. Answers are saved in this browser only.</p><div id="prep-qa"></div></div>
 </section>
@@ -350,9 +417,43 @@ body.locked{overflow:hidden}
  <div class="card"><h2>Practice history</h2><div id="prac-history"></div></div>
 </section>
 
-<section class="tab" id="tab-salary"><div class="page-head noprint"><h2>Salary</h2><p>Ranges, a counter-offer calculator and negotiation scripts.</p></div>
+<section class="tab" id="tab-salary"><div class="page-head noprint"><h2>Salary</h2><p>The two Egypt tracks, the minimum wage, cert costs, and what to ask before you accept — plus a counter-offer calculator and negotiation scripts.</p></div>
+ <div class="card"><h2>Egypt has two different tracks — never mix them</h2>
+  <p style="margin:0 0 12px"><b>Track 1 — Internal Help Desk / IT support in Egyptian companies.</b> A bachelor&rsquo;s degree + 0–3 years of experience (ads often write &ldquo;Entry Level&rdquo; AND ask for 1–3 years in the same ad). Certs are &ldquo;preferred / Plus&rdquo;, NOT mandatory — A+ and CCNA appear as a plus, and some ads ask for completed CCNA courses or training, not the certificate. Advertised salaries: <b>from 5,000 to 15,000 EGP a month</b> — and this is a LADDER, not one flat number: some companies start you at 5,000, some at 7,000, some at 8,500. <b>8,500 is the legal minimum wage from 1 January 2027</b> (it was 7,000 until 31 December 2026, so the 5,000 and 7,000 starting points are what November 2026 ads showed before the new minimum took effect). From your starting point it climbs gradually with experience and skills to 15,000, sometimes from 15,000 to 20,000 for Help Desk with 1–2 years.</p>
+  <p style="margin:0 0 12px"><b>Track 2 — BPO phone support in English B2/C1</b> (for example Teleperformance / TP, New Cairo). NO tech experience and NO certs required. You need B2/C1 English + a university degree + flexibility for rotating and night shifts. Advertised: <b>from 19,000 to 19,500 EGP NET a month including KPIs</b> (base about 13,500 + KPIs about 5,500, transport provided, quarterly bonus up to &euro;195). French account: up to <b>31,975 EGP net</b> (B2 French + B1 English) — that is a LANGUAGE premium, not a normal IT support salary.</p>
+  <p style="margin:0">Blunt version: if your English is below B2, improving your English is a HIGHER priority than CCNA — it raises your salary more.</p></div>
+ <div class="card"><h2>Minimum wage — private sector</h2>
+  <ul style="margin:0;padding-left:20px;font-size:14px">
+   <li><b>8,500 EGP a month GROSS from 1 January 2027.</b> It was 7,000 until 31 December 2026 — 7,000 is the OLD figure, not the current one.</li>
+   <li>Net is roughly <b>from 7,000 to 7,500 EGP</b> after deductions. Hourly: <b>34 EGP net</b>.</li>
+   <li>Annual raise: at least <b>3% of the insurable wage, minimum 350 EGP</b>, from FY2027.</li>
+   <li><b>No exceptions</b> inside covered establishments. Penalty for breaking it: <b>2,000–20,000 EGP per worker</b> (Art. 287, Labour Law 14/2025), multiplied per worker and doubled on repeat. You can complain to the labour office.</li>
+   <li>Compare any offer below 8,500 EGP gross starting after 1 Jan 2027 against this minimum.</li>
+  </ul></div>
+ <div class="card"><h2>Gross vs net — and KPIs</h2>
+  <p style="margin:0 0 12px">Always ask: is this number <b>gross or net</b>? In BPO, the advertised from 19,000 to 19,500 is NET including KPIs: base about 13,500 + KPIs about 5,500. If you miss the KPIs, you do not get the full number. Transport is provided, and there is a quarterly bonus of up to &euro;195.</p>
+  <p style="margin:0">Housing or relocation allowance for working outside your governorate: <b>no reliable source confirms this exists</b> for an Egyptian IT support worker. Do NOT assume it — ask explicitly in the interview and get the answer in writing.</p></div>
+ <div class="card"><h2>Cert costs — what they really cost you</h2>
+  <ul style="margin:0 0 12px;padding-left:20px;font-size:14px">
+   <li><b>CompTIA A+ V15:</b> exams 220-1201 + 220-1202, <b>$274 per exam ($548 for both)</b>, 90 questions / 90 minutes each, pass 675/700, launched 25 Mar 2025.</li>
+   <li><b>CompTIA Network+ N10-009:</b> <b>$399</b>, 90 questions / 90 minutes, pass 720, launched 20 Jun 2024.</li>
+   <li><b>CCNA 200-301:</b> <b>$300</b>, 120 minutes, no prerequisites, valid 3 years. Version 1.1: LAST test 2 Feb 2027; version 2.0 from 3 Feb 2027.</li>
+  </ul>
+  <p style="margin:0 0 12px"><b>Order:</b> A+ first (if you have no IT work history), then Network+, then Security+; CCNA after that, or instead of Network+ if you are targeting networking specifically.</p>
+  <p style="margin:0"><b>Warning:</b> $548 for A+ alone equals several months of an Egyptian starting salary — do not pay before checking that your target ads actually ask for it. Community consensus (second-hand, not a survey): A+ is worth it only with no IT history — skip it if you have 2+ years in support — and a home lab + GitHub documentation beats a cert-only CV. Official cert prices are in USD; no verified price in EGP exists.</p></div>
+ <div class="card"><h2>Probation and the offer checklist</h2>
+  <ul style="margin:0 0 12px;padding-left:20px;font-size:14px">
+   <li><b>Probation: maximum 3 months, ONCE per employer</b> (Art. 90, Labour Law 14/2025, in force 1 Sep 2025). During probation either side can end it without notice or end-of-service pay. Some benefits, for example private medical insurance, start only AFTER probation.</li>
+   <li>Confirm <b>IN WRITING</b> before you accept: gross or net? Base vs KPIs? Transport included? Insurance from day 1 or after probation? Probation of 3 months maximum, once? Shifts?</li>
+   <li><b>Gulf — be realistic:</b> no November 2026 Gulf ad explicitly says &ldquo;fresh graduate, no experience&rdquo; for IT support. The realistic path is 1–3 years in Egypt first. Many Bayt graduate ads in Riyadh explicitly require Saudi nationality — check the nationality condition before applying.</li>
+   <li><b>Tax:</b> no personal income tax in Saudi Arabia, Qatar, Kuwait or Bahrain. VAT: Saudi 15%, Bahrain 10%, Qatar and Kuwait 0%.</li>
+  </ul>
+  <p style="margin:0"><b>Hiring speed:</b> BPO (TP) is the fastest — online application, then a short online interview / assessment from your phone, then an offer, about 1–2 weeks (&ldquo;instant hire / Start Tomorrow&rdquo; in November 2026 ads). General Egyptian hiring is much slower, so do not expect one certain number of days.</p></div>
+ <div class="card"><h2>Gulf — living costs (guides, not one official survey)</h2>
+  <p style="margin:0 0 12px">Shared room per month: Saudi 250–380 SAR, Qatar 380–620 QAR, Kuwait 28–48 KWD, Bahrain 38–65 BHD. Total monthly living with a shared room: Saudi 950–1,500 SAR, Qatar 1,410–2,230 QAR, Kuwait 116–213 KWD, Bahrain 154–265 BHD. These are guide figures, not a surveyed index — check the real costs for the city in the offer.</p>
+  <p style="margin:0">Qatar legal minimum is 1,800 QAR total (1,000 base + 500 food + 300 housing) — a legal floor, NOT an IT support salary.</p></div>
  <div class="card"><h2>Salary ranges — IT Support</h2>
-  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Indicative figures only — from the market report and real listings Amr has seen. They are not salary promises. Check each real offer, and edit the figures below as you learn more.</p>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Figures from the November 2026 research — real ads where they exist, and labelled guides where they do not. They are NOT salary promises. Gulf figures carry a confidence label: where no November 2026 IT-support ad was found, the figure is a low-confidence guide only. Check each real offer, and edit the figures below as you learn more.</p>
   <div class="tw"><table><thead><tr><th>Region</th><th>Role</th><th>Indicative (per month)</th><th>Note</th></tr></thead><tbody id="ranges"></tbody></table></div>
   <p class="btn-row"><button class="s" onclick="resetRanges()">Reset ranges to defaults</button></p></div>
  <div class="card"><h2>Counter-offer calculator</h2>
@@ -405,7 +506,7 @@ body.locked{overflow:hidden}
 </section>
 
 <section class="tab" id="tab-data"><div class="page-head noprint"><h2>Backup &amp; Security</h2><p>Back up your data, lock the app with a PIN, and manage encryption.</p></div><div class="card"><h2>Backup</h2>
- <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device. Backups include applications, interviews, contacts, practice sessions, company files, weekly plan, STAR answers, follow-ups, saved follow-up emails, interview calendar, references and saved searches.</p>
+ <p>Data stays in this browser only. Download a backup file before clearing browser data or switching device. Backups include applications, interviews, contacts, practice sessions, company files, weekly plan, STAR answers, follow-ups, saved follow-up emails, interview calendar, references, saved searches and business profile.</p>
  <p class="btn-row"><button class="b" onclick="exportJSON()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download backup</button>
  <button class="g" onclick="exportCSV()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download full CSV</button>
  <button class="g" onclick="loadDemo()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Load demo data</button></p>
@@ -427,7 +528,7 @@ body.locked{overflow:hidden}
  <div class="row"><div><label>Passphrase for encrypted export / import (min 8 characters)</label><input type="password" id="sec-enc-pass" placeholder="Passphrase" autocomplete="off"></div></div>
  <p style="margin:10px 0 0"><button class="b" onclick="exportEncrypted()">Download encrypted backup (.json.enc)</button> <button class="g" onclick="document.getElementById('sec-enc-file').click()">Import encrypted backup</button><input type="file" id="sec-enc-file" accept=".json.enc,application/json" style="display:none" onchange="importEncrypted(this)"></p>
  <h3>Delete all my data</h3>
- <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Permanently deletes everything in Job Hunt Hub on this device (profile, applications, interviews, contacts, practice sessions, saved follow-up emails, interview calendar, references, saved searches) and the lock PIN. This cannot be undone.</p>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Permanently deletes everything in Job Hunt Hub on this device (profile, applications, interviews, contacts, practice sessions, saved follow-up emails, interview calendar, references, saved searches, business profile) and the lock PIN. This cannot be undone.</p>
  <p style="margin:0"><button class="x" onclick="wipeAllData()">Delete all my data</button></p>
  <p id="sec-msg" style="font-size:13px;color:var(--muted);margin:12px 0 0"></p>
 </div>
@@ -460,13 +561,13 @@ body.locked{overflow:hidden}
 
 <section class="tab" id="tab-ats"><div class="page-head noprint"><h2>ATS Check</h2><p>Compare your CV with a job description and see what is missing.</p></div>
  <div class="card"><h2>ATS CV checker</h2>
-  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Paste your CV text and the job description. The checker compares the words the job asks for with the words in your CV and shows what is missing. The score is an <b>estimate only</b> — real ATS systems score differently, and a low score never means you are unqualified.</p>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Paste your CV text and the job description. The checker compares the words the job asks for with the words in your CV and shows what is missing. The score is an <b>estimate only</b> — real ATS systems score differently, and a low score never means you are unqualified. Write keywords literally as the ad writes them: "CompTIA A+" in full, the real ticket-system name (ServiceNow, Zendesk or Jira), Active Directory, Microsoft 365, Windows 11. For a fresh graduate your CV is ONE page — a recruiter spends 5–7 seconds on it — and a simple single column, saved as PDF with your real name.</p>
   <div class="row"><div><label>Your CV text</label><textarea id="ats-cv" style="min-height:160px" placeholder="Paste your CV text here..."></textarea></div><div><label>Job description</label><textarea id="ats-jd" style="min-height:160px" placeholder="Paste the job description here..."></textarea></div></div>
   <p class="btn-row"><button class="b" onclick="fillAtsCv()">Use my profile CV</button><button class="b" onclick="runAtsCheck()">Check match</button><button class="g" onclick="clearAts()">Clear</button></p>
   <div id="ats-out" style="margin-top:12px"></div></div>
 </section>
 
-<section class="tab" id="tab-star"><div class="page-head noprint"><h2>STAR Answers</h2><p>Behavioural questions with model answers — write your own version.</p></div>
+<section class="tab" id="tab-star"><div class="page-head noprint"><h2>STAR Answers</h2><p>Behavioural questions with model answers — write your own version. Answer in STAR: Situation — Task — Action — Result. For "describe a difficult customer", use STAR too. The model answers are examples from real experience: read them, then write your own version from your real experience.</p></div>
  <div class="card"><h2>STAR interview answers bank</h2>
   <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Behavioural interview questions with a model STAR answer (Situation — Task — Action — Result). The model answers are <b>examples</b>: read them, then write your own version under each question from your real experience, and copy it into your interview notes. Your answers are saved in this browser only.</p>
   <div id="star-list"></div></div>
@@ -532,6 +633,88 @@ body.locked{overflow:hidden}
   <p class="btn-row"><button class="b" onclick="addSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Save search</button></p></div>
  <div class="card"><h2>Saved searches</h2><div class="tw"><table><thead><tr><th>Site</th><th>Keywords</th><th>Location</th><th>Frequency</th><th>Last checked</th><th>Link</th><th>Notes</th><th></th></tr></thead><tbody id="searches"></tbody></table></div>
  <p id="nosearches" class="empty">No saved searches yet. Save the searches you run most often, and check the due ones first.</p></div>
+</section>
+<section class="tab" id="tab-biz"><div class="page-head noprint"><h2>Business Profile</h2><p>Build your professional profile — headline, About, skills, projects, certifications and recommendations — ready to use on LinkedIn and your CV.</p></div>
+ <div class="dash noprint-profile" id="biz-stats"></div>
+ <div class="card noprint-profile"><h2>LinkedIn headline</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Formula: <b>target role | 2–3 skills | one proof or graduation year</b>. This is the first thing a recruiter reads — write it for them, not for yourself. Do not leave the default "Student at …". Skip words like "aspiring", "passionate" or "enthusiast" — name what you can already do. Example: <span style="color:var(--ink)">IT Support Specialist | Windows, Networking, Troubleshooting | CompTIA A+ (in progress) | BIS Graduate 2025</span>. LinkedIn headlines are limited to 220 characters.</p>
+  <div class="row3"><div><label>Target role</label><input id="biz-role" oninput="updBizHead('role',this.value)"></div><div><label>2–3 skills (comma separated)</label><input id="biz-skills" placeholder="e.g. Windows, Networking, Troubleshooting" oninput="updBizHead('skills',this.value)"></div><div><label>Proof / graduation year</label><input id="biz-proof" placeholder="e.g. BIS Graduate 2025" oninput="updBizHead('proof',this.value)"></div></div>
+  <h3>Preview</h3>
+  <div class="tpl" id="biz-headline-prev"></div>
+  <p style="font-size:13px;margin:0 0 12px"><span id="biz-headline-count"></span></p>
+  <p class="btn-row" style="margin:0"><button class="g" onclick="copyText('biz-headline-prev')">Copy headline</button></p></div>
+ <div class="card noprint-profile"><h2>About — 3 short paragraphs</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Paragraph 1: who you are and what you want — put your target role in the first lines, because only the first lines show before "see more". Paragraph 2: your proof — your projects, your home lab, your certs (earned and in-progress kept separate). Paragraph 3: what you are looking for and how to reach you. Write it in your own words: a recruiter spends seconds on it, and anything you claim here you will be asked about in the interview.</p>
+  <label>Paragraph 1 — who you are and what you want</label><textarea id="biz-about-1" style="min-height:70px" oninput="updBizAbout(1,this.value)" placeholder="e.g. I am an IT Support Specialist looking for my first support role..."></textarea>
+  <label>Paragraph 2 — proof (projects, labs, certs)</label><textarea id="biz-about-2" style="min-height:70px" oninput="updBizAbout(2,this.value)" placeholder="e.g. In my home lab I practise Windows installation, networking and troubleshooting..."></textarea>
+  <label>Paragraph 3 — what you are looking for + how to reach you</label><textarea id="biz-about-3" style="min-height:70px" oninput="updBizAbout(3,this.value)" placeholder="e.g. I am looking for a Tier 1 support role. You can reach me by email or on LinkedIn."></textarea>
+  <p class="btn-row"><button class="g" onclick="fillBizAbout1()">Fill paragraph 1 from my profile</button></p>
+  <h3>Preview</h3>
+  <div class="tpl" id="biz-about-prev"></div>
+  <p class="btn-row" style="margin:0"><button class="g" onclick="copyText('biz-about-prev')">Copy About section</button></p></div>
+ <div class="card noprint-profile"><h2>Skills</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">List only skills you can explain in an interview — you WILL be asked about them. Match the keywords in the job posts you want, written literally as the ad writes them (CompTIA A+, ServiceNow / Zendesk / Jira, Active Directory, Microsoft 365, Windows 11).</p>
+  <div class="row"><div><label>Skill</label><input id="biz-skill-name" placeholder="e.g. Windows troubleshooting"></div><div><label>Level</label><select id="biz-skill-level"><option>Can explain in an interview</option><option>Hands-on experience</option><option>Strong</option></select></div></div>
+  <p class="btn-row"><button class="b" onclick="addBizSkill()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add skill</button> <button class="g" onclick="addBizCvSkills()">Add my CV skill groups</button></p>
+  <div id="biz-skills-list"></div>
+  <p id="nobizskills" class="empty">No skills yet. Add the skills you can explain in an interview.</p></div>
+ <div class="card noprint-profile"><h2>Projects</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">At least two projects, one sentence each on what you did, with links. Projects that count: a home lab, a home network you configured, a PC you built or upgraded, Packet Tracer labs. Write each as action + scope + method + verified outcome — with honest scope ("one Windows test device", not "enterprise network").</p>
+  <div class="row"><div><label>Project title</label><input id="biz-proj-title" placeholder="e.g. Home lab — Windows + Linux VMs"></div><div><label>Link (optional)</label><input id="biz-proj-link" placeholder="https://..."></div></div>
+  <label>What I did (one sentence)</label><textarea id="biz-proj-desc" style="min-height:50px" placeholder="e.g. Built a home lab with a Windows VM and a Linux VM and practised user accounts, file sharing and ping tests."></textarea>
+  <p class="btn-row"><button class="b" onclick="addBizProject()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add project</button> <button class="g" onclick="addBizCvProjects()">Add my CV projects</button></p>
+  <div id="biz-proj-list"></div>
+  <p id="nobizproj" class="empty">No projects yet. Add at least two — they are your experience when you have no job yet.</p></div>
+ <div class="card noprint-profile"><h2>Certifications</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Keep earned credentials and study in progress clearly separate — never claim a cert you have not passed. List completion dates, and add the credential link when you have one. Your order: CompTIA A+ first if you have no IT work history (exams 220-1201 + 220-1202, $274 per exam, $548 for both), then Network+ (N10-009, $399), then CCNA (200-301, $300) if you are targeting networking — CCNA v1.1 ends 2 Feb 2027, so you will most likely sit v2.0. Warning: $548 for A+ alone equals several months of an Egyptian starting salary — do not pay before checking that your target ads actually ask for it. Community consensus (second-hand, not a survey): A+ is worth it only with no IT history — skip it if you have 2+ years in support — and a home lab + GitHub documentation beats a cert-only CV.</p>
+  <div class="row"><div><label>Certification</label><input id="biz-cert-name" placeholder="e.g. CompTIA A+"></div><div><label>Status</label><select id="biz-cert-status"><option>Earned</option><option>In progress</option></select></div></div>
+  <div class="row"><div><label>Date earned / expected</label><input type="date" id="biz-cert-date"></div><div><label>Credential link (optional)</label><input id="biz-cert-link" placeholder="https://..."></div></div>
+  <p class="btn-row"><button class="b" onclick="addBizCert()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add certification</button></p>
+  <div id="biz-cert-list"></div>
+  <p id="nobizcert" class="empty">No certifications listed yet. You have no certificates yet — add a cert here when you pass one, or mark one "In progress" while you study for it.</p></div>
+ <div class="card noprint-profile"><h2>Recommendations</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Ask a professor, lab supervisor or internship manager for one short recommendation. Always ask a person first before sharing their details or listing them.</p>
+  <div class="row"><div><label>Name</label><input id="biz-rec-name" placeholder="e.g. Dr. Ahmed Ali"></div><div><label>Role / relationship</label><input id="biz-rec-role" placeholder="e.g. Lab supervisor"></div></div>
+  <div class="row"><div><label>Date (optional)</label><input type="date" id="biz-rec-date"></div></div>
+  <label>Recommendation (short)</label><textarea id="biz-rec-text" style="min-height:50px" placeholder="e.g. Amr built and maintained the lab PCs and helped other students with Windows and networking problems."></textarea>
+  <p class="btn-row"><button class="b" onclick="addBizRec()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add recommendation</button></p>
+  <div id="biz-rec-list"></div>
+  <p id="nobizrec" class="empty">No recommendations yet. One short recommendation from a professor, lab supervisor or internship manager goes a long way.</p></div>
+ <div class="card noprint-profile"><h2>LinkedIn optimization checklist</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Recruiters find you through keywords in your headline, About, experience and skills — LinkedIn works like a search engine.</p>
+  <div class="check-list" id="biz-check"></div>
+  <p id="biz-check-progress" style="font-size:12px;color:var(--muted);margin:0"></p></div>
+ <div class="card noprint-profile"><h2>CV tips — for a fresher</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">From researched CV guidance for IT support with no experience. These are the mistakes that get a fresh graduate filtered out — fix them first.</p>
+  <ul style="margin:0 0 12px;padding-left:20px;font-size:14px">
+   <li><b>Order (with no experience):</b> header (name, professional email, phone, location, LinkedIn / portfolio link) → objective → relevant IT projects → certifications → awards → education.</li>
+   <li><b>Objective under 3 lines:</b> target role + top skills + one achievement.</li>
+   <li><b>ONE page</b> for a fresh graduate — a recruiter spends 5–7 seconds on your CV.</li>
+   <li><b>Tailor it to every ad:</b> one CV for all jobs is the most common mistake. ATS filters by keywords first, so mirror the ad&rsquo;s keywords literally — write "CompTIA A+" in full, the real ticket-system name (ServiceNow, Zendesk or Jira), Active Directory, Microsoft 365, Windows 11.</li>
+   <li><b>Use the ad&rsquo;s job title literally</b> at least once in your summary.</li>
+   <li><b>Describe achievements WITH NUMBERS, not tasks:</b> "solved 35 tickets/week in a university lab, 90% first-call resolution". If you have no work numbers, use graduation-project, training or lab numbers.</li>
+   <li><b>Put certs + technical skills in the TOP third</b> — do not hide your certs at the bottom.</li>
+   <li><b>Skills as demonstrable tasks, not adjectives:</b> "Windows device inventory and file-restore verification" beats "expert in computers"; "interpreting adapter configuration and basic DNS query output in a home lab" beats "networking knowledge".</li>
+   <li><b>Simple single column, no colours, no graphics, no 2-column layout</b> — many ATS systems read those wrong. Save as PDF with your real name, not a Word file.</li>
+   <li><b>No language or spelling errors</b>, no unprofessional email, no unnecessary personal information.</li>
+   <li><b>Never claim a skill you never practised</b> — you WILL be asked about it in the technical interview.</li>
+   <li><b>Certifications:</b> keep earned and in-progress clearly separate, and list completion dates.</li>
+   <li><b>Portfolio:</b> a simple page or GitHub with lab write-ups, Packet Tracer files and ticket-style documentation samples — link it from your CV and from your LinkedIn Featured section.</li>
+  </ul>
+  <p class="btn-row" style="margin:0"><button class="g" onclick="document.querySelector('[data-t=&quot;ats&quot;]').click()">Open ATS Check</button></p></div>
+ <div class="card noprint-profile"><h2>Your 12-week plan — from zero to applying</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">From the researched 12-week roadmap (PortfolioDive + A+ guides + Egypt ads). About 8–10 hours a week.</p>
+  <ul style="margin:0;padding-left:20px;font-size:14px">
+   <li><b>Weeks 1–2:</b> download the official A+ exam objectives (220-1201 / 220-1202) from CompTIA and use them as a checklist. Start Professor Messer&rsquo;s free videos. Assess your English against B2 — if you are below B2, English is a HIGHER priority than CCNA.</li>
+   <li><b>Weeks 3–6 — documented lab:</b> VirtualBox + Windows 11 + Windows Server (evaluation copies). Domain Controller + Active Directory (OUs, users, Group Policy). Practise password resets, file server, network printer, ipconfig / ping / nslookup, and slow-PC diagnosis via Task Manager. DOCUMENT every lab in OneNote, then in a GitHub repo.</li>
+   <li><b>Weeks 7–9 — tickets + security:</b> write 10 sample tickets (problem, symptoms, what you checked, solution, root cause). Learn Microsoft 365 and DNS/DHCP hands-on. Start Network+ or CCNA ONLY if your target ads mention them.</li>
+   <li><b>Weeks 10–12 — CV + applying:</b> one-page PDF CV with the target ads&rsquo; keywords. Complete LinkedIn profile with your GitHub link. Apply to 10–20 SUITABLE jobs per week (BPO + internal support) and track them in Applications. Practise the 17 ExamCert interview questions OUT LOUD — do not memorise them.</li>
+   <li><b>Cert economics:</b> do not pay $548 for the full A+ at once if your budget is tight — the community alternative is Messer&rsquo;s free videos + Jason Dion practice exams, and apply WHILE you study (many Help Desks hire with Core 1 passed and Core 2 booked). If you are targeting networking only, consider skipping A+ to CCNA ($300, one exam) — but CCNA v1.1 ends 2 Feb 2027, so you will most likely sit v2.0.</li>
+  </ul></div>
+ <div class="card"><h2 class="noprint-profile">Your profile — printable view</h2>
+  <p class="noprint-profile" style="font-size:13px;color:var(--muted);margin:0 0 12px">This is how your business profile reads as one page. Print it or save it as a PDF to share, or copy it as plain text.</p>
+  <div id="profile-sheet"></div>
+  <p class="btn-row noprint-profile" style="margin:12px 0 0"><button class="b" onclick="printBizProfile()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / Save as PDF</button> <button class="g" onclick="copyBizText()">Copy profile as text</button></p></div>
 </section>
 </main>
 <footer>Developed by Amr Mahdey</footer>
@@ -725,8 +908,9 @@ async function unlockWithPassphrase(p){
     var decCAL=isEnv(CAL)?await decryptEnvelope(CAL,key):CAL;
     var decREF=isEnv(REF)?await decryptEnvelope(REF,key):REF;
     var decSRCH=isEnv(SRCH)?await decryptEnvelope(SRCH,key):SRCH;
+    var decPROF=isEnv(PROF)?await decryptEnvelope(PROF,key):PROF;
     if(!decS||!decS.p)throw new Error('bad data');
-    encKey=key;S=decS;IV=decIV;CT=decCT;PR=decPR;STAR=decSTAR;FU=decFU;CAL=decCAL;REF=decREF;SRCH=decSRCH;
+    encKey=key;S=decS;IV=decIV;CT=decCT;PR=decPR;STAR=decSTAR;FU=decFU;CAL=decCAL;REF=decREF;SRCH=decSRCH;PROF=decPROF;
   }catch(e){showErr('Wrong passphrase — try again.');return}
   $('lockErr').style.display='none';
   if(SEC.pinHash){showLock('pin');await new Promise(function(res){lockResolver=res})}
@@ -754,7 +938,7 @@ async function enableEncryption(pass,confirm){
     SEC.encSalt=b64enc(randBytes(16));
     var key=await deriveKey(pass,SEC.encSalt);
     encKey=key;encOn=true;SEC.encOn=true;saveSec();
-    await Promise.all([writeEnc(KEY,S),writeEnc(IKEY,IV),writeEnc(CKEY,CT),writeEnc(PKEY,PR),writeEnc(STARKEY,STAR),writeEnc(FUKEY,FU),writeEnc(CALKEY,CAL),writeEnc(REFKEY,REF),writeEnc(SRCHKEY,SRCH)]);
+    await Promise.all([writeEnc(KEY,S),writeEnc(IKEY,IV),writeEnc(CKEY,CT),writeEnc(PKEY,PR),writeEnc(STARKEY,STAR),writeEnc(FUKEY,FU),writeEnc(CALKEY,CAL),writeEnc(REFKEY,REF),writeEnc(SRCHKEY,SRCH),writeEnc(PROFKEY,PROF)]);
     renderSecurity();secMsg('Encryption is ON. Your saved data is now stored encrypted on this device.');
     return true;
   }catch(e){secMsg('Encryption failed. This browser may not support WebCrypto.',true);return false}
@@ -777,6 +961,7 @@ async function disableEncryption(pass){
     try{localStorage.setItem(CALKEY,JSON.stringify(CAL))}catch(e){}
     try{localStorage.setItem(REFKEY,JSON.stringify(REF))}catch(e){}
     try{localStorage.setItem(SRCHKEY,JSON.stringify(SRCH))}catch(e){}
+    try{localStorage.setItem(PROFKEY,JSON.stringify(PROF))}catch(e){}
     renderSecurity();secMsg('Encryption is off. Your data is saved in plain form again.');
     return true;
   }catch(e){secMsg('Wrong passphrase — encryption is still on.',true);return false}
@@ -784,7 +969,7 @@ async function disableEncryption(pass){
 /* Encrypted export / import */
 async function exportEncrypted(){
   if(!cryptoAvailable()){secMsg('Encryption is unavailable in this preview — this browser does not support WebCrypto.',true);return}
-  var payload=JSON.stringify({version:3,data:S,interviews:IV,contacts:CT,practice:PR,star:STAR,followups:FU,ivcal:CAL,refs:REF,searches:SRCH});
+  var payload=JSON.stringify({version:3,data:S,interviews:IV,contacts:CT,practice:PR,star:STAR,followups:FU,ivcal:CAL,refs:REF,searches:SRCH,profile:PROF});
   var key,salt;
   if(encOn&&encKey){key=encKey;salt=SEC.encSalt}
   else{
@@ -821,14 +1006,14 @@ function applyBackupData(d){
   else throw 0;
   if(!confirm('Replace all current data (applications, interviews, contacts and practice sessions) with this backup?'))return;
   S=data;if(Array.isArray(ivs)){IV=ivs.filter(function(x){return x&&x.id&&x.company&&x.date});saveIv()}
-  if(d.version===3){if(Array.isArray(d.contacts)){CT=d.contacts.filter(function(x){return x&&x.id&&x.name});saveCt()}if(Array.isArray(d.practice)){PR=d.practice.filter(function(x){return x&&x.id&&x.date});savePr()}if(d.star&&typeof d.star==='object'){STAR=d.star;saveStar()}if(Array.isArray(d.followups)){FU=d.followups.filter(function(x){return x&&x.id});saveFu()}if(Array.isArray(d.ivcal)){CAL=d.ivcal.filter(function(x){return x&&x.id&&x.company&&x.date});saveCal()}if(Array.isArray(d.refs)){REF=d.refs.filter(function(x){return x&&x.id&&x.name});saveRef()}if(Array.isArray(d.searches)){SRCH=d.searches.filter(function(x){return x&&x.id&&x.keywords});saveSrch()}}else{CT=[];PR=[];STAR={};FU=[];CAL=[];REF=[];SRCH=[];saveCt();savePr();saveStar();saveFu();saveCal();saveRef();saveSrch()}
+  if(d.version===3){if(Array.isArray(d.contacts)){CT=d.contacts.filter(function(x){return x&&x.id&&x.name});saveCt()}if(Array.isArray(d.practice)){PR=d.practice.filter(function(x){return x&&x.id&&x.date});savePr()}if(d.star&&typeof d.star==='object'){STAR=d.star;saveStar()}if(Array.isArray(d.followups)){FU=d.followups.filter(function(x){return x&&x.id});saveFu()}if(Array.isArray(d.ivcal)){CAL=d.ivcal.filter(function(x){return x&&x.id&&x.company&&x.date});saveCal()}if(Array.isArray(d.refs)){REF=d.refs.filter(function(x){return x&&x.id&&x.name});saveRef()}if(Array.isArray(d.searches)){SRCH=d.searches.filter(function(x){return x&&x.id&&x.keywords});saveSrch()}if(d.profile&&typeof d.profile==='object'){PROF=d.profile;saveProf()}}else{CT=[];PR=[];STAR={};FU=[];CAL=[];REF=[];SRCH=[];PROF={};saveCt();savePr();saveStar();saveFu();saveCal();saveRef();saveSrch();saveProf()}
   save();renderAll();alert('Restored.');
 }
 /* Wipe */
 function wipeAllData(){
-  if(!confirm('The only recovery for a forgotten PIN or passphrase is to DELETE ALL app data (applications, interviews, contacts, practice sessions, saved follow-up emails, interview calendar, references, saved searches, profile). This cannot be undone. Continue?'))return;
+  if(!confirm('The only recovery for a forgotten PIN or passphrase is to DELETE ALL app data (applications, interviews, contacts, practice sessions, saved follow-up emails, interview calendar, references, saved searches, business profile, profile). This cannot be undone. Continue?'))return;
   if(!confirm('This will permanently erase everything in Job Hunt Hub on this device. Are you sure?'))return;
-  [KEY,IKEY,CKEY,PKEY,STARKEY,FUKEY,CALKEY,REFKEY,SRCHKEY,SECKEY,'jobhunthub-theme'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  [KEY,IKEY,CKEY,PKEY,STARKEY,FUKEY,CALKEY,REFKEY,SRCHKEY,PROFKEY,SECKEY,'jobhunthub-theme'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
   location.reload();
 }
 /* Security settings UI */
@@ -869,7 +1054,7 @@ function renderSecurity(){
 }
 /* Boot */
 async function boot(){
-  encOn=[S,IV,CT,PR,STAR,FU,CAL,REF,SRCH].some(isEnv);
+  encOn=[S,IV,CT,PR,STAR,FU,CAL,REF,SRCH,PROF].some(isEnv);
   if(encOn){
     if(!SEC.encSalt){showLock('broken');return}
     showLock('pass');
@@ -1045,7 +1230,12 @@ function exportCSV(){const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
  const calRows=CAL.map(x=>[x.date,x.time||'',x.company,x.role,x.type,x.status,x.calendly||'',x.zoom||'',x.notes]);
  const refRows=REF.map(x=>[x.name,x.company,x.role,x.phone||'',x.email||'',x.status,x.last||'',x.notes]);
  const srchRows=SRCH.map(x=>[x.site,x.keywords,x.location,(SRCH_FREQ[x.freq]||{}).label||x.freq,x.last||'',x.link||'',x.notes]);
- dl([sec('Applications',['Company','Title','Site','Date','Status','First reply','Follow up','Last follow-up','Interview date','Interview time','Deadline','Salary','Currency','Location','Work mode','Benefits','Link','Notes'],appRows),'',sec('Interviews',['Date','Company','Role','Linked application','Questions asked','Outcome','Notes'],ivRows),'',sec('Follow-ups',['Company','Title','Date applied','Status','Follow up on','Last follow-up'],fuRows),'',sec('Contacts',['Name','Company','Role','Where met','Date met','Next follow-up','Last follow-up','Notes'],ctRows),'',sec('Practice sessions',['Date','Questions','Score','Max','Result'],prRows),'',sec('Saved follow-up emails',['Date','Type','Company','Title','Subject'],fuEmailRows),'',sec('Interview calendar',['Date','Time','Company','Role','Type','Status','Calendly link','Zoom link','Notes'],calRows),'',sec('References',['Name','Company','Role','Phone','Email','Status','Last contact','Notes'],refRows),'',sec('Saved searches',['Site','Keywords','Location','Frequency','Last checked','Link','Notes'],srchRows)].join('\r\n'),'job-hunt-hub-full-export.csv','text/csv')}
+ const profRows=[[bizHeadline(),PROF.about.p1||'',PROF.about.p2||'',PROF.about.p3||'']];
+ const bizSkillRows=PROF.skills.map(s=>[s.name,s.level]);
+ const bizProjRows=PROF.projects.map(x=>[x.title,x.desc,x.link]);
+ const bizCertRows=PROF.certs.map(c=>[c.name,c.status,c.date||'',c.link]);
+ const bizRecRows=PROF.recs.map(r=>[r.name,r.role,r.text,r.date||'']);
+ dl([sec('Applications',['Company','Title','Site','Date','Status','First reply','Follow up','Last follow-up','Interview date','Interview time','Deadline','Salary','Currency','Location','Work mode','Benefits','Link','Notes'],appRows),'',sec('Interviews',['Date','Company','Role','Linked application','Questions asked','Outcome','Notes'],ivRows),'',sec('Follow-ups',['Company','Title','Date applied','Status','Follow up on','Last follow-up'],fuRows),'',sec('Contacts',['Name','Company','Role','Where met','Date met','Next follow-up','Last follow-up','Notes'],ctRows),'',sec('Practice sessions',['Date','Questions','Score','Max','Result'],prRows),'',sec('Saved follow-up emails',['Date','Type','Company','Title','Subject'],fuEmailRows),'',sec('Interview calendar',['Date','Time','Company','Role','Type','Status','Calendly link','Zoom link','Notes'],calRows),'',sec('References',['Name','Company','Role','Phone','Email','Status','Last contact','Notes'],refRows),'',sec('Saved searches',['Site','Keywords','Location','Frequency','Last checked','Link','Notes'],srchRows),'',sec('Business Profile',['Headline','About paragraph 1','About paragraph 2','About paragraph 3'],profRows),'',sec('Profile skills',['Skill','Level'],bizSkillRows),'',sec('Profile projects',['Title','What I did','Link'],bizProjRows),'',sec('Profile certifications',['Name','Status','Date','Link'],bizCertRows),'',sec('Profile recommendations',['Name','Role','Recommendation','Date'],bizRecRows)].join('\r\n'),'job-hunt-hub-full-export.csv','text/csv')}
 
 // accounts
 const SECRET=/(password|passcode|pass:|pwd|pin\b|\bcvv\b)\s*[:=]/i;
@@ -1062,9 +1252,9 @@ function renderAccts(){$('accts').innerHTML=S.accts.map((a,i)=>{const n=S.apps.f
  <td>${n}</td><td><input value="${esc(a.notes)}" onchange="updA(${i},'notes',this.value)"></td><td><button class="x sm" onclick="delA(${i})">Remove</button></td></tr>`}).join('')}
 // backup
 function dl(t,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=name;a.click()}
-function exportJSON(){dl(JSON.stringify({version:3,data:S,interviews:IV,contacts:CT,practice:PR,star:STAR,followups:FU,ivcal:CAL,refs:REF,searches:SRCH},null,1),'job-hunt-hub-backup.json','application/json')}
+function exportJSON(){dl(JSON.stringify({version:3,data:S,interviews:IV,contacts:CT,practice:PR,star:STAR,followups:FU,ivcal:CAL,refs:REF,searches:SRCH,profile:PROF},null,1),'job-hunt-hub-backup.json','application/json')}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);applyBackupData(d)}catch(e){alert('Not a valid backup file.')}};r.readAsText(f)}
-function clearAllData(){if(confirm('Delete ALL data in this app (applications, interviews, contacts, practice sessions, saved follow-up emails, interview calendar, references and saved searches)?')){localStorage.removeItem(KEY);localStorage.removeItem(IKEY);localStorage.removeItem(CKEY);localStorage.removeItem(PKEY);localStorage.removeItem(STARKEY);localStorage.removeItem(FUKEY);localStorage.removeItem(CALKEY);localStorage.removeItem(REFKEY);localStorage.removeItem(SRCHKEY);localStorage.removeItem(SECKEY);localStorage.removeItem('jobhunthub-theme');location.reload()}}
+function clearAllData(){if(confirm('Delete ALL data in this app (applications, interviews, contacts, practice sessions, saved follow-up emails, interview calendar, references, saved searches and business profile)?')){localStorage.removeItem(KEY);localStorage.removeItem(IKEY);localStorage.removeItem(CKEY);localStorage.removeItem(PKEY);localStorage.removeItem(STARKEY);localStorage.removeItem(FUKEY);localStorage.removeItem(CALKEY);localStorage.removeItem(REFKEY);localStorage.removeItem(SRCHKEY);localStorage.removeItem(PROFKEY);localStorage.removeItem(SECKEY);localStorage.removeItem('jobhunthub-theme');location.reload()}}
 const TEMPLATES=[
 {name:'Application email',subj:'Subject: Application for [Job Title] \u2013 [Your Name]',body:`Dear Hiring Manager,
 
@@ -1128,26 +1318,47 @@ function loadDemo(){if(S.apps.length&&!confirm('You already have applications sa
  if(!SRCH.length){SRCH=[
  {id:now+51,site:'Wuzzuf',keywords:'IT Support Specialist',location:'Cairo, Egypt',freq:'daily',link:'https://wuzzuf.net/jobs/search?query=IT%20Support',last:d(-1),notes:'DEMO \u2014 best results on this site.'},
  {id:now+52,site:'Bayt',keywords:'IT Support Specialist',location:'Riyadh, Saudi Arabia',freq:'weekly',link:'https://www.bayt.com/en/saudi-arabia/jobs/it-support-specialist-jobs/',last:d(-6),notes:'DEMO \u2014 check every Monday.'}];saveSrch()}
- if(!FU.length){const g=makeFollowup('applied',{company:'Sample Tech Ltd',title:'Help Desk Engineer',date:d(-9)});FU=[{id:now+61,date:d(-2),company:'Sample Tech Ltd',title:'Help Desk Engineer',type:'applied',subjectEn:g.subjectEn,subjectAr:g.subjectAr,en:g.en,ar:g.ar}];saveFu()}
+ if(!FU.length){const g=makeFollowup('applied',{company:'Sample Tech Ltd',title:'Help Desk Engineer',date:d(-9)});FU=[{id:now+61,date:d(-2),company:'Sample Tech Ltd',title:'Help Desk Engineer',type:'applied',subjectEn:g.subjectEn,subjectAr:g.subjectAr,en:g.en,ar:g.ar}];saveFu()} if(!PROF.headlineSkills&&!PROF.skills.length&&!PROF.projects.length&&!PROF.certs.length&&!PROF.recs.length){
+   PROF.headlineRole='IT Support Specialist';PROF.headlineSkills='Windows, Networking, Troubleshooting';PROF.headlineProof='BIS Graduate 2025';
+   PROF.about={p1:'DEMO \u2014 I am a fresh IT graduate looking for my first IT support role.',p2:'DEMO \u2014 In my home lab I practise Windows installation, networking and troubleshooting.',p3:'DEMO \u2014 I am looking for a Tier 1 support role. You can reach me by email.'};
+   PROF.skills=[{name:'DEMO \u2014 Windows troubleshooting',level:'Hands-on experience'},{name:'DEMO \u2014 Networking basics',level:'Can explain in an interview'}];
+   PROF.projects=[{title:'DEMO \u2014 Home lab',desc:'DEMO \u2014 Built a home lab with a Windows VM and a Linux VM.',link:''}];
+   PROF.certs=[{name:'DEMO \u2014 CompTIA A+ (in progress)',status:'In progress',date:'',link:''}];
+   PROF.recs=[{name:'DEMO Recommender',role:'Lab supervisor',text:'DEMO \u2014 A short recommendation from a lab supervisor.',date:''}];
+   saveProf()}
  if(!S.companies||!Object.keys(S.companies).length){S.companies={'Example Corp':{rating:'3',pros:'DEMO \u2014 large IT team, structured onboarding.',cons:'DEMO \u2014 mixed reviews about shift patterns.',notes:'DEMO \u2014 check Glassdoor before the on-site interview.',flags:['Unclear salary']}}}
  save();renderAll();
  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));document.querySelector('[data-t="apps"]').classList.add('on');
  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));$('tab-apps').classList.add('on')}
 // interview prep
-const PREP_CHECK=['Research the company (what it does, its clients, recent news)','Re-read the job description and match your experience to each requirement','Prepare STAR examples: a problem you solved, a difficult user, a time you worked under pressure','Test your setup for online interviews (camera, microphone, internet, quiet room)','Prepare questions to ask them (team, tools, shifts, training, growth)'];
+const PREP_CHECK=['Research the company (what it does, its clients, recent news)','Re-read the job description and match your experience to each requirement','Prepare STAR examples: a problem you solved, a difficult user, a time you worked under pressure','Test your setup for online interviews (camera, microphone, internet, quiet room)','Prepare questions to ask them (team, tools, shifts, training, growth)','Practise the interview questions below OUT LOUD — say your answers, do not memorise them','Know the hiring loop: HR phone screen (15–30 min), technical scenario interview (30–60 min) with a Help Desk lead, manager/panel (30–45 min); some employers add a mock call or short practical test','Prepare your salary number and your offer questions (gross or net? base vs KPIs? probation?) — see the Salary tab'];
 const PREP_QA=[
-'How do you troubleshoot a PC that will not boot?',
+'Tell me about yourself.',
+'Why do you want to work in IT support?',
+'Explain a technical concept to a non-technical person.',
+'What is the difference between an IP address and a MAC address?',
 'Explain DHCP and DNS in simple terms.',
-'How do you handle an angry or frustrated user?',
-'What is Active Directory, and what is it used for?',
+'A PC gets an address starting 169.254 — what does that mean, and what do you check first?',
+'How do you tell a DNS problem apart from having no internet at all? (Hint: ping an IP address, then ping a name; try nslookup and ipconfig /flushdns.)',
+'How do you troubleshoot a PC that will not boot?',
+'A user says their PC is slow — how do you find the cause?',
+'A printer will not print — where do you start?',
+'A user cannot log in — how do you troubleshoot it?',
+'What is the difference between RAM and ROM? What is BIOS?',
 'A user cannot connect to the internet \u2014 how do you troubleshoot it?',
-'What is the difference between TCP and UDP?',
+'"The internet is down" — what is the first thing you do?',
+'You have 8–20 open tickets. How do you decide what to fix first?',
 'How do you install and set up a printer for a user?',
-'Explain what an IP address and a subnet mask are.',
-'How do you prioritise when several users report problems at once?',
+'How do you handle an angry or frustrated user?',
+'A user asks you to reset their password — what do you check first?',
+'A user clicked a phishing link and entered their password — what do you do?',
+'You do not know the answer to a user\u2019s problem — what do you do?',
 'Tell me about a difficult technical problem you solved.',
 'What is the difference between a virus and other malware, and how do you remove it?',
-'How do you keep track of your work and document fixes?'];
+'How do you keep track of your work and document fixes?',
+'What is Active Directory, and what is it used for?',
+'What is the difference between TCP and UDP?',
+'Explain what an IP address and a subnet mask are.'];
 function renderPrep(){if(!S.prep)S.prep={check:{},answers:{}};
  $('prep-check').innerHTML=PREP_CHECK.map((c,i)=>`<label><input type="checkbox" ${S.prep.check[i]?'checked':''} onchange="S.prep.check[${i}]=this.checked;save();renderPrepProgress()"><span>${esc(c)}</span></label>`).join('');
  $('prep-qa').innerHTML=PREP_QA.map((q,i)=>`<div class="qa" style="margin-bottom:12px"><label>${esc(q)}</label><textarea oninput="S.prep.answers[${i}]=this.value;save();renderPrepProgress()" placeholder="Your answer...">${esc(S.prep.answers[i]||'')}</textarea></div>`).join('');
@@ -1226,11 +1437,13 @@ function renderDeadlines(){const list=S.apps.filter(a=>a.dl).slice().sort((x,y)=
  $('dl-list').innerHTML=list.map(a=>`<li><span><b>${esc(a.company)}</b> — ${esc(a.title)} <span style="color:var(--mute)">(deadline ${esc(a.dl)})</span> ${dlBadgeText(daysLeft(a.dl))}</span><button class="g" onclick="jumpToApp(${a.id})">View</button></li>`).join('')}
 // ---- salary ranges (indicative figures only) ----
 const DEF_RANGES=[
- {id:'eg',region:'Egypt',role:'IT Support (junior)',val:'EGP 8,000 – 20,000 / month',note:'Market report, Nov 2026 (junior roles)'},
- {id:'sa',region:'Saudi Arabia',role:'IT Support',val:'about SAR 5,000 / month',note:'Amr\u2019s target; a recent listing also offered SAR 5,000'},
- {id:'kw',region:'Kuwait',role:'IT Support',val:'about KWD 400 / month',note:'Amr\u2019s target — not a surveyed range'},
- {id:'bh',region:'Bahrain',role:'IT Support',val:'about BHD 500 / month',note:'Amr\u2019s target — not a surveyed range'},
- {id:'qa',region:'Qatar',role:'IT Support',val:'about QAR 5,000 / month',note:'Amr\u2019s target — not a surveyed range'}];
+ {id:'eg',region:'Egypt',role:'IT Support / Help Desk (internal)',val:'from EGP 5,000 to 15,000 / month',note:'Ladder, not one flat number: companies start at 5,000 / 7,000 / 8,500 — 8,500 is the legal minimum from 1 Jan 2027 — and it climbs with experience and skills to 15,000; sometimes from 15,000 to 20,000 with 1–2 years. Nov 2026 ads. Certs "preferred", not mandatory.'},
+ {id:'egbpo',region:'Egypt',role:'BPO phone support, English B2/C1 (e.g. Teleperformance)',val:'from EGP 19,000 to 19,500 net / month incl. KPIs',note:'No tech experience or certs required. Base ~13,500 + KPIs ~5,500; transport provided.'},
+ {id:'egfr',region:'Egypt',role:'BPO, French B2 + English B1',val:'up to EGP 31,975 net / month',note:'A LANGUAGE premium, not a normal IT support salary.'},
+ {id:'sa',region:'Saudi Arabia',role:'IT Support',val:'from SAR 7,000 to 10,000 total / month',note:'Riyadh ad Nov 2026, 1+ year exp. Guides estimate from 4,500 to 7,000; Glassdoor base from 6,000 to 12,000, avg 8,000.'},
+ {id:'qa',region:'Qatar',role:'IT Support / Help Desk',val:'from QAR 3,000 to 4,500 / month',note:'Doha ad. Indeed average ~4,214 (45 salaries, 4 Nov 2026). Legal minimum 1,800 total is a floor, not an IT salary.'},
+ {id:'kw',region:'Kuwait',role:'IT Support (fresh graduate)',val:'from KWD 250 to 600 / month',note:'LOW confidence — no Nov 2026 IT-support ad found; general guides for fresh graduates, indicative only.'},
+ {id:'bh',region:'Bahrain',role:'IT Support (entry)',val:'from BHD 280 to 400 / month',note:'LOW confidence — no Nov 2026 ad found; general guides: fresh graduates from 200 to 450, indicative only.'}];
 function getRanges(){if(!Array.isArray(S.ranges)||!S.ranges.length)S.ranges=clone(DEF_RANGES);return S.ranges}
 function renderRanges(){$('ranges').innerHTML=getRanges().map((r,i)=>`<tr><td><b>${esc(r.region)}</b></td><td>${esc(r.role)}</td><td><input value="${esc(r.val)}" onchange="updRange(${i},'val',this.value)"></td><td><input value="${esc(r.note)}" onchange="updRange(${i},'note',this.value)"></td></tr>`).join('')}
 function updRange(i,f,v){const r=getRanges()[i];if(!r)return;r[f]=v;save()}
@@ -1424,12 +1637,29 @@ function renderWeeklyReport(mon,st){
  <h3>Follow-ups due</h3>
  ${st.due.length?'<ul>'+st.due.map(a=>`<li><b>${esc(a.company)}</b> — ${esc(a.title)} <span style="color:var(--muted)">(follow up ${esc(a.fu)})</span></li>`).join('')+'</ul>':'<p style="font-size:13px;color:var(--muted)">Nothing overdue.</p>'}`}
 function printWeeklyReport(){renderWeekly();document.body.classList.add('print-weekly');const done=()=>document.body.classList.remove('print-weekly');window.addEventListener('afterprint',done,{once:true});try{window.print()}catch(e){}setTimeout(done,1000)}
-function normalize(){if(!S.prep)S.prep={check:{},answers:{}};if(!S.goal)S.goal={target:3};if(!S.companies||typeof S.companies!=='object')S.companies={};if(!S.weekplan)S.weekplan={target:10};if(!Array.isArray(S.apps))S.apps=[];S.apps.forEach(a=>{if(a.fuDone===undefined)a.fuDone='';if(a.reply===undefined)a.reply='';if(a.dl===undefined)a.dl=''})}
-function renderAll(){normalize();renderForm();renderCV();fillSelects();renderApps();renderAccts();renderTpls();renderPrep();renderIv();renderRanges();renderContacts();renderPracHistory();renderNeg();renderCompanyFile();renderWeekly();renderLi();renderSecurity();renderStar();renderAnalytics();renderFxCol();renderFuList();renderCal();renderRefs();renderSearches()}
+function goTab(t){var b=document.querySelector('[data-t="'+t+'"]');if(b)b.click()}
+function renderHome(){
+ var el=$('home-stats');if(!el)return;
+ var c={};S.apps.forEach(function(a){c[a.status]=(c[a.status]||0)+1});
+ var total=S.apps.length;
+ var waiting=(c['Applied']||0)+(c['Viewed']||0)+(c['No reply']||0);
+ var mon=weekMonday(new Date());
+ var ivs=IV.filter(function(x){return inWeek(x.date,mon)});
+ var dl=S.apps.filter(function(a){return a.dl}).slice().sort(function(x,y){return x.dl<y.dl?-1:1})[0];
+ var dlTxt=dl?esc(dl.company)+' \u2014 '+esc(dl.title)+' ('+esc(dl.dl)+', '+daysLeft(dl.dl)+'d left)':'No deadlines saved yet.';
+ el.innerHTML='<div class="d"><span>Total applications</span><b>'+total+'</b><span>'+(c['Interview']||0)+' interviews \u00b7 '+(c['Offer']||0)+' offers \u00b7 '+(c['Rejected']||0)+' rejected</span></div>'
+  +'<div class="d"><span>Waiting for a reply</span><b>'+waiting+'</b><span>applied, viewed or no reply</span></div>'
+  +'<div class="d"><span>Interviews this week</span><b>'+ivs.length+'</b><span>'+(ivs.map(function(x){return esc(x.company)}).join(', ')||'none scheduled')+'</span></div>'
+  +'<div class="d"><span>Nearest deadline</span><b style="font-size:16px">'+dlTxt+'</b><span>from your applications</span></div>';
+ var st=$('home-status');
+ if(st)st.innerHTML=STATUSES.map(function(x){return '<span>'+esc(x)+': <b>'+(c[x]||0)+'</b></span>'}).join('')||'<span>No applications yet.</span>';
+}
+function normalize(){normalizeProf();if(!S.prep)S.prep={check:{},answers:{}};if(!S.goal)S.goal={target:3};if(!S.companies||typeof S.companies!=='object')S.companies={};if(!S.weekplan)S.weekplan={target:10};if(!Array.isArray(S.apps))S.apps=[];S.apps.forEach(a=>{if(a.fuDone===undefined)a.fuDone='';if(a.reply===undefined)a.reply='';if(a.dl===undefined)a.dl=''})}
+function renderAll(){normalize();renderForm();renderCV();fillSelects();renderApps();renderAccts();renderTpls();renderPrep();renderIv();renderRanges();renderContacts();renderPracHistory();renderNeg();renderCompanyFile();renderWeekly();renderLi();renderSecurity();renderStar();renderAnalytics();renderFxCol();renderFuList();renderCal();renderRefs();renderSearches();renderProf();renderHome()}
 
 // ---- ATS CV checker ----
 const ATS_STOP=new Set('the a an and or of to in for with on at by is are was were be been being you your we our they their it its this that from as will can should must have has had do does did not no per via into over under more most other some any all each when where which who whom what how why if then than so such about between through after before during without within upon out up down off own same too very just also'.split(' '));
-const ATS_PHRASES=['active directory','it support','help desk','customer service','microsoft office','microsoft 365','office 365','windows 10','windows 11','technical support','remote support','ticketing system','network troubleshooting','hardware troubleshooting','software installation','data entry','problem solving','communication skills','time management'];
+const ATS_PHRASES=['active directory','it support','help desk','customer service','microsoft office','microsoft 365','office 365','windows 10','windows 11','technical support','remote support','ticketing system','network troubleshooting','hardware troubleshooting','software installation','data entry','problem solving','communication skills','time management','comptia a','servicenow','zendesk','jira','service desk','remote desktop'];
 function atsNorm(t){return String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function atsTokens(t){const norm=atsNorm(t);const words=norm.split(' ').filter(w=>w.length>=3&&!ATS_STOP.has(w));return {norm:norm,words:new Set(words)}}
 function atsKeywords(jd){const t=atsTokens(jd);const kws=new Set(t.words);ATS_PHRASES.forEach(p=>{if(t.norm.indexOf(p)>=0)kws.add(p)});return kws}
@@ -1689,6 +1919,209 @@ function renderSearches(){
  $('searches').innerHTML=sorted.map(x=>{const f=SRCH_FREQ[x.freq]||SRCH_FREQ.daily;const ago=x.last?daysSince(x.last)+'d ago':'Never checked';
   return `<tr${srchDue(x)?' class="due"':''}><td><b>${esc(x.site)}</b></td><td>${esc(x.keywords)}</td><td>${esc(x.location||'')}</td><td><select onchange="updSrch(${x.id},'freq',this.value)">${Object.keys(SRCH_FREQ).map(k=>`<option value="${k}" ${k===x.freq?'selected':''}>${SRCH_FREQ[k].label}</option>`).join('')}</select></td><td>${esc(x.last||'—')}<br><span style="font-size:12px;color:var(--muted)">${ago}</span>${srchDue(x)?'<br><span class="badge badge-bad">Due</span>':''}</td><td>${x.link&&safeUrl(x.link)?'<a class="g sm" href="'+esc(x.link)+'" target="_blank" rel="noopener" style="text-decoration:none">Open search</a>':'<span style="font-size:12px;color:var(--muted)">—</span>'}</td><td><input value="${esc(x.notes)}" onchange="updSrch(${x.id},'notes',this.value)"></td><td><button class="g sm" onclick="markSrchChecked(${x.id})">Checked today</button> <button class="x sm" onclick="delSrch(${x.id})">Remove</button></td></tr>`}).join('');
  $('nosearches').style.display=SRCH.length?'none':'block'}
+
+
+// ---- business profile ----
+const PROFKEY='jobhunthub-profile-v1';
+let PROF=parseStored(localStorage.getItem(PROFKEY));
+if(!PROF||(!isEnv(PROF)&&typeof PROF!=='object'))PROF={};
+function saveProf(){persist(PROFKEY,PROF)}
+function normalizeProf(){
+  if(!PROF||typeof PROF!=='object')PROF={};
+  if(PROF.headlineRole===undefined)PROF.headlineRole=S.p.title||'';
+  if(PROF.headlineSkills===undefined)PROF.headlineSkills='';
+  if(PROF.headlineProof===undefined)PROF.headlineProof='BIS Graduate 2025';
+  if(!Array.isArray(PROF.skills))PROF.skills=[];
+  if(!Array.isArray(PROF.projects))PROF.projects=[];
+  if(!Array.isArray(PROF.certs))PROF.certs=[];
+  if(!Array.isArray(PROF.recs))PROF.recs=[];
+  if(!PROF.about||typeof PROF.about!=='object')PROF.about={p1:'',p2:'',p3:''};
+  if(!PROF.checklist||typeof PROF.checklist!=='object')PROF.checklist={};
+}
+const BIZ_CHECK=[
+ {id:'photo',t:'Professional photo',d:'A clear, recent, well-lit head-and-shoulders photo of you.'},
+ {id:'banner',t:'Banner',d:'A simple banner naming your target role and your 3 strongest skills.'},
+ {id:'headline',t:'Headline formula',d:'Target role | 2–3 skills | one proof or graduation year — for example "IT Support Specialist | Windows, Networking, Troubleshooting | BIS Graduate 2025". Not "Student at …", and skip "aspiring", "passionate" or "enthusiast".'},
+ {id:'about',t:'About — 3 paragraphs',d:'Who you are and what you want → your proof (projects, labs, certs) → what you are looking for and how to reach you. Put your target role in the first lines — only those show before "see more".'},
+ {id:'experience',t:'Experience or Projects',d:'Internships, freelance or club roles with two result bullets each — or a Projects section with at least two projects. Write each as action + scope + method + verified outcome, with honest scope ("one Windows test device", not "enterprise network").'},
+ {id:'skills',t:'Skills',d:'Only skills you can explain in an interview, matching the keywords in the job posts you want — written literally as the ad writes them (CompTIA A+, ServiceNow / Zendesk / Jira, Active Directory, Microsoft 365, Windows 11).'},
+ {id:'certs',t:'Licenses & Certifications',d:'Listed with dates and credential links. Keep earned and in-progress clearly separate — never claim a cert you have not passed. A+ first if you have no IT work history ($274 per exam, $548 for both — do not pay before checking that your target ads actually ask for it), then Network+ ($399), then CCNA ($300) if you are targeting networking.'},
+ {id:'recs',t:'Recommendation',d:'At least one short recommendation — a professor, lab supervisor or internship manager. Always ask the person first.'},
+ {id:'coursework',t:'Coursework, volunteering & languages',d:'Add relevant coursework, volunteering and languages. Be honest about your English level: if you are below B2, improving your English is a higher priority than CCNA — it raises your salary more.'},
+ {id:'opentowork',t:'Open to Work',d:'Turned on, with the specific roles and locations you actually want.'},
+ {id:'follow',t:'Follow target companies',d:'Follow the companies you want to work for, so you see their jobs first.'},
+ {id:'activity',t:'Post what you build',d:'Post about what you build and learn — your home lab, your GitHub write-ups, your ticket practice. That is your practical proof.'},
+ {id:'alumni',t:'Connect with alumni',d:'Connect with alumni who work where you want to work — and ask them what the job really needs.'}
+];
+function bizHeadline(){
+  normalizeProf();
+  const parts=[(PROF.headlineRole||'').trim()];
+  const sk=(PROF.headlineSkills||'').trim();
+  if(sk)parts.push(sk);
+  const pr=(PROF.headlineProof||'').trim();
+  if(pr)parts.push(pr);
+  return parts.filter(Boolean).join(' | ');
+}
+function bizAboutText(){
+  normalizeProf();
+  return [PROF.about.p1,PROF.about.p2,PROF.about.p3].map(s=>(s||'').trim()).filter(Boolean).join('\n\n');
+}
+function updBizHead(f,v){normalizeProf();if(f==='role')PROF.headlineRole=v;if(f==='skills')PROF.headlineSkills=v;if(f==='proof')PROF.headlineProof=v;saveProf();renderBizHeadline()}
+function renderBizHeadline(){
+  const h=bizHeadline();
+  $('biz-headline-prev').textContent=h||'Fill in the fields above to build your headline.';
+  const n=h.length;
+  $('biz-headline-count').innerHTML=n+' / 220 characters'+(n>220?' — <b style="color:var(--bad)">over the LinkedIn limit, shorten it</b>':'');
+}
+function updBizAbout(n,v){normalizeProf();PROF.about['p'+n]=v;saveProf();renderBizAbout()}
+function renderBizAbout(){
+  const t=bizAboutText();
+  $('biz-about-prev').textContent=t||'Your About section will appear here as you write it.';
+}
+function fillBizAbout1(){
+  normalizeProf();
+  PROF.about.p1='I am '+(S.p.name||'Amr Osama Mahdey')+', an '+(S.p.title||'IT Support Specialist')+' with four years of hands-on experience in IT support, hardware and networking. I hold a Bachelor\u2019s degree in Business Information Systems (2021\u20132025).';
+  saveProf();renderBizAbout();
+  $('biz-about-1').value=PROF.about.p1;
+}
+function addBizSkill(){
+  normalizeProf();
+  const n=$('biz-skill-name').value.trim();if(!n){alert('Skill name is required.');return}
+  PROF.skills.push({name:n,level:$('biz-skill-level').value});
+  $('biz-skill-name').value='';saveProf();renderBizLists();
+}
+function addBizCvSkills(){
+  normalizeProf();
+  const have=new Set(PROF.skills.map(s=>s.name));
+  const groups=(S.p.skills||[]).map(g=>g.a).filter(Boolean);
+  let added=0;
+  groups.forEach(g=>{if(!have.has(g)){PROF.skills.push({name:g,level:'Hands-on experience'});added++}});
+  if(!added){alert('All your CV skill groups are already listed.');return}
+  saveProf();renderBizLists();
+}
+function updBizSkill(i,f,v){normalizeProf();const x=PROF.skills[i];if(!x)return;x[f]=v;saveProf()}
+function delBizSkill(i){normalizeProf();if(confirm('Remove this skill?')){PROF.skills.splice(i,1);saveProf();renderBizLists()}}
+function addBizProject(){
+  normalizeProf();
+  const t=$('biz-proj-title').value.trim();if(!t){alert('Project title is required.');return}
+  PROF.projects.push({title:t,desc:$('biz-proj-desc').value.trim(),link:$('biz-proj-link').value.trim()});
+  ['biz-proj-title','biz-proj-desc','biz-proj-link'].forEach(id=>$(id).value='');saveProf();renderBizLists();
+}
+function addBizCvProjects(){
+  normalizeProf();
+  const have=new Set(PROF.projects.map(p=>p.title));
+  let added=0;
+  (S.p.proj||[]).forEach(p=>{
+    if(!p.a||have.has(p.a))return;
+    const first=(String(p.e||'').split('\n').map(x=>x.trim()).filter(Boolean)[0])||'';
+    PROF.projects.push({title:p.a,desc:first,link:''});added++;
+  });
+  if(!added){alert('All your CV projects are already listed.');return}
+  saveProf();renderBizLists();
+}
+function updBizProj(i,f,v){normalizeProf();const x=PROF.projects[i];if(!x)return;x[f]=v;saveProf()}
+function delBizProj(i){normalizeProf();if(confirm('Remove this project?')){PROF.projects.splice(i,1);saveProf();renderBizLists()}}
+function addBizCert(){
+  normalizeProf();
+  const n=$('biz-cert-name').value.trim();if(!n){alert('Certification name is required.');return}
+  PROF.certs.push({name:n,status:$('biz-cert-status').value,date:$('biz-cert-date').value,link:$('biz-cert-link').value.trim()});
+  ['biz-cert-name','biz-cert-date','biz-cert-link'].forEach(id=>$(id).value='');$('biz-cert-status').value='Earned';saveProf();renderBizLists();
+}
+function updBizCert(i,f,v){normalizeProf();const x=PROF.certs[i];if(!x)return;x[f]=v;saveProf();renderBizLists()}
+function delBizCert(i){normalizeProf();if(confirm('Remove this certification?')){PROF.certs.splice(i,1);saveProf();renderBizLists()}}
+function addBizRec(){
+  normalizeProf();
+  const n=$('biz-rec-name').value.trim();if(!n){alert('Name is required.');return}
+  PROF.recs.push({name:n,role:$('biz-rec-role').value.trim(),text:$('biz-rec-text').value.trim(),date:$('biz-rec-date').value});
+  ['biz-rec-name','biz-rec-role','biz-rec-text','biz-rec-date'].forEach(id=>$(id).value='');saveProf();renderBizLists();
+}
+function updBizRec(i,f,v){normalizeProf();const x=PROF.recs[i];if(!x)return;x[f]=v;saveProf()}
+function delBizRec(i){normalizeProf();if(confirm('Remove this recommendation?')){PROF.recs.splice(i,1);saveProf();renderBizLists()}}
+function toggleBizCheck(id,on){normalizeProf();PROF.checklist[id]=!!on;saveProf();renderBizCheck()}
+function renderBizCheck(){
+  normalizeProf();
+  const done=BIZ_CHECK.filter(c=>PROF.checklist[c.id]).length;
+  $('biz-check').innerHTML=BIZ_CHECK.map(c=>`<label><input type="checkbox" ${PROF.checklist[c.id]?'checked':''} onchange="toggleBizCheck('${c.id}',this.checked)"><span><b>${esc(c.t)}</b> — ${esc(c.d)}</span></label>`).join('');
+  $('biz-check-progress').textContent='Checklist: '+done+' of '+BIZ_CHECK.length+' done';
+}
+function renderBizLists(){
+  normalizeProf();
+  $('biz-skills-list').innerHTML=PROF.skills.length?`<div class="tw"><table><thead><tr><th>Skill</th><th>Level</th><th></th></tr></thead><tbody>${PROF.skills.map((s,i)=>`<tr><td><input value="${esc(s.name)}" onchange="updBizSkill(${i},'name',this.value)"></td><td><select onchange="updBizSkill(${i},'level',this.value)">${['Can explain in an interview','Hands-on experience','Strong'].map(l=>`<option ${l===s.level?'selected':''}>${l}</option>`).join('')}</select></td><td><button class="x sm" onclick="delBizSkill(${i})">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'';
+  $('nobizskills').style.display=PROF.skills.length?'none':'block';
+  $('biz-proj-list').innerHTML=PROF.projects.length?`<div class="tw"><table><thead><tr><th>Project</th><th>What I did</th><th>Link</th><th></th></tr></thead><tbody>${PROF.projects.map((p,i)=>`<tr><td><input value="${esc(p.title)}" onchange="updBizProj(${i},'title',this.value)"></td><td><textarea onchange="updBizProj(${i},'desc',this.value)">${esc(p.desc)}</textarea></td><td><input value="${esc(p.link)}" onchange="updBizProj(${i},'link',this.value)"></td><td><button class="x sm" onclick="delBizProj(${i})">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'';
+  $('nobizproj').style.display=PROF.projects.length?'none':'block';
+  $('biz-cert-list').innerHTML=PROF.certs.length?`<div class="tw"><table><thead><tr><th>Certification</th><th>Status</th><th>Date</th><th>Link</th><th></th></tr></thead><tbody>${PROF.certs.map((c,i)=>`<tr><td><input value="${esc(c.name)}" onchange="updBizCert(${i},'name',this.value)"></td><td><select onchange="updBizCert(${i},'status',this.value)">${['Earned','In progress'].map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select>${c.status==='Earned'?'<br><span class="badge badge-good">Earned</span>':'<br><span class="badge">In progress</span>'}</td><td><input type="date" value="${esc(c.date||'')}" onchange="updBizCert(${i},'date',this.value)"></td><td><input value="${esc(c.link)}" onchange="updBizCert(${i},'link',this.value)"></td><td><button class="x sm" onclick="delBizCert(${i})">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'';
+  $('nobizcert').style.display=PROF.certs.length?'none':'block';
+  $('biz-rec-list').innerHTML=PROF.recs.length?PROF.recs.map((r,i)=>`<div class="item"><b>${esc(r.name)}</b>${r.role?' — '+esc(r.role):''}${r.date?' <span style="color:var(--muted)">('+esc(r.date)+')</span>':''}<br><span style="font-size:13px">${esc(r.text)}</span><p class="btn-row" style="margin-top:8px"><button class="x sm" onclick="delBizRec(${i})">Remove</button></p></div>`).join(''):'';
+  $('nobizrec').style.display=PROF.recs.length?'none':'block';
+}
+function bizProfileText(){
+  normalizeProf();
+  const p=S.p;
+  const ct=[p.location,p.phone,p.email].filter(Boolean).join(' | ');
+  const lines=[p.name||'',bizHeadline()];
+  if(ct)lines.push(ct);
+  if(p.linkedin)lines.push('LinkedIn: '+p.linkedin);
+  if(p.github)lines.push('GitHub: '+p.github);
+  const about=bizAboutText();
+  if(about)lines.push('','ABOUT','',about);
+  if(PROF.skills.length)lines.push('','SKILLS','',PROF.skills.map(s=>'- '+s.name+' ('+s.level+')').join('\n'));
+  if(PROF.projects.length)lines.push('','PROJECTS','',PROF.projects.map(x=>'- '+x.title+(x.desc?': '+x.desc:'')+(x.link?' ['+x.link+']':'')).join('\n'));
+  if(PROF.certs.length)lines.push('','CERTIFICATIONS','',PROF.certs.map(c=>'- '+c.name+' — '+c.status+(c.date?' ('+c.date+')':'')+(c.link?' ['+c.link+']':'')).join('\n'));
+  if(PROF.recs.length)lines.push('','RECOMMENDATIONS','',PROF.recs.map(r=>'- '+r.name+(r.role?' ('+r.role+')':'')+': "'+r.text+'"').join('\n'));
+  return lines.join('\n');
+}
+function copyBizText(){
+  const t=bizProfileText();
+  const done=()=>alert('Profile copied as plain text.');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done))}else fallbackCopy(t,done);
+}
+function renderBizSheet(){
+  normalizeProf();
+  const p=S.p;
+  const links=[p.linkedin&&safeUrl(p.linkedin)?`<a href="${esc(p.linkedin)}">LinkedIn</a>`:'',p.github&&safeUrl(p.github)?`<a href="${esc(p.github)}">GitHub</a>`:''];
+  const ct=[p.location,p.phone,p.email].filter(Boolean).map(esc).concat(links).join(' &nbsp;|&nbsp; ');
+  let h=`<h1>${esc(p.name||'')}</h1><div class="ph-head">${esc(bizHeadline())}</div><div class="ph-contact">${ct}</div>`;
+  const about=bizAboutText();
+  if(about)h+='<h3>About</h3>'+about.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('');
+  if(PROF.skills.length)h+='<h3>Skills</h3><ul>'+PROF.skills.map(s=>`<li>${esc(s.name)} — ${esc(s.level)}</li>`).join('')+'</ul>';
+  if(PROF.projects.length)h+='<h3>Projects</h3><ul>'+PROF.projects.map(x=>`<li><b>${esc(x.title)}</b>${x.desc?' — '+esc(x.desc):''}${x.link&&safeUrl(x.link)?' (<a href="'+esc(x.link)+'">link</a>)':''}</li>`).join('')+'</ul>';
+  if(PROF.certs.length)h+='<h3>Certifications</h3><ul>'+PROF.certs.map(c=>`<li><b>${esc(c.name)}</b> — ${c.status==='Earned'?'<span class="badge badge-good">Earned</span>':'<span class="badge">In progress</span>'}${c.date?' ('+esc(c.date)+')':''}${c.link&&safeUrl(c.link)?' (<a href="'+esc(c.link)+'">credential</a>)':''}</li>`).join('')+'</ul>';
+  if(PROF.recs.length)h+='<h3>Recommendations</h3>'+PROF.recs.map(r=>`<p>“${esc(r.text)}”<br><b>${esc(r.name)}</b>${r.role?' — '+esc(r.role):''}</p>`).join('');
+  if(!about&&!PROF.skills.length&&!PROF.projects.length&&!PROF.certs.length&&!PROF.recs.length)h+='<p style="color:var(--muted)">Fill in the sections above — your profile preview will appear here.</p>';
+  $('profile-sheet').innerHTML=h;
+}
+function renderBizStats(){
+  normalizeProf();
+  const earned=PROF.certs.filter(c=>c.status==='Earned').length;
+  const prog=PROF.certs.filter(c=>c.status==='In progress').length;
+  const done=BIZ_CHECK.filter(c=>PROF.checklist[c.id]).length;
+  const h=bizHeadline();
+  const card=(n,l)=>`<div class="d"><b style="font-size:20px">${n}</b><span>${l}</span></div>`;
+  $('biz-stats').innerHTML=card(h?'Ready':'Not set','Headline')
+   +card(PROF.skills.length,'Skills')
+   +card(PROF.projects.length,'Projects')
+   +card(earned+' earned','Certifications ('+prog+' in progress)')
+   +card(done+' / '+BIZ_CHECK.length,'LinkedIn checklist');
+}
+function renderProf(){
+  normalizeProf();
+  $('biz-role').value=PROF.headlineRole||'';
+  $('biz-skills').value=PROF.headlineSkills||'';
+  $('biz-proof').value=PROF.headlineProof||'';
+  $('biz-about-1').value=PROF.about.p1||'';
+  $('biz-about-2').value=PROF.about.p2||'';
+  $('biz-about-3').value=PROF.about.p3||'';
+  renderBizHeadline();renderBizAbout();renderBizLists();renderBizCheck();renderBizSheet();renderBizStats();
+}
+function printBizProfile(){
+  renderProf();
+  document.body.classList.add('print-profile');
+  const done=()=>document.body.classList.remove('print-profile');
+  window.addEventListener('afterprint',done,{once:true});
+  try{window.print()}catch(e){}
+  setTimeout(done,1000);
+}
 
 /* ---------- Theme (light / dark) ---------- */
 if (typeof document !== 'undefined') {
