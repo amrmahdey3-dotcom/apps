@@ -1,7 +1,7 @@
 /* NetTools service worker — cache-first app shell for offline use.
    Must be served over HTTP(S) next to nettools.html (e.g. GitHub Pages).
    A service worker cannot run from file:// or from an in-app preview. */
-var CACHE = 'nettools-v3'; /* Bump this version on EVERY publish, or browsers keep serving the old cached HTML (cache-first). The SW only re-installs when this file's bytes change. */
+var CACHE = 'nettools-v4'; /* Bump this version on EVERY publish, or browsers keep serving the old cached HTML (cache-first). The SW only re-installs when this file's bytes change. */
 var FILES = ['./', './nettools.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

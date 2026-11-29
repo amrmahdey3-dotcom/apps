@@ -215,6 +215,14 @@
     body.print-roster section#tab-roster{display:block!important}
     body.print-roster section#tab-roster .card{display:none!important}
     body.print-roster section#tab-roster #rosterCard{display:block!important}
+    body.print-meals-day section.tab{display:none!important}
+    body.print-meals-day section#tab-meals{display:block!important}
+    body.print-meals-day section#tab-meals .card{display:none!important}
+    body.print-meals-day section#tab-meals #meDayCard{display:block!important}
+    body.print-meals-month section.tab{display:none!important}
+    body.print-meals-month section#tab-meals{display:block!important}
+    body.print-meals-month section#tab-meals .card{display:none!important}
+    body.print-meals-month section#tab-meals #meMonthCard{display:block!important}
     body.print-contract section.tab{display:none!important}
     body.print-contract section#tab-contracts{display:block!important}
     body.print-contract section#tab-contracts .card{display:none!important}
@@ -257,6 +265,7 @@
   #nav button[data-t="eos"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2216%22%20height%3D%2220%22%20x%3D%224%22%20y%3D%222%22%20rx%3D%222%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%226%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%2216%22%20x2%3D%2216%22%20y1%3D%2214%22%20y2%3D%2218%22%2F%3E%3Cpath%20d%3D%22M16%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2010h.01%22%2F%3E%3Cpath%20d%3D%22M8%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3Cpath%20d%3D%22M8%2018h.01%22%2F%3E%3C%2Fsvg%3E")}
   #nav button[data-t="laborfile"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%2F%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%2F%3E%3Cpath%20d%3D%22m9%2014%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
   #nav button[data-t="ramadan"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a6%206%200%200%200%209%209%209%209%200%201%201-9-9Z%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="meals"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2017h16%22%2F%3E%3Cpath%20d%3D%22M12%207a8%208%200%200%201%208%208H4a8%208%200%200%201%208-8Z%22%2F%3E%3Cpath%20d%3D%22M12%207V5%22%2F%3E%3Cpath%20d%3D%22M10%205h4%22%2F%3E%3C%2Fsvg%3E")}
   #nav button[data-t="investigations"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M4.268%2021a2%202%200%200%200%201.727%201H18a2%202%200%200%200%202-2V7l-5-5H6a2%202%200%200%200-2%202v3%22%2F%3E%3Cpath%20d%3D%22m9%2018-1.5-1.5%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}
   #nav button[data-t="buslines"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%206v6%22%2F%3E%3Cpath%20d%3D%22M15%206v6%22%2F%3E%3Cpath%20d%3D%22M2%2012h19.6%22%2F%3E%3Cpath%20d%3D%22M18%2018h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2%200-.4-.1-.8-.2-1.2l-1.4-5C20.1%206.8%2019.1%206%2018%206H4a2%202%200%200%200-2%202v10h3%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2018h5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E")}
   #nav button[data-t="closing"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%2F%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%2F%3E%3Cpath%20d%3D%22m9%2014%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
@@ -291,7 +300,7 @@
   .btn[data-i18n="dash_clear"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18%22%2F%3E%3Cpath%20d%3D%22M19%206v14a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V6%22%2F%3E%3Cpath%20d%3D%22M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2%22%2F%3E%3Cline%20x1%3D%2210%22%20y1%3D%2211%22%20x2%3D%2210%22%20y2%3D%2217%22%2F%3E%3Cline%20x1%3D%2214%22%20y1%3D%2211%22%20x2%3D%2214%22%20y2%3D%2217%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="dash_backup"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%2220%22%20height%3D%225%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M4%208v11a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8%22%2F%3E%3Cpath%20d%3D%22M10%2012h4%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="dash_import"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%2217%208%2012%203%207%208%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%223%22%20x2%3D%2212%22%20y2%3D%2215%22%2F%3E%3C%2Fsvg%3E")}
-  .btn[data-i18n="an_print"],.btn[data-i18n="btn_cancel"],.btn[data-i18n="btn_close"],.btn[data-i18n="ct_generate"],.btn[data-i18n="ct_print"],.btn[data-i18n="lock_unlock"],.btn[data-i18n="ro_clear"],.btn[data-i18n="ro_export"],.btn[data-i18n="ro_fill"],.btn[data-i18n="ro_print"],.btn[data-i18n="sec_enc_backup_first"],.btn[data-i18n="sec_enc_disable"],.btn[data-i18n="sec_enc_enable"],.btn[data-i18n="sec_enc_export"],.btn[data-i18n="sec_enc_import"],.btn[data-i18n="sec_lock_now"],.btn[data-i18n="sec_pin_remove"],.btn[data-i18n="sec_pin_set"],.btn[data-i18n="sec_wipe_btn"],.btn[data-i18n="tr_export"],.btn[data-i18n="tr_save"],.btn[data-i18n="ra_save"],.btn[data-i18n="ra_apply"],.btn[data-i18n="seas_add"],.btn[data-i18n="inv_save"],.btn[data-i18n="inv_export"],.btn[data-i18n="bus_add"],.btn[data-i18n="bus_export"],.btn[data-i18n="close_lock"],.btn[data-i18n="close_unlock"],.btn[data-i18n="close_print"]::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .btn[data-i18n="an_print"],.btn[data-i18n="btn_cancel"],.btn[data-i18n="btn_close"],.btn[data-i18n="ct_generate"],.btn[data-i18n="ct_print"],.btn[data-i18n="lock_unlock"],.btn[data-i18n="ro_clear"],.btn[data-i18n="ro_export"],.btn[data-i18n="ro_fill"],.btn[data-i18n="ro_print"],.btn[data-i18n="sec_enc_backup_first"],.btn[data-i18n="sec_enc_disable"],.btn[data-i18n="sec_enc_enable"],.btn[data-i18n="sec_enc_export"],.btn[data-i18n="sec_enc_import"],.btn[data-i18n="sec_lock_now"],.btn[data-i18n="sec_pin_remove"],.btn[data-i18n="sec_pin_set"],.btn[data-i18n="sec_wipe_btn"],.btn[data-i18n="tr_export"],.btn[data-i18n="tr_save"],.btn[data-i18n="ra_save"],.btn[data-i18n="ra_apply"],.btn[data-i18n="me_save"],.btn[data-i18n="me_add"],.btn[data-i18n="me_export"],.btn[data-i18n="me_print_day"],.btn[data-i18n="me_print_month"],.btn[data-i18n="seas_add"],.btn[data-i18n="inv_save"],.btn[data-i18n="inv_export"],.btn[data-i18n="bus_add"],.btn[data-i18n="bus_export"],.btn[data-i18n="close_lock"],.btn[data-i18n="close_unlock"],.btn[data-i18n="close_print"]::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
   .btn[data-i18n="an_print"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_cancel"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_close"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E")}
@@ -315,6 +324,11 @@
   .btn[data-i18n="tr_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="ra_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="ra_apply"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22M10%2016h4%22%2F%3E%3Cpath%20d%3D%22M12%2014v4%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="me_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="me_add"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%2F%3E%3Cpath%20d%3D%22M12%205v14%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="me_export"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="me_print_day"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="me_print_month"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="seas_add"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%2F%3E%3Cpath%20d%3D%22M12%205v14%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="inv_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="inv_export"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
@@ -409,6 +423,7 @@
   <button data-t="contracts" data-i18n="nav_contracts" onclick="showTab('contracts')">عقود العمل</button>
   <button data-t="training" data-i18n="nav_training" onclick="showTab('training')">التدريب والشهادات</button>
   <button data-t="ramadan" data-i18n="nav_ramadan" onclick="showTab('ramadan')">مخطط رمضان والمواسم</button>
+  <button data-t="meals" data-i18n="nav_meals" onclick="showTab('meals')">وجبات رمضان</button>
   <button data-t="investigations" data-i18n="nav_investigations" onclick="showTab('investigations')">التحقيقات</button>
   <button data-t="buslines" data-i18n="nav_buslines" onclick="showTab('buslines')">خطوط الباصات</button>
   <button data-t="closing" data-i18n="nav_closing" onclick="showTab('closing')">إقفال الشهر</button>
@@ -462,6 +477,7 @@
         <div class="sec-card"><h3 data-i18n="nav_holidays">الإجازات الرسمية</h3><p data-i18n="dash_sec_holidays"></p><div class="actions"><button class="btn secondary" onclick="showTab('holidays')" data-i18n="dash_open">فتح</button></div></div>
         <div class="sec-card"><h3 data-i18n="nav_roster">جدول الورديات</h3><p data-i18n="dash_sec_roster"></p><div class="actions"><button class="btn secondary" onclick="showTab('roster')" data-i18n="dash_open">فتح</button></div></div>
         <div class="sec-card"><h3 data-i18n="nav_ramadan">مخطط رمضان والمواسم</h3><p data-i18n="dash_sec_ramadan"></p><div class="actions"><button class="btn secondary" onclick="showTab('ramadan')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_meals">وجبات رمضان</h3><p data-i18n="dash_sec_meals"></p><div class="actions"><button class="btn secondary" onclick="showTab('meals')" data-i18n="dash_open">فتح</button></div></div>
         <div class="sec-card"><h3 data-i18n="nav_buslines">خطوط الباصات</h3><p data-i18n="dash_sec_buslines"></p><div class="actions"><button class="btn secondary" onclick="showTab('buslines')" data-i18n="dash_open">فتح</button></div></div>
       </div>
       <h3 data-i18n="dash_grp_pay"></h3>
@@ -544,7 +560,6 @@
           <option value="night" data-i18n="shift_night">ليلية (23:30 – 07:30)</option>
           <option value="day12" data-i18n="shift_day12">12 ساعة نهارية (07:30 – 19:30)</option>
           <option value="night12" data-i18n="shift_night12">12 ساعة ليلية (19:30 – 07:30)</option>
-          <option value="shift16" data-i18n="shift_16h">16 ساعة (15:30 – 07:30)</option>
           <option value="rotating" data-i18n="shift_rotating">متناوبة (دوّارة)</option>
         </select></div>
         <div><label data-i18n="lbl_extra_ded">خصم إضافي (اختياري)</label>
@@ -616,7 +631,7 @@
       <div class="row">
         <div><label data-i18n="lbl_emp">الموظف</label><select id="lvEmp"></select></div>
         <div><label data-i18n="lbl_lv_type">نوع الإجازة</label>
-          <select id="lvType"><option value="سنوية" data-i18n="lv_annual">سنوية</option><option value="مرضية" data-i18n="lv_sick">مرضية</option><option value="أخرى" data-i18n="lv_other">أخرى</option></select>
+          <select id="lvType"><option value="سنوية" data-i18n="lv_annual">سنوية</option><option value="عارضة" data-i18n="lv_casual">عارضة</option><option value="مرضية" data-i18n="lv_sick">مرضية</option><option value="أبوة" data-i18n="lv_pat">أبوة</option><option value="دراسة" data-i18n="lv_study">دراسة</option><option value="أمومة" data-i18n="lv_mat">أمومة</option><option value="حج" data-i18n="lv_hajj">حج</option><option value="أخرى" data-i18n="lv_other">أخرى</option></select>
         </div>
       </div>
       <div class="row">
@@ -625,11 +640,13 @@
       </div>
       <p id="lvHolNote" class="note" style="display:none"></p>
       <div class="actions"><button class="btn" onclick="addLeave()" data-i18n="btn_lv_submit">تقديم الطلب</button></div>
-      <p class="muted" data-i18n="lv_note">عند اعتماد الطلب يُخصم عدد الأيام تلقائياً من رصيد إجازات الموظف. الرفض لا يخصم شيئاً.</p>
+      <p class="muted" data-i18n="lv_note">عند اعتماد طلب إجازة سنوية أو عارضة يُخصم عدد الأيام تلقائياً من رصيد الإجازات السنوية للموظف (العارضة تُخصم من السنوية). الرفض لا يخصم شيئاً، وأنواع الإجازات الأخرى لا تُخصم من الرصيد السنوي.</p>
     </div>
     <div class="card">
       <h2 data-i18n="lv_bal_title">أرصدة الإجازات السنوية</h2>
       <p class="muted" data-i18n="lv_bal_note">المستحق السنوي القياسي 21 يوماً حسب قانون العمل المصري. «المستخدم» = أيام الإجازات السنوية المعتمدة هذا العام، و«المتبقي» هو الرصيد الحالي الذي يُخصم منه عند اعتماد أي طلب.</p>
+      <p class="muted" data-i18n="lv_sick_note">الإجازة المرضية: 75% من الأجر التأميني لأول 90 يوماً و85% للتسعين يوماً التالية، بحد أقصى 180 يوماً في السنة (وفق نظام التأمينات الاجتماعية) — ولا تُخصم من الرصيد السنوي.</p>
+      <p class="muted" data-i18n="lv_sick_ind_note">مقياس المادة 131 فقرة ثانية — خاص بالمنشآت الصناعية الخاضعة لقانون 15 لسنة 2017 فقط: كل 3 سنوات خدمة، 3 أشهر بأجر كامل + 6 أشهر بـ 85% + 3 أشهر بـ 75%، إذا قررت الجهة الطبية احتمال الشفاء، مع خصم ما يدفعه التأمين الاجتماعي.</p>
       <div class="wrap"><table>
         <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_annual">المستحق السنوي</th><th data-i18n="th_used">المستخدم هذا العام</th><th data-i18n="th_leave_rem">المتبقي</th><th data-i18n="th_status">الحالة</th></tr></thead>
         <tbody id="lvBalRows"></tbody>
@@ -648,7 +665,7 @@
   <section class="tab" id="tab-holidays">
     <div class="card">
       <h2 data-i18n="hol_title">الإجازات الرسمية المصرية</h2>
-      <p class="muted" data-i18n="hol_note">القائمة القياسية للعطلات الرسمية — راجع التواريخ مع إعلان مجلس الوزراء قبل الاعتماد، ويمكنك إضافة أو حذف أي عطلة.</p>
+      <p class="muted" data-i18n="hol_note">العطلات الرسمية وفق القرار الوزاري 294 لسنة 2025 (12 مناسبة؛ القرار يمنح عيد الفطر يومين وعيد الأضحى 3 أيام بما فيها يوم عرفة، وإعلان مجلس الوزراء السنوي يمدّهما عادةً — أكّد كل سنة). التواريخ تقديرات — راجعها مع إعلان مجلس الوزراء قبل الاعتماد، ويمكنك إضافة أو حذف أي عطلة.</p>
       <div class="row">
         <div><label data-i18n="lbl_year">السنة</label><select id="holYear" onchange="renderHolidays()"></select></div>
         <div><label data-i18n="hol_count_lbl">عدد العطلات هذه السنة</label><p class="stat-line"><strong id="holCount">0</strong> <span data-i18n="hol_days_unit">يوم</span></p></div>
@@ -702,7 +719,8 @@
         <div><label data-i18n="lbl_month">اختر الشهر</label><input type="month" id="payMonth" onchange="renderPayroll()"></div>
       </div>
       <div class="actions"><button class="btn" onclick="runBulkPayroll()" data-i18n="btn_bulk_run">تشغيل الرواتب الجماعية</button><button class="btn secondary" onclick="exportPayrollCSV()" data-i18n="btn_exp_pay">تصدير كشف الرواتب CSV</button></div>
-      <p class="muted" data-i18n="pay_note">أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية = أجر الساعة × 1.5. التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر.</p>
+      <p class="muted" data-i18n="pay_note">أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية حسب نوعها: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (م121). التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني حتى 31 ديسمبر 2026، ومن 1 يناير 2027: 11.5% و19.25% (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12 — وهذه هي الطريقة الشهرية البسيطة (الضريبة السنوية ÷ 12)، بينما نظام المنظومة الموحدة لمصلحة الضرائب يحسب الضريبة تراكمياً، — فقد تختلف الأرقام إذا تغيّر الأجر خلال السنة. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر.</p>
+      <p class="muted" data-i18n="pay_minwage_note">الحد الأدنى للأجور في القطاع الخاص 8,500 جنيه شهريًا من 1 يناير 2027 (كان 7,000 جنيه حتى 31 ديسمبر 2026)؛ وأجر الساعة 34 جنيهًا صافيًا؛ والعلاوة الدورية السنوية 3% على الأقل من الأجر التأميني بحد أدنى 350 جنيهًا؛ وقرار المجلس القومي للأجور صدر في اجتماع 15 نوفمبر 2026، ورقم القرار الرسمي المنشور لم يصدر بعد ويُستكمل فور صدوره عبر المتابعة الأسبوعية.</p>
     </div>
     <div class="card">
       <h2 id="payTitle" data-i18n="pay_list">كشف الرواتب</h2>
@@ -744,7 +762,8 @@
   <section class="tab" id="tab-insurance">
     <div class="card">
       <h2 data-i18n="ins_title">ملف التأمينات الاجتماعية</h2>
-      <p class="muted" data-i18n="ins_note">حصص التأمينات تُحسب من الأجر التأميني (بحد أدنى وأقصى من الإعدادات) بنفس نسب كشف الرواتب: حصة الموظف 11% وحصة صاحب العمل 18.75% حسب قانون التأمينات الاجتماعية 148 لسنة 2019.</p>
+      <p class="muted" data-i18n="ins_note">حصص التأمينات تُحسب من الأجر التأميني (بحد أدنى وأقصى من الإعدادات) بنفس نسب كشف الرواتب: حصة الموظف 11% وحصة صاحب العمل 18.75% حتى 31 ديسمبر 2026، ومن 1 يناير 2027: 11.5% و19.25%، والحدان 3,200–19,300 جنيه — حسب قانون التأمينات الاجتماعية 148 لسنة 2019.</p>
+      <p class="muted" data-i18n="ins_proc_note">إجراءات ومواعيد التأمينات (قانون 148 لسنة 2019): استمارة س1 خلال أسبوعين من الالتحاق؛ س2 عند تغيير الأجر (التعديل السنوي في يناير)؛ س6 خلال أسبوع من انتهاء الخدمة (يتداول أيضاً رقم أسبوعين — الأسبوع هو الموعد الآمن)؛ الاشتراكات مستحقة في أول الشهر التالي، ولا مبلغ إضافي إذا دُفعت خلال 15 يوماً؛ التأخير: متوسط عائد أذون الخزانة + 2% شهرياً؛ المعاش: سن 60 + 15 سنة اشتراك؛ الحد الأدنى للمعاش 1,755 جنيه (2026) و2,080 جنيه من يناير 2027، والحد الأقصى 13,360 جنيه؛ إصابة العمل: استمارة 22 فوراً، وإبلاغ الشرطة خلال 48 ساعة، والحادث الجسيم للجهة الإدارية خلال 24 ساعة؛ الأجر التأميني = أجر يناير ويثبت طوال السنة.</p>
       <div class="row">
         <div><label data-i18n="lbl_month">اختر الشهر</label><input type="month" id="insMonth" onchange="renderInsurance()"></div>
       </div>
@@ -755,7 +774,7 @@
       <h2 data-i18n="ins_rep_title">تقرير التأمينات الشهرية</h2>
       <div class="totals" id="insTotals"></div>
       <div class="wrap"><table>
-        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_ins_no">الرقم التأميني</th><th data-i18n="th_ins_wage">الأجر التأميني</th><th data-i18n="th_ins_emp">حصة الموظف (11%)</th><th data-i18n="th_ins_er">حصة صاحب العمل (18.75%)</th><th data-i18n="th_ins_total">الإجمالي</th></tr></thead>
+        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_ins_no">الرقم التأميني</th><th data-i18n="th_ins_wage">الأجر التأميني</th><th data-i18n="th_ins_emp">حصة الموظف</th><th data-i18n="th_ins_er">حصة صاحب العمل</th><th data-i18n="th_ins_total">الإجمالي</th></tr></thead>
         <tbody id="insRows"></tbody>
       </table></div>
     </div>
@@ -765,14 +784,14 @@
   <section class="tab" id="tab-eos">
     <div class="card">
       <h2 data-i18n="eos_title">حاسبة مكافأة نهاية الخدمة</h2>
-      <p class="muted" data-i18n="eos_law_note">وفق قانون العمل 14 لسنة 2025 (ساري من 1 سبتمبر 2025): لا توجد مكافأة نهاية خدمة عامة لكل عامل. تُستحق المكافأة في حالات محددة فقط: العمل بعد الستين بلا حقوق تأمينية (م172: نصف شهر عن كل سنة من أول 5 سنوات، وشهر عن كل سنة بعدها)، أو إنهاء صاحب العمل لعقد محدد المدة (م154: شهر عن كل سنة)، أو الإنهاء لأسباب اقتصادية (م241: شهر عن أول 5 سنوات وشهر ونصف بعدها). والفصل غير المشروع له تعويض مستقل لا يقل عن شهرين عن كل سنة (م165). هذه أداة حسابية استرشادية وليست استشارة قانونية.</p>
+      <p class="muted" data-i18n="eos_law_note">وفق قانون العمل 14 لسنة 2025 (ساري من 1 سبتمبر 2025): لا توجد مكافأة نهاية خدمة عامة لكل عامل. تُستحق المكافأة في حالات محددة فقط: العمل بعد الستين بلا حقوق تأمينية (م172: نصف شهر عن كل سنة من أول 5 سنوات، وشهر عن كل سنة بعدها)، أو إنهاء صاحب العمل لعقد محدد المدة لأكثر من 5 سنوات (م154: شهر عن كل سنة — ونطاقها للعقود محددة المدة الأقصر ما زال قيد التوضيح في التطبيق العملي)، أو الإنهاء لأسباب اقتصادية (م241: شهر عن أول 5 سنوات وشهر ونصف بعدها). والفصل غير المشروع له تعويض مستقل لا يقل عن شهرين عن كل سنة (م165). هذه أداة حسابية استرشادية وليست استشارة قانونية.</p>
       <div class="row">
         <div><label data-i18n="lbl_emp">الموظف (اختياري — يملأ الأجر تلقائياً)</label><select id="eosEmp" onchange="fillEosWage()"><option value="" data-i18n="eos_manual">إدخال يدوي</option></select></div>
         <div><label data-i18n="lbl_wage">الأجر الشهري (جنيه)</label><input id="eosWage" type="number" min="0" placeholder="10000"></div>
       </div>
       <div class="row">
         <div><label data-i18n="eos_years_lbl">سنوات الخدمة</label><input id="eosYears" type="number" min="0" step="0.5" placeholder="8"></div>
-        <div><label data-i18n="eos_reason_lbl">سبب انتهاء العمل</label><select id="eosReason"><option value="art172" data-i18n="eos_r172">العمل بعد سن الستين بلا حقوق تأمينية (م172)</option><option value="art154" data-i18n="eos_r154">إنهاء صاحب العمل لعقد محدد المدة (م154)</option><option value="art241" data-i18n="eos_r241">الإنهاء لأسباب اقتصادية — إغلاق/تقليص (م241)</option><option value="art165" data-i18n="eos_r165">الفصل غير المشروع (م165)</option><option value="none" data-i18n="eos_r_none">الاستقالة أو انتهاء العقد بانقضاء مدته (لا مكافأة قانونية)</option></select></div>
+        <div><label data-i18n="eos_reason_lbl">سبب انتهاء العمل</label><select id="eosReason"><option value="art172" data-i18n="eos_r172">العمل بعد سن الستين بلا حقوق تأمينية (م172)</option><option value="art154" data-i18n="eos_r154">إنهاء صاحب العمل لعقد محدد المدة (أكثر من 5 سنوات) (م154)</option><option value="art241" data-i18n="eos_r241">الإنهاء لأسباب اقتصادية — إغلاق/تقليص (م241)</option><option value="art165" data-i18n="eos_r165">الفصل غير المشروع (م165)</option><option value="none" data-i18n="eos_r_none">الاستقالة أو انتهاء العقد بانقضاء مدته (لا مكافأة قانونية)</option></select></div>
       </div>
       <div class="actions"><button class="btn" onclick="calcEOS()" data-i18n="btn_eos_calc">احسب مكافأة نهاية الخدمة</button></div>
     </div>
@@ -780,6 +799,10 @@
       <h2 data-i18n="eos_result">نتيجة الحساب</h2>
       <div id="eosResult"></div>
       <div class="actions center noprint"><button class="btn secondary" onclick="printEOS()" data-i18n="btn_eos_print">طباعة النتيجة</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="eos_info_title">ملاحظات إنهاء الخدمة</h2>
+      <p class="muted" data-i18n="eos_info_note">الإخطار بإنهاء العقد غير محدد المدة: 3 أشهر من أي من الطرفين مهما كانت مدة الخدمة (م156) — ولا يجوز الإخطار أثناء الإجازة، ويستحق العامل يوماً مدفوع الأجر أسبوعياً للبحث عن عمل. الاستقالة (م167): كتابية وموقعة ومعتمدة من مكتب العمل، ولصاحب العمل 10 أيام للبت فيها وإلا اعتُبرت مقبولة، ويجوز للعامل سحبها خلال 10 أيام من إخطاره بالقبول. الوفاة أثناء الخدمة (م169): تصرف الأسرة أجر شهرين مصروفات جنازة بحد أدنى 1,000 جنيه. التسوية النهائية (م108): الأجر حتى آخر يوم + القيمة النقدية لرصيد الإجازات غير المستعمل + بدل الإخطار إن استحق، كلها خلال 7 أيام من مطالبة العامل؛ وشهادة الخدمة خلال 15 يوماً من طلبها (م175). هذه أداة حسابية استرشادية وليست استشارة قانونية.</p>
     </div>
   </section>
 
@@ -793,10 +816,14 @@
       </div>
       <div class="row">
         <div><label data-i18n="lbl_hours">عدد الساعات</label><input id="otHours" type="number" min="0" step="0.5" placeholder="2"></div>
+        <div><label data-i18n="ot_type_lbl">نوع الساعات الإضافية</label><select id="otType"><option value="day" data-i18n="ot_type_day">نهارية (+35%)</option><option value="night" data-i18n="ot_type_night">ليلية (+70%)</option><option value="rest" data-i18n="ot_type_rest">يوم الراحة الأسبوعية (×2)</option></select></div>
+      </div>
+      <div class="row">
         <div><label data-i18n="lbl_note">ملاحظة (اختياري)</label><input id="otNote" data-i18n-ph="ph_ot_note" placeholder="مثال: جرد نهاية الشهر"></div>
+        <div></div>
       </div>
       <div class="actions"><button class="btn" onclick="addOvertime()" data-i18n="btn_ot_save">حفظ الساعات الإضافية</button></div>
-      <p class="muted" data-i18n="ot_note">الساعات المسجلة هنا تُضاف إلى الساعات المسجلة في تبويب الحضور، وكلاهما يُحتسب في الرواتب بأجر 1.5 × أجر الساعة.</p>
+      <p class="muted" data-i18n="ot_note">الساعات المسجلة هنا تُضاف إلى الساعات المسجلة في تبويب الحضور (وتُحتسب ساعات الحضور إضافية نهارية)، وتُحتسب في الرواتب حسب النوع: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (م121، قانون العمل 14 لسنة 2025). ولا تكون الساعات الإضافية إلا لضرورات عمل غير عادية، وعلى صاحب العمل إخطار الجهة الإدارية خلال 7 أيام.</p>
     </div>
     <div class="card">
       <h2 data-i18n="ot_log">سجل الساعات الإضافية</h2>
@@ -805,13 +832,13 @@
       </div>
       <div class="totals"><div class="tchip"><b id="otTotal">0</b><span><span data-i18n="ot_total">إجمالي ساعات الشهر:</span> <span data-i18n="unit_hour">ساعة</span></span></div></div>
       <div class="wrap"><table>
-        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_date">التاريخ</th><th data-i18n="th_hours">الساعات</th><th data-i18n="th_note">ملاحظة</th><th></th></tr></thead>
+        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_date">التاريخ</th><th data-i18n="th_hours">الساعات</th><th data-i18n="th_ot_type">النوع</th><th data-i18n="th_note">ملاحظة</th><th></th></tr></thead>
         <tbody id="otRows"></tbody>
       </table></div>
     </div>
     <div class="card" id="otReportCard">
       <h2 data-i18n="ot_rep_title">تقرير الساعات الإضافية الشهري</h2>
-      <p class="muted" data-i18n="ot_rep_note">يشمل ساعات سجل الساعات الإضافية وساعات الحضور معاً لنفس الشهر، بأجر 1.5 × أجر الساعة — نفس الأجر المحتسب في الرواتب.</p>
+      <p class="muted" data-i18n="ot_rep_note">يشمل ساعات سجل الساعات الإضافية وساعات الحضور معاً لنفس الشهر، بأجر حسب النوع — نهارية ×1.35، ليلية ×1.7، يوم الراحة الأسبوعية ×2 — نفس الأجر المحتسب في الرواتب.</p>
       <div class="wrap"><table>
         <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_hours">الساعات</th><th data-i18n="th_rate">أجر الساعة</th><th data-i18n="th_ot_pay">أجر إضافي</th></tr></thead>
         <tbody id="otRepRows"></tbody>
@@ -910,7 +937,7 @@
         <div><label data-i18n="lbl_reason">السبب</label><input id="penReason" data-i18n-ph="ph_pen_reason" placeholder="مثال: تأخير متكرر"></div>
       </div>
       <div class="actions"><button class="btn" onclick="addPenalty()" data-i18n="btn_pen_save">حفظ</button></div>
-      <p class="muted" data-i18n="pen_note">الجزاءات تُخصم والمكافآت تُضاف في راتب نفس الشهر في تبويب الرواتب.</p>
+      <p class="muted" data-i18n="pen_note">الجزاءات تُخصم والمكافآت تُضاف في راتب نفس الشهر في تبويب الرواتب. الخصم التأديبي بحد أقصى 5 أيام من الأجر الأساسي عن المخالفة الواحدة وبحد أقصى 5 أيام في الشهر (القرار الوزاري 162 لسنة 2026)؛ والفصل كجزاء تأديبي من اختصاص المحكمة العمالية وحدها وليس صاحب العمل (م148، قانون العمل 14 لسنة 2025). غرامات قانون العمل 14 لسنة 2025: المادة 288: 500–5,000 جنيه لكل عامل لمخالفات الساعات والإجازات؛ المادة 286: 1,000–20,000 جنيه لمخالفة جدول ساعات العمل (المادة 122)؛ المادة 294: 1,000–20,000 جنيه لمخالفات التأديب.</p>
     </div>
     <div class="card">
       <h2 data-i18n="pen_list">الجزاءات والمكافآت</h2>
@@ -1018,6 +1045,7 @@
           <label class="checkline"><input type="checkbox" id="rcDocS6"> <span data-i18n="rc_doc_s6">صورة س6</span> <span class="muted" id="rcS6NA" style="display:none;font-size:12px" data-i18n="rc_not_required">غير مطلوب</span></label>
           <label class="checkline"><input type="checkbox" id="rcDocFolder"> <span data-i18n="rc_doc_folder">دوسيه بلاستيك</span></label>
         </div>
+        <p class="muted" data-i18n="rc_k3b_note">كعب العمل: لا يجوز لصاحب العمل تشغيل عامل بدونه إلا إذا سجّل العامل نفسه خلال 30 يوماً من بدء العمل، ويعيده صاحب العمل إلى جهة الإصدار خلال 45 يوماً (م33/م35، قانون العمل 14 لسنة 2025)؛ واستمارة س6 (لمن كان مؤمناً عليه لدى صاحب عمل سابق) تُقدَّم خلال أسبوع من انتهاء الخدمة.</p>
       </div>
       <div class="actions">
         <button class="btn" onclick="saveCandidate()" data-i18n="btn_rc_save">حفظ المرشح</button>
@@ -1053,6 +1081,22 @@
       <div class="row">
         <div><label data-i18n="lbl_ins_min">الحد الأدنى للأجر التأميني (جنيه/شهر)</label><input id="sInsMin" type="number" min="0"></div>
         <div><label data-i18n="lbl_ins_max">الحد الأقصى للأجر التأميني (جنيه/شهر)</label><input id="sInsMax" type="number" min="0"></div>
+      </div>
+      <h3 data-i18n="set_ins27">التأمينات الاجتماعية — من 1 يناير 2027</h3>
+      <div class="row3">
+        <div><label data-i18n="lbl_ins_emp27">حصة الموظف % (من 1 يناير 2027)</label><input id="sInsEmp27" type="number" min="0" step="0.25"></div>
+        <div><label data-i18n="lbl_ins_er27">حصة صاحب العمل % (من 1 يناير 2027)</label><input id="sInsEr27" type="number" min="0" step="0.25"></div>
+        <div></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="lbl_ins_min27">الحد الأدنى للأجر التأميني (جنيه/شهر) (من 1 يناير 2027)</label><input id="sInsMin27" type="number" min="0"></div>
+        <div><label data-i18n="lbl_ins_max27">الحد الأقصى للأجر التأميني (جنيه/شهر) (من 1 يناير 2027)</label><input id="sInsMax27" type="number" min="0"></div>
+      </div>
+      <h3 data-i18n="set_ot">الساعات الإضافية (قانون العمل 14 لسنة 2025، م121)</h3>
+      <div class="row3">
+        <div><label data-i18n="lbl_ot_day">نهارية (× أجر الساعة، +35%)</label><input id="sOtDay" type="number" min="0" step="0.05"></div>
+        <div><label data-i18n="lbl_ot_night">ليلية (× أجر الساعة، +70%)</label><input id="sOtNight" type="number" min="0" step="0.05"></div>
+        <div><label data-i18n="lbl_ot_rest">يوم الراحة الأسبوعية (× أجر الساعة)</label><input id="sOtRest" type="number" min="0" step="0.05"></div>
       </div>
       <h3 data-i18n="set_eos">مكافأة نهاية الخدمة (قانون العمل 14 لسنة 2025)</h3>
       <div class="row">
@@ -1141,6 +1185,8 @@
     <div class="card noprint">
       <h2 data-i18n="ro_title">جدول الورديات الشهري</h2>
       <p class="muted" data-i18n="ro_note">اختر وردية كل موظف في كل يوم من الشهر. أيام الجمعة والسبت مظللة (عطلة أسبوعية). التعارضات تظهر أسفل النموذج.</p>
+      <p class="muted" data-i18n="ro_cap_note">أقصى مدة للتواجد اليومي في المنشأة 12 ساعة (م121، قانون العمل 14 لسنة 2025: «وفي جميع الأحوال»)؛ لا يوجد قرار وزاري يجيز وردية 16 ساعة، واتفاق العاملين بينهم على المبادلة لا يرفع السقف (م6: بطلان أي اتفاق ينتقص من حقوق العامل)؛ ومبادلة 4 ساعات خيار متاح فقط وليست قاعدة أساسية ولا حقًا قانونيًا ولا أجرًا إضافيًا — أكّد مع الشؤون القانونية قبل الاعتماد عليها.</p>
+      <p class="muted" data-i18n="ro_art122_note">جدول الورديات يجب أن يكون معلنًا ومُخطَرًا به للجهة الإدارية عند أي تعديل (المادة 122، قانون العمل 14 لسنة 2025) — والمبادلات غير المثبتة في الجدول مخالفة مستقلة.</p>
       <div class="row">
         <div><label data-i18n="lbl_month">اختر الشهر</label><input type="month" id="roMonth" onchange="renderRoster()"></div>
       </div>
@@ -1158,7 +1204,7 @@
       <h2 data-i18n="swap_title">رصيد التبديل بين الورديات</h2>
       <p class="muted" data-i18n="swap_note">ساعات التبديل توازن بعضها بعضاً ولا تُحتسب ساعات إضافية — يوم الانصراف المبكر (−4 ساعات) يقابله يوم التغطية (+4 ساعات).</p>
       <div class="wrap"><table>
-        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="swap_th_early">أيام الانصراف المبكر</th><th data-i18n="swap_th_cover">أيام التغطية (16 ساعة)</th><th data-i18n="swap_th_net">الصافي (ساعات)</th></tr></thead>
+        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="swap_th_early">أيام الانصراف المبكر</th><th data-i18n="swap_th_cover">أيام التغطية</th><th data-i18n="swap_th_net">الصافي (ساعات)</th></tr></thead>
         <tbody id="swapRows"></tbody>
       </table></div>
     </div>
@@ -1188,6 +1234,7 @@
     <div class="card noprint">
       <h2 data-i18n="ct_title">مولّد عقود العمل</h2>
       <p class="sec-warn" data-i18n="ct_legal_note">تنبيه: هذا عقد نموذجي وفقًا لقانون العمل المصري رقم 14 لسنة 2025 (ساري منذ 1 سبتمبر 2025) — يجب مراجعته من الشؤون القانونية قبل التوقيع والاستخدام. التطبيق لا يقدم استشارة قانونية.</p>
+      <p class="muted" data-i18n="ct_req_note">متطلبات العقد (م89 + القرار الوزاري 214 لسنة 2025): يُحرَّر كتابةً باللغة العربية في 4 نسخ (صاحب العمل، العامل، مكتب التأمينات المختص، مديرية العمل)، ويجب أن يذكر تاريخ بدء العمل واسم صاحب العمل وعنوان مكان العمل واسم العامل ومؤهله ومهنته ورقمه التأميني ومحل إقامته ورقم بطاقته وطبيعة العمل والأجر وطريقة وموعد صرفه وجميع المزايا النقدية والعينية؛ ويُخطَر مديرية العمل خلال 15 يوماً من تجديد العقد محدد المدة أو عدم تجديده أو إنهائه، ويُحفظ ملف الخدمة 5 سنوات على الأقل بعد انتهاء العلاقة.</p>
       <div class="row">
         <div><label data-i18n="lbl_emp">الموظف</label><select id="ctEmp" onchange="fillContractEmp()"></select></div>
         <div><label data-i18n="ct_company">اسم الشركة</label><input id="ctCompany" data-i18n-ph="ph_ct_company" placeholder="اسم الشركة"></div>
@@ -1247,7 +1294,7 @@
   <section class="tab" id="tab-ramadan">
     <div class="card">
       <h2 data-i18n="ra_title">مخطط ساعات رمضان والمواسم</h2>
-      <p class="muted" data-i18n="ra_note">حدّد فترة رمضان وساعات العمل المخفّضة، ثم طبّقها على جدول الورديات — تظهر أيام رمضان في الجدول بوردية «رمضان» المميزة. تواريخ رمضان تقدير فلكي — أكّدها مع إعلان دار الإفتاء قبل الاعتماد.</p>
+      <p class="muted" data-i18n="ra_note">تخفيض ساعات العمل في رمضان سياسة شركة / عرف وليس حقاً قانونياً — القانون لا ينص على أي تخفيض لساعات رمضان، والحد القانوني 8 ساعات يومياً / 48 ساعة أسبوعياً (م117–121) يسري طوال السنة. حدّد فترة رمضان وساعات العمل المخفّضة كسياسة داخلية، ثم طبّقها على جدول الورديات — تظهر أيام رمضان في الجدول بوردية «رمضان» المميزة. تواريخ رمضان تقدير فلكي — أكّدها مع إعلان دار الإفتاء قبل الاعتماد.</p>
       <div class="row">
         <div><label data-i18n="lbl_from">من تاريخ</label><input type="date" id="raStart"></div>
         <div><label data-i18n="lbl_to">إلى تاريخ</label><input type="date" id="raEnd"></div>
@@ -1262,7 +1309,8 @@
       </div>
       <div class="actions"><button class="btn" onclick="saveRamadan()" data-i18n="ra_save">حفظ إعدادات رمضان</button>
         <button class="btn ghost" onclick="presetRamadan(2027)" data-i18n="ra_preset_2027">تعبئة رمضان 2027</button>
-        <button class="btn ghost" onclick="presetRamadan(2028)" data-i18n="ra_preset_2028">تعبئة رمضان 2028</button></div>
+        <button class="btn ghost" onclick="presetRamadan(2028)" data-i18n="ra_preset_2028">تعبئة رمضان 2028</button>
+        <button class="btn ghost" onclick="showTab('meals')" data-i18n="ra_open_meals">وجبات رمضان</button></div>
       <p id="raMsg" class="muted"></p>
     </div>
     <div class="card">
@@ -1292,11 +1340,58 @@
     </div>
   </section>
 
+  <!-- ============ Ramadan meals — second shift only (Round 5) ============ -->
+  <section class="tab" id="tab-meals">
+    <div class="card">
+      <h2 data-i18n="me_setup">إعداد شهر رمضان</h2>
+      <p class="muted" data-i18n="me_note">في رمضان تصرف الشركة وجبة لكل عامل حاضر في الشيفت التاني + عصير واحد لكل عامل، طوال الشهر كامل. الوجبات ميزة تقدّمها الشركة وليست حقاً قانونياً. سجّل كل يوم عدد الحاضرين في الشيفت التاني، وتُحسب الوجبات والعصير تلقائياً (وجبة وعصير لكل حاضر).</p>
+      <div class="row">
+        <div><label data-i18n="me_year">سنة رمضان</label><input id="meYear" type="number" min="2000" max="2100" step="1" value="2027"></div>
+        <div><label data-i18n="me_start">بداية الشهر</label><input type="date" id="meStart" value="2027-02-08"></div>
+        <div><label data-i18n="me_days">عدد أيام الشهر</label><select id="meDays"><option value="28">28</option><option value="29" selected>29</option><option value="30">30</option></select></div>
+      </div>
+      <div class="row">
+        <div><label><input type="checkbox" id="meConfirmed"> <span data-i18n="me_confirmed">تم تأكيد التواريخ برؤية الهلال</span></label></div>
+      </div>
+      <p class="muted" data-i18n="me_confirmed_note">تواريخ رمضان تقدير فلكي — تُؤكد برؤية الهلال وإعلان دار الإفتاء قبل الاعتماد عليها، ويُعدَّل عدد الأيام (28/29/30) حسب ثبوت الشهر.</p>
+      <div class="actions"><button class="btn" onclick="saveMeals()" data-i18n="me_save">حفظ إعدادات الشهر</button>
+        <button class="btn ghost" onclick="presetMeals(2027)" data-i18n="me_preset_2027">تعبئة رمضان 2027</button></div>
+      <p id="meMsg" class="muted"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="me_entry">تسجيل عدد يوم</h2>
+      <div class="row">
+        <div><label data-i18n="lbl_date">التاريخ</label><input type="date" id="meDate" onchange="onMealDateChange()"></div>
+        <div><label data-i18n="me_count">عدد الحاضرين في الشيفت التاني</label><input id="meCount" type="number" min="0" step="1" oninput="updateMealAuto()" placeholder="0"></div>
+      </div>
+      <div class="totals"><div class="stat"><b id="meAutoMeals">—</b><span data-i18n="me_th_meals">وجبات</span></div><div class="stat"><b id="meAutoJuice">—</b><span data-i18n="me_th_juice">عصير</span></div></div>
+      <div><label data-i18n="lbl_notes">ملاحظات</label><input id="meNotes" data-i18n-ph="ph_doc_notes" placeholder="اختياري"></div>
+      <div class="actions"><button class="btn" onclick="saveMealDay()" data-i18n="me_add">حفظ عدد اليوم</button></div>
+      <p id="meDayMsg" class="muted"></p>
+    </div>
+    <div class="card" id="meMonthCard">
+      <h2 data-i18n="me_table">جدول وجبات الشهر</h2>
+      <div class="totals"><div class="stat"><b id="meTotalMeals">0</b><span data-i18n="me_total_meals">إجمالي الوجبات</span></div><div class="stat"><b id="meTotalJuice">0</b><span data-i18n="me_total_juice">إجمالي العصير</span></div><div class="stat"><b id="meDaysServed">0</b><span data-i18n="me_days_served">أيام الصرف</span></div><div class="stat"><b id="meAvgCount">—</b><span data-i18n="me_avg_count">متوسط الحاضرين يومياً</span></div></div>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="th_date">التاريخ</th><th data-i18n="th_day">اليوم</th><th data-i18n="me_count_short">الحاضرون</th><th data-i18n="me_th_meals">وجبات</th><th data-i18n="me_th_juice">عصير</th><th data-i18n="lbl_notes">ملاحظات</th><th></th></tr></thead>
+        <tbody id="meRows"></tbody>
+      </table></div>
+      <div class="actions"><button class="btn secondary" onclick="printMealMonth()" data-i18n="me_print_month">طباعة الملف الشهري</button>
+        <button class="btn secondary" onclick="exportMealsCSV()" data-i18n="me_export">تصدير الشهر CSV</button></div>
+    </div>
+    <div class="card" id="meDayCard">
+      <h2 data-i18n="me_day_sheet">ورقة اليوم</h2>
+      <div id="meDaySheet"></div>
+      <p class="muted" data-i18n="me_day_note">اطبع ورقة اليوم بعد تسجيل العدد كل يوم، واطبع الملف الشهري كاملاً في نهاية الشهر — الورقة والملف جاهزان للتوقيع والحفظ في ملفات الشركة.</p>
+      <div class="actions"><button class="btn secondary" onclick="printMealDay()" data-i18n="me_print_day">طباعة ورقة اليوم</button></div>
+    </div>
+  </section>
+
   <!-- ============ Investigations & disciplinary log (Round 4) ============ -->
   <section class="tab" id="tab-investigations">
     <div class="card">
       <h2 data-i18n="inv_new">تسجيل تحقيق / إنذار / جزاء</h2>
-      <p class="muted" data-i18n="inv_note">هذا السجل يوثّق التحقيقات والإنذارات ولفت النظر — أما الخصومات المالية فتُسجَّل في تبويب «الجزاءات والمكافآت» وتظهر في الرواتب.</p>
+      <p class="muted" data-i18n="inv_note">هذا السجل يوثّق التحقيقات والإنذارات ولفت النظر — أما الخصومات المالية فتُسجَّل في تبويب «الجزاءات والمكافآت» وتظهر في الرواتب. التحقيق يبدأ خلال 7 أيام من اكتشاف المخالفة ويستمر 3 أشهر كحد أقصى، ولا يوقع الجزاء بعد 30 يوماً من انتهاء التحقيق (القرار الوزاري 162 لسنة 2026)؛ والفصل كجزاء تأديبي من اختصاص المحكمة العمالية وحدها (م148).</p>
       <div class="row">
         <div><label data-i18n="lbl_emp">الموظف</label><select id="invEmp"></select></div>
         <div><label data-i18n="inv_type">النوع</label><select id="invType"><option value="investigation" data-i18n="inv_type_investigation">تحقيق</option><option value="warning" data-i18n="inv_type_warning">إنذار</option><option value="penalty" data-i18n="inv_type_penalty">جزاء إداري</option><option value="notice" data-i18n="inv_type_notice">لفت نظر</option></select></div>
@@ -1328,6 +1423,7 @@
     <div class="card">
       <h2 data-i18n="bus_new">إضافة خط باص</h2>
       <p class="muted" data-i18n="bus_note">خطوط نقل الموظفين: كل خط له محطات وسعة مقاعد وسائق. السعة صفر تعني «غير محددة» — لا يُمنع إضافة ركاب حينها.</p>
+      <p class="muted" data-i18n="bus_transport_note">المواصلات على الشركة لجميع الموظفين — لا يدفع العامل أي مقابل.</p>
       <div class="row">
         <div><label data-i18n="bus_name">اسم الخط</label><input id="busName" data-i18n-ph="bus_name_ph" placeholder="مثال: خط شبين الكوم"></div>
         <div><label data-i18n="bus_capacity">سعة المقاعد</label><input id="busCap" type="number" min="0" placeholder="25"></div>
@@ -1427,11 +1523,14 @@ function daysBetween(a,b){ var d1 = new Date(a+'T00:00:00'), d2 = new Date(b+'T0
 
 /* Default payroll settings — match current Egyptian law:
    Income Tax Law 91/2005 as amended by Law 7/2024 (personal exemption
-   EGP 20,000/year; brackets 0/10/15/20/22.5/25/27.5%) and Social
-   Insurance Law 148/2019 (employee 11%, employer 18.75%, insurable
-   wage EGP 2,700–16,700/month in 2026). Martyrs Fund 0.05% of gross. */
+   EGP 20,000/year; brackets 0/10/15/20/22.5/25/27.5%, flat 27.5% on the
+   whole amount above EGP 1,200,000) and Social Insurance Law 148/2019
+   (2026: employee 11%, employer 18.75%, insurable wage EGP 2,700–16,700;
+   from 1 Jan 2027: 11.5% / 19.25%, EGP 3,200–19,300). Overtime (Law
+   14/2025 Art. 121): day 1.35x, night 1.7x, weekly rest day 2x.
+   Martyrs Fund 0.05% of gross. */
 function defaultSettings(){
-  return {taxExemption:20000, insEmployeeRate:11, insEmployerRate:18.75, insMin:2700, insMax:16700, martyrsRate:0.05, eosFirst5Rate:0.5, eosAfterRate:1, eosArt154Rate:1, eosArt241FirstRate:1, eosArt241AfterRate:1.5, eosArt165Rate:2};
+  return {taxExemption:20000, insEmployeeRate:11, insEmployerRate:18.75, insMin:2700, insMax:16700, insEmployeeRate27:11.5, insEmployerRate27:19.25, insMin27:3200, insMax27:19300, otDayRate:1.35, otNightRate:1.7, otRestRate:2.0, martyrsRate:0.05, eosFirst5Rate:0.5, eosAfterRate:1, eosArt154Rate:1, eosArt241FirstRate:1, eosArt241AfterRate:1.5, eosArt165Rate:2};
 }
 /* Standard Egyptian public holidays for a year. Fixed-date holidays are
    the official ones; Islamic holidays are astronomical estimates for
@@ -1474,7 +1573,7 @@ function defaultLaborFile(){
     ['كشف الأجور الشهري','Monthly payroll register','كشوف الرواتب الموقعة أو المعتمدة','Signed or approved payroll sheets', false],
     ['سجل الإجازات','Leave register','سجل الإجازات السنوية والمرضية لكل موظف','Annual and sick leave register per employee', false],
     ['سجل الجزاءات','Penalties register','سجل الجزاءات الموقعة مع توقيع الموظف','Register of penalties with employee signature', true],
-    ['لائحة النظام الأساسي للعمل','Work regulations (bylaws)','اللائحة المعتمدة والمعلنة للعاملين','Approved bylaws posted for employees', false],
+    ['لائحة النظام الأساسي للعمل','Work regulations (bylaws)','اللائحة المعتمدة والمعلنة للعاملين — إلزامية للمنشآت التي يعمل بها 10 عمال فأكثر (القرار الوزاري 162 لسنة 2026)','Approved bylaws posted for employees — mandatory for establishments with 10+ workers (Ministerial Decree 162/2026)', false],
     ['سجل السلامة والصحة المهنية','Occupational safety & health records','خطة السلامة وسجل الحوادث والتدريب','Safety plan, accident log and training records', false],
     ['إخطار مكتب العمل ببدء النشاط','Labor office notification of activity','إخطار بدء النشاط وترخيص المنشأة','Activity notification and establishment licence', true],
     ['ملفات مسوغات التعيين','Hiring documents files','ملف كامل لكل موظف بالمستندات الـ 11 الرسمية','Complete file per employee with the 11 official documents', false]
@@ -1489,17 +1588,16 @@ var SHIFTS = {
   night:{ar:'ليلية (23:30–07:30)', en:'Night (23:30–07:30)'},
   day12:{ar:'12 ساعة نهارية (07:30–19:30)', en:'12h day (07:30–19:30)'},
   night12:{ar:'12 ساعة ليلية (19:30–07:30)', en:'12h night (19:30–07:30)'},
-  shift16:{ar:'16 ساعة (15:30–07:30)', en:'16h (15:30–07:30)'},
   rotating:{ar:'متناوبة (دوّارة)', en:'Rotating'},
   ramadan:{ar:'رمضان (ساعات مخفّضة)', en:'Ramadan (reduced hours)'}
 };
-function shiftLabel(e){ var s = SHIFTS[e.shift] || SHIFTS.day; return lang==='en' ? s.en : s.ar; }
+function shiftLabel(e){ var k = e.shift==='shift16' ? 'night12' : e.shift; var s = SHIFTS[k] || SHIFTS.day; return lang==='en' ? s.en : s.ar; }
 /* Annual income tax on annual taxable income (after exemption, floored
    to the nearest EGP 10). Applies the bracket-elimination tables of
    Law 7/2024 for net income above EGP 600,000. */
 function annualTax(netAnnual){
   var bands = [[40000,0],[55000,10],[70000,15],[200000,20],[400000,22.5],[1200000,25],[Infinity,27.5]];
-  if (netAnnual > 1200000) bands = [[1200000,25],[Infinity,27.5]];
+  if (netAnnual > 1200000) bands = [[Infinity,27.5]]; /* flat 27.5% on the WHOLE amount above 1.2M (Art. 8, Law 7/2024) */
   else if (netAnnual > 900000) bands = [[400000,22.5],[Infinity,25]];
   else if (netAnnual > 800000) bands = [[200000,20],[400000,22.5],[Infinity,25]];
   else if (netAnnual > 700000) bands = [[70000,15],[200000,20],[400000,22.5],[Infinity,25]];
@@ -1520,10 +1618,19 @@ function monthlyIncomeTax(grossMonthly, empIns){
   annual = Math.floor(annual/10)*10;
   return annualTax(annual)/12;
 }
-function insurableWage(e){
+/* Insurance rates/limits by month (Law 148/2019): 2026 rates apply
+   before 2027-01; from 1 Jan 2027 employee 11.5% / employer 19.25%,
+   limits EGP 3,200–19,300. */
+function insParamsFor(month){
   var s = data.settings || defaultSettings();
+  function numOr(v, d){ return (v!==undefined && v!==null && v!=='') ? +v : d; }
+  if (month && month >= '2027-01') return {emp:numOr(s.insEmployeeRate27, 11.5), er:numOr(s.insEmployerRate27, 19.25), min:numOr(s.insMin27, 3200), max:numOr(s.insMax27, 19300)};
+  return {emp:+s.insEmployeeRate||0, er:+s.insEmployerRate||0, min:+s.insMin||0, max:+s.insMax||Infinity};
+}
+function insurableWage(e, month){
+  var ip = insParamsFor(month);
   var base = (e.insWage!==undefined && e.insWage!=='' && e.insWage!==null) ? (+e.insWage||0) : (+e.salary||0);
-  return Math.min(Math.max(base, +s.insMin||0), +s.insMax||Infinity);
+  return Math.min(Math.max(base, ip.min), ip.max);
 }
 
 function load(){
@@ -1549,6 +1656,14 @@ function load(){
 function defaultRamadan(){
   return {start:'2027-02-08', end:'2027-03-09', dayStart:'09:00', dayEnd:'14:00', nightStart:'22:00', nightEnd:'03:00'};
 }
+/* Default Ramadan-meals month. Dates are astronomical estimates for
+   Ramadan 1448H (starts Mon 8 Feb 2027, 29 days, Eid al-Fitr Tue 9 Mar
+   2027) — confirm against the Dar al-Ifta moon-sighting announcement.
+   entries: { 'YYYY-MM-DD': {count: <second-shift attendees>, notes: ''} }
+   Meals and juice are always equal to the headcount (one each). */
+function defaultMeals(){
+  return {year:2027, start:'2027-02-08', days:29, confirmed:false, entries:{}};
+}
 /* Migrate data saved by older versions: add the new collections and
    convert the old free-text department into a department record. */
 function migrate(){
@@ -1572,6 +1687,8 @@ function migrate(){
   if (!Array.isArray(data.seasons)) data.seasons = [];
   if (!data.ramadan || typeof data.ramadan !== 'object') data.ramadan = defaultRamadan();
   else { var dr = defaultRamadan(); for (var rk in dr) if (data.ramadan[rk]===undefined) data.ramadan[rk]=dr[rk]; }
+  if (!data.meals || typeof data.meals !== 'object' || Array.isArray(data.meals)) data.meals = defaultMeals();
+  else { var dm = defaultMeals(); for (var mk in dm) if (data.meals[mk]===undefined) data.meals[mk]=dm[mk]; if (!data.meals.entries || typeof data.meals.entries !== 'object' || Array.isArray(data.meals.entries)) data.meals.entries = {}; }
   if (!data.closing || typeof data.closing !== 'object' || Array.isArray(data.closing)) data.closing = {};
   if (!data.settings || typeof data.settings !== 'object') data.settings = defaultSettings();
   else { var ds = defaultSettings(); for (var k in ds) if (data.settings[k]===undefined) data.settings[k]=ds[k]; }
@@ -1590,9 +1707,24 @@ function migrate(){
     if (e.insValue === undefined) e.insValue = 0;
     if (e.contractEnd === undefined) e.contractEnd = '';
     if (e.shift === undefined) e.shift = 'day';
+    /* §8 decision (Amr, 29 Nov 2026): the 16h shift is cancelled —
+       an old stored 'shift16' default shift migrates to 'night12'. */
+    if (e.shift === 'shift16') e.shift = 'night12';
     if (e.insWage === undefined) e.insWage = '';
     if (e.insNumber === undefined) e.insNumber = '';
     if (e.leaveAnnual === undefined || e.leaveAnnual === null) e.leaveAnnual = 21;
+  }
+  /* §8 decision (Amr, 29 Nov 2026): old stored 'shift16' roster cells
+     migrate to 'night12' on load. Side effect: old 16h cover days become
+     plain 12h night shifts and no longer count in swapBalance(). */
+  for (var rm in data.roster){
+    var rmonth = data.roster[rm];
+    if (!rmonth || typeof rmonth !== 'object') continue;
+    for (var re in rmonth){
+      var rcells = rmonth[re];
+      if (!rcells || typeof rcells !== 'object') continue;
+      for (var rd in rcells){ if (rcells[rd] === 'shift16') rcells[rd] = 'night12'; }
+    }
   }
   for (var c=0;c<data.candidates.length;c++){
     var cd = data.candidates[c];
@@ -2051,7 +2183,7 @@ function seedDemo(){
   var seasons = [
     {id:uid(), name:'جدول الصيف', start:monthStr(t)+'-01', end:monthStr(t)+'-28', dayStart:'08:00', dayEnd:'16:00', notes:'مثال توضيحي — عدّل التواريخ والساعات'}
   ];
-  return {demo:true, settings:defaultSettings(), employees:emps, attendance:att, leaves:leaves, advances:advances, departments:depts, overtime:overtime, documents:documents, penalties:penalties, evaluations:evaluations, candidates:candidates, holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:roster, trainings:trainings, investigations:investigations, busLines:busLines, seasons:seasons, ramadan:defaultRamadan(), closing:{}};
+  return {demo:true, settings:defaultSettings(), employees:emps, attendance:att, leaves:leaves, advances:advances, departments:depts, overtime:overtime, documents:documents, penalties:penalties, evaluations:evaluations, candidates:candidates, holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:roster, trainings:trainings, investigations:investigations, busLines:busLines, seasons:seasons, ramadan:defaultRamadan(), meals:defaultMeals(), closing:{}};
 }
 
 function loadDemo(ask){
@@ -2062,7 +2194,7 @@ function loadDemo(ask){
 }
 function clearAll(){
   if (!confirm('سيتم مسح كل البيانات نهائياً. هل أنت متأكد؟')) return;
-  data = {demo:false, settings:defaultSettings(), employees:[], attendance:[], leaves:[], advances:[], departments:[], overtime:[], documents:[], penalties:[], evaluations:[], candidates:[], holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:{}, trainings:[], investigations:[], busLines:[], seasons:[], ramadan:defaultRamadan(), closing:{}};
+  data = {demo:false, settings:defaultSettings(), employees:[], attendance:[], leaves:[], advances:[], departments:[], overtime:[], documents:[], penalties:[], evaluations:[], candidates:[], holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:{}, trainings:[], investigations:[], busLines:[], seasons:[], ramadan:defaultRamadan(), meals:defaultMeals(), closing:{}};
   save();
   renderAll();
 }
@@ -2100,6 +2232,7 @@ function showTab(name){
   if (name==='contracts') renderContracts();
   if (name==='training') renderTraining();
   if (name==='ramadan') renderRamadan();
+  if (name==='meals') renderMeals();
   if (name==='investigations') renderInvestigations();
   if (name==='buslines') renderBusLines();
   if (name==='closing') renderClosing();
@@ -2120,7 +2253,7 @@ function renderAll(){
   document.getElementById('clMonth').value = monthStr();
   fillDeptSelects(); fillEmpSelects();
   renderDashboard(); renderEmployees(); renderAttendance(); renderLeaves(); renderAdvances();
-  renderPayroll(); renderOvertime(); renderDepartments(); renderDocuments(); renderPenalties(); renderEvaluations(); renderReport(); renderRecruitment(); renderSettings(); renderMyFile(); renderHolidays(); renderInsurance(); renderEOS(); renderLaborFile(); renderRoster(); renderAnalytics(); renderContracts(); renderTraining(); renderRamadan(); renderInvestigations(); renderBusLines(); renderClosing();
+  renderPayroll(); renderOvertime(); renderDepartments(); renderDocuments(); renderPenalties(); renderEvaluations(); renderReport(); renderRecruitment(); renderSettings(); renderMyFile(); renderHolidays(); renderInsurance(); renderEOS(); renderLaborFile(); renderRoster(); renderAnalytics(); renderContracts(); renderTraining(); renderRamadan(); renderMeals(); renderInvestigations(); renderBusLines(); renderClosing();
   applyRole();
 }
 
@@ -2148,7 +2281,7 @@ function renderDashboard(){
   var ded = 0;
   for (var p=0;p<data.advances.length;p++) ded += monthDeduction(data.advances[p], m);
   var night = 0;
-  for (var q=0;q<data.employees.length;q++) if (data.employees[q].shift==='night' || data.employees[q].shift==='night12' || data.employees[q].shift==='shift16') night++;
+  for (var q=0;q<data.employees.length;q++){ var sh = data.employees[q].shift==='shift16' ? 'night12' : data.employees[q].shift; if (sh==='night' || sh==='night12') night++; }
   document.getElementById('stEmp').textContent = data.employees.length;
   document.getElementById('stPresent').textContent = present;
   document.getElementById('stPending').textContent = pending;
@@ -2206,12 +2339,23 @@ function editEmployee(id){
   document.getElementById('fInsValue').value = e.insValue || 0;
   document.getElementById('fInsWage').value = (e.insWage!==undefined && e.insWage!=='' && e.insWage!==null) ? e.insWage : '';
   document.getElementById('fInsNumber').value = e.insNumber || '';
-  document.getElementById('fShift').value = e.shift || 'day';
+  var fsEl = document.getElementById('fShift');
+  var oldLeg = fsEl.querySelector('option[data-legacy]');
+  if (oldLeg) oldLeg.remove();
+  if (e.shift === 'shift16'){
+    var leg = document.createElement('option');
+    leg.value = 'shift16'; leg.setAttribute('data-legacy','1'); leg.setAttribute('data-i18n','shift_legacy_16h');
+    leg.textContent = t('shift_legacy_16h');
+    fsEl.appendChild(leg);
+  }
+  fsEl.value = e.shift || 'day';
   document.getElementById('empFormTitle').textContent = t('emp_edit');
   document.getElementById('cancelEdit').style.display = '';
 }
 function cancelEdit(){
   editingId = null;
+  var leg = document.getElementById('fShift').querySelector('option[data-legacy]');
+  if (leg) leg.remove();
   document.getElementById('empFormTitle').textContent = t('emp_add');
   document.getElementById('cancelEdit').style.display = 'none';
 }
@@ -2619,15 +2763,16 @@ function setLeaveStatus(id, status){
   for (var i=0;i<data.leaves.length;i++){
     var lv = data.leaves[i];
     if (lv.id!==id) continue;
+    var deducts = (lv.type==='سنوية' || lv.type==='عارضة'); /* only annual & casual leave deduct from the annual balance */
     if (status==='approved' && lv.status!=='approved'){
       var e = empById(lv.empId);
       var days = daysBetween(lv.from, lv.to);
-      if (e && e.leaveBalance < days){ alert('رصيد إجازات ' + e.name + ' لا يكفي (' + e.leaveBalance + ' يوم) — الإجازة ' + days + ' يوم'); return; }
-      if (e) e.leaveBalance -= days;
+      if (deducts && e && e.leaveBalance < days){ alert('رصيد إجازات ' + e.name + ' لا يكفي (' + e.leaveBalance + ' يوم) — الإجازة ' + days + ' يوم'); return; }
+      if (deducts && e) e.leaveBalance -= days;
       lv.status = 'approved';
     } else if (status==='rejected' && lv.status==='approved'){
       var e2 = empById(lv.empId);
-      if (e2) e2.leaveBalance += daysBetween(lv.from, lv.to);
+      if (deducts && e2) e2.leaveBalance += daysBetween(lv.from, lv.to);
       lv.status = 'rejected';
     } else {
       lv.status = status;
@@ -2860,6 +3005,36 @@ function overtimeHours(empId, month){
   for (var j=0;j<data.attendance.length;j++){ var a=data.attendance[j]; if (a.empId===empId && a.date.indexOf(month)===0) h += (+a.overtime||0); }
   return h;
 }
+/* Overtime rates (Labour Law 14/2025 Art. 121): day +35% (1.35x),
+   night +70% (1.7x), weekly rest day double pay (2x) + a substitute
+   rest day the following week. Attendance overtime hours count as day
+   overtime. Rates are editable in Settings. */
+function otRateFor(type){
+  var s = data.settings || defaultSettings();
+  function numOr(v, d){ return (v!==undefined && v!==null && v!=='') ? +v : d; }
+  if (type==='night') return numOr(s.otNightRate, 1.7);
+  if (type==='rest') return numOr(s.otRestRate, 2.0);
+  return numOr(s.otDayRate, 1.35);
+}
+function overtimeByType(empId, month){
+  var by = {day:0, night:0, rest:0};
+  for (var i=0;i<data.overtime.length;i++){ var o=data.overtime[i]; if (o.empId===empId && o.date && o.date.indexOf(month)===0){ var ty = o.type || 'day'; if (!by[ty]) by[ty]=0; by[ty] += (+o.hours||0); } }
+  for (var j=0;j<data.attendance.length;j++){ var a=data.attendance[j]; if (a.empId===empId && a.date.indexOf(month)===0) by.day += (+a.overtime||0); }
+  return by;
+}
+function overtimePay(empId, month){
+  var e = empById(empId); if (!e) return 0;
+  var rate = hourlyRate(e), by = overtimeByType(empId, month), pay = 0;
+  for (var ty in by) pay += by[ty] * rate * otRateFor(ty);
+  return pay;
+}
+function otTypeLabel(type){ return t('ot_type_' + (type || 'day')); }
+function otDetailText(empId, month){
+  var by = overtimeByType(empId, month), parts = [];
+  var order = ['day','night','rest'];
+  for (var i=0;i<order.length;i++){ var ty = order[i]; if (by[ty]) parts.push(otTypeLabel(ty) + ' ' + by[ty] + '×' + otRateFor(ty)); }
+  return parts.join(' + ');
+}
 function insuranceAmount(e){
   if (e.insKind==='percent') return (+e.salary||0) * ((+e.insValue||0)/100);
   return (+e.insValue||0);
@@ -2876,10 +3051,12 @@ function payrollFor(empId, month){
   var allowances = +e.allowances||0;
   var otH = overtimeHours(empId, month);
   var rate = hourlyRate(e);
-  var otPay = otH * rate * 1.5;
-  var insW = insurableWage(e);
-  var empIns = fmt(insW * (+s.insEmployeeRate||0) / 100);
-  var erIns = fmt(insW * (+s.insEmployerRate||0) / 100);
+  var otPay = overtimePay(empId, month);
+  var otDetail = otDetailText(empId, month);
+  var ip = insParamsFor(month);
+  var insW = insurableWage(e, month);
+  var empIns = fmt(insW * ip.emp / 100);
+  var erIns = fmt(insW * ip.er / 100);
   var bon = penaltiesSum(empId, month, 'bonus');
   var gross = basic + allowances + otPay + bon;
   var tax = fmt(monthlyIncomeTax(gross, empIns));
@@ -2889,7 +3066,7 @@ function payrollFor(empId, month){
   var inst = 0;
   for (var i=0;i<data.advances.length;i++) if (data.advances[i].empId===empId) inst += monthDeduction(data.advances[i], month);
   var net = basic + allowances + otPay - empIns - tax - martyrs - extraIns - pen + bon - inst;
-  return {emp:e, basic:basic, allowances:allowances, otHours:otH, rate:rate, otPay:otPay, insurable:insW, insurance:empIns, employerInsurance:erIns, tax:tax, martyrs:martyrs, extraInsurance:extraIns, penalties:pen, bonuses:bon, installment:inst, gross:gross, net:net};
+  return {emp:e, basic:basic, allowances:allowances, otHours:otH, rate:rate, otPay:otPay, otDetail:otDetail, insEmpRate:ip.emp, insErRate:ip.er, insurable:insW, insurance:empIns, employerInsurance:erIns, tax:tax, martyrs:martyrs, extraInsurance:extraIns, penalties:pen, bonuses:bon, installment:inst, gross:gross, net:net};
 }
 function renderPayroll(){
   var m = document.getElementById('payMonth').value || monthStr();
@@ -2915,8 +3092,8 @@ function showPayslip(empId){
     '<table><tbody>' +
     '<tr><td>'+t('ps_basic')+'</td><td>' + fmt(p.basic) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_allow')+'</td><td>' + fmt(p.allowances) + ' '+t('unit_egp')+'</td></tr>' +
-    '<tr><td>'+t('ps_ot')+' (' + p.otHours + ' ساعة × ' + fmt(p.rate) + ' × 1.5)</td><td>' + fmt(p.otPay) + ' '+t('unit_egp')+'</td></tr>' +
-    '<tr><td>'+t('ps_ins_emp')+' (' + (+s.insEmployeeRate||0) + '% من الأجر التأميني ' + fmt(p.insurable) + ')</td><td>− ' + fmt(p.insurance) + ' '+t('unit_egp')+'</td></tr>' +
+    '<tr><td>'+t('ps_ot')+' (' + p.otHours + ' ساعة × ' + fmt(p.rate) + (p.otDetail ? ' — ' + p.otDetail : '') + ')</td><td>' + fmt(p.otPay) + ' '+t('unit_egp')+'</td></tr>' +
+    '<tr><td>'+t('ps_ins_emp')+' (' + (p.insEmpRate!==undefined ? p.insEmpRate : (+s.insEmployeeRate||0)) + '% من الأجر التأميني ' + fmt(p.insurable) + ')</td><td>− ' + fmt(p.insurance) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_tax')+'</td><td>− ' + fmt(p.tax) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_martyrs')+' (' + (+s.martyrsRate||0) + '% من الإجمالي)</td><td>− ' + fmt(p.martyrs) + ' '+t('unit_egp')+'</td></tr>' +
     (p.extraInsurance ? '<tr><td>'+t('ps_extra')+'</td><td>− ' + fmt(p.extraInsurance) + ' '+t('unit_egp')+'</td></tr>' : '') +
@@ -2924,7 +3101,7 @@ function showPayslip(empId){
     '<tr><td>'+t('ps_bon')+'</td><td>+ ' + fmt(p.bonuses) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_inst')+'</td><td>− ' + fmt(p.installment) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr class="total"><td>'+t('ps_net')+'</td><td>' + fmt(p.net) + ' '+t('unit_egp')+'</td></tr>' +
-    '<tr><td>'+t('ps_er_ins')+' (' + (+s.insEmployerRate||0) + '% — لا تُخصم من الراتب)</td><td>' + fmt(p.employerInsurance) + ' '+t('unit_egp')+'</td></tr>' +
+    '<tr><td>'+t('ps_er_ins')+' (' + (p.insErRate!==undefined ? p.insErRate : (+s.insEmployerRate||0)) + '% — لا تُخصم من الراتب)</td><td>' + fmt(p.employerInsurance) + ' '+t('unit_egp')+'</td></tr>' +
     '</tbody></table>';
   document.getElementById('paySlipBody').innerHTML = html;
   document.getElementById('paySlipCard').style.display = 'block';
@@ -2977,8 +3154,9 @@ function addOvertime(){
   var date = document.getElementById('otDate').value || todayStr();
   var hours = +document.getElementById('otHours').value || 0;
   var note = document.getElementById('otNote').value.trim();
+  var type = document.getElementById('otType') ? document.getElementById('otType').value : 'day';
   if (!empId || hours<=0){ alert('من فضلك اختر الموظف وأدخل عدد ساعات صحيحاً'); return; }
-  data.overtime.push({id:uid(), empId:empId, date:date, hours:hours, note:note});
+  data.overtime.push({id:uid(), empId:empId, date:date, hours:hours, note:note, type:type});
   data.demo = false;
   save(); renderOvertime(); renderDashboard();
   document.getElementById('otHours').value=''; document.getElementById('otNote').value='';
@@ -2999,21 +3177,21 @@ function renderOvertime(){
     if (o.date.indexOf(m)!==0) continue;
     total += (+o.hours||0);
     var e = empById(o.empId);
-    rows += '<tr><td>'+esc(e?e.name:'—')+'</td><td>'+o.date+'</td><td>'+o.hours+'</td><td>'+esc(o.note||'')+'</td>' +
+    rows += '<tr><td>'+esc(e?e.name:'—')+'</td><td>'+o.date+'</td><td>'+o.hours+'</td><td>'+otTypeLabel(o.type)+'</td><td>'+esc(o.note||'')+'</td>' +
       '<td><button class="btn small danger" onclick="deleteOvertime(\''+o.id+'\')">'+t('btn_delete')+'</button></td></tr>';
   }
   document.getElementById('otTotal').textContent = total;
-  document.getElementById('otRows').innerHTML = rows || '<tr><td colspan="5" class="muted">'+t('ot_empty')+'</td></tr>';
+  document.getElementById('otRows').innerHTML = rows || '<tr><td colspan="6" class="muted">'+t('ot_empty')+'</td></tr>';
   renderOtReport(m);
 }
 
-/* ---------- Leave balances (annual accrual: 21 days standard per Egyptian labour law) ---------- */
+/* ---------- Leave balances (annual ladder, Law 14/2025 Art. 124: 15 days 1st year / 21 from 2nd year / 30 after 10 years or age 50 / 45 disabled or short stature / +7 hazardous or remote) ---------- */
 function leaveUsedThisYear(empId){
   var y = String(new Date().getFullYear());
   var used = 0;
   for (var i=0;i<data.leaves.length;i++){
     var lv = data.leaves[i];
-    if (lv.empId!==empId || lv.status!=='approved' || lv.type!=='سنوية') continue;
+    if (lv.empId!==empId || lv.status!=='approved' || (lv.type!=='سنوية' && lv.type!=='عارضة')) continue; /* casual leave is deducted from annual leave (Art. 128) */
     if (lv.from && lv.from.indexOf(y)===0) used += daysBetween(lv.from, lv.to);
   }
   return used;
@@ -3084,7 +3262,7 @@ function renderPayrollHistory(m){
   document.getElementById('payHist6Rows').innerHTML = h6;
 }
 
-/* ---------- Overtime monthly report (same hours & 1.5x rate as payroll) ---------- */
+/* ---------- Overtime monthly report (same hours & type rates as payroll) ---------- */
 function renderOtReport(m){
   m = m || document.getElementById('otMonth').value || monthStr();
   var rows = '';
@@ -3093,8 +3271,8 @@ function renderOtReport(m){
     var e = data.employees[i];
     var h = overtimeHours(e.id, m);
     var rate = hourlyRate(e);
-    var pay = fmt(h * rate * 1.5);
-    totH += h; totPay += h * rate * 1.5;
+    var pay = fmt(overtimePay(e.id, m));
+    totH += h; totPay += overtimePay(e.id, m);
     rows += '<tr><td>'+esc(e.name)+'</td><td>'+h+'</td><td>'+fmt(rate)+'</td><td><strong>'+pay+'</strong></td></tr>';
   }
   rows += '<tr><td><strong>'+t('th_total')+'</strong></td><td><strong>'+totH+'</strong></td><td></td><td><strong>'+fmt(totPay)+'</strong></td></tr>';
@@ -3108,7 +3286,7 @@ function exportOtReportCSV(){
     var e = data.employees[i];
     var h = overtimeHours(e.id, m);
     var rate = hourlyRate(e);
-    var pay = h * rate * 1.5;
+    var pay = overtimePay(e.id, m);
     totH += h; totPay += pay;
     rows.push([e.name, h, fmt(rate), fmt(pay)]);
   }
@@ -3511,6 +3689,13 @@ function renderSettings(){
   document.getElementById('sMartyrs').value = s.martyrsRate;
   document.getElementById('sInsMin').value = s.insMin;
   document.getElementById('sInsMax').value = s.insMax;
+  document.getElementById('sInsEmp27').value = (s.insEmployeeRate27!==undefined && s.insEmployeeRate27!==null) ? s.insEmployeeRate27 : 11.5;
+  document.getElementById('sInsEr27').value = (s.insEmployerRate27!==undefined && s.insEmployerRate27!==null) ? s.insEmployerRate27 : 19.25;
+  document.getElementById('sInsMin27').value = (s.insMin27!==undefined && s.insMin27!==null) ? s.insMin27 : 3200;
+  document.getElementById('sInsMax27').value = (s.insMax27!==undefined && s.insMax27!==null) ? s.insMax27 : 19300;
+  document.getElementById('sOtDay').value = (s.otDayRate!==undefined && s.otDayRate!==null) ? s.otDayRate : 1.35;
+  document.getElementById('sOtNight').value = (s.otNightRate!==undefined && s.otNightRate!==null) ? s.otNightRate : 1.7;
+  document.getElementById('sOtRest').value = (s.otRestRate!==undefined && s.otRestRate!==null) ? s.otRestRate : 2.0;
   document.getElementById('sEosFirst').value = (s.eosFirst5Rate!==undefined && s.eosFirst5Rate!==null) ? s.eosFirst5Rate : 0.5;
   document.getElementById('sEosAfter').value = (s.eosAfterRate!==undefined && s.eosAfterRate!==null) ? s.eosAfterRate : 1;
   document.getElementById('sEos154').value = (s.eosArt154Rate!==undefined && s.eosArt154Rate!==null) ? s.eosArt154Rate : 1;
@@ -3542,6 +3727,13 @@ function saveSettings(){
   s.martyrsRate = +document.getElementById('sMartyrs').value || 0;
   s.insMin = +document.getElementById('sInsMin').value || 0;
   s.insMax = +document.getElementById('sInsMax').value || 0;
+  s.insEmployeeRate27 = +document.getElementById('sInsEmp27').value || 0;
+  s.insEmployerRate27 = +document.getElementById('sInsEr27').value || 0;
+  s.insMin27 = +document.getElementById('sInsMin27').value || 0;
+  s.insMax27 = +document.getElementById('sInsMax27').value || 0;
+  s.otDayRate = +document.getElementById('sOtDay').value || 0;
+  s.otNightRate = +document.getElementById('sOtNight').value || 0;
+  s.otRestRate = +document.getElementById('sOtRest').value || 0;
   s.eosFirst5Rate = +document.getElementById('sEosFirst').value || 0;
   s.eosAfterRate = +document.getElementById('sEosAfter').value || 0;
   s.eosArt154Rate = +document.getElementById('sEos154').value || 0;
@@ -3558,8 +3750,10 @@ function saveSettings(){
    No general gratuity for every worker. Gratuity only in specific cases:
    Art. 172 — work after age 60 with no insurance rights: half a month's
    wage per year for the first five years, one month per year after, on
-   last wage. Art. 154 — employer ends a fixed-term contract: one month's
-   wage per year. Art. 241 — termination for economic reasons: one month
+   last wage. Art. 154 — employer ends a fixed-term contract of MORE than 5 years:
+   one month's wage per year (the scope for shorter fixed-term contracts
+   is still being clarified in practice). Art. 241 — termination for
+   economic reasons: one month
    per year for the first five years, 1.5 months per year after.
    Art. 165 — unlawful dismissal: separate compensation of at least two
    months' wage per year. Resignation or expiry of the term: no statutory
@@ -3647,9 +3841,10 @@ function renderInsurance(){
   var rows = '', totEmp = 0, totEr = 0, missing = [];
   for (var i=0;i<data.employees.length;i++){
     var e = data.employees[i];
-    var insW = insurableWage(e);
-    var empShare = fmt(insW * (+s.insEmployeeRate||0) / 100);
-    var erShare = fmt(insW * (+s.insEmployerRate||0) / 100);
+    var ip = insParamsFor(m);
+    var insW = insurableWage(e, m);
+    var empShare = fmt(insW * ip.emp / 100);
+    var erShare = fmt(insW * ip.er / 100);
     totEmp += empShare; totEr += erShare;
     if (!e.insNumber) missing.push(e.name);
     rows += '<tr><td>'+esc(e.name)+'</td><td>'+(e.insNumber ? esc(e.insNumber) : '<span class="badge rejected">'+t('ins_no_number')+'</span>')+'</td><td>'+fmt(insW)+'</td><td>'+fmt(empShare)+'</td><td>'+fmt(erShare)+'</td><td><strong>'+fmt(empShare + erShare)+'</strong></td></tr>';
@@ -3666,9 +3861,10 @@ function exportInsuranceCSV(){
   var rows = [], totEmp = 0, totEr = 0;
   for (var i=0;i<data.employees.length;i++){
     var e = data.employees[i];
-    var insW = insurableWage(e);
-    var empShare = fmt(insW * (+s.insEmployeeRate||0) / 100);
-    var erShare = fmt(insW * (+s.insEmployerRate||0) / 100);
+    var ip = insParamsFor(m);
+    var insW = insurableWage(e, m);
+    var empShare = fmt(insW * ip.emp / 100);
+    var erShare = fmt(insW * ip.er / 100);
     totEmp += empShare; totEr += erShare;
     rows.push([e.name, e.insNumber||'', fmt(insW), fmt(empShare), fmt(erShare), fmt(empShare + erShare)]);
   }
@@ -3829,7 +4025,7 @@ function importBackup(ev){
 
 /* ================= Round 3: roster, analytics, contracts, training ================= */
 
-var SHIFT_SHORT = {day:{ar:'ص',en:'D'}, evening:{ar:'م',en:'E'}, night:{ar:'ل',en:'N'}, day12:{ar:'12ن',en:'12D'}, night12:{ar:'12ل',en:'12N'}, shift16:{ar:'16س',en:'16H'}, rotating:{ar:'دوّارة',en:'Rot'}, ramadan:{ar:'رم',en:'Ram'}};
+var SHIFT_SHORT = {day:{ar:'ص',en:'D'}, evening:{ar:'م',en:'E'}, night:{ar:'ل',en:'N'}, day12:{ar:'12ن',en:'12D'}, night12:{ar:'12ل',en:'12N'}, shift16:{ar:'12ل+',en:'12N+'}, rotating:{ar:'دوّارة',en:'Rot'}, ramadan:{ar:'رم',en:'Ram'}};
 function shiftShort(k){ var o = SHIFT_SHORT[k]; if (!o) return k; return lang==='en' ? o.en : o.ar; }
 function rosterGet(m){ return (data.roster && data.roster[m]) || {}; }
 function daysInMonth(m){ var y=+m.slice(0,4), mo=+m.slice(5,7); return new Date(y, mo, 0).getDate(); }
@@ -3860,6 +4056,7 @@ function renderRoster(){
       var dow2 = new Date(ds2+'T00:00:00').getDay();
       var v = sched[ds2] || '';
       var opts = '<option value="">—</option><option value="off"'+(v==='off'?' selected':'')+'>'+t('ro_off')+'</option>';
+      if (v==='shift16') opts += '<option value="shift16" selected>'+shiftShort('shift16')+'</option>';
       for (var k in SHIFTS) opts += '<option value="'+k+'"'+(v===k?' selected':'')+'>'+shiftShort(k)+'</option>';
       rows += '<td class="'+((dow2===5||dow2===6)?'ro-we':'')+'"><select onchange="setRosterCell(\''+e.id+'\',\''+ds2+'\',this.value)">'+opts+'</select></td>';
     }
@@ -3878,11 +4075,15 @@ function renderRosterConflicts(m){
   el.innerHTML = h + '</ul>';
 }
 /* ---------- Shift-swap balance ----------
-   A 12h worker leaves early one day (roster 'day' while their default
-   shift is 'day12' = 8h worked, −4h) and covers a colleague another
-   day (roster 'shift16' = 16h, +4h). Over the cycle 8+16 = 24 = two
-   normal 12h days, net zero — the hours balance each other out and
-   are NEVER overtime. Overtime still comes only from manually entered
+   Standard: 12h is the maximum daily presence (Art. 121, Law 14/2025).
+   A 4-hour swap is only an OPTIONAL facility between employees — never
+   a basic rule, never a legal right, and NEVER overtime. Legacy roster
+   values 'shift16' (a 16h cover day, +4h) are still counted as cover
+   days below because they are historical records. A 12h worker leaves
+   early one day (roster 'day' while their default shift is 'day12' =
+   8h worked, −4h) and covers a colleague another day (+4h). Over the
+   cycle 8+16 = 24 = two normal 12h days, net zero — the hours balance
+   each other out. Overtime still comes only from manually entered
    hours (data.overtime[] + per-record a.overtime). */
 function swapBalance(m){
   var rm = rosterGet(m);
@@ -4120,6 +4321,7 @@ function generateContract(){
   h += '<h2>'+t('ct_doc_title')+'</h2>';
   h += '<p style="text-align:center" class="muted">'+t('ct_doc_date')+' '+todayStr()+'</p>';
   h += '<p>'+tf('ct_p_parties', {company:esc(company), rep:esc(rep), name:esc(e.name), title:esc(e.title||'—')})+'</p>';
+  h += '<p>'+tf('ct_ins_no', {ins:esc(e.insNumber||'—')})+'</p>';
   h += '<p>'+esc(address)+'</p>';
   h += '<p><strong>'+t('ct_a1_t')+'</strong><br>'+tf('ct_a1_b', {title:esc(e.title||'—'), location:esc(loc)})+'</p>';
   h += '<p><strong>'+t('ct_a2_t')+'</strong><br>' + (type==='fixed' ? tf('ct_a2_fixed', {start:start, end:end}) : tf('ct_a2_indef', {start:start})) + '</p>';
@@ -4130,6 +4332,7 @@ function generateContract(){
   h += '<p><strong>'+t('ct_a7_t')+'</strong><br>'+t('ct_a7_b')+'</p>';
   h += '<p><strong>'+t('ct_a8_t')+'</strong><br>'+t('ct_a8_b')+'</p>';
   h += '<p><strong>'+t('ct_a9_t')+'</strong><br>'+t('ct_a9_b')+'</p>';
+  h += '<p><strong>'+t('ct_a10_t')+'</strong><br>'+t('ct_a10_b')+'</p>';
   h += '<div class="sig"><div><div class="line">'+t('ct_sig1')+'<br>'+esc(company)+'<br>'+esc(rep)+'</div></div>' +
        '<div><div class="line">'+t('ct_sig2')+'<br>'+esc(e.name)+'</div></div></div>';
   h += '<p class="sec-warn" style="margin-top:24px">'+t('ct_legal_note')+'</p>';
@@ -4302,6 +4505,168 @@ function applyRamadanToRoster(){
   data.demo = false;
   save(); renderRoster();
   document.getElementById('raMsg').textContent = tf('ra_apply_ok', {days:days, n:data.employees.length});
+}
+
+/* ---------- Ramadan meals — second shift only ----------
+   One meal + one juice per second-shift attendee, every day of the
+   month. Meals are a company benefit, not a legal entitlement. The
+   month length (28/29/30) is set by the user once the moon is sighted;
+   entries are stored by date in data.meals.entries and are included in
+   the JSON backup automatically (whole `data` object). */
+function mealsMonthDays(){
+  var m = data.meals || defaultMeals();
+  var out = [];
+  if (!m.start || !m.days) return out;
+  var d = new Date(m.start+'T00:00:00');
+  if (isNaN(d.getTime())) return out;
+  for (var i=0;i<m.days;i++){ out.push(todayStr(d)); d.setDate(d.getDate()+1); }
+  return out;
+}
+function mealsTotals(){
+  var m = data.meals || defaultMeals();
+  var days = mealsMonthDays();
+  var totalMeals = 0, totalJuice = 0, served = 0, attSum = 0;
+  for (var i=0;i<days.length;i++){
+    var e = m.entries && m.entries[days[i]];
+    if (e && e.count>0){ totalMeals += e.count; totalJuice += e.count; served++; attSum += e.count; }
+  }
+  return {totalMeals:totalMeals, totalJuice:totalJuice, served:served, avg: served ? Math.round(attSum/served*10)/10 : null};
+}
+function renderMeals(){
+  var m = data.meals || defaultMeals();
+  document.getElementById('meYear').value = m.year || 2027;
+  document.getElementById('meStart').value = m.start || '';
+  document.getElementById('meDays').value = String(m.days || 29);
+  document.getElementById('meConfirmed').checked = !!m.confirmed;
+  var days = mealsMonthDays();
+  var dateEl = document.getElementById('meDate');
+  var today = todayStr();
+  if (!dateEl.value || days.indexOf(dateEl.value)===-1) dateEl.value = days.indexOf(today)!==-1 ? today : (days.length ? days[0] : '');
+  loadMealDayIntoForm();
+  renderMealsTable();
+  renderMealDaySheet();
+}
+function loadMealDayIntoForm(){
+  var m = data.meals || defaultMeals();
+  var ds = document.getElementById('meDate').value;
+  var e = (m.entries && m.entries[ds]) || null;
+  document.getElementById('meCount').value = e ? e.count : '';
+  document.getElementById('meNotes').value = e ? (e.notes||'') : '';
+  updateMealAuto();
+}
+function onMealDateChange(){ loadMealDayIntoForm(); renderMealDaySheet(); }
+function updateMealAuto(){
+  var c = parseInt(document.getElementById('meCount').value, 10);
+  var ok = !isNaN(c) && c>=0;
+  document.getElementById('meAutoMeals').textContent = ok ? c : '—';
+  document.getElementById('meAutoJuice').textContent = ok ? c : '—';
+}
+function saveMeals(){
+  var y = parseInt(document.getElementById('meYear').value, 10);
+  var start = document.getElementById('meStart').value;
+  var days = parseInt(document.getElementById('meDays').value, 10);
+  if (isNaN(y) || y<2000 || y>2100 || !start || isNaN(new Date(start+'T00:00:00').getTime()) || (days!==28 && days!==29 && days!==30)){ alert(t('me_setup_err')); return; }
+  var m = data.meals || defaultMeals();
+  m.year = y; m.start = start; m.days = days; m.confirmed = document.getElementById('meConfirmed').checked;
+  data.meals = m;
+  var newDays = mealsMonthDays();
+  var dropped = 0;
+  if (m.entries){
+    for (var ds in m.entries){ if (newDays.indexOf(ds)===-1){ delete m.entries[ds]; dropped++; } }
+  }
+  data.demo = false;
+  save(); renderMeals();
+  var msg = t('me_saved');
+  if (dropped>0) msg += ' ' + tf('me_dropped', {n:dropped});
+  document.getElementById('meMsg').textContent = msg;
+}
+function presetMeals(year){
+  if (year===2027){
+    document.getElementById('meYear').value = 2027;
+    document.getElementById('meStart').value = '2027-02-08';
+    document.getElementById('meDays').value = '29';
+    saveMeals();
+  }
+}
+function saveMealDay(){
+  var m = data.meals || defaultMeals();
+  var ds = document.getElementById('meDate').value;
+  var days = mealsMonthDays();
+  if (!ds || days.indexOf(ds)===-1){ alert(t('me_day_out_err')); return; }
+  var c = parseInt(document.getElementById('meCount').value, 10);
+  if (isNaN(c) || c<0){ alert(t('me_count_err')); return; }
+  if (!m.entries) m.entries = {};
+  m.entries[ds] = {count:c, notes:document.getElementById('meNotes').value.trim()};
+  data.meals = m;
+  data.demo = false;
+  save(); renderMeals();
+  document.getElementById('meDayMsg').textContent = t('me_saved_day');
+}
+function editMealDay(ds){
+  document.getElementById('meDate').value = ds;
+  loadMealDayIntoForm();
+  renderMealDaySheet();
+  document.getElementById('meCount').focus();
+}
+function delMealDay(ds){
+  if (!confirm(t('me_del_c'))) return;
+  var m = data.meals || defaultMeals();
+  if (m.entries) delete m.entries[ds];
+  data.meals = m;
+  data.demo = false;
+  save(); renderMeals();
+}
+function renderMealsTable(){
+  var m = data.meals || defaultMeals();
+  var days = mealsMonthDays();
+  var rows = '';
+  for (var i=0;i<days.length;i++){
+    var ds = days[i];
+    var e = m.entries && m.entries[ds];
+    rows += '<tr><td>'+ds+'</td><td>'+weekdayName(ds)+'</td><td>'+(e?e.count:'—')+'</td><td>'+(e?e.count:'—')+'</td><td>'+(e?e.count:'—')+'</td><td>'+(e?esc(e.notes||''):'—')+'</td><td>'+(e?'<button class="btn small ghost" onclick="editMealDay(\''+ds+'\')">'+t('btn_edit')+'</button> <button class="btn small danger" onclick="delMealDay(\''+ds+'\')">'+t('btn_delete')+'</button>':'')+'</td></tr>';
+  }
+  document.getElementById('meRows').innerHTML = rows || '<tr><td colspan="7" class="muted">'+t('me_empty')+'</td></tr>';
+  var tot = mealsTotals();
+  document.getElementById('meTotalMeals').textContent = tot.totalMeals;
+  document.getElementById('meTotalJuice').textContent = tot.totalJuice;
+  document.getElementById('meDaysServed').textContent = tot.served + ' / ' + days.length;
+  document.getElementById('meAvgCount').textContent = tot.avg===null ? '—' : tot.avg;
+}
+function renderMealDaySheet(){
+  var m = data.meals || defaultMeals();
+  var ds = document.getElementById('meDate').value;
+  var e = (m.entries && m.entries[ds]) || null;
+  var h = '<p><strong>'+t('lbl_date')+':</strong> '+esc(ds||'—')+' ('+(ds?weekdayName(ds):'—')+')</p>';
+  h += '<p><strong>'+t('me_count')+':</strong> '+(e?e.count:'—')+'</p>';
+  h += '<p><strong>'+t('me_th_meals')+':</strong> '+(e?e.count:'—')+' &nbsp;•&nbsp; <strong>'+t('me_th_juice')+':</strong> '+(e?e.count:'—')+'</p>';
+  h += '<p><strong>'+t('lbl_notes')+':</strong> '+esc(e?(e.notes||'—'):'—')+'</p>';
+  h += '<p class="muted">'+t('me_second_shift')+'</p>';
+  h += '<p style="margin-top:18px">'+t('me_prepared_by')+': ______________________ &nbsp;&nbsp; '+t('me_received_by')+': ______________________</p>';
+  document.getElementById('meDaySheet').innerHTML = h;
+}
+function exportMealsCSV(){
+  var m = data.meals || defaultMeals();
+  var days = mealsMonthDays();
+  var rows = [];
+  for (var i=0;i<days.length;i++){
+    var ds = days[i];
+    var e = m.entries && m.entries[ds];
+    rows.push([ds, weekdayName(ds), e?e.count:'', e?e.count:'', e?e.count:'', e?(e.notes||''):'']);
+  }
+  var tot = mealsTotals();
+  rows.push([t('me_total_meals'), '', '', tot.totalMeals, tot.totalJuice, '']);
+  downloadCSV('ramadan-meals-'+(m.year||'')+'.csv', [t('th_date'), t('th_day'), t('me_count_short'), t('me_th_meals'), t('me_th_juice'), t('lbl_notes')], rows);
+}
+function printMealDay(){
+  renderMealDaySheet();
+  document.body.classList.add('print-meals-day');
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('print-meals-day'); }, 500);
+}
+function printMealMonth(){
+  document.body.classList.add('print-meals-month');
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('print-meals-month'); }, 500);
 }
 function renderSeasons(){
   var rows = '';
@@ -4728,6 +5093,7 @@ var I18N = {
   dash_sec_holidays:{ar:'الإجازات الرسمية وتقويم العطلات.', en:'Public holidays and the holiday calendar.'},
   dash_sec_roster:{ar:'جدول الورديات والمناوبات.', en:'Shift and rota schedules.'},
   dash_sec_ramadan:{ar:'مواعيد رمضان وخطط العمل الموسمية.', en:'Ramadan timings and seasonal work plans.'},
+  dash_sec_meals:{ar:'وجبات رمضان اليومية للشيفت التاني: العدد والملفات.', en:'Daily Ramadan meals for the second shift: headcounts and files.'},
   dash_sec_buslines:{ar:'خطوط الباصات والسائقون والركاب.', en:'Bus lines, drivers and riders.'},
   dash_sec_payroll:{ar:'حساب الرواتب الشهرية وكشوف الصرف.', en:'Monthly payroll calculation and payslips.'},
   dash_sec_overtime:{ar:'تسجيل الساعات الإضافية وحساب قيمتها.', en:'Overtime hours recording and pay.'},
@@ -4797,11 +5163,18 @@ var I18N = {
   lbl_lv_type:{ar:'نوع الإجازة', en:'Leave type'},
   lv_annual:{ar:'سنوية', en:'Annual'},
   lv_sick:{ar:'مرضية', en:'Sick'},
+  lv_casual:{ar:'عارضة', en:'Casual'},
+  lv_pat:{ar:'أبوة', en:'Paternity'},
+  lv_study:{ar:'دراسة', en:'Study'},
+  lv_mat:{ar:'أمومة', en:'Maternity'},
+  lv_hajj:{ar:'حج', en:'Hajj'},
   lv_other:{ar:'أخرى', en:'Other'},
   lbl_from:{ar:'من تاريخ', en:'From date'},
   lbl_to:{ar:'إلى تاريخ', en:'To date'},
   btn_lv_submit:{ar:'تقديم الطلب', en:'Submit request'},
-  lv_note:{ar:'عند اعتماد الطلب يُخصم عدد الأيام تلقائياً من رصيد إجازات الموظف. الرفض لا يخصم شيئاً.', en:'When a request is approved, the days are deducted automatically from the employee leave balance. Rejection deducts nothing.'},
+  lv_note:{ar:'عند اعتماد طلب إجازة سنوية أو عارضة يُخصم عدد الأيام تلقائياً من رصيد الإجازات السنوية للموظف (العارضة تُخصم من السنوية). الرفض لا يخصم شيئاً، وأنواع الإجازات الأخرى لا تُخصم من الرصيد السنوي.', en:'When an annual or casual leave request is approved, the days are deducted automatically from the employee’s annual leave balance (casual leave is deducted from annual leave). Rejection deducts nothing, and other leave types do not deduct from the annual balance.'},
+  lv_sick_note:{ar:'الإجازة المرضية: 75% من الأجر التأميني لأول 90 يوماً و85% للتسعين يوماً التالية، بحد أقصى 180 يوماً في السنة (وفق نظام التأمينات الاجتماعية) — ولا تُخصم من الرصيد السنوي.', en:'Sick leave: 75% of the insurable wage for the first 90 days and 85% for the next 90 days, up to 180 days per year (under the social insurance system) — and it is not deducted from the annual balance.'},
+  lv_sick_ind_note:{ar:'مقياس المادة 131 فقرة ثانية — خاص بالمنشآت الصناعية الخاضعة لقانون 15 لسنة 2017 فقط: كل 3 سنوات خدمة، 3 أشهر بأجر كامل + 6 أشهر بـ 85% + 3 أشهر بـ 75%، إذا قررت الجهة الطبية احتمال الشفاء، مع خصم ما يدفعه التأمين الاجتماعي.', en:'Art. 131, second paragraph scale — for industrial establishments subject to Law 15/2017 only: every 3 years of service, 3 months on full pay + 6 months at 85% + 3 months at 75%, if the medical authority decides recovery is likely, less what social insurance pays.'},
   lv_list:{ar:'طلبات الإجازات', en:'Leave requests'},
   th_type:{ar:'النوع', en:'Type'},
   th_from:{ar:'من', en:'From'},
@@ -4812,7 +5185,7 @@ var I18N = {
   btn_unapprove:{ar:'إلغاء الاعتماد', en:'Cancel approval'},
   lv_empty:{ar:'لا توجد طلبات إجازة بعد.', en:'No leave requests yet.'},
   lv_bal_title:{ar:'أرصدة الإجازات السنوية', en:'Annual leave balances'},
-  lv_bal_note:{ar:'المستحق السنوي القياسي 21 يوماً حسب قانون العمل المصري. «المستخدم» = أيام الإجازات السنوية المعتمدة هذا العام، و«المتبقي» هو الرصيد الحالي الذي يُخصم منه عند اعتماد أي طلب.', en:'The standard annual entitlement is 21 days under Egyptian labour law. "Used" = approved annual leave days this year, and "Remaining" is the current balance deducted from when a request is approved.'},
+  lv_bal_note:{ar:'المستحق السنوي حسب قانون العمل (م124): 15 يوماً في السنة الأولى (بالتناسب لمن قضى 6–12 شهراً)، و21 يوماً من السنة الثانية، و30 يوماً بعد 10 سنوات خدمة أو بلوغ سن 50، و45 يوماً لذوي الإعاقة وقصار القامة، و+7 أيام للأعمال الخطرة أو المناطق النائية. ولا تُحتسب العطلات الرسمية وأيام الراحة الأسبوعية ضمن الإجازة السنوية؛ وعلى صاحب العمل منح 15 يوماً على الأقل سنوياً منها 6 أيام متصلة على الأقل؛ ويُسوَّى الرصيد أو يُصرَف نقداً كل 3 سنوات على الأقل، وعند انتهاء الخدمة يُدفع مقابل نقدي للرصيد غير المستعمل (م125). «المستخدم» = أيام الإجازات السنوية والعارضة المعتمدة هذا العام، و«المتبقي» هو الرصيد الحالي الذي يُخصم منه عند اعتماد أي طلب.', en:'Annual entitlement under the Labour Law (Art. 124): 15 days in the first year (pro-rata for 6–12 months served), 21 days from the second year, 30 days after 10 years of service or at age 50, 45 days for persons with disabilities or of short stature, and +7 days for hazardous work or remote areas. Public holidays and weekly rest days are not counted in annual leave; the employer must grant at least 15 days a year including at least 6 consecutive days; the balance must be settled or encashed at least every 3 years, and on termination the cash value of the unused balance is paid (Art. 125). “Used” = approved annual and casual leave days this year, and “Remaining” is the current balance deducted from when a request is approved.'},
   th_annual:{ar:'المستحق السنوي', en:'Annual entitlement'},
   th_used:{ar:'المستخدم هذا العام', en:'Used this year'},
   th_leave_rem:{ar:'المتبقي', en:'Remaining'},
@@ -4831,7 +5204,8 @@ var I18N = {
   badge_paid:{ar:'مسدَّدة', en:'Paid off'},
   ad_empty:{ar:'لا توجد سلف مسجلة بعد.', en:'No advances recorded yet.'},
   pay_title_m:{ar:'كشف رواتب شهر', en:'Payroll for month'},
-  pay_note:{ar:'أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية = أجر الساعة × 1.5. التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر.', en:'Hourly rate = salary ÷ 30 ÷ 8, overtime hour = hourly rate × 1.5. Social insurance: employee 11% and employer 18.75% of the insurable wage (with min/max from Settings). Income tax is calculated annually after insurance and the personal exemption, then divided by 12. Net salary = salary + allowances + overtime pay − insurance − income tax − Martyrs Fund − penalties + bonuses − the advance installment due this month.'},
+  pay_note:{ar:'أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية حسب نوعها: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (م121). التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني حتى 31 ديسمبر 2026، ومن 1 يناير 2027: 11.5% و19.25% (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12 — وهذه هي الطريقة الشهرية البسيطة (الضريبة السنوية ÷ 12)، بينما نظام المنظومة الموحدة لمصلحة الضرائب يحسب الضريبة تراكمياً، فقد تختلف الأرقام إذا تغيّر الأجر خلال السنة. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر.', en:'Hourly rate = salary ÷ 30 ÷ 8; overtime pay depends on type: day ×1.35 (+35%), night ×1.7 (+70%), weekly rest day ×2 with a substitute rest day the following week (Art. 121). Social insurance: employee 11% and employer 18.75% of the insurable wage until 31 December 2026, and from 1 January 2027: 11.5% and 19.25% (min/max from Settings). Income tax is calculated annually after insurance and the personal exemption, then divided by 12 — this is the simple monthly method (annual tax ÷ 12), while the Tax Authority unified payroll system computes tax cumulatively, so figures may differ if pay changes during the year. Net salary = salary + allowances + overtime pay − insurance − income tax − Martyrs Fund − penalties + bonuses − the advance installment due this month.'},
+  pay_minwage_note:{ar:'الحد الأدنى للأجور في القطاع الخاص 8,500 جنيه شهريًا من 1 يناير 2027 (كان 7,000 جنيه حتى 31 ديسمبر 2026)؛ وأجر الساعة 34 جنيهًا صافيًا؛ والعلاوة الدورية السنوية 3% على الأقل من الأجر التأميني بحد أدنى 350 جنيهًا؛ وقرار المجلس القومي للأجور صدر في اجتماع 15 نوفمبر 2026، ورقم القرار الرسمي المنشور لم يصدر بعد ويُستكمل فور صدوره عبر المتابعة الأسبوعية.', en:'The private-sector minimum wage is EGP 8,500 per month from 1 January 2027 (EGP 7,000 until 31 December 2026); the hourly wage is EGP 34 net; the annual periodic increment is at least 3% of the insurable wage, minimum EGP 350; the National Wage Council decision was taken at its meeting on 15 November 2026, and its official published decision number has not been issued yet — it will be added as soon as it is published, via the weekly law watch.'},
   th_basic:{ar:'الراتب', en:'Basic salary'},
   th_allow:{ar:'البدلات', en:'Allowances'},
   th_ot_hours:{ar:'ساعات إضافية', en:'Overtime hours'},
@@ -4864,13 +5238,18 @@ var I18N = {
   lbl_hours:{ar:'عدد الساعات', en:'Hours'},
   lbl_note:{ar:'ملاحظة (اختياري)', en:'Note (optional)'},
   btn_ot_save:{ar:'حفظ الساعات الإضافية', en:'Save overtime'},
-  ot_note:{ar:'الساعات المسجلة هنا تُضاف إلى الساعات المسجلة في تبويب الحضور، وكلاهما يُحتسب في الرواتب بأجر 1.5 × أجر الساعة.', en:'Hours recorded here are added to the hours in the Attendance tab; both count in payroll at 1.5 × hourly rate.'},
+  ot_note:{ar:'الساعات المسجلة هنا تُضاف إلى الساعات المسجلة في تبويب الحضور (وتُحتسب ساعات الحضور إضافية نهارية)، وتُحتسب في الرواتب حسب النوع: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (م121، قانون العمل 14 لسنة 2025). ولا تكون الساعات الإضافية إلا لضرورات عمل غير عادية، وعلى صاحب العمل إخطار الجهة الإدارية خلال 7 أيام.', en:'Hours recorded here are added to the hours in the Attendance tab (attendance overtime counts as day overtime) and are paid in payroll by type: day ×1.35 (+35%), night ×1.7 (+70%), weekly rest day ×2 with a substitute rest day the following week (Art. 121, Labour Law 14/2025). Overtime is only for unusual work necessities, and the employer must notify the administrative authority within 7 days.'},
+  ot_type_lbl:{ar:'نوع الساعات الإضافية', en:'Overtime type'},
+  ot_type_day:{ar:'نهارية (+35%)', en:'Day (+35%)'},
+  ot_type_night:{ar:'ليلية (+70%)', en:'Night (+70%)'},
+  ot_type_rest:{ar:'يوم الراحة الأسبوعية (×2)', en:'Weekly rest day (×2)'},
+  th_ot_type:{ar:'النوع', en:'Type'},
   ot_log:{ar:'سجل الساعات الإضافية', en:'Overtime log'},
   ot_total:{ar:'إجمالي ساعات الشهر:', en:'Total hours this month:'},
   th_note:{ar:'ملاحظة', en:'Note'},
   ot_empty:{ar:'لا توجد ساعات إضافية مسجلة في هذا الشهر.', en:'No overtime recorded this month.'},
   ot_rep_title:{ar:'تقرير الساعات الإضافية الشهري', en:'Monthly overtime report'},
-  ot_rep_note:{ar:'يشمل ساعات سجل الساعات الإضافية وساعات الحضور معاً لنفس الشهر، بأجر 1.5 × أجر الساعة — نفس الأجر المحتسب في الرواتب.', en:'Includes both the overtime log hours and the attendance overtime hours for the same month, at 1.5 × hourly rate — the same pay used in payroll.'},
+  ot_rep_note:{ar:'يشمل ساعات سجل الساعات الإضافية وساعات الحضور معاً لنفس الشهر، بأجر حسب النوع — نهارية ×1.35، ليلية ×1.7، يوم الراحة الأسبوعية ×2 — نفس الأجر المحتسب في الرواتب.', en:'Includes both the overtime log hours and the attendance overtime hours for the same month, paid by type — day ×1.35, night ×1.7, weekly rest day ×2 — the same pay used in payroll.'},
   th_rate:{ar:'أجر الساعة', en:'Hourly rate'},
   btn_ot_rep_exp:{ar:'تصدير التقرير CSV', en:'Export report CSV'},
   btn_ot_rep_print:{ar:'طباعة التقرير', en:'Print report'},
@@ -4905,7 +5284,7 @@ var I18N = {
   pen_kind_bon:{ar:'مكافأة (إضافة)', en:'Bonus (addition)'},
   lbl_reason:{ar:'السبب', en:'Reason'},
   btn_pen_save:{ar:'حفظ', en:'Save'},
-  pen_note:{ar:'الجزاءات تُخصم والمكافآت تُضاف في راتب نفس الشهر في تبويب الرواتب.', en:'Penalties are deducted and bonuses added in the same month payroll.'},
+  pen_note:{ar:'الجزاءات تُخصم والمكافآت تُضاف في راتب نفس الشهر في تبويب الرواتب. الخصم التأديبي بحد أقصى 5 أيام من الأجر الأساسي عن المخالفة الواحدة وبحد أقصى 5 أيام في الشهر (القرار الوزاري 162 لسنة 2026)؛ والفصل كجزاء تأديبي من اختصاص المحكمة العمالية وحدها وليس صاحب العمل (م148، قانون العمل 14 لسنة 2025). غرامات قانون العمل 14 لسنة 2025: المادة 288: 500–5,000 جنيه لكل عامل لمخالفات الساعات والإجازات؛ المادة 286: 1,000–20,000 جنيه لمخالفة جدول ساعات العمل (المادة 122)؛ المادة 294: 1,000–20,000 جنيه لمخالفات التأديب.', en:'Penalties are deducted and bonuses added in the same month payroll. A disciplinary deduction is capped at 5 days of basic wage per offence and 5 days per month (Ministerial Decree 162/2026); dismissal as a disciplinary penalty is for the Labour Court alone, not the employer (Art. 148, Labour Law 14/2025). Labour Law 14/2025 fines: Art. 288: EGP 500–5,000 per worker for hours and leave violations; Art. 286: EGP 1,000–20,000 for violating the working-hours roster (Art. 122); Art. 294: EGP 1,000–20,000 for disciplinary violations.'},
   pen_list:{ar:'الجزاءات والمكافآت', en:'Penalties & bonuses'},
   th_reason:{ar:'السبب', en:'Reason'},
   pen_empty:{ar:'لا توجد جزاءات أو مكافآت في هذا الشهر.', en:'No penalties or bonuses this month.'},
@@ -4959,6 +5338,7 @@ var I18N = {
   rc_doc_form111:{ar:'استمارة 111 تأمين صحي', en:'Form 111 health insurance'},
   rc_doc_s6:{ar:'صورة س6', en:'Copy of Form S6'},
   rc_doc_folder:{ar:'دوسيه بلاستيك', en:'Plastic file folder'},
+  rc_k3b_note:{ar:'كعب العمل: لا يجوز لصاحب العمل تشغيل عامل بدونه إلا إذا سجّل العامل نفسه خلال 30 يوماً من بدء العمل، ويعيده صاحب العمل إلى جهة الإصدار خلال 45 يوماً (م33/م35، قانون العمل 14 لسنة 2025)؛ واستمارة س6 (لمن كان مؤمناً عليه لدى صاحب عمل سابق) تُقدَّم خلال أسبوع من انتهاء الخدمة.', en:'Work permit stub (كعب العمل): the employer may not employ a worker without it unless the worker registers within 30 days of starting, and the employer returns it to the issuing authority within 45 days (Arts. 33/35, Labour Law 14/2025); Form S6 (for workers previously insured with another employer) is filed within 1 week of the end of service.'},
   lbl_rc_gender:{ar:'النوع', en:'Gender'},
   rc_male:{ar:'ذكر', en:'Male'},
   rc_female:{ar:'أنثى', en:'Female'},
@@ -4980,8 +5360,17 @@ var I18N = {
   set_tax:{ar:'ضريبة الدخل (سنوياً)', en:'Income tax (annual)'},
   lbl_exemption:{ar:'الإعفاء الشخصي (جنيه/سنة)', en:'Personal exemption (EGP/year)'},
   lbl_bands:{ar:'شرائح الضريبة السنوية', en:'Annual tax bands'},
-  set_bands_note:{ar:'0% حتى 40,000 — 10% حتى 55,000 — 15% حتى 70,000 — 20% حتى 200,000 — 22.5% حتى 400,000 — 25% حتى 1,200,000 — 27.5% فوق ذلك (مع استبعاد الشرائح الدنيا للدخول فوق 600,000)', en:'0% up to 40,000 — 10% up to 55,000 — 15% up to 70,000 — 20% up to 200,000 — 22.5% up to 400,000 — 25% up to 1,200,000 — 27.5% above (with lower-band elimination for income above 600,000)'},
+  set_bands_note:{ar:'0% حتى 40,000 — 10% حتى 55,000 — 15% حتى 70,000 — 20% حتى 200,000 — 22.5% حتى 400,000 — 25% حتى 1,200,000 — وفوق 1,200,000 تُفرض ضريبة موحدة 27.5% على كامل المبلغ (مع استبعاد الشرائح الدنيا للدخول فوق 600,000)', en:'0% up to 40,000 — 10% up to 55,000 — 15% up to 70,000 — 20% up to 200,000 — 22.5% up to 400,000 — 25% up to 1,200,000 — and above 1,200,000 a flat 27.5% on the whole amount (with lower-band elimination for income above 600,000)'},
   set_ins:{ar:'التأمينات الاجتماعية (شهرياً)', en:'Social insurance (monthly)'},
+  set_ins27:{ar:'التأمينات الاجتماعية — من 1 يناير 2027', en:'Social insurance — from 1 January 2027'},
+  lbl_ins_emp27:{ar:'حصة الموظف % (من 1 يناير 2027)', en:'Employee share % (from 1 January 2027)'},
+  lbl_ins_er27:{ar:'حصة صاحب العمل % (من 1 يناير 2027)', en:'Employer share % (from 1 January 2027)'},
+  lbl_ins_min27:{ar:'الحد الأدنى للأجر التأميني (جنيه/شهر) (من 1 يناير 2027)', en:'Minimum insurable wage (EGP/month) (from 1 January 2027)'},
+  lbl_ins_max27:{ar:'الحد الأقصى للأجر التأميني (جنيه/شهر) (من 1 يناير 2027)', en:'Maximum insurable wage (EGP/month) (from 1 January 2027)'},
+  set_ot:{ar:'الساعات الإضافية (قانون العمل 14 لسنة 2025، م121)', en:'Overtime (Labour Law 14/2025, Art. 121)'},
+  lbl_ot_day:{ar:'نهارية (× أجر الساعة، +35%)', en:'Day (× hourly rate, +35%)'},
+  lbl_ot_night:{ar:'ليلية (× أجر الساعة، +70%)', en:'Night (× hourly rate, +70%)'},
+  lbl_ot_rest:{ar:'يوم الراحة الأسبوعية (× أجر الساعة)', en:'Weekly rest day (× hourly rate)'},
   lbl_ins_emp:{ar:'حصة الموظف %', en:'Employee share %'},
   lbl_ins_er:{ar:'حصة صاحب العمل %', en:'Employer share %'},
   lbl_martyrs:{ar:'صندوق الشهداء % من الإجمالي', en:'Martyrs Fund % of gross'},
@@ -5040,8 +5429,8 @@ var I18N = {
   shift_night:{ar:'ليلية (23:30 – 07:30)', en:'Night (23:30–07:30)'},
   shift_day12:{ar:'12 ساعة نهارية (07:30 – 19:30)', en:'12h day (07:30–19:30)'},
   shift_night12:{ar:'12 ساعة ليلية (19:30 – 07:30)', en:'12h night (19:30–07:30)'},
-  shift_16h:{ar:'16 ساعة (15:30 – 07:30)', en:'16h (15:30–07:30)'},
   shift_rotating:{ar:'متناوبة (دوّارة)', en:'Rotating'},
+  shift_legacy_16h:{ar:'16 ساعة (قديمة — تُعامل كليلية 12 ساعة)', en:'16h (legacy — treated as 12h night)'},
   ins_fixed:{ar:'مبلغ ثابت (جنيه)', en:'Fixed amount (EGP)'},
   ins_percent:{ar:'نسبة % من الراتب', en:'Percent % of salary'},
   ins_wage_ph:{ar:'افتراضياً = الراتب الأساسي', en:'Default = basic salary'},
@@ -5098,13 +5487,15 @@ var I18N = {
   th_day:{ar:'اليوم', en:'Day'},
   lbl_year:{ar:'السنة', en:'Year'},
   eos_title:{ar:'حاسبة مكافأة نهاية الخدمة', en:'End-of-Service Calculator'},
-  eos_law_note:{ar:'وفق قانون العمل 14 لسنة 2025 (ساري من 1 سبتمبر 2025): لا توجد مكافأة نهاية خدمة عامة لكل عامل. تُستحق المكافأة في حالات محددة فقط: العمل بعد الستين بلا حقوق تأمينية (م172: نصف شهر عن كل سنة من أول 5 سنوات، وشهر عن كل سنة بعدها)، أو إنهاء صاحب العمل لعقد محدد المدة (م154: شهر عن كل سنة)، أو الإنهاء لأسباب اقتصادية (م241: شهر عن أول 5 سنوات وشهر ونصف بعدها). والفصل غير المشروع له تعويض مستقل لا يقل عن شهرين عن كل سنة (م165). هذه أداة حسابية استرشادية وليست استشارة قانونية.', en:'Under Labour Law 14/2025 (in force from 1 September 2025): there is no general end-of-service gratuity for every worker. Gratuity is due only in specific cases: work after age 60 with no insurance rights (Art. 172: half a month\u2019s wage for each of the first five years, and one month\u2019s wage for each year after), or the employer ending a fixed-term contract (Art. 154: one month\u2019s wage per year), or termination for economic reasons (Art. 241: one month per year for the first five years and one and a half months per year after). Unlawful dismissal carries separate compensation of at least two months\u2019 wage per year (Art. 165). This is a calculation aid, not legal advice.'},
+  eos_law_note:{ar:'وفق قانون العمل 14 لسنة 2025 (ساري من 1 سبتمبر 2025): لا توجد مكافأة نهاية خدمة عامة لكل عامل. تُستحق المكافأة في حالات محددة فقط: العمل بعد الستين بلا حقوق تأمينية (م172: نصف شهر عن كل سنة من أول 5 سنوات، وشهر عن كل سنة بعدها)، أو إنهاء صاحب العمل لعقد محدد المدة لأكثر من 5 سنوات (م154: شهر عن كل سنة — ونطاقها للعقود محددة المدة الأقصر ما زال قيد التوضيح في التطبيق العملي)، أو الإنهاء لأسباب اقتصادية (م241: شهر عن أول 5 سنوات وشهر ونصف بعدها). والفصل غير المشروع له تعويض مستقل لا يقل عن شهرين عن كل سنة (م165). هذه أداة حسابية استرشادية وليست استشارة قانونية.', en:'Under Labour Law 14/2025 (in force from 1 September 2025): there is no general end-of-service gratuity for every worker. Gratuity is due only in specific cases: work after age 60 with no insurance rights (Art. 172: half a month’s wage for each of the first five years, and one month’s wage for each year after), or the employer ending a fixed-term contract of more than 5 years (Art. 154: one month’s wage per year — the scope for shorter fixed-term contracts is still being clarified in practice), or termination for economic reasons (Art. 241: one month per year for the first five years and one and a half months per year after). Unlawful dismissal carries separate compensation of at least two months’ wage per year (Art. 165). This is a calculation aid, not legal advice.'},
   eos_manual:{ar:'إدخال يدوي', en:'Manual entry'},
   eos_wage_lbl:{ar:'الأجر الشهري', en:'Monthly wage'},
   eos_years_lbl:{ar:'سنوات الخدمة', en:'Years of service'},
   eos_reason_lbl:{ar:'سبب انتهاء العمل', en:'Reason for termination'},
   eos_r172:{ar:'العمل بعد سن الستين بلا حقوق تأمينية (م172)', en:'Work after age 60 with no insurance rights (Art. 172)'},
-  eos_r154:{ar:'إنهاء صاحب العمل لعقد محدد المدة (م154)', en:'Employer ends a fixed-term contract (Art. 154)'},
+  eos_r154:{ar:'إنهاء صاحب العمل لعقد محدد المدة (أكثر من 5 سنوات) (م154)', en:'Employer ends a fixed-term contract (more than 5 years) (Art. 154)'},
+  eos_info_title:{ar:'ملاحظات إنهاء الخدمة', en:'End-of-service notes'},
+  eos_info_note:{ar:'الإخطار بإنهاء العقد غير محدد المدة: 3 أشهر من أي من الطرفين مهما كانت مدة الخدمة (م156) — ولا يجوز الإخطار أثناء الإجازة، ويستحق العامل يوماً مدفوع الأجر أسبوعياً للبحث عن عمل. الاستقالة (م167): كتابية وموقعة ومعتمدة من مكتب العمل، ولصاحب العمل 10 أيام للبت فيها وإلا اعتُبرت مقبولة، ويجوز للعامل سحبها خلال 10 أيام من إخطاره بالقبول. الوفاة أثناء الخدمة (م169): تصرف الأسرة أجر شهرين مصروفات جنازة بحد أدنى 1,000 جنيه. التسوية النهائية (م108): الأجر حتى آخر يوم + القيمة النقدية لرصيد الإجازات غير المستعمل + بدل الإخطار إن استحق، كلها خلال 7 أيام من مطالبة العامل؛ وشهادة الخدمة خلال 15 يوماً من طلبها (م175). هذه أداة حسابية استرشادية وليست استشارة قانونية.', en:'Notice for ending an open-ended contract: 3 months from either party regardless of length of service (Art. 156) — notice may not be given during leave, and the worker gets 1 paid day per week to look for work. Resignation (Art. 167): written, signed and approved by the labour office; the employer has 10 days to decide, otherwise it is deemed accepted, and the worker may withdraw it within 10 days of being notified of acceptance. Death in service (Art. 169): the family receives 2 months’ wage for funeral expenses, minimum 1,000 EGP. Final settlement (Art. 108): wage to the last day + cash value of the unused leave balance + notice pay if due, all within 7 days of the worker’s claim; the service certificate within 15 days of the request (Art. 175). This is a calculation aid, not legal advice.'},
   eos_r241:{ar:'الإنهاء لأسباب اقتصادية — إغلاق/تقليص (م241)', en:'Termination for economic reasons — closure/downsizing (Art. 241)'},
   eos_r165:{ar:'الفصل غير المشروع (م165)', en:'Unlawful dismissal (Art. 165)'},
   eos_r_none:{ar:'الاستقالة أو انتهاء العقد بانقضاء مدته (لا مكافأة قانونية)', en:'Resignation or expiry of the contract term (no statutory gratuity)'},
@@ -5135,7 +5526,8 @@ var I18N = {
   lbl_eos_241_after:{ar:'أجر كل سنة تالية — أسباب اقتصادية (م241) (شهر)', en:'Wage per later year — economic reasons (Art. 241) (months)'},
   lbl_eos_165:{ar:'أجر كل سنة — الفصل غير المشروع (م165) (شهر، حد أدنى)', en:'Wage per year — unlawful dismissal (Art. 165) (months, minimum)'},
   ins_title:{ar:'ملف التأمينات الاجتماعية', en:'Social Insurance File'},
-  ins_note:{ar:'حصص التأمينات تُحسب من الأجر التأميني (بحد أدنى وأقصى من الإعدادات) بنفس نسب كشف الرواتب: حصة الموظف 11% وحصة صاحب العمل 18.75% حسب قانون التأمينات الاجتماعية 148 لسنة 2019.', en:'Contributions are calculated on the insurable wage (min/max from Settings) at the same rates as payroll: employee 11% and employer 18.75% per Social Insurance Law 148/2019.'},
+  ins_note:{ar:'حصص التأمينات تُحسب من الأجر التأميني (بحد أدنى وأقصى من الإعدادات) بنفس نسب كشف الرواتب: حصة الموظف 11% وحصة صاحب العمل 18.75% حتى 31 ديسمبر 2026، ومن 1 يناير 2027: 11.5% و19.25%، والحدان 3,200–19,300 جنيه — حسب قانون التأمينات الاجتماعية 148 لسنة 2019.', en:'Contributions are calculated on the insurable wage (min/max from Settings) at the same rates as payroll: employee 11% and employer 18.75% until 31 December 2026, and from 1 January 2027: 11.5% and 19.25%, with limits of 3,200–19,300 EGP — per Social Insurance Law 148/2019.'},
+  ins_proc_note:{ar:'إجراءات ومواعيد التأمينات (قانون 148 لسنة 2019): استمارة س1 خلال أسبوعين من الالتحاق؛ س2 عند تغيير الأجر (التعديل السنوي في يناير)؛ س6 خلال أسبوع من انتهاء الخدمة (يتداول أيضاً رقم أسبوعين — الأسبوع هو الموعد الآمن)؛ الاشتراكات مستحقة في أول الشهر التالي، ولا مبلغ إضافي إذا دُفعت خلال 15 يوماً؛ التأخير: متوسط عائد أذون الخزانة + 2% شهرياً؛ المعاش: سن 60 + 15 سنة اشتراك؛ الحد الأدنى للمعاش 1,755 جنيه (2026) و2,080 جنيه من يناير 2027، والحد الأقصى 13,360 جنيه؛ إصابة العمل: استمارة 22 فوراً، وإبلاغ الشرطة خلال 48 ساعة، والحادث الجسيم للجهة الإدارية خلال 24 ساعة؛ الأجر التأميني = أجر يناير ويثبت طوال السنة.', en:'Insurance procedures and deadlines (Law 148/2019): Form S1 within 2 weeks of joining; S2 on a wage change (the January annual amendment); S6 within 1 week of the end of service (a 2-week figure also circulates — 1 week is the safe deadline); contributions are due on the 1st of the following month, with no additional amount if paid within 15 days; late payment: Treasury-bill average return + 2% monthly; pension: age 60 + 15 years of contributions; minimum pension 1,755 EGP (2026) and 2,080 EGP from January 2027, maximum 13,360 EGP; work injury: Form 22 immediately, police within 48 hours, a grave accident to the administrative authority within 24 hours; the insurable wage is the January wage, fixed for the year.'},
   ins_rep_title:{ar:'تقرير التأمينات الشهرية', en:'Monthly Insurance Report'},
   ins_missing_note:{ar:'موظفون بلا رقم تأميني', en:'Employees without an insurance number'},
   ins_no_number:{ar:'بلا رقم', en:'No number'},
@@ -5145,15 +5537,15 @@ var I18N = {
   ins_tot_all:{ar:'الإجمالي الكلي', en:'Grand total'},
   th_ins_no:{ar:'الرقم التأميني', en:'Insurance number'},
   th_ins_wage:{ar:'الأجر التأميني', en:'Insurable wage'},
-  th_ins_emp:{ar:'حصة الموظف (11%)', en:'Employee share (11%)'},
-  th_ins_er:{ar:'حصة صاحب العمل (18.75%)', en:'Employer share (18.75%)'},
+  th_ins_emp:{ar:'حصة الموظف', en:'Employee share'},
+  th_ins_er:{ar:'حصة صاحب العمل', en:'Employer share'},
   th_ins_total:{ar:'الإجمالي', en:'Total'},
   btn_ins_exp:{ar:'تصدير تقرير التأمينات CSV', en:'Export insurance report CSV'},
   btn_ins_print:{ar:'طباعة التقرير', en:'Print report'},
   lbl_ins_number:{ar:'الرقم التأميني (اختياري)', en:'Insurance number (optional)'},
   lbl_ins_number_note:{ar:'يُستخدم في تقرير التأمينات الشهرية. اتركه فارغاً إذا لم يكن معروفاً.', en:'Used in the monthly insurance report. Leave blank if unknown.'},
   hol_title:{ar:'الإجازات الرسمية المصرية', en:'Egyptian Public Holidays'},
-  hol_note:{ar:'القائمة القياسية للعطلات الرسمية — راجع التواريخ مع إعلان مجلس الوزراء قبل الاعتماد، ويمكنك إضافة أو حذف أي عطلة.', en:'The standard list of official holidays — verify the dates against the Cabinet announcement before relying on it; you can add or remove any holiday.'},
+  hol_note:{ar:'العطلات الرسمية وفق القرار الوزاري 294 لسنة 2025 (12 مناسبة؛ القرار يمنح عيد الفطر يومين وعيد الأضحى 3 أيام بما فيها يوم عرفة، وإعلان مجلس الوزراء السنوي يمدّهما عادةً — أكّد كل سنة). التواريخ تقديرات — راجعها مع إعلان مجلس الوزراء قبل الاعتماد، ويمكنك إضافة أو حذف أي عطلة.', en:'Public holidays under Ministerial Decree 294/2025 (12 occasions; the decree grants Eid al-Fitr 2 days and Eid al-Adha 3 days including Arafat day, and the Cabinet’s annual announcement usually extends them — confirm each year). Dates are estimates — verify them against the Cabinet announcement before relying on them; you can add or remove any holiday.'},
   hol_count_lbl:{ar:'عدد العطلات هذه السنة', en:'Holidays this year'},
   hol_days_unit:{ar:'يوم', en:'days'},
   hol_add_title:{ar:'إضافة عطلة رسمية', en:'Add a public holiday'},
@@ -5257,6 +5649,8 @@ var I18N = {
   nav_training:{ar:'التدريب والشهادات', en:'Training & Certificates'},
   ro_title:{ar:'جدول الورديات الشهري', en:'Monthly shift roster'},
   ro_note:{ar:'اختر وردية كل موظف في كل يوم من الشهر. أيام الجمعة والسبت مظللة (عطلة أسبوعية). التعارضات تظهر أسفل النموذج.', en:'Pick each employee’s shift for every day of the month. Fridays and Saturdays are shaded (weekend). Conflicts appear below the form.'},
+  ro_cap_note:{ar:'أقصى مدة للتواجد اليومي في المنشأة 12 ساعة (م121، قانون العمل 14 لسنة 2025: «وفي جميع الأحوال»)؛ لا يوجد قرار وزاري يجيز وردية 16 ساعة، واتفاق العاملين بينهم على المبادلة لا يرفع السقف (م6: بطلان أي اتفاق ينتقص من حقوق العامل)؛ ومبادلة 4 ساعات خيار متاح فقط وليست قاعدة أساسية ولا حقًا قانونيًا ولا أجرًا إضافيًا — أكّد مع الشؤون القانونية قبل الاعتماد عليها.', en:'Maximum daily presence in the establishment is 12 hours (Art. 121, Labour Law 14/2025: “in all cases”); no ministerial decision authorises a 16-hour shift, and an agreement between employees to swap does not lift the cap (Art. 6: any agreement reducing a worker’s rights is void); a 4-hour swap is only an available option — not a basic rule, not a legal right, and never overtime pay — confirm with legal affairs before relying on it.'},
+  ro_art122_note:{ar:'جدول الورديات يجب أن يكون معلنًا ومُخطَرًا به للجهة الإدارية عند أي تعديل (المادة 122، قانون العمل 14 لسنة 2025) — والمبادلات غير المثبتة في الجدول مخالفة مستقلة.', en:'The shift roster must be announced and notified to the administrative authority on any change (Art. 122, Labour Law 14/2025) — swaps not recorded in the roster are a separate violation.'},
   ro_fill:{ar:'تعبئة من الورديات الافتراضية', en:'Fill from default shifts'},
   ro_clear:{ar:'مسح جدول الشهر', en:'Clear this month'},
   ro_export:{ar:'تصدير الجدول CSV', en:'Export roster CSV'},
@@ -5272,7 +5666,7 @@ var I18N = {
   swap_title:{ar:'رصيد التبديل بين الورديات', en:'Shift-swap balance'},
   swap_note:{ar:'ساعات التبديل توازن بعضها بعضاً ولا تُحتسب ساعات إضافية — يوم الانصراف المبكر (−4 ساعات) يقابله يوم التغطية (+4 ساعات).', en:'Swap hours balance each other out and are NOT counted as overtime — an early-leave day (−4 hours) is offset by a cover day (+4 hours).'},
   swap_th_early:{ar:'أيام الانصراف المبكر', en:'Early-leave days'},
-  swap_th_cover:{ar:'أيام التغطية (16 ساعة)', en:'Cover days (16h)'},
+  swap_th_cover:{ar:'أيام التغطية', en:'Cover days'},
   swap_th_net:{ar:'الصافي (ساعات)', en:'Net (hours)'},
   swap_empty:{ar:'لا توجد أيام تبديل في هذا الشهر.', en:'No swap days this month.'},
   an_title:{ar:'تحليلات الموارد البشرية', en:'HR analytics'},
@@ -5289,6 +5683,8 @@ var I18N = {
   an_no_data:{ar:'لا توجد بيانات كافية لهذا الشهر بعد.', en:'Not enough data for this month yet.'},
   ct_title:{ar:'مولّد عقود العمل', en:'Employment contract generator'},
   ct_legal_note:{ar:'تنبيه: هذا عقد نموذجي وفقًا لقانون العمل المصري رقم 14 لسنة 2025 (ساري منذ 1 سبتمبر 2025) — يجب مراجعته من الشؤون القانونية قبل التوقيع والاستخدام. التطبيق لا يقدم استشارة قانونية.', en:'Note: this is a template contract under Egyptian Labour Law 14/2025 (in force since 1 September 2025) — it must be reviewed by legal affairs before signing and use. The app does not provide legal advice.'},
+  ct_req_note:{ar:'متطلبات العقد (م89 + القرار الوزاري 214 لسنة 2025): يُحرَّر كتابةً باللغة العربية في 4 نسخ (صاحب العمل، العامل، مكتب التأمينات المختص، مديرية العمل)، ويجب أن يذكر تاريخ بدء العمل واسم صاحب العمل وعنوان مكان العمل واسم العامل ومؤهله ومهنته ورقمه التأميني ومحل إقامته ورقم بطاقته وطبيعة العمل والأجر وطريقة وموعد صرفه وجميع المزايا النقدية والعينية؛ ويُخطَر مديرية العمل خلال 15 يوماً من تجديد العقد محدد المدة أو عدم تجديده أو إنهائه، ويُحفظ ملف الخدمة 5 سنوات على الأقل بعد انتهاء العلاقة.', en:'Contract requirements (Art. 89 + Ministerial Decree 214/2025): the contract must be in writing, in Arabic, in 4 copies (employer, worker, competent insurance office, labour directorate), and must state the start date, the employer’s name and workplace address, the worker’s name, qualification, occupation, insurance number, residence and ID, the nature of the work, and the wage with its payment method and time plus all cash and in-kind benefits; the directorate must be notified within 15 days of renewing, not renewing or ending a fixed-term contract, and the service file must be kept for at least 5 years after the relationship ends.'},
+  ct_ins_no:{ar:'الرقم التأميني للطرف الثاني: {ins}.', en:'Second party’s insurance number: {ins}.'},
   ct_company:{ar:'اسم الشركة', en:'Company name'},
   ct_address:{ar:'عنوان الشركة', en:'Company address'},
   ct_rep:{ar:'ممثل الشركة (الموقّع)', en:'Company representative (signatory)'},
@@ -5330,6 +5726,8 @@ var I18N = {
   ct_a8_b:{ar:'ينتهي هذا العقد وفقًا لأحكام قانون العمل رقم 14 لسنة 2025، وتُحسب مكافأة نهاية الخدمة وفقًا لأحكام القانون.', en:'This contract ends in accordance with the provisions of Labour Law 14/2025, and the end-of-service gratuity is calculated in accordance with the provisions of the Law.'},
   ct_a9_t:{ar:'المادة التاسعة: أحكام عامة', en:'Article 9: General provisions'},
   ct_a9_b:{ar:'يخضع هذا العقد لأحكام قانون العمل رقم 14 لسنة 2025، ويختص مكتب العمل والمحكمة العمالية بنظر أي نزاع ينشأ عنه.', en:'This contract is governed by Labour Law 14/2025, and the labour office and the labour court have jurisdiction over any dispute arising from it.'},
+  ct_a10_t:{ar:'المادة العاشرة: الإخطار بإنهاء العقد', en:'Article 10: Notice of termination'},
+  ct_a10_b:{ar:'يجوز لأي من الطرفين إنهاء العقد غير محدد المدة بإخطار كتابي قبل 3 أشهر، مهما كانت مدة الخدمة، ولا يجوز الإخطار أثناء إجازة العامل؛ ويستحق العامل يوماً مدفوع الأجر أسبوعياً للبحث عن عمل خلال فترة الإخطار، وفقاً للمادة 156 من قانون العمل رقم 14 لسنة 2025.', en:'Either party may end an open-ended contract by written notice 3 months in advance, regardless of length of service; notice may not be given during the worker’s leave; and the worker is entitled to 1 paid day per week to look for work during the notice period, per Article 156 of Labour Law 14/2025.'},
   ct_sig1:{ar:'الطرف الأول (عن الشركة)', en:'First party (for the company)'},
   ct_sig2:{ar:'الطرف الثاني (الموظف)', en:'Second party (employee)'},
   tr_new:{ar:'تسجيل دورة تدريبية / شهادة', en:'Add training course / certificate'},
@@ -5360,8 +5758,9 @@ var I18N = {
   nav_investigations:{ar:'التحقيقات', en:'Investigations'},
   nav_buslines:{ar:'خطوط الباصات', en:'Bus Lines'},
   nav_closing:{ar:'إقفال الشهر', en:'Month-End Closing'},
+  nav_meals:{ar:'وجبات رمضان', en:'Ramadan Meals'},
   ra_title:{ar:'مخطط ساعات رمضان والمواسم', en:'Ramadan & seasonal-hours planner'},
-  ra_note:{ar:'حدّد فترة رمضان وساعات العمل المخفّضة، ثم طبّقها على جدول الورديات — تظهر أيام رمضان في الجدول بوردية «رمضان» المميزة. تواريخ رمضان تقدير فلكي — أكّدها مع إعلان دار الإفتاء قبل الاعتماد.', en:'Set the Ramadan period and reduced working hours, then apply them to the roster — Ramadan days appear in the roster with the distinct “Ramadan” shift. Ramadan dates are an astronomical estimate — confirm them with the official announcement before relying on them.'},
+  ra_note:{ar:'تخفيض ساعات العمل في رمضان سياسة شركة / عرف وليس حقاً قانونياً — القانون لا ينص على أي تخفيض لساعات رمضان، والحد القانوني 8 ساعات يومياً / 48 ساعة أسبوعياً (م117–121) يسري طوال السنة. حدّد فترة رمضان وساعات العمل المخفّضة كسياسة داخلية، ثم طبّقها على جدول الورديات — تظهر أيام رمضان في الجدول بوردية «رمضان» المميزة. تواريخ رمضان تقدير فلكي — أكّدها مع إعلان دار الإفتاء قبل الاعتماد.', en:'Reducing working hours in Ramadan is company policy / custom, not a legal entitlement — the law provides no Ramadan hours reduction, and the statutory limit of 8 hours a day / 48 hours a week (Arts. 117–121) applies year-round. Set the Ramadan period and reduced hours as an internal policy, then apply them to the roster — Ramadan days appear in the roster with the distinct “Ramadan” shift. Ramadan dates are an astronomical estimate — confirm them with the official announcement before relying on them.'},
   ra_day_start:{ar:'بداية الوردية النهارية في رمضان', en:'Ramadan day-shift start'},
   ra_day_end:{ar:'نهاية الوردية النهارية في رمضان', en:'Ramadan day-shift end'},
   ra_night_start:{ar:'بداية الوردية الليلية في رمضان', en:'Ramadan night-shift start'},
@@ -5380,6 +5779,44 @@ var I18N = {
   ra_night_hrs:{ar:'ساعات الوردية الليلية', en:'Night-shift hours'},
   ra_total_note:{ar:'إجمالي ساعات رمضان لكل موظف = أيام العمل × ساعات ورديته. ساعات رمضان المخفّضة لا تُحتسب ساعات إضافية ولا تُخصم من الأجر — الوردية نفسها أقصر في هذه الفترة.', en:'Each employee’s total Ramadan hours = working days × their shift hours. Reduced Ramadan hours are not counted as overtime and are not deducted from pay — the shift itself is shorter in this period.'},
   ra_dates_err:{ar:'أدخل تواريخ رمضان كاملة وصحيحة (البداية قبل النهاية) وساعات بداية ونهاية لكل وردية.', en:'Enter complete, valid Ramadan dates (start before end) and start/end times for both shifts.'},
+  ra_open_meals:{ar:'وجبات رمضان', en:'Ramadan meals'},
+  me_title:{ar:'وجبات رمضان', en:'Ramadan Meals'},
+  me_note:{ar:'في رمضان تصرف الشركة وجبة لكل عامل حاضر في الشيفت التاني + عصير واحد لكل عامل، طوال الشهر كامل. الوجبات ميزة تقدّمها الشركة وليست حقاً قانونياً. سجّل كل يوم عدد الحاضرين في الشيفت التاني، وتُحسب الوجبات والعصير تلقائياً (وجبة وعصير لكل حاضر).', en:'In Ramadan the company serves one meal to every worker attending the second shift, plus one juice per worker, for the whole month. Meals are a company benefit, not a legal entitlement. Record each day’s second-shift headcount; meals and juice are calculated automatically (one meal and one juice per attendee).'},
+  me_setup:{ar:'إعداد شهر رمضان', en:'Ramadan month setup'},
+  me_year:{ar:'سنة رمضان', en:'Ramadan year'},
+  me_start:{ar:'بداية الشهر', en:'Month start'},
+  me_days:{ar:'عدد أيام الشهر', en:'Days in month'},
+  me_confirmed:{ar:'تم تأكيد التواريخ برؤية الهلال', en:'Dates confirmed by moon sighting'},
+  me_confirmed_note:{ar:'تواريخ رمضان تقدير فلكي — تُؤكد برؤية الهلال وإعلان دار الإفتاء قبل الاعتماد عليها، ويُعدَّل عدد الأيام (28/29/30) حسب ثبوت الشهر.', en:'Ramadan dates are an astronomical estimate — confirm them by moon sighting and the official announcement before relying on them, and adjust the day count (28/29/30) once the month is confirmed.'},
+  me_save:{ar:'حفظ إعدادات الشهر', en:'Save month settings'},
+  me_preset_2027:{ar:'تعبئة رمضان 2027', en:'Fill Ramadan 2027'},
+  me_saved:{ar:'تم حفظ إعدادات شهر رمضان.', en:'Ramadan month settings saved.'},
+  me_setup_err:{ar:'أدخل سنة صحيحة وتاريخ بداية صحيح وعدد أيام 28 أو 29 أو 30.', en:'Enter a valid year, a valid start date and 28, 29 or 30 days.'},
+  me_dropped:{ar:'تم حذف {n} سجل خارج النطاق الجديد.', en:'{n} record(s) outside the new range were removed.'},
+  me_entry:{ar:'تسجيل عدد يوم', en:'Record a day’s headcount'},
+  me_count:{ar:'عدد الحاضرين في الشيفت التاني', en:'Second-shift attendees'},
+  me_count_short:{ar:'الحاضرون', en:'Attendees'},
+  me_count_err:{ar:'أدخل عدداً صحيحاً (صفر أو أكثر) لعدد الحاضرين.', en:'Enter a whole number (zero or more) for the attendees.'},
+  me_add:{ar:'حفظ عدد اليوم', en:'Save day’s headcount'},
+  me_saved_day:{ar:'تم حفظ عدد اليوم.', en:'Day’s headcount saved.'},
+  me_day_out_err:{ar:'التاريخ خارج شهر رمضان المحدد في الإعدادات — حدّث إعدادات الشهر أولاً.', en:'The date is outside the Ramadan month set above — update the month settings first.'},
+  me_table:{ar:'جدول وجبات الشهر', en:'Month meals table'},
+  me_th_meals:{ar:'وجبات', en:'Meals'},
+  me_th_juice:{ar:'عصير', en:'Juice'},
+  me_total_meals:{ar:'إجمالي الوجبات', en:'Total meals'},
+  me_total_juice:{ar:'إجمالي العصير', en:'Total juice'},
+  me_days_served:{ar:'أيام الصرف', en:'Days served'},
+  me_avg_count:{ar:'متوسط الحاضرين يومياً', en:'Average attendees per day'},
+  me_empty:{ar:'لم تُسجَّل أعداد بعد لهذا الشهر — سجّل أول يوم من النموذج أعلاه.', en:'No headcounts recorded for this month yet — record the first day from the form above.'},
+  me_del_c:{ar:'سيتم حذف عدد هذا اليوم نهائياً. متابعة؟', en:'This day’s headcount will be permanently deleted. Continue?'},
+  me_day_sheet:{ar:'ورقة اليوم', en:'Daily sheet'},
+  me_day_note:{ar:'اطبع ورقة اليوم بعد تسجيل العدد كل يوم، واطبع الملف الشهري كاملاً في نهاية الشهر — الورقة والملف جاهزان للتوقيع والحفظ في ملفات الشركة.', en:'Print the daily sheet after recording each day’s headcount, and print the full monthly file at the end of the month — the sheet and the file are ready to sign and keep in the company files.'},
+  me_second_shift:{ar:'الصرف للشيفت التاني فقط: وجبة + عصير واحد لكل عامل حاضر.', en:'Second shift only: one meal + one juice per attending worker.'},
+  me_prepared_by:{ar:'إعداد', en:'Prepared by'},
+  me_received_by:{ar:'استلام', en:'Received by'},
+  me_print_day:{ar:'طباعة ورقة اليوم', en:'Print daily sheet'},
+  me_print_month:{ar:'طباعة الملف الشهري', en:'Print monthly file'},
+  me_export:{ar:'تصدير الشهر CSV', en:'Export month CSV'},
   seas_title:{ar:'الجداول الموسمية', en:'Seasonal schedules'},
   seas_note:{ar:'فترات عمل موسمية أخرى (مثلاً جدول الصيف أو جدول الشتاء) بساعات مختلفة. زر «تطبيق» يعبّئ الورديات الافتراضية لكل موظف في أيام الفترة (الأحد–الخميس) داخل جدول الورديات.', en:'Other seasonal working periods (e.g. a summer or winter schedule) with different hours. The “Apply” button fills each employee’s default shift on the working days of the period (Sun–Thu) in the roster.'},
   seas_name:{ar:'اسم الموسم', en:'Season name'},
@@ -5396,7 +5833,7 @@ var I18N = {
   seas_day_start:{ar:'بداية العمل اليومي', en:'Daily work start'},
   seas_day_end:{ar:'نهاية العمل اليومي', en:'Daily work end'},
   inv_new:{ar:'تسجيل تحقيق / إنذار / جزاء', en:'Record an investigation / warning / penalty'},
-  inv_note:{ar:'هذا السجل يوثّق التحقيقات والإنذارات ولفت النظر — أما الخصومات المالية فتُسجَّل في تبويب «الجزاءات والمكافآت» وتظهر في الرواتب.', en:'This log records investigations, warnings and notices — financial deductions are recorded in the “Penalties & Bonuses” tab and appear in payroll.'},
+  inv_note:{ar:'هذا السجل يوثّق التحقيقات والإنذارات ولفت النظر — أما الخصومات المالية فتُسجَّل في تبويب «الجزاءات والمكافآت» وتظهر في الرواتب. التحقيق يبدأ خلال 7 أيام من اكتشاف المخالفة ويستمر 3 أشهر كحد أقصى، ولا يوقع الجزاء بعد 30 يوماً من انتهاء التحقيق (القرار الوزاري 162 لسنة 2026)؛ والفصل كجزاء تأديبي من اختصاص المحكمة العمالية وحدها (م148).', en:'This log records investigations, warnings and notices — financial deductions are recorded in the “Penalties & Bonuses” tab and appear in payroll. An investigation must start within 7 days of discovering the offence, last at most 3 months, and no penalty may be imposed more than 30 days after the investigation ends (Ministerial Decree 162/2026); dismissal as a disciplinary penalty is for the Labour Court alone (Art. 148).'},
   inv_type:{ar:'النوع', en:'Type'},
   inv_type_investigation:{ar:'تحقيق', en:'Investigation'},
   inv_type_warning:{ar:'إنذار', en:'Warning'},
@@ -5427,6 +5864,7 @@ var I18N = {
   inv_reopen_btn:{ar:'إعادة فتح', en:'Reopen'},
   bus_new:{ar:'إضافة خط باص', en:'Add bus line'},
   bus_note:{ar:'خطوط نقل الموظفين: كل خط له محطات وسعة مقاعد وسائق. السعة صفر تعني «غير محددة» — لا يُمنع إضافة ركاب حينها.', en:'Staff transport lines: each line has stops, a seat capacity and a driver. Capacity zero means “unlimited” — riders are never blocked then.'},
+  bus_transport_note:{ar:'المواصلات على الشركة لجميع الموظفين — لا يدفع العامل أي مقابل.', en:'Transport is provided by the company for all employees — the worker pays nothing.'},
   bus_name:{ar:'اسم الخط', en:'Line name'},
   bus_name_ph:{ar:'مثال: خط شبين الكوم', en:'e.g. Shebin El-Kom line'},
   bus_stops:{ar:'المحطات', en:'Stops'},
