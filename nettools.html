@@ -57,6 +57,20 @@
   .h-controls{display:flex;align-items:center;gap:8px;flex:none}
   .theme-btn,.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s ease}
   .theme-btn:hover,.lang-btn:hover{background:rgba(255,255,255,.22)}
+/* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button).
+   Shared verbatim block — already applied identically in
+   job-hunt-hub-enhanced.html and hr-application.html (round 22).
+   Uses each file's own theme variables, so it follows light/dark mode
+   automatically. The #langBtn::after chevron is a pseudo-element on
+   purpose: NetTools applyLang() rewrites #langBtn innerHTML on every
+   call, which would wipe an inline chevron element. */
+.lang-wrap{position:relative;flex:none}
+#langBtn::after{content:"▾";font-size:11px;line-height:1}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:50}
+.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start}
+.lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
+.lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
+.lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
   .theme-btn svg,.lang-btn svg{width:18px;height:18px;flex:none}
   .offline-badge{background:var(--bad);color:var(--white);border-radius:var(--r-pill);padding:3px 10px;font-size:11px;font-weight:700;display:none}
   .offline-badge.show{display:inline-block}
@@ -281,6 +295,26 @@
   .lab-toolbar .btn{width:auto;margin-top:0;min-height:36px;padding:0 14px;font-size:13px;font-weight:600;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
   .lab-toolbar .btn.on{background:var(--brand);border-color:var(--brand);color:var(--white)}
   .lab-canvas{position:relative;height:340px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;margin-bottom:12px;touch-action:none}
+/* ================= ROUND 22 — Sim Pro styles (01) =================
+   INSERT AFTER the `.lab-canvas{...}` rule (anchor A1 in README.md).
+   Mobile-first: 44px minimum touch targets, fluid widths only, no
+   fixed-pixel layout, terminal scrolls vertically, map scales with the
+   same 640x340 virtual viewBox the lab already uses. */
+  .r22-chip{min-height:44px;padding:10px 14px;font-size:14px}
+  .r22-btn{min-height:44px;padding:10px 16px}
+  .r22-term{max-height:280px;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;word-break:break-word;font-size:.82rem;line-height:1.55}
+  .r22-map{position:relative;width:100%;aspect-ratio:640/340;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;margin:10px 0;touch-action:manipulation}
+  .r22-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .r22-node{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;text-align:center;cursor:pointer;z-index:2;padding:6px 4px;border-radius:10px;border:2px solid transparent}
+  .r22-node.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .r22-node .nm{font-size:.78rem;font-weight:700}
+  .r22-node .ip{font-size:.66rem;color:var(--muted);font-family:var(--mono);word-break:break-all}
+  .r22-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .r22-row .btn{width:auto;margin-top:0}
+  .r22-score{font-weight:700}
+  .r22-legend{font-size:.82rem;color:var(--muted);line-height:1.7}
+  .r22-legend code{font-family:var(--mono);font-size:.78rem}
+  #r22Walk .review-item{margin-top:8px}
   .lab-canvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .lab-dev{position:absolute;transform:translate(-50%,-50%);width:88px;text-align:center;cursor:grab;user-select:none;z-index:2;padding:8px 4px;border-radius:10px;border:2px solid transparent}
   .lab-dev:active{cursor:grabbing}
@@ -410,6 +444,7 @@
   @media(max-width:520px){
     header{padding:0}
     .h-inner{flex-wrap:wrap;padding:12px 12px;min-height:0}
+    .h-controls{flex:1 1 auto;min-width:0;flex-wrap:wrap}
     header h1{font-size:19px}
     header p{font-size:12.5px}
     nav{padding:0 8px}
@@ -505,7 +540,7 @@
     <div class="h-controls">
       <span id="offlineBadge" class="offline-badge" data-en="Offline" data-fr="Hors ligne" data-it="Offline" data-es="Sin conexión" data-de="Offline" data-tr="Çevrimdışı" data-ar="Offline — أوفلاين">Offline — أوفلاين</span>
       <button id="themeBtn" class="theme-btn" type="button">Dark mode</button>
-      <button id="langBtn" class="lang-btn" type="button" onclick="toggleLang()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> عربي</button>
+      <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> عربي</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
       <button id="lockBtn" class="theme-btn" type="button" onclick="secLockNow()" data-en="Lock" data-fr="Verrouiller" data-it="Blocca" data-es="Bloquear" data-de="Sperren" data-tr="Kilitle" data-ar="قفل"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lbl">قفل</span></button>
       <button id="acctBtn" class="lang-btn" type="button" onclick="showPanel('account')" data-en="Account" data-fr="Compte" data-it="Account" data-es="Cuenta" data-de="Konto" data-tr="Hesap" data-ar="حسابي"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="lbl">حسابي</span></button>
     </div>
@@ -778,6 +813,7 @@
       <div class="msg" id="finalMsg"></div>
       <button class="btn" onclick="restartQuiz()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Restart quiz</button>
     </div>
+  </section>
 
   <!-- ============ SUBNETTING PRACTICE ============ -->
   <section id="panel-practice" class="panel">
@@ -1093,7 +1129,6 @@
       <div id="dashBadges" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"></div>
     </div>
   </section>
-  </section>
   <!-- ============ BATCH 1: TROUBLESHOOTING SIMULATOR ============ -->
   <section id="panel-sim" class="panel">
     <button class="lesson-btn" type="button" onclick="showLesson('sim')" data-en="Watch the lesson" data-ar="شاهد الشرح"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="lbl">شاهد الشرح</span></button>
@@ -1101,6 +1136,43 @@
       <div class="quiz-meta"><span data-en="Troubleshooting Simulator" data-fr="Simulateur de dépannage" data-it="Simulatore di risoluzione problemi" data-es="Simulador de solución de problemas" data-de="Simulator zur Fehlerbehebung" data-tr="Sorun Giderme Simülatörü" data-ar="Troubleshooting Simulator — محاكي الأعطال">Troubleshooting Simulator — محاكي الأعطال</span><span id="simScore">Score: 0 / 0</span></div>
       <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="Pick a fault case, use the terminal to diagnose the problem, then choose the correct diagnosis and the correct fix. Each correct answer = 10 points." data-ar="اختر حالة عطل، استخدم الطرفية لتشخيص المشكلة، ثم اختر التشخيص الصحيح والحل الصحيح. كل إجابة صحيحة = 10 نقاط.">اختر حالة عطل، استخدم الطرفية لتشخيص المشكلة، ثم اختر التشخيص الصحيح والحل الصحيح. كل إجابة صحيحة = 10 نقاط.</div>
       <div id="simCases" style="margin-top:12px"></div>
+
+    <div class="card" id="r22Card" style="margin-top:14px">
+      <div class="quiz-meta"><span data-en="NOC Ticket Lab — Company-grade simulator" data-fr="Lab de tickets NOC — Simulateur professionnel" data-it="Laboratorio ticket NOC — Simulatore aziendale" data-es="Laboratorio de tickets NOC — Simulador empresarial" data-de="NOC-Ticket-Labor — Simulator auf Unternehmensniveau" data-tr="NOC Bilet Laboratuvarı — Kurumsal düzeyde simülatör" data-ar="معمل تذاكر NOC — محاكي بمستوى الشركات">معمل تذاكر NOC — محاكي بمستوى الشركات</span><span class="r22-score" id="r22Score">Score: 0 / 700</span></div>
+      <div class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="One office, seven real faults. Pick a ticket, diagnose it with real Cisco IOS and Windows commands, apply the fix in the terminal, and prove it with a live ping. The CLI outputs are generated from the live network state — after a fix, the next show command and the next ping change." data-ar="مكتب واحد وسبعة أعطال حقيقية. اختر تذكرة، وشخّصها بأوامر Cisco IOS وويندوز الحقيقية، وطبّق الحل في الطرفية، وأثبته بـ ping مباشر. مخرجات الطرفية مولّدة من حالة الشبكة الحية — بعد الحل يتغير أمر show التالي والـ ping التالي.">مكتب واحد وسبعة أعطال حقيقية. اختر تذكرة، وشخّصها بأوامر Cisco IOS وويندوز الحقيقية، وطبّق الحل في الطرفية، وأثبته بـ ping مباشر. مخرجات الطرفية مولّدة من حالة الشبكة الحية — بعد الحل يتغير أمر show التالي والـ ping التالي.</div>
+      <div class="r22-legend" style="margin-top:10px">
+        <b data-en="Office:" data-ar="المكتب:">المكتب:</b>
+        <span data-en="R1 (office router) — R2 (branch/WAN router) — SW1 — SW2 — VLAN 10 STAFF 192.168.10.0/24 — VLAN 20 SERVERS 192.168.20.0/24 — branch LAN 192.168.30.0/24 — DNS 192.168.20.10 — portal server.company.local" data-ar="R1 (راوتر المكتب) — R2 (راوتر الفرع/WAN) — SW1 — SW2 — VLAN 10 للموظفين 192.168.10.0/24 — VLAN 20 للخوادم 192.168.20.0/24 — شبكة الفرع 192.168.30.0/24 — DNS 192.168.20.10 — البوابة server.company.local">R1 (راوتر المكتب) — R2 (راوتر الفرع/WAN) — SW1 — SW2 — VLAN 10 للموظفين 192.168.10.0/24 — VLAN 20 للخوادم 192.168.20.0/24 — شبكة الفرع 192.168.30.0/24 — DNS 192.168.20.10 — البوابة server.company.local</span>
+      </div>
+      <div id="r22Tickets" style="margin-top:12px"></div>
+      <div class="r22-map" id="r22Map"><svg id="r22Svg" viewBox="0 0 640 340" preserveAspectRatio="none"></svg><div id="r22Nodes"></div></div>
+      <div class="ar" style="color:var(--muted);font-size:.88rem;line-height:1.7" data-en="Tap a device on the map or below to open its terminal. Routers and switches speak Cisco IOS; PCs speak Windows (ipconfig / ping / tracert / nslookup / netsh)." data-ar="اضغط على جهاز في الخريطة أو بالأسفل لفتح طرفيته. الراوترات والسويتشات تتحدث Cisco IOS، والأجهزة تتحدث ويندوز (ipconfig / ping / tracert / nslookup / netsh).">اضغط على جهاز في الخريطة أو بالأسفل لفتح طرفيته. الراوترات والسويتشات تتحدث Cisco IOS، والأجهزة تتحدث ويندوز (ipconfig / ping / tracert / nslookup / netsh).</div>
+      <div id="r22Devices" style="margin-top:10px"></div>
+      <div id="r22TicketCard" style="display:none">
+        <h3 id="r22TicketTitle" style="margin-top:14px"></h3>
+        <div class="ar" style="line-height:1.7;color:var(--muted);font-size:.92rem" id="r22TicketStory"></div>
+        <div class="ar" style="line-height:1.7;font-size:.92rem;margin-top:8px"><b data-en="Symptoms:" data-ar="الأعراض:">الأعراض:</b> <span id="r22TicketSym"></span></div>
+        <div style="margin-top:14px">
+          <div class="term r22-term" id="r22Term"></div>
+          <div class="term-line"><span class="prompt" id="r22Prompt">R1&gt;</span><input id="r22Input" type="text" dir="ltr" placeholder="show ip interface brief" onkeydown="if(event.key==='Enter'){r22RunCli();}"></div>
+          <div class="r22-row"><button class="btn r22-btn" type="button" onclick="r22RunCli()" data-en="Run" data-ar="تشغيل">تشغيل</button>
+          <button class="btn secondary r22-btn" type="button" onclick="r22Verify()" data-en="Verify with live ping" data-ar="تحقق بـ ping مباشر">تحقق بـ ping مباشر</button>
+          <button class="btn secondary r22-btn" type="button" onclick="r22Hint()" data-en="Hint (−5)" data-ar="تلميح (−5)">تلميح (−5)</button>
+          <button class="btn secondary r22-btn" type="button" onclick="r22ShowWalk()" data-en="Full solution (−15)" data-ar="الحل الكامل (−15)">الحل الكامل (−15)</button></div>
+          <div id="r22Quick" style="margin-top:10px"></div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="ar"><b data-en="What is the correct diagnosis? (+30)" data-ar="ما التشخيص الصحيح؟ (+30)">ما التشخيص الصحيح؟ (+30)</b></div>
+          <div id="r22Diag"></div>
+        </div>
+        <div class="explain" id="r22Explain" style="display:none"></div>
+        <div id="r22Walk" style="display:none"></div>
+        <div class="r22-row">
+          <button class="btn secondary r22-btn" type="button" onclick="r22ResetTicket()" data-en="Restart ticket" data-ar="إعادة التذكرة">إعادة التذكرة</button>
+          <button class="btn secondary r22-btn" type="button" onclick="r22ResetAll()" data-en="Reset all points" data-ar="مسح كل النقاط">مسح كل النقاط</button>
+        </div>
+      </div>
+    </div>
     </div>
     <div class="card" id="simCaseCard" style="display:none">
       <h3 id="simTitle"></h3>
@@ -1245,9 +1317,16 @@ Type "help" لعرض الأوامر المتاحة.</div>
       <div class="lab-toolbar">
         <button class="btn" type="button" onclick="labAdd('router')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.6 16a6 6 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></svg> + Router</button>
         <button class="btn" type="button" onclick="labAdd('switch')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg> + Switch</button>
+
+        <button class="btn" type="button" onclick="labAdd('server')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="7" x="2" y="3" rx="2"/><rect width="20" height="7" x="2" y="14" rx="2"/><path d="M6 6.5h.01"/><path d="M6 17.5h.01"/></svg> + Server</button>
         <button class="btn" type="button" onclick="labAdd('pc')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6"/><path d="M12 16v4"/></svg> + PC</button>
         <button class="btn secondary" type="button" id="labConnectBtn" onclick="labToggleConnect()" data-en="Connect mode: Off" data-ar="وضع التوصيل: متوقف"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="lbl">وضع التوصيل: متوقف</span></button>
         <button class="btn secondary" type="button" onclick="labClear()" data-en="Clear lab" data-ar="مسح المعمل"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg><span class="lbl">مسح المعمل</span></button>
+      </div>
+
+      <div class="row" style="margin-bottom:12px">
+        <div><button class="btn secondary r22-btn" type="button" onclick="r22LoadOfficeLab()" data-en="Load office topology" data-ar="تحميل طوبولوجيا المكتب">تحميل طوبولوجيا المكتب</button></div>
+        <div class="ar lab-hint" style="margin-bottom:0" data-en="Loads the 2-router / 2-switch / 6-PC + server office (VLAN 10 STAFF, VLAN 20 SERVERS, WAN link) into the lab canvas." data-ar="تحمّل طوبولوجيا المكتب (2 راوتر / 2 سويتش / 6 أجهزة / خادم — VLAN 10 للموظفين و VLAN 20 للخوادم ورابط WAN) في المعمل.">تحمّل طوبولوجيا المكتب (2 راوتر / 2 سويتش / 6 أجهزة / خادم — VLAN 10 للموظفين و VLAN 20 للخوادم ورابط WAN) في المعمل.</div>
       </div>
       <div class="lab-canvas" id="labCanvas">
         <svg id="labSvg" viewBox="0 0 640 340" preserveAspectRatio="none"></svg>
@@ -1313,6 +1392,8 @@ Ready — add devices, connect them, then test with ping.</div>
       <div class="term" id="advlabTerm" style="margin-top:12px"></div>
       <div class="term-line"><span class="prompt" id="advlabPrompt">R1&gt;</span><input id="advlabInput" type="text" dir="ltr" data-en-ph="Type a command, e.g. router ospf 1" data-ar-ph="اكتب أمرًا، مثال: router ospf 1" placeholder="Type a command, e.g. router ospf 1" onkeydown="if(event.key==='Enter'){advlabRun();}"></div>
       <button class="btn" type="button" onclick="advlabRun()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 13 4 9"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span class="lbl">تنفيذ الأمر</span></button>
+
+      <button class="btn secondary" type="button" onclick="r22OpenTicket('g')" data-en="Diagnose a broken OSPF neighbour (live ticket)" data-ar="شخّص جار OSPF متوقف (تذكرة مباشرة)">شخّص جار OSPF متوقف (تذكرة مباشرة)</button>
       <button class="btn secondary" type="button" onclick="advlabLoad(advlabScen)" data-en="Restart scenario" data-ar="إعادة السيناريو">إعادة السيناريو</button>
     </div>
   </section>
@@ -2581,6 +2662,7 @@ Branch South</textarea>
     <div class="card">
       <h2 data-ar="كيف تستخدم التطبيق" data-en="How to Use the App" data-fr="Comment utiliser l'application" data-it="Come usare l'app" data-es="Cómo usar la aplicación" data-de="So benutzt du die App" data-tr="Uygulama Nasıl Kullanılır">كيف تستخدم التطبيق</h2>
       <div class="ar" data-ar="لو أول مرة تفتح التطبيق، امشِ مع الخطوات دي بالترتيب — كل قسم بياخد دقيقة." data-en="If this is your first time opening the app, follow these steps in order — each section takes a minute." data-fr="Si c’est la première fois que vous ouvrez l’application, suivez ces étapes dans l’ordre — chaque section prend une minute." data-it="Se è la prima volta che apri l’app, segui questi passaggi in ordine — ogni sezione richiede un minuto." data-es="Si es la primera vez que abres la aplicación, sigue estos pasos en orden — cada sección toma un minuto." data-de="Wenn du die App zum ersten Mal öffnest, folge diesen Schritten der Reihe nach — jeder Abschnitt dauert eine Minute." data-tr="Uygulamayı ilk kez açıyorsan bu adımları sırayla izle — her bölüm bir dakika sürer.">لو أول مرة تفتح التطبيق، امشِ مع الخطوات دي بالترتيب — كل قسم بياخد دقيقة.</div>
+      <div class="about-item"><b data-ar="ليه التطبيق ده موجود" data-en="Why this app exists" data-fr="Pourquoi cette application existe" data-it="Perché esiste questa app" data-es="Por qué existe esta aplicación" data-de="Warum es diese App gibt" data-tr="Bu uygulama neden var">ليه التطبيق ده موجود</b> — <span data-ar="NetTools اتبنى عشان خريج الـ IT في مصر يقدر يتعلم ويتدرب عملياً من موبايله — مجاناً وبالعربي — من التعلم لحد أول مرتب." data-en="NetTools was built so a new IT graduate in Egypt can learn and practise hands-on from their phone — free and in Arabic — from learning to a first salary." data-fr="NetTools a été créé pour qu’un jeune diplômé en informatique en Égypte puisse apprendre et s’entraîner en pratique depuis son téléphone — gratuitement et en arabe — de l’apprentissage au premier salaire." data-it="NetTools è nato perché un neolaureato in IT in Egitto possa imparare e fare pratica dal telefono — gratis e in arabo — dall’apprendimento al primo stipendio." data-es="NetTools se creó para que un recién graduado en IT en Egipto pueda aprender y practicar desde su móvil — gratis y en árabe — del aprendizaje al primer sueldo." data-de="NetTools wurde gebaut, damit ein frischer IT-Absolvent in Ägypten vom Handy aus lernen und praktisch üben kann — kostenlos und auf Arabisch — vom Lernen bis zum ersten Gehalt." data-tr="NetTools, Mısır’da yeni bir BT mezununun telefonundan öğrenip uygulamalı pratik yapabilmesi için yapıldı — ücretsiz ve Arapça — öğrenmekten ilk maaşa kadar.">NetTools اتبنى عشان خريج الـ IT في مصر يقدر يتعلم ويتدرب عملياً من موبايله — مجاناً وبالعربي — من التعلم لحد أول مرتب.</span> <a href="index.html#plan" data-ar="اقرأ خطتنا كاملة" data-en="Read our full plan" data-fr="Lire notre plan complet" data-it="Leggi il nostro piano completo" data-es="Lee nuestro plan completo" data-de="Unseren vollständigen Plan lesen" data-tr="Planımızın tamamını oku">اقرأ خطتنا كاملة</a></div>
       <h3 data-ar="1. الحاسبات" data-en="1. Calculators" data-fr="1. Calculatrices" data-it="1. Calcolatrici" data-es="1. Calculadoras" data-de="1. Rechner" data-tr="1. Hesaplayıcılar">1. الحاسبات</h3>
       <ol class="guide-list">
         <li data-ar="افتح «حاسبة Subnet» من التبويبات أو من الصفحة الرئيسية." data-en="Open the Subnet Calculator from the tabs or the home page.">افتح «حاسبة Subnet» من التبويبات أو من الصفحة الرئيسية.</li>
@@ -3165,7 +3247,7 @@ var QUESTIONS = [
 /* ================= BATCH 2: Interactive network lab ================= */
 var LAB_KEY = 'nettools-lab-v1';
 var LAB_ICONS = { router: '<svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="14" rx="2"/><rect width="20" height="8" x="2" y="4" rx="2"/><path d="M6 18h.01"/><path d="M6 8h.01"/></svg>', switch: '<svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>', pc: '<svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>' };
-var LAB_NAMES = { router: 'R', switch: 'SW', pc: 'PC' };
+var LAB_NAMES = { router: 'R', switch: 'SW', pc: 'PC', server: 'SRV' };
 var labDevices = [];
 var labLinks = [];
 var labSel = null;
@@ -3210,7 +3292,7 @@ function labFindPath(devices, links, fromId, toId) {
     (adj[cur] || []).forEach(function (n) {
       if (seen[n]) return;
       // PCs are endpoints only — they cannot forward traffic
-      if (n !== toId && byId[n] && byId[n].type === 'pc') return;
+      if (n !== toId && byId[n] && (byId[n].type === 'pc' || byId[n].type === 'server')) return;
       seen[n] = true; prev[n] = cur; q.push(n);
     });
   }
@@ -3471,6 +3553,1626 @@ function labDoPing() {
   var a = document.getElementById('labPingFrom').value, b = document.getElementById('labPingTo').value;
   var r = labPing(labDevices, labLinks, a, b);
   labLog(r.lines);
+}
+
+/* ================= ROUND 22 — Sim Pro core (pure logic + DOM glue) ================
+   Company-grade network simulator: one shared office topology, a state-driven
+   Cisco-style CLI (outputs are GENERATED from the live state, never canned
+   strings, so a fix changes the next show output and the next ping), and
+   7 fault-injection NOC tickets with live verification, hints and scoring.
+   Plain ES5-style JS, no frameworks, no network, no external dependencies.
+   Pure functions (r22Healthy / r22Ping / r22Run / r22TicketFixed) run under
+   node for tests; DOM glue is guarded by typeof document checks.
+   Storage key: 'nettools-simpro-v1' (new — verified absent from the file). */
+
+var R22_KEY = 'nettools-simpro-v1';
+var R22_DNS_IP = '192.168.20.10';
+var R22_DNS_NAME = 'server.company.local';
+
+/* ---------- Healthy office topology (the single source of truth) ----------
+   R1 (office router, router-on-a-stick) — R2 (branch / WAN router)
+   SW1 — SW2 (trunk Gi0/24) — VLAN 10 STAFF 192.168.10.0/24,
+   VLAN 20 SERVERS 192.168.20.0/24, branch LAN 192.168.30.0/24 behind R2. */
+function r22Healthy() {
+  return {
+    routers: {
+      R1: { name: 'R1', kind: 'router', x: 320, y: 44,
+        ifaces: {
+          'Gi0/0':    { ip: '10.0.0.1', prefix: 30, up: true, desc: 'Link to R2' },
+          'Gi0/1.10': { ip: '192.168.10.1', prefix: 24, up: true, desc: 'VLAN 10 STAFF' },
+          'Gi0/1.20': { ip: '192.168.20.1', prefix: 24, up: true, desc: 'VLAN 20 SERVERS' } },
+        ospf: { proc: 1, rid: '1.1.1.1', area: 0, hello: 10, dead: 40, enabled: true },
+        dhcp: { excluded: [['192.168.10.1', '192.168.10.10']],
+          pools: { 'OFFICE-VLAN10': { network: '192.168.10.0', mask: '255.255.255.0', prefix: 24,
+            total: 254, leased: 3, excluded: 10, router: '192.168.10.1', dns: '192.168.20.10', lease: 1 } } },
+        defRoute: { via: '10.0.0.2' } },
+      R2: { name: 'R2', kind: 'router', x: 560, y: 44,
+        ifaces: {
+          'Gi0/0': { ip: '10.0.0.2', prefix: 30, up: true, desc: 'Link to R1' },
+          'Gi0/1': { ip: '203.0.113.2', prefix: 30, up: true, desc: 'WAN to provider' },
+          'Gi0/2': { ip: '192.168.30.1', prefix: 24, up: true, desc: 'Branch LAN' } },
+        ospf: { proc: 1, rid: '2.2.2.2', area: 0, hello: 10, dead: 40, enabled: true },
+        dhcp: { excluded: [], pools: {} },
+        defRoute: null }
+    },
+    switches: {
+      SW1: { name: 'SW1', kind: 'switch', x: 180, y: 170, mgmt: '192.168.10.2',
+        vlans: { 1: { name: 'default' }, 10: { name: 'STAFF' }, 20: { name: 'SERVERS' } },
+        ports: {
+          'Gi0/1':  { mode: 'access', vlan: 10, duplex: 'auto', speed: 'auto', peer: 'PC1', err: 0 },
+          'Gi0/2':  { mode: 'access', vlan: 10, duplex: 'auto', speed: 'auto', peer: 'PC2', err: 0 },
+          'Gi0/3':  { mode: 'access', vlan: 10, duplex: 'auto', speed: 'auto', peer: 'PC3', err: 0 },
+          'Gi0/4':  { mode: 'access', vlan: 20, duplex: 'auto', speed: 'auto', peer: 'PC4', err: 0 },
+          'Gi0/23': { mode: 'trunk', allowed: [1, 10, 20], native: 1, peer: 'R1', err: 0 },
+          'Gi0/24': { mode: 'trunk', allowed: [1, 10, 20], native: 1, peer: 'SW2', err: 0 } } },
+      SW2: { name: 'SW2', kind: 'switch', x: 460, y: 170, mgmt: '192.168.10.3',
+        vlans: { 1: { name: 'default' }, 10: { name: 'STAFF' }, 20: { name: 'SERVERS' } },
+        ports: {
+          'Gi0/1':  { mode: 'access', vlan: 20, duplex: 'auto', speed: 'auto', peer: 'PC5', err: 0 },
+          'Gi0/2':  { mode: 'access', vlan: 20, duplex: 'auto', speed: 'auto', peer: 'SRV1', err: 0 },
+          'Gi0/3':  { mode: 'access', vlan: 20, duplex: 'auto', speed: 'auto', peer: 'PC6', err: 0 },
+          'Gi0/24': { mode: 'trunk', allowed: [1, 10, 20], native: 1, peer: 'SW1', err: 0 } } }
+    },
+    hosts: {
+      PC1:  { name: 'PC1', kind: 'pc', x: 52, y: 288, ip: '192.168.10.11', prefix: 24, gw: '192.168.10.1', dns: '192.168.20.10', vlan: 10, sw: 'SW1', port: 'Gi0/1' },
+      PC2:  { name: 'PC2', kind: 'pc', x: 140, y: 288, ip: '192.168.10.12', prefix: 24, gw: '192.168.10.1', dns: '192.168.20.10', vlan: 10, sw: 'SW1', port: 'Gi0/2' },
+      PC3:  { name: 'PC3', kind: 'pc', x: 228, y: 288, ip: '192.168.10.13', prefix: 24, gw: '192.168.10.1', dns: '192.168.20.10', vlan: 10, sw: 'SW1', port: 'Gi0/3' },
+      PC4:  { name: 'PC4', kind: 'pc', x: 316, y: 288, ip: '192.168.20.11', prefix: 24, gw: '192.168.20.1', dns: '192.168.20.10', vlan: 20, sw: 'SW1', port: 'Gi0/4' },
+      PC5:  { name: 'PC5', kind: 'pc', x: 404, y: 288, ip: '192.168.20.12', prefix: 24, gw: '192.168.20.1', dns: '192.168.20.10', vlan: 20, sw: 'SW2', port: 'Gi0/1' },
+      PC6:  { name: 'PC6', kind: 'pc', x: 492, y: 288, ip: '', apipa: '169.254.71.4', prefix: 24, gw: '', dns: '', vlan: 20, sw: 'SW2', port: 'Gi0/3', dhcp: true },
+      SRV1: { name: 'SRV1', kind: 'server', x: 580, y: 288, ip: '192.168.20.10', prefix: 24, gw: '192.168.20.1', dns: '192.168.20.10', vlan: 20, sw: 'SW2', port: 'Gi0/2' }
+    },
+    links: [['R1', 'R2'], ['R1', 'SW1'], ['SW1', 'SW2'], ['SW1', 'PC1'], ['SW1', 'PC2'],
+      ['SW1', 'PC3'], ['SW1', 'PC4'], ['SW2', 'PC5'], ['SW2', 'PC6'], ['SW2', 'SRV1']],
+    dns: { 'server.company.local': '192.168.20.10', 'google.com': '142.250.185.78' },
+    branchLan: '192.168.30.0/24'
+  };
+}
+function r22Clone(st) { return JSON.parse(JSON.stringify(st)); }
+function r22Dev(st, name) {
+  if (st.routers[name]) return st.routers[name];
+  if (st.switches[name]) return st.switches[name];
+  if (st.hosts[name]) return st.hosts[name];
+  return null;
+}
+function r22OspfUp(st) {
+  var a = st.routers.R1.ospf, b = st.routers.R2.ospf;
+  return !!(a.enabled && b.enabled && a.hello === b.hello && a.dead === b.dead && a.area === b.area);
+}
+function r22Pool(st) { return st.routers.R1.dhcp.pools['OFFICE-VLAN10']; }
+function r22DhcpFree(st) { var p = r22Pool(st); return p.total - p.leased - p.excluded; }
+
+/* ---------- Connectivity model (pure) ---------- */
+/* Returns {ok:true} | {ok:false, reason:'no-ip'|'dns'|'gateway'|'trunk'|'access-vlan'|'ospf'|'down'}
+   | {ok:'lossy'} (duplex mismatch: link works, half the packets die). */
+function r22Path(st, srcName, dstIp) {
+  var src = r22Dev(st, srcName);
+  if (!src) return { ok: false, reason: 'down' };
+  var dstHost = null, k;
+  for (k in st.hosts) if (st.hosts[k].ip === dstIp) dstHost = st.hosts[k];
+  var dstRouterIf = null, r, f;
+  for (r in st.routers) for (f in st.routers[r].ifaces)
+    if (st.routers[r].ifaces[f].ip === dstIp) dstRouterIf = { router: r, iface: f };
+  var lossy = false;
+  if (src.kind === 'pc' || src.kind === 'server') {
+    if (!src.ip) return { ok: false, reason: 'no-ip' };
+    var port = st.switches[src.sw].ports[src.port];
+    if (port && port.duplex === 'half') lossy = true;
+    if (dstIp === '8.8.8.8' || dstIp === '142.250.185.78') {
+      var gwOk = r22GwOk(st, src);
+      if (!gwOk) return { ok: false, reason: 'gateway' };
+      return { ok: lossy ? 'lossy' : true };
+    }
+    if (dstRouterIf) {
+      if (dstRouterIf.router === 'R2' && dstRouterIf.iface === 'Gi0/2') {
+        if (!r22GwOk(st, src)) return { ok: false, reason: 'gateway' };
+        if (!r22OspfUp(st)) return { ok: false, reason: 'ospf' };
+        return { ok: lossy ? 'lossy' : true };
+      }
+      return { ok: lossy ? 'lossy' : true };
+    }
+    if (!dstHost) return { ok: false, reason: 'down' };
+    if (dstHost.vlan === src.vlan) {
+      var dp = st.switches[dstHost.sw].ports[dstHost.port];
+      if (!dp || dp.mode !== 'access' || dp.vlan !== dstHost.vlan)
+        return { ok: false, reason: 'access-vlan' };
+      if (src.sw !== dstHost.sw) {
+        var t1 = st.switches[src.sw].ports['Gi0/24'], t2 = st.switches[dstHost.sw].ports['Gi0/24'];
+        if (!t1 || t1.mode !== 'trunk' || t1.allowed.indexOf(src.vlan) < 0 ||
+            !t2 || t2.mode !== 'trunk' || t2.allowed.indexOf(src.vlan) < 0)
+          return { ok: false, reason: 'trunk' };
+      }
+      return { ok: lossy ? 'lossy' : true };
+    }
+    if (!r22GwOk(st, src)) return { ok: false, reason: 'gateway' };
+    if (!dstHost.gw) return { ok: false, reason: 'gateway' };
+    var sub = st.routers.R1.ifaces['Gi0/1.' + dstHost.vlan];
+    if (!sub || !sub.up || sub.ip !== dstHost.gw) return { ok: false, reason: 'gateway' };
+    return { ok: lossy ? 'lossy' : true };
+  }
+  /* router source */
+  if (dstHost) {
+    var sub2 = st.routers.R1.ifaces['Gi0/1.' + dstHost.vlan];
+    if (srcName === 'R1') return { ok: !!(sub2 && sub2.up) };
+    return { ok: r22OspfUp(st) };
+  }
+  if (dstRouterIf) {
+    if (dstRouterIf.router === 'R2' && dstRouterIf.iface === 'Gi0/2')
+      return { ok: srcName === 'R2' ? true : r22OspfUp(st) };
+    return { ok: true };
+  }
+  return { ok: false, reason: 'down' };
+}
+function r22GwOk(st, host) {
+  var sub = st.routers.R1.ifaces['Gi0/1.' + host.vlan];
+  return !!(sub && sub.up && host.gw && host.gw === sub.ip);
+}
+/* Resolve a ping target from a host: IP literal, device name, or DNS name. */
+function r22Resolve(st, srcName, target) {
+  var src = r22Dev(st, srcName);
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(target)) return { ip: target };
+  var d = r22Dev(st, target.toUpperCase());
+  if (d) {
+    if (d.kind === 'router') return { ip: d.ifaces['Gi0/0'].ip };
+    if (d.kind === 'switch') return { ip: d.mgmt };
+    if (d.ip) return { ip: d.ip };
+    return { ip: null, reason: 'no-ip' };
+  }
+  var name = target.toLowerCase();
+  if (st.dns[name]) {
+    if (!src || (src.kind !== 'router' && src.dns !== R22_DNS_IP))
+      return { ip: null, reason: 'dns' };
+    return { ip: st.dns[name] };
+  }
+  return { ip: null, reason: 'dns' };
+}
+/* The live ping. Style 'win' (PC/server) or 'ios' (router). */
+function r22Ping(st, srcName, target) {
+  var src = r22Dev(st, srcName);
+  var win = !src || src.kind === 'pc' || src.kind === 'server';
+  var res = r22Resolve(st, srcName, target);
+  if (!res.ip) {
+    if (win) {
+      if (res.reason === 'no-ip')
+        return { ok: false, lines: ['PING: transmit failed. General failure.'] };
+      return { ok: false, lines: ['Ping request could not find host ' + target + '. Please check the name and try again.'] };
+    }
+    return { ok: false, lines: ['Translating "' + target + '"...domain server (' + R22_DNS_IP + ')',
+      '% Unrecognized host or address, or protocol not running.'] };
+  }
+  var dstIp = res.ip;
+  var path = r22Path(st, srcName, dstIp);
+  if (win) {
+    var ttl = 128;
+    if (path.ok === true || path.ok === 'lossy') {
+      var dstHost = null, k;
+      for (k in st.hosts) if (st.hosts[k].ip === dstIp) dstHost = st.hosts[k];
+      if (src && dstHost && src.vlan !== dstHost.vlan) ttl = 127;
+      if (dstIp === '192.168.30.1' || dstIp === '8.8.8.8' || dstIp === '142.250.185.78') ttl = 126;
+    }
+    var lines = ['Pinging ' + dstIp + ' with 32 bytes of data:'];
+    var recv = 0;
+    if (path.ok === true) recv = 4;
+    else if (path.ok === 'lossy') recv = 2;
+    for (var i = 0; i < 4; i++) {
+      if (path.ok === 'lossy' && i % 2 === 1) lines.push('Request timed out.');
+      else if (recv > 0 && (path.ok === true || (path.ok === 'lossy' && i % 2 === 0))) {
+        lines.push('Reply from ' + dstIp + ': bytes=32 time<1ms TTL=' + ttl);
+      } else lines.push('Request timed out.');
+    }
+    lines.push('Ping statistics for ' + dstIp + ':');
+    lines.push('    Packets: Sent = 4, Received = ' + recv + ', Lost = ' + (4 - recv) +
+      ' (' + (recv === 4 ? '0' : recv === 2 ? '50' : '100') + '% loss),');
+    if (recv === 4) lines.push('Approximate round trip times in milli-seconds: Minimum = 0ms, Maximum = 0ms, Average = 0ms');
+    if (path.ok === 'lossy')
+      lines.push('Note: half the replies are lost and the switch reports collisions on this port — check duplex on both ends.');
+    return { ok: path.ok === true, lossy: path.ok === 'lossy', reason: path.reason || null, lines: lines };
+  }
+  var ok = path.ok === true;
+  return { ok: ok, reason: path.reason || null, lines: [
+    'Type escape sequence to abort.',
+    'Sending 5, 100-byte ICMP Echos to ' + dstIp + ', timeout is 2 seconds:',
+    ok ? '!!!!!' : '.....',
+    'Success rate is ' + (ok ? '100' : '0') + ' percent (' + (ok ? '5/5' : '0/5') + ')' +
+      (ok ? ', round-trip min/avg/max = 1/1/2 ms' : '') ] };
+}
+function r22Tracert(st, srcName, target) {
+  var src = r22Dev(st, srcName);
+  var win = !src || src.kind === 'pc' || src.kind === 'server';
+  var res = r22Resolve(st, srcName, target);
+  if (!res.ip) return { ok: false, lines: win ?
+    ['Unable to resolve target system name ' + target + '.'] :
+    ['% Unrecognized host or address, or protocol not running.'] };
+  var path = r22Path(st, srcName, res.ip);
+  if (win) {
+    var hops = [];
+    if (src && src.kind !== 'router') {
+      hops.push('  1    <1 ms    <1 ms    <1 ms  ' + (src.gw || '(no gateway)'));
+      if (path.ok === true || path.ok === 'lossy') {
+        if (res.ip === '192.168.30.1') hops.push('  2    <1 ms    <1 ms    <1 ms  10.0.0.2');
+        hops.push('  ' + (hops.length + 1) + '    <1 ms    <1 ms    <1 ms  ' + res.ip);
+        return { ok: true, lines: ['Tracing route to ' + target + ' [' + res.ip + '] over a maximum of 30 hops:'].concat(hops).concat(['Trace complete.']) };
+      }
+      hops.push('  2     *        *        *     Request timed out.');
+      return { ok: false, lines: ['Tracing route to ' + target + ' [' + res.ip + '] over a maximum of 30 hops:'].concat(hops) };
+    }
+    return { ok: path.ok === true, lines: ['Tracing route to ' + target + ' [' + res.ip + '] over a maximum of 30 hops:',
+      path.ok === true ? '  1    <1 ms    <1 ms    <1 ms  ' + res.ip : '  1     *        *        *     Request timed out.'] };
+  }
+  if (path.ok === true) {
+    var l = ['Type escape sequence to abort.', 'Tracing the route to ' + res.ip];
+    if (res.ip === '192.168.30.1') l.push('  1 10.0.0.2 0 msec 0 msec 0 msec', '  2 192.168.30.1 1 msec 1 msec 1 msec');
+    else l.push('  1 ' + res.ip + ' 0 msec 0 msec 0 msec');
+    return { ok: true, lines: l };
+  }
+  return { ok: false, lines: ['Type escape sequence to abort.', 'Tracing the route to ' + res.ip,
+    '  1  *  *  *', '  2  *  *  *'] };
+}
+
+/* ---------- show outputs — generated from live state ---------- */
+function r22Pad(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
+function r22ShowIpIntBrief(st, dev) {
+  var lines = ['Interface              IP-Address      OK? Method Status                Protocol'];
+  var d = r22Dev(st, dev), k;
+  if (d.kind === 'router') {
+    for (k in d.ifaces) {
+      var f = d.ifaces[k];
+      lines.push(r22Pad(k, 22) + r22Pad(f.ip || 'unassigned', 16) + 'YES manual ' +
+        (f.up ? 'up                    up' : 'administratively down down'));
+    }
+  } else {
+    lines.push(r22Pad('Vlan10', 22) + r22Pad(d.mgmt, 16) + 'YES manual up                    up');
+    for (k in d.ports) lines.push(r22Pad(k, 22) + r22Pad('unassigned', 16) + 'YES unset  up                    up');
+  }
+  return lines;
+}
+function r22ShowVlanBrief(st, swName) {
+  var sw = st.switches[swName];
+  var lines = ['VLAN Name                             Status    Ports',
+    '---- -------------------------------- --------- -------------------------------'];
+  var ids = [1, 10, 20, 1002, 1003, 1004, 1005];
+  ids.forEach(function (id) {
+    var name = id === 1 ? 'default' : id === 1002 ? 'fddi-default' : id === 1003 ? 'token-ring-default' :
+      id === 1004 ? 'fddinet-default' : id === 1005 ? 'trnet-default' : (sw.vlans[id] || {}).name || ('VLAN' + (id < 10 ? '000' : '00') + id);
+    var status = id >= 1002 ? 'act/unsup' : 'active';
+    var ports = [];
+    var p;
+    for (p in sw.ports) if (sw.ports[p].mode === 'access' && sw.ports[p].vlan === id) ports.push(p);
+    lines.push(r22Pad(id, 5) + r22Pad(name, 33) + r22Pad(status, 10) + ports.join(', '));
+  });
+  return lines;
+}
+function r22ShowInterfacesTrunk(st, swName) {
+  var sw = st.switches[swName];
+  var lines = ['Port        Mode         Encapsulation  Status        Native vlan'];
+  var p;
+  for (p in sw.ports) if (sw.ports[p].mode === 'trunk')
+    lines.push(r22Pad(p, 12) + r22Pad('on', 13) + r22Pad('802.1q', 15) + r22Pad('trunking', 14) + sw.ports[p].native);
+  lines.push('Port        Vlans allowed on trunk');
+  for (p in sw.ports) if (sw.ports[p].mode === 'trunk')
+    lines.push(r22Pad(p, 12) + sw.ports[p].allowed.join(','));
+  lines.push('Port        Vlans allowed and active in management domain');
+  for (p in sw.ports) if (sw.ports[p].mode === 'trunk')
+    lines.push(r22Pad(p, 12) + sw.ports[p].allowed.join(','));
+  lines.push('Port        Vlans in spanning tree forwarding state and not pruned');
+  for (p in sw.ports) if (sw.ports[p].mode === 'trunk')
+    lines.push(r22Pad(p, 12) + sw.ports[p].allowed.join(','));
+  return lines;
+}
+function r22ShowInterface(st, dev, ifname) {
+  var d = r22Dev(st, dev);
+  if (d.kind === 'router') {
+    var f = d.ifaces[ifname];
+    if (!f) return ['% Interface ' + ifname + ' does not exist on ' + dev + '.'];
+    return [ifname + ' is ' + (f.up ? 'up' : 'administratively down') + ', line protocol is ' + (f.up ? 'up' : 'down'),
+      '  Hardware is Gigabit Ethernet, address is 5000.0001.0001 (bia 5000.0001.0001)',
+      '  Internet address is ' + f.ip + '/' + f.prefix,
+      '  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,',
+      '     reliability 255/255, txload 1/255, rxload 1/255',
+      '  Encapsulation ARPA, loopback not set',
+      '  Full Duplex, 1000Mbps, media type is RJ45'];
+  }
+  var port = d.ports[ifname];
+  if (!port) return ['% Interface ' + ifname + ' does not exist on ' + dev + '.'];
+  var dup = port.duplex === 'auto' ? 'Full Duplex, 1000Mbps' :
+    port.duplex === 'half' ? 'Half Duplex, 100Mbps' : 'Full Duplex, 1000Mbps';
+  var lines = [ifname + ' is up, line protocol is up (connected)',
+    '  Hardware is Gigabit Ethernet, address is 5000.0001.0002 (bia 5000.0001.0002)',
+    '  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,',
+    '     reliability 255/255, txload 1/255, rxload 1/255',
+    '  Encapsulation ARPA, loopback not set',
+    '  Keepalive set (10 sec)',
+    '  ' + dup + ', media type is 10/100/1000BaseTX',
+    '  input flow-control is off, output flow-control is unsupported',
+    '  ARP type: ARPA, ARP Timeout 04:00:00',
+    '  Last input 00:00:01, output 00:00:00, output hang never',
+    '  Last clearing of "show interface" counters never',
+    '  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0',
+    '  Queueing strategy: fifo',
+    '  5 minute input rate 12000 bits/sec, 12 packets/sec',
+    '  5 minute output rate 12000 bits/sec, 12 packets/sec'];
+  if (port.err) {
+    lines.push('     48210 packets input, 4821000 bytes, 0 no buffer',
+      '     Received 120 broadcasts (0 multicasts)',
+      '     0 runts, 0 giants, 0 throttles',
+      '     ' + port.err + ' input errors, 512 CRC, 0 frame, 0 overrun, 0 ignored',
+      '     0 watchdog, 0 multicast, 0 pause input',
+      '     47120 packets output, 4712000 bytes, 0 underruns',
+      '     0 output errors, 937 collisions, 212 late collision, 0 deferred');
+  } else {
+    lines.push('     1240 packets input, 124000 bytes, 0 no buffer',
+      '     Received 12 broadcasts (0 multicasts)',
+      '     0 runts, 0 giants, 0 throttles',
+      '     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored',
+      '     0 watchdog, 0 multicast, 0 pause input',
+      '     1180 packets output, 118000 bytes, 0 underruns',
+      '     0 output errors, 0 collisions, 0 interface resets');
+  }
+  return lines;
+}
+function r22ShowSwitchport(st, swName, ifname) {
+  var sw = st.switches[swName], p = sw.ports[ifname];
+  if (!p) return ['% Interface ' + ifname + ' does not exist on ' + swName + '.'];
+  var lines = ['Name: ' + ifname,
+    'Switchport: Enabled',
+    'Administrative Mode: ' + (p.mode === 'trunk' ? 'trunk' : 'static access'),
+    'Operational Mode: ' + (p.mode === 'trunk' ? 'trunk' : 'static access'),
+    'Administrative Trunking Encapsulation: ' + (p.mode === 'trunk' ? 'dot1q' : 'negotiate'),
+    'Operational Trunking Encapsulation: ' + (p.mode === 'trunk' ? 'dot1q' : 'native'),
+    'Negotiation of Trunking: ' + (p.mode === 'trunk' ? 'On' : 'Off'),
+    'Access Mode VLAN: ' + (p.mode === 'access' ? p.vlan : '1 (default)'),
+    'Trunking Native Mode VLAN: ' + (p.mode === 'trunk' ? p.native : '1 (default)'),
+    'Administrative Native VLAN tagging: enabled'];
+  if (p.mode === 'trunk') {
+    lines.push('Voice VLAN: none',
+      'Administrative private-vlan host-association: none',
+      'Administrative private-vlan mapping: none',
+      'Administrative private-vlan trunk native VLAN: none',
+      'Administrative private-vlan trunk Native VLAN tagging: enabled',
+      'Administrative private-vlan trunk encapsulation: dot1q',
+      'Administrative private-vlan trunk normal VLANs: none',
+      'Administrative private-vlan trunk associations: none',
+      'Administrative private-vlan trunk mappings: none',
+      'Operational private-vlan: none',
+      'Trunking VLANs Enabled: ' + p.allowed.join(','),
+      'Pruning VLANs Enabled: 2-1001',
+      'Capture Mode Disabled',
+      'Capture VLANs Allowed: ALL');
+  } else {
+    lines.push('Voice VLAN: none',
+      'Administrative private-vlan host-association: none',
+      'Administrative private-vlan mapping: none',
+      'Administrative private-vlan trunk native VLAN: none',
+      'Administrative private-vlan trunk Native VLAN tagging: enabled',
+      'Administrative private-vlan trunk encapsulation: dot1q',
+      'Administrative private-vlan trunk normal VLANs: none',
+      'Administrative private-vlan trunk associations: none',
+      'Administrative private-vlan trunk mappings: none',
+      'Operational private-vlan: none',
+      'Trunking VLANs Enabled: ALL',
+      'Pruning VLANs Enabled: 2-1001',
+      'Capture Mode Disabled',
+      'Capture VLANs Allowed: ALL');
+  }
+  return lines;
+}
+function r22ShowIpRoute(st, routerName) {
+  var lines = ['Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP',
+    '       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area',
+    '       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2',
+    '       E1 - OSPF external type 1, E2 - OSPF external type 2',
+    '       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2',
+    '       ia - IS-IS inter area, * - candidate default, U - per-user static route',
+    '       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP',
+    '       a - application route',
+    '       + - replicated route, % - next hop override, p - overrides from PfR', ''];
+  if (routerName === 'R1') {
+    lines.push('Gateway of last resort is 10.0.0.2 to network 0.0.0.0',
+      'S*   0.0.0.0/0 [1/0] via 10.0.0.2',
+      '     10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks',
+      'C        10.0.0.0/30 is directly connected, GigabitEthernet0/0',
+      'L        10.0.0.1/32 is directly connected, GigabitEthernet0/0');
+    if (r22OspfUp(st)) lines.push('O        192.168.30.0/24 [110/2] via 10.0.0.2, 00:12:41, GigabitEthernet0/0');
+    lines.push('     192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks',
+      'C        192.168.10.0/24 is directly connected, GigabitEthernet0/1.10',
+      'L        192.168.10.1/32 is directly connected, GigabitEthernet0/1.10',
+      '     192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks',
+      'C        192.168.20.0/24 is directly connected, GigabitEthernet0/1.20',
+      'L        192.168.20.1/32 is directly connected, GigabitEthernet0/1.20');
+  } else {
+    lines.push('Gateway of last resort is not set',
+      '     10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks',
+      'C        10.0.0.0/30 is directly connected, GigabitEthernet0/0',
+      'L        10.0.0.2/32 is directly connected, GigabitEthernet0/0',
+      '     203.0.113.0/30 is variably subnetted, 2 subnets, 2 masks',
+      'C        203.0.113.0/30 is directly connected, GigabitEthernet0/1',
+      'L        203.0.113.2/32 is directly connected, GigabitEthernet0/1',
+      '     192.168.30.0/24 is variably subnetted, 2 subnets, 2 masks',
+      'C        192.168.30.0/24 is directly connected, GigabitEthernet0/2',
+      'L        192.168.30.1/32 is directly connected, GigabitEthernet0/2');
+    if (r22OspfUp(st)) lines.push('O        192.168.10.0/24 [110/2] via 10.0.0.1, 00:12:41, GigabitEthernet0/0',
+      'O        192.168.20.0/24 [110/2] via 10.0.0.1, 00:12:41, GigabitEthernet0/0');
+  }
+  return lines;
+}
+function r22ShowOspfNeighbor(st, routerName) {
+  var lines = ['Neighbor ID     Pri   State           Dead Time   Address         Interface'];
+  if (r22OspfUp(st)) {
+    if (routerName === 'R1')
+      lines.push('2.2.2.2         1   FULL/DR         00:00:36    10.0.0.2      GigabitEthernet0/0');
+    else
+      lines.push('1.1.1.1         1   FULL/BDR        00:00:34    10.0.0.1      GigabitEthernet0/0');
+  }
+  return lines;
+}
+function r22ShowOspfInterface(st, routerName, ifname) {
+  var r = st.routers[routerName];
+  var ip = r.ifaces[ifname || 'Gi0/0'];
+  if (!ip) return ['% Interface ' + ifname + ' does not exist on ' + routerName + '.'];
+  var o = r.ospf;
+  return [(ifname || 'Gi0/0') + ' is up, line protocol is up',
+    '  Internet Address ' + ip.ip + '/' + ip.prefix + ', Area ' + o.area,
+    '  Process ID ' + o.proc + ', Router ID ' + o.rid + ', Network Type BROADCAST, Cost: 1',
+    '  Transmit Delay is 1 sec, State ' + (routerName === 'R1' ? 'BDR' : 'DR') + ', Priority 1',
+    '  Designated Router (ID) 2.2.2.2, Interface address 10.0.0.2',
+    '  Backup Designated router (ID) 1.1.1.1, Interface address 10.0.0.1',
+    '  Timer intervals configured, Hello ' + o.hello + ', Dead ' + o.dead + ', Wait ' + o.dead + ', Retransmit 5',
+    '    Hello due in 00:00:0' + (o.hello === 10 ? '7' : '3'),
+    '  Neighbor Count is ' + (r22OspfUp(st) ? '1' : '0') + ', Adjacent neighbor count is ' + (r22OspfUp(st) ? '1' : '0')];
+}
+function r22ShowDhcpPool(st, name) {
+  var pools = st.routers.R1.dhcp.pools, out = [], n;
+  var names = name ? [name] : Object.keys(pools);
+  names.forEach(function (nm) {
+    var p = pools[nm];
+    if (!p) { out.push('% Pool ' + nm + ' does not exist.'); return; }
+    out.push('Pool ' + nm + ' :',
+      ' Utilization mark (high/low)    : 100 / 0',
+      ' Subnet size (first/next)       : 0 / 0',
+      ' Total addresses                : ' + p.total,
+      ' Leased addresses               : ' + p.leased,
+      ' Excluded addresses             : ' + p.excluded,
+      ' Pending event                  : none',
+      ' 1 subnet is currently in the pool :',
+      ' Current index        IP address range                    Leased/Excluded/Total',
+      ' ' + (nm === 'OFFICE-VLAN10' ? '192.168.10.14' : '192.168.10.1') + '       ' +
+        p.network + ' - 192.168.10.' + (p.prefix === 24 ? '254' : '14') + '    ' +
+        p.leased + '   / ' + p.excluded + '     / ' + p.total);
+  });
+  return out;
+}
+function r22ShowDhcpBinding(st) {
+  var p = r22Pool(st);
+  var lines = ['Bindings from all pools not associated with VRF:',
+    'IP address          Client-ID/              Lease expiration        Type',
+    '                    Hardware address/',
+    '                    User name'];
+  if (p.leased >= 1) lines.push('192.168.10.11       0100.5056.9a3b.11       Nov 29 2026 02:14 PM    Automatic');
+  if (p.leased >= 2) lines.push('192.168.10.12       0100.5056.9a3b.12       Nov 29 2026 03:40 PM    Automatic');
+  if (p.leased >= 3) lines.push('192.168.10.13       0100.5056.9a3b.13       Nov 29 2026 04:02 PM    Automatic');
+  if (p.leased > 3) lines.push('... ' + (p.leased - 3) + ' more stale bindings from devices that left the office ...');
+  return lines;
+}
+function r22ShowRunningConfig(st, dev) {
+  var d = r22Dev(st, dev), out = [], k;
+  if (d.kind === 'router') {
+    var body = ['!',
+      'version 15.2',
+      'hostname ' + dev,
+      '!',
+      'interface GigabitEthernet0/0'];
+    var f0 = d.ifaces['Gi0/0'];
+    body.push(' ip address ' + f0.ip + ' ' + r22Mask(f0.prefix),
+      ' ip ospf hello-interval ' + d.ospf.hello,
+      ' ip ospf dead-interval ' + d.ospf.dead,
+      ' no shutdown', '!');
+    if (dev === 'R1') {
+      body.push('interface GigabitEthernet0/1.10',
+        ' encapsulation dot1Q 10',
+        ' ip address 192.168.10.1 255.255.255.0',
+        ' no shutdown', '!',
+        'interface GigabitEthernet0/1.20',
+        ' encapsulation dot1Q 20',
+        ' ip address 192.168.20.1 255.255.255.0',
+        ' no shutdown', '!');
+    } else {
+      body.push('interface GigabitEthernet0/1',
+        ' ip address 203.0.113.2 255.255.255.252',
+        ' no shutdown', '!',
+        'interface GigabitEthernet0/2',
+        ' ip address 192.168.30.1 255.255.255.0',
+        ' no shutdown', '!');
+    }
+    body.push('router ospf 1',
+      ' router-id ' + d.ospf.rid,
+      ' network 10.0.0.0 0.0.0.3 area 0');
+    if (dev === 'R1') body.push(' network 192.168.10.0 0.0.0.255 area 0', ' network 192.168.20.0 0.0.0.255 area 0');
+    else body.push(' network 192.168.30.0 0.0.0.255 area 0');
+    body.push('!');
+    if (dev === 'R1') {
+      var p = r22Pool(st);
+      body.push('ip dhcp excluded-address 192.168.10.1 192.168.10.10',
+        'ip dhcp pool OFFICE-VLAN10',
+        ' network ' + p.network + ' ' + p.mask,
+        ' default-router ' + p.router,
+        ' dns-server ' + p.dns,
+        ' lease ' + p.lease,
+        '!',
+        'ip route 0.0.0.0 0.0.0.0 10.0.0.2',
+        '!');
+    }
+    body.push('end');
+    out.push('Building configuration...');
+    out.push('Current configuration : ' + body.join('\n').length + ' bytes');
+    return out.concat(body);
+  }
+  /* switch */
+  out.push('Building configuration...', 'Current configuration : 512 bytes', '!',
+    'version 15.2', 'hostname ' + dev, '!');
+  for (k in d.ports) {
+    var port = d.ports[k];
+    out.push('interface ' + k);
+    if (port.mode === 'access') {
+      out.push(' switchport mode access', ' switchport access vlan ' + port.vlan);
+    } else {
+      out.push(' switchport mode trunk', ' switchport trunk allowed vlan ' + port.allowed.join(','),
+        ' switchport trunk native vlan ' + port.native);
+    }
+    if (port.duplex !== 'auto') out.push(' duplex ' + port.duplex);
+    if (port.speed !== 'auto') out.push(' speed ' + port.speed);
+    out.push(' no shutdown', '!');
+  }
+  out.push('interface Vlan10', ' ip address ' + d.mgmt + ' 255.255.255.0', ' no shutdown', '!', 'end');
+  return out;
+}
+function r22Mask(prefix) {
+  var m = [0, 0, 0, 0], i;
+  for (i = 0; i < prefix; i++) m[Math.floor(i / 8)] += (1 << (7 - (i % 8)));
+  return m.join('.');
+}
+
+/* ---------- The 7 NOC tickets ---------- */
+var R22_TICKETS = [
+{ id: 'a', title: 'PC in VLAN 20 cannot reach the server', titleAr: 'جهاز في VLAN 20 لا يصل إلى الخادم',
+  device: 'SW2', verify: { src: 'PC5', dst: '192.168.20.10' },
+  story: 'PC5 (VLAN 20, 192.168.20.12) cannot reach SRV1 (192.168.20.10). PC4 on the other switch reaches the server fine. The ticket came from the helpdesk at 09:12: "file share is down for the whole second floor".',
+  storyAr: 'الجهاز PC5 (VLAN 20) لا يصل إلى الخادم SRV1، بينما PC4 على السويتش الآخر يصل إليه بشكل طبيعي. البلاغ من الدعم الفني: "مشاركة الملفات متوقفة في الدور الثاني".',
+  sym: 'ping 192.168.20.10 from PC5: Request timed out. ping 192.168.20.1 (gateway) works.',
+  symAr: 'ping إلى 192.168.20.10 من PC5 يفشل، بينما ping إلى البوابة 192.168.20.1 يعمل.',
+  quick: ['show vlan brief', 'show interfaces Gi0/2 switchport', 'ping 192.168.20.10'],
+  diag: ['The server port Gi0/2 on SW2 is in the wrong VLAN (VLAN 10 instead of VLAN 20)', 'The trunk between SW1 and SW2 is down', 'The server has the wrong default gateway', 'The server is powered off'],
+  diagAr: ['منفذ الخادم Gi0/2 على SW2 في VLAN خاطئة (VLAN 10 بدل VLAN 20)', 'خط الـ trunk بين SW1 و SW2 متوقف', 'البوابة الافتراضية للخادم خاطئة', 'الخادم مطفأ'],
+  diagOk: 0,
+  hints: ['The gateway answers but the server does not — the problem is inside VLAN 20 on SW2, not the router. Run: show vlan brief on SW2.',
+    'Look at the Ports column: which VLAN lists Gi0/2? The server port should be in VLAN 20.',
+    'Fix it on SW2: interface Gi0/2, then switchport access vlan 20.'],
+  hintsAr: ['البوابة ترد لكن الخادم لا — المشكلة داخل VLAN 20 على SW2 وليست في الراوتر. نفّذ: show vlan brief على SW2.',
+    'انظر إلى عمود Ports: في أي VLAN يظهر Gi0/2؟ منفذ الخادم يجب أن يكون في VLAN 20.',
+    'الحل على SW2: interface Gi0/2 ثم switchport access vlan 20.'],
+  walk: [
+    { dev: 'SW2', cmd: 'show vlan brief', why: 'Gi0/2 is listed under VLAN 10, not VLAN 20 — the server port is in the wrong VLAN.', whyAr: 'يظهر Gi0/2 تحت VLAN 10 وليس VLAN 20 — منفذ الخادم في VLAN خاطئة.' },
+    { dev: 'SW2', cmd: 'configure terminal', why: 'Enter global configuration mode.', whyAr: 'ادخل إلى وضع الإعدادات العام.' },
+    { dev: 'SW2', cmd: 'interface gigabitethernet0/2', why: 'Select the server port.', whyAr: 'اختر منفذ الخادم.' },
+    { dev: 'SW2', cmd: 'switchport access vlan 20', why: 'Move the port into VLAN 20. The port is already in access mode, so no mode command is needed.', whyAr: 'انقل المنفذ إلى VLAN 20. المنفذ في وضع access أصلًا، فلا حاجة لأمر mode.' },
+    { dev: 'SW2', cmd: 'end', why: 'Return to privileged mode.', whyAr: 'ارجع إلى الوضع المميز.' },
+    { dev: 'SW2', cmd: 'show vlan brief', why: 'Verify: Gi0/2 is now listed under VLAN 20.', whyAr: 'تأكد: Gi0/2 يظهر الآن تحت VLAN 20.' },
+    { dev: 'PC5', cmd: 'ping 192.168.20.10', why: 'Live verification: 4/4 replies.', whyAr: 'التحقق المباشر: 4 ردود من 4.' }],
+  fixText: 'SW2: interface Gi0/2 / switchport access vlan 20',
+  explain: 'The server was cabled to Gi0/2, but that port was assigned to VLAN 10. Same subnet, same switch — yet Layer 2 kept the frames in different broadcast domains, so PC5 in VLAN 20 never saw the server. Moving the port to VLAN 20 fixed it with no cable change.',
+  explainAr: 'الخادم موصول على Gi0/2 لكن المنفذ كان مخصصًا لـ VLAN 10. نفس الشبكة ونفس السويتش، لكن الطبقة الثانية فصلت الإطارات في نطاقي بث مختلفين، فلم يرَ PC5 الخادم أبدًا. نقل المنفذ إلى VLAN 20 حل المشكلة دون تغيير أي كابل.' },
+{ id: 'b', title: 'Wrong default gateway on a PC', titleAr: 'بوابة افتراضية خاطئة على جهاز',
+  device: 'PC2', verify: { src: 'PC2', dst: '192.168.20.10' },
+  story: 'PC2 (VLAN 10) can open the local file share on PC1 but cannot reach the server in VLAN 20 or anything outside VLAN 10. Another PC on the same switch works fine.',
+  storyAr: 'الجهاز PC2 (VLAN 10) يصل إلى PC1 في نفس الـ VLAN لكنه لا يصل إلى الخادم في VLAN 20 ولا إلى أي شيء خارج VLAN 10. جهاز آخر على نفس السويتش يعمل بشكل طبيعي.',
+  sym: 'ping 192.168.10.11 (PC1) works. ping 192.168.20.10 fails: Destination host unreachable.',
+  symAr: 'ping إلى PC1 يعمل. ping إلى 192.168.20.10 يفشل: Destination host unreachable.',
+  quick: ['ipconfig', 'ping 192.168.10.11', 'ping 192.168.20.10', 'ping 192.168.10.1'],
+  diag: ['PC2 has the wrong default gateway (192.168.10.99 — nothing answers there)', 'The router sub-interface for VLAN 10 is down', 'The server is in the wrong VLAN', 'The trunk is not allowing VLAN 20'],
+  diagAr: ['البوابة الافتراضية على PC2 خاطئة (192.168.10.99 — لا يوجد جهاز بهذا العنوان)', 'الواجهة الفرعية للراوتر الخاصة بـ VLAN 10 متوقفة', 'الخادم في VLAN خاطئة', 'الـ trunk لا يسمح بمرور VLAN 20'],
+  diagOk: 0,
+  hints: ['Same-VLAN traffic works, cross-VLAN traffic does not — the first hop out of the VLAN is the suspect. Run: ipconfig on PC2.',
+    'Compare the Default Gateway line with the working PC: the gateway must be 192.168.10.1, the R1 sub-interface for VLAN 10.',
+    'Fix it on PC2 with netsh: netsh interface ipv4 set address name="Ethernet" static 192.168.10.12 255.255.255.0 192.168.10.1'],
+  hintsAr: ['حركة نفس الـ VLAN تعمل، وحركة VLAN أخرى لا — القفزة الأولى خارج الـ VLAN هي المشتبه بها. نفّذ: ipconfig على PC2.',
+    'قارن سطر Default Gateway مع جهاز يعمل: البوابة يجب أن تكون 192.168.10.1، وهي الواجهة الفرعية لـ R1 الخاصة بـ VLAN 10.',
+    'الحل على PC2 بأمر netsh: netsh interface ipv4 set address name="Ethernet" static 192.168.10.12 255.255.255.0 192.168.10.1'],
+  walk: [
+    { dev: 'PC2', cmd: 'ipconfig', why: 'Default Gateway is 192.168.10.99 — an address that belongs to nothing on this network.', whyAr: 'البوابة الافتراضية 192.168.10.99 — عنوان لا يخص أي جهاز في هذه الشبكة.' },
+    { dev: 'PC2', cmd: 'ping 192.168.10.1', why: 'The real gateway 192.168.10.1 answers — the router is fine, only the PC setting is wrong.', whyAr: 'البوابة الحقيقية 192.168.10.1 ترد — الراوتر سليم، والخطأ في إعداد الجهاز فقط.' },
+    { dev: 'PC2', cmd: 'netsh interface ipv4 set address name="Ethernet" static 192.168.10.12 255.255.255.0 192.168.10.1', why: 'Rewrite the static address keeping the same IP and mask, with the correct gateway.', whyAr: 'أعد كتابة العنوان الثابت بنفس الـ IP والقناع، مع البوابة الصحيحة.' },
+    { dev: 'PC2', cmd: 'ipconfig', why: 'Verify: Default Gateway is now 192.168.10.1.', whyAr: 'تأكد: البوابة الافتراضية أصبحت 192.168.10.1.' },
+    { dev: 'PC2', cmd: 'ping 192.168.20.10', why: 'Live verification: cross-VLAN ping now succeeds.', whyAr: 'التحقق المباشر: الـ ping بين الـ VLANs يعمل الآن.' }],
+  fixText: 'PC2: netsh interface ipv4 set address name="Ethernet" static 192.168.10.12 255.255.255.0 192.168.10.1',
+  explain: 'PC2 could talk inside VLAN 10 because that needs no gateway. Anything outside the VLAN goes to the default gateway — and its gateway pointed at 192.168.10.99, an address with no device behind it. The router was healthy the whole time.',
+  explainAr: 'كان PC2 يتحدث داخل VLAN 10 لأن ذلك لا يحتاج بوابة. أما أي شيء خارج الـ VLAN فيذهب إلى البوابة الافتراضية — وكانت بوابته تشير إلى 192.168.10.99، وهو عنوان لا يوجد خلفه أي جهاز. الراوتر كان سليمًا طوال الوقت.' },
+{ id: 'c', title: 'Trunk port not allowing VLAN 20', titleAr: 'منفذ trunk لا يسمح بمرور VLAN 20',
+  device: 'SW1', verify: { src: 'PC4', dst: '192.168.20.10' },
+  story: 'PC4 (VLAN 20 on SW1) cannot reach SRV1 (VLAN 20 on SW2). PC5, also VLAN 20 but on SW2, reaches the server fine. Both switches show the trunk as up.',
+  storyAr: 'الجهاز PC4 (VLAN 20 على SW1) لا يصل إلى الخادم SRV1 (VLAN 20 على SW2). بينما PC5، وهو أيضًا VLAN 20 لكن على SW2، يصل إلى الخادم بشكل طبيعي. وكلا السويتشين يظهران الـ trunk بحالة up.',
+  sym: 'ping 192.168.20.10 from PC4: Request timed out. ping 192.168.20.12 (PC5) also fails. The trunk link itself is up.',
+  symAr: 'ping إلى 192.168.20.10 من PC4 يفشل، وping إلى PC5 يفشل أيضًا. رابط الـ trunk نفسه بحالة up.',
+  quick: ['show interfaces trunk', 'show vlan brief', 'ping 192.168.20.10'],
+  diag: ['The trunk Gi0/24 on SW1 allows only VLANs 1 and 10 — VLAN 20 is filtered out', 'The trunk cable is unplugged', 'VLAN 20 does not exist on SW1', 'The server gateway is wrong'],
+  diagAr: ['منفذ الـ trunk Gi0/24 على SW1 يسمح فقط بـ VLAN 1 و 10 — VLAN 20 مستبعدة', 'كابل الـ trunk غير موصول', 'VLAN 20 غير موجودة على SW1', 'بوابة الخادم خاطئة'],
+  diagOk: 0,
+  hints: ['Same VLAN, different switches, trunk up — but frames never cross. The trunk has a filter: the allowed-VLAN list. Run: show interfaces trunk on SW1.',
+    'Compare the two ends: SW2 allows 1,10,20. What does SW1 allow on Gi0/24?',
+    'Fix it on SW1: interface Gi0/24, then switchport trunk allowed vlan add 20. Use "add" — the plain form would replace the whole list.'],
+  hintsAr: ['نفس الـ VLAN، سويتشان مختلفان، والـ trunk يعمل — لكن الإطارات لا تعبر. الـ trunk به مرشّح: قائمة الـ VLANs المسموح بها. نفّذ: show interfaces trunk على SW1.',
+    'قارن الطرفين: SW2 يسمح بـ 1,10,20. ماذا يسمح SW1 على Gi0/24؟',
+    'الحل على SW1: interface Gi0/24 ثم switchport trunk allowed vlan add 20. استخدم "add" — الصيغة العادية تستبدل القائمة كلها.'],
+  walk: [
+    { dev: 'SW1', cmd: 'show interfaces trunk', why: 'Gi0/24: Vlans allowed on trunk = 1,10. VLAN 20 is missing — the trunk drops every VLAN 20 frame.', whyAr: 'Gi0/24: الـ VLANs المسموح بها = 1,10. VLAN 20 غائبة — الـ trunk يسقط كل إطارات VLAN 20.' },
+    { dev: 'SW1', cmd: 'configure terminal', why: 'Enter global configuration mode.', whyAr: 'ادخل إلى وضع الإعدادات العام.' },
+    { dev: 'SW1', cmd: 'interface gigabitethernet0/24', why: 'Select the trunk port toward SW2.', whyAr: 'اختر منفذ الـ trunk نحو SW2.' },
+    { dev: 'SW1', cmd: 'switchport trunk allowed vlan add 20', why: '"add" extends the list (1,10,20). Without "add" the command would replace the list with only VLAN 20.', whyAr: '"add" توسّع القائمة (1,10,20). بدون "add" كان الأمر سيستبدل القائمة بـ VLAN 20 فقط.' },
+    { dev: 'SW1', cmd: 'end', why: 'Return to privileged mode.', whyAr: 'ارجع إلى الوضع المميز.' },
+    { dev: 'SW1', cmd: 'show interfaces trunk', why: 'Verify: Vlans allowed on trunk = 1,10,20.', whyAr: 'تأكد: الـ VLANs المسموح بها أصبحت 1,10,20.' },
+    { dev: 'PC4', cmd: 'ping 192.168.20.10', why: 'Live verification: 4/4 replies across the trunk.', whyAr: 'التحقق المباشر: 4 ردود من 4 عبر الـ trunk.' }],
+  fixText: 'SW1: interface Gi0/24 / switchport trunk allowed vlan add 20',
+  explain: 'A trunk can be up and still drop traffic: the allowed-VLAN list is a filter, not a status. SW1 allowed only 1 and 10, so VLAN 20 frames died at the trunk even though the link, the VLANs and the server were all healthy.',
+  explainAr: 'قد يكون الـ trunk بحالة up ومع ذلك يسقط الحركة: قائمة الـ VLANs المسموح بها مرشّح وليست حالة. كان SW1 يسمح فقط بـ 1 و 10، فماتت إطارات VLAN 20 عند الـ trunk رغم سلامة الرابط والـ VLANs والخادم.' },
+{ id: 'd', title: 'Duplex mismatch — slow, lossy link', titleAr: 'تعارض Duplex — رابط بطيء ويفقد الحزم',
+  device: 'SW1', verify: { src: 'PC1', dst: '192.168.10.12' },
+  story: 'PC1 is "very slow" and file copies to PC2 keep failing halfway. Ping to PC2 sometimes answers, sometimes times out. Nothing was changed on PC2.',
+  storyAr: 'الجهاز PC1 "بطيء جدًا" ونسخ الملفات إلى PC2 يفشل في المنتصف باستمرار. الـ ping إلى PC2 يرد أحيانًا وينقطع أحيانًا. لم يتغير شيء على PC2.',
+  sym: 'ping 192.168.10.12 from PC1: 2 replies, 2 timeouts (50% loss). Copying a 100 MB file fails.',
+  symAr: 'ping إلى PC2 من PC1: ردان وانقطاعان (فقد 50%). نسخ ملف 100 ميجا يفشل.',
+  quick: ['show interfaces Gi0/1', 'ping 192.168.10.12', 'show interfaces Gi0/2'],
+  diag: ['Duplex mismatch on SW1 Gi0/1: the port is forced to half-duplex 100 Mbps while the PC auto-negotiates full-duplex', 'The cable between PC1 and SW1 is too long', 'PC1 has the wrong subnet mask', 'The switch is overloaded'],
+  diagAr: ['تعارض Duplex على منفذ SW1 Gi0/1: المنفذ مضبوط قسرًا على half-duplex بسرعة 100 ميجا بينما الجهاز يتفاوض تلقائيًا على full-duplex', 'الكابل بين PC1 و SW1 طويل جدًا', 'قناع الشبكة على PC1 خاطئ', 'السويتش مثقل بالحمل'],
+  diagOk: 0,
+  hints: ['Intermittent loss on one port only, with the link still up, points at Layer 1/2 — not routing. Run: show interfaces Gi0/1 on SW1.',
+    'Read the duplex/speed line and the error counters at the bottom: collisions and late collisions only happen when one side sends while the other listens.',
+    'Fix it on SW1: interface Gi0/1, then duplex auto and speed auto — let both ends negotiate the same settings.'],
+  hintsAr: ['فقد متقطع على منفذ واحد فقط مع بقاء الرابط up يشير إلى الطبقة 1/2 — وليس التوجيه. نفّذ: show interfaces Gi0/1 على SW1.',
+    'اقرأ سطر الـ duplex/speed وعدّادات الأخطاء في الأسفل: الـ collisions والـ late collisions تحدث فقط عندما يرسل طرف بينما يستمع الآخر.',
+    'الحل على SW1: interface Gi0/1 ثم duplex auto و speed auto — ليتفاوض الطرفان على نفس الإعدادات.'],
+  walk: [
+    { dev: 'SW1', cmd: 'show interfaces Gi0/1', why: 'Half Duplex, 100Mbps — and 937 collisions with 212 late collisions. The PC is at full-duplex 1000 Mbps, so the two ends disagree.', whyAr: 'Half Duplex بسرعة 100 ميجا — مع 937 collision و 212 late collision. الجهاز على full-duplex بسرعة 1000 ميجا، أي أن الطرفين مختلفان.' },
+    { dev: 'SW1', cmd: 'configure terminal', why: 'Enter global configuration mode.', whyAr: 'ادخل إلى وضع الإعدادات العام.' },
+    { dev: 'SW1', cmd: 'interface gigabitethernet0/1', why: 'Select the faulty port.', whyAr: 'اختر المنفذ المعطوب.' },
+    { dev: 'SW1', cmd: 'duplex auto', why: 'Return duplex to auto-negotiation.', whyAr: 'أعد الـ duplex إلى التفاوض التلقائي.' },
+    { dev: 'SW1', cmd: 'speed auto', why: 'Return speed to auto-negotiation as well — a forced speed with auto duplex still mismatches.', whyAr: 'أعد السرعة أيضًا إلى التفاوض التلقائي — سرعة قسرية مع duplex تلقائي ما زالت تتعارض.' },
+    { dev: 'SW1', cmd: 'end', why: 'Return to privileged mode.', whyAr: 'ارجع إلى الوضع المميز.' },
+    { dev: 'SW1', cmd: 'show interfaces Gi0/1', why: 'Verify: Full Duplex, 1000Mbps and the error counters stop growing.', whyAr: 'تأكد: Full Duplex بسرعة 1000 ميجا وتوقف نمو عدّادات الأخطاء.' },
+    { dev: 'PC1', cmd: 'ping 192.168.10.12', why: 'Live verification: 4/4 replies, 0% loss.', whyAr: 'التحقق المباشر: 4 ردود من 4، فقد 0%.' }],
+  fixText: 'SW1: interface Gi0/1 / duplex auto / speed auto',
+  explain: 'One side was forced to half-duplex 100 Mbps while the PC auto-negotiated full-duplex 1000 Mbps. Each side then transmitted while the other was transmitting, so frames collided and were dropped — the classic duplex-mismatch signature: link up, 50% loss, collisions and late collisions climbing.',
+  explainAr: 'كان أحد الطرفين مضبوطًا قسرًا على half-duplex بسرعة 100 ميجا بينما تفاوض الجهاز تلقائيًا على full-duplex بسرعة 1000 ميجا. فأرسل كل طرف بينما يرسل الآخر، فتصادمت الإطارات وسقطت — وهي العلامة الكلاسيكية لتعارض الـ duplex: رابط up، فقد 50%، وcollisions وlate collisions في ازدياد.' },
+{ id: 'e', title: 'DNS not resolving', titleAr: 'DNS لا يحوّل الأسماء',
+  device: 'PC3', verify: { src: 'PC3', dst: 'server.company.local' },
+  story: 'PC3 cannot open the internal portal server.company.local by name. Ping to the server by IP works, and every other PC opens the portal fine.',
+  storyAr: 'الجهاز PC3 لا يستطيع فتح البوابة الداخلية server.company.local بالاسم. الـ ping إلى الخادم بالـ IP يعمل، وكل الأجهزة الأخرى تفتح البوابة بشكل طبيعي.',
+  sym: 'ping server.company.local: Ping request could not find host. ping 192.168.20.10 works. nslookup times out.',
+  symAr: 'ping إلى server.company.local يفشل: could not find host. بينما ping إلى 192.168.20.10 يعمل. وnslookup ينتهي بمهلة.',
+  quick: ['ipconfig /all', 'nslookup server.company.local', 'ping 192.168.20.10', 'nslookup server.company.local 192.168.20.10'],
+  diag: ['PC3 is configured with a dead DNS server (192.168.20.99) instead of 192.168.20.10', 'The DNS server itself is down', 'The portal web server is down', 'The default gateway on PC3 is wrong'],
+  diagAr: ['الجهاز PC3 مضبوط على خادم DNS ميت (192.168.20.99) بدل 192.168.20.10', 'خادم DNS نفسه متوقف', 'خادم البوابة نفسه متوقف', 'البوابة الافتراضية على PC3 خاطئة'],
+  diagOk: 0,
+  hints: ['IP works, names do not, and only this PC is affected — the fault is name resolution on this PC, not the network. Run: ipconfig /all on PC3.',
+    'Ask the good server directly: nslookup server.company.local 192.168.20.10 — if it answers, the server is healthy and only the configured address is wrong.',
+    'Fix it on PC3 with netsh: netsh interface ipv4 set dnsservers name="Ethernet" static 192.168.20.10 (or fix the DHCP pool on R1 and run ipconfig /renew).'],
+  hintsAr: ['الـ IP يعمل والأسماء لا، وجهاز واحد فقط متأثر — العطل في تحويل الأسماء على هذا الجهاز وليس في الشبكة. نفّذ: ipconfig /all على PC3.',
+    'اسأل الخادم الصحيح مباشرة: nslookup server.company.local 192.168.20.10 — إن أجاب فالخادم سليم والخطأ في العنوان المضبوط فقط.',
+    'الحل على PC3 بأمر netsh: netsh interface ipv4 set dnsservers name="Ethernet" static 192.168.20.10 (أو صحّح تجمع DHCP على R1 ثم نفّذ ipconfig /renew).'],
+  walk: [
+    { dev: 'PC3', cmd: 'ipconfig /all', why: 'DNS Servers: 192.168.20.99 — an address with no DNS service behind it.', whyAr: 'DNS Servers: 192.168.20.99 — عنوان لا توجد خلفه خدمة DNS.' },
+    { dev: 'PC3', cmd: 'nslookup server.company.local 192.168.20.10', why: 'Asking the real server directly returns 192.168.20.10 — the server is healthy.', whyAr: 'سؤال الخادم الحقيقي مباشرة يعيد 192.168.20.10 — الخادم سليم.' },
+    { dev: 'PC3', cmd: 'netsh interface ipv4 set dnsservers name="Ethernet" static 192.168.20.10', why: 'Point the PC at the working DNS server.', whyAr: 'وجّه الجهاز إلى خادم DNS الذي يعمل.' },
+    { dev: 'PC3', cmd: 'ipconfig /all', why: 'Verify: DNS Servers is now 192.168.20.10.', whyAr: 'تأكد: DNS Servers أصبح 192.168.20.10.' },
+    { dev: 'PC3', cmd: 'ping server.company.local', why: 'Live verification: the name now resolves and replies.', whyAr: 'التحقق المباشر: الاسم يتحول الآن ويرد.' }],
+  fixText: 'PC3: netsh interface ipv4 set dnsservers name="Ethernet" static 192.168.20.10',
+  explain: 'Connectivity was fine — ping by IP worked. Only name resolution failed, and only on this PC. Its DNS server pointed at 192.168.20.99, a dead address, while the real DNS server 192.168.20.10 answered every query. The proof was asking the good server directly with nslookup.',
+  explainAr: 'الاتصال كان سليمًا — الـ ping بالـ IP يعمل. فقط تحويل الأسماء فشل، وعلى هذا الجهاز وحده. كان خادم DNS لديه يشير إلى 192.168.20.99، وهو عنوان ميت، بينما الخادم الحقيقي 192.168.20.10 يجيب على كل استعلام. والدليل كان سؤال الخادم الصحيح مباشرة بأمر nslookup.' },
+{ id: 'f', title: 'DHCP pool exhausted', titleAr: 'تجمع DHCP ممتلئ',
+  device: 'R1', verify: { src: 'PC6', dst: '192.168.10.1' },
+  story: 'A new hire plugs in PC6 and gets no network at all. The PC shows a 169.254.x.x address. All older PCs work fine.',
+  storyAr: 'موظف جديد وصّل الجهاز PC6 ولم يحصل على شبكة إطلاقًا. الجهاز يظهر عنوان 169.254.x.x. وكل الأجهزة القديمة تعمل بشكل طبيعي.',
+  sym: 'ipconfig on PC6: IPv4 169.254.71.4 (APIPA), no gateway, no DNS. ipconfig /renew fails.',
+  symAr: 'ipconfig على PC6: عنوان 169.254.71.4 (APIPA)، بلا بوابة وبلا DNS. وipconfig /renew يفشل.',
+  quick: ['show ip dhcp pool', 'show ip dhcp binding', 'show running-config'],
+  diag: ['The DHCP pool OFFICE-VLAN10 is exhausted: 14 addresses total, 14 leased (11 of them stale)', 'The DHCP service is not running on R1', 'PC6 has a faulty network cable', 'The switch port for PC6 is shut down'],
+  diagAr: ['تجمع DHCP المسمى OFFICE-VLAN10 ممتلئ: 14 عنوانًا إجمالًا و14 مستأجرة (11 منها قديمة)', 'خدمة DHCP لا تعمل على R1', 'كابل شبكة PC6 تالف', 'منفذ السويتش الخاص بـ PC6 مغلق'],
+  diagOk: 0,
+  hints: ['APIPA (169.254.x.x) means the PC asked for an address and nobody gave it one. The pool is the suspect — run: show ip dhcp pool on R1.',
+    'Total 14, Leased 14, Excluded 0: the pool is full. Most leases are stale — devices that left the office without releasing. Check: show ip dhcp binding.',
+    'Fix it on R1: ip dhcp pool OFFICE-VLAN10, then network 192.168.10.0 255.255.255.0 to grow the pool to a full /24 (or clear ip dhcp binding * to free the stale leases). Then ipconfig /renew on PC6.'],
+  hintsAr: ['عنوان APIPA (169.254.x.x) يعني أن الجهاز طلب عنوانًا ولم يعطه أحد. التجمع هو المشتبه به — نفّذ: show ip dhcp pool على R1.',
+    'الإجمالي 14 والمستأجر 14 والمستبعد 0: التجمع ممتلئ. معظم الإيجارات قديمة — أجهزة غادرت المكتب دون تحرير العنوان. تحقق: show ip dhcp binding.',
+    'الحل على R1: ip dhcp pool OFFICE-VLAN10 ثم network 192.168.10.0 255.255.255.0 لتكبير التجمع إلى /24 كاملة (أو clear ip dhcp binding * لتحرير الإيجارات القديمة). ثم ipconfig /renew على PC6.'],
+  walk: [
+    { dev: 'R1', cmd: 'show ip dhcp pool', why: 'Total addresses 14, Leased addresses 14 — the pool is 100% full. A /28 pool was sized for a lab, not an office.', whyAr: 'الإجمالي 14 والمستأجر 14 — التجمع ممتلئ 100%. تجمع /28 كان مناسبًا لمعمل وليس لمكتب.' },
+    { dev: 'R1', cmd: 'show ip dhcp binding', why: 'Only 3 bindings belong to PCs still in the office — the other 11 are stale leases from devices that left.', whyAr: '3 إيجارات فقط تخص أجهزة ما زالت في المكتب — والـ 11 الأخرى إيجارات قديمة لأجهزة غادرت.' },
+    { dev: 'R1', cmd: 'configure terminal', why: 'Enter global configuration mode.', whyAr: 'ادخل إلى وضع الإعدادات العام.' },
+    { dev: 'R1', cmd: 'ip dhcp pool OFFICE-VLAN10', why: 'Enter DHCP pool configuration mode.', whyAr: 'ادخل إلى وضع إعدادات تجمع DHCP.' },
+    { dev: 'R1', cmd: 'network 192.168.10.0 255.255.255.0', why: 'Grow the pool from /28 (14 addresses) to /24 (254 addresses). The 3 live leases are kept.', whyAr: 'كبّر التجمع من /28 (14 عنوانًا) إلى /24 (254 عنوانًا). الإيجارات الثلاثة الحية تبقى.' },
+    { dev: 'R1', cmd: 'end', why: 'Return to privileged mode.', whyAr: 'ارجع إلى الوضع المميز.' },
+    { dev: 'R1', cmd: 'show ip dhcp pool', why: 'Verify: Total addresses 254, Leased 3 — room for the whole office.', whyAr: 'تأكد: الإجمالي 254 والمستأجر 3 — مساحة تكفي المكتب كله.' },
+    { dev: 'PC6', cmd: 'ipconfig /renew', why: 'PC6 asks again and this time gets 192.168.10.14.', whyAr: 'يطلب PC6 مرة أخرى وهذه المرة يحصل على 192.168.10.14.' },
+    { dev: 'PC6', cmd: 'ping 192.168.10.1', why: 'Live verification: the new hire is on the network.', whyAr: 'التحقق المباشر: الموظف الجديد أصبح على الشبكة.' }],
+  fixText: 'R1: ip dhcp pool OFFICE-VLAN10 / network 192.168.10.0 255.255.255.0 (or: clear ip dhcp binding *)',
+  explain: 'The pool was a /28: 14 usable addresses, all leased — 11 of them stale, from laptops that left without releasing. New PCs got APIPA because there was literally nothing left to hand out. Growing the pool to /24 (or clearing the stale bindings) gives the office room again.',
+  explainAr: 'كان التجمع /28: أي 14 عنوانًا صالحًا، وكلها مستأجرة — 11 منها قديمة لأجهزة غادرت دون تحرير العنوان. فحصلت الأجهزة الجديدة على APIPA لأنه لم يبقَ ما يُمنح. تكبير التجمع إلى /24 (أو مسح الإيجارات القديمة) يعيد للمكتب مساحته.' },
+{ id: 'g', title: 'OSPF neighbor down', titleAr: 'جار OSPF متوقف',
+  device: 'R1', verify: { src: 'R1', dst: '192.168.30.1' },
+  story: 'The branch LAN 192.168.30.0/24 behind R2 is unreachable from the office, although the R1–R2 link itself answers ping. The branch worked yesterday; R2 was "tuned" this morning.',
+  storyAr: 'شبكة الفرع 192.168.30.0/24 خلف R2 لا يمكن الوصول إليها من المكتب، رغم أن رابط R1–R2 نفسه يرد على الـ ping. كان الفرع يعمل أمس، وتم "ضبط" R2 هذا الصباح.',
+  sym: 'ping 10.0.0.2 works. ping 192.168.30.1 fails. show ip route on R1 has no OSPF routes.',
+  symAr: 'ping إلى 10.0.0.2 يعمل. ping إلى 192.168.30.1 يفشل. وshow ip route على R1 لا يحتوي أي مسارات OSPF.',
+  quick: ['show ip ospf neighbor', 'show ip ospf interface Gi0/0', 'show ip route', 'ping 10.0.0.2'],
+  diag: ['OSPF hello/dead timers mismatch: R2 runs Hello 30 / Dead 120, R1 runs Hello 10 / Dead 40', 'The R1–R2 link is down', 'R2 is in a different OSPF area', 'The network statement for 192.168.30.0 is missing on R2'],
+  diagAr: ['تعارض مؤقتات OSPF: يعمل R2 على Hello 30 / Dead 120 بينما R1 على Hello 10 / Dead 40', 'رابط R1–R2 متوقف', 'R2 في منطقة OSPF مختلفة', 'أمر network الخاص بـ 192.168.30.0 مفقود على R2'],
+  diagOk: 0,
+  hints: ['Layer 3 to the neighbor works (ping 10.0.0.2 succeeds) but no routes are learned — the routing protocol itself is failing to form an adjacency. Run: show ip ospf neighbor on R1.',
+    'Empty neighbor table + both routers in area 0 + the link up: the next suspect is the hello parameters. Run: show ip ospf interface Gi0/0 on both routers and compare the Timer line.',
+    'Fix it on R2: interface Gi0/0, then ip ospf hello-interval 10 and ip ospf dead-interval 40 — the timers must match on both ends of the link.'],
+  hintsAr: ['الطبقة الثالثة إلى الجار تعمل (ping إلى 10.0.0.2 ينجح) لكن لا توجد مسارات — بروتوكول التوجيه نفسه يفشل في تكوين الجيرة. نفّذ: show ip ospf neighbor على R1.',
+    'جدول جيران فارغ + الراوتران في المنطقة 0 + الرابط يعمل: المشتبه به التالي هو معاملات hello. نفّذ: show ip ospf interface Gi0/0 على الراوترين وقارن سطر Timer.',
+    'الحل على R2: interface Gi0/0 ثم ip ospf hello-interval 10 و ip ospf dead-interval 40 — يجب أن تتطابق المؤقتات على طرفي الرابط.'],
+  walk: [
+    { dev: 'R1', cmd: 'show ip ospf neighbor', why: 'Empty table — no adjacency at all, even though the link is up.', whyAr: 'جدول فارغ — لا توجد جيرة إطلاقًا رغم أن الرابط يعمل.' },
+    { dev: 'R1', cmd: 'show ip ospf interface Gi0/0', why: 'R1: Hello 10, Dead 40 — the normal broadcast defaults.', whyAr: 'R1: Hello 10 و Dead 40 — القيم الافتراضية العادية.' },
+    { dev: 'R2', cmd: 'show ip ospf interface Gi0/0', why: 'R2: Hello 30, Dead 120. OSPF refuses the adjacency when hello/dead timers differ.', whyAr: 'R2: Hello 30 و Dead 120. يرفض OSPF الجيرة عند اختلاف مؤقتات hello/dead.' },
+    { dev: 'R2', cmd: 'configure terminal', why: 'Enter global configuration mode.', whyAr: 'ادخل إلى وضع الإعدادات العام.' },
+    { dev: 'R2', cmd: 'interface gigabitethernet0/0', why: 'Select the link interface toward R1.', whyAr: 'اختر واجهة الرابط نحو R1.' },
+    { dev: 'R2', cmd: 'ip ospf hello-interval 10', why: 'Match R1. (IOS also auto-adjusts the dead interval to 4x hello, but we set it explicitly below.)', whyAr: 'طابق R1. (يضبط IOS تلقائيًا الـ dead على 4 أضعاف الـ hello، لكننا نضبطه صراحة أدناه.)' },
+    { dev: 'R2', cmd: 'ip ospf dead-interval 40', why: 'Match R1 exactly: Hello 10, Dead 40 on both ends.', whyAr: 'طابق R1 تمامًا: Hello 10 و Dead 40 على الطرفين.' },
+    { dev: 'R2', cmd: 'end', why: 'Return to privileged mode.', whyAr: 'ارجع إلى الوضع المميز.' },
+    { dev: 'R1', cmd: 'show ip ospf neighbor', why: 'Verify: 2.2.2.2 is now FULL/DR.', whyAr: 'تأكد: 2.2.2.2 أصبح FULL/DR.' },
+    { dev: 'R1', cmd: 'show ip route', why: 'Verify: the O route 192.168.30.0/24 via 10.0.0.2 is back.', whyAr: 'تأكد: مسار O إلى 192.168.30.0/24 عبر 10.0.0.2 عاد.' },
+    { dev: 'R1', cmd: 'ping 192.168.30.1', why: 'Live verification: 5/5 success to the branch LAN.', whyAr: 'التحقق المباشر: نجاح 5/5 إلى شبكة الفرع.' }],
+  fixText: 'R2: interface Gi0/0 / ip ospf hello-interval 10 / ip ospf dead-interval 40',
+  explain: 'The link was fine and both routers were in area 0, but OSPF neighbors must agree on hello and dead timers. R2 had been changed to Hello 30 / Dead 120 while R1 stayed at the defaults 10 / 40, so each router discarded the other\'s hellos and no adjacency ever formed — and with no adjacency, no routes were exchanged.',
+  explainAr: 'كان الرابط سليمًا والراوتران في المنطقة 0، لكن جيران OSPF يجب أن يتفقوا على مؤقتات hello و dead. كان R2 قد غُيّر إلى Hello 30 / Dead 120 بينما بقي R1 على الافتراضي 10 / 40، فرفض كل راوتر رسائل hello الخاصة بالآخر ولم تتكون جيرة أبدًا — وبدون جيرة لم تُتبادل أي مسارات.' }
+];
+function r22Fault(st, id) {
+  var s = r22Clone(st);
+  if (id === 'a') s.switches.SW2.ports['Gi0/2'].vlan = 10;
+  if (id === 'b') s.hosts.PC2.gw = '192.168.10.99';
+  if (id === 'c') s.switches.SW1.ports['Gi0/24'].allowed = [1, 10];
+  if (id === 'd') { s.switches.SW1.ports['Gi0/1'].duplex = 'half'; s.switches.SW1.ports['Gi0/1'].speed = '100'; s.switches.SW1.ports['Gi0/1'].err = 1284; }
+  if (id === 'e') s.hosts.PC3.dns = '192.168.20.99';
+  if (id === 'f') { var p = s.routers.R1.dhcp.pools['OFFICE-VLAN10']; p.network = '192.168.10.0'; p.mask = '255.255.255.240'; p.prefix = 28; p.total = 14; p.leased = 14; p.excluded = 0; }
+  if (id === 'g') { s.routers.R2.ospf.hello = 30; s.routers.R2.ospf.dead = 120; }
+  return s;
+}
+function r22TicketFixed(st, id) {
+  if (id === 'a') return st.switches.SW2.ports['Gi0/2'].vlan === 20;
+  if (id === 'b') return st.hosts.PC2.gw === '192.168.10.1';
+  if (id === 'c') return st.switches.SW1.ports['Gi0/24'].allowed.indexOf(20) >= 0;
+  if (id === 'd') return st.switches.SW1.ports['Gi0/1'].duplex !== 'half';
+  if (id === 'e') return st.hosts.PC3.dns === R22_DNS_IP;
+  if (id === 'f') { var p = r22Pool(st); return p.prefix === 24 || p.leased <= 3; }
+  if (id === 'g') return r22OspfUp(st);
+  return false;
+}
+function r22TicketById(id) { for (var i = 0; i < R22_TICKETS.length; i++) if (R22_TICKETS[i].id === id) return R22_TICKETS[i]; return null; }
+
+/* ---------- CLI engine (pure: mutates the passed state) ---------- */
+/* ctx = {dev, mode, iface, pool}. Returns {lines, ctx, changed, clear}. */
+function r22NormIf(s) {
+  s = String(s).replace(/\s+/g, '').toLowerCase();
+  var m = s.match(/^(gi|gig|gigabitethernet|g|fa|fastethernet)(\d+\/\d+(?:\.\d+)?)$/);
+  if (m) return 'Gi' + m[2];
+  m = s.match(/^(\d+\/\d+(?:\.\d+)?)$/);
+  if (m) return 'Gi' + m[1];
+  return null;
+}
+function r22PrefixFromMask(mask) {
+  var parts = mask.split('.'), bits = 0, i, j;
+  for (i = 0; i < 4; i++) { var v = parseInt(parts[i], 10); for (j = 7; j >= 0; j--) if (v & (1 << j)) bits++; }
+  return bits;
+}
+function r22ExpandShow(low) {
+  var t = low.replace(/^sh\b/, 'show');
+  t = t.replace(/\bip\s+int\s+br\b/, 'ip interface brief');
+  t = t.replace(/\bip\s+br\b/, 'ip interface brief');
+  t = t.replace(/\bip\s+int\b/, 'ip interface');
+  t = t.replace(/\bshow\s+int\b/, 'show interfaces');
+  t = t.replace(/\binterface\s+br\b/, 'interface brief');
+  t = t.replace(/\bnei\b/g, 'neighbor');
+  t = t.replace(/\brun\b/g, 'running-config');
+  return t.replace(/\s+/g, ' ').trim();
+}
+function r22Run(st, ctx, raw) {
+  var dev = r22Dev(st, ctx.dev);
+  if (!dev) return { lines: ['% Unknown device ' + ctx.dev + '.'], ctx: ctx, changed: false };
+  if (dev.kind === 'pc' || dev.kind === 'server') return r22RunPc(st, ctx, raw);
+  return r22RunIos(st, ctx, raw);
+}
+function r22RunIos(st, ctx, raw) {
+  var dev = r22Dev(st, ctx.dev), out = [];
+  var low = String(raw).trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!low) return { lines: [], ctx: ctx, changed: false };
+  var c = ctx;
+  if (/^do\s+/.test(low) && c.mode !== 'user' && c.mode !== 'priv') {
+    var sub = r22RunIos(st, { dev: c.dev, mode: 'priv', iface: null, pool: null }, raw.replace(/^do\s+/i, ''));
+    sub.ctx = c;
+    return sub;
+  }
+  if (low === 'help' || low === '?') {
+    return { lines: ['Available commands in this lab:',
+      '  enable, disable, configure terminal, exit, end',
+      '  show ip interface brief | show ip route | show vlan brief',
+      '  show interfaces trunk | show interfaces <if> [switchport]',
+      '  show ip ospf neighbor | show ip ospf interface <if>',
+      '  show running-config | show ip dhcp pool | show ip dhcp binding',
+      '  ping <target> | traceroute <target> | clear',
+      '  (config) interface <if> | vlan <id> | router ospf 1 | ip dhcp pool <name>',
+      '  (config-if) switchport ..., duplex ..., speed ..., ip address ..., ip ospf ...',
+      '  (dhcp-config) network ... | default-router ... | dns-server ... | lease ...',
+      '  copy running-config startup-config | clear ip dhcp binding *'],
+      ctx: c, changed: false };
+  }
+  if (low === 'clear' || low === 'cls') return { lines: [], ctx: c, changed: false, clear: true };
+  if (low === 'enable' || low === 'en') {
+    if (c.mode === 'user') { c.mode = 'priv'; return { lines: [], ctx: c, changed: false }; }
+    return { lines: [], ctx: c, changed: false };
+  }
+  if (low === 'disable') { c.mode = 'user'; return { lines: [], ctx: c, changed: false }; }
+  if (low === 'configure terminal' || low === 'config t' || low === 'conf t' || low === 'config terminal') {
+    if (c.mode === 'user') return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+    if (c.mode === 'priv') {
+      c.mode = 'config';
+      return { lines: ['Enter configuration commands, one per line.  End with CNTL/Z.'], ctx: c, changed: false };
+    }
+    return { lines: [], ctx: c, changed: false };
+  }
+  if (low === 'exit') {
+    if (c.mode === 'config-if' || c.mode === 'config-router' || c.mode === 'dhcp-config' || c.mode === 'config-vlan') c.mode = 'config';
+    else if (c.mode === 'config') c.mode = 'priv';
+    else if (c.mode === 'priv') c.mode = 'user';
+    return { lines: [], ctx: c, changed: false };
+  }
+  if (low === 'end') {
+    if (c.mode !== 'user' && c.mode !== 'priv') c.mode = 'priv';
+    return { lines: [], ctx: c, changed: false };
+  }
+  if (low === 'copy running-config startup-config' || low === 'copy run start' || low === 'write memory' || low === 'wr') {
+    if (c.mode === 'user') return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+    return { lines: ['Building configuration...', '[OK]'], ctx: c, changed: false };
+  }
+  if (low === 'clear ip dhcp binding *' || low === 'clear ip dhcp binding') {
+    if (c.mode === 'user') return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+    var p0 = r22Pool(st);
+    if (p0.leased > 3) { p0.leased = 3; return { lines: [], ctx: c, changed: true }; }
+    return { lines: [], ctx: c, changed: false };
+  }
+  if (low.indexOf('ping ') === 0 || low === 'ping') {
+    var tgt = low.slice(5).trim();
+    if (!tgt) return { lines: ['Target IP address: (type an address, e.g. ping 192.168.20.10)'], ctx: c, changed: false };
+    return { lines: r22Ping(st, c.dev, tgt).lines, ctx: c, changed: false };
+  }
+  if (low.indexOf('traceroute ') === 0 || low.indexOf('trace ') === 0) {
+    var tgt2 = low.replace(/^traceroute\s+/, '').replace(/^trace\s+/, '').trim();
+    return { lines: r22Tracert(st, c.dev, tgt2).lines, ctx: c, changed: false };
+  }
+  if (/^show\s/.test(low) || low === 'show' || /^sh\s/.test(low)) {
+    var sh = r22ExpandShow(low);
+    return { lines: r22DoShow(st, c, sh), ctx: c, changed: false };
+  }
+  /* ----- configuration commands ----- */
+  if (c.mode === 'config') {
+    var mIf = low.match(/^interface\s+(.+)$/);
+    if (mIf) {
+      var ifn = r22NormIf(mIf[1]);
+      if (!ifn) return { lines: ['% Invalid interface ' + mIf[1] + '.'], ctx: c, changed: false };
+      if (dev.kind === 'router' && !dev.ifaces[ifn]) return { lines: ['% Interface ' + ifn + ' does not exist on ' + c.dev + '.'], ctx: c, changed: false };
+      if (dev.kind === 'switch' && !dev.ports[ifn]) return { lines: ['% Interface ' + ifn + ' does not exist on ' + c.dev + '.'], ctx: c, changed: false };
+      c.mode = 'config-if'; c.iface = ifn;
+      return { lines: [], ctx: c, changed: false };
+    }
+    var mVlan = low.match(/^vlan\s+(\d+)$/);
+    if (mVlan) {
+      if (dev.kind !== 'switch') return { lines: ['% VLAN configuration is not supported on a router.'], ctx: c, changed: false };
+      var vid = parseInt(mVlan[1], 10);
+      if (!dev.vlans[vid]) dev.vlans[vid] = { name: 'VLAN' + (vid < 100 ? '00' + vid : vid) };
+      c.mode = 'config-vlan'; c.vlan = vid;
+      return { lines: [], ctx: c, changed: false };
+    }
+    if (/^router\s+ospf\s+1$/.test(low)) {
+      if (dev.kind !== 'router') return { lines: ['% OSPF is not supported on a switch.'], ctx: c, changed: false };
+      dev.ospf.enabled = true;
+      c.mode = 'config-router';
+      return { lines: [], ctx: c, changed: false };
+    }
+    var mPool = low.match(/^ip\s+dhcp\s+pool\s+(\S+)$/);
+    if (mPool) {
+      if (dev.kind !== 'router' || c.dev !== 'R1') return { lines: ['% DHCP server is not configured on ' + c.dev + '.'], ctx: c, changed: false };
+      if (!dev.dhcp.pools[mPool[1].toUpperCase()])
+        dev.dhcp.pools[mPool[1].toUpperCase()] = { network: '192.168.10.0', mask: '255.255.255.0', prefix: 24, total: 254, leased: 0, excluded: 0, router: '192.168.10.1', dns: R22_DNS_IP, lease: 1 };
+      c.mode = 'dhcp-config'; c.pool = mPool[1].toUpperCase();
+      return { lines: [], ctx: c, changed: false };
+    }
+    var mEx = low.match(/^ip\s+dhcp\s+excluded-address\s+(\S+)(?:\s+(\S+))?$/);
+    if (mEx) {
+      if (dev.kind !== 'router') return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+      dev.dhcp.excluded.push([mEx[1], mEx[2] || mEx[1]]);
+      return { lines: [], ctx: c, changed: false };
+    }
+    var mRoute = low.match(/^ip\s+route\s+0\.0\.0\.0\s+0\.0\.0\.0\s+(\S+)$/);
+    if (mRoute) { dev.defRoute = { via: mRoute[1] }; return { lines: [], ctx: c, changed: true }; }
+    var mNoRoute = low.match(/^no\s+ip\s+route\s+0\.0\.0\.0\s+0\.0\.0\.0\s+(\S+)$/);
+    if (mNoRoute) { dev.defRoute = null; return { lines: [], ctx: c, changed: true }; }
+    return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+  }
+  if (c.mode === 'config-if') {
+    var r = r22RunIf(st, c, low);
+    if (r) return r;
+  }
+  if (c.mode === 'config-router') {
+    var mNet = low.match(/^network\s+(\S+)\s+(\S+)\s+area\s+(\d+)$/);
+    if (mNet) { dev.ospf.enabled = true; dev.ospf.area = parseInt(mNet[3], 10); return { lines: [], ctx: c, changed: true }; }
+    var mRid = low.match(/^router-id\s+(\S+)$/);
+    if (mRid) { dev.ospf.rid = mRid[1]; return { lines: [], ctx: c, changed: true }; }
+    if (/^passive-interface/.test(low)) return { lines: [], ctx: c, changed: false };
+    return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+  }
+  if (c.mode === 'dhcp-config') {
+    var pool = dev.dhcp.pools[c.pool];
+    var mNw = low.match(/^network\s+(\S+)\s+(\S+)$/);
+    if (mNw) {
+      pool.network = mNw[1];
+      if (mNw[2].indexOf('/') === 0) { pool.prefix = parseInt(mNw[2].slice(1), 10); pool.mask = r22Mask(pool.prefix); }
+      else { pool.mask = mNw[2]; pool.prefix = r22PrefixFromMask(mNw[2]); }
+      pool.total = Math.pow(2, 32 - pool.prefix) - 2;
+      if (pool.leased > pool.total) pool.leased = pool.total;
+      if (pool.prefix === 24) pool.leased = Math.min(pool.leased, 3);
+      return { lines: [], ctx: c, changed: true };
+    }
+    var mDr = low.match(/^default-router\s+(\S+)$/);
+    if (mDr) { pool.router = mDr[1]; return { lines: [], ctx: c, changed: true }; }
+    var mDns = low.match(/^dns-server\s+(\S+)$/);
+    if (mDns) { pool.dns = mDns[1]; return { lines: [], ctx: c, changed: true }; }
+    var mLease = low.match(/^lease\s+(\d+)/);
+    if (mLease) { pool.lease = parseInt(mLease[1], 10); return { lines: [], ctx: c, changed: true }; }
+    return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+  }
+  if (c.mode === 'config-vlan') {
+    var mName = low.match(/^name\s+(\S+)$/);
+    if (mName) { dev.vlans[c.vlan].name = mName[1].toUpperCase(); return { lines: [], ctx: c, changed: true }; }
+    return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+  }
+  return { lines: ['% Unknown command or computer name, or unable to find computer address'], ctx: c, changed: false };
+}
+function r22RunIf(st, c, low) {
+  var dev = r22Dev(st, c.dev), ifn = c.iface;
+  var port = dev.kind === 'switch' ? dev.ports[ifn] : null;
+  var rif = dev.kind === 'router' ? dev.ifaces[ifn] : null;
+  if (low === 'shutdown') {
+    if (rif) rif.up = false;
+    return { lines: [], ctx: c, changed: true };
+  }
+  if (low === 'no shutdown') {
+    if (rif) rif.up = true;
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mDup = low.match(/^duplex\s+(auto|full|half)$/);
+  if (mDup) {
+    if (!port) return { lines: ['% Duplex is configured on switch ports in this lab.'], ctx: c, changed: false };
+    port.duplex = mDup[1];
+    if (mDup[1] !== 'half') port.err = 0;
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mSpd = low.match(/^speed\s+(auto|10|100|1000)$/);
+  if (mSpd) {
+    if (!port) return { lines: ['% Speed is configured on switch ports in this lab.'], ctx: c, changed: false };
+    port.speed = mSpd[1];
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mSw = low.match(/^switchport\s+mode\s+(access|trunk)$/);
+  if (mSw) {
+    if (!port) return { lines: ['% Switchport commands are not supported on router interfaces.'], ctx: c, changed: false };
+    port.mode = mSw[1];
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mAcc = low.match(/^switchport\s+access\s+vlan\s+(\d+)$/);
+  if (mAcc) {
+    if (!port) return { lines: ['% Switchport commands are not supported on router interfaces.'], ctx: c, changed: false };
+    port.vlan = parseInt(mAcc[1], 10);
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mTr = low.match(/^switchport\s+trunk\s+allowed\s+vlan\s+(?:(add|remove)\s+)?(.+)$/);
+  if (mTr) {
+    if (!port) return { lines: ['% Switchport commands are not supported on router interfaces.'], ctx: c, changed: false };
+    var list = r22ParseVlanList(mTr[2]);
+    if (list === null) return { lines: ['% Invalid VLAN list.'], ctx: c, changed: false };
+    if (mTr[1] === 'add') list.forEach(function (v) { if (port.allowed.indexOf(v) < 0) port.allowed.push(v); });
+    else if (mTr[1] === 'remove') port.allowed = port.allowed.filter(function (v) { return list.indexOf(v) < 0; });
+    else port.allowed = list;
+    port.allowed.sort(function (a, b) { return a - b; });
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mNat = low.match(/^switchport\s+trunk\s+native\s+vlan\s+(\d+)$/);
+  if (mNat) {
+    if (!port) return { lines: ['% Switchport commands are not supported on router interfaces.'], ctx: c, changed: false };
+    port.native = parseInt(mNat[1], 10);
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mIp = low.match(/^ip\s+address\s+(\S+)\s+(\S+)$/);
+  if (mIp) {
+    if (!rif) return { lines: ['% IP addresses are configured on router interfaces in this lab.'], ctx: c, changed: false };
+    rif.ip = mIp[1];
+    rif.prefix = mIp[2].indexOf('/') === 0 ? parseInt(mIp[2].slice(1), 10) : r22PrefixFromMask(mIp[2]);
+    return { lines: [], ctx: c, changed: true };
+  }
+  if (low === 'no ip address') {
+    if (rif) { rif.ip = 'unassigned'; }
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mHello = low.match(/^ip\s+ospf\s+hello-interval\s+(\d+)$/);
+  if (mHello) {
+    if (dev.kind !== 'router') return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+    dev.ospf.hello = parseInt(mHello[1], 10);
+    dev.ospf.dead = dev.ospf.hello * 4;
+    return { lines: [], ctx: c, changed: true };
+  }
+  var mDead = low.match(/^ip\s+ospf\s+dead-interval\s+(\d+)$/);
+  if (mDead) {
+    if (dev.kind !== 'router') return { lines: ['% Invalid input detected at \'^\' marker.'], ctx: c, changed: false };
+    dev.ospf.dead = parseInt(mDead[1], 10);
+    return { lines: [], ctx: c, changed: true };
+  }
+  if (/^description\s/.test(low)) return { lines: [], ctx: c, changed: false };
+  return null;
+}
+function r22ParseVlanList(s) {
+  s = s.trim().toLowerCase();
+  if (s === 'all') return [1, 10, 20];
+  if (s === 'none') return [];
+  var out = [], parts = s.split(','), i;
+  for (i = 0; i < parts.length; i++) {
+    var p = parts[i].trim();
+    var m = p.match(/^(\d+)-(\d+)$/);
+    if (m) { var a = parseInt(m[1], 10), b = parseInt(m[2], 10), v; for (v = a; v <= b; v++) out.push(v); }
+    else if (/^\d+$/.test(p)) out.push(parseInt(p, 10));
+    else return null;
+  }
+  return out;
+}
+function r22DoShow(st, c, sh) {
+  var dev = r22Dev(st, c.dev);
+  if (sh === 'show ip interface brief') return r22ShowIpIntBrief(st, c.dev);
+  if (sh === 'show ip route') {
+    if (dev.kind !== 'router') return ['% "show ip route" is not supported on a switch in this lab.'];
+    return r22ShowIpRoute(st, c.dev);
+  }
+  if (sh === 'show vlan brief' || sh === 'show vlan') {
+    if (dev.kind !== 'switch') return ['% "show vlan brief" is not supported on a router.'];
+    return r22ShowVlanBrief(st, c.dev);
+  }
+  if (sh === 'show interfaces trunk') {
+    if (dev.kind !== 'switch') return ['% "show interfaces trunk" is not supported on a router.'];
+    return r22ShowInterfacesTrunk(st, c.dev);
+  }
+  if (sh === 'show running-config') return r22ShowRunningConfig(st, c.dev);
+  if (sh === 'show ip ospf neighbor') {
+    if (dev.kind !== 'router') return ['% "show ip ospf neighbor" is not supported on a switch.'];
+    return r22ShowOspfNeighbor(st, c.dev);
+  }
+  var mOspfIf = sh.match(/^show ip ospf interface(?:\s+(.+))?$/);
+  if (mOspfIf) {
+    if (dev.kind !== 'router') return ['% "show ip ospf interface" is not supported on a switch.'];
+    return r22ShowOspfInterface(st, c.dev, mOspfIf[1] ? r22NormIf(mOspfIf[1]) : 'Gi0/0');
+  }
+  var mIntSw = sh.match(/^show interfaces\s+(\S+)\s+switchport$/);
+  if (mIntSw) {
+    if (dev.kind !== 'switch') return ['% "show interfaces switchport" is not supported on a router.'];
+    return r22ShowSwitchport(st, c.dev, r22NormIf(mIntSw[1]));
+  }
+  var mInt = sh.match(/^show interfaces\s+(\S+)$/);
+  if (mInt) return r22ShowInterface(st, c.dev, r22NormIf(mInt[1]));
+  if (sh === 'show interfaces') {
+    if (dev.kind === 'router') return r22ShowInterface(st, c.dev, 'Gi0/0');
+    return r22ShowInterface(st, c.dev, 'Gi0/1');
+  }
+  var mPool = sh.match(/^show ip dhcp pool(?:\s+(\S+))?$/);
+  if (mPool) {
+    if (dev.kind !== 'router' || c.dev !== 'R1') return ['% DHCP server is not configured on ' + c.dev + '.'];
+    return r22ShowDhcpPool(st, mPool[1] ? mPool[1].toUpperCase() : null);
+  }
+  if (sh === 'show ip dhcp binding') {
+    if (dev.kind !== 'router' || c.dev !== 'R1') return ['% DHCP server is not configured on ' + c.dev + '.'];
+    return r22ShowDhcpBinding(st);
+  }
+  if (sh === 'show') return ['% Type "show ?" is not supported here — try: show ip interface brief'];
+  return ['% Invalid input detected at \'^\' marker.'];
+}
+
+/* ---------- Windows PC CLI (PC1–PC6, SRV1) ---------- */
+function r22RunPc(st, ctx, raw) {
+  var host = st.hosts[ctx.dev];
+  var low = String(raw).trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!low) return { lines: [], ctx: ctx, changed: false };
+  if (low === 'help' || low === '?') {
+    return { lines: ['Available commands on this PC:',
+      '  ipconfig [/all] | ipconfig /flushdns | ipconfig /renew | ipconfig /release',
+      '  ping <target> | tracert <target> | nslookup <name> [server]',
+      '  netsh interface ipv4 set address name="Ethernet" static <ip> <mask> <gateway>',
+      '  netsh interface ipv4 set dnsservers name="Ethernet" static <dns>',
+      '  hostname | arp -a | cls'], ctx: ctx, changed: false };
+  }
+  if (low === 'cls' || low === 'clear') return { lines: [], ctx: ctx, changed: false, clear: true };
+  if (low === 'hostname') return { lines: [host.name], ctx: ctx, changed: false };
+  if (low === 'ipconfig' || low === 'ipconfig /all') {
+    var lines = ['Windows IP Configuration', ''];
+    lines.push('Ethernet adapter Ethernet:', '');
+    if (host.ip) {
+      lines.push('   IPv4 Address. . . . . . . . . . . : ' + host.ip);
+      lines.push('   Subnet Mask . . . . . . . . . . . : ' + r22Mask(host.prefix));
+      lines.push('   Default Gateway . . . . . . . . . : ' + (host.gw || ''));
+      if (low === 'ipconfig /all') {
+        lines.push('   DHCP Enabled. . . . . . . . . . : ' + (host.dhcp ? 'Yes' : 'No'));
+        lines.push('   DNS Servers . . . . . . . . . . : ' + (host.dns || ''));
+        lines.push('   Lease Obtained. . . . . . . . . : Saturday, November 29, 2026 9:00:00 AM');
+        lines.push('   Lease Expires . . . . . . . . . : Sunday, November 30, 2026 9:00:00 AM');
+      }
+    } else {
+      lines.push('   Autoconfiguration IPv4 Address. . : ' + (host.apipa || '169.254.71.4'));
+      lines.push('   Subnet Mask . . . . . . . . . . . : 255.255.0.0');
+      lines.push('   Default Gateway . . . . . . . . . : ');
+      if (low === 'ipconfig /all') {
+        lines.push('   DHCP Enabled. . . . . . . . . . : Yes');
+        lines.push('   DNS Servers . . . . . . . . . . : ');
+        lines.push('   Autoconfiguration Enabled . . . : Yes');
+      }
+    }
+    return { lines: lines, ctx: ctx, changed: false };
+  }
+  if (low === 'ipconfig /flushdns')
+    return { lines: ['Windows IP Configuration', 'Successfully flushed the DNS Resolver Cache.'], ctx: ctx, changed: false };
+  if (low === 'ipconfig /displaydns') {
+    if (host.dns === R22_DNS_IP) return { lines: ['Windows IP Configuration', '    server.company.local',
+      '    ----------------------------------------',
+      '    Record Name . . . . . : server.company.local',
+      '    Record Type . . . . . : 1',
+      '    Time To Live  . . . . : 2841',
+      '    Data Length . . . . . : 4',
+      '    Section . . . . . . . : Answer',
+      '    A (Host) Record . . . : 192.168.20.10'], ctx: ctx, changed: false };
+    return { lines: ['Windows IP Configuration', 'Could not display the DNS Resolver Cache.'], ctx: ctx, changed: false };
+  }
+  if (low === 'ipconfig /renew') {
+    if (host.dhcp && !host.ip) {
+      var free = r22DhcpFree(st);
+      if (free <= 0) return { lines: ['Windows IP Configuration', '',
+        'An error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.'],
+        ctx: ctx, changed: false };
+      var pool = r22Pool(st);
+      host.ip = '192.168.10.14'; host.prefix = 24; host.gw = pool.router; host.dns = pool.dns;
+      pool.leased++;
+      return { lines: ['Windows IP Configuration', '', 'Ethernet adapter Ethernet:', '',
+        '   IPv4 Address. . . . . . . . . . . : 192.168.10.14',
+        '   Subnet Mask . . . . . . . . . . . : 255.255.255.0',
+        '   Default Gateway . . . . . . . . . : 192.168.10.1'], ctx: ctx, changed: true };
+    }
+    return { lines: ['Windows IP Configuration', '', 'Ethernet adapter Ethernet:', '',
+      '   IPv4 Address. . . . . . . . . . . : ' + (host.ip || host.apipa || ''),
+      '   Subnet Mask . . . . . . . . . . . : ' + r22Mask(host.prefix || 24),
+      '   Default Gateway . . . . . . . . . : ' + (host.gw || '')], ctx: ctx, changed: false };
+  }
+  if (low === 'ipconfig /release')
+    return { lines: ['Windows IP Configuration', '', 'Ethernet adapter Ethernet:', '',
+      '   IPv4 Address. . . . . . . . . . . : ' + (host.ip || ''),
+      '   Subnet Mask . . . . . . . . . . . : ' + r22Mask(host.prefix || 24),
+      '   Default Gateway . . . . . . . . . : ' + (host.gw || '')], ctx: ctx, changed: false };
+  if (low.indexOf('ping ') === 0) {
+    var t = low.slice(5).trim();
+    if (!t) return { lines: ['Usage: ping <target>'], ctx: ctx, changed: false };
+    return { lines: r22Ping(st, ctx.dev, t).lines, ctx: ctx, changed: false };
+  }
+  if (low.indexOf('tracert ') === 0) {
+    var t2 = low.slice(8).trim();
+    return { lines: r22Tracert(st, ctx.dev, t2).lines, ctx: ctx, changed: false };
+  }
+  if (low.indexOf('nslookup') === 0) {
+    var parts = String(raw).trim().split(/\s+/).slice(1);
+    if (!parts.length) return { lines: ['Usage: nslookup <name> [server]'], ctx: ctx, changed: false };
+    var name = parts[0].toLowerCase(), srv = parts[1] || host.dns || '';
+    if (!srv) return { lines: ['Server:  UnKnown', 'Address:  ', '', '*** No DNS server is configured on this PC.'], ctx: ctx, changed: false };
+    var srvName = srv === R22_DNS_IP ? 'SRV1' : srv === '8.8.8.8' ? 'dns.google' : 'UnKnown';
+    if (srv !== R22_DNS_IP && srv !== '8.8.8.8')
+      return { lines: ['Server:  ' + srvName, 'Address:  ' + srv, '', 'DNS request timed out.',
+        '    timeout was 2 seconds.', '*** Request to ' + srv + ' timed out'], ctx: ctx, changed: false };
+    if (st.dns[name])
+      return { lines: ['Server:  ' + srvName, 'Address:  ' + srv, '', 'Non-authoritative answer:',
+        'Name:    ' + name, 'Address: ' + st.dns[name]], ctx: ctx, changed: false };
+    return { lines: ['Server:  ' + srvName, 'Address:  ' + srv, '',
+      '*** ' + srvName + ' can\'t find ' + name + ': Non-existent domain'], ctx: ctx, changed: false };
+  }
+  var mAddr = low.match(/^netsh\s+interface\s+(?:ipv4|ip)\s+set\s+address\s+name="?([^"\s]+)"?\s+static\s+(\S+)\s+(\S+)(?:\s+(\S+))?/);
+  if (mAddr) {
+    host.ip = mAddr[2]; host.prefix = r22PrefixFromMask(mAddr[3]);
+    if (mAddr[4]) host.gw = mAddr[4];
+    host.dhcp = false;
+    return { lines: [], ctx: ctx, changed: true };
+  }
+  var mDns = low.match(/^netsh\s+interface\s+(?:ipv4|ip)\s+set\s+dnsservers\s+name="?([^"\s]+)"?\s+static\s+(\S+)/);
+  if (mDns) {
+    host.dns = mDns[2];
+    return { lines: [], ctx: ctx, changed: true };
+  }
+  var mDnsDhcp = low.match(/^netsh\s+interface\s+(?:ipv4|ip)\s+set\s+dnsservers\s+name="?([^"\s]+)"?\s+dhcp/);
+  if (mDnsDhcp) {
+    host.dns = r22Pool(st).dns;
+    return { lines: [], ctx: ctx, changed: true };
+  }
+  if (low === 'arp -a') {
+    return { lines: ['Interface: ' + (host.ip || host.apipa || '169.254.71.4') + ' --- 0x4',
+      '  Internet Address      Physical Address      Type',
+      '  192.168.10.1          5000-0001-0001     dynamic',
+      '  192.168.20.10         5000-0001-000a     dynamic'], ctx: ctx, changed: false };
+  }
+  var cmdWord = String(raw).trim().split(/\s+/)[0];
+  return { lines: ['\'' + cmdWord + '\' is not recognized as an internal or external command,',
+    'operable program or batch file.'], ctx: ctx, changed: false };
+}
+
+/* ---------- Scoring (persisted) ---------- */
+function r22LoadStore() {
+  try { var s = JSON.parse(localStorage.getItem(R22_KEY) || 'null'); if (s && s.tickets) return s; } catch (e) {}
+  return { tickets: {} };
+}
+function r22SaveStore(s) { try { localStorage.setItem(R22_KEY, JSON.stringify(s)); } catch (e) {} }
+function r22TicketScore(rec) {
+  if (!rec) return 0;
+  var v = (rec.diag || 0) + (rec.fix || 0) + (rec.verify || 0) - 5 * (rec.hints || 0) - (rec.walk ? 15 : 0);
+  return v < 0 ? 0 : v;
+}
+function r22TotalScore() {
+  var s = r22LoadStore(), total = 0, done = 0;
+  R22_TICKETS.forEach(function (t) {
+    var sc = r22TicketScore(s.tickets[t.id]);
+    total += sc;
+    if (s.tickets[t.id] && s.tickets[t.id].done) done++;
+  });
+  return { total: total, done: done };
+}
+
+/* ---------- DOM glue (browser only) ---------- */
+var r22State = null, r22Ctx = { dev: 'R1', mode: 'user', iface: null, pool: null };
+var r22TicketIdx = 0, r22DiagDone = false, r22FixDone = false, r22VerifyDone = false;
+function r22T() { return currentLang === 'ar'; }
+function r22Esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function r22Prompt() {
+  var d = r22Ctx.dev;
+  if (r22State && r22State.hosts[d]) return 'C:\\>';
+  if (r22Ctx.mode === 'user') return d + '>';
+  if (r22Ctx.mode === 'priv') return d + '#';
+  if (r22Ctx.mode === 'config') return d + '(config)#';
+  if (r22Ctx.mode === 'config-if') return d + '(config-if)#';
+  if (r22Ctx.mode === 'config-router') return d + '(config-router)#';
+  if (r22Ctx.mode === 'dhcp-config') return d + '(dhcp-config)#';
+  if (r22Ctx.mode === 'config-vlan') return d + '(config-vlan)#';
+  return d + '#';
+}
+function r22Print(lines, cls) {
+  var el = document.getElementById('r22Term');
+  if (!el) return;
+  if (typeof lines === 'string') lines = [lines];
+  lines.forEach(function (ln) {
+    var div = document.createElement('div');
+    if (cls) div.className = cls;
+    div.textContent = ln;
+    el.appendChild(div);
+  });
+  el.scrollTop = el.scrollHeight;
+}
+function r22RenderScore() {
+  var el = document.getElementById('r22Score');
+  if (!el) return;
+  var s = r22TotalScore();
+  el.textContent = (r22T() ? 'النقاط: ' : 'Score: ') + s.total + ' / 700 — ' +
+    s.done + ' / 7 ' + (r22T() ? 'مكتملة' : 'done');
+}
+function r22RenderDevices() {
+  var wrap = document.getElementById('r22Devices');
+  if (!wrap) return;
+  var names = ['R1', 'R2', 'SW1', 'SW2', 'PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6', 'SRV1'];
+  var h = '';
+  names.forEach(function (n) {
+    h += '<button type="button" class="chip r22-chip' + (r22Ctx.dev === n ? ' active' : '') +
+      '" onclick="r22SelectDevice(\'' + n + '\')">' + n + '</button>';
+  });
+  wrap.innerHTML = h;
+  var pr = document.getElementById('r22Prompt');
+  if (pr) pr.textContent = r22Prompt();
+}
+function r22RenderMap() {
+  var svg = document.getElementById('r22Svg'), wrap = document.getElementById('r22Nodes');
+  if (!svg || !wrap || !r22State) return;
+  var html = '';
+  r22State.links.forEach(function (l) {
+    var a = r22Dev(r22State, l[0]), b = r22Dev(r22State, l[1]);
+    if (a && b) html += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" style="stroke:var(--accent)" stroke-width="2"/>';
+  });
+  svg.innerHTML = html;
+  var names = ['R1', 'R2', 'SW1', 'SW2', 'PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6', 'SRV1'];
+  var nodes = '';
+  names.forEach(function (n) {
+    var d = r22Dev(r22State, n);
+    var ip = d.kind === 'router' ? d.ifaces['Gi0/0'].ip : d.kind === 'switch' ? d.mgmt : (d.ip || 'no IP');
+    nodes += '<div class="r22-node' + (r22Ctx.dev === n ? ' sel' : '') + '" style="left:' + (d.x / 640 * 100) +
+      '%;top:' + (d.y / 340 * 100) + '%" onclick="r22SelectDevice(\'' + n + '\')"><div class="nm">' + n +
+      '</div><div class="ip">' + ip + '</div></div>';
+  });
+  wrap.innerHTML = nodes;
+}
+function r22RenderTickets() {
+  var wrap = document.getElementById('r22Tickets');
+  if (!wrap) return;
+  var s = r22LoadStore(), h = '';
+  R22_TICKETS.forEach(function (t, i) {
+    var rec = s.tickets[t.id];
+    var sc = r22TicketScore(rec);
+    h += '<button type="button" class="chip r22-chip' + (i === r22TicketIdx ? ' active' : '') +
+      '" onclick="r22LoadTicket(' + i + ')">' + (r22T() ? 'تذكرة ' : 'Ticket ') + (i + 1) + ': ' +
+      (r22T() ? t.titleAr : t.title) + (rec && rec.done ? ' — ' + sc + '/100 ✓' : sc ? ' — ' + sc + '/100' : '') + '</button>';
+  });
+  wrap.innerHTML = h;
+}
+function r22LoadTicket(i) {
+  r22TicketIdx = i;
+  var t = R22_TICKETS[i];
+  r22State = r22Fault(r22Healthy(), t.id);
+  var s = r22LoadStore(), rec = s.tickets[t.id] || {};
+  r22DiagDone = !!rec.diagPicked; r22FixDone = !!(rec.fix > 0); r22VerifyDone = !!(rec.verify > 0);
+  r22Ctx = { dev: t.device, mode: 'user', iface: null, pool: null };
+  var card = document.getElementById('r22TicketCard');
+  if (card) card.style.display = 'block';
+  document.getElementById('r22TicketTitle').textContent = (r22T() ? 'تذكرة ' : 'Ticket ') + (i + 1) + ': ' + (r22T() ? t.titleAr : t.title);
+  document.getElementById('r22TicketStory').textContent = r22T() ? t.storyAr : t.story;
+  document.getElementById('r22TicketSym').textContent = r22T() ? t.symAr : t.sym;
+  var term = document.getElementById('r22Term');
+  if (term) term.textContent = '';
+  r22Print([(r22T() ? 'التذكرة: ' : 'Ticket: ') + (r22T() ? t.titleAr : t.title),
+    (r22T() ? 'الجهاز الحالي: ' : 'Current device: ') + t.device + ' — ' +
+    (r22T() ? 'اختر جهازًا من الأعلى أو من الخريطة، ثم شخّص بالأوامر.' : 'Pick a device above or on the map, then diagnose with commands.'),
+    ''], 't-dim');
+  var q = '';
+  t.quick.forEach(function (cmd) { q += '<button class="chip r22-chip" type="button" onclick="r22QuickCmd(\'' + cmd.replace(/'/g, '') + '\')">' + r22Esc(cmd) + '</button>'; });
+  document.getElementById('r22Quick').innerHTML = q;
+  var d = '';
+  t.diag.forEach(function (opt, j) {
+    d += '<button class="opt" type="button" onclick="r22PickDiag(' + j + ')">' + r22Esc(r22T() ? t.diagAr[j] : opt) + '</button>';
+  });
+  var dw = document.getElementById('r22Diag');
+  dw.innerHTML = d;
+  if (r22DiagDone) {
+    dw.querySelectorAll('.opt').forEach(function (b, k) {
+      b.disabled = true;
+      if (k === t.diagOk) b.classList.add('correct');
+    });
+  }
+  var w = document.getElementById('r22Walk');
+  if (w) { w.style.display = 'none'; w.innerHTML = ''; }
+  var ex = document.getElementById('r22Explain');
+  if (ex) { ex.style.display = rec.done ? 'block' : 'none'; if (rec.done) ex.innerHTML = '<b>' + (r22T() ? 'الشرح:' : 'Explanation:') + '</b> ' + r22Esc(r22T() ? t.explainAr : t.explain); }
+  r22RenderTickets(); r22RenderDevices(); r22RenderMap(); r22RenderScore();
+}
+function r22SelectDevice(name) {
+  r22Ctx = { dev: name, mode: 'user', iface: null, pool: null };
+  r22Print(['', '-- ' + (r22T() ? 'انتقلت إلى ' : 'Switched to ') + name + ' — ' + (r22T() ? 'اكتب help لعرض الأوامر.' : 'type help for commands.')], 't-dim');
+  r22RenderDevices(); r22RenderMap();
+}
+function r22QuickCmd(cmd) {
+  var inp = document.getElementById('r22Input');
+  if (inp) inp.value = cmd;
+  r22RunCli();
+}
+function r22RunCli() {
+  var inp = document.getElementById('r22Input');
+  if (!inp) return;
+  var raw = inp.value.trim();
+  if (!raw) return;
+  inp.value = '';
+  r22Print(r22Prompt() + ' ' + raw);
+  var res = r22Run(r22State, r22Ctx, raw);
+  r22Ctx = res.ctx;
+  if (res.clear) { var term = document.getElementById('r22Term'); if (term) term.textContent = ''; }
+  else if (res.lines && res.lines.length) r22Print(res.lines);
+  var pr = document.getElementById('r22Prompt');
+  if (pr) pr.textContent = r22Prompt();
+  r22AfterCli(res.changed);
+  inp.focus();
+}
+function r22AfterCli(changed) {
+  var t = R22_TICKETS[r22TicketIdx];
+  if (r22TicketFixed(r22State, t.id) && !r22FixDone) {
+    r22FixDone = true;
+    var s = r22LoadStore();
+    s.tickets[t.id] = s.tickets[t.id] || {};
+    s.tickets[t.id].fix = 50;
+    r22SaveStore(s);
+    r22Print([(r22T() ? 'تم تطبيق الحل — تم تصحيح السبب الجذري. الآن تحقق بالـ ping المباشر.' : 'Fix applied — the root cause is corrected. Now verify with the live ping.')], 't-ok');
+    r22RenderScore(); r22RenderTickets();
+  }
+  if (changed) r22RenderMap();
+  /* Live verify: if the ticket ping now succeeds and the fix is in, credit it. */
+  if (r22FixDone && !r22VerifyDone) {
+    var v = r22Ping(r22State, t.verify.src, t.verify.dst);
+    if (v.ok) {
+      r22VerifyDone = true;
+      var s2 = r22LoadStore();
+      s2.tickets[t.id] = s2.tickets[t.id] || {};
+      s2.tickets[t.id].verify = 20;
+      s2.tickets[t.id].done = true;
+      r22SaveStore(s2);
+      r22Print([(r22T() ? 'تم التحقق مباشرة: الـ ping نجح بعد الحل — التذكرة مكتملة.' : 'Verified live: the ping succeeds after the fix — ticket complete.')], 't-ok');
+      var ex = document.getElementById('r22Explain');
+      if (ex) { ex.innerHTML = '<b>' + (r22T() ? 'الشرح:' : 'Explanation:') + '</b> ' + r22Esc(r22T() ? t.explainAr : t.explain); ex.style.display = 'block'; }
+      r22RenderScore(); r22RenderTickets();
+    }
+  }
+}
+function r22PickDiag(j) {
+  if (r22DiagDone) return;
+  r22DiagDone = true;
+  var t = R22_TICKETS[r22TicketIdx];
+  var s = r22LoadStore();
+  s.tickets[t.id] = s.tickets[t.id] || {};
+  s.tickets[t.id].diagPicked = true;
+  s.tickets[t.id].diag = (j === t.diagOk) ? 30 : 0;
+  r22SaveStore(s);
+  var btns = document.getElementById('r22Diag').querySelectorAll('.opt');
+  btns.forEach(function (b, k) {
+    b.disabled = true;
+    if (k === t.diagOk) b.classList.add('correct');
+    if (k === j && k !== t.diagOk) b.classList.add('wrong');
+  });
+  r22Print(j === t.diagOk ?
+    [(r22T() ? 'تشخيص صحيح! +30 نقطة — الآن طبّق الحل في الطرفية.' : 'Correct diagnosis! +30 points — now apply the fix in the terminal.')] :
+    [(r22T() ? 'تشخيص غير صحيح — التشخيص الصحيح مظلل بالأخضر.' : 'Wrong diagnosis — the correct one is highlighted in green.')], j === t.diagOk ? 't-ok' : 't-bad');
+  r22RenderScore(); r22RenderTickets();
+}
+function r22Hint() {
+  var t = R22_TICKETS[r22TicketIdx];
+  var s = r22LoadStore();
+  s.tickets[t.id] = s.tickets[t.id] || {};
+  var n = (s.tickets[t.id].hints || 0);
+  if (n >= 3) { r22Print([(r22T() ? 'لا توجد تلميحات أخرى لهذه التذكرة.' : 'No more hints for this ticket.')], 't-dim'); return; }
+  s.tickets[t.id].hints = n + 1;
+  r22SaveStore(s);
+  r22Print([(r22T() ? 'تلميح ' + (n + 1) + ' من 3 (‎−5 نقاط): ' : 'Hint ' + (n + 1) + ' of 3 (−5 points): ') +
+    (r22T() ? t.hintsAr[n] : t.hints[n])], 't-warn');
+  r22RenderScore(); r22RenderTickets();
+}
+function r22ShowWalk() {
+  var t = R22_TICKETS[r22TicketIdx];
+  var s = r22LoadStore();
+  s.tickets[t.id] = s.tickets[t.id] || {};
+  if (!s.tickets[t.id].walk) { s.tickets[t.id].walk = true; r22SaveStore(s); }
+  var w = document.getElementById('r22Walk');
+  var h = '<h3>' + (r22T() ? 'الحل الكامل خطوة بخطوة (‎−15 نقطة)' : 'Full solution walkthrough (−15 points)') + '</h3>';
+  t.walk.forEach(function (st, i) {
+    h += '<div class="review-item"><div><b>' + (i + 1) + '. [' + st.dev + ']</b> <code dir="ltr">' +
+      r22Esc(st.cmd) + '</code></div><div style="color:var(--muted);font-size:.88rem">' +
+      r22Esc(r22T() ? st.whyAr : st.why) + '</div></div>';
+  });
+  h += '<div style="font-size:.88rem;margin-top:8px">' + (r22T() ? 'الحل المختصر: ' : 'Short fix: ') +
+    '<code dir="ltr">' + r22Esc(t.fixText) + '</code></div>';
+  w.innerHTML = h;
+  w.style.display = 'block';
+  r22RenderScore(); r22RenderTickets();
+}
+function r22Verify() {
+  var t = R22_TICKETS[r22TicketIdx];
+  var v = r22Ping(r22State, t.verify.src, t.verify.dst);
+  r22Print([(r22T() ? 'تحقق: ping من ' : 'Verify: ping from ') + t.verify.src + ' → ' + t.verify.dst]);
+  r22Print(v.lines, v.ok ? 't-ok' : 't-bad');
+  if (v.ok && r22FixDone && !r22VerifyDone) {
+    r22VerifyDone = true;
+    var s = r22LoadStore();
+    s.tickets[t.id] = s.tickets[t.id] || {};
+    s.tickets[t.id].verify = 20;
+    s.tickets[t.id].done = true;
+    r22SaveStore(s);
+    var ex = document.getElementById('r22Explain');
+    if (ex) { ex.innerHTML = '<b>' + (r22T() ? 'الشرح:' : 'Explanation:') + '</b> ' + r22Esc(r22T() ? t.explainAr : t.explain); ex.style.display = 'block'; }
+    r22RenderScore(); r22RenderTickets();
+  } else if (!v.ok) {
+    r22Print([(r22T() ? 'ما زال الـ ping يفشل — طبّق الحل أولًا ثم أعد التحقق.' : 'The ping still fails — apply the fix first, then verify again.')], 't-warn');
+  }
+}
+function r22ResetTicket() {
+  r22LoadTicket(r22TicketIdx);
+}
+function r22ResetAll() {
+  if (!confirm(r22T() ? 'مسح كل نقاط محاكي التذاكر؟' : 'Clear all ticket simulator points?')) return;
+  try { localStorage.removeItem(R22_KEY); } catch (e) {}
+  r22LoadTicket(0);
+}
+function r22OpenTicket(id) {
+  try { showPanel('sim'); } catch (e) {}
+  for (var i = 0; i < R22_TICKETS.length; i++) if (R22_TICKETS[i].id === id) { r22LoadTicket(i); break; }
+  var el = document.getElementById('r22Card');
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function r22Init() {
+  if (typeof document === 'undefined') return;
+  if (!document.getElementById('r22Card')) return;
+  r22LoadTicket(0);
+}
+
+/* node test export (browser: module is undefined, so this is skipped;
+   in the real app file the later module.exports literal is extended by
+   patch op 07-C instead — see README.md). */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { r22Healthy: r22Healthy, r22Clone: r22Clone, r22Dev: r22Dev,
+    r22OspfUp: r22OspfUp, r22Pool: r22Pool, r22DhcpFree: r22DhcpFree,
+    r22Path: r22Path, r22Resolve: r22Resolve, r22Ping: r22Ping, r22Tracert: r22Tracert,
+    r22Run: r22Run, r22Tickets: R22_TICKETS, R22_KEY: R22_KEY,
+    r22Fault: r22Fault, r22TicketFixed: r22TicketFixed, r22TicketById: r22TicketById,
+    r22LoadStore: r22LoadStore, r22SaveStore: r22SaveStore,
+    r22TicketScore: r22TicketScore, r22TotalScore: r22TotalScore };
+}
+
+/* ================= ROUND 22 — Lab extensions (06) =================
+   INSERT this whole file into the <script> after `function labDoPing() {...}`
+   (anchor L5 in README.md). It adds:
+   1) A 'server' device type for the interactive lab (behaves like a PC:
+      an endpoint — it never forwards traffic).
+   2) One-click loader for the Sim Pro office topology into the lab canvas
+      (same device names/IPs as the Sim Pro state, so the cabling layer and
+      the config layer describe the same office).
+   NOTE: the lab model has no VLAN / trunk / OSPF / DHCP fields — the office
+   loader sets names, IPs and gateways only. VLANs, trunks, OSPF, DHCP pools
+   and DNS live in the Sim Pro state (05-simpro-core.js), not in labDevices.
+   That split is deliberate and documented in the README; it is not a bug.
+   The two one-line REPLACEs that complete the server type (LAB_NAMES line
+   and the labFindPath endpoint check) are separate patch ops L6/L8 in the
+   README — r22LabInit() below also applies them at runtime as a safety net
+   if the apply agent skips a REPLACE. */
+
+/* Server icon (LAB_ICONS is defined earlier in the file). */
+if (typeof LAB_ICONS !== 'undefined' && !LAB_ICONS.server) {
+  LAB_ICONS.server = '<svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="7" x="2" y="3" rx="2"/><rect width="20" height="7" x="2" y="14" rx="2"/><path d="M6 6.5h.01"/><path d="M6 17.5h.01"/></svg>';
+}
+
+/* --- office topology for the lab canvas (640x340 virtual coords) --- */
+var R22_OFFICE_LAB = {
+  devices: [
+    { id: 'o-r1', type: 'router', name: 'R1', x: 320, y: 44,
+      ifaces: [{ linkId: 'o-l1', ip: '10.0.0.1', prefix: 30 }, { linkId: 'o-l2', ip: '192.168.10.1', prefix: 24 }] },
+    { id: 'o-r2', type: 'router', name: 'R2', x: 560, y: 44,
+      ifaces: [{ linkId: 'o-l1', ip: '10.0.0.2', prefix: 30 }] },
+    { id: 'o-sw1', type: 'switch', name: 'SW1', x: 180, y: 170, ip: '192.168.10.2', prefix: 24, gw: '192.168.10.1' },
+    { id: 'o-sw2', type: 'switch', name: 'SW2', x: 460, y: 170, ip: '192.168.10.3', prefix: 24, gw: '192.168.10.1' },
+    { id: 'o-pc1', type: 'pc', name: 'PC1', x: 52, y: 288, ip: '192.168.10.11', prefix: 24, gw: '192.168.10.1' },
+    { id: 'o-pc2', type: 'pc', name: 'PC2', x: 140, y: 288, ip: '192.168.10.12', prefix: 24, gw: '192.168.10.1' },
+    { id: 'o-pc3', type: 'pc', name: 'PC3', x: 228, y: 288, ip: '192.168.10.13', prefix: 24, gw: '192.168.10.1' },
+    { id: 'o-pc4', type: 'pc', name: 'PC4', x: 316, y: 288, ip: '192.168.20.11', prefix: 24, gw: '192.168.20.1' },
+    { id: 'o-pc5', type: 'pc', name: 'PC5', x: 404, y: 288, ip: '192.168.20.12', prefix: 24, gw: '192.168.20.1' },
+    { id: 'o-pc6', type: 'pc', name: 'PC6', x: 492, y: 288, ip: '', prefix: 24, gw: '' },
+    { id: 'o-srv1', type: 'server', name: 'SRV1', x: 580, y: 288, ip: '192.168.20.10', prefix: 24, gw: '192.168.20.1' }
+  ],
+  links: [
+    { id: 'o-l1', a: 'o-r1', b: 'o-r2' }, { id: 'o-l2', a: 'o-r1', b: 'o-sw1' },
+    { id: 'o-l3', a: 'o-sw1', b: 'o-sw2' }, { id: 'o-l4', a: 'o-sw1', b: 'o-pc1' },
+    { id: 'o-l5', a: 'o-sw1', b: 'o-pc2' }, { id: 'o-l6', a: 'o-sw1', b: 'o-pc3' },
+    { id: 'o-l7', a: 'o-sw1', b: 'o-pc4' }, { id: 'o-l8', a: 'o-sw2', b: 'o-pc5' },
+    { id: 'o-l9', a: 'o-sw2', b: 'o-pc6' }, { id: 'o-l10', a: 'o-sw2', b: 'o-srv1' }
+  ]
+};
+function r22LoadOfficeLab() {
+  if (!confirm(currentLang === 'ar' ? 'تحميل طوبولوجيا المكتب (2 راوتر / 2 سويتش / 6 أجهزة / خادم)؟ سيحل هذا محل أجهزة المعمل الحالية.' : 'Load the office topology (2 routers / 2 switches / 6 PCs / server)? This replaces the current lab devices.')) return;
+  labDevices = JSON.parse(JSON.stringify(R22_OFFICE_LAB.devices));
+  labLinks = JSON.parse(JSON.stringify(R22_OFFICE_LAB.links));
+  labSel = null;
+  labSave(); labRender();
+  labLog([{ t: 'ok', s: 'Office topology loaded — 2 routers, 2 switches, 6 PCs, 1 server. ' + (currentLang === 'ar' ? 'جرّب الـ ping بين الأجهزة، أو افتح محاكي التذاكر (NOC) للعمل على نفس المكتب بأوامر سيسكو.' : 'Try ping between devices, or open the ticket simulator (NOC) to work on the same office with Cisco commands.') }]);
+}
+function r22LabInit() {
+  /* Safety net: register the 'server' lab type at runtime even if the
+     one-line REPLACEs (L6/L8) were skipped. labAdd/labSelect/labSaveConfig
+     already handle any non-router type generically (IP + prefix + gateway). */
+  try {
+    if (typeof LAB_NAMES !== 'undefined') LAB_NAMES.server = 'SRV';
+    if (typeof LAB_ICONS !== 'undefined' && !LAB_ICONS.server) {
+      LAB_ICONS.server = '<svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="7" x="2" y="3" rx="2"/><rect width="20" height="7" x="2" y="14" rx="2"/><path d="M6 6.5h.01"/><path d="M6 17.5h.01"/></svg>';
+    }
+  } catch (e) {}
 }
 function labBindDrag() {
   var canvas = document.getElementById('labCanvas');
@@ -4020,6 +5722,7 @@ function initBatch2() {
   labLoad();
   labRender();
   labBindDrag();
+  try { r22LabInit(); } catch (e) {}
   var sel = document.getElementById('cliLesson');
   if (sel) {
     CLI_LESSONS.forEach(function (l) {
@@ -5962,6 +7665,7 @@ function dailyCheck() {
 function initBatch1() {
   renderSimCases();
   simLoad(0);
+  try { r22Init(); } catch (e) {}
   trainerNew();
   desRenderRows(DES_PRESETS.office);
   renderBankTopics();
@@ -7329,6 +9033,7 @@ function applyLang(lang) {
     }
     var b = document.getElementById('langBtn');
     if (b) b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.7 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg> ' + (LANG_NAMES[currentLang] || 'عربي');
+    updateLangMenu();
     document.documentElement.setAttribute('lang', currentLang);
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
   }
@@ -7380,7 +9085,62 @@ function applyLang(lang) {
     }
   } catch (e) {}
 }
-function toggleLang() { var i = LANGS7.indexOf(currentLang); applyLang(LANGS7[(i + 1) % LANGS7.length]); }
+/* ROUND22-LANG-MENU v1: the header language button opens a dropdown menu
+   listing all 7 languages (one tap to pick) instead of cycling through
+   them. Reuses applyLang()/setLang7() and the shared key 'amr-lang-v1'
+   (legacy 'nettools-lang-v1' still written by applyLang); no translation
+   or fallback logic changed. */
+function langMenuItems(){ return Array.prototype.slice.call(document.querySelectorAll('#langMenu [role="menuitemradio"]')); }
+function updateLangMenu(){
+  var m = document.getElementById('langMenu'); if (!m) return;
+  var items = langMenuItems();
+  for (var i = 0; i < items.length; i++) {
+    var on = items[i].getAttribute('data-lang') === currentLang;
+    items[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    if (on) items[i].classList.add('on'); else items[i].classList.remove('on');
+  }
+}
+function openLangMenu(){
+  var m = document.getElementById('langMenu'), b = document.getElementById('langBtn');
+  if (!m || !b) return;
+  m.hidden = false; b.setAttribute('aria-expanded', 'true'); updateLangMenu();
+  /* Clamp inside the viewport: the button sits near a screen edge in
+     RTL/LTR, so a fixed 190px menu can stick out past the edge (HR did
+     in both directions at 360px). Shift it back with a transform. */
+  var r = m.getBoundingClientRect();
+  var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth;
+  /* visualViewport: on NetTools the layout viewport expands past 360px
+     (pre-existing wide content), so innerWidth alone would let the
+     menu sit past the visible screen edge. */
+  var dx = 0;
+  if (r.right > vw - 8) dx = (vw - 8) - r.right;
+  if (r.left + dx < 8) dx = 8 - r.left;
+  m.style.transform = dx ? ('translateX(' + dx + 'px)') : '';
+  var cur = m.querySelector('.on') || langMenuItems()[0];
+  if (cur) cur.focus();
+}
+function closeLangMenu(refocus){
+  var m = document.getElementById('langMenu'), b = document.getElementById('langBtn');
+  if (!m || !b || m.hidden) return;
+  m.hidden = true; b.setAttribute('aria-expanded', 'false'); m.style.transform = '';
+  if (refocus) b.focus();
+}
+function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) openLangMenu(); else closeLangMenu(false); }
+function selectLangMenu(l){ setLang7(l); closeLangMenu(false); }
+function toggleLang(){ toggleLangMenu(); }
+document.addEventListener('click', function(ev){ var w = (ev.target && ev.target.closest) ? ev.target.closest('.lang-wrap') : null; if (!w) closeLangMenu(false); });
+document.addEventListener('keydown', function(ev){
+  var m = document.getElementById('langMenu'); if (!m || m.hidden) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closeLangMenu(true); return; }
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    ev.preventDefault();
+    var items = langMenuItems(); if (!items.length) return;
+    var idx = items.indexOf(document.activeElement);
+    if (idx < 0) idx = (ev.key === 'ArrowDown') ? -1 : 0;
+    var next = (ev.key === 'ArrowDown') ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+    items[next].focus();
+  }
+});
 function setLang7(l) { applyLang(l); }
 
 /* ================= Batch 5: PDF workbooks ================= */
@@ -12512,7 +14272,11 @@ function careerRender() {
 
 /* node test export */
 if (typeof module !== 'undefined') {
-  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate, scanHash: scanHash, parseScanNetwork: parseScanNetwork, scanDevices: scanDevices, PORT_INFO: PORT_INFO, SCAN_VENDORS: SCAN_VENDORS, loadTickets: loadTickets, ticketStats: ticketStats, DIAG_TREES: DIAG_TREES, diagNext: diagNext, BW_RATES: BW_RATES, bwEstimate: bwEstimate, CABLE_TABLE: CABLE_TABLE, FIBER_TABLE: FIBER_TABLE, CONN_TABLE: CONN_TABLE, cableFor: cableFor, SYLLABUS: SYLLABUS, sylTotal: sylTotal, loadSyllabus: loadSyllabus, saveSyllabus: saveSyllabus, cvPlainText: cvPlainText, cvAtsCheck: cvAtsCheck, cvWordHtml: cvWordHtml, cvBuildHtml: cvBuildHtml, ROADMAP: ROADMAP, champMakeQuestions: champMakeQuestions, champCheck: champCheck, champMonthKey: champMonthKey, champMonthName: champMonthName, champSeed: champSeed, champLoadBoard: champLoadBoard, champSaveBoard: champSaveBoard, champRng: champRng, wbMakeProblems: wbMakeProblems, pwaManifest: pwaManifest, repBuildHtml: repBuildHtml, trainerGenQuestion: trainerGenQuestion, trainerCheckAnswer: trainerCheckAnswer, loadTrainer: loadTrainer, saveTrainer: saveTrainer, TRAINER_KEY: TRAINER_KEY, BADGES: BADGES, dashCompute: dashCompute, dashCollect: dashCollect, renderDash: renderDash, EXAM_SIM_QS: EXAM_SIM_QS, ADVLAB_SCENARIOS: ADVLAB_SCENARIOS, infgenScenario: infgenScenario, INFGEN_FAULTS: INFGEN_FAULTS, entDesignPlan: entDesignPlan, entDesignParseDepts: entDesignParseDepts, ipv6SitePlan: ipv6SitePlan, PCAP_CAPTURES: PCAP_CAPTURES, pcapValidate: pcapValidate, COST_ITEMS: COST_ITEMS, costCompute: costCompute, wsMakeProblems: wsMakeProblems, ORAL_QS: ORAL_QS, oralValidate: oralValidate, oralScore: oralScore, sha256hex: sha256hex, secPinValid: secPinValid, secBuildPlainBackup: secBuildPlainBackup, secImportPlainData: secImportPlainData, secEncryptObj: secEncryptObj, secDecryptObj: secDecryptObj, secDeriveKey: secDeriveKey, secCollectData: secCollectData, secRestoreData: secRestoreData, secClearDataKeys: secClearDataKeys, secDataKeys: secDataKeys, cfggenBuild: cfggenBuild, cfggenWildcard: cfggenWildcard, topoTrace: topoTrace, docgenBuild: docgenBuild, sbxNew: sbxNew, sbxRun: sbxRun, sbxPrompt: sbxPrompt, adlabValidUserName: adlabValidUserName, adlabCheckPassword: adlabCheckPassword, adlabValidNetbios: adlabValidNetbios, adlabValidOuName: adlabValidOuName, adlabDefault: adlabDefault, PS_LESSONS: PS_LESSONS, psNorm: psNorm, psTotalTasks: psTotalTasks, cctvCompute: cctvCompute, CCTV_RATES: CCTV_RATES, assetWarrantyState: assetWarrantyState, assetAgeYears: assetAgeYears, assetStats: assetStats, assetCsv: assetCsv, CAREER_STAGES: CAREER_STAGES, CAREER_IV_QS: CAREER_IV_QS, careerDefault: careerDefault, careerTotalChecks: careerTotalChecks, careerProgressOf: careerProgressOf, careerStageDone: careerStageDone, careerDoneCount: careerDoneCount };
+  module.exports = { ipToInt: ipToInt, intToIp: intToIp, maskFromPrefix: maskFromPrefix, subnetInfo: subnetInfo, QUESTIONS: QUESTIONS, parseMaskInput: parseMaskInput, wildcardFromMask: wildcardFromMask, smallestPrefixForHosts: smallestPrefixForHosts, vlsmAllocate: vlsmAllocate, parseIPv6: parseIPv6, formatIPv6: formatIPv6, formatIPv6Full: formatIPv6Full, ipv6Info: ipv6Info, ipv6Type: ipv6Type, coveringSupernet: coveringSupernet, aggregateNetworks: aggregateNetworks, CCNA_BANK: CCNA_BANK, INTERVIEW_QS: INTERVIEW_QS, SIM_CASES: SIM_CASES, SALARY_RANGES: SALARY_RANGES, dailyQuestionForDate: dailyQuestionForDate, levelForXp: levelForXp, designPlan: designPlan, labPing: labPing,
+  r22Healthy: r22Healthy, r22Ping: r22Ping, r22Run: r22Run, r22Tracert: r22Tracert,
+  r22Tickets: R22_TICKETS, R22_KEY: R22_KEY, r22TicketFixed: r22TicketFixed,
+  r22OspfUp: r22OspfUp, r22Fault: r22Fault, r22LoadStore: r22LoadStore,
+  r22TicketScore: r22TicketScore, r22Pool: r22Pool, r22DhcpFree: r22DhcpFree, labDeviceNets: labDeviceNets, labShareNet: labShareNet, labFindPath: labFindPath, cliNewState: cliNewState, cliRun: cliRun, cliPrompt: cliPrompt, CLI_LESSONS: CLI_LESSONS, MOCK_QS: MOCK_QS, mockScore: mockScore, SALARY_DATA: SALARY_DATA, CERT_MULT: CERT_MULT, salaryEstimate: salaryEstimate, scanHash: scanHash, parseScanNetwork: parseScanNetwork, scanDevices: scanDevices, PORT_INFO: PORT_INFO, SCAN_VENDORS: SCAN_VENDORS, loadTickets: loadTickets, ticketStats: ticketStats, DIAG_TREES: DIAG_TREES, diagNext: diagNext, BW_RATES: BW_RATES, bwEstimate: bwEstimate, CABLE_TABLE: CABLE_TABLE, FIBER_TABLE: FIBER_TABLE, CONN_TABLE: CONN_TABLE, cableFor: cableFor, SYLLABUS: SYLLABUS, sylTotal: sylTotal, loadSyllabus: loadSyllabus, saveSyllabus: saveSyllabus, cvPlainText: cvPlainText, cvAtsCheck: cvAtsCheck, cvWordHtml: cvWordHtml, cvBuildHtml: cvBuildHtml, ROADMAP: ROADMAP, champMakeQuestions: champMakeQuestions, champCheck: champCheck, champMonthKey: champMonthKey, champMonthName: champMonthName, champSeed: champSeed, champLoadBoard: champLoadBoard, champSaveBoard: champSaveBoard, champRng: champRng, wbMakeProblems: wbMakeProblems, pwaManifest: pwaManifest, repBuildHtml: repBuildHtml, trainerGenQuestion: trainerGenQuestion, trainerCheckAnswer: trainerCheckAnswer, loadTrainer: loadTrainer, saveTrainer: saveTrainer, TRAINER_KEY: TRAINER_KEY, BADGES: BADGES, dashCompute: dashCompute, dashCollect: dashCollect, renderDash: renderDash, EXAM_SIM_QS: EXAM_SIM_QS, ADVLAB_SCENARIOS: ADVLAB_SCENARIOS, infgenScenario: infgenScenario, INFGEN_FAULTS: INFGEN_FAULTS, entDesignPlan: entDesignPlan, entDesignParseDepts: entDesignParseDepts, ipv6SitePlan: ipv6SitePlan, PCAP_CAPTURES: PCAP_CAPTURES, pcapValidate: pcapValidate, COST_ITEMS: COST_ITEMS, costCompute: costCompute, wsMakeProblems: wsMakeProblems, ORAL_QS: ORAL_QS, oralValidate: oralValidate, oralScore: oralScore, sha256hex: sha256hex, secPinValid: secPinValid, secBuildPlainBackup: secBuildPlainBackup, secImportPlainData: secImportPlainData, secEncryptObj: secEncryptObj, secDecryptObj: secDecryptObj, secDeriveKey: secDeriveKey, secCollectData: secCollectData, secRestoreData: secRestoreData, secClearDataKeys: secClearDataKeys, secDataKeys: secDataKeys, cfggenBuild: cfggenBuild, cfggenWildcard: cfggenWildcard, topoTrace: topoTrace, docgenBuild: docgenBuild, sbxNew: sbxNew, sbxRun: sbxRun, sbxPrompt: sbxPrompt, adlabValidUserName: adlabValidUserName, adlabCheckPassword: adlabCheckPassword, adlabValidNetbios: adlabValidNetbios, adlabValidOuName: adlabValidOuName, adlabDefault: adlabDefault, PS_LESSONS: PS_LESSONS, psNorm: psNorm, psTotalTasks: psTotalTasks, cctvCompute: cctvCompute, CCTV_RATES: CCTV_RATES, assetWarrantyState: assetWarrantyState, assetAgeYears: assetAgeYears, assetStats: assetStats, assetCsv: assetCsv, CAREER_STAGES: CAREER_STAGES, CAREER_IV_QS: CAREER_IV_QS, careerDefault: careerDefault, careerTotalChecks: careerTotalChecks, careerProgressOf: careerProgressOf, careerStageDone: careerStageDone, careerDoneCount: careerDoneCount };
 }
 
 /* ================= Firebase — accounts & cloud sync (optional) =================

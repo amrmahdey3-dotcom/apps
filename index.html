@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amr Mahdey Apps</title>
-<meta name="description" content="Amr Mahdey Apps — NetTools, Job Hunt Hub, HR Application, and the Amr Template. Browser apps by Amr Mahdey.">
+<meta name="description" content="Amr Mahdey Apps — NetTools, Job Hunt Hub, HR Application, and the Mahdey UI design system. Browser apps by Amr Mahdey.">
 <style>
 :root{
   --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --navy-700:#1F4E8C;
@@ -44,6 +44,20 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--
 .controls{display:flex;gap:8px;flex-wrap:wrap}
 .ctl{height:36px;padding:0 14px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .ctl:hover{background:rgba(255,255,255,.22)}
+/* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button).
+   Shared verbatim block — already applied identically in
+   job-hunt-hub-enhanced.html and hr-application.html (round 22).
+   Uses each file's own theme variables, so it follows light/dark mode
+   automatically. The #langBtn::after chevron is a pseudo-element on
+   purpose: NetTools applyLang() rewrites #langBtn innerHTML on every
+   call, which would wipe an inline chevron element. */
+.lang-wrap{position:relative;flex:none}
+#langBtn::after{content:"▾";font-size:11px;line-height:1}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:50}
+.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start}
+.lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
+.lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
+.lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
 .ctl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ctl svg{flex:none}
 /* Main */
@@ -84,6 +98,35 @@ a.app-card .ic-chip svg{width:22px;height:22px}
 .price{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
 .price b{font-size:14px}
 .price span{font-size:14px;color:var(--muted)}
+.price .price-val,.app-price .app-price-val{font-size:16px;font-weight:800;color:var(--brand)}
+.app-price{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:0 0 12px;font-size:14px}
+.app-price b{font-size:14px}
+.sugg{font-style:normal;font-size:12px;font-weight:700;color:var(--brand);background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 8px;white-space:nowrap}
+.price-note{margin:12px 0 0;color:var(--muted);font-size:13px}
+/* Template product (Mahdey UI) */
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;color:var(--gold-text);background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:var(--r-pill);padding:3px 10px;margin-bottom:8px}
+body.dark .eyebrow{border-color:var(--gold)}
+.tpl-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.tpl-mark{flex:none}
+.tpl-name{min-width:0;flex:1}
+.tpl-name b{display:block;font-size:18px;font-weight:800;line-height:1.25}
+.tpl-name span{display:block;font-size:13px;color:var(--muted)}
+.tpl-lead{margin:0 0 12px;color:var(--muted);font-size:14px}
+.tpl-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 12px}
+.template h3{margin-top:16px}
+.template h3:first-of-type{margin-top:0}
+.spec{margin:0 0 12px}
+.spec-row{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.spec-row:first-child{border-top:0}
+.spec dt{font-size:13px;font-weight:700;color:var(--ink)}
+.spec dd{margin:0;font-size:14px;color:var(--muted)}
+.spec dd code{font-size:13px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+.swatches{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.swatches li{flex:1 1 96px;min-width:96px}
+.sw{display:block;height:36px;border-radius:var(--r-sm);background:var(--sw);border:1px solid var(--line);margin-bottom:6px}
+.swatches b{display:block;font-size:12px;color:var(--ink)}
+.swatches span{display:block;font-size:12px;color:var(--muted);direction:ltr;text-align:start}
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 a.contact-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);min-height:56px;transition:transform .15s ease,box-shadow .15s ease}
@@ -102,6 +145,33 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
 .btn:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btn.secondary{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink);font-weight:600}
+/* Full updates log */
+.log-h{font-size:16px;font-weight:700;margin:0 0 12px}
+.log-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.log-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px}
+.log-card h4{margin:0 0 6px;font-size:15px}
+.log-card p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.log-card ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px}
+.log-card li{margin-bottom:4px}
+.log-card code{font-size:12px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.log-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.round{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden}
+.round summary{min-height:44px;display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:14px;list-style:none;flex-wrap:wrap}
+.round summary::-webkit-details-marker{display:none}
+.round summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.r-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:var(--r-pill);background:var(--gold-soft);color:var(--gold-text);border:1px solid var(--gold-500);font-size:13px;font-weight:800;padding:0 8px}
+.r-title{flex:1;min-width:200px}
+.r-en{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.r-date{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
+.r-chev{flex:none;color:var(--muted);transition:transform .15s ease}
+.round[open] .r-chev{transform:rotate(180deg)}
+.round-body{padding:4px 16px 14px;border-top:1px solid var(--line)}
+.round-body h4{margin:12px 0 6px;font-size:14px}
+.round-body ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14px}
+.round-body li{margin-bottom:6px;overflow-wrap:anywhere}
+.round-body code{font-size:13px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.round-body .no-bugs{margin:6px 0;color:var(--muted);font-size:14px}
+.log-pending{margin:12px 0 0;padding:10px 12px;border-radius:var(--r-md);background:var(--warn-bg);color:var(--warn);font-size:13px;border:1px solid var(--gold-500)}
 /* Responsive */
 @media (max-width:640px){
   main{padding:14px 12px 32px}
@@ -109,6 +179,7 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
   .brand h1{font-size:19px}
   .header-in{padding:10px 12px}
   .hero h2,.sec-head h2{font-size:19px}
+  .spec-row{grid-template-columns:1fr;gap:2px}
 }
 @media (pointer:coarse){
   .ctl{min-height:44px}
@@ -117,6 +188,34 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;transform:none!important}
+}
+/* Round 22 — "Our Plan" section + top navigation (portal only).
+   Insert BEFORE the closing style tag of index.html (see README P-1).
+   Uses only the portal's existing Mahdey UI tokens, so light/dark follow
+   automatically. No new colours, no framework, no CDN. */
+.topnav{background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.15)}
+.topnav-inner{max-width:1080px;margin:0 auto;padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap}
+.topnav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:var(--r-pill);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.topnav a:hover{background:rgba(255,255,255,.14)}
+.topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plan{scroll-margin-top:120px}
+.plan-sub{font-size:16px;font-weight:700;margin:20px 0 10px}
+.plan-steps{list-style:none;margin:0;padding:0}
+.plan-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-bottom:8px;font-size:14px}
+.plan-step-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold-soft);color:var(--gold-text);border:1px solid var(--gold-500);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
+table.plan-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.plan-table th,.plan-table td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+.plan-table thead th{background:var(--surface-2);font-size:13px}
+.plan-table tbody tr:last-child th,.plan-table tbody tr:last-child td{border-bottom:0}
+.plan-note{margin:10px 0 0;color:var(--muted);font-size:13px}
+.plan-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:640px){
+  .topnav-inner{padding:6px 12px}
+  .plan-steps li{padding:10px 12px}
+}
+@media (pointer:coarse){
+  .topnav a{min-height:44px}
 }
 </style>
 </head>
@@ -135,12 +234,21 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span id="themeLabel" data-i18n="themeToDark">الوضع الليلي</span>
       </button>
-      <button class="ctl" id="langBtn" type="button" aria-label="Language">
+      <div class="lang-wrap"><button class="ctl" id="langBtn" type="button" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span id="langLabel">العربية</span>
-      </button>
+      </button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
     </div>
   </div>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a href="#appsTitle"><span data-i18n="appsTitle">التطبيقات</span></a>
+      <a href="#plan"><span data-i18n="navPlan">خطتنا</span></a>
+      <a href="#newTitle"><span data-i18n="newTitle">ما الجديد</span></a>
+      <a href="#tplTitle"><span data-i18n="tplTitle">قالب Mahdey UI</span></a>
+      <a href="#changelog"><span data-i18n="logTitle">سجل التحديثات الكامل</span></a>
+    </div>
+  </nav>
 </header>
 
 <main>
@@ -160,23 +268,108 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
         <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>
         <h3>NetTools</h3>
         <p data-i18n="netDesc">حاسبات الشبكات وتدريب CCNA: سابنت، VLSM، IPv6، ومحاكي اختبار كامل.</p>
+        <span class="app-price"><b data-i18n="priceLabel">السعر:</b><span class="app-price-val" data-i18n="netPrice">$29</span><em class="sugg" data-i18n="suggestedTag">سعر مقترح</em></span>
         <span class="open-link"><span data-i18n="openApp">افتح التطبيق</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </a>
       <a class="card app-card" href="job-hunt-hub.html">
         <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
         <h3>Job Hunt Hub</h3>
         <p data-i18n="hubDesc">متابعة البحث عن عمل: الطلبات والمقابلات ومواقع التوظيف — كلها في مكان واحد.</p>
+        <span class="app-price"><b data-i18n="priceLabel">السعر:</b><span class="app-price-val" data-i18n="hubPrice">$19</span><em class="sugg" data-i18n="suggestedTag">سعر مقترح</em></span>
         <span class="open-link"><span data-i18n="openApp">افتح التطبيق</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </a>
       <a class="card app-card" href="hr-application.html">
         <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
         <h3>HR Application</h3>
         <p data-i18n="hrDesc">شؤون الموظفين والرواتب: الحضور والإجازات والسلف والرواتب والمستندات والتقارير.</p>
+        <span class="app-price"><b data-i18n="priceLabel">السعر:</b><span class="app-price-val" data-i18n="hrPrice">$39</span><em class="sugg" data-i18n="suggestedTag">سعر مقترح</em></span>
         <span class="open-link"><span data-i18n="openApp">افتح التطبيق</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
       </a>
     </div>
+    <p class="price-note" data-i18n="priceNote">الاستخدام في المتصفح مجاني؛ الأسعار أعلاه مقترحة فقط لنسخة النظام الكاملة عند عرضها للبيع، ويمكن لعمرو تغيير أي سعر.</p>
   </section>
 
+  <section id="plan" aria-labelledby="planTitle">
+    <div class="sec-head">
+      <h2 id="planTitle" data-i18n="planTitle">خطتنا</h2>
+      <p data-i18n="planLead">من التعلم لحد أول مرتب — في مكان واحد، مجاناً، من الموبايل.</p>
+    </div>
+    <h3 class="plan-sub" data-i18n="planProbT">المشكلة</h3>
+    <ul class="news-list">
+      <li data-i18n="planProb1">خريج IT جديد بيتخرج ومش لاقي أول شغلانة — والإعلانات طالبة خبرة.</li>
+      <li data-i18n="planProb2">موظف HR في مصنع بيشتغل بإيده — حضور ومرتبات وإجازات — بقانون عمل جديد.</li>
+      <li data-i18n="planProb3">مفيش مكان واحد عربي مجاني بيجمع التعلم والتدريب والتقديم والمقابلة.</li>
+    </ul>
+    <h3 class="plan-sub" data-i18n="planAudT">مين اللي بنساعده</h3>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="planAud1T">خريج IT جديد</h3>
+        <p data-i18n="planAud1B">مش عارف يبدأ منين، ولا إيه المرتب الحقيقي، ولا إزاي يثبت إنه يعرف يشتغل من غير خبرة.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="planAud2T">باحث عن شغل دعم فني</h3>
+        <p data-i18n="planAud2B">التقديمات بتضيع منه — مش فاكر قدم فين ولا ردوا عليه بإيه، ومش جاهز للمقابلات.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="planAud3T">موظف HR وشؤون عاملين</h3>
+        <p data-i18n="planAud3B">القانون الجديد معقد، والأنظمة الجاهزة غالية، والشغل اليدوي بياخد وقت وبيغلط.</p>
+      </div>
+    </div>
+    <h3 class="plan-sub" data-i18n="planJourneyT">الرحلة</h3>
+    <ol class="plan-steps">
+      <li><span class="plan-step-n" aria-hidden="true">1</span><span data-i18n="planJ1">اتعلم أساسيات الشبكات</span> — <a href="nettools.html">NetTools</a></li>
+      <li><span class="plan-step-n" aria-hidden="true">2</span><span data-i18n="planJ2">اتدرب عملي في المعامل والمحاكي</span> — <a href="nettools.html">NetTools</a></li>
+      <li><span class="plan-step-n" aria-hidden="true">3</span><span data-i18n="planJ3">قدّم على وظايف وتابع تقديماتك</span> — <a href="job-hunt-hub.html">Job Hunt Hub</a></li>
+      <li><span class="plan-step-n" aria-hidden="true">4</span><span data-i18n="planJ4">اتحضّر للمقابلة وتدرّب على أسئلتها</span> — <a href="job-hunt-hub.html">Job Hunt Hub</a></li>
+      <li><span class="plan-step-n" aria-hidden="true">5</span><span data-i18n="planJ5">اشتغل وكبّر في شغلك</span> — <a href="hr-application.html">HR Application</a></li>
+    </ol>
+    <h3 class="plan-sub" data-i18n="planAppsT">التطبيقات التلاتة</h3>
+    <div class="grid">
+      <div class="card">
+        <h3>NetTools</h3>
+        <p data-i18n="planAppN">حاسبات الشبكات وتدريب CCNA — 63 لوحة: Subnet وVLSM وIPv6 ومحاكي امتحان كامل.</p>
+        <a class="open-link" href="nettools.html"><span data-i18n="planTry">جرّبه</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="card">
+        <h3>Job Hunt Hub</h3>
+        <p data-i18n="planAppH">تتبع التقديمات والمقابلات والتفاوض على المرتب — 23 تبويباً.</p>
+        <a class="open-link" href="job-hunt-hub.html"><span data-i18n="planTry">جرّبه</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="card">
+        <h3>HR Application</h3>
+        <p data-i18n="planAppR">شؤون العاملين والمرتبات بقانون العمل المصري — 30 تبويباً.</p>
+        <a class="open-link" href="hr-application.html"><span data-i18n="planTry">جرّبه</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+    <h3 class="plan-sub" data-i18n="planNumsT">الأرقام الموثقة</h3>
+    <div class="table-wrap"><table class="plan-table">
+      <thead><tr><th data-i18n="planNumH1">البند</th><th data-i18n="planNumH2">الرقم</th><th data-i18n="planNumH3">المصدر</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="planNumSal">مرتبات الدعم الفني في مصر</td><td data-i18n="planNumSalV">من 5,000 و7,000 و8,500 (الحد الأدنى) إلى 15,000 جنيه، وأحياناً 20,000 مع الخبرة</td><td data-i18n="planSrc1">بحث الخريج الجديد في الدعم الفني</td></tr>
+        <tr><td data-i18n="planNumCert">أسعار الشهادات</td><td data-i18n="planNumCertV">A+ 548 دولار (امتحانان) · Network+ 399 دولار · CCNA 300 دولار</td><td data-i18n="planSrc2">بحث محاكي بداية المسار المهني</td></tr>
+        <tr><td data-i18n="planNumLaw">قانون العمل الجديد</td><td data-i18n="planNumLawV">حد أدنى للأجور 8,500 جنيه من 1 يناير 2027</td><td data-i18n="planSrc3">بحث قانون العمل والتأمينات</td></tr>
+      </tbody>
+    </table></div>
+    <p class="plan-note" data-i18n="planTotals">22 جولة تطوير · 183 ميزة · 15 مرة نشر — قاعدة بيانات التحديثات، حتى 29 نوفمبر 2026</p>
+    <p class="plan-note" data-i18n="planSrcNote">كل رقم في هذا القسم له مصدر موثّق — مفيش رقم من غير مصدر.</p>
+    <h3 class="plan-sub" data-i18n="planRulesT">قواعدنا</h3>
+    <ul class="news-list">
+      <li data-i18n="planRule1">مجاني أولاً — كل حاجة مبنية على خدمات مجانية بتفضل شغالة.</li>
+      <li data-i18n="planRule2">بحث أولاً — أي رقم أو معلومة لازم يكون موثّق من بحث حقيقي.</li>
+      <li data-i18n="planRule3">احترافي — كل شغل بمستوى تطبيق إنتاج حقيقي.</li>
+      <li data-i18n="planRule4">ملكي — الكود والقالب والتصميم باسم عمرو مهدي وحقوقه.</li>
+    </ul>
+    <h3 class="plan-sub" data-i18n="planNextT">إيه اللي جاي</h3>
+    <ul class="news-list">
+      <li><span data-i18n="planNext1">محاكي Service Desk — يوم كامل في الـ Help Desk: تذاكر وأولويات وSLA وتصعيد.</span> <span class="tag" data-i18n="planSoon">قريباً</span></li>
+      <li><span data-i18n="planNext2">إنجليزي الشغل — عبارات التذاكر والمكالمات والإيميلات والمقابلة، لحد B2.</span> <span class="tag" data-i18n="planSoon">قريباً</span></li>
+      <li><span data-i18n="planNext3">جواز المهارات — سجل موثّق بتدريبك وامتحاناتك تقدر تشاركه مع صاحب العمل.</span> <span class="tag" data-i18n="planSoon">قريباً</span></li>
+    </ul>
+    <div class="plan-cta">
+      <a class="btn" href="nettools.html"><span data-i18n="planCtaNet">ابدأ من NetTools</span></a>
+      <a class="btn secondary" href="job-hunt-hub.html"><span data-i18n="planCtaHub">ابدأ البحث عن شغل من الـ Hub</span></a>
+    </div>
+  </section>
   <section aria-labelledby="newTitle">
     <div class="sec-head">
       <h2 id="newTitle" data-i18n="newTitle">ما الجديد</h2>
@@ -205,20 +398,519 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
 
   <section aria-labelledby="tplTitle">
     <div class="sec-head">
-      <h2 id="tplTitle" data-i18n="tplTitle">قالب عمرو — Amr Template</h2>
-      <p data-i18n="tplSub">قالب التطبيقات الاحترافي — نفس التصميم الكحلي/الذهبي المستخدم في التطبيقات الثلاثة.</p>
+      <span class="eyebrow" data-i18n="tplKicker">نظام التصميم</span>
+      <h2 id="tplTitle" data-i18n="tplTitle">قالب Mahdey UI</h2>
+      <p data-i18n="tplSub">نظام التصميم الاحترافي الذي تعمل به التطبيقات الثلاثة — كحلي وذهبي، وضع ليلي، وسبع لغات.</p>
     </div>
     <div class="card template">
-      <h3 data-i18n="tplIncTitle">ما يشمله القالب</h3>
+      <div class="tpl-brand">
+        <svg class="tpl-mark" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Mahdey UI"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg>
+        <div class="tpl-name">
+          <b>Mahdey UI</b>
+          <span>Design System v4 (“Unified”)</span>
+        </div>
+        <span class="tag">v4</span>
+      </div>
+      <p class="tpl-lead" data-i18n="tplLead">Mahdey UI هو اللغة البصرية المشتركة لتطبيقات عمرو: مجموعة واحدة من الألوان والخطوط والمسافات والمكونات، فتبدو كل شاشة جزءاً من المنتج نفسه.</p>
+      <div class="tpl-pills">
+        <span class="pill" data-i18n="tplPillLangs">7 لغات</span>
+        <span class="pill" data-i18n="tplPillTheme">فاتح وداكن</span>
+        <span class="pill" data-i18n="tplPillResp">متجاوب — من 360px</span>
+        <span class="pill" data-i18n="tplPillApps">يعمل في 3 تطبيقات</span>
+      </div>
+      <h3 data-i18n="tplIncTitle">ما يشمله Mahdey UI</h3>
       <ul class="tpl-inc">
-        <li data-i18n="tplInc1">نظام التصميم الموحد الكحلي/الذهبي.</li>
+        <li data-i18n="tplInc1">نظام تصميم موحد (Mahdey UI) بالكحلي والذهبي.</li>
         <li data-i18n="tplInc2">الوضع الليلي.</li>
         <li data-i18n="tplInc3">سبع لغات.</li>
         <li data-i18n="tplInc4">متجاوب لكل الأجهزة.</li>
         <li data-i18n="tplInc5">مكونات جاهزة: بطاقات وأزرار وجداول ونماذج.</li>
       </ul>
-      <div class="price"><b data-i18n="tplPriceLabel">السعر:</b><span data-i18n="tplPrice">يُحدد لاحقاً بواسطة عمرو</span></div>
+      <h3 data-i18n="tplDetailsTitle">تفاصيل القالب</h3>
+      <dl class="spec">
+        <div class="spec-row">
+          <dt data-i18n="specPalette">الألوان</dt>
+          <dd>
+            <ul class="swatches">
+              <li><span class="sw" style="--sw:var(--navy-900)"></span><b>Navy 900</b><span>#10233F</span></li>
+              <li><span class="sw" style="--sw:var(--navy-700)"></span><b>Navy 700 · Brand</b><span>#1F4E8C</span></li>
+              <li><span class="sw" style="--sw:var(--accent)"></span><b>Accent</b><span>#0EA5E9</span></li>
+              <li><span class="sw" style="--sw:var(--gold)"></span><b>Gold</b><span>#FFD666</span></li>
+              <li><span class="sw" style="--sw:var(--bg)"></span><b>Background</b><span>#EEF2F7</span></li>
+              <li><span class="sw" style="--sw:#0B1424"></span><b>Dark background</b><span>#0B1424</span></li>
+            </ul>
+          </dd>
+        </div>
+        <div class="spec-row">
+          <dt data-i18n="specType">الخط والمسافات</dt>
+          <dd data-i18n="specTypeV">مقياس 8px — نص 15px/1.6 — أوزان 400 / 600 / 700 / 800</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-i18n="specComp">المكونات</dt>
+          <dd data-i18n="specCompV">أزرار (4 أنواع)، بطاقات، رأس ثابت، تنقّل تبويبات، جداول، نماذج، شارات، بطاقات إحصائية، تنبيهات، حالات فارغة</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-i18n="specApps">داخل التطبيقات</dt>
+          <dd data-i18n="specAppsV">NetTools: 63 لوحة · Job Hunt Hub: 23 تبويباً · HR Application: 30 تبويباً</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-i18n="specFiles">الملفات</dt>
+          <dd><code>index.html</code> + <code>nettools.html</code> + <code>job-hunt-hub.html</code> + <code>hr-application.html</code> + <code>design-system.md</code> + <code>LICENSE</code></dd>
+        </div>
+        <div class="spec-row">
+          <dt data-i18n="specLicense">الترخيص</dt>
+          <dd>Copyright (c) 2026 Amr Osama Mahdey. All rights reserved.</dd>
+        </div>
+      </dl>
+      <div class="price"><b data-i18n="tplPriceLabel">السعر:</b><span class="price-val" data-i18n="tplPrice">$29</span><em class="sugg" data-i18n="suggestedTag">سعر مقترح</em></div>
     </div>
+  </section>
+
+  <!-- APPEND NEW ROUNDS HERE: newest first. A new round is one
+       details.round block with id round-N, inserted directly after
+       .log-tools, before #round-22; move `open` to the newest round.
+       Source of truth: ~/workspace/your_files/updates-database.md —
+       features + bugs only as recorded there, never invented.
+       HR round inputs are appended by the coordinator at round close. -->
+  <section id="changelog" aria-labelledby="logTitle">
+    <div class="sec-head">
+      <h2 id="logTitle" data-i18n="logTitle">سجل التحديثات الكامل</h2>
+      <p data-i18n="logSub">كل جولة منذ التأسيس — الأحدث أولاً. افتح أي جولة لعرض ما أُضيف فيها وما أُصلح من أخطاء.</p>
+    </div>
+    <h3 class="log-h" data-i18n="logOverview">ملخص التطبيقات</h3>
+    <div class="log-overview">
+      <div class="log-card">
+        <h4>NetTools — أدوات الشبكات</h4>
+        <p>63 لوحة · 1,458,575 بايت · 12,793 سطراً</p>
+        <ul>
+          <li>حاسبات الشبكات: Subnet وVLSM وIPv6 وSupernet وWildcard</li>
+          <li>تدريب CCNA: بنك 200 سؤال + محاكي امتحان كامل (60 سؤالاً، 90 دقيقة)</li>
+          <li>معامل: Cisco IOS وطوبولوجيا وAD وPowerShell وشبكات مؤسسية</li>
+          <li>باني سيرة ذاتية (4 قوالب) + فاحص ATS + محاكي بداية المسار</li>
+          <li>أمان PIN + تشفير + مزامنة Firebase (حسابي)</li>
+        </ul>
+      </div>
+      <div class="log-card">
+        <h4>Job Hunt Hub — البحث عن شغل</h4>
+        <p>23 تبويباً · 417,261 بايت · 2,465 سطراً</p>
+        <ul>
+          <li>تتبع الطلبات والمقابلات ومواقع التوظيف</li>
+          <li>بروفايل أعمالي + فاحص ATS للسيرة مقابل الوصف</li>
+          <li>بنك إجابات STAR + محاكي مقابلات موقوت</li>
+          <li>تقويم مقابلات + خطة أسبوعية + تحليلات البحث</li>
+          <li>أمان PIN + تشفير + نسخ احتياطي JSON</li>
+        </ul>
+      </div>
+      <div class="log-card">
+        <h4>HR Application — شؤون الموظفين</h4>
+        <p>30 تبويباً · 584,319 بايت · 6,220 سطراً</p>
+        <ul>
+          <li>رواتب كاملة مع قسيمة قابلة للطباعة + سجل رواتب ومقارنة</li>
+          <li>حضور وإجازات وأرصدة + تأخير وانصراف مبكر</li>
+          <li>وجبات رمضان + مخطط رمضان والمواسم</li>
+          <li>عقود مصرية + تأمينات + تحقيقات + خطوط باصات (قانون 14/2025)</li>
+          <li>إقفال شهر + تقارير CSV + خدمة ذاتية «ملفي»</li>
+        </ul>
+      </div>
+      <div class="log-card">
+        <h4>البوابة + Mahdey UI</h4>
+        <p>البوابة الموحدة + نظام التصميم v4 (Unified)</p>
+        <ul>
+          <li>بطاقات التطبيقات الثلاثة + ما الجديد + تواصل</li>
+          <li>Mahdey UI: كحلي وذهبي، وضع ليلي، 7 لغات</li>
+          <li>متجاوب من 360px حتى 2560px بلا تمرير أفقي</li>
+          <li>الملفات: البوابة + التطبيقات الثلاثة + design-system.md + LICENSE</li>
+          <li>الترخيص: Copyright (c) 2026 Amr Osama Mahdey. All rights reserved.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="log-tools">
+      <button class="btn secondary" id="expandAllBtn" type="button" data-i18n="logExpandAll">فتح الكل</button>
+      <button class="btn secondary" id="collapseAllBtn" type="button" data-i18n="logCollapseAll">طي الكل</button>
+    </div>
+
+    <details class="round" id="round-22" open>
+      <summary><span class="r-tag">22</span><span class="r-title">الجولة 22 — Mahdey UI والشاشات الفارغة <span class="r-en" dir="ltr">Round 22 — Mahdey UI &amp; blank screens</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>إعادة تسمية القالب إلى <b>Mahdey UI</b> في البوابة وdesign-system.md (57× في index.html)، وقسم منتج كامل بتفاصيل موثقة فقط: الألوان والخط والمكونات والأعداد (63/23/30) والملفات والترخيص. السعر المقترح $29 (من أسعار مدروسة — انظر بند الأسعار أدناه).</li>
+          <li>تصحيح عدد لوحات NetTools: 62 ← 63 (موثق بالعد: 63 معرّف لوحة + 63 هدف showPanel).</li>
+          <li>تشخيص الشاشات الفارغة في NetTools — مثبت بمحرك متصفح حقيقي (Playwright): وسم <code>&lt;/section&gt;</code> مفقود بعد <code>panel-quiz</code> جعل 12 لوحة متداخلة داخلها ومخفية بـ <code>display:none</code>؛ لا يوجد أي خطأ JS إطلاقاً، و<code>showPanel()</code> سليمة. تشخيص الجولة 19 (سباق التمرير) كان خاطئاً.</li>
+          <li>الإصلاح طُبّق محلياً في <code>nettools-enhanced.html</code> (إدخال الإغلاق المفقود + حذف الإغلاق المكرر، صافي صفر سطر)؛ التحقق: كل اللوحات الـ 63 أبناء مباشرون لـ <code>&lt;main&gt;</code>. الحجم النهائي بعد كل إضافات الجولة: NetTools ‏1,585,638 بايت. لم يُنشر بعد — الموقع الحي ما زال بالنسخة القديمة حتى النشر.</li>
+          <li>هذا السجل الكامل أُضيف إلى البوابة: ملخص التطبيقات + الجولات 1–22، الأحدث أولاً، كل جولة قابلة للفتح والطي.</li>
+          <li>ترقية محاكي الشبكات إلى مستوى شركة (Sim Pro): طوبولوجيا مكتب (R1/R2/SW1/SW2، VLAN 10/20)، CLI بأسلوب Cisco مولّد من الحالة الحية، 7 تذاكر NOC بحقن أعطال مع تحقق حي بالـ ping بعد الإصلاح، نقاط وتلميحات وحل كامل؛ اختبارات node ‏60/60.</li>
+          <li>قائمة لغات منسدلة بدل زر التبديل المتكرر في التطبيقات الثلاثة + البوابة: ضغطة واحدة تختار وتطبق وتغلق؛ نفس المفتاح <code>amr-lang-v1</code> والرجوع؛ أهداف لمس 44px وaria ولوحة مفاتيح.</li>
+          <li>أسعار مقترحة مدروسة في البوابة (عرض فقط — البيع متوقف): Mahdey UI ‏$29، NetTools ‏$29، Hub ‏$19، HR ‏$39 (دولار، دفعة واحدة)؛ كل سعر بوسم «سعر مقترح».</li>
+          <li>بدل خطر في HR: حقل <code>e.hazardAllowance</code> (جنيه، افتراضي 0، قابل للتعديل)؛ إجمالي البدلات = البدلات + بدل الخطر؛ سطر في القسيمة فقط عند القيمة > 0؛ ثبت عدم تغيير مرتبات القدامى عند 0.</li>
+          <li>قسم «خطتنا» في البوابة (بعد بطاقات التطبيقات، قبل «ما الجديد»، رابط في التنقل) بالبنية ذات النقاط التسع من <code>plan-vision.md</code>؛ فقرة واحدة في دليل استخدام كل تطبيق.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>12 لوحة فارغة (practice وtrainer وbinary وvlsm وwildcard وflash وipv6 وsupernet وexam وref وcheat وprogress): ارتفاعها 0 رغم <code>display:block</code> — السبب وسم الإغلاق المفقود أعلاه؛ أُصلح محلياً (ارتفاعات ما بعد الإصلاح 304–4179px في الاختبار).</li>
+          <li>زر «حسابي» المفقود عند أول تحميل: التحقق أثبت أن الزر موجود وظاهر في أول تحميل في المتصفح الحقيقي؛ الأرجح كاش قديم من الـ Service Worker — بلا تغيير كود.</li>
+          <li><code>infgen</code> أُبلغ عنه فارغاً لكنه ليس متداخلاً ويعمل في الاختبار (970px) — يُعاد فحصه على هاتف عمرو بعد النشر.</li>
+          <li>تمرير أفقي 68px عند 360px بسبب <code>div.h-controls</code> ‏(<code>flex:none</code> بلا التفاف) → إصلاح بسطر CSS واحد؛ <code>docScrollW</code> = 360 في اللغات السبع.</li>
+          <li>قائمة لغات HR برزت ‏45px (RTL) / ‏35px (LTR) خارج الشاشة عند 360px → قيد عرض بـ <code>visualViewport.width</code>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-21">
+      <summary><span class="r-tag">21</span><span class="r-title">الجولة 21 — تكامل Firebase في NetTools <span class="r-en" dir="ltr">Round 21 — Firebase in NetTools</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>Firebase SDK (compat v10.12.2) عبر CDN مع حارس — التطبيق يعمل كاملاً دون اتصال إن لم يتوفر الـ CDN.</li>
+          <li>واجهة حساب: زر «حسابي» + لوحة جديدة panel-account (اللوحة 63): دخول Google، بريد/كلمة مرور (دخول + إنشاء حساب)، خروج، «مزامنة الآن» + «استعادة من السحابة» (يدوي وبتأكيد)، سطر حالة؛ كل النصوص باللغات السبع.</li>
+          <li>مزامنة offline-first: كل مفاتيح nettools-* + amr-lang-v1 إلى Firestore؛ localStorage مصدر الحقيقة دائماً (المحلي يفوز عند التغيير)؛ الخروج لا يحذف أي بيانات محلية أبداً؛ قفل PIN لم يُمس.</li>
+          <li><code>firestore.rules</code> مكتوب (المستخدم الموثّق يقرأ/يكتب بياناته فقط) — لم يُطبَّق على القواعد الحية (ما زالت رفضاً كاملاً)؛ المزامنة تظهر «قواعد السحابة لم تُنشر بعد» حتى يوافق عمرو.</li>
+          <li>الحجم: NetTools ‏1,430,055 ← 1,458,575 بايت. تحقق: node سليم، jsdom ‏27/27. محلي فقط — لم يُنشر.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-20">
+      <summary><span class="r-tag">20</span><span class="r-title">الجولة 20 — القوالب والحقوق والبوابة <span class="r-en" dir="ltr">Round 20 — Templates, rights &amp; portal</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>نظام تصميم موحد v4 (Unified): مصدر واحد للتوكنز في التطبيقات الثلاثة + علامة AM + تذييل حقوق موحد، موثق في design-system.md v4.</li>
+          <li>الحقوق: ملف LICENSE (Copyright (c) 2026 Amr Osama Mahdey) + سطر «© Amr Mahdey — جميع الحقوق محفوظة» في كل تطبيق؛ سطر نسبة التطوير لعمرو ما زال مرتين بالضبط في كل ملف تطبيق (ومرة واحدة في البوابة).</li>
+          <li>لوجو/علامة AM (SVG مضمّن) في ترويسة/تذييل التطبيقات الثلاثة والبوابة.</li>
+          <li>بوابة موحدة: index.html أُعيد بناؤها كبوابة بعلامته (بطاقات التطبيقات الثلاثة + ما الجديد + روابط التواصل).</li>
+          <li>قسم «ما الجديد» في كل تطبيق (أبرز تحديثات الجولتين 18 و19) + دليل استخدام داخل كل تطبيق.</li>
+          <li>القالب كمنتج رابع: صفحة عرض + وصف منتج جاهز (لا إنشاء على Gumroad/Shopify — قرار بيع منفصل).</li>
+          <li>الأحجام: NetTools ‏1,402,691 ← 1,430,055؛ Hub ‏371,589 ← 417,261؛ HR ‏548,789 ← 584,319؛ index.html ‏39,480 بايت. محلي فقط — لم يُنشر.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>خطأ عددي في التوثيق: NetTools ذُكرت 62 لوحة والصحيح 63 — صُحح في الجولة 22.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-19">
+      <summary><span class="r-tag">19</span><span class="r-title">الجولة 19 — الشاشات الفارغة و7 لغات <span class="r-en" dir="ltr">Round 19 — Blank screens &amp; 7 languages</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>إصلاح الشاشات الفارغة حسب تشخيصها حينها: تمرير فوري واحد بإزاحة تُقاس وقت التشغيل + حارس requestAnimationFrame + <code>.topbar{display:contents}</code> على ≤520px + لمس 44px.</li>
+          <li>تقسية (C1): تهيئة كل استدعاء في try/catch مستقل؛ لافتة خطأ حمراء تُحفظ في <code>nettools-last-error</code>؛ إعادة توليد دفاعية للوحات practice/trainer/calc/infgen/quiz عند الفتح.</li>
+          <li>Hub: رابط خط Google Fonts في <code>&lt;head&gt;</code> كان يحجب كل JS (~1.7 ثانية) — نُقل بعد <code>&lt;/script&gt;</code>؛ زمن الربط 1624–1882ms ← 612–628ms.</li>
+          <li>HR: ‏<code>showTab</code> كان يرمي خطأ على اسم غير موجود — الآن يحرس ويعود للرئيسية.</li>
+          <li>7 لغات (AR/EN/FR/IT/ES/DE/TR): قاموس مستقل لكل لغة وكل تطبيق + زر ترويسة يبدّل السبع + مفتاح مشترك <code>amr-lang-v1</code> + رجوع (المطلوبة ← EN ← AR) + <code>dir=rtl</code> للعربية فقط. واجهة التطبيق 100% مترجمة (NetTools ‏124 نصاً، Hub ‏150، HR ‏110 مفاتيح).</li>
+          <li>التجاوب: تحقق على 360/390/430/768/820/1366/1920/1440/1512/2560 — لا تمرير أفقي، لا قصّ، لمس 44px.</li>
+          <li>التحقق النهائي: NetTools ‏60/60؛ Hub ‏21/21؛ HR ‏54/54؛ دورة اللغات السبع 3/3 تطبيقات بلا أخطاء. محلي فقط — بانتظار النشر الموحد مع الجولة 18.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>الشاشات البيضاء (practice/trainer/calc/infgen): شُخّصت حينها كسباق تمرير <code>smooth</code> + إزاحة ثابتة خاطئة 140px + <code>nav</code> محبوس داخل صندوق <code>.topbar</code> — <b>الجولة 22 أثبتت أن هذا التشخيص خاطئ</b>، والسبب الحقيقي وسم <code>&lt;/section&gt;</code> مفقود بعد <code>panel-quiz</code> (انظر الجولة 22).</li>
+          <li>حجب الخط في Hub (~1.7 ثانية) → نُقل رابط Google Fonts بعد السكربت.</li>
+          <li><code>showTab</code> في HR يرمي خطأ على اسم تبويب غير موجود → حارس يعود للرئيسية.</li>
+          <li>جداول نتائج NetTools بلا غلاف تمرير أفقي (I1) → أُصلحت؛ تصدير Word باسم <code>CV-CV.doc</code> ‏(I3) ← <code>Amr-Mahdey-CV.doc</code>؛ الـ SW يخزّن NetTools فقط (I4) → يخزّن التطبيقات الثلاثة؛ رفع نسخة SW هش + تعليق مضلل (I5) → رُبط بسطر CACHE وصُحح التعليق.</li>
+          <li>I2 أُلغي: تعريفا <code>numOr</code> في نطاقين مختلفين وليسا مكررين — محاولة الحذف كسرت الرواتب وكشفها التحقق فوراً، فأُعيدت.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-18">
+      <summary><span class="r-tag">18</span><span class="r-title">الجولة 18 — القالب والوضع الليلي <span class="r-en" dir="ltr">Round 18 — Template &amp; night mode</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>تطوير القالب والوضع الليلي والصفحة الرئيسية في التطبيقات الثلاثة: أيقونات، ثبات التنقل، أصناف CSS للرئيسية، ثيم النظام، بطاقات إجراءات، شارات حالة، بطاقة «اليوم».</li>
+          <li>إصلاح المعمل التفاعلي على الموبايل: مساحة افتراضية 640×340، ترحيل الحالات المحفوظة إلى v:2، رسالة حالة فارغة، أحجام لمس 44px (jsdom ‏23/23).</li>
+          <li>الـ Service Worker أُعيدت كتابته network-first للتنقلات — التحديثات تتطبق من الزيارة التالية أوتوماتيك (الكاش احتياطي أوفلاين فقط).</li>
+          <li>التحقق: NetTools ‏55/55 + ‏23/23؛ Hub ‏49/49؛ HR ‏47/47؛ node --check سليم. الأحجام: NetTools ‏1,352,717 / Hub ‏272,917 / HR ‏526,589 / SW ‏2,314. محلي فقط — بانتظار النشر الموحد.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>المعمل التفاعلي معطوب على الموبايل → أُصلح بمساحة افتراضية ثابتة وترحيل الحالات وأحجام لمس 44px.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-17">
+      <summary><span class="r-tag">17</span><span class="r-title">الجولة 15 — التدقيق القانوني ووجبات رمضان <span class="r-en" dir="ltr">Round 15 — Legal audit &amp; Ramadan meals</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>التدقيق القانوني الكامل (12 بنداً في HR + بندين في NetTools + بندين في Hub) بناء على تقرير بحث موثق: الضريبة والتأمينات (تحويلة 2027) والإضافي حسب النوع والإجازات والعطلات والعقود والحضور والغرامات.</li>
+          <li>تحديثات قوانين 2026: الحد الأدنى 8,500 جنيه من 1 يناير 2027 ملزم لكل منشآت القطاع الخاص بلا استثناءات، 34 جنيه/ساعة، العلاوة ≥3% بحد أدنى 350 جنيه، غرامة المادة 287 = 2,000–20,000 جنيه/عامل.</li>
+          <li>وردية الـ 16 ساعة أُلغيت بقرار عمرو (12 ساعة هي المعيار؛ المبادلة 4 ساعات متاحة فقط كتسهيل اختياري مش حق أساسي) — واتشالت من الاختيارات.</li>
+          <li>تبويب جديد رقم 28 في HR: «وجبات رمضان» — إعداد الشهر (رمضان 2027 جاهز: 8 فبراير، 29 يوم)، إدخال يومي لعدد الشيفت التاني (وجبة + عصير أوتوماتيك لكل حاضر)، جدول الشهر + الإجماليات، ورقة يومية وملف شهري للطباعة + CSV، محفوظة في نسخة التطبيق الاحتياطية.</li>
+          <li>ترحيل السجلات القديمة <code>shift16</code> ← <code>night12</code> عند فتح التطبيق (اتأكد: صفر <code>shift16</code> بعد التحميل والحفظ وإعادة التحميل).</li>
+          <li>نُشر <code>ba988b6b</code> — 14:11، تم التحقق حياً (المقاسات مطابقة + علامات وجبات رمضان و<code>eosReason</code> والصفحة الرئيسية، SW v4).</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>أثر جانبي موثق للترحيل: أيام التغطية القديمة 16 ساعة بقت ما تتحسبش في رصيد المبادلات — تظهر كورديات ليلية 12 ساعة عادية.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-16">
+      <summary><span class="r-tag">16</span><span class="r-title">تصحيح مكافأة نهاية الخدمة — قانون 14/2025 <span class="r-en" dir="ltr">End-of-service fix — Law 14/2025</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>قانون العمل 12/2003 ملغي؛ القانون 14/2025 (ساري من 1 سبتمبر 2025) لا يمنح مكافأة نهاية خدمة عامة.</li>
+          <li>الحاسبة دلوقتي حسب سبب الإنهاء: م172 (بعد الـ 60) نصف شهر/سنة أول 5 سنوات + شهر/سنة بعدها؛ م154 (صاحب العمل ينهي عقد محدد المدة فوق 5 سنوات) شهر/سنة؛ م241 (أسباب اقتصادية) شهر/سنة أول 5 + 1.5 بعدها؛ م165 (فصل تعسفي) حد أدنى شهرين/سنة؛ الاستقالة/انتهاء المدة = لا مكافأة قانونية.</li>
+          <li>كل المعدلات الأربعة قابلة للتعديل من الإعدادات؛ العناوين ونموذج العقد يستشهدان بالقانون 14/2025؛ صفر استشهادات بالقانون 12/2003 في التطبيقات كلها.</li>
+          <li>اختبارات محسوبة يدوياً على أجر 10,000 × 10 سنوات: م172 = 75,000؛ م154 = 100,000؛ م241 = 125,000؛ م165 = 200,000 كحد أدنى.</li>
+          <li>نُشر <code>63af1e8</code> — 13:22، تم التحقق حياً (HR ‏436,969 بايت، <code>eosReason</code> موجود، 9 استشهادات بالقانون الجديد، صفر قديم، SW v3).</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-15">
+      <summary><span class="r-tag">15</span><span class="r-title">إصلاح تخزين Service Worker المؤقت <span class="r-en" dir="ltr">Service Worker cache fix</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>رفعنا التخزين لـ v2 ونُشر الإصلاح وحده.</li>
+          <li>أُنشئ <code>publish-prep.sh</code>: يرفع نسخة التخزين وينسّق مرحلة النشر تلقائياً قبل كل دفع — عشان المشكلة دي ما تتكررش.</li>
+          <li>نُشر <code>0ce224f4</code> — 13:14، تم التحقق حياً (الـ SW بقى nettools-v2).</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>الـ Service Worker كان يخزّن nettools.html بنسخة v1، فالأجهزة اللي زارت الموقع قبل كده شافت النسخة القديمة (بلوك About الثابت فوق كل الأدوات) رغم إن الملف الحي كان جديداً → رُفعت نسخة التخزين إلى v2.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-14">
+      <summary><span class="r-tag">14</span><span class="r-title">الجولة 14 — مراجعة شاملة وإعادة هيكلة <span class="r-en" dir="ltr">Round 14 — Full content review &amp; restructure</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>NetTools: صفحة رئيسية حقيقية + About قسم مستقل (60 لوحة)؛ محاكي بداية المسار من 8 إلى 9 مراحل (مرحلة جديدة أولى «اختار تخصصك» فيها 7 مسارات كخيارات حرة)؛ سلم المرتبات «من X إلى Y» (الحد الأدنى أولاً) في كل مكان؛ CERT_MULT أصبح 1 لكل الشهادات (المضاعفات القديمة كانت مخترعة بلا علاوة أجر موثقة)؛ كنس الأرقام القديمة (أسعار امتحانات وأكواد).</li>
+          <li>Hub: تبويب رئيسية جديد (الافتراضي)؛ تبويب الراتب أُعيدت كتابته (المساران المصريان منفصلان، الحد الأدنى 8,500 من 1 يناير 2027، BPO ‏19,000–19,500 صافي شامل KPIs)؛ إرشادات بروفايل أعمالي أُعيدت كتابتها من حقائق موثقة فقط؛ بنك المقابلات 12 ← 26 سؤالاً.</li>
+          <li>HR: شبكة أقسام في لوحة التحكم (27 بطاقة في 5 مجموعات)؛ نصوص فترة التجربة والعقود تستشهد بقانون العمل 14/2025 (المادة 90: فترة اختبار واحدة بحد أقصى 3 أشهر).</li>
+          <li>نُشرت 29 نوفمبر 12:56 — الالتزام <code>f81b03a8</code>. تشمل محتوى الجولة 5 الذي كان محلياً فقط.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>كارت الـ About ثابت فوق كل لوحة (من لقطتي شاشة من عمرو)، فأي أداة تُفتح تظهر تحته وقد لا يراها أحد → الافتراضي الآن الصفحة الرئيسية، والـ About يعيش فقط داخل <code>#panel-about</code> ولا يظهر أبداً فوق لوحات الأدوات.</li>
+          <li>مولّد خارطة الشهادات كان يضيف « / شهريًا» لخلايا مرتبات غير رقمية (صف CCNP كان يقرأ «غير موثّق في إعلانات نوفمبر 2026 / شهريًا») → اللاحقة تُضاف فقط عندما تحتوي الخلية على رقم.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-13">
+      <summary><span class="r-tag">13</span><span class="r-title">الجولة 5 — محاكي بداية المسار وبروفايل أعمالي <span class="r-en" dir="ltr">Round 5 — Career-start simulator &amp; work profile</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>تقرير بحث معمّق من 7 أقسام (50,407 بايت): مسار التعلم، الشهادات والتكاليف، مرتبات مصر + الخليج، قنوات التوظيف، أسئلة المقابلات، أول 90 يوماً، البروفايل الاحترافي، الأخطاء الشائعة — كل ادعاء برابط مصدر.</li>
+          <li>قاعدة «البحث أولاً» الدائمة: محتوى المسار المهني يُبنى على بحث موثّق، لا يُخترع أبداً.</li>
+          <li>NetTools: تبويب جديد «محاكي بداية المسار» (8 مراحل، 39 عنصر قائمة تحقق، أشرطة تقدم، روابط متقاطعة للتبويبات الحالية)؛ جدول شهادات (A+ ‏$548، Network+ ‏$399، CCNA ‏$300)؛ جدول مرتبات؛ 12 سؤال مقابلة؛ خطة 90 يوماً؛ فترة التجربة (قانون 14/2025 المادة 90، حد أقصى 3 أشهر).</li>
+          <li>تصحيح المرتبات من عمرو: التوقع الافتراضي لحديث التخرج في الدعم الفني في مصر هو 9,000–15,000 جنيه/شهر؛ بعض الوظائف تدفع 5,000–7,000 فعلاً؛ الأعلى المعلن 19–19.5 ألفاً استثناء.</li>
+          <li>Hub: تبويب جديد «بروفايل أعمالي»: منشئ بروفايل (عنوان + نبذة + مهارات + مشاريع + شهادات)، قائمة تحقق لتحسين LinkedIn، عرض قابل للطباعة/المشاركة.</li>
+          <li>الاختبارات: 72/72 + 63/63 jsdom. محلي فقط وقتها — نُشر محتواها لاحقاً ضمن الجولة 14 (12:56).</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>ملاحظة مفتوحة موثقة (لم تُنجز في المصدر): مدخل CCNA في «خارطة الشهادات» ما زال يعرض النطاق القديم (15,000–30,000 جنيه) + بيانات حاسبة الراتب — إصلاح المواءمة قيد التنفيذ.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-12">
+      <summary><span class="r-tag">12</span><span class="r-title">الجولة 4 — 12 ميزة <span class="r-en" dir="ltr">Round 4 — 12 features</span></span><span class="r-date">29 نوفمبر 2026 · 29 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>NetTools: معمل Active Directory المحاكى (نطاق <code>corp.local</code>، 5 سيناريوهات موجّهة)؛ مدرب أساسيات PowerShell (6 دروس، 17 مهمة)؛ مخطط كاميرات المراقبة CCTV/IP (معدل بت وتخزين وPoE وNVR)؛ جرد الأصول ودورة حياتها.</li>
+          <li>Hub: مولّد رسائل المتابعة؛ تقويم المقابلات (روابط Calendly + Zoom)؛ متتبع التوصيات والمراجع؛ متتبع عمليات البحث المحفوظة.</li>
+          <li>HR: مخطط رمضان والمواسم (رمضان 2027: 8 فبراير–9 مارس)؛ سجل التحقيقات والجزاءات (أرقام <code>INV-2026-001…</code>)؛ خطوط الباصات / نقل الموظفين؛ قائمة إقفال الشهر (7 بنود، قفل الشهر مُنفَّذ).</li>
+          <li>نُشرت 29 نوفمبر 11:29 — الالتزام <code>017351d5</code>. الاختبارات: 123/123، 74/74، 84/84؛ حساب الرواتب دون تغيير.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-11">
+      <summary><span class="r-tag">11</span><span class="r-title">تطوير القالب الاحترافي — v3 Pro <span class="r-en" dir="ltr">Professional template — v3 Pro</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>ترقية <code>design-system.md</code> من v2 إلى <b>v3 «Pro»</b> (نظام أزرار 4 متغيرات، قواعد التخطيط والتنظيم، خريطة الأشكال، قائمة جودة 12 نقطة).</li>
+          <li>ترقية الجودة لكل تطبيق: تخطيط منظم، أزرار وأشكال جيدة، أيقونات وتباعد وطباعة محسنة (المرجعان Byte وReddit).</li>
+          <li>تصحيح الاتجاه من عمرو: «متوحدش دلوقتي» + «احنا عاوزين نخلي القالب احترافي اكتر» — لا توحيد الآن؛ الهدف قالب أكثر احترافية وتنظيماً.</li>
+          <li>الاختبارات: NetTools ‏266/266 + ‏215/215؛ Hub ‏83/83؛ HR ‏25/25 + ‏44/44. نُشر ضمن الالتزام <code>f1abf0f9</code>.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-10">
+      <summary><span class="r-tag">10</span><span class="r-title">وردية 16 ساعة والمقايضة والتأخير <span class="r-en" dir="ltr">16h shift, swap balance &amp; lateness</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>نوع وردية جديد «16 ساعة (15:30 – 07:30)» في HR، مع كشف تعارض: وردية نهارية بعد وردية 16 ساعة تُعلَّم كراحة غير كافية.</li>
+          <li>تصحيح من عمرو («هي مش إضافي»): ساعات المقايضة ليست إضافياً — لكل عامل يوم 8 ساعات + يوم تغطية 16 ساعة = 24 ساعة = يوما عمل 12 ساعة عاديان، صافي صفر («يوم يمشي بدري ويوم يجي بدري»)؛ الإضافي يأتي فقط من ساعات الإضافي المدخلة يدوياً في الحضور.</li>
+          <li>ملخص المقايضة في تبويب الجدول (لكل موظف شهرياً: أيام الانصراف المبكر × −4 ساعات مقابل أيام التغطية × +4 ساعات، صافي موقع بالساعات)؛ جدول التأخير والانصراف المبكر في تبويب الحضور (لورديات 8 ساعات فقط).</li>
+          <li>وافق عليها عمرو بـ «اعتمد». HR ‏332,080 ← 332,407 بايت. الاختبارات: 63/63 + 15/15 + 44/44. نُشر ضمن الالتزام <code>f1abf0f9</code>.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>لقطة شاشة من عمرو أظهرت day12 كـ (19:30–07:30) — تبيّن أنها نسخة مخزنة قديمة على هاتفه؛ الملف كان صحيحاً (ليس عطل كود).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-9">
+      <summary><span class="r-tag">9</span><span class="r-title">الجولة 3 — 12 ميزة احترافية <span class="r-en" dir="ltr">Round 3 — 12 professional features</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>NetTools: مولّد إعدادات Cisco IOS (إعدادات مُتحقق منها + تنزيل <code>.txt</code>)؛ معمل طوبولوجيا مرئي (ping/traceroute متحرك)؛ مولّد تقارير توثيق الشبكة؛ مختبر CLI حر (طرفية IOS كاملة بأوضاع وسجل واختصارات).</li>
+          <li>Hub: فاحص ATS للسيرة مقابل وصف الوظيفة؛ بنك إجابات STAR للمقابلات (10 أسئلة من خبرة عمرو الحقيقية)؛ لوحة تحليلات البحث عن شغل؛ مقارن إجمالي التعويضات داخل تبويب الراتب.</li>
+          <li>HR: منشئ جدول الورديات (جدول + كشف تعارضات)؛ لوحة تحليلات الموارد البشرية؛ مولّد عقود عمل مصرية؛ متتبع التدريب والشهادات (تنبيهات انتهاء).</li>
+          <li>الاختبارات: 215/215، 54/54، 63/63 + 15/15؛ صافي تجربة الرواتب 10,944.74 دون تغيير. نُشر ضمن الالتزام <code>f1abf0f9</code>.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>أصلحت المراجعة متعددة المراحل 5 أخطاء حقيقية (تفاصيلها غير مسجلة في المصدر).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-8">
+      <summary><span class="r-tag">8</span><span class="r-title">تقوية الأمان — PIN وتشفير <span class="r-en" dir="ltr">Security — PIN lock &amp; encryption</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>قفل PIN في التطبيقات الثلاثة (الـ PIN يُحفظ فقط كهاش SHA-256 مملّح؛ الـ PIN يضبطه عمرو بنفسه داخل التطبيق؛ 5 محاولات خاطئة ← قفل دقيقة واحدة).</li>
+          <li>قفل تلقائي افتراضي 5 دقائق (الخيارات 1/5/15/30/إيقاف)؛ استرداد PIN المنسي يكون بالمسح فقط (موسوم في الواجهة قبل الإعداد).</li>
+          <li>تشفير AES-GCM اختياري عبر WebCrypto PBKDF2 بمقدار 100,000 تكرار، متوقف افتراضياً؛ تفعيله يفرض تنزيل نسخة احتياطية غير مشفرة أولاً؛ كلمة المرور المنسية = غير قابلة للاسترداد.</li>
+          <li>تصدير مشفر (<code>.json.enc</code>)؛ المسح يمسح مفاتيح ذلك التطبيق فقط. NetTools: تبويب جديد «الأمان / Security» + زر قفل في الترويسة؛ Hub: بطاقة أمان؛ HR: بطاقة أمان في الإعدادات.</li>
+          <li>كُتب تدقيق أمان الحسابات في <code>security-audit.md</code> وقائمة الحسابات في <code>accounts-list.md</code> (بدون كلمات مرور). الاختبارات: 109/109، 16/16، 84/84. نُشر ضمن الالتزام <code>f1abf0f9</code>.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-7">
+      <summary><span class="r-tag">7</span><span class="r-title">الجولة 2 — 12 ميزة أقوى <span class="r-en" dir="ltr">Round 2 — 12 stronger features</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>NetTools: مدرب تحليل حزم على طراز Wireshark (12 لقطة)؛ حاسبة تكلفة الشبكة / قائمة المواد (أسعار استرشادية بالجنيه)؛ مولّد أوراق عمل سب نت قابلة للطباعة مع مفتاح إجابات منفصل؛ محاكي الامتحان الشفوي لـ CCNA (36 سؤال شرح).</li>
+          <li>Hub: ملف الشركة (ملاحظات + تقييم Glassdoor + قائمة 6 علامات حمراء)؛ مولّد رسائل LinkedIn (4 أنواع × عربي+إنجليزي، عدّاد 300 حرف)؛ خطة أسبوعية (هدف 10، سجل 8 أسابيع)؛ تقرير إنجاز أسبوعي قابل للطباعة.</li>
+          <li>HR: حاسبة مكافأة نهاية الخدمة (قانون العمل 12/2003 المادة 122 حينها: نصف شهر/سنة أول 5 سنوات، شهر/سنة بعدها — عُدّلت لاحقاً بقانون 14/2025، انظر الجولة 16)؛ ملف التأمينات الاجتماعية (تقرير شهري 11%/18.75% + CSV)؛ تقويم الإجازات الرسمية المصرية؛ ملف مكتب العمل (10 بنود).</li>
+          <li>الاختبارات: 63/63 + 17/17، 48/48، 90/90 + 69/69. نُشر ضمن الالتزام <code>f1abf0f9</code>.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>اتجاه لقطة TCP RST يتعارض مع شرحها — وجدته المراجعة متعددة المراحل وأُصلح.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-6">
+      <summary><span class="r-tag">6</span><span class="r-title">الدفعات 7 — باني السيرة + 4 إضافات <span class="r-en" dir="ltr">Batch 7 — CV builder + 4 additions per app</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>NetTools — تطوير باني السيرة الذاتية («السي دي»): 4 قوالب (Classic وModern وATS-Simple الافتراضي وElegant) مع معاينة حية؛ فاحص ATS (0–100، قائمة 11 بنداً)؛ تصدير PDF بالطباعة + تصدير Word بصيغة <code>.doc</code>؛ مبدّل عربي/إنجليزي للسيرة المولّدة فقط؛ إصدارات سيرة محفوظة متعددة؛ كل الحقول فارغة افتراضياً (لا بيانات مخترعة).</li>
+          <li>NetTools: محاكي امتحان CCNA كامل (60 سؤالاً جديداً، مؤقت 90 دقيقة، النجاح 48/60، تقرير لكل مجال + مراجعة كاملة)؛ معمل OSPF/BGP/VLAN المتقدم (طرفية Cisco IOS موجّهة)؛ مولّد أعطال لانهائي (12 نوع عطل)؛ مصمم شبكة مؤسسية + مخطط IPv6 للمواقع.</li>
+          <li>Hub: تبويب الراتب/التفاوض (نطاقات استرشادية موسومة كذلك + حاسبة عرض مضاد + 6 نصوص تفاوض)؛ مواعيد نهائية وعدّاد تنازلي؛ تبويب جهات الاتصال؛ تبويب التدريب (محاكي مقابلات موقوت)؛ نسخة احتياطية JSON v3.</li>
+          <li>HR: سجل الرواتب والمقارنة الشهرية (جدول 6 أشهر)؛ تتبع أرصدة الإجازات (الافتراضي 21)؛ تقرير الإضافي الشهري؛ تبويب الخدمة الذاتية «ملفي» للموظف.</li>
+          <li>الاختبارات: 32/33 + 11/11، 94/94، 69/69؛ الرواتب دون تغيير (صافي موظف مضبوط 8302.5 على راتب 10,000). نُشر ضمن الالتزام <code>f1abf0f9</code>.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-5">
+      <summary><span class="r-tag">5</span><span class="r-title">مراجعة NetTools وإصلاح التمرير <span class="r-en" dir="ltr">NetTools review &amp; scroll fix</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>المراجعة الكاملة بطلب من عمرو («في حاجات مش بتفتح في nettools»): النسخة الحية والمحلية اجتازتا الاختبار من البداية للنهاية — 49/49 خطوة، 0 أخطاء كونسول، عربي + إنجليزي.</li>
+          <li>تقوية تصدير CSV (بديل <code>createObjectURL</code>)؛ عدّاد الاختبار «Question 1 of 15» ← «Question 1 of 30».</li>
+          <li>إصلاح التمرير: اللوحة النشطة تتمرّر إلى العرض (سلس، <code>block:start</code>) مع <code>scroll-margin-top: 140px</code> تحت الشريط العلوي الثابت؛ تم التحقق 15/15.</li>
+          <li>NetTools: 662,769 ← 662,902 ← 663,142 بايت، 5,877 سطراً، 39 تبويباً. نُشر ضمن الالتزام <code>f1abf0f9</code>.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li>النقر على تبويب كان يبدو ميتاً: <code>showPanel</code> كان يمرّر زر التبويب فقط وليس اللوحة → أُصلح بتمرير اللوحة النشطة إلى العرض.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-4">
+      <summary><span class="r-tag">4</span><span class="r-title">الدفعة 6 من NetTools <span class="r-en" dir="ltr">NetTools batch 6</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>بنك أسئلة CCNA من 100 إلى <b>200 سؤال</b>؛ حالات حل الأعطال من 8 إلى <b>14</b> (6 جديدة: عدم تطابق Native VLAN، trunk لا يسمح بـ VLAN 30، عدم تطابق مؤقتات OSPF، مسار افتراضي لنقطة ميتة، خادم DNS خاطئ، ذاكرة DNS قديمة).</li>
+          <li>مدرب السب نت اللانهائي (التبويب 39)؛ لوحة مؤشر التقدم: 10 أشرطة أقسام + 12 شارة.</li>
+          <li>NetTools: 562,141 ← 662,769 بايت، 5,873 سطراً، 38 ← 39 تبويباً. الاختبارات: 78/78 jsdom. نُشر ضمن الالتزام <code>f1abf0f9</code> (أول محاولة نشر فشلت لانتهاء بطاقة الموافقة؛ نُشرت لاحقاً في النشر المجمّع 19:21).</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <ul>
+          <li><code>dashCollect</code> كانت ترجع <code>{correct,total}</code> بينما <code>dashCompute</code> يقرأ <code>{c,t}</code> (3 أقسام عالقة عند 0% و4 شارات لا يمكن كسبها) → أُصلح.</li>
+          <li>مخرجات طرفية مفقودة في حالة المحاكاة القديمة رقم 3 → أُصلحت.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="round" id="round-3">
+      <summary><span class="r-tag">3</span><span class="r-title">دفعات 2–5 من NetTools <span class="r-en" dir="ltr">NetTools batches 2–5</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>الدفعات 2–5 أوصلت NetTools إلى <b>562,141 بايت</b> قبل الدفعة 6.</li>
+          <li>أُضيف <code>nettools-sw.js</code> (الـ Service Worker للـ PWA) في الالتزام <code>f8addbaee</code> (الدفعتان 4+5).</li>
+          <li>قوائم المزايا والأحجام لكل دفعة على حدة لم تُحفظ في السجلات المتاحة — موثق في قاعدة التحديثات تحت «لم نستطع التحقق منه».</li>
+          <li>نُشر ضمن الالتزامين <code>ffc78e7c8</code> (الدفعة 3) و<code>f8addbaee</code> (الدفعتان 4+5).</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-2">
+      <summary><span class="r-tag">2</span><span class="r-title">الدفعة 1 من NetTools — 6 مزايا <span class="r-en" dir="ltr">NetTools batch 1 — 6 features</span></span><span class="r-date">28 نوفمبر 2026 · 28 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>محاكي حل الأعطال (Troubleshooting simulator)؛ مصمم شبكة شركة (Company network designer)؛ بنك أسئلة CCNA بالعربي (100+ سؤال).</li>
+          <li>بنك أسئلة مقابلات IT والشبكات؛ تحدي السب نت اليومي + نقاط XP ومستويات؛ روابط دروس الفيديو (مكتوب عليها «coming soon» لحين إنشاء القناة).</li>
+          <li>وافق عليها عمرو («كل الأفكار دي»). نُشر ضمن الالتزام <code>dc801d771</code> (الدفعتان 1+2).</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
+
+    <details class="round" id="round-1">
+      <summary><span class="r-tag">1</span><span class="r-title">التأسيس — الريبو وأول نسخة <span class="r-en" dir="ltr">Foundation — repo &amp; first apps</span></span><span class="r-date">27 نوفمبر 2026 · 27 Nov 2026</span><span class="r-chev" aria-hidden="true">▾</span></summary>
+      <div class="round-body">
+        <h4 data-i18n="logFeatures">ما أُضيف / ما تغيّر</h4>
+        <ul>
+          <li>عمرو أنشأ الريبو <code>amrmahdey3-dotcom/apps</code> (الفرع <code>main</code>)، وGitHub Pages يعمل على https://amrmahdey3-dotcom.github.io/apps/ والملفات في جذر الريبو.</li>
+          <li>أُنشئت التطبيقات الثلاثة: NetTools (أدوات الشبكات)، Job Hunt Hub (البحث عن شغل)، HR (شؤون الموظفين).</li>
+          <li>تطبيق HR بدأ بـ <b>12 تبويباً</b> منها الرواتب الكاملة مع قسيمة قابلة للطباعة، والمستندات والعقود مع تنبيهات الانتهاء، والتقارير مع تصدير CSV.</li>
+          <li>أُعدّت مرحلة النشر: <code>~/workspace/apps/publish/</code> + سجل مزامنة النشر؛ تثبيت تطبيق GitHub يغطي ريبو التطبيقات.</li>
+        </ul>
+        <h4 data-i18n="logBugs">الأخطاء والإصلاحات</h4>
+        <p class="no-bugs" data-i18n="logNoBugs">لا توجد أخطاء مسجلة</p>
+      </div>
+    </details>
   </section>
 
   <section aria-labelledby="contactTitle">
@@ -267,13 +959,13 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
   var LANGS=["ar","en","fr","it","es","de","tr"];
   var LANG_NAMES={ar:"العربية",en:"English",fr:"Français",it:"Italiano",es:"Español",de:"Deutsch",tr:"Türkçe"};
   var DICT={
-  ar:{brandSub:"تطبيقات عمرو مهدي",heroKicker:"تطبيقات تعمل في المتصفح",heroTitle:"أدوات عملية — بلا خادم، بلا حساب",heroLead:"ثلاثة تطبيقات مجانية تعمل بالكامل في متصفحك: بياناتك تبقى في جهازك، وتعمل حتى دون اتصال بعد أول تحميل.",appsTitle:"التطبيقات",appsSub:"اختر تطبيقاً للبدء — كل تطبيق ملف واحد يعمل مباشرة.",netDesc:"حاسبات الشبكات وتدريب CCNA: سابنت، VLSM، IPv6، ومحاكي اختبار كامل.",hubDesc:"متابعة البحث عن عمل: الطلبات والمقابلات ومواقع التوظيف — كلها في مكان واحد.",hrDesc:"شؤون الموظفين والرواتب: الحضور والإجازات والسلف والرواتب والمستندات والتقارير.",openApp:"افتح التطبيق",newTitle:"ما الجديد",newSub:"أبرز تحديثات الجولتين 18 و19.",r18Title:"الجولة 18 — القالب والوضع الليلي",r18a:"تطوير القالب والوضع الليلي والصفحة الرئيسية في التطبيقات الثلاثة.",r18b:"إصلاح المعمل التفاعلي على الموبايل بأحجام لمس 44px.",r18c:"الكاش التلقائي: التحديثات تصل من الزيارة التالية دون مسح يدوي.",r19Title:"الجولة 19 — الشاشات الفارغة و7 لغات",r19a:"إصلاح الشاشات الفارغة: تمرير فوري واحد بإزاحة تُقاس وقت التشغيل.",r19b:"سبع لغات كاملة لواجهة التطبيقات: عربي، إنجليزي، فرنسي، إيطالي، إسباني، ألماني، تركي.",r19c:"تجاوب كل الأجهزة من 360px حتى 2560px بلا تمرير أفقي.",r19d:"إصلاح حجب الخط لزمن ربط أسرع، وتدقيق استباقي بلا أخطاء.",tplTitle:"قالب عمرو — Amr Template",tplSub:"قالب التطبيقات الاحترافي — نفس التصميم الكحلي/الذهبي المستخدم في التطبيقات الثلاثة.",tplIncTitle:"ما يشمله القالب",tplInc1:"نظام التصميم الموحد الكحلي/الذهبي.",tplInc2:"الوضع الليلي.",tplInc3:"سبع لغات.",tplInc4:"متجاوب لكل الأجهزة.",tplInc5:"مكونات جاهزة: بطاقات وأزرار وجداول ونماذج.",tplPriceLabel:"السعر:",tplPrice:"يُحدد لاحقاً بواسطة عمرو",contactTitle:"تواصل مع عمرو",contactSub:"لأي استفسار عن التطبيقات أو القالب.",cPhone:"الهاتف",cEmail:"البريد الإلكتروني",cGumroad:"متجر Gumroad",footerRights:"© Amr Mahdey — جميع الحقوق محفوظة",themeToDark:"الوضع الليلي",themeToLight:"الوضع النهاري"},
-  en:{brandSub:"Apps by Amr Mahdey",heroKicker:"Browser apps",heroTitle:"Practical tools — no server, no account",heroLead:"Three free apps that run entirely in your browser: your data stays on your device, and they keep working offline after the first load.",appsTitle:"Apps",appsSub:"Pick an app to start — each one is a single file that just works.",netDesc:"Network calculators and CCNA training: subnetting, VLSM, IPv6, and a full exam simulator.",hubDesc:"Track your job search: applications, interviews, and job sites — all in one place.",hrDesc:"Personnel affairs and payroll: attendance, leave, advances, payroll, documents, and reports.",openApp:"Open app",newTitle:"What is new",newSub:"Highlights of rounds 18 and 19.",r18Title:"Round 18 — Template and night mode",r18a:"Template, night mode, and home pages improved in all three apps.",r18b:"Interactive lab fixed on mobile with 44px touch targets.",r18c:"Automatic cache: updates apply from the next visit, no manual clearing.",r19Title:"Round 19 — Blank screens and 7 languages",r19a:"Blank screens fixed: a single instant scroll with a runtime-measured offset.",r19b:"Seven full languages for the app interfaces: Arabic, English, French, Italian, Spanish, German, Turkish.",r19c:"Responsive on every device, from 360px to 2560px, with no horizontal scrolling.",r19d:"Font-blocking fix for faster binding, plus a proactive audit with zero errors.",tplTitle:"Amr Template — قالب عمرو",tplSub:"The professional app template — the same navy/gold design used in all three apps.",tplIncTitle:"What the template includes",tplInc1:"Unified navy/gold design system.",tplInc2:"Night mode.",tplInc3:"Seven languages.",tplInc4:"Responsive on every device.",tplInc5:"Ready components: cards, buttons, tables, and forms.",tplPriceLabel:"Price:",tplPrice:"To be decided by Amr",contactTitle:"Contact Amr",contactSub:"For any question about the apps or the template.",cPhone:"Phone",cEmail:"Email",cGumroad:"Gumroad Store",footerRights:"© Amr Mahdey — All rights reserved",themeToDark:"Night mode",themeToLight:"Light mode"},
-  fr:{brandSub:"Applications par Amr Mahdey",heroKicker:"Applications web",heroTitle:"Des outils pratiques — sans serveur, sans compte",heroLead:"Trois applications gratuites qui fonctionnent entièrement dans votre navigateur : vos données restent sur votre appareil, et elles continuent de fonctionner hors ligne après le premier chargement.",appsTitle:"Applications",appsSub:"Choisissez une application pour commencer — chacune est un fichier unique qui fonctionne directement.",netDesc:"Calculateurs réseau et formation CCNA : subnetting, VLSM, IPv6 et un simulateur d'examen complet.",hubDesc:"Suivez votre recherche d'emploi : candidatures, entretiens et sites d'emploi — tout au même endroit.",hrDesc:"Affaires du personnel et paie : présence, congés, avances, paie, documents et rapports.",openApp:"Ouvrir l'application",newTitle:"Nouveautés",newSub:"Points forts des cycles 18 et 19.",r18Title:"Cycle 18 — Modèle et mode nuit",r18a:"Modèle, mode nuit et pages d'accueil améliorés dans les trois applications.",r18b:"Laboratoire interactif corrigé sur mobile avec des cibles tactiles de 44px.",r18c:"Cache automatique : les mises à jour s'appliquent dès la visite suivante, sans effacement manuel.",r19Title:"Cycle 19 — Écrans vides et 7 langues",r19a:"Écrans vides corrigés : un seul défilement instantané avec un décalage mesuré à l'exécution.",r19b:"Sept langues complètes pour les interfaces : arabe, anglais, français, italien, espagnol, allemand, turc.",r19c:"Adapté à tous les appareils, de 360px à 2560px, sans défilement horizontal.",r19d:"Correction du blocage de la police pour une liaison plus rapide, et audit proactif sans erreur.",tplTitle:"Modèle Amr — Amr Template",tplSub:"Le modèle d'application professionnel — le même design bleu marine et or utilisé dans les trois applications.",tplIncTitle:"Ce que le modèle inclut",tplInc1:"Système de design unifié bleu marine et or.",tplInc2:"Mode nuit.",tplInc3:"Sept langues.",tplInc4:"Adapté à tous les appareils.",tplInc5:"Composants prêts : cartes, boutons, tableaux et formulaires.",tplPriceLabel:"Prix :",tplPrice:"À décider par Amr",contactTitle:"Contacter Amr",contactSub:"Pour toute question sur les applications ou le modèle.",cPhone:"Téléphone",cEmail:"E-mail",cGumroad:"Boutique Gumroad",footerRights:"© Amr Mahdey — Tous droits réservés",themeToDark:"Mode nuit",themeToLight:"Mode clair"},
-  it:{brandSub:"App di Amr Mahdey",heroKicker:"App del browser",heroTitle:"Strumenti pratici — senza server, senza account",heroLead:"Tre app gratuite che funzionano interamente nel browser: i tuoi dati restano sul tuo dispositivo e continuano a funzionare offline dopo il primo caricamento.",appsTitle:"App",appsSub:"Scegli un'app per iniziare — ognuna è un unico file che funziona subito.",netDesc:"Calcolatori di rete e formazione CCNA: subnetting, VLSM, IPv6 e un simulatore d'esame completo.",hubDesc:"Segui la ricerca di lavoro: candidature, colloqui e siti di lavoro — tutto in un unico posto.",hrDesc:"Affari del personale e paghe: presenze, ferie, anticipi, paghe, documenti e rapporti.",openApp:"Apri l'app",newTitle:"Novità",newSub:"I punti salienti dei cicli 18 e 19.",r18Title:"Ciclo 18 — Modello e modalità notte",r18a:"Modello, modalità notte e pagine iniziali migliorati in tutte e tre le app.",r18b:"Laboratorio interattivo corretto su mobile con target touch da 44px.",r18c:"Cache automatica: gli aggiornamenti si applicano dalla visita successiva, senza cancellazione manuale.",r19Title:"Ciclo 19 — Schermate vuote e 7 lingue",r19a:"Schermate vuote corrette: un unico scorrimento istantaneo con offset misurato in esecuzione.",r19b:"Sette lingue complete per le interfacce: arabo, inglese, francese, italiano, spagnolo, tedesco, turco.",r19c:"Adatto a ogni dispositivo, da 360px a 2560px, senza scorrimento orizzontale.",r19d:"Correzione del blocco del font per un collegamento più rapido, e controllo proattivo senza errori.",tplTitle:"Modello Amr — Amr Template",tplSub:"Il modello professionale per app — lo stesso design blu navy e oro usato nelle tre app.",tplIncTitle:"Cosa include il modello",tplInc1:"Sistema di design unificato blu navy e oro.",tplInc2:"Modalità notte.",tplInc3:"Sette lingue.",tplInc4:"Adatto a ogni dispositivo.",tplInc5:"Componenti pronti: schede, pulsanti, tabelle e moduli.",tplPriceLabel:"Prezzo:",tplPrice:"Da decidere da Amr",contactTitle:"Contatta Amr",contactSub:"Per qualsiasi domanda sulle app o sul modello.",cPhone:"Telefono",cEmail:"E-mail",cGumroad:"Negozio Gumroad",footerRights:"© Amr Mahdey — Tutti i diritti riservati",themeToDark:"Modalità notte",themeToLight:"Modalità chiara"},
-  es:{brandSub:"Aplicaciones de Amr Mahdey",heroKicker:"Aplicaciones del navegador",heroTitle:"Herramientas prácticas — sin servidor, sin cuenta",heroLead:"Tres aplicaciones gratuitas que funcionan por completo en tu navegador: tus datos quedan en tu dispositivo y siguen funcionando sin conexión después de la primera carga.",appsTitle:"Aplicaciones",appsSub:"Elige una aplicación para empezar — cada una es un solo archivo que funciona directamente.",netDesc:"Calculadoras de red y formación CCNA: subnetting, VLSM, IPv6 y un simulador de examen completo.",hubDesc:"Sigue tu búsqueda de empleo: solicitudes, entrevistas y portales de empleo — todo en un solo lugar.",hrDesc:"Asuntos de personal y nómina: asistencia, permisos, anticipos, nómina, documentos e informes.",openApp:"Abrir la aplicación",newTitle:"Novedades",newSub:"Lo más destacado de las rondas 18 y 19.",r18Title:"Ronda 18 — Plantilla y modo nocturno",r18a:"Plantilla, modo nocturno y páginas de inicio mejorados en las tres aplicaciones.",r18b:"Laboratorio interactivo corregido en móvil con objetivos táctiles de 44px.",r18c:"Caché automática: las actualizaciones se aplican desde la siguiente visita, sin borrar nada a mano.",r19Title:"Ronda 19 — Pantallas en blanco y 7 idiomas",r19a:"Pantallas en blanco corregidas: un solo desplazamiento instantáneo con un offset medido en ejecución.",r19b:"Siete idiomas completos para las interfaces: árabe, inglés, francés, italiano, español, alemán, turco.",r19c:"Adaptable a todos los dispositivos, de 360px a 2560px, sin desplazamiento horizontal.",r19d:"Corrección del bloqueo de la fuente para una vinculación más rápida, y auditoría proactiva sin errores.",tplTitle:"Plantilla Amr — Amr Template",tplSub:"La plantilla profesional de aplicaciones — el mismo diseño azul marino y dorado de las tres aplicaciones.",tplIncTitle:"Qué incluye la plantilla",tplInc1:"Sistema de diseño unificado azul marino y dorado.",tplInc2:"Modo nocturno.",tplInc3:"Siete idiomas.",tplInc4:"Adaptable a todos los dispositivos.",tplInc5:"Componentes listos: tarjetas, botones, tablas y formularios.",tplPriceLabel:"Precio:",tplPrice:"A decidir por Amr",contactTitle:"Contactar a Amr",contactSub:"Para cualquier pregunta sobre las aplicaciones o la plantilla.",cPhone:"Teléfono",cEmail:"Correo electrónico",cGumroad:"Tienda Gumroad",footerRights:"© Amr Mahdey — Todos los derechos reservados",themeToDark:"Modo nocturno",themeToLight:"Modo claro"},
-  de:{brandSub:"Apps von Amr Mahdey",heroKicker:"Browser-Apps",heroTitle:"Praktische Werkzeuge — ohne Server, ohne Konto",heroLead:"Drei kostenlose Apps, die vollständig im Browser laufen: Deine Daten bleiben auf Deinem Gerät und funktionieren nach dem ersten Laden auch offline.",appsTitle:"Apps",appsSub:"Wähle eine App zum Starten — jede ist eine einzige Datei, die sofort funktioniert.",netDesc:"Netzwerkrechner und CCNA-Training: Subnetting, VLSM, IPv6 und ein vollständiger Prüfungssimulator.",hubDesc:"Verfolge Deine Jobsuche: Bewerbungen, Vorstellungsgespräche und Jobportale — alles an einem Ort.",hrDesc:"Personalangelegenheiten und Gehaltsabrechnung: Anwesenheit, Urlaub, Vorschüsse, Gehälter, Dokumente und Berichte.",openApp:"App öffnen",newTitle:"Neuigkeiten",newSub:"Höhepunkte der Runden 18 und 19.",r18Title:"Runde 18 — Vorlage und Nachtmodus",r18a:"Vorlage, Nachtmodus und Startseiten in allen drei Apps verbessert.",r18b:"Interaktives Labor auf Mobilgeräten mit 44px-Touchzielen korrigiert.",r18c:"Automatischer Cache: Updates gelten ab dem nächsten Besuch, ohne manuelles Löschen.",r19Title:"Runde 19 — Leere Bildschirme und 7 Sprachen",r19a:"Leere Bildschirme behoben: ein einziger sofortiger Scroll mit zur Laufzeit gemessenem Offset.",r19b:"Sieben vollständige Sprachen für die Oberflächen: Arabisch, Englisch, Französisch, Italienisch, Spanisch, Deutsch, Türkisch.",r19c:"Responsiv auf jedem Gerät, von 360px bis 2560px, ohne horizontales Scrollen.",r19d:"Font-Blockierung behoben für schnelleres Binden, plus proaktive Prüfung ohne Fehler.",tplTitle:"Amr-Vorlage — Amr Template",tplSub:"Die professionelle App-Vorlage — dasselbe Navy-Gold-Design wie in allen drei Apps.",tplIncTitle:"Was die Vorlage enthält",tplInc1:"Einheitliches Navy-Gold-Designsystem.",tplInc2:"Nachtmodus.",tplInc3:"Sieben Sprachen.",tplInc4:"Responsiv auf jedem Gerät.",tplInc5:"Fertige Komponenten: Karten, Buttons, Tabellen und Formulare.",tplPriceLabel:"Preis:",tplPrice:"Wird von Amr entschieden",contactTitle:"Amr kontaktieren",contactSub:"Bei Fragen zu den Apps oder der Vorlage.",cPhone:"Telefon",cEmail:"E-Mail",cGumroad:"Gumroad-Shop",footerRights:"© Amr Mahdey — Alle Rechte vorbehalten",themeToDark:"Nachtmodus",themeToLight:"Hellmodus"},
-  tr:{brandSub:"Amr Mahdey Uygulamaları",heroKicker:"Tarayıcı uygulamaları",heroTitle:"Pratik araçlar — sunucu yok, hesap yok",heroLead:"Tamamen tarayıcınızda çalışan üç ücretsiz uygulama: verileriniz cihazınızda kalır ve ilk yüklemeden sonra çevrimdışı da çalışır.",appsTitle:"Uygulamalar",appsSub:"Başlamak için bir uygulama seçin — her biri doğrudan çalışan tek bir dosyadır.",netDesc:"Ağ hesaplayıcıları ve CCNA eğitimi: subnet, VLSM, IPv6 ve tam bir sınav simülatörü.",hubDesc:"İş aramanızı takip edin: başvurular, görüşmeler ve iş siteleri — hepsi tek bir yerde.",hrDesc:"Personel işleri ve bordro: devam, izin, avans, bordro, belgeler ve raporlar.",openApp:"Uygulamayı aç",newTitle:"Yenilikler",newSub:"18. ve 19. turların öne çıkanları.",r18Title:"Tur 18 — Şablon ve gece modu",r18a:"Şablon, gece modu ve ana sayfalar üç uygulamada da iyileştirildi.",r18b:"Etkileşimli laboratuvar mobilde 44px dokunma hedefleriyle düzeltildi.",r18c:"Otomatik önbellek: güncellemeler bir sonraki ziyarette uygulanır, elle silmeye gerek yok.",r19Title:"Tur 19 — Boş ekranlar ve 7 dil",r19a:"Boş ekranlar düzeltildi: çalışma anında ölçülen kaydırmayla tek bir anlık kaydırma.",r19b:"Arayüzler için yedi tam dil: Arapça, İngilizce, Fransızca, İtalyanca, İspanyolca, Almanca, Türkçe.",r19c:"360px ile 2560px arasında her cihazda uyumlu, yatay kaydırma yok.",r19d:"Daha hızlı bağlanma için yazı tipi engeli düzeltildi ve hatasız önleyici denetim.",tplTitle:"Amr Şablonu — Amr Template",tplSub:"Profesyonel uygulama şablonu — üç uygulamada da kullanılan aynı lacivert/altın tasarım.",tplIncTitle:"Şablonun içerdiği",tplInc1:"Birleşik lacivert/altın tasarım sistemi.",tplInc2:"Gece modu.",tplInc3:"Yedi dil.",tplInc4:"Her cihazda uyumlu.",tplInc5:"Hazır bileşenler: kartlar, düğmeler, tablolar ve formlar.",tplPriceLabel:"Fiyat:",tplPrice:"Amr tarafından belirlenecek",contactTitle:"Amr ile iletişim",contactSub:"Uygulamalar veya şablon hakkında her türlü soru için.",cPhone:"Telefon",cEmail:"E-posta",cGumroad:"Gumroad Mağazası",footerRights:"© Amr Mahdey — Tüm hakları saklıdır",themeToDark:"Gece modu",themeToLight:"Gündüz modu"}
+  ar:{brandSub:"تطبيقات عمرو مهدي",heroKicker:"تطبيقات تعمل في المتصفح",heroTitle:"أدوات عملية — بلا خادم، بلا حساب",heroLead:"ثلاثة تطبيقات مجانية تعمل بالكامل في متصفحك: بياناتك تبقى في جهازك، وتعمل حتى دون اتصال بعد أول تحميل.",appsTitle:"التطبيقات",appsSub:"اختر تطبيقاً للبدء — كل تطبيق ملف واحد يعمل مباشرة.",netDesc:"حاسبات الشبكات وتدريب CCNA: سابنت، VLSM، IPv6، ومحاكي اختبار كامل.",hubDesc:"متابعة البحث عن عمل: الطلبات والمقابلات ومواقع التوظيف — كلها في مكان واحد.",hrDesc:"شؤون الموظفين والرواتب: الحضور والإجازات والسلف والرواتب والمستندات والتقارير.",openApp:"افتح التطبيق",newTitle:"ما الجديد",newSub:"أبرز تحديثات الجولتين 18 و19.",r18Title:"الجولة 18 — Mahdey UI والوضع الليلي",r18a:"تطوير Mahdey UI والوضع الليلي والصفحة الرئيسية في التطبيقات الثلاثة.",r18b:"إصلاح المعمل التفاعلي على الموبايل بأحجام لمس 44px.",r18c:"الكاش التلقائي: التحديثات تصل من الزيارة التالية دون مسح يدوي.",r19Title:"الجولة 19 — الشاشات الفارغة و7 لغات",r19a:"إصلاح الشاشات الفارغة: تمرير فوري واحد بإزاحة تُقاس وقت التشغيل.",r19b:"سبع لغات كاملة لواجهة التطبيقات: عربي، إنجليزي، فرنسي، إيطالي، إسباني، ألماني، تركي.",r19c:"تجاوب كل الأجهزة من 360px حتى 2560px بلا تمرير أفقي.",r19d:"إصلاح حجب الخط لزمن ربط أسرع، وتدقيق استباقي بلا أخطاء.",tplTitle:"قالب Mahdey UI",tplSub:"نظام التصميم الاحترافي الذي تعمل به التطبيقات الثلاثة — كحلي وذهبي، وضع ليلي، وسبع لغات.",tplIncTitle:"ما يشمله Mahdey UI",tplInc1:"نظام تصميم موحد (Mahdey UI) بالكحلي والذهبي.",tplInc2:"الوضع الليلي.",tplInc3:"سبع لغات.",tplInc4:"متجاوب لكل الأجهزة.",tplInc5:"مكونات جاهزة: بطاقات وأزرار وجداول ونماذج.",tplPriceLabel:"السعر:",tplPrice:"$29",priceLabel:"السعر:",netPrice:"$29",hubPrice:"$19",hrPrice:"$39",suggestedTag:"سعر مقترح",priceNote:"الاستخدام في المتصفح مجاني؛ الأسعار أعلاه مقترحة فقط لنسخة النظام الكاملة عند عرضها للبيع، ويمكن لعمرو تغيير أي سعر.",contactTitle:"تواصل مع عمرو",contactSub:"لأي استفسار عن التطبيقات أو Mahdey UI.",cPhone:"الهاتف",cEmail:"البريد الإلكتروني",cGumroad:"متجر Gumroad",footerRights:"© Amr Mahdey — جميع الحقوق محفوظة",themeToDark:"الوضع الليلي",themeToLight:"الوضع النهاري",tplKicker:"نظام التصميم",tplLead:"Mahdey UI هو اللغة البصرية المشتركة لتطبيقات عمرو: مجموعة واحدة من الألوان والخطوط والمسافات والمكونات، فتبدو كل شاشة جزءاً من المنتج نفسه.",tplPillLangs:"7 لغات",tplPillTheme:"فاتح وداكن",tplPillResp:"متجاوب — من 360px",tplPillApps:"يعمل في 3 تطبيقات",tplDetailsTitle:"تفاصيل القالب",specPalette:"الألوان",specType:"الخط والمسافات",specComp:"المكونات",specApps:"داخل التطبيقات",specFiles:"الملفات",specLicense:"الترخيص",specTypeV:"مقياس 8px — نص 15px/1.6 — أوزان 400 / 600 / 700 / 800",specCompV:"أزرار (4 أنواع)، بطاقات، رأس ثابت، تنقّل تبويبات، جداول، نماذج، شارات، بطاقات إحصائية، تنبيهات، حالات فارغة",specAppsV:"NetTools: 63 لوحة · Job Hunt Hub: 23 تبويباً · HR Application: 30 تبويباً",logTitle:"سجل التحديثات الكامل",logSub:"كل جولة منذ التأسيس — الأحدث أولاً. افتح أي جولة لعرض ما أُضيف فيها وما أُصلح من أخطاء.",logOverview:"ملخص التطبيقات",logExpandAll:"فتح الكل",logCollapseAll:"طي الكل",logFeatures:"ما أُضيف / ما تغيّر",logBugs:"الأخطاء والإصلاحات",logNoBugs:"لا توجد أخطاء مسجلة",navPlan:"خطتنا",planTitle:"خطتنا",planLead:"من التعلم لحد أول مرتب — في مكان واحد، مجاناً، من الموبايل.",planProbT:"المشكلة",planProb1:"خريج IT جديد بيتخرج ومش لاقي أول شغلانة — والإعلانات طالبة خبرة.",planProb2:"موظف HR في مصنع بيشتغل بإيده — حضور ومرتبات وإجازات — بقانون عمل جديد.",planProb3:"مفيش مكان واحد عربي مجاني بيجمع التعلم والتدريب والتقديم والمقابلة.",planAudT:"مين اللي بنساعده",planAud1T:"خريج IT جديد",planAud1B:"مش عارف يبدأ منين، ولا إيه المرتب الحقيقي، ولا إزاي يثبت إنه يعرف يشتغل من غير خبرة.",planAud2T:"باحث عن شغل دعم فني",planAud2B:"التقديمات بتضيع منه — مش فاكر قدم فين ولا ردوا عليه بإيه، ومش جاهز للمقابلات.",planAud3T:"موظف HR وشؤون عاملين",planAud3B:"القانون الجديد معقد، والأنظمة الجاهزة غالية، والشغل اليدوي بياخد وقت وبيغلط.",planJourneyT:"الرحلة",planJ1:"اتعلم أساسيات الشبكات",planJ2:"اتدرب عملي في المعامل والمحاكي",planJ3:"قدّم على وظايف وتابع تقديماتك",planJ4:"اتحضّر للمقابلة وتدرّب على أسئلتها",planJ5:"اشتغل وكبّر في شغلك",planAppsT:"التطبيقات التلاتة",planAppN:"حاسبات الشبكات وتدريب CCNA — 63 لوحة: Subnet وVLSM وIPv6 ومحاكي امتحان كامل.",planAppH:"تتبع التقديمات والمقابلات والتفاوض على المرتب — 23 تبويباً.",planAppR:"شؤون العاملين والمرتبات بقانون العمل المصري — 30 تبويباً.",planTry:"جرّبه",planNumsT:"الأرقام الموثقة",planNumH1:"البند",planNumH2:"الرقم",planNumH3:"المصدر",planNumSal:"مرتبات الدعم الفني في مصر",planNumSalV:"من 5,000 و7,000 و8,500 (الحد الأدنى) إلى 15,000 جنيه، وأحياناً 20,000 مع الخبرة",planNumCert:"أسعار الشهادات",planNumCertV:"A+ 548 دولار (امتحانان) · Network+ 399 دولار · CCNA 300 دولار",planNumLaw:"قانون العمل الجديد",planNumLawV:"حد أدنى للأجور 8,500 جنيه من 1 يناير 2027",planSrc1:"بحث الخريج الجديد في الدعم الفني",planSrc2:"بحث محاكي بداية المسار المهني",planSrc3:"بحث قانون العمل والتأمينات",planTotals:"22 جولة تطوير · 183 ميزة · 15 مرة نشر — قاعدة بيانات التحديثات، حتى 29 نوفمبر 2026",planSrcNote:"كل رقم في هذا القسم له مصدر موثّق — مفيش رقم من غير مصدر.",planRulesT:"قواعدنا",planRule1:"مجاني أولاً — كل حاجة مبنية على خدمات مجانية بتفضل شغالة.",planRule2:"بحث أولاً — أي رقم أو معلومة لازم يكون موثّق من بحث حقيقي.",planRule3:"احترافي — كل شغل بمستوى تطبيق إنتاج حقيقي.",planRule4:"ملكي — الكود والقالب والتصميم باسم عمرو مهدي وحقوقه.",planNextT:"إيه اللي جاي",planNext1:"محاكي Service Desk — يوم كامل في الـ Help Desk: تذاكر وأولويات وSLA وتصعيد.",planNext2:"إنجليزي الشغل — عبارات التذاكر والمكالمات والإيميلات والمقابلة، لحد B2.",planNext3:"جواز المهارات — سجل موثّق بتدريبك وامتحاناتك تقدر تشاركه مع صاحب العمل.",planSoon:"قريباً",planCtaNet:"ابدأ من NetTools",planCtaHub:"ابدأ البحث عن شغل من الـ Hub"},
+  en:{brandSub:"Apps by Amr Mahdey",heroKicker:"Browser apps",heroTitle:"Practical tools — no server, no account",heroLead:"Three free apps that run entirely in your browser: your data stays on your device, and they keep working offline after the first load.",appsTitle:"Apps",appsSub:"Pick an app to start — each one is a single file that just works.",netDesc:"Network calculators and CCNA training: subnetting, VLSM, IPv6, and a full exam simulator.",hubDesc:"Track your job search: applications, interviews, and job sites — all in one place.",hrDesc:"Personnel affairs and payroll: attendance, leave, advances, payroll, documents, and reports.",openApp:"Open app",newTitle:"What is new",newSub:"Highlights of rounds 18 and 19.",r18Title:"Round 18 — Mahdey UI and night mode",r18a:"Mahdey UI, night mode, and home pages improved in all three apps.",r18b:"Interactive lab fixed on mobile with 44px touch targets.",r18c:"Automatic cache: updates apply from the next visit, no manual clearing.",r19Title:"Round 19 — Blank screens and 7 languages",r19a:"Blank screens fixed: a single instant scroll with a runtime-measured offset.",r19b:"Seven full languages for the app interfaces: Arabic, English, French, Italian, Spanish, German, Turkish.",r19c:"Responsive on every device, from 360px to 2560px, with no horizontal scrolling.",r19d:"Font-blocking fix for faster binding, plus a proactive audit with zero errors.",tplTitle:"Mahdey UI",tplSub:"The professional design system behind all three apps — navy and gold, night mode, and seven languages.",tplIncTitle:"What Mahdey UI includes",tplInc1:"One unified design system (Mahdey UI) in navy and gold.",tplInc2:"Night mode.",tplInc3:"Seven languages.",tplInc4:"Responsive on every device.",tplInc5:"Ready components: cards, buttons, tables, and forms.",tplPriceLabel:"Price:",tplPrice:"$29",priceLabel:"Price:",netPrice:"$29",hubPrice:"$19",hrPrice:"$39",suggestedTag:"Suggested price",priceNote:"Use in the browser is free; the prices above are suggested only, for the full system if offered for sale — Amr can change any price.",contactTitle:"Contact Amr",contactSub:"For any question about the apps or Mahdey UI.",cPhone:"Phone",cEmail:"Email",cGumroad:"Gumroad Store",footerRights:"© Amr Mahdey — All rights reserved",themeToDark:"Night mode",themeToLight:"Light mode",tplKicker:"Design System",tplLead:"Mahdey UI is the shared visual language of Amr's apps: one set of colours, type, spacing, and components, so every screen feels like part of the same product.",tplPillLangs:"7 languages",tplPillTheme:"Light & dark",tplPillResp:"Responsive — from 360px",tplPillApps:"Powers 3 apps",tplDetailsTitle:"Template details",specPalette:"Palette",specType:"Type & spacing",specComp:"Components",specApps:"Inside the apps",specFiles:"Files",specLicense:"License",specTypeV:"8px scale — 15px/1.6 body text — weights 400 / 600 / 700 / 800",specCompV:"Buttons (4 variants), cards, sticky header, tab navigation, tables, forms, badges, stat cards, alerts, empty states",specAppsV:"NetTools: 63 panels · Job Hunt Hub: 23 tabs · HR Application: 30 tabs",logTitle:"Full updates log",logSub:"Every round since the foundation — newest first. Open any round to see what was added and what was fixed.",logOverview:"Apps overview",logExpandAll:"Expand all",logCollapseAll:"Collapse all",logFeatures:"What was added / changed",logBugs:"Bugs & fixes",logNoBugs:"No bugs recorded",navPlan:"Our Plan",planTitle:"Our Plan",planLead:"From learning to a first salary — in one place, free, from your phone.",planProbT:"The problem",planProb1:"A new IT graduate who cannot find a first job — while the ads ask for experience.",planProb2:"An HR employee in a factory working by hand — attendance, payroll, leave — under a new labour law.",planProb3:"No single free Arabic place brings learning, practice, applications and interviews together.",planAudT:"Who we help",planAud1T:"New IT graduate",planAud1B:"Doesn't know where to start, what the real salary is, or how to prove he can work without experience.",planAud2T:"IT support job seeker",planAud2B:"Applications slip away from him — he can't remember where he applied or what they replied, and he's not ready for interviews.",planAud3T:"HR and personnel employee",planAud3B:"The new law is complicated, ready-made systems are expensive, and manual work takes time and makes mistakes.",planJourneyT:"The journey",planJ1:"Learn networking basics",planJ2:"Practise hands-on in the labs and simulator",planJ3:"Apply for jobs and track your applications",planJ4:"Prepare for interviews and practise the questions",planJ5:"Work and grow in your job",planAppsT:"The three apps",planAppN:"Networking calculators and CCNA training — 63 panels: Subnet, VLSM, IPv6 and a full exam simulator.",planAppH:"Application and interview tracking and salary negotiation — 23 tabs.",planAppR:"Personnel affairs and payroll under Egyptian labour law — 30 tabs.",planTry:"Try it",planNumsT:"Verified figures",planNumH1:"Item",planNumH2:"Figure",planNumH3:"Source",planNumSal:"IT support salaries in Egypt",planNumSalV:"From EGP 5,000 / 7,000 / 8,500 (legal minimum) up to 15,000, sometimes 20,000 with experience",planNumCert:"Certification exam prices",planNumCertV:"A+ $548 (two exams) · Network+ $399 · CCNA $300",planNumLaw:"The new labour law",planNumLawV:"Minimum wage EGP 8,500 from 1 January 2027",planSrc1:"Fresh-graduate IT support research",planSrc2:"Career-start simulator research",planSrc3:"Labour law and insurance research",planTotals:"22 development rounds · 183 features · 15 publishes — updates database, up to 29 November 2026",planSrcNote:"Every figure in this section has a documented source — no figure without a source.",planRulesT:"Our rules",planRule1:"Free first — everything is built on free services that keep working.",planRule2:"Research first — every figure or fact must be documented from real research.",planRule3:"Professional — all work at real production-app standard.",planRule4:"Owned — the code, template and design belong to Amr Mahdey.",planNextT:"What's coming",planNext1:"Service Desk simulator — a full day in the Help Desk: tickets, priorities, SLA and escalation.",planNext2:"Work English — ticket phrases, call scripts, emails and interview English, up to B2.",planNext3:"Skills Passport — a documented record of your training and exams to share with employers.",planSoon:"Coming soon",planCtaNet:"Start with NetTools",planCtaHub:"Start the job hunt in the Hub"},
+  fr:{brandSub:"Applications par Amr Mahdey",heroKicker:"Applications web",heroTitle:"Des outils pratiques — sans serveur, sans compte",heroLead:"Trois applications gratuites qui fonctionnent entièrement dans votre navigateur : vos données restent sur votre appareil, et elles continuent de fonctionner hors ligne après le premier chargement.",appsTitle:"Applications",appsSub:"Choisissez une application pour commencer — chacune est un fichier unique qui fonctionne directement.",netDesc:"Calculateurs réseau et formation CCNA : subnetting, VLSM, IPv6 et un simulateur d'examen complet.",hubDesc:"Suivez votre recherche d'emploi : candidatures, entretiens et sites d'emploi — tout au même endroit.",hrDesc:"Affaires du personnel et paie : présence, congés, avances, paie, documents et rapports.",openApp:"Ouvrir l'application",newTitle:"Nouveautés",newSub:"Points forts des cycles 18 et 19.",r18Title:"Cycle 18 — Mahdey UI et mode nuit",r18a:"Mahdey UI, mode nuit et pages d'accueil améliorés dans les trois applications.",r18b:"Laboratoire interactif corrigé sur mobile avec des cibles tactiles de 44px.",r18c:"Cache automatique : les mises à jour s'appliquent dès la visite suivante, sans effacement manuel.",r19Title:"Cycle 19 — Écrans vides et 7 langues",r19a:"Écrans vides corrigés : un seul défilement instantané avec un décalage mesuré à l'exécution.",r19b:"Sept langues complètes pour les interfaces : arabe, anglais, français, italien, espagnol, allemand, turc.",r19c:"Adapté à tous les appareils, de 360px à 2560px, sans défilement horizontal.",r19d:"Correction du blocage de la police pour une liaison plus rapide, et audit proactif sans erreur.",tplTitle:"Mahdey UI",tplSub:"Le système de design professionnel des trois applications — bleu marine et or, mode nuit et sept langues.",tplIncTitle:"Ce que Mahdey UI inclut",tplInc1:"Un système de design unifié (Mahdey UI) en bleu marine et or.",tplInc2:"Mode nuit.",tplInc3:"Sept langues.",tplInc4:"Adapté à tous les appareils.",tplInc5:"Composants prêts : cartes, boutons, tableaux et formulaires.",tplPriceLabel:"Prix :",tplPrice:"$29",priceLabel:"Prix :",netPrice:"$29",hubPrice:"$19",hrPrice:"$39",suggestedTag:"Prix suggéré",priceNote:"L'utilisation dans le navigateur est gratuite ; les prix ci-dessus sont seulement suggérés, pour le système complet s'il est proposé à la vente — Amr peut modifier n'importe quel prix.",contactTitle:"Contacter Amr",contactSub:"Pour toute question sur les applications ou Mahdey UI.",cPhone:"Téléphone",cEmail:"E-mail",cGumroad:"Boutique Gumroad",footerRights:"© Amr Mahdey — Tous droits réservés",themeToDark:"Mode nuit",themeToLight:"Mode clair",tplKicker:"Système de design",tplLead:"Mahdey UI est le langage visuel commun des applications d'Amr : un seul ensemble de couleurs, de typographie, d'espacements et de composants, pour que chaque écran fasse partie du même produit.",tplPillLangs:"7 langues",tplPillTheme:"Clair & sombre",tplPillResp:"Adaptatif — dès 360px",tplPillApps:"Propulse 3 applications",tplDetailsTitle:"Détails du modèle",specPalette:"Palette",specType:"Typographie et espacements",specComp:"Composants",specApps:"Dans les applications",specFiles:"Fichiers",specLicense:"Licence",specTypeV:"Échelle 8px — texte 15px/1,6 — graisses 400 / 600 / 700 / 800",specCompV:"Boutons (4 variantes), cartes, en-tête fixe, navigation par onglets, tableaux, formulaires, badges, cartes de statistiques, alertes, états vides",specAppsV:"NetTools : 63 panneaux · Job Hunt Hub : 23 onglets · HR Application : 30 onglets",logTitle:"Journal complet des mises à jour",logSub:"Chaque cycle depuis la fondation — du plus récent au plus ancien. Ouvrez un cycle pour voir ce qui a été ajouté et corrigé.",logOverview:"Aperçu des applications",logExpandAll:"Tout ouvrir",logCollapseAll:"Tout replier",logFeatures:"Ce qui a été ajouté / modifié",logBugs:"Bugs et correctifs",logNoBugs:"Aucun bug enregistré",navPlan:"Notre plan",planTitle:"Notre plan",planLead:"De l'apprentissage au premier salaire — en un seul endroit, gratuitement, depuis votre téléphone.",planProbT:"Le problème",planProb1:"Un jeune diplômé en informatique qui ne trouve pas de premier emploi — alors que les offres demandent de l'expérience.",planProb2:"Un employé RH en usine qui travaille à la main — présences, paie, congés — avec un nouveau code du travail.",planProb3:"Aucun endroit unique, gratuit et en arabe, ne réunit apprentissage, pratique, candidatures et entretiens.",planAudT:"Qui nous aidons",planAud1T:"Jeune diplômé en informatique",planAud1B:"Il ne sait pas par où commencer, ni quel est le vrai salaire, ni comment prouver qu'il sait travailler sans expérience.",planAud2T:"Chercheur d'emploi en support informatique",planAud2B:"Ses candidatures se perdent — il ne se souvient plus où il a postulé ni ce qu'on lui a répondu, et il n'est pas prêt pour les entretiens.",planAud3T:"Employé RH et du personnel",planAud3B:"La nouvelle loi est compliquée, les systèmes prêts à l'emploi sont chers, et le travail manuel prend du temps et provoque des erreurs.",planJourneyT:"Le parcours",planJ1:"Apprendre les bases des réseaux",planJ2:"S'entraîner en pratique dans les laboratoires et le simulateur",planJ3:"Postuler et suivre ses candidatures",planJ4:"Se préparer aux entretiens et s'entraîner aux questions",planJ5:"Travailler et progresser dans son emploi",planAppsT:"Les trois applications",planAppN:"Calculatrices réseau et formation CCNA — 63 panneaux : Subnet, VLSM, IPv6 et un simulateur d'examen complet.",planAppH:"Suivi des candidatures et des entretiens, et négociation du salaire — 23 onglets.",planAppR:"Affaires du personnel et paie selon le droit du travail égyptien — 30 onglets.",planTry:"Essayer",planNumsT:"Chiffres vérifiés",planNumH1:"Élément",planNumH2:"Chiffre",planNumH3:"Source",planNumSal:"Salaires du support informatique en Égypte",planNumSalV:"De 5 000 / 7 000 / 8 500 EGP (minimum légal) à 15 000, parfois 20 000 avec l'expérience",planNumCert:"Prix des examens de certification",planNumCertV:"A+ 548 $ (deux examens) · Network+ 399 $ · CCNA 300 $",planNumLaw:"Le nouveau code du travail",planNumLawV:"Salaire minimum de 8 500 EGP à partir du 1er janvier 2027",planSrc1:"Recherche sur les jeunes diplômés en support informatique",planSrc2:"Recherche sur le simulateur de début de carrière",planSrc3:"Recherche sur le droit du travail et les assurances",planTotals:"22 cycles de développement · 183 fonctionnalités · 15 publications — base de données des mises à jour, jusqu'au 29 novembre 2026",planSrcNote:"Chaque chiffre de cette section a une source documentée — aucun chiffre sans source.",planRulesT:"Nos règles",planRule1:"Gratuit d'abord — tout est construit sur des services gratuits qui continuent de fonctionner.",planRule2:"La recherche d'abord — chaque chiffre ou fait doit être documenté par une vraie recherche.",planRule3:"Professionnel — tout le travail au niveau d'une vraie application de production.",planRule4:"Propriétaire — le code, le modèle et le design appartiennent à Amr Mahdey.",planNextT:"Ce qui arrive",planNext1:"Simulateur Service Desk — une journée complète au Help Desk : tickets, priorités, SLA et escalade.",planNext2:"Anglais du travail — phrases pour les tickets, les appels, les e-mails et l'entretien, jusqu'au niveau B2.",planNext3:"Passeport de compétences — un relevé documenté de votre formation et de vos examens, à partager avec les employeurs.",planSoon:"Bientôt",planCtaNet:"Commencer avec NetTools",planCtaHub:"Commencer la recherche d'emploi dans le Hub"},
+  it:{brandSub:"App di Amr Mahdey",heroKicker:"App del browser",heroTitle:"Strumenti pratici — senza server, senza account",heroLead:"Tre app gratuite che funzionano interamente nel browser: i tuoi dati restano sul tuo dispositivo e continuano a funzionare offline dopo il primo caricamento.",appsTitle:"App",appsSub:"Scegli un'app per iniziare — ognuna è un unico file che funziona subito.",netDesc:"Calcolatori di rete e formazione CCNA: subnetting, VLSM, IPv6 e un simulatore d'esame completo.",hubDesc:"Segui la ricerca di lavoro: candidature, colloqui e siti di lavoro — tutto in un unico posto.",hrDesc:"Affari del personale e paghe: presenze, ferie, anticipi, paghe, documenti e rapporti.",openApp:"Apri l'app",newTitle:"Novità",newSub:"I punti salienti dei cicli 18 e 19.",r18Title:"Ciclo 18 — Mahdey UI e modalità notte",r18a:"Mahdey UI, modalità notte e pagine iniziali migliorati in tutte e tre le app.",r18b:"Laboratorio interattivo corretto su mobile con target touch da 44px.",r18c:"Cache automatica: gli aggiornamenti si applicano dalla visita successiva, senza cancellazione manuale.",r19Title:"Ciclo 19 — Schermate vuote e 7 lingue",r19a:"Schermate vuote corrette: un unico scorrimento istantaneo con offset misurato in esecuzione.",r19b:"Sette lingue complete per le interfacce: arabo, inglese, francese, italiano, spagnolo, tedesco, turco.",r19c:"Adatto a ogni dispositivo, da 360px a 2560px, senza scorrimento orizzontale.",r19d:"Correzione del blocco del font per un collegamento più rapido, e controllo proattivo senza errori.",tplTitle:"Mahdey UI",tplSub:"Il sistema di design professionale delle tre app — blu navy e oro, modalità notte e sette lingue.",tplIncTitle:"Cosa include Mahdey UI",tplInc1:"Un sistema di design unificato (Mahdey UI) in blu navy e oro.",tplInc2:"Modalità notte.",tplInc3:"Sette lingue.",tplInc4:"Adatto a ogni dispositivo.",tplInc5:"Componenti pronti: schede, pulsanti, tabelle e moduli.",tplPriceLabel:"Prezzo:",tplPrice:"$29",priceLabel:"Prezzo:",netPrice:"$29",hubPrice:"$19",hrPrice:"$39",suggestedTag:"Prezzo suggerito",priceNote:"L'uso nel browser è gratuito; i prezzi sopra sono solo suggeriti, per il sistema completo se offerto in vendita — Amr può modificare qualsiasi prezzo.",contactTitle:"Contatta Amr",contactSub:"Per qualsiasi domanda sulle app o su Mahdey UI.",cPhone:"Telefono",cEmail:"E-mail",cGumroad:"Negozio Gumroad",footerRights:"© Amr Mahdey — Tutti i diritti riservati",themeToDark:"Modalità notte",themeToLight:"Modalità chiara",tplKicker:"Sistema di design",tplLead:"Mahdey UI è il linguaggio visivo condiviso delle app di Amr: un unico insieme di colori, caratteri, spazi e componenti, così ogni schermata sembra parte dello stesso prodotto.",tplPillLangs:"7 lingue",tplPillTheme:"Chiaro & scuro",tplPillResp:"Adattivo — da 360px",tplPillApps:"Alimenta 3 app",tplDetailsTitle:"Dettagli del modello",specPalette:"Palette",specType:"Tipografia e spazi",specComp:"Componenti",specApps:"Nelle app",specFiles:"File",specLicense:"Licenza",specTypeV:"Scala 8px — testo 15px/1,6 — pesi 400 / 600 / 700 / 800",specCompV:"Pulsanti (4 varianti), schede, intestazione fissa, navigazione a schede, tabelle, moduli, badge, schede statistiche, avvisi, stati vuoti",specAppsV:"NetTools: 63 pannelli · Job Hunt Hub: 23 schede · HR Application: 30 schede",logTitle:"Registro completo degli aggiornamenti",logSub:"Ogni ciclo dalla fondazione — dal più recente. Apri un ciclo per vedere cosa è stato aggiunto e corretto.",logOverview:"Panoramica delle app",logExpandAll:"Espandi tutto",logCollapseAll:"Comprimi tutto",logFeatures:"Cosa è stato aggiunto / modificato",logBugs:"Bug e correzioni",logNoBugs:"Nessun bug registrato",navPlan:"Il nostro piano",planTitle:"Il nostro piano",planLead:"Dall'apprendimento al primo stipendio — in un unico posto, gratis, dal telefono.",planProbT:"Il problema",planProb1:"Un neolaureato in IT che non trova un primo lavoro — mentre gli annunci chiedono esperienza.",planProb2:"Un impiegato HR in fabbrica che lavora a mano — presenze, stipendi, ferie — con una nuova legge sul lavoro.",planProb3:"Non esiste un unico posto gratuito in arabo che riunisca apprendimento, pratica, candidature e colloqui.",planAudT:"Chi aiutiamo",planAud1T:"Neolaureato in IT",planAud1B:"Non sa da dove iniziare, qual è lo stipendio reale, né come dimostrare di saper lavorare senza esperienza.",planAud2T:"Cercatore di lavoro nel supporto IT",planAud2B:"Le candidature gli sfuggono — non ricorda dove ha fatto domanda né cosa gli hanno risposto, e non è pronto per i colloqui.",planAud3T:"Impiegato HR e del personale",planAud3B:"La nuova legge è complicata, i sistemi già pronti sono costosi e il lavoro manuale richiede tempo e causa errori.",planJourneyT:"Il percorso",planJ1:"Imparare le basi delle reti",planJ2:"Fare pratica nei laboratori e nel simulatore",planJ3:"Candidarsi e seguire le candidature",planJ4:"Prepararsi ai colloqui e allenarsi sulle domande",planJ5:"Lavorare e crescere nel proprio lavoro",planAppsT:"Le tre app",planAppN:"Calcolatrici di rete e formazione CCNA — 63 pannelli: Subnet, VLSM, IPv6 e un simulatore d'esame completo.",planAppH:"Tracciamento di candidature e colloqui e negoziazione dello stipendio — 23 schede.",planAppR:"Affari del personale e stipendi secondo la legge egiziana sul lavoro — 30 schede.",planTry:"Provala",planNumsT:"Numeri verificati",planNumH1:"Voce",planNumH2:"Dato",planNumH3:"Fonte",planNumSal:"Stipendi del supporto IT in Egitto",planNumSalV:"Da 5.000 / 7.000 / 8.500 EGP (minimo legale) a 15.000, a volte 20.000 con esperienza",planNumCert:"Prezzi degli esami di certificazione",planNumCertV:"A+ 548 $ (due esami) · Network+ 399 $ · CCNA 300 $",planNumLaw:"La nuova legge sul lavoro",planNumLawV:"Salario minimo di 8.500 EGP dal 1º gennaio 2027",planSrc1:"Ricerca sui neolaureati nel supporto IT",planSrc2:"Ricerca sul simulatore di inizio carriera",planSrc3:"Ricerca su legge del lavoro e assicurazioni",planTotals:"22 cicli di sviluppo · 183 funzioni · 15 pubblicazioni — database degli aggiornamenti, fino al 29 novembre 2026",planSrcNote:"Ogni numero in questa sezione ha una fonte documentata — nessun numero senza fonte.",planRulesT:"Le nostre regole",planRule1:"Gratis prima di tutto — tutto è costruito su servizi gratuiti che continuano a funzionare.",planRule2:"Prima la ricerca — ogni numero o fatto deve essere documentato da una ricerca reale.",planRule3:"Professionale — tutto il lavoro allo standard di una vera app di produzione.",planRule4:"Di proprietà — codice, modello e design appartengono ad Amr Mahdey.",planNextT:"Cosa arriva",planNext1:"Simulatore Service Desk — una giornata intera all'Help Desk: ticket, priorità, SLA ed escalation.",planNext2:"Inglese per il lavoro — frasi per ticket, telefonate, e-mail e colloqui, fino al B2.",planNext3:"Passaporto delle competenze — un registro documentato della tua formazione e dei tuoi esami, da condividere con i datori di lavoro.",planSoon:"Presto",planCtaNet:"Inizia con NetTools",planCtaHub:"Inizia la ricerca di lavoro nell'Hub"},
+  es:{brandSub:"Aplicaciones de Amr Mahdey",heroKicker:"Aplicaciones del navegador",heroTitle:"Herramientas prácticas — sin servidor, sin cuenta",heroLead:"Tres aplicaciones gratuitas que funcionan por completo en tu navegador: tus datos quedan en tu dispositivo y siguen funcionando sin conexión después de la primera carga.",appsTitle:"Aplicaciones",appsSub:"Elige una aplicación para empezar — cada una es un solo archivo que funciona directamente.",netDesc:"Calculadoras de red y formación CCNA: subnetting, VLSM, IPv6 y un simulador de examen completo.",hubDesc:"Sigue tu búsqueda de empleo: solicitudes, entrevistas y portales de empleo — todo en un solo lugar.",hrDesc:"Asuntos de personal y nómina: asistencia, permisos, anticipos, nómina, documentos e informes.",openApp:"Abrir la aplicación",newTitle:"Novedades",newSub:"Lo más destacado de las rondas 18 y 19.",r18Title:"Ronda 18 — Mahdey UI y modo nocturno",r18a:"Mahdey UI, modo nocturno y páginas de inicio mejorados en las tres aplicaciones.",r18b:"Laboratorio interactivo corregido en móvil con objetivos táctiles de 44px.",r18c:"Caché automática: las actualizaciones se aplican desde la siguiente visita, sin borrar nada a mano.",r19Title:"Ronda 19 — Pantallas en blanco y 7 idiomas",r19a:"Pantallas en blanco corregidas: un solo desplazamiento instantáneo con un offset medido en ejecución.",r19b:"Siete idiomas completos para las interfaces: árabe, inglés, francés, italiano, español, alemán, turco.",r19c:"Adaptable a todos los dispositivos, de 360px a 2560px, sin desplazamiento horizontal.",r19d:"Corrección del bloqueo de la fuente para una vinculación más rápida, y auditoría proactiva sin errores.",tplTitle:"Mahdey UI",tplSub:"El sistema de diseño profesional de las tres aplicaciones — azul marino y dorado, modo nocturno y siete idiomas.",tplIncTitle:"Qué incluye Mahdey UI",tplInc1:"Un sistema de diseño unificado (Mahdey UI) en azul marino y dorado.",tplInc2:"Modo nocturno.",tplInc3:"Siete idiomas.",tplInc4:"Adaptable a todos los dispositivos.",tplInc5:"Componentes listos: tarjetas, botones, tablas y formularios.",tplPriceLabel:"Precio:",tplPrice:"$29",priceLabel:"Precio:",netPrice:"$29",hubPrice:"$19",hrPrice:"$39",suggestedTag:"Precio sugerido",priceNote:"El uso en el navegador es gratuito; los precios anteriores son solo sugeridos, para el sistema completo si se ofrece en venta — Amr puede cambiar cualquier precio.",contactTitle:"Contactar a Amr",contactSub:"Para cualquier pregunta sobre las aplicaciones o Mahdey UI.",cPhone:"Teléfono",cEmail:"Correo electrónico",cGumroad:"Tienda Gumroad",footerRights:"© Amr Mahdey — Todos los derechos reservados",themeToDark:"Modo nocturno",themeToLight:"Modo claro",tplKicker:"Sistema de diseño",tplLead:"Mahdey UI es el lenguaje visual compartido de las aplicaciones de Amr: un solo conjunto de colores, tipografía, espaciado y componentes, para que cada pantalla se sienta parte del mismo producto.",tplPillLangs:"7 idiomas",tplPillTheme:"Claro y oscuro",tplPillResp:"Adaptable — desde 360px",tplPillApps:"Impulsa 3 aplicaciones",tplDetailsTitle:"Detalles de la plantilla",specPalette:"Paleta",specType:"Tipografía y espaciado",specComp:"Componentes",specApps:"Dentro de las aplicaciones",specFiles:"Archivos",specLicense:"Licencia",specTypeV:"Escala de 8px — texto de 15px/1,6 — pesos 400 / 600 / 700 / 800",specCompV:"Botones (4 variantes), tarjetas, encabezado fijo, navegación por pestañas, tablas, formularios, insignias, tarjetas de estadísticas, alertas, estados vacíos",specAppsV:"NetTools: 63 paneles · Job Hunt Hub: 23 pestañas · HR Application: 30 pestañas",logTitle:"Registro completo de actualizaciones",logSub:"Cada ronda desde la fundación — de la más reciente a la más antigua. Abre una ronda para ver qué se añadió y qué se corrigió.",logOverview:"Resumen de aplicaciones",logExpandAll:"Expandir todo",logCollapseAll:"Contraer todo",logFeatures:"Qué se añadió / cambió",logBugs:"Errores y correcciones",logNoBugs:"No hay errores registrados",navPlan:"Nuestro plan",planTitle:"Nuestro plan",planLead:"Del aprendizaje al primer sueldo — en un solo lugar, gratis, desde el móvil.",planProbT:"El problema",planProb1:"Un recién graduado en IT que no encuentra su primer trabajo — mientras los anuncios piden experiencia.",planProb2:"Un empleado de RR. HH. en una fábrica que trabaja a mano — asistencia, nóminas, vacaciones — con una nueva ley laboral.",planProb3:"No existe un único lugar gratuito en árabe que reúna aprendizaje, práctica, solicitudes y entrevistas.",planAudT:"A quién ayudamos",planAud1T:"Recién graduado en IT",planAud1B:"No sabe por dónde empezar, cuál es el sueldo real, ni cómo demostrar que sabe trabajar sin experiencia.",planAud2T:"Buscador de empleo en soporte IT",planAud2B:"Las solicitudes se le pierden — no recuerda dónde solicitó ni qué le respondieron, y no está listo para las entrevistas.",planAud3T:"Empleado de RR. HH. y personal",planAud3B:"La nueva ley es complicada, los sistemas listos son caros, y el trabajo manual lleva tiempo y comete errores.",planJourneyT:"El camino",planJ1:"Aprender lo básico de redes",planJ2:"Practicar en los laboratorios y el simulador",planJ3:"Solicitar empleos y seguir las solicitudes",planJ4:"Prepararse para las entrevistas y practicar las preguntas",planJ5:"Trabajar y crecer en el empleo",planAppsT:"Las tres aplicaciones",planAppN:"Calculadoras de red y formación CCNA — 63 paneles: Subnet, VLSM, IPv6 y un simulador de examen completo.",planAppH:"Seguimiento de solicitudes y entrevistas y negociación del sueldo — 23 pestañas.",planAppR:"Asuntos de personal y nóminas según la ley laboral egipcia — 30 pestañas.",planTry:"Pruébala",planNumsT:"Cifras verificadas",planNumH1:"Concepto",planNumH2:"Cifra",planNumH3:"Fuente",planNumSal:"Sueldos de soporte IT en Egipto",planNumSalV:"De 5.000 / 7.000 / 8.500 EGP (mínimo legal) a 15.000, a veces 20.000 con experiencia",planNumCert:"Precios de los exámenes de certificación",planNumCertV:"A+ 548 $ (dos exámenes) · Network+ 399 $ · CCNA 300 $",planNumLaw:"La nueva ley laboral",planNumLawV:"Salario mínimo de 8.500 EGP desde el 1 de enero de 2027",planSrc1:"Investigación sobre recién graduados en soporte IT",planSrc2:"Investigación sobre el simulador de inicio de carrera",planSrc3:"Investigación sobre ley laboral y seguros",planTotals:"22 rondas de desarrollo · 183 funciones · 15 publicaciones — base de datos de actualizaciones, hasta el 29 de noviembre de 2026",planSrcNote:"Cada cifra de esta sección tiene una fuente documentada — ninguna cifra sin fuente.",planRulesT:"Nuestras reglas",planRule1:"Gratis primero — todo está construido sobre servicios gratuitos que siguen funcionando.",planRule2:"Primero la investigación — cada cifra o dato debe estar documentado con una investigación real.",planRule3:"Profesional — todo el trabajo al nivel de una aplicación real de producción.",planRule4:"Propio — el código, la plantilla y el diseño pertenecen a Amr Mahdey.",planNextT:"Lo que viene",planNext1:"Simulador de Service Desk — un día completo en el Help Desk: tickets, prioridades, SLA y escalación.",planNext2:"Inglés para el trabajo — frases para tickets, llamadas, correos y entrevistas, hasta B2.",planNext3:"Pasaporte de habilidades — un registro documentado de tu formación y tus exámenes para compartir con empleadores.",planSoon:"Pronto",planCtaNet:"Empieza con NetTools",planCtaHub:"Empieza la búsqueda de empleo en el Hub"},
+  de:{brandSub:"Apps von Amr Mahdey",heroKicker:"Browser-Apps",heroTitle:"Praktische Werkzeuge — ohne Server, ohne Konto",heroLead:"Drei kostenlose Apps, die vollständig im Browser laufen: Deine Daten bleiben auf Deinem Gerät und funktionieren nach dem ersten Laden auch offline.",appsTitle:"Apps",appsSub:"Wähle eine App zum Starten — jede ist eine einzige Datei, die sofort funktioniert.",netDesc:"Netzwerkrechner und CCNA-Training: Subnetting, VLSM, IPv6 und ein vollständiger Prüfungssimulator.",hubDesc:"Verfolge Deine Jobsuche: Bewerbungen, Vorstellungsgespräche und Jobportale — alles an einem Ort.",hrDesc:"Personalangelegenheiten und Gehaltsabrechnung: Anwesenheit, Urlaub, Vorschüsse, Gehälter, Dokumente und Berichte.",openApp:"App öffnen",newTitle:"Neuigkeiten",newSub:"Höhepunkte der Runden 18 und 19.",r18Title:"Runde 18 — Mahdey UI und Nachtmodus",r18a:"Mahdey UI, Nachtmodus und Startseiten in allen drei Apps verbessert.",r18b:"Interaktives Labor auf Mobilgeräten mit 44px-Touchzielen korrigiert.",r18c:"Automatischer Cache: Updates gelten ab dem nächsten Besuch, ohne manuelles Löschen.",r19Title:"Runde 19 — Leere Bildschirme und 7 Sprachen",r19a:"Leere Bildschirme behoben: ein einziger sofortiger Scroll mit zur Laufzeit gemessenem Offset.",r19b:"Sieben vollständige Sprachen für die Oberflächen: Arabisch, Englisch, Französisch, Italienisch, Spanisch, Deutsch, Türkisch.",r19c:"Responsiv auf jedem Gerät, von 360px bis 2560px, ohne horizontales Scrollen.",r19d:"Font-Blockierung behoben für schnelleres Binden, plus proaktive Prüfung ohne Fehler.",tplTitle:"Mahdey UI",tplSub:"Das professionelle Designsystem der drei Apps — Navy und Gold, Nachtmodus und sieben Sprachen.",tplIncTitle:"Was Mahdey UI enthält",tplInc1:"Ein einheitliches Designsystem (Mahdey UI) in Navy und Gold.",tplInc2:"Nachtmodus.",tplInc3:"Sieben Sprachen.",tplInc4:"Responsiv auf jedem Gerät.",tplInc5:"Fertige Komponenten: Karten, Buttons, Tabellen und Formulare.",tplPriceLabel:"Preis:",tplPrice:"$29",priceLabel:"Preis:",netPrice:"$29",hubPrice:"$19",hrPrice:"$39",suggestedTag:"Vorgeschlagener Preis",priceNote:"Die Nutzung im Browser ist kostenlos; die Preise oben sind nur Vorschläge für das vollständige System, falls es zum Verkauf angeboten wird — Amr kann jeden Preis ändern.",contactTitle:"Amr kontaktieren",contactSub:"Bei Fragen zu den Apps oder Mahdey UI.",cPhone:"Telefon",cEmail:"E-Mail",cGumroad:"Gumroad-Shop",footerRights:"© Amr Mahdey — Alle Rechte vorbehalten",themeToDark:"Nachtmodus",themeToLight:"Hellmodus",tplKicker:"Designsystem",tplLead:"Mahdey UI ist die gemeinsame Bildsprache von Amrs Apps: ein Satz Farben, Schrift, Abstände und Komponenten, damit jeder Bildschirm Teil desselben Produkts wirkt.",tplPillLangs:"7 Sprachen",tplPillTheme:"Hell & dunkel",tplPillResp:"Responsiv — ab 360px",tplPillApps:"Treibt 3 Apps an",tplDetailsTitle:"Vorlagen-Details",specPalette:"Palette",specType:"Schrift & Abstände",specComp:"Komponenten",specApps:"In den Apps",specFiles:"Dateien",specLicense:"Lizenz",specTypeV:"8px-Skala — Fließtext 15px/1,6 — Schnitte 400 / 600 / 700 / 800",specCompV:"Buttons (4 Varianten), Karten, fixierter Header, Tab-Navigation, Tabellen, Formulare, Badges, Statistik-Karten, Hinweise, Leerzustände",specAppsV:"NetTools: 63 Panels · Job Hunt Hub: 23 Tabs · HR Application: 30 Tabs",logTitle:"Vollständiges Update-Protokoll",logSub:"Jede Runde seit der Gründung — neueste zuerst. Öffne eine Runde, um zu sehen, was hinzugefügt und was behoben wurde.",logOverview:"Apps im Überblick",logExpandAll:"Alle öffnen",logCollapseAll:"Alle schließen",logFeatures:"Was hinzugefügt / geändert wurde",logBugs:"Fehler & Korrekturen",logNoBugs:"Keine Fehler verzeichnet",navPlan:"Unser Plan",planTitle:"Unser Plan",planLead:"Vom Lernen bis zum ersten Gehalt — an einem Ort, kostenlos, vom Handy aus.",planProbT:"Das Problem",planProb1:"Ein frischer IT-Absolvent, der keinen ersten Job findet — während die Stellenanzeigen Erfahrung verlangen.",planProb2:"Ein HR-Mitarbeiter in einer Fabrik, der von Hand arbeitet — Anwesenheit, Gehälter, Urlaub — nach einem neuen Arbeitsgesetz.",planProb3:"Es gibt keinen einzigen kostenlosen arabischen Ort, der Lernen, Üben, Bewerben und Vorstellungsgespräche vereint.",planAudT:"Wem wir helfen",planAud1T:"Frischer IT-Absolvent",planAud1B:"Er weiß nicht, wo er anfangen soll, was das echte Gehalt ist, oder wie er beweisen kann, dass er ohne Erfahrung arbeiten kann.",planAud2T:"IT-Support-Jobsuchender",planAud2B:"Bewerbungen gehen ihm verloren — er weiß nicht mehr, wo er sich beworben hat oder was geantwortet wurde, und ist nicht bereit für Vorstellungsgespräche.",planAud3T:"HR- und Personalsachbearbeiter",planAud3B:"Das neue Gesetz ist kompliziert, fertige Systeme sind teuer, und Handarbeit kostet Zeit und macht Fehler.",planJourneyT:"Der Weg",planJ1:"Netzwerkgrundlagen lernen",planJ2:"Praktisch in den Laboren und im Simulator üben",planJ3:"Sich auf Jobs bewerben und Bewerbungen verfolgen",planJ4:"Sich auf Vorstellungsgespräche vorbereiten und Fragen üben",planJ5:"Arbeiten und im Job wachsen",planAppsT:"Die drei Apps",planAppN:"Netzwerkrechner und CCNA-Training — 63 Panels: Subnet, VLSM, IPv6 und ein vollständiger Prüfungssimulator.",planAppH:"Verfolgung von Bewerbungen und Vorstellungsgesprächen sowie Gehaltsverhandlung — 23 Tabs.",planAppR:"Personalangelegenheiten und Gehälter nach ägyptischem Arbeitsrecht — 30 Tabs.",planTry:"Ausprobieren",planNumsT:"Geprüfte Zahlen",planNumH1:"Punkt",planNumH2:"Zahl",planNumH3:"Quelle",planNumSal:"IT-Support-Gehälter in Ägypten",planNumSalV:"Von 5.000 / 7.000 / 8.500 EGP (gesetzliches Minimum) bis 15.000, manchmal 20.000 mit Erfahrung",planNumCert:"Preise der Zertifizierungsprüfungen",planNumCertV:"A+ 548 $ (zwei Prüfungen) · Network+ 399 $ · CCNA 300 $",planNumLaw:"Das neue Arbeitsgesetz",planNumLawV:"Mindestlohn 8.500 EGP ab 1. Januar 2027",planSrc1:"Forschung zu frischen IT-Support-Absolventen",planSrc2:"Forschung zum Karriere-Start-Simulator",planSrc3:"Forschung zu Arbeitsrecht und Versicherungen",planTotals:"22 Entwicklungsrunden · 183 Funktionen · 15 Veröffentlichungen — Updates-Datenbank, bis 29. November 2026",planSrcNote:"Jede Zahl in diesem Abschnitt hat eine dokumentierte Quelle — keine Zahl ohne Quelle.",planRulesT:"Unsere Regeln",planRule1:"Kostenlos zuerst — alles ist auf kostenlosen Diensten aufgebaut, die weiter funktionieren.",planRule2:"Forschung zuerst — jede Zahl oder Tatsache muss durch echte Forschung belegt sein.",planRule3:"Professionell — alle Arbeit auf dem Niveau einer echten Produktions-App.",planRule4:"Eigentum — Code, Template und Design gehören Amr Mahdey.",planNextT:"Was kommt",planNext1:"Service-Desk-Simulator — ein ganzer Tag im Help Desk: Tickets, Prioritäten, SLA und Eskalation.",planNext2:"Englisch für die Arbeit — Ticket-Formulierungen, Anrufskripte, E-Mails und Vorstellungsgesprächs-Englisch, bis B2.",planNext3:"Kompetenzpass — ein dokumentierter Nachweis Ihrer Schulungen und Prüfungen zum Teilen mit Arbeitgebern.",planSoon:"Bald",planCtaNet:"Mit NetTools starten",planCtaHub:"Jobsuche im Hub starten"},
+  tr:{brandSub:"Amr Mahdey Uygulamaları",heroKicker:"Tarayıcı uygulamaları",heroTitle:"Pratik araçlar — sunucu yok, hesap yok",heroLead:"Tamamen tarayıcınızda çalışan üç ücretsiz uygulama: verileriniz cihazınızda kalır ve ilk yüklemeden sonra çevrimdışı da çalışır.",appsTitle:"Uygulamalar",appsSub:"Başlamak için bir uygulama seçin — her biri doğrudan çalışan tek bir dosyadır.",netDesc:"Ağ hesaplayıcıları ve CCNA eğitimi: subnet, VLSM, IPv6 ve tam bir sınav simülatörü.",hubDesc:"İş aramanızı takip edin: başvurular, görüşmeler ve iş siteleri — hepsi tek bir yerde.",hrDesc:"Personel işleri ve bordro: devam, izin, avans, bordro, belgeler ve raporlar.",openApp:"Uygulamayı aç",newTitle:"Yenilikler",newSub:"18. ve 19. turların öne çıkanları.",r18Title:"Tur 18 — Mahdey UI ve gece modu",r18a:"Mahdey UI, gece modu ve ana sayfalar üç uygulamada da iyileştirildi.",r18b:"Etkileşimli laboratuvar mobilde 44px dokunma hedefleriyle düzeltildi.",r18c:"Otomatik önbellek: güncellemeler bir sonraki ziyarette uygulanır, elle silmeye gerek yok.",r19Title:"Tur 19 — Boş ekranlar ve 7 dil",r19a:"Boş ekranlar düzeltildi: çalışma anında ölçülen kaydırmayla tek bir anlık kaydırma.",r19b:"Arayüzler için yedi tam dil: Arapça, İngilizce, Fransızca, İtalyanca, İspanyolca, Almanca, Türkçe.",r19c:"360px ile 2560px arasında her cihazda uyumlu, yatay kaydırma yok.",r19d:"Daha hızlı bağlanma için yazı tipi engeli düzeltildi ve hatasız önleyici denetim.",tplTitle:"Mahdey UI",tplSub:"Üç uygulamanın arkasındaki profesyonel tasarım sistemi — lacivert ve altın, gece modu ve yedi dil.",tplIncTitle:"Mahdey UI neler içerir",tplInc1:"Lacivert ve altın renklerde tek bir birleşik tasarım sistemi (Mahdey UI).",tplInc2:"Gece modu.",tplInc3:"Yedi dil.",tplInc4:"Her cihazda uyumlu.",tplInc5:"Hazır bileşenler: kartlar, düğmeler, tablolar ve formlar.",tplPriceLabel:"Fiyat:",tplPrice:"$29",priceLabel:"Fiyat:",netPrice:"$29",hubPrice:"$19",hrPrice:"$39",suggestedTag:"Önerilen fiyat",priceNote:"Tarayıcıda kullanım ücretsizdir; yukarıdaki fiyatlar yalnızca öneridir, tam sistem satışa sunulursa geçerlidir — Amr herhangi bir fiyatı değiştirebilir.",contactTitle:"Amr ile iletişim",contactSub:"Uygulamalar veya Mahdey UI hakkında her türlü soru için.",cPhone:"Telefon",cEmail:"E-posta",cGumroad:"Gumroad Mağazası",footerRights:"© Amr Mahdey — Tüm hakları saklıdır",themeToDark:"Gece modu",themeToLight:"Gündüz modu",tplKicker:"Tasarım Sistemi",tplLead:"Mahdey UI, Amr'ın uygulamalarının ortak görsel dilidir: tek bir renk, yazı tipi, boşluk ve bileşen seti, böylece her ekran aynı ürünün parçası gibi hissettirir.",tplPillLangs:"7 dil",tplPillTheme:"Açık ve koyu",tplPillResp:"Uyumlu — 360px'den itibaren",tplPillApps:"3 uygulamaya güç verir",tplDetailsTitle:"Şablon ayrıntıları",specPalette:"Palet",specType:"Yazı tipi ve boşluklar",specComp:"Bileşenler",specApps:"Uygulamaların içinde",specFiles:"Dosyalar",specLicense:"Lisans",specTypeV:"8px ölçeği — 15px/1,6 gövde metni — ağırlıklar 400 / 600 / 700 / 800",specCompV:"Düğmeler (4 çeşit), kartlar, sabit başlık, sekme gezintisi, tablolar, formlar, rozetler, istatistik kartları, uyarılar, boş durumlar",specAppsV:"NetTools: 63 panel · Job Hunt Hub: 23 sekme · HR Application: 30 sekme",logTitle:"Tam güncelleme kaydı",logSub:"Kuruluştan bu yana her tur — en yeniden eskiye. Eklenenleri ve düzeltilenleri görmek için bir turu açın.",logOverview:"Uygulamalara genel bakış",logExpandAll:"Tümünü aç",logCollapseAll:"Tümünü kapat",logFeatures:"Eklenenler / değişenler",logBugs:"Hatalar ve düzeltmeler",logNoBugs:"Kayıtlı hata yok",navPlan:"Planımız",planTitle:"Planımız",planLead:"Öğrenmekten ilk maaşa — tek bir yerde, ücretsiz, telefondan.",planProbT:"Sorun",planProb1:"İlk işini bulamayan yeni bir BT mezunu — oysa ilanlar deneyim istiyor.",planProb2:"Fabrikada el ile çalışan bir İK görevlisi — devam, maaşlar, izinler — yeni bir iş kanunuyla.",planProb3:"Öğrenmeyi, pratiği, başvuruları ve mülakatları bir araya getiren tek bir ücretsiz Arapça yer yok.",planAudT:"Kime yardım ediyoruz",planAud1T:"Yeni BT mezunu",planAud1B:"Nereden başlayacağını, gerçek maaşın ne olduğunu ya da deneyimsiz çalışabildiğini nasıl kanıtlayacağını bilmiyor.",planAud2T:"BT destek iş arayan",planAud2B:"Başvuruları elinden kayıyor — nereye başvurduğunu ya da ne cevap aldığını hatırlamıyor ve mülakatlara hazır değil.",planAud3T:"İK ve personel görevlisi",planAud3B:"Yeni kanun karmaşık, hazır sistemler pahalı ve el ile çalışmak zaman alıyor ve hata yapıyor.",planJourneyT:"Yolculuk",planJ1:"Ağ temellerini öğren",planJ2:"Laboratuvarlarda ve simülatörde uygulamalı pratik yap",planJ3:"İşlere başvur ve başvurularını takip et",planJ4:"Mülakatlara hazırlan ve sorularla pratik yap",planJ5:"Çalış ve işinde büyü",planAppsT:"Üç uygulama",planAppN:"Ağ hesaplayıcıları ve CCNA eğitimi — 63 panel: Subnet, VLSM, IPv6 ve tam bir sınav simülatörü.",planAppH:"Başvuru ve mülakat takibi ve maaş pazarlığı — 23 sekme.",planAppR:"Mısır iş kanununa göre personel işleri ve maaşlar — 30 sekme.",planTry:"Dene",planNumsT:"Doğrulanmış rakamlar",planNumH1:"Kalem",planNumH2:"Rakam",planNumH3:"Kaynak",planNumSal:"Mısır'da BT destek maaşları",planNumSalV:"5.000 / 7.000 / 8.500 EGP'den (yasal asgari) 15.000'e, deneyimle bazen 20.000'e kadar",planNumCert:"Sertifika sınav ücretleri",planNumCertV:"A+ 548 $ (iki sınav) · Network+ 399 $ · CCNA 300 $",planNumLaw:"Yeni iş kanunu",planNumLawV:"1 Ocak 2027'den itibaren asgari ücret 8.500 EGP",planSrc1:"Yeni BT destek mezunları araştırması",planSrc2:"Kariyer başlangıç simülatörü araştırması",planSrc3:"İş kanunu ve sigorta araştırması",planTotals:"22 geliştirme turu · 183 özellik · 15 yayın — güncellemeler veritabanı, 29 Kasım 2026'ya kadar",planSrcNote:"Bu bölümdeki her rakamın belgeli bir kaynağı var — kaynaksız rakam yok.",planRulesT:"Kurallarımız",planRule1:"Önce ücretsiz — her şey çalışmaya devam eden ücretsiz hizmetlerle kuruldu.",planRule2:"Önce araştırma — her rakam veya bilgi gerçek bir araştırmayla belgelenmeli.",planRule3:"Profesyonel — tüm işler gerçek bir üretim uygulaması standardında.",planRule4:"Bize ait — kod, şablon ve tasarım Amr Mahdey'ye ait.",planNextT:"Sırada ne var",planNext1:"Service Desk simülatörü — Help Desk'te tam bir gün: biletler, öncelikler, SLA ve yükseltme.",planNext2:"İş İngilizcesi — bilet ifadeleri, arama metinleri, e-postalar ve mülakat İngilizcesi, B2'ye kadar.",planNext3:"Beceri Pasaportu — eğitim ve sınavlarının belgeli kaydı, işverenlerle paylaşmak için.",planSoon:"Yakında",planCtaNet:"NetTools ile başla",planCtaHub:"Hub'da iş aramaya başla"}
   };
   function t(lang,key){var d=DICT[lang]||{};if(d[key]!=null)return d[key];if(DICT.en[key]!=null)return DICT.en[key];return DICT.ar[key]||"";}
   var currentLang="ar";
@@ -286,6 +978,7 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
     var els=document.querySelectorAll("[data-i18n]");
     for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i18n");els[i].textContent=t(lang,k);}
     var ll=document.getElementById("langLabel");if(ll)ll.textContent=LANG_NAMES[lang]||lang;
+    updateLangMenu();
     try{localStorage.setItem("amr-lang-v1",lang);}catch(e){}
     updateThemeLabel();
   }
@@ -299,10 +992,65 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
     try{localStorage.setItem("amr-theme-v1",dark?"dark":"light");}catch(e){}
     updateThemeLabel();
   }
-  function cycleLang(){
-    var i=LANGS.indexOf(currentLang);
-    applyLang(LANGS[(i+1)%LANGS.length]);
+/* ROUND22-LANG-MENU v1 (portal): the header language button opens a
+   dropdown menu listing all 7 languages (one tap to pick) instead of
+   cycling through them. Reuses applyLang() and the shared key
+   'amr-lang-v1'; no translation or fallback logic changed.
+   NOTE: the portal script is an IIFE, so these functions are NOT global.
+   Menu items therefore have NO inline onclick (see
+   lang-menu-portal.html); their clicks are bound in change P-5 below.
+   Place this whole block INSIDE the IIFE, replacing cycleLang(). */
+function langMenuItems(){ return Array.prototype.slice.call(document.querySelectorAll('#langMenu [role="menuitemradio"]')); }
+function updateLangMenu(){
+  var m = document.getElementById('langMenu'); if (!m) return;
+  var items = langMenuItems();
+  for (var i = 0; i < items.length; i++) {
+    var on = items[i].getAttribute('data-lang') === currentLang;
+    items[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    if (on) items[i].classList.add('on'); else items[i].classList.remove('on');
   }
+}
+function openLangMenu(){
+  var m = document.getElementById('langMenu'), b = document.getElementById('langBtn');
+  if (!m || !b) return;
+  m.hidden = false; b.setAttribute('aria-expanded', 'true'); updateLangMenu();
+  /* Clamp inside the viewport: the button sits near a screen edge in
+     RTL/LTR, so a fixed 190px menu can stick out past the edge (HR did
+     in both directions at 360px). Shift it back with a transform. */
+  var r = m.getBoundingClientRect();
+  var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth;
+  /* visualViewport: on NetTools the layout viewport expands past 360px
+     (pre-existing wide content), so innerWidth alone would let the
+     menu sit past the visible screen edge. */
+  var dx = 0;
+  if (r.right > vw - 8) dx = (vw - 8) - r.right;
+  if (r.left + dx < 8) dx = 8 - r.left;
+  m.style.transform = dx ? ('translateX(' + dx + 'px)') : '';
+  var cur = m.querySelector('.on') || langMenuItems()[0];
+  if (cur) cur.focus();
+}
+function closeLangMenu(refocus){
+  var m = document.getElementById('langMenu'), b = document.getElementById('langBtn');
+  if (!m || !b || m.hidden) return;
+  m.hidden = true; b.setAttribute('aria-expanded', 'false'); m.style.transform = '';
+  if (refocus) b.focus();
+}
+function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) openLangMenu(); else closeLangMenu(false); }
+function selectLangMenu(l){ applyLang(l); closeLangMenu(false); }
+function cycleLang(){ toggleLangMenu(); }
+document.addEventListener('click', function(ev){ var w = (ev.target && ev.target.closest) ? ev.target.closest('.lang-wrap') : null; if (!w) closeLangMenu(false); });
+document.addEventListener('keydown', function(ev){
+  var m = document.getElementById('langMenu'); if (!m || m.hidden) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closeLangMenu(true); return; }
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    ev.preventDefault();
+    var items = langMenuItems(); if (!items.length) return;
+    var idx = items.indexOf(document.activeElement);
+    if (idx < 0) idx = (ev.key === 'ArrowDown') ? -1 : 0;
+    var next = (ev.key === 'ArrowDown') ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+    items[next].focus();
+  }
+});
   try{
     var savedLang=null;try{savedLang=localStorage.getItem("amr-lang-v1");}catch(e){}
     applyLang(savedLang||"ar");
@@ -315,8 +1063,14 @@ footer .foot-mark svg{display:block;margin:0 auto 10px}
     else updateThemeLabel();
   }catch(e){}
   try{
-    var lb=document.getElementById("langBtn");if(lb)lb.addEventListener("click",cycleLang);
+    var lb=document.getElementById("langBtn");if(lb)lb.addEventListener("click",function(ev){toggleLangMenu(ev);});
+    var __mi=document.querySelectorAll("#langMenu [data-lang]");
+    for(var __q=0;__q<__mi.length;__q++){__mi[__q].addEventListener("click",function(){selectLangMenu(this.getAttribute("data-lang"));});}
     var tb=document.getElementById("themeBtn");if(tb)tb.addEventListener("click",function(){applyTheme(!document.body.classList.contains("dark"));});
+  }catch(e){}
+  try{
+    var ea=document.getElementById("expandAllBtn");if(ea)ea.addEventListener("click",function(){var ds=document.querySelectorAll("details.round");for(var i=0;i<ds.length;i++)ds[i].open=true;});
+    var ca=document.getElementById("collapseAllBtn");if(ca)ca.addEventListener("click",function(){var ds=document.querySelectorAll("details.round");for(var i=0;i<ds.length;i++)ds[i].open=false;});
   }catch(e){}
   window.__portal={applyLang:applyLang,cycleLang:cycleLang,applyTheme:applyTheme,getLang:function(){return currentLang;},langs:LANGS};
 })();

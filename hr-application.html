@@ -149,6 +149,14 @@
   tbody tr:hover{background:var(--surface-2)}
   tbody tr:last-child td{border-bottom:0}
   .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);background:var(--surface)}
+  /* ---- Monthly attendance grid ---- */
+  .att-mo td{text-align:center;min-width:34px}
+  .att-mo td:first-child,.att-mo th:first-child{text-align:start;min-width:130px}
+  .att-mo td.mo-p{color:var(--good);font-weight:700}
+  .att-mo td.mo-l{color:var(--late);font-weight:700}
+  .att-mo td.mo-a{color:var(--bad);font-weight:700}
+  .att-mo td.mo-v{color:var(--accent);font-weight:700}
+  .att-mo td.mo-n{color:var(--muted)}
   .badge{display:inline-block;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;letter-spacing:.2px}
   .badge.pending{background:var(--warn-bg);color:var(--warn)}
   .badge.approved,.badge.present{background:var(--good-bg);color:var(--good)}
@@ -194,6 +202,14 @@
   .toolbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
   .toolbar button{height:36px;background:rgba(255,255,255,.12);color:var(--on-brand);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;transition:background-color .15s ease;display:inline-flex;align-items:center;gap:var(--sp-2)}
   .toolbar button:hover{background:rgba(255,255,255,.22)}
+/* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button). */
+.lang-wrap{position:relative;flex:none}
+#langBtn::after{content:"\u25be";font-size:11px;line-height:1}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:50}
+.lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start}
+.lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
+.lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
+.lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
   .toolbar select{height:36px;background:rgba(255,255,255,.12);color:var(--on-brand);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;width:auto}
   .toolbar select option{color:var(--select-option-ink)}
   .checkline{display:flex;gap:8px;align-items:center;font-size:14px}
@@ -485,7 +501,7 @@
   </div>
   </div>
   <div class="toolbar noprint">
-    <button id="langBtn" onclick="toggleLang()">English</button>
+    <div class="lang-wrap"><button id="langBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
     <button id="darkBtn" onclick="toggleDark()">الوضع الليلي</button>
     <select id="roleSel" onchange="setRole(this.value)" title="الدور / Role">
       <option value="admin" data-i18n="role_admin">مسؤول</option>
@@ -657,6 +673,10 @@
         <div><label data-i18n="lbl_ins_wage">الأجر التأميني (جنيه — اختياري)</label><input id="fInsWage" type="number" min="0" placeholder="افتراضياً = الراتب الأساسي"></div>
       </div>
       <div class="row">
+        <div><label data-i18n="lbl_hazard">بدل خطر (جنيه)</label><input id="fHazard" type="number" min="0" placeholder="0"></div>
+        <div><p class="muted field-note" data-i18n="lbl_hazard_note">يُحدَّد بدل الخطر من اللائحة الداخلية والعقد، وليس من القانون — ويُضاف إلى إجمالي البدلات في كشف الراتب.</p></div>
+      </div>
+      <div class="row">
         <div><label data-i18n="lbl_ins_number">الرقم التأميني (اختياري)</label><input id="fInsNumber" type="text" placeholder="مثال: 100123456"></div>
         <div><p class="muted field-note" data-i18n="lbl_ins_number_note">يُستخدم في تقرير التأمينات الشهرية. اتركه فارغاً إذا لم يكن معروفاً.</p></div>
       </div>
@@ -677,8 +697,8 @@
         </div>
       </div>
       <div class="row">
-        <div><label data-i18n="lbl_leave_annual">الإجازات السنوية المستحقة (يوم)</label><input id="fLeaveAnnual" type="number" min="0" placeholder="21"></div>
-        <div><p class="muted field-note" data-i18n="lbl_leave_annual_note">الرصيد السنوي القياسي 21 يوماً حسب قانون العمل المصري، ويمكن تعديله لكل موظف.</p></div>
+        <div><label data-i18n="lbl_leave_annual">الإجازات السنوية المستحقة (يوم)</label><input id="fLeaveAnnual" type="number" min="0" placeholder="15"></div>
+        <div><p class="muted field-note" data-i18n="lbl_leave_annual_note">المستحق السنوي حسب قانون العمل (م124): 15 يوماً في السنة الأولى، و21 يوماً من السنة الثانية، و30 يوماً بعد 10 سنوات خدمة أو بلوغ سن 50، و45 يوماً لذوي الإعاقة وقصار القامة، و+7 أيام للأعمال الخطرة أو المناطق النائية — ويمكن تعديله لكل موظف.</p></div>
       </div>
       <div class="actions">
         <button class="btn" onclick="saveEmployee()" data-i18n="btn_save_emp">حفظ الموظف</button>
@@ -711,6 +731,22 @@
       <div class="wrap"><table>
         <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_shift">الوردية</th><th data-i18n="th_status">الحالة</th><th data-i18n="th_in">وقت الحضور</th><th data-i18n="th_out">وقت الانصراف</th><th data-i18n="th_ot">ساعات إضافية</th></tr></thead>
         <tbody id="attRows"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="att_mo_title">الحضور الشهري</h2>
+      <div class="row">
+        <div><label data-i18n="lbl_month">اختر الشهر</label><input type="month" id="attMonthGrid" onchange="renderAttMonth()"></div>
+      </div>
+      <p class="muted" data-i18n="att_mo_legend">✓ حاضر (الأصفر = متأخر) — ✗ غائب — إ إجازة — – بلا سجل</p>
+      <p class="muted" data-i18n="att_mo_note">الأيام بلا سجل ليست غياباً — تظهر كـ «بلا سجل» ولا تُحسب في ملخص الغياب. يوم الإجازة المعتمدة يظهر كإجازة لا كغياب. الجدول للعرض فقط ولا ينشئ سجلات حضور.</p>
+      <div class="wrap"><table class="att-mo">
+        <thead id="attMoHead"></thead>
+        <tbody id="attMoRows"></tbody>
+      </table></div>
+      <div class="wrap" style="margin-top:12px"><table>
+        <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="att_mo_th_present">حضور</th><th data-i18n="att_mo_th_absent">غياب</th><th data-i18n="att_mo_th_leave">إجازة</th><th data-i18n="att_mo_th_norec">بلا سجل</th></tr></thead>
+        <tbody id="attMoSumRows"></tbody>
       </table></div>
     </div>
     <div class="card">
@@ -747,11 +783,11 @@
       </div>
       <p id="lvHolNote" class="note" style="display:none"></p>
       <div class="actions"><button class="btn" onclick="addLeave()" data-i18n="btn_lv_submit">تقديم الطلب</button></div>
-      <p class="muted" data-i18n="lv_note">عند اعتماد طلب إجازة سنوية أو عارضة يُخصم عدد الأيام تلقائياً من رصيد الإجازات السنوية للموظف (العارضة تُخصم من السنوية). الرفض لا يخصم شيئاً، وأنواع الإجازات الأخرى لا تُخصم من الرصيد السنوي.</p>
+      <p class="muted" data-i18n="lv_note">عند اعتماد طلب إجازة سنوية أو عارضة يُخصم عدد الأيام تلقائياً من رصيد الإجازات السنوية للموظف (العارضة تُخصم من السنوية). الرفض لا يخصم شيئاً، وأنواع الإجازات الأخرى لا تُخصم من الرصيد السنوي. إجازة الأبوة (م128): يوم واحد مدفوع الأجر في يوم الولادة، لا تُخصم من الرصيد السنوي، بحد أقصى 3 مرات طوال الخدمة. إجازة الدراسة (م126): أيام الامتحان الفعلية بأجر ولا تُخصم من الرصيد السنوي، بشرط إخطار صاحب العمل قبلها بـ 10 أيام على الأقل وإثبات دخول الامتحان فعلاً.</p>
     </div>
     <div class="card">
       <h2 data-i18n="lv_bal_title">أرصدة الإجازات السنوية</h2>
-      <p class="muted" data-i18n="lv_bal_note">المستحق السنوي القياسي 21 يوماً حسب قانون العمل المصري. «المستخدم» = أيام الإجازات السنوية المعتمدة هذا العام، و«المتبقي» هو الرصيد الحالي الذي يُخصم منه عند اعتماد أي طلب.</p>
+      <p class="muted" data-i18n="lv_bal_note">المستحق السنوي حسب قانون العمل (م124): 15 يوماً في السنة الأولى (بالتناسب لمن قضى 6–12 شهراً)، و21 يوماً من السنة الثانية، و30 يوماً بعد 10 سنوات خدمة أو بلوغ سن 50، و45 يوماً لذوي الإعاقة وقصار القامة، و+7 أيام للأعمال الخطرة أو المناطق النائية. «المستخدم» = أيام الإجازات السنوية المعتمدة هذا العام، و«المتبقي» هو الرصيد الحالي الذي يُخصم منه عند اعتماد أي طلب.</p>
       <p class="muted" data-i18n="lv_sick_note">الإجازة المرضية: 75% من الأجر التأميني لأول 90 يوماً و85% للتسعين يوماً التالية، بحد أقصى 180 يوماً في السنة (وفق نظام التأمينات الاجتماعية) — ولا تُخصم من الرصيد السنوي.</p>
       <p class="muted" data-i18n="lv_sick_ind_note">مقياس المادة 131 فقرة ثانية — خاص بالمنشآت الصناعية الخاضعة لقانون 15 لسنة 2017 فقط: كل 3 سنوات خدمة، 3 أشهر بأجر كامل + 6 أشهر بـ 85% + 3 أشهر بـ 75%، إذا قررت الجهة الطبية احتمال الشفاء، مع خصم ما يدفعه التأمين الاجتماعي.</p>
       <div class="wrap"><table>
@@ -1361,7 +1397,7 @@
         <div><label data-i18n="ct_probation">فترة الاختبار (شهر)</label><input id="ctProbation" type="number" min="0" max="3" value="3"></div>
       </div>
       <div class="row">
-        <div><label data-i18n="ct_leave">الإجازة السنوية (يوم)</label><input id="ctLeave" type="number" min="0" value="21"></div>
+        <div><label data-i18n="ct_leave">الإجازة السنوية (يوم)</label><input id="ctLeave" type="number" min="0" value="15"></div>
         <div><label data-i18n="ct_location">مكان العمل</label><input id="ctLocation" data-i18n-ph="ph_ct_location" placeholder="مثال: مقر الشركة"></div>
       </div>
       <div class="actions"><button class="btn" onclick="generateContract()" data-i18n="ct_generate">إنشاء العقد</button>
@@ -1616,6 +1652,11 @@
     <div class="card">
       <h2 data-i18n="guide_title">كيف تستخدم التطبيق</h2>
       <p class="muted" data-i18n="guide_sub">دليل سريع خطوة بخطوة لأهم الأقسام — ابدأ من هنا لو أول مرة تستخدم التطبيق.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="guide_why_t">ليه التطبيق ده موجود</h2>
+      <p data-i18n="guide_why_b">التطبيق ده اتبنى عشان موظف الـ HR في المصنع المصري يبطل يشتغل بإيده — الحضور والمرتبات والإجازات والتأمينات بقانون العمل الجديد، في مكان واحد مجاناً من المتصفح.</p>
+      <p><a href="index.html#plan" data-i18n="guide_why_link">اقرأ خطتنا كاملة</a></p>
     </div>
     <div class="card">
       <h2 data-i18n="guide_steps_t">الأقسام الأساسية</h2>
@@ -1873,6 +1914,7 @@ function migrate(){
       } else e.deptId = '';
     }
     if (e.allowances === undefined) e.allowances = 0;
+    if (e.hazardAllowance === undefined) e.hazardAllowance = 0; /* ROUND 22: old stored records have no hazard field — behaves as 0 */
     if (e.insKind === undefined) e.insKind = 'amount';
     if (e.insValue === undefined) e.insValue = 0;
     if (e.contractEnd === undefined) e.contractEnd = '';
@@ -2493,9 +2535,10 @@ function saveEmployee(){
   var deptId = document.getElementById('fDept').value;
   var salary = +document.getElementById('fSalary').value || 0;
   var leave = +document.getElementById('fLeave').value || 0;
-  var leaveAnnual = document.getElementById('fLeaveAnnual').value === '' ? 21 : (+document.getElementById('fLeaveAnnual').value || 0);
+  var leaveAnnual = document.getElementById('fLeaveAnnual').value === '' ? 15 : (+document.getElementById('fLeaveAnnual').value || 0); /* Art. 124: new hire = 15 days in the first year */
   var contractEnd = document.getElementById('fContractEnd').value || '';
   var allowances = +document.getElementById('fAllowances').value || 0;
+  var hazardAllowance = +document.getElementById('fHazard').value || 0;
   var insKind = document.getElementById('fInsKind').value;
   var insValue = +document.getElementById('fInsValue').value || 0;
   var insWage = document.getElementById('fInsWage').value;
@@ -2505,16 +2548,16 @@ function saveEmployee(){
   if (!name){ alert('من فضلك أدخل اسم الموظف'); return; }
   if (editingId){
     var e = empById(editingId);
-    if (e){ e.name=name; e.title=title; e.deptId=deptId; e.dept=deptNameOf({deptId:deptId}); e.salary=salary; e.leaveBalance=leave; e.leaveAnnual=leaveAnnual; e.contractEnd=contractEnd; e.allowances=allowances; e.insKind=insKind; e.insValue=insValue; e.insWage=insWage; e.insNumber=insNumber; e.shift=shift; }
+    if (e){ e.name=name; e.title=title; e.deptId=deptId; e.dept=deptNameOf({deptId:deptId}); e.salary=salary; e.leaveBalance=leave; e.leaveAnnual=leaveAnnual; e.contractEnd=contractEnd; e.allowances=allowances; e.hazardAllowance=hazardAllowance; e.insKind=insKind; e.insValue=insValue; e.insWage=insWage; e.insNumber=insNumber; e.shift=shift; }
     cancelEdit();
   } else {
-    data.employees.push({id:uid(), name:name, title:title, dept:deptNameOf({deptId:deptId}), deptId:deptId, salary:salary, leaveBalance:leave, leaveAnnual:leaveAnnual, contractEnd:contractEnd, allowances:allowances, insKind:insKind, insValue:insValue, insWage:insWage, insNumber:insNumber, shift:shift});
+    data.employees.push({id:uid(), name:name, title:title, dept:deptNameOf({deptId:deptId}), deptId:deptId, salary:salary, leaveBalance:leave, leaveAnnual:leaveAnnual, contractEnd:contractEnd, allowances:allowances, hazardAllowance:hazardAllowance, insKind:insKind, insValue:insValue, insWage:insWage, insNumber:insNumber, shift:shift});
   }
   data.demo = false;
   save(); renderAll();
   document.getElementById('fName').value=''; document.getElementById('fTitle').value='';
   document.getElementById('fSalary').value=''; document.getElementById('fLeave').value=''; document.getElementById('fLeaveAnnual').value='';
-  document.getElementById('fContractEnd').value=''; document.getElementById('fAllowances').value=''; document.getElementById('fInsValue').value='';
+  document.getElementById('fContractEnd').value=''; document.getElementById('fAllowances').value=''; document.getElementById('fHazard').value=''; document.getElementById('fInsValue').value='';
   document.getElementById('fInsWage').value=''; document.getElementById('fInsNumber').value=''; document.getElementById('fShift').value='day';
 }
 function editEmployee(id){
@@ -2528,6 +2571,7 @@ function editEmployee(id){
   document.getElementById('fLeaveAnnual').value = (e.leaveAnnual!==undefined && e.leaveAnnual!==null) ? e.leaveAnnual : 21;
   document.getElementById('fContractEnd').value = e.contractEnd || '';
   document.getElementById('fAllowances').value = e.allowances || 0;
+  document.getElementById('fHazard').value = e.hazardAllowance || 0;
   document.getElementById('fInsKind').value = e.insKind || 'amount';
   document.getElementById('fInsValue').value = e.insValue || 0;
   document.getElementById('fInsWage').value = (e.insWage!==undefined && e.insWage!=='' && e.insWage!==null) ? e.insWage : '';
@@ -2613,6 +2657,7 @@ function showEmpFile(id){
     '<div><b>'+t('lbl_shift')+'</b>'+esc(shiftLabel(e))+'</div>' +
     '<div><b>'+t('lbl_salary')+'</b>'+fmt(e.salary||0)+' '+t('unit_egp')+'</div>' +
     '<div><b>'+t('lbl_allowances')+'</b>'+fmt(e.allowances||0)+' '+t('unit_egp')+'</div>' +
+    (e.hazardAllowance ? '<div><b>'+t('lbl_hazard')+'</b>'+fmt(e.hazardAllowance)+' '+t('unit_egp')+'</div>' : '') +
     '<div><b>'+t('lbl_ins_wage')+'</b>'+((e.insWage!==undefined && e.insWage!=='' && e.insWage!==null) ? fmt(e.insWage) : '—')+'</div>' +
     '<div><b>'+t('lbl_contract_end')+'</b>'+(e.contractEnd||'—')+'</div>' +
     '<div><b>'+t('lbl_leave_bal')+'</b>'+(e.leaveBalance||0)+' '+t('unit_day')+'</div>' +
@@ -2715,6 +2760,7 @@ function renderAttendance(){
   }
   document.getElementById('attRows').innerHTML = rows || '<tr><td colspan="6" class="muted">'+t('att_empty')+'</td></tr>';
   renderLateEarly();
+  renderAttMonth();
 }
 function setAtt(id, field, value){
   for (var i=0;i<data.attendance.length;i++){
@@ -2796,6 +2842,63 @@ function renderLateEarly(){
   }
   document.getElementById('attLeRows').innerHTML = rows || '<tr><td colspan="7" class="muted">'+t('att_le_empty')+'</td></tr>';
   document.getElementById('attLeSummary').textContent = tf('att_le_summary', {late:lateCount, early:earlyCount});
+}
+
+/* ---------- Monthly attendance grid (view-only) ----------
+   Reads stored records directly — NEVER calls attRecord(), so viewing
+   the grid creates no attendance records. Days with no record show as
+   "no record" and are NOT counted as absence. An approved leave day
+   (any type, from<=day<=to) shows as leave, not absence. */
+function attMonthDays(m){
+  var p = String(m||'').split('-');
+  if (p.length < 2) return 31;
+  return new Date(+p[0], +p[1], 0).getDate();
+}
+function attRecFind(date, empId){
+  for (var i=0;i<data.attendance.length;i++){
+    var a = data.attendance[i];
+    if (a.date===date && a.empId===empId) return a;
+  }
+  return null;
+}
+function attLeaveOn(date, empId){
+  for (var i=0;i<data.leaves.length;i++){
+    var lv = data.leaves[i];
+    if (lv.empId===empId && lv.status==='approved' && lv.from && lv.to && date>=lv.from && date<=lv.to) return lv;
+  }
+  return null;
+}
+function renderAttMonth(){
+  var inp = document.getElementById('attMonthGrid');
+  if (!inp) return;
+  var m = inp.value || monthStr();
+  inp.value = m;
+  var days = attMonthDays(m);
+  var head = '<tr><th>'+t('th_emp')+'</th>';
+  for (var d=1;d<=days;d++) head += '<th>'+d+'</th>';
+  head += '</tr>';
+  document.getElementById('attMoHead').innerHTML = head;
+  var rows = '', sums = '';
+  for (var i=0;i<data.employees.length;i++){
+    var e = data.employees[i];
+    var pr = 0, ab = 0, lv = 0, nr = 0;
+    var r = '<tr><td>'+esc(e.name)+'</td>';
+    for (var d2=1;d2<=days;d2++){
+      var ds = m + '-' + ('0'+d2).slice(-2);
+      var lvRec = attLeaveOn(ds, e.id);
+      if (lvRec){ r += '<td class="mo-v" title="'+esc(lvRec.type||'')+'">'+t('att_mo_lv_sym')+'</td>'; lv++; continue; }
+      var a = attRecFind(ds, e.id);
+      if (!a){ r += '<td class="mo-n">–</td>'; nr++; continue; }
+      if (a.status==='absent'){ r += '<td class="mo-a">✗</td>'; ab++; }
+      else if (a.status==='late'){ r += '<td class="mo-l" title="'+stx('late')+'">✓</td>'; pr++; }
+      else { r += '<td class="mo-p">✓</td>'; pr++; }
+    }
+    r += '</tr>';
+    rows += r;
+    sums += '<tr><td>'+esc(e.name)+'</td><td>'+pr+'</td><td>'+ab+'</td><td>'+lv+'</td><td>'+nr+'</td></tr>';
+  }
+  document.getElementById('attMoRows').innerHTML = rows || '<tr><td colspan="'+(days+1)+'" class="muted">'+t('att_empty')+'</td></tr>';
+  document.getElementById('attMoSumRows').innerHTML = sums || '<tr><td colspan="5" class="muted">'+t('att_empty')+'</td></tr>';
 }
 
 /* ---------- Attendance import (CSV) ---------- */
@@ -3241,7 +3344,8 @@ function payrollFor(empId, month){
   var e = empById(empId); if (!e) return null;
   var s = data.settings || defaultSettings();
   var basic = +e.salary||0;
-  var allowances = +e.allowances||0;
+  var hazard = +e.hazardAllowance||0; /* ROUND 22: hazard allowance, set by the user (by-laws + contract); 0 for old records */
+  var allowances = (+e.allowances||0) + hazard; /* total allowances = monthly allowances + hazard allowance */
   var otH = overtimeHours(empId, month);
   var rate = hourlyRate(e);
   var otPay = overtimePay(empId, month);
@@ -3259,7 +3363,7 @@ function payrollFor(empId, month){
   var inst = 0;
   for (var i=0;i<data.advances.length;i++) if (data.advances[i].empId===empId) inst += monthDeduction(data.advances[i], month);
   var net = basic + allowances + otPay - empIns - tax - martyrs - extraIns - pen + bon - inst;
-  return {emp:e, basic:basic, allowances:allowances, otHours:otH, rate:rate, otPay:otPay, otDetail:otDetail, insEmpRate:ip.emp, insErRate:ip.er, insurable:insW, insurance:empIns, employerInsurance:erIns, tax:tax, martyrs:martyrs, extraInsurance:extraIns, penalties:pen, bonuses:bon, installment:inst, gross:gross, net:net};
+  return {emp:e, basic:basic, allowances:allowances, hazard:hazard, otHours:otH, rate:rate, otPay:otPay, otDetail:otDetail, insEmpRate:ip.emp, insErRate:ip.er, insurable:insW, insurance:empIns, employerInsurance:erIns, tax:tax, martyrs:martyrs, extraInsurance:extraIns, penalties:pen, bonuses:bon, installment:inst, gross:gross, net:net};
 }
 function renderPayroll(){
   var m = document.getElementById('payMonth').value || monthStr();
@@ -3285,6 +3389,7 @@ function showPayslip(empId){
     '<table><tbody>' +
     '<tr><td>'+t('ps_basic')+'</td><td>' + fmt(p.basic) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_allow')+'</td><td>' + fmt(p.allowances) + ' '+t('unit_egp')+'</td></tr>' +
+    (p.hazard ? '<tr><td>'+t('ps_hazard')+'</td><td>' + fmt(p.hazard) + ' '+t('unit_egp')+'</td></tr>' : '') +
     '<tr><td>'+t('ps_ot')+' (' + p.otHours + ' ساعة × ' + fmt(p.rate) + (p.otDetail ? ' — ' + p.otDetail : '') + ')</td><td>' + fmt(p.otPay) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_ins_emp')+' (' + (p.insEmpRate!==undefined ? p.insEmpRate : (+s.insEmployeeRate||0)) + '% من الأجر التأميني ' + fmt(p.insurable) + ')</td><td>− ' + fmt(p.insurance) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_tax')+'</td><td>− ' + fmt(p.tax) + ' '+t('unit_egp')+'</td></tr>' +
@@ -3510,6 +3615,7 @@ function renderMyFile(){
     '<div><b>'+t('lbl_shift')+'</b>'+esc(shiftLabel(e))+'</div>' +
     '<div><b>'+t('lbl_salary')+'</b>'+fmt(e.salary||0)+' '+t('unit_egp')+'</div>' +
     '<div><b>'+t('lbl_allowances')+'</b>'+fmt(e.allowances||0)+' '+t('unit_egp')+'</div>' +
+    (e.hazardAllowance ? '<div><b>'+t('lbl_hazard')+'</b>'+fmt(e.hazardAllowance)+' '+t('unit_egp')+'</div>' : '') +
     '<div><b>'+t('lbl_contract_end')+'</b>'+(e.contractEnd||'—')+'</div>' +
     '<div><b>'+t('lbl_leave_bal')+'</b>'+b.remaining+' '+t('unit_day')+'</div>' +
     '</div>';
@@ -3520,6 +3626,7 @@ function renderMyFile(){
     h += '<div class="wrap"><table><tbody>' +
     '<tr><td>'+t('ps_basic')+'</td><td>'+fmt(p.basic)+' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_allow')+'</td><td>'+fmt(p.allowances)+' '+t('unit_egp')+'</td></tr>' +
+    (p.hazard ? '<tr><td>'+t('ps_hazard')+'</td><td>'+fmt(p.hazard)+' '+t('unit_egp')+'</td></tr>' : '') +
     '<tr><td>'+t('ps_ot')+' ('+p.otHours+' '+t('unit_hour')+')</td><td>'+fmt(p.otPay)+' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_ins_emp')+'</td><td>− '+fmt(p.insurance)+' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_tax')+'</td><td>− '+fmt(p.tax)+' '+t('unit_egp')+'</td></tr>' +
@@ -3852,7 +3959,7 @@ function hireCandidate(id){
   if (!c) return;
   var salary = prompt('الراتب الشهري للموظف الجديد (جنيه):', '');
   if (salary === null) return;
-  data.employees.push({id:uid(), name:c.name, title:c.position, dept:deptNameOf({deptId:c.deptId}), deptId:c.deptId||'', salary:+salary||0, leaveBalance:15, contractEnd:'', allowances:0, insKind:'amount', insValue:0, insWage:'', shift:'day'});
+  data.employees.push({id:uid(), name:c.name, title:c.position, dept:deptNameOf({deptId:c.deptId}), deptId:c.deptId||'', salary:+salary||0, leaveBalance:15, leaveAnnual:15, contractEnd:'', allowances:0, hazardAllowance:0, insKind:'amount', insValue:0, insWage:'', shift:'day'}); /* new hire: Art. 124 first-year entitlement = 15 days */
   c.status = 'hired';
   data.demo = false;
   save(); renderRecruitment(); renderDashboard(); renderEmployees();
@@ -4480,7 +4587,7 @@ function renderContracts(){
   if (!document.getElementById('ctStart').value) document.getElementById('ctStart').value = todayStr();
   if (!document.getElementById('ctHours').value) document.getElementById('ctHours').value = 8;
   if (!document.getElementById('ctProbation').value) document.getElementById('ctProbation').value = 3;
-  if (!document.getElementById('ctLeave').value) document.getElementById('ctLeave').value = 21;
+  if (!document.getElementById('ctLeave').value) document.getElementById('ctLeave').value = 15; /* Art. 124: contract at hiring = first year = 15 days */
   toggleCtEnd();
 }
 function toggleCtEnd(){
@@ -4491,7 +4598,7 @@ function fillContractEmp(){
   var e = empById(document.getElementById('ctEmp').value);
   if (!e) return;
   document.getElementById('ctSalary').value = (+e.salary||0);
-  document.getElementById('ctLeave').value = (e.leaveAnnual!==undefined && e.leaveAnnual!==null) ? e.leaveAnnual : 21;
+  document.getElementById('ctLeave').value = (e.leaveAnnual!==undefined && e.leaveAnnual!==null) ? e.leaveAnnual : 15; /* Art. 124 first year */
 }
 function generateContract(){
   var e = empById(document.getElementById('ctEmp').value);
@@ -4505,7 +4612,7 @@ function generateContract(){
   var salary = +document.getElementById('ctSalary').value || 0;
   var hours = +document.getElementById('ctHours').value || 8;
   var prob = +document.getElementById('ctProbation').value || 0;
-  var leave = +document.getElementById('ctLeave').value || 21;
+  var leave = +document.getElementById('ctLeave').value || 15; /* Art. 124 first year */
   var loc = document.getElementById('ctLocation').value.trim() || '—';
   if (!company || !start){ alert(t('ct_need')); return; }
   if (type==='fixed' && (!end || end<=start)){ alert(t('ct_need_end')); return; }
@@ -5347,6 +5454,9 @@ var I18N = {
   guide_tip1:{ar:'كل بياناتك محفوظة في متصفحك فقط — صدّر نسخة احتياطية JSON من الصفحة الرئيسية بانتظام.',en:'All your data is stored only in your browser — export a JSON backup from the home page regularly.',fr:'Toutes vos données sont stockées uniquement dans votre navigateur — exportez régulièrement une sauvegarde JSON depuis la page d’accueil.',it:'Tutti i tuoi dati sono salvati solo nel browser — esporta regolarmente un backup JSON dalla home page.',es:'Todos tus datos se guardan solo en tu navegador — exporta regularmente una copia de seguridad JSON desde la página principal.',de:'Alle Ihre Daten werden nur in Ihrem Browser gespeichert — exportieren Sie regelmäßig ein JSON-Backup von der Startseite.',tr:'Tüm verileriniz yalnızca tarayıcınızda saklanır — ana sayfadan düzenli olarak JSON yedeği alın.'},
   guide_tip2:{ar:'بدّل اللغة من زر اللغة في الأعلى، وبدّل الوضع الليلي من زر «الوضع الليلي».',en:'Switch language from the language button at the top, and switch dark mode from the “Dark mode” button.',fr:'Changez de langue avec le bouton de langue en haut, et de mode sombre avec le bouton « Mode sombre ».',it:'Cambia lingua dal pulsante in alto e la modalità scura dal pulsante «Modalità scura».',es:'Cambia el idioma con el botón de idioma de arriba y el modo oscuro con el botón «Modo oscuro».',de:'Wechseln Sie die Sprache über die Sprachtaste oben und den Dunkelmodus über die Schaltfläche „Dunkelmodus“.',tr:'Dili üstteki dil düğmesinden, koyu modu “Koyu mod” düğmesinden değiştirin.'},
   guide_tip3:{ar:'لو دورك «موظف» سترى تبويب «ملفي» لعرض بياناتك وكشف راتبك — بدون تعديل.',en:'If your role is “Employee”, you will see the “My file” tab to view your details and payslip — read-only.',fr:'Si votre rôle est « Employé », vous verrez l’onglet « Mon dossier » pour consulter vos données et votre bulletin de paie — en lecture seule.',it:'Se il tuo ruolo è «Dipendente», vedrai la scheda «Il mio fascicolo» per consultare i tuoi dati e la busta paga — in sola lettura.',es:'Si tu rol es «Empleado», verás la pestaña «Mi expediente» para consultar tus datos y tu nómina — solo lectura.',de:'Wenn Ihre Rolle „Mitarbeiter“ ist, sehen Sie die Registerkarte „Meine Akte“, um Ihre Daten und Ihre Gehaltsabrechnung anzusehen — nur lesbar.',tr:'Rolünüz “Çalışan” ise bilgilerinizi ve bordronuzu görüntülemek için “Dosyam” sekmesini görürsünüz — salt okunur.'},
+  guide_why_t:{ar:'ليه التطبيق ده موجود',en:'Why this app exists',fr:'Pourquoi cette application existe',it:'Perché esiste questa app',es:'Por qué existe esta aplicación',de:'Warum es diese App gibt',tr:'Bu uygulama neden var'},
+  guide_why_b:{ar:'التطبيق ده اتبنى عشان موظف الـ HR في المصنع المصري يبطل يشتغل بإيده — الحضور والمرتبات والإجازات والتأمينات بقانون العمل الجديد، في مكان واحد مجاناً من المتصفح.',en:'This app was built so an HR employee in an Egyptian factory can stop working by hand — attendance, payroll, leave and insurance under the new labour law, in one free place in the browser.',fr:'Cette application a été créée pour qu’un employé RH dans une usine égyptienne arrête de travailler à la main — présences, paie, congés et assurances selon le nouveau code du travail, en un seul endroit gratuit dans le navigateur.',it:'Questa app è nata perché un impiegato HR in una fabbrica egiziana smetta di lavorare a mano — presenze, stipendi, ferie e assicurazioni secondo la nuova legge sul lavoro, in un unico posto gratuito nel browser.',es:'Esta aplicación se creó para que un empleado de RR. HH. en una fábrica egipcia deje de trabajar a mano — asistencia, nóminas, vacaciones y seguros según la nueva ley laboral, en un solo lugar gratuito en el navegador.',de:'Diese App wurde gebaut, damit ein HR-Mitarbeiter in einer ägyptischen Fabrik aufhört, von Hand zu arbeiten — Anwesenheit, Gehälter, Urlaub und Versicherungen nach dem neuen Arbeitsgesetz, an einem kostenlosen Ort im Browser.',tr:'Bu uygulama, Mısır’da bir fabrikada çalışan İK görevlisinin el ile çalışmayı bırakması için yapıldı — yeni iş kanununa göre devam, maaşlar, izinler ve sigorta, tarayıcıda tek bir ücretsiz yerde.'},
+  guide_why_link:{ar:'اقرأ خطتنا كاملة',en:'Read our full plan',fr:'Lire notre plan complet',it:'Leggi il nostro piano completo',es:'Lee nuestro plan completo',de:'Unseren vollständigen Plan lesen',tr:'Planımızın tamamını oku'},
   stat_emp:{ar:'إجمالي الموظفين', en:'Total employees'},
   stat_present:{ar:'حاضرون اليوم', en:'Present today'},
   stat_pending:{ar:'طلبات إجازة معلّقة', en:'Pending leave requests'},
@@ -5359,9 +5469,11 @@ var I18N = {
   lbl_salary:{ar:'الراتب الشهري (جنيه)', en:'Monthly salary (EGP)'},
   lbl_leave_bal:{ar:'رصيد الإجازات (يوم)', en:'Leave balance (days)'},
   lbl_leave_annual:{ar:'الإجازات السنوية المستحقة (يوم)', en:'Annual leave entitlement (days)'},
-  lbl_leave_annual_note:{ar:'الرصيد السنوي القياسي 21 يوماً حسب قانون العمل المصري، ويمكن تعديله لكل موظف.', en:'The standard annual entitlement is 21 days under Egyptian labour law; it can be adjusted per employee.'},
+  lbl_leave_annual_note:{ar:'المستحق السنوي حسب قانون العمل (م124): 15 يوماً في السنة الأولى، و21 يوماً من السنة الثانية، و30 يوماً بعد 10 سنوات خدمة أو بلوغ سن 50، و45 يوماً لذوي الإعاقة وقصار القامة، و+7 أيام للأعمال الخطرة أو المناطق النائية — ويمكن تعديله لكل موظف.', en:'Annual entitlement under the Labour Law (Art. 124): 15 days in the first year, 21 days from the second year, 30 days after 10 years of service or at age 50, 45 days for persons with disabilities or of short stature, and +7 days for hazardous work or remote areas — it can be adjusted per employee.'},
   lbl_contract_end:{ar:'نهاية العقد', en:'Contract end'},
   lbl_allowances:{ar:'البدلات الشهرية (جنيه)', en:'Monthly allowances (EGP)'},
+  lbl_hazard:{ar:'بدل خطر (جنيه)', en:'Hazard allowance (EGP)'},
+  lbl_hazard_note:{ar:'يُحدَّد بدل الخطر من اللائحة الداخلية والعقد، وليس من القانون — ويُضاف إلى إجمالي البدلات في كشف الراتب.', en:'Hazard allowance is set by the internal by-laws and the contract, not by law — it is added to total allowances on the payslip.'},
   lbl_ins_wage:{ar:'الأجر التأميني (جنيه — اختياري)', en:'Insurable wage (EGP — optional)'},
   lbl_shift:{ar:'الوردية', en:'Shift'},
   lbl_extra_ded:{ar:'خصم إضافي (اختياري)', en:'Extra deduction (optional)'},
@@ -5397,6 +5509,14 @@ var I18N = {
   att_le_th_actual:{ar:'الفعلي (حضور – انصراف)', en:'Actual (in – out)'},
   att_le_th_late:{ar:'دقائق التأخير', en:'Minutes late'},
   att_le_th_early:{ar:'دقائق الانصراف المبكر', en:'Minutes early'},
+  att_mo_title:{ar:'الحضور الشهري', en:'Monthly attendance'},
+  att_mo_note:{ar:'الأيام بلا سجل ليست غياباً — تظهر كـ «بلا سجل» ولا تُحسب في ملخص الغياب. يوم الإجازة المعتمدة يظهر كإجازة لا كغياب. الجدول للعرض فقط ولا ينشئ سجلات حضور.', en:'Days with no record are not absences — they show as “No record” and are not counted in the absence summary. An approved leave day shows as leave, not absence. This grid is view-only and creates no attendance records.'},
+  att_mo_legend:{ar:'✓ حاضر (الأصفر = متأخر) — ✗ غائب — إ إجازة — – بلا سجل', en:'✓ Present (amber = late) — ✗ Absent — L Leave — – No record'},
+  att_mo_lv_sym:{ar:'إ', en:'L'},
+  att_mo_th_present:{ar:'حضور', en:'Present'},
+  att_mo_th_absent:{ar:'غياب', en:'Absent'},
+  att_mo_th_leave:{ar:'إجازة', en:'Leave'},
+  att_mo_th_norec:{ar:'بلا سجل', en:'No record'},
   lv_new:{ar:'طلب إجازة جديد', en:'New leave request'},
   lbl_lv_type:{ar:'نوع الإجازة', en:'Leave type'},
   lv_annual:{ar:'سنوية', en:'Annual'},
@@ -5410,7 +5530,7 @@ var I18N = {
   lbl_from:{ar:'من تاريخ', en:'From date'},
   lbl_to:{ar:'إلى تاريخ', en:'To date'},
   btn_lv_submit:{ar:'تقديم الطلب', en:'Submit request'},
-  lv_note:{ar:'عند اعتماد طلب إجازة سنوية أو عارضة يُخصم عدد الأيام تلقائياً من رصيد الإجازات السنوية للموظف (العارضة تُخصم من السنوية). الرفض لا يخصم شيئاً، وأنواع الإجازات الأخرى لا تُخصم من الرصيد السنوي.', en:'When an annual or casual leave request is approved, the days are deducted automatically from the employee’s annual leave balance (casual leave is deducted from annual leave). Rejection deducts nothing, and other leave types do not deduct from the annual balance.'},
+  lv_note:{ar:'عند اعتماد طلب إجازة سنوية أو عارضة يُخصم عدد الأيام تلقائياً من رصيد الإجازات السنوية للموظف (العارضة تُخصم من السنوية). الرفض لا يخصم شيئاً، وأنواع الإجازات الأخرى لا تُخصم من الرصيد السنوي. إجازة الأبوة (م128): يوم واحد مدفوع الأجر في يوم الولادة، لا تُخصم من الرصيد السنوي، بحد أقصى 3 مرات طوال الخدمة. إجازة الدراسة (م126): أيام الامتحان الفعلية بأجر ولا تُخصم من الرصيد السنوي، بشرط إخطار صاحب العمل قبلها بـ 10 أيام على الأقل وإثبات دخول الامتحان فعلاً.', en:'When an annual or casual leave request is approved, the days are deducted automatically from the employee’s annual leave balance (casual leave is deducted from annual leave). Rejection deducts nothing, and other leave types do not deduct from the annual balance. Paternity leave (Art. 128): one paid day on the day of the child’s birth, not deducted from the annual balance, max 3 times in service. Study leave (Art. 126): actual exam days are paid and not deducted from the annual balance, provided the employer is notified at least 10 days ahead and proof of sitting the exam is given.'},
   lv_sick_note:{ar:'الإجازة المرضية: 75% من الأجر التأميني لأول 90 يوماً و85% للتسعين يوماً التالية، بحد أقصى 180 يوماً في السنة (وفق نظام التأمينات الاجتماعية) — ولا تُخصم من الرصيد السنوي.', en:'Sick leave: 75% of the insurable wage for the first 90 days and 85% for the next 90 days, up to 180 days per year (under the social insurance system) — and it is not deducted from the annual balance.'},
   lv_sick_ind_note:{ar:'مقياس المادة 131 فقرة ثانية — خاص بالمنشآت الصناعية الخاضعة لقانون 15 لسنة 2017 فقط: كل 3 سنوات خدمة، 3 أشهر بأجر كامل + 6 أشهر بـ 85% + 3 أشهر بـ 75%، إذا قررت الجهة الطبية احتمال الشفاء، مع خصم ما يدفعه التأمين الاجتماعي.', en:'Art. 131, second paragraph scale — for industrial establishments subject to Law 15/2017 only: every 3 years of service, 3 months on full pay + 6 months at 85% + 3 months at 75%, if the medical authority decides recovery is likely, less what social insurance pays.'},
   lv_list:{ar:'طلبات الإجازات', en:'Leave requests'},
@@ -5442,7 +5562,7 @@ var I18N = {
   badge_paid:{ar:'مسدَّدة', en:'Paid off'},
   ad_empty:{ar:'لا توجد سلف مسجلة بعد.', en:'No advances recorded yet.'},
   pay_title_m:{ar:'كشف رواتب شهر', en:'Payroll for month'},
-  pay_note:{ar:'أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية حسب نوعها: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (م121). التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني حتى 31 ديسمبر 2026، ومن 1 يناير 2027: 11.5% و19.25% (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12 — وهذه هي الطريقة الشهرية البسيطة (الضريبة السنوية ÷ 12)، بينما نظام المنظومة الموحدة لمصلحة الضرائب يحسب الضريبة تراكمياً، فقد تختلف الأرقام إذا تغيّر الأجر خلال السنة. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر.', en:'Hourly rate = salary ÷ 30 ÷ 8; overtime pay depends on type: day ×1.35 (+35%), night ×1.7 (+70%), weekly rest day ×2 with a substitute rest day the following week (Art. 121). Social insurance: employee 11% and employer 18.75% of the insurable wage until 31 December 2026, and from 1 January 2027: 11.5% and 19.25% (min/max from Settings). Income tax is calculated annually after insurance and the personal exemption, then divided by 12 — this is the simple monthly method (annual tax ÷ 12), while the Tax Authority unified payroll system computes tax cumulatively, so figures may differ if pay changes during the year. Net salary = salary + allowances + overtime pay − insurance − income tax − Martyrs Fund − penalties + bonuses − the advance installment due this month.'},
+  pay_note:{ar:'أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية حسب نوعها: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (م121). التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني حتى 31 ديسمبر 2026، ومن 1 يناير 2027: 11.5% و19.25% (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12 — وهذه هي الطريقة الشهرية البسيطة (الضريبة السنوية ÷ 12)، بينما نظام المنظومة الموحدة لمصلحة الضرائب يحسب الضريبة تراكمياً، فقد تختلف الأرقام إذا تغيّر الأجر خلال السنة. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر. البدلات (ومنها بدل الخطر) تحددها اللائحة الداخلية للمنشأة والعقد، ولا يحدد قانون العمل 14 لسنة 2025 قيمتها؛ والقانون يعرّف البدلات فقط بأنها ما يُعطى لقاء ظروف أو مخاطر معينة (م1)، ويوجب ذكر جميع المزايا النقدية والعينية في العقد (م89)، ويلزم المنشأة التي تستخدم 10 عمال فأكثر بإعداد لائحة تنظيم عمل تشمل الأجور (م137).', en:'Hourly rate = salary ÷ 30 ÷ 8; overtime pay depends on type: day ×1.35 (+35%), night ×1.7 (+70%), weekly rest day ×2 with a substitute rest day the following week (Art. 121). Social insurance: employee 11% and employer 18.75% of the insurable wage until 31 December 2026, and from 1 January 2027: 11.5% and 19.25% (min/max from Settings). Income tax is calculated annually after insurance and the personal exemption, then divided by 12 — this is the simple monthly method (annual tax ÷ 12), while the Tax Authority unified payroll system computes tax cumulatively, so figures may differ if pay changes during the year. Net salary = salary + allowances + overtime pay − insurance − income tax − Martyrs Fund − penalties + bonuses − the advance installment due this month. Allowances (including any hazard allowance) are set by the establishment’s internal by-laws and the contract — Labour Law 14/2025 does not fix their amounts; the law only defines allowances as what is given for specific conditions or risks (Art. 1), requires all cash and in-kind benefits to be stated in the contract (Art. 89), and requires establishments with 10 or more workers to issue internal work regulations covering wages (Art. 137).'},
   pay_minwage_note:{ar:'الحد الأدنى للأجور في القطاع الخاص 8,500 جنيه شهريًا من 1 يناير 2027 (كان 7,000 جنيه حتى 31 ديسمبر 2026)؛ وأجر الساعة 34 جنيهًا صافيًا؛ والعلاوة الدورية السنوية 3% على الأقل من الأجر التأميني بحد أدنى 350 جنيهًا؛ وقرار المجلس القومي للأجور صدر في اجتماع 15 نوفمبر 2026، ورقم القرار الرسمي المنشور لم يصدر بعد ويُستكمل فور صدوره عبر المتابعة الأسبوعية.', en:'The private-sector minimum wage is EGP 8,500 per month from 1 January 2027 (EGP 7,000 until 31 December 2026); the hourly wage is EGP 34 net; the annual periodic increment is at least 3% of the insurable wage, minimum EGP 350; the National Wage Council decision was taken at its meeting on 15 November 2026, and its official published decision number has not been issued yet — it will be added as soon as it is published, via the weekly law watch.'},
   th_basic:{ar:'الراتب', en:'Basic salary'},
   th_allow:{ar:'البدلات', en:'Allowances'},
@@ -5461,6 +5581,7 @@ var I18N = {
   ps_title:{ar:'كشف راتب', en:'Payslip'},
   ps_basic:{ar:'الراتب الأساسي', en:'Basic salary'},
   ps_allow:{ar:'البدلات الشهرية', en:'Monthly allowances'},
+  ps_hazard:{ar:'بدل خطر (ضمن إجمالي البدلات)', en:'Hazard allowance (included in total allowances)'},
   ps_ot:{ar:'الساعات الإضافية', en:'Overtime'},
   ps_ins_emp:{ar:'التأمينات الاجتماعية — حصة الموظف', en:'Social insurance — employee share'},
   ps_tax:{ar:'ضريبة الدخل (شهرية)', en:'Income tax (monthly)'},
@@ -6181,18 +6302,69 @@ function applyLangText(){
   var phs = document.querySelectorAll('[data-i18n-ph]');
   for (var j=0;j<phs.length;j++){ var k2 = phs[j].getAttribute('data-i18n-ph'); phs[j].setAttribute('placeholder', t(k2)); }
   document.getElementById('langBtn').textContent = LANG_NAMES[lang] || 'English';
+  updateLangMenu();
   updateDarkBtn();
 }
 function applyLang(){
   applyLangText();
   renderAll();
 }
-function toggleLang(){
-  var i = LANGS7.indexOf(lang);
-  lang = LANGS7[(i + 1) % LANGS7.length];
-  try { localStorage.setItem(LANG5_KEY, lang); localStorage.setItem(KEY + '-lang', lang); } catch(e){}
-  applyLang();
+/* ROUND22-LANG-MENU v1: the header language button opens a dropdown menu
+   listing all 7 languages (one tap to pick) instead of cycling through
+   them. Reuses setLang7()/applyLang() and the shared key 'amr-lang-v1'
+   (legacy KEY+'-lang' still written by setLang7); no translation or
+   fallback logic changed. */
+function langMenuItems(){ return Array.prototype.slice.call(document.querySelectorAll('#langMenu [role="menuitemradio"]')); }
+function updateLangMenu(){
+  var m = document.getElementById('langMenu'); if (!m) return;
+  var items = langMenuItems();
+  for (var i = 0; i < items.length; i++) {
+    var on = items[i].getAttribute('data-lang') === lang;
+    items[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    if (on) items[i].classList.add('on'); else items[i].classList.remove('on');
+  }
 }
+function openLangMenu(){
+  var m = document.getElementById('langMenu'), b = document.getElementById('langBtn');
+  if (!m || !b) return;
+  m.hidden = false; b.setAttribute('aria-expanded', 'true'); updateLangMenu();
+  /* Clamp inside the viewport: the button sits near a screen edge in
+     RTL/LTR, so a fixed 190px menu can stick out past the edge (HR did
+     in both directions at 360px). Shift it back with a transform. */
+  var r = m.getBoundingClientRect();
+  var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || document.documentElement.clientWidth;
+  /* visualViewport: on NetTools the layout viewport expands past 360px
+     (pre-existing wide content), so innerWidth alone would let the
+     menu sit past the visible screen edge. */
+  var dx = 0;
+  if (r.right > vw - 8) dx = (vw - 8) - r.right;
+  if (r.left + dx < 8) dx = 8 - r.left;
+  m.style.transform = dx ? ('translateX(' + dx + 'px)') : '';
+  var cur = m.querySelector('.on') || langMenuItems()[0];
+  if (cur) cur.focus();
+}
+function closeLangMenu(refocus){
+  var m = document.getElementById('langMenu'), b = document.getElementById('langBtn');
+  if (!m || !b || m.hidden) return;
+  m.hidden = true; b.setAttribute('aria-expanded', 'false'); m.style.transform = '';
+  if (refocus) b.focus();
+}
+function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) openLangMenu(); else closeLangMenu(false); }
+function selectLangMenu(l){ setLang7(l); closeLangMenu(false); }
+function toggleLang(){ toggleLangMenu(); }
+document.addEventListener('click', function(ev){ var w = (ev.target && ev.target.closest) ? ev.target.closest('.lang-wrap') : null; if (!w) closeLangMenu(false); });
+document.addEventListener('keydown', function(ev){
+  var m = document.getElementById('langMenu'); if (!m || m.hidden) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closeLangMenu(true); return; }
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    ev.preventDefault();
+    var items = langMenuItems(); if (!items.length) return;
+    var idx = items.indexOf(document.activeElement);
+    if (idx < 0) idx = (ev.key === 'ArrowDown') ? -1 : 0;
+    var next = (ev.key === 'ArrowDown') ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+    items[next].focus();
+  }
+});
 function setLang7(l){ if (LANGS7.indexOf(l) >= 0) { lang = l; try { localStorage.setItem(LANG5_KEY, lang); localStorage.setItem(KEY + '-lang', lang); } catch(e){} applyLang(); } }
 function updateDarkBtn(){
   var b = document.getElementById('darkBtn');
