@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10233f">
+<title>CV Builder — باني السيرة الذاتية | Amr Mahdey</title>
+<style>
+:root{--navy:#10233f;--navy-2:#16305a;--gold:#e9b949;--gold-soft:#fef3c7;--bg:#f4f6fa;--surface:#ffffff;--surface-2:#eef1f6;--text:#17202e;--muted:#5b6b82;--line:#d7dee9;--brand:#10233f;--ok:#16a34a;--warn:#b45309;--bad:#dc2626;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html[data-theme="dark"]{--bg:#0d1526;--surface:#14213d;--surface-2:#1b2c4e;--text:#e8edf5;--muted:#a7b4c9;--line:#2a3c5e;--brand:#ffd666;--gold-soft:#3a2f10}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
+h1{font-size:1.35rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}h3{font-size:1rem;margin:16px 0 6px}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--text)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-top:4px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+label{display:block;font-weight:600;margin-top:12px}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topbar h1{color:#fff}.topbar .sub{color:#cdd8ea;font-size:.85rem}
+.topbar select{width:auto;min-width:0;background:#fff;color:#17202e;margin-top:0}
+.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
+html[data-theme="dark"] .btn{background:var(--gold);border-color:var(--gold);color:#17202e}
+.btn.secondary{background:var(--surface);color:var(--text);border-color:var(--line)}
+.btn.danger{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#17202e}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1060px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+.hint{color:var(--muted);font-size:.92rem;line-height:1.7}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--text);font-size:.92rem;font-weight:600}
+.nav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+html[data-theme="dark"] .nav a.on{background:var(--gold);color:#17202e;border-color:var(--gold)}
+#reviewBar{position:sticky;top:0;z-index:15}
+.alert{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.95rem;line-height:1.7}
+.alert.bad{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.alert.warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+.alert.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
+html[data-theme="dark"] .alert.bad{background:#3b1111;color:#fecaca}
+html[data-theme="dark"] .alert.warn{background:#3a2a05;color:#fde68a}
+html[data-theme="dark"] .alert.ok{background:#0a2e18;color:#bbf7d0}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface-2);border-radius:99px;padding:6px 10px;margin:4px 4px 0 0;font-size:.9rem;min-height:36px}
+.chip button{border:0;background:none;font-size:1.1rem;line-height:1;padding:0 2px;min-height:24px;color:var(--bad)}
+.tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:768px){.tpl-grid{grid-template-columns:repeat(3,1fr)}}
+.tpl{border:2px solid var(--line);border-radius:10px;padding:12px;min-height:44px;background:var(--surface);text-align:start}
+.tpl.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tpl b{display:block}.tpl span{color:var(--muted);font-size:.85rem}
+.cv-doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:22px;margin-top:12px;font-size:15px;line-height:1.6}
+.cv-doc h2{font-size:22px;margin:0;color:#111}
+.cv-doc h3{font-size:14px;color:#1f4e8c;border-bottom:2px solid #1f4e8c;padding-bottom:4px;margin:16px 0 6px}
+.cv-doc p{margin:4px 0;color:#111}
+.cv-doc.tpl-modern h3{color:#0e7490;border-color:#0e7490}
+.cv-doc.tpl-minimal h3{color:#111;border-bottom:1px solid #999}
+.cv-doc.tpl-gulf h2{font-size:24px}.cv-doc.tpl-gulf h3{color:#7c2d12;border-color:#7c2d12}
+.cv-doc.tpl-elegant{font-family:Georgia,serif}.cv-doc.tpl-elegant h3{color:#5b21b6;border-color:#5b21b6}
+.cv-doc.tpl-classic h3{color:#1f4e8c}
+.progress{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.progress>div{height:100%;background:var(--gold);width:0%}
+.check-list{list-style:none;padding:0;margin:10px 0 0}
+.check-list li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.check-list .pts{margin-inline-start:auto;white-space:nowrap;color:var(--muted);font-size:.85rem}
+.mistake{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.mistake h3{margin-top:0}
+.mistake .fix{background:var(--surface-2);border-radius:8px;padding:10px;margin-top:8px}
+.mistake .fix b{color:var(--ok)}
+.before-after{display:grid;gap:8px;margin-top:8px}
+@media(min-width:640px){.before-after{grid-template-columns:1fr 1fr}}
+.ba{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.93rem}
+.ba.bad{border-color:#fca5a5}.ba.good{border-color:#86efac}
+.alt-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.lib-group{margin-top:12px}
+.lib-group button{margin:4px 4px 0 0}
+.kbd{font-family:var(--mono);font-size:.85rem;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}
+.saved-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+.saved-row .acts{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600}
+.mini-btn.danger{color:var(--bad);border-color:var(--bad)}
+.exp-row,.edu-row,.proj-row{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.credit{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat .num{font-size:1.3rem;font-weight:800}
+.stat .lbl{font-size:.82rem;color:var(--muted)}
+#pinOverlay{position:fixed;inset:0;background:rgba(10,20,40,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#pinOverlay[hidden]{display:none}
+#pinOverlay .pin-box{background:var(--surface);color:var(--text);border-radius:14px;padding:22px;max-width:420px;width:100%}
+.lang-menu{position:relative}
+.lang-menu .menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30;overflow:hidden}
+.lang-menu .menu button{display:block;width:100%;text-align:start;background:none;border:0;padding:12px 14px;min-height:44px;color:var(--text)}
+.lang-menu .menu button:hover{background:var(--surface-2)}
+@media(max-width:360px){.tpl-grid{grid-template-columns:1fr 1fr}.stat-grid{grid-template-columns:1fr 1fr}}
+@media print{
+  body{background:#fff}
+  .topbar,.nav,#reviewBar,.no-print,.card.no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;margin:0;padding:0}
+  #sec-templates .card{border:0}
+  .cv-doc{border:0;margin:0}
+  body *{visibility:hidden}
+  #cvPreview,#cvPreview *{visibility:visible}
+  #cvPreview{position:absolute;inset:0}
+}
+
+/* ROUND 28 — Template upgrade v5 (Amr Mahdey UI): extended tokens, full component set, responsive + iOS.
+   Applied identically to all four apps and the portal. Tokens only — no logic changes. */
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px}
+body.dark{--focus-ring:0 0 0 3px rgba(56,189,248,.4)}
+html,body{overflow-x:clip}
+body{min-height:100vh;min-height:100dvh;min-height:100svh}
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-danger:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.card{transition:box-shadow var(--ease),transform var(--ease)}
+.card:hover{box-shadow:var(--shadow-md)}
+@media(min-width:1280px){main{max-width:var(--container-wide)}}
+@media(min-width:1920px){main{max-width:var(--container-xl)}}
+@media(max-width:640px){input,select,textarea{font-size:16px}}
+@media(max-width:768px){button.b,button.g,button.s,button.x,.btn,.btn-ghost,.btn-danger{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
+.tw thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
+.r28-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media(max-width:1024px){.r28-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.r28-grid3{grid-template-columns:1fr}}
+.r28-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.r28-stage b{display:block;font-size:15px;margin-bottom:6px}
+.r28-stage p{margin:0;font-size:13px;color:var(--muted)}
+.r28-model{margin:0 0 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:13px}
+.r28-model summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.r28-model p{margin:8px 0 0}
+.r28-ar{color:var(--muted)}
+.r28-progress{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
+.r28-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:var(--r-sm)}
+.r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin:12px 0;border:1px solid var(--line)}
+.r28-alert.is-good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.r28-alert.is-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.r28-alert.is-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.r28-alert.is-info{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
+.r28-modal-overlay{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;background:rgba(10,27,51,.6);padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.r28-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
+.r28-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.r28-modal-head h3{margin:0;font-size:16px}
+.r28-modal-body{padding:20px;overflow-y:auto}
+.r28-modal-foot{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
+.r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
+.r28-toast.show{opacity:1;transform:translate(-50%,0)}
+.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
+.r28-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.r28-switch .track{width:48px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background var(--ease);flex:none}
+.r28-switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--ease)}
+.r28-switch input:checked+.track{background:var(--brand)}
+.r28-switch input:checked+.track::after{transform:translateX(20px)}
+[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
+.r28-switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
+.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font:600 12px/1.5 var(--font)}
+.r28-demo-preview{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface-2)}
+.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview{background:#0b1424;color:#e6edf5}
+.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-alert.is-info{background:#0c2f45;color:#e6edf5}
+.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-model{background:#152238;color:#e6edf5;border-color:#27394f}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div style="flex:1;min-width:200px">
+    <h1 data-en="CV Builder" data-ar="باني السيرة الذاتية">باني السيرة الذاتية</h1>
+    <div class="sub" data-en="A complete CV, checked as you type — Word, PDF or plain text." data-ar="سيرة ذاتية كاملة تُراجَع أثناء الكتابة — Word أو PDF أو نص عادي.">سيرة ذاتية كاملة تُراجَع أثناء الكتابة — Word أو PDF أو نص عادي.</div>
+    <div class="sub" style="font-size:.8rem">Developed by Amr Mahdey</div>
+  </div>
+  <select id="cvbEntSel" aria-label="Entity" onchange="cvbSwitchEntity(this.value)" style="max-width:180px"></select>
+  <button class="btn secondary" type="button" id="cvbThemeBtn" onclick="cvbToggleTheme()" style="min-height:44px">Dark mode</button>
+  <span class="lang-menu">
+    <button class="btn secondary" type="button" id="cvbLangBtn" onclick="cvbToggleLangMenu(event)" aria-haspopup="true" aria-expanded="false">English</button>
+    <span class="menu" id="cvbLangMenu" hidden>
+      <button type="button" data-lang="ar" onclick="cvbSetLang('ar')">العربية</button>
+      <button type="button" data-lang="en" onclick="cvbSetLang('en')">English</button>
+      <button type="button" data-lang="fr" onclick="cvbSetLang('fr')">Français</button>
+      <button type="button" data-lang="it" onclick="cvbSetLang('it')">Italiano</button>
+      <button type="button" data-lang="es" onclick="cvbSetLang('es')">Español</button>
+      <button type="button" data-lang="de" onclick="cvbSetLang('de')">Deutsch</button>
+      <button type="button" data-lang="tr" onclick="cvbSetLang('tr')">Türkçe</button>
+    </span>
+  </span>
+</header>
+
+<div id="pinOverlay" hidden>
+  <div class="pin-box">
+    <h2 data-en="Locked — enter your PIN" data-ar="مقفول — أدخل رقمك السري">مقفول — أدخل رقمك السري</h2>
+    <p class="hint" data-en="Your CVs are protected by a 4-digit PIN on this device." data-ar="سيرك الذاتية محمية برقم سري من 4 أرقام على هذا الجهاز.">سيرك الذاتية محمية برقم سري من 4 أرقام على هذا الجهاز.</p>
+    <label for="cvbPinInput">PIN</label>
+    <input id="cvbPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+    <button class="btn" type="button" onclick="cvbUnlock()" style="margin-top:12px;width:100%" data-en="Unlock" data-ar="فتح">فتح</button>
+    <p id="cvbPinErr" class="hint" style="color:var(--bad)"></p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="reviewBar" aria-live="polite"></div>
+  <nav class="nav" id="cvbNav">
+    <a href="#sec-build" data-en="1. Build" data-ar="1. ابنِ سيرتك">1. ابنِ سيرتك</a>
+    <a href="#sec-templates" data-en="2. Template &amp; preview" data-ar="2. القالب والمعاينة">2. القالب والمعاينة</a>
+    <a href="#sec-ats" data-en="3. ATS check" data-ar="3. فحص ATS">3. فحص ATS</a>
+    <a href="#sec-mistakes" data-en="4. Mistakes to avoid" data-ar="4. أخطاء تجنّبها">4. أخطاء تجنّبها</a>
+    <a href="#sec-alts" data-en="5. Better sentences" data-ar="5. جُمل أفضل">5. جُمل أفضل</a>
+    <a href="#sec-library" data-en="6. Titles &amp; keywords" data-ar="6. المسميات والكلمات">6. المسميات والكلمات</a>
+    <a href="#sec-cover" data-en="7. Cover letter" data-ar="7. خطاب التقديم">7. خطاب التقديم</a>
+    <a href="#sec-saved" data-en="8. Saved CVs" data-ar="8. السير المحفوظة">8. السير المحفوظة</a>
+  </nav>
+  <p class="hint" style="margin-top:10px"><span data-en="Your data stays in this browser. The Job Hunt Hub ATS tab checks a CV against a job description —" data-ar="بياناتك تبقى في هذا المتصفح. تبويب فحص ATS في Job Hunt Hub يقارن سيرتك بوصف وظيفي —">بياناتك تبقى في هذا المتصفح. تبويب فحص ATS في Job Hunt Hub يقارن سيرتك بوصف وظيفي —</span> <a href="job-hunt-hub-enhanced.html" data-en="open the Hub ATS check" data-ar="افتح فحص ATS في الـ Hub">افتح فحص ATS في الـ Hub</a></p>
+  <div id="cvbMigrated" class="alert ok" hidden></div>
+
+  <!-- 1. BUILD -->
+  <section class="card" id="sec-build">
+    <h2 data-en="Build your CV" data-ar="ابنِ سيرتك الذاتية">ابنِ سيرتك الذاتية</h2>
+    <p class="hint" data-en="Fill in everything — the app checks your CV as you type and warns you about mistakes immediately. Write your own facts only; never claim a skill you cannot demonstrate." data-ar="املأ كل شيء — التطبيق يراجع سيرتك أثناء الكتابة وينبهك للأخطاء فورًا. اكتب حقائقك أنت فقط؛ ولا تدّعِ مهارة لا تستطيع إثباتها.">املأ كل شيء — التطبيق يراجع سيرتك أثناء الكتابة وينبهك للأخطاء فورًا. اكتب حقائقك أنت فقط؛ ولا تدّعِ مهارة لا تستطيع إثباتها.</p>
+    <h3 data-en="Personal details" data-ar="البيانات الشخصية">البيانات الشخصية</h3>
+    <div class="row">
+      <div><label for="cbName" data-en="Full name" data-ar="الاسم الكامل">الاسم الكامل</label><input id="cbName" type="text" placeholder="e.g. Amr Osama Mahdey"></div>
+      <div><label for="cbTitle" data-en="Job title — use the exact title from the job ad" data-ar="المسمى الوظيفي — استخدم المسمى نفسه من الإعلان">المسمى الوظيفي — استخدم المسمى نفسه من الإعلان</label><input id="cbTitle" type="text" list="cbTitleList" placeholder="e.g. IT Support Specialist"><datalist id="cbTitleList"></datalist></div>
+    </div>
+    <div class="row">
+      <div><label for="cbPhone" data-en="Phone (with country code, e.g. +20)" data-ar="الهاتف (برمز الدولة، مثال +20)">الهاتف (برمز الدولة، مثال +20)</label><input id="cbPhone" type="tel" placeholder="+20 1xxxxxxxxx"></div>
+      <div><label for="cbEmail" data-en="Email — firstname.lastname@…" data-ar="البريد الإلكتروني — firstname.lastname@…">البريد الإلكتروني — firstname.lastname@…</label><input id="cbEmail" type="email" placeholder="firstname.lastname@example.com"></div>
+    </div>
+    <div class="row">
+      <div><label for="cbCity" data-en="City / Country" data-ar="المدينة / البلد">المدينة / البلد</label><input id="cbCity" type="text" placeholder="e.g. Cairo, Egypt"></div>
+      <div><label for="cbNationality" data-en="Nationality (asked in Egypt &amp; the Gulf)" data-ar="الجنسية (تُطلب في مصر والخليج)">الجنسية (تُطلب في مصر والخليج)</label><input id="cbNationality" type="text" placeholder="e.g. Egyptian"></div>
+    </div>
+    <div class="row">
+      <div><label for="cbMilitary" data-en="Military status (Egypt — men)" data-ar="الموقف من التجنيد (مصر — للرجال)">الموقف من التجنيد (مصر — للرجال)</label>
+        <select id="cbMilitary"><option value="" data-en="—" data-ar="—">—</option><option value="completed" data-en="Completed" data-ar="أدى الخدمة">أدى الخدمة</option><option value="exempt" data-en="Exempt" data-ar="معفى">معفى</option><option value="postponed" data-en="Postponed" data-ar="مؤجل">مؤجل</option><option value="na" data-en="Not applicable" data-ar="لا ينطبق">لا ينطبق</option></select></div>
+      <div><label for="cbVisa" data-en="Visa / availability (Gulf roles)" data-ar="التأشيرة / التوفر (لوظائف الخليج)">التأشيرة / التوفر (لوظائف الخليج)</label><input id="cbVisa" type="text" placeholder="e.g. Visit visa — immediate joiner"></div>
+    </div>
+    <div class="row">
+      <div><label for="cbLinkedin" data-en="LinkedIn" data-ar="LinkedIn">LinkedIn</label><input id="cbLinkedin" type="text" placeholder="linkedin.com/in/username"></div>
+      <div><label for="cbGithub" data-en="GitHub" data-ar="GitHub">GitHub</label><input id="cbGithub" type="text" placeholder="github.com/username"></div>
+    </div>
+    <div class="row">
+      <div><label for="cbPortfolio" data-en="Portfolio / Website" data-ar="الموقع / البورتفوليو">الموقع / البورتفوليو</label><input id="cbPortfolio" type="text" placeholder="example.com"></div>
+      <div><label for="cbNotice" data-en="Notice period / availability" data-ar="فترة الإشعار / التوفر">فترة الإشعار / التوفر</label><input id="cbNotice" type="text" placeholder="e.g. Immediate / 2 weeks"></div>
+    </div>
+    <div>
+      <label for="cbSummary" data-en="Professional summary (3–4 lines: what you are, strongest skills, one proof)" data-ar="نبذة مهنية (3–4 سطور: من أنت، أقوى مهاراتك، دليل واحد)">نبذة مهنية (3–4 سطور: من أنت، أقوى مهاراتك، دليل واحد)</label>
+      <textarea id="cbSummary" rows="3" placeholder="IT Support Specialist with hands-on experience in Windows, networking and help-desk ticketing…"></textarea>
+      <button class="mini-btn" type="button" onclick="cvbShowAlts('summary')" data-en="See better summary sentences ↓" data-ar="شاهد جُمل نبذة أفضل ↓">شاهد جُمل نبذة أفضل ↓</button>
+    </div>
+    <div>
+      <label for="cbSkills" data-en="Skills — exact technology names, separated with commas" data-ar="المهارات — أسماء التقنيات بالضبط، مفصولة بفاصلة">المهارات — أسماء التقنيات بالضبط، مفصولة بفاصلة</label>
+      <input id="cbSkills" type="text" placeholder="e.g. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <input id="cbSkillAdd" type="text" placeholder="Add one skill, then tap +" style="flex:1;min-width:180px;margin-top:0" aria-label="Add one skill">
+        <button class="btn secondary" type="button" onclick="cvbAddSkill()" data-en="Add skill" data-ar="أضف مهارة">أضف مهارة</button>
+      </div>
+      <div id="cbSkillChips" style="margin-top:4px"></div>
+    </div>
+    <div>
+      <label for="cbLanguages" data-en="Languages — separated with commas" data-ar="اللغات — مفصولة بفاصلة">اللغات — مفصولة بفاصلة</label>
+      <input id="cbLanguages" type="text" placeholder="e.g. Arabic (native), English (intermediate)">
+    </div>
+    <h3 data-en="Work experience" data-ar="الخبرة العملية">الخبرة العملية</h3>
+    <p class="hint" data-en="Newest first, real dates in one format (e.g. March 2022 – June 2024). Every bullet: action verb + what you did + result with a number. Never write “Responsible for…” — see better sentences below." data-ar="الأحدث أولًا، وتواريخ حقيقية بصيغة واحدة (مثال: مارس 2022 – يونيو 2024). كل نقطة: فعل إنجاز + ماذا فعلت + نتيجة برقم. لا تكتب «مسؤول عن…» — شاهد الجُمل الأفضل أدناه.">الأحدث أولًا، وتواريخ حقيقية بصيغة واحدة (مثال: مارس 2022 – يونيو 2024). كل نقطة: فعل إنجاز + ماذا فعلت + نتيجة برقم. لا تكتب «مسؤول عن…» — شاهد الجُمل الأفضل أدناه.</p>
+    <div id="cbExpList"></div>
+    <button class="btn secondary" type="button" onclick="cvbAddExp()" data-en="Add experience" data-ar="أضف خبرة">أضف خبرة</button>
+    <h3 data-en="Education" data-ar="التعليم">التعليم</h3>
+    <div id="cbEduList"></div>
+    <button class="btn secondary" type="button" onclick="cvbAddEdu()" data-en="Add education" data-ar="أضف مؤهلًا">أضف مؤهلًا</button>
+    <h3 data-en="Projects — graduation project counts as a job" data-ar="المشاريع — مشروع التخرج يُكتب كوظيفة">المشاريع — مشروع التخرج يُكتب كوظيفة</h3>
+    <p class="hint" data-en="For each project: the tools, your role, and the result. Add a live link when you have one — essential under 2 years of experience." data-ar="لكل مشروع: الأدوات، ودورك، والنتيجة. وأضف رابطًا حيًا إن وُجد — ضروري لمن خبرته أقل من سنتين.">لكل مشروع: الأدوات، ودورك، والنتيجة. وأضف رابطًا حيًا إن وُجد — ضروري لمن خبرته أقل من سنتين.</p>
+    <div id="cbProjList"></div>
+    <button class="btn secondary" type="button" onclick="cvbAddProj()" data-en="Add project" data-ar="أضف مشروعًا">أضف مشروعًا</button>
+    <div>
+      <label for="cbCerts" data-en="Certifications — only certificates you actually hold (write “in progress” for the rest)" data-ar="الشهادات — فقط الشهادات الحاصل عليها فعلًا (واكتب «قيد الدراسة» للباقي)">الشهادات — فقط الشهادات الحاصل عليها فعلًا (واكتب «قيد الدراسة» للباقي)</label>
+      <input id="cbCerts" type="text" placeholder="e.g. CCNA (in progress), CompTIA A+">
+    </div>
+    <div style="margin-top:12px">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="cbPhoto" type="checkbox" style="width:24px;height:24px;min-height:24px;margin-top:0"> <span data-en="Include a photo (OFF by default — photos break ATS parsing; turn on only if the employer asks for one)" data-ar="إرفاق صورة (مغلق افتراضيًا — الصورة تكسر قراءة ATS؛ فعّلها فقط إذا طلبها صاحب العمل)">إرفاق صورة (مغلق افتراضيًا — الصورة تكسر قراءة ATS؛ فعّلها فقط إذا طلبها صاحب العمل)</span></label>
+    </div>
+  </section>
+
+  <!-- 2. TEMPLATES + PREVIEW + EXPORT -->
+  <section class="card" id="sec-templates">
+    <h2 data-en="Template &amp; live preview" data-ar="القالب والمعاينة المباشرة">القالب والمعاينة المباشرة</h2>
+    <label data-en="CV template" data-ar="قالب السيرة الذاتية">قالب السيرة الذاتية</label>
+    <div class="tpl-grid" id="cbTplGrid">
+      <button class="tpl" type="button" data-tpl="classic" onclick="cvbSetTemplate('classic')"><b data-en="Classic" data-ar="كلاسيكي">كلاسيكي</b><span data-en="Navy headings, single column" data-ar="عناوين كحلية، عمود واحد">عناوين كحلية، عمود واحد</span></button>
+      <button class="tpl" type="button" data-tpl="modern" onclick="cvbSetTemplate('modern')"><b data-en="Modern" data-ar="عصري">عصري</b><span data-en="Teal headings, single column" data-ar="عناوين تركوازية، عمود واحد">عناوين تركوازية، عمود واحد</span></button>
+      <button class="tpl" type="button" data-tpl="minimal" onclick="cvbSetTemplate('minimal')"><b data-en="Minimal" data-ar="بسيط">بسيط</b><span data-en="Plain black, maximum ATS safety" data-ar="أسود بسيط، أقصى أمان لـ ATS">أسود بسيط، أقصى أمان لـ ATS</span></button>
+      <button class="tpl" type="button" data-tpl="ats" onclick="cvbSetTemplate('ats')"><b data-en="ATS Plain" data-ar="بسيط (ATS)">بسيط (ATS)</b><span data-en="The safest layout for online applications" data-ar="أأمن تنسيق للتقديم أونلاين">أأمن تنسيق للتقديم أونلاين</span></button>
+      <button class="tpl" type="button" data-tpl="gulf" onclick="cvbSetTemplate('gulf')"><b data-en="Gulf (2 pages)" data-ar="الخليج (صفحتان)">الخليج (صفحتان)</b><span data-en="Nationality, visa status &amp; availability up front" data-ar="الجنسية وحالة التأشيرة والتوفر في الأعلى">الجنسية وحالة التأشيرة والتوفر في الأعلى</span></button>
+      <button class="tpl" type="button" data-tpl="elegant" onclick="cvbSetTemplate('elegant')"><b data-en="Elegant" data-ar="أنيق">أنيق</b><span data-en="Serif headings, single column" data-ar="عناوين Serif، عمود واحد">عناوين Serif، عمود واحد</span></button>
+    </div>
+    <label data-en="CV language (headings &amp; direction — your text stays as typed)" data-ar="لغة السيرة الذاتية (العناوين والاتجاه — نصك يبقى كما كتبته)">لغة السيرة الذاتية (العناوين والاتجاه — نصك يبقى كما كتبته)</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn secondary" type="button" id="cbDocLangAr" onclick="cvbSetDocLang('ar')" data-en="Arabic CV" data-ar="سيرة عربية">سيرة عربية</button>
+      <button class="btn secondary" type="button" id="cbDocLangEn" onclick="cvbSetDocLang('en')" data-en="English CV" data-ar="سيرة إنجليزية">سيرة إنجليزية</button>
+    </div>
+    <p id="cbWordCount" class="hint" style="margin-top:12px"></p>
+    <p class="hint"><span data-en="Suggested file name:" data-ar="اسم الملف المقترح:">اسم الملف المقترح:</span> <span class="kbd" id="cbFileName">FirstName_LastName_Role</span></p>
+    <div id="cvPreview"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn gold" type="button" onclick="cvbExportDocx()" data-en="Export Word (.docx)" data-ar="تصدير Word (.docx)">تصدير Word (.docx)</button>
+      <button class="btn" type="button" onclick="cvbPrint()" data-en="Print / Save as PDF" data-ar="طباعة / حفظ PDF">طباعة / حفظ PDF</button>
+      <button class="btn" type="button" onclick="cvbExportTxt()" data-en="Download plain text (ATS)" data-ar="تنزيل نص عادي (ATS)">تنزيل نص عادي (ATS)</button>
+      <button class="btn secondary" type="button" onclick="cvbCopyText()" data-en="Copy text" data-ar="نسخ النص">نسخ النص</button>
+    </div>
+    <p class="hint" style="margin-top:8px" data-en="Safest format for online applications is .docx (lowest parse-failure rate in the research); a text-based PDF is fine; never send a scanned or designed PDF." data-ar="أأمن صيغة للتقديم أونلاين هي .docx (أقل نسبة فشل قراءة في البحث)؛ وPDF النصي مقبول؛ ولا ترسل أبدًا PDF ممسوحًا أو مصممًا.">أأمن صيغة للتقديم أونلاين هي .docx (أقل نسبة فشل قراءة في البحث)؛ وPDF النصي مقبول؛ ولا ترسل أبدًا PDF ممسوحًا أو مصممًا.</p>
+    <div id="cbMsg" class="hint" style="margin-top:8px"></div>
+  </section>
+
+  <!-- 3. ATS -->
+  <section class="card" id="sec-ats">
+    <h2 data-en="ATS checker — match the job description" data-ar="فاحص ATS — طابق وصف الوظيفة">فاحص ATS — طابق وصف الوظيفة</h2>
+    <p class="hint" data-en="Paste the job description below. The checker counts how many of its exact terms appear in your CV. Aim for a 60–80% keyword match, using the advert's exact words — most systems cannot understand synonyms." data-ar="الصق وصف الوظيفة أدناه. يعدّ الفاحص كم مصطلحًا من مصطلحاته يظهر في سيرتك بالضبط. استهدف مطابقة كلمات 60–80%، بكلمات الإعلان نفسها — فمعظم الأنظمة لا تفهم المرادفات.">الصق وصف الوظيفة أدناه. يعدّ الفاحص كم مصطلحًا من مصطلحاته يظهر في سيرتك بالضبط. استهدف مطابقة كلمات 60–80%، بكلمات الإعلان نفسها — فمعظم الأنظمة لا تفهم المرادفات.</p>
+    <label for="cbJd" data-en="Job description" data-ar="وصف الوظيفة">وصف الوظيفة</label>
+    <textarea id="cbJd" rows="4" placeholder="Paste the job ad here… / الصق إعلان الوظيفة هنا…"></textarea>
+    <button class="btn" type="button" onclick="cvbRunAts()" style="margin-top:10px" data-en="Check my CV" data-ar="افحص سيرتي">افحص سيرتي</button>
+    <div id="cbAtsBox" style="display:none;margin-top:12px">
+      <div><b id="cbAtsScore">—</b> <span id="cbAtsVerdict" class="hint"></span></div>
+      <div class="progress"><div id="cbAtsBar" style="width:0%"></div></div>
+      <p class="hint" id="cbKwMatch" style="margin-top:8px"></p>
+      <ul id="cbAtsList" class="check-list"></ul>
+      <div id="cbMissingKw" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 4. MISTAKES -->
+  <section class="card" id="sec-mistakes">
+    <h2 data-en="Mistakes that get CVs rejected — and the fix" data-ar="أخطاء تسبب رفض السيرة — والإصلاح">أخطاء تسبب رفض السيرة — والإصلاح</h2>
+    <p class="hint" data-en="Every figure below carries its source. Where sources disagree, both figures are shown. Weak or secondary figures are labelled as such — never presented as primary facts." data-ar="كل رقم أدناه معه مصدره. وعند اختلاف المصادر يظهر الرقمان معًا. والأرقام الضعيفة أو الثانوية موسومة كذلك — ولا تُعرض أبدًا كحقائق أولية.">كل رقم أدناه معه مصدره. وعند اختلاف المصادر يظهر الرقمان معًا. والأرقام الضعيفة أو الثانوية موسومة كذلك — ولا تُعرض أبدًا كحقائق أولية.</p>
+    <div class="alert warn"><b data-en="Myth correction — read this first:" data-ar="تصحيح خرافة — اقرأ هذا أولًا:">تصحيح خرافة — اقرأ هذا أولًا:</b> <span data-en="The claim “75% of CVs are auto-rejected by ATS” is NOT real — it traces to a 2012 sales pitch, and no study was ever published. What actually happens: 92% of recruiters interviewed across 10+ ATS platforms (2025) said their systems do NOT auto-reject CVs — they RANK and sort. Only 8% had content-based auto-reject switched on. But ranking is still fatal: a low rank means no human ever reads your CV. The fix is the same: plain single-column format, exact keywords, real dates, contact details in the body." data-ar="الادعاء «75% من السير تُرفض تلقائيًا بواسطة ATS» ليس حقيقيًا — مصدره عرض مبيعات من 2012، ولم يُنشر أي بحث يؤيده. ما يحدث فعلًا: 92% من مسؤولي التوظيف الذين شملهم بحث عبر أكثر من 10 منصات ATS (2025) قالوا إن أنظمتهم لا ترفض السير تلقائيًا — بل تُرتّبها وتفرزها. و8% فقط فعّلوا الرفض التلقائي. لكن الترتيب المنخفض قاتل أيضًا: فهو يعني أن لا إنسان سيقرأ سيرتك أبدًا. والإصلاح نفسه: عمود واحد بسيط، كلمات مفتاحية بالضبط، تواريخ حقيقية، وبيانات اتصال في نص السيرة.">الادعاء «75% من السير تُرفض تلقائيًا بواسطة ATS» ليس حقيقيًا — مصدره عرض مبيعات من 2012، ولم يُنشر أي بحث يؤيده. ما يحدث فعلًا: 92% من مسؤولي التوظيف الذين شملهم بحث عبر أكثر من 10 منصات ATS (2025) قالوا إن أنظمتهم لا ترفض السير تلقائيًا — بل تُرتّبها وتفرزها. و8% فقط فعّلوا الرفض التلقائي. لكن الترتيب المنخفض قاتل أيضًا: فهو يعني أن لا إنسان سيقرأ سيرتك أبدًا. والإصلاح نفسه: عمود واحد بسيط، كلمات مفتاحية بالضبط، تواريخ حقيقية، وبيانات اتصال في نص السيرة.</span></div>
+    <div id="cbMistakes"></div>
+    <div class="mistake">
+      <h3 data-en="Cover letters — the honest numbers (both sides)" data-ar="خطابات التقديم — الأرقام الصادقة (الوجهان معًا)">خطابات التقديم — الأرقام الصادقة (الوجهان معًا)</h3>
+      <p data-en="Vendor surveys say 83% of hiring managers read cover letters even when not required — but independent polls disagree: 41% of hiring managers never read them, and 63% of recruiters don't read them at all. The credible reading: a cover letter is a shortlist-stage tiebreaker, not a first-pass gate — and a weak one hurts more than none. Write one whenever the posting asks for it, keep it short (250 words), personalised to the company — never a generic template." data-ar="استطلاعات البائعين تقول إن 83% من مديري التوظيف يقرؤون خطابات التقديم حتى عند عدم طلبها — لكن استطلاعات مستقلة تخالفها: 41% من مديري التوظيف لا يقرؤونها أبدًا، و63% من مسؤولي التوظيف لا يقرؤونها إطلاقًا. والقراءة الموثوقة: خطاب التقديم عامل ترجيح في مرحلة القائمة المختصرة، وليس بوابة مرور أولى — والخطاب الضعيف يضر أكثر من عدم وجوده. اكتب واحدًا كلما طلبه الإعلان، واجعله قصيرًا (250 كلمة) ومخصصًا للشركة — ولا تستخدم قالبًا عامًا أبدًا.">استطلاعات البائعين تقول إن 83% من مديري التوظيف يقرؤون خطابات التقديم حتى عند عدم طلبها — لكن استطلاعات مستقلة تخالفها: 41% من مديري التوظيف لا يقرؤونها أبدًا، و63% من مسؤولي التوظيف لا يقرؤونها إطلاقًا. والقراءة الموثوقة: خطاب التقديم عامل ترجيح في مرحلة القائمة المختصرة، وليس بوابة مرور أولى — والخطاب الضعيف يضر أكثر من عدم وجوده. اكتب واحدًا كلما طلبه الإعلان، واجعله قصيرًا (250 كلمة) ومخصصًا للشركة — ولا تستخدم قالبًا عامًا أبدًا.</p>
+    </div>
+    <div class="mistake">
+      <h3 data-en="Egypt — what recruiters say (qualitative guidance, not survey percentages)" data-ar="مصر — ما يقوله مسؤولو التوظيف (إرشاد نوعي، وليس نسب استطلاعات)">مصر — ما يقوله مسؤولو التوظيف (إرشاد نوعي، وليس نسب استطلاعات)</h3>
+      <p data-en="English CV for most private-sector and multinational roles; Arabic for government postings. Men: add military status. One page for under 5 years of experience. Never include a photo for tech roles. Name the file FirstName_LastName_Role.pdf. Treat the graduation project like a job (tools, your role, the result). Match 60–80% of the job description's keywords verbatim. No Egypt-specific rejection percentages exist in the research — the guidance above is qualitative, from regional recruiters and career platforms." data-ar="سيرة إنجليزية لمعظم وظائف القطاع الخاص والشركات متعددة الجنسيات؛ وعربية للوظائف الحكومية. للرجال: أضف الموقف من التجنيد. صفحة واحدة لمن خبرته أقل من 5 سنوات. لا صورة أبدًا في الوظائف التقنية. سمِّ الملف FirstName_LastName_Role.pdf. عامل مشروع التخرج كوظيفة (الأدوات، ودورك، والنتيجة). طابق 60–80% من كلمات وصف الوظيفة حرفيًا. لا توجد نسب رفض خاصة بمصر في البحث — الإرشاد أعلاه نوعي، من مسؤولي توظيف إقليميين ومنصات مهنية.">سيرة إنجليزية لمعظم وظائف القطاع الخاص والشركات متعددة الجنسيات؛ وعربية للوظائف الحكومية. للرجال: أضف الموقف من التجنيد. صفحة واحدة لمن خبرته أقل من 5 سنوات. لا صورة أبدًا في الوظائف التقنية. سمِّ الملف FirstName_LastName_Role.pdf. عامل مشروع التخرج كوظيفة (الأدوات، ودورك، والنتيجة). طابق 60–80% من كلمات وصف الوظيفة حرفيًا. لا توجد نسب رفض خاصة بمصر في البحث — الإرشاد أعلاه نوعي، من مسؤولي توظيف إقليميين ومنصات مهنية.</p>
+    </div>
+    <div class="mistake">
+      <h3 data-en="Gulf (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain) — what recruiters say (qualitative guidance)" data-ar="الخليج (السعودية، الإمارات، قطر، الكويت، البحرين) — ما يقوله مسؤولو التوظيف (إرشاد نوعي)">الخليج (السعودية، الإمارات، قطر، الكويت، البحرين) — ما يقوله مسؤولو التوظيف (إرشاد نوعي)</h3>
+      <p data-en="State visa status and availability plainly (e.g. “Visit visa — immediate joiner”), include nationality and current location, and translate job titles into recognised regional equivalents. Concise two-page format, quantifiable achievements, relevant keywords early. File under 1 MB (ideally under 0.5 MB); Word or PDF only; Arial / Calibri / Times New Roman; no graphics or creative designs. No Gulf-specific rejection percentages exist in the research." data-ar="اذكر حالة التأشيرة والتوفر بوضوح (مثال: «تأشيرة زيارة — جاهز للالتحاق فورًا»)، وأضف الجنسية والموقع الحالي، وترجم المسميات الوظيفية إلى ما يعادلها المعروف إقليميًا. صيغة موجزة من صفحتين، إنجازات قابلة للقياس، وكلمات مفتاحية مبكرًا. الملف أقل من 1 ميجابايت (ويُفضل أقل من 0.5)؛ Word أو PDF فقط؛ بخط Arial أو Calibri أو Times New Roman؛ وبلا رسوم أو تصاميم إبداعية. لا توجد نسب رفض خاصة بالخليج في البحث.">اذكر حالة التأشيرة والتوفر بوضوح (مثال: «تأشيرة زيارة — جاهز للالتحاق فورًا»)، وأضف الجنسية والموقع الحالي، وترجم المسميات الوظيفية إلى ما يعادلها المعروف إقليميًا. صيغة موجزة من صفحتين، إنجازات قابلة للقياس، وكلمات مفتاحية مبكرًا. الملف أقل من 1 ميجابايت (ويُفضل أقل من 0.5)؛ Word أو PDF فقط؛ بخط Arial أو Calibri أو Times New Roman؛ وبلا رسوم أو تصاميم إبداعية. لا توجد نسب رفض خاصة بالخليج في البحث.</p>
+    </div>
+    <p class="hint" style="margin-top:10px" data-en="Weak-evidence note: some figures in this unit come from vendor studies using their own scoring, or from secondary compilations — they are labelled in the cards as “secondary” or “vendor study” and are useful as direction, not as market-wide rates." data-ar="ملاحظة عن الأدلة الضعيفة: بعض الأرقام في هذه الوحدة من دراسات بائعين بأنظمة تقييمهم الخاصة، أو من تجميعات ثانوية — وهي موسومة في البطاقات بأنها «ثانوية» أو «دراسة بائع» وتفيد كاتجاه عام، وليست معدلات عامة للسوق.">ملاحظة عن الأدلة الضعيفة: بعض الأرقام في هذه الوحدة من دراسات بائعين بأنظمة تقييمهم الخاصة، أو من تجميعات ثانوية — وهي موسومة في البطاقات بأنها «ثانوية» أو «دراسة بائع» وتفيد كاتجاه عام، وليست معدلات عامة للسوق.</p>
+  </section>
+
+  <!-- 5. ALTERNATIVES -->
+  <section class="card" id="sec-alts">
+    <h2 data-en="Better sentences — pick one and use it" data-ar="جُمل أفضل — اختر واحدة واستخدمها">جُمل أفضل — اختر واحدة واستخدمها</h2>
+    <p class="hint" data-en="Ready alternative phrasings of the same meaning, with the targeted wording employers and tracking systems look for: achievement verbs, numbers and results, exact keywords. Tap “Use this” to insert one into your CV — then replace the bracketed numbers with your own real figures." data-ar="صياغات بديلة جاهزة لنفس المعنى، بالصياغة المستهدفة التي يبحث عنها أصحاب العمل وأنظمة التتبع: أفعال إنجاز وأرقام ونتائج وكلمات مفتاحية بالضبط. اضغط «استخدم هذه» لإدخالها في سيرتك — ثم استبدل الأرقام بين القوسين بأرقامك الحقيقية.">صياغات بديلة جاهزة لنفس المعنى، بالصياغة المستهدفة التي يبحث عنها أصحاب العمل وأنظمة التتبع: أفعال إنجاز وأرقام ونتائج وكلمات مفتاحية بالضبط. اضغط «استخدم هذه» لإدخالها في سيرتك — ثم استبدل الأرقام بين القوسين بأرقامك الحقيقية.</p>
+    <div id="cbAlts"></div>
+  </section>
+
+  <!-- 6. LIBRARY -->
+  <section class="card" id="sec-library">
+    <h2 data-en="Job-title &amp; keyword library" data-ar="مكتبة المسميات والكلمات المفتاحية">مكتبة المسميات والكلمات المفتاحية</h2>
+    <p class="hint" data-en="Use the employer's exact words: a title matching the job title exactly makes a candidate 10.6× more likely to be interviewed (Jobscan 2025, via CoverSentry). Tap any item to add it to your CV. Add only skills you genuinely have." data-ar="استخدم كلمات صاحب العمل بالضبط: مطابقة المسمى لمسمى الوظيفة تمامًا تجعل المرشح أكثر احتمالًا للمقابلة بـ 10.6 أضعاف (Jobscan 2025، عبر CoverSentry). اضغط أي عنصر لإضافته إلى سيرتك. وأضف فقط المهارات التي تملكها فعلًا.">استخدم كلمات صاحب العمل بالضبط: مطابقة المسمى لمسمى الوظيفة تمامًا تجعل المرشح أكثر احتمالًا للمقابلة بـ 10.6 أضعاف (Jobscan 2025، عبر CoverSentry). اضغط أي عنصر لإضافته إلى سيرتك. وأضف فقط المهارات التي تملكها فعلًا.</p>
+    <div id="cbLibrary"></div>
+  </section>
+
+  <!-- 7. COVER LETTER -->
+  <section class="card" id="sec-cover">
+    <h2 data-en="Cover-letter maker" data-ar="صانع خطاب التقديم">صانع خطاب التقديم</h2>
+    <p class="hint" data-en="Short (about 250 words), personalised to the company: hook, proof, close. Never send a generic template — 72% of hiring managers instantly reject generic cover letters (Resume Genius 2025, via JobIntel)." data-ar="قصير (نحو 250 كلمة)، مخصص للشركة: افتتاحية جذابة، ودليل، وخاتمة. لا ترسل قالبًا عامًا أبدًا — فـ 72% من مديري التوظيف يرفضون فورًا خطابات التقديم العامة (Resume Genius 2025، عبر JobIntel).">قصير (نحو 250 كلمة)، مخصص للشركة: افتتاحية جذابة، ودليل، وخاتمة. لا ترسل قالبًا عامًا أبدًا — فـ 72% من مديري التوظيف يرفضون فورًا خطابات التقديم العامة (Resume Genius 2025، عبر JobIntel).</p>
+    <div class="row">
+      <div><label for="cbClCompany" data-en="Company" data-ar="الشركة">الشركة</label><input id="cbClCompany" type="text" placeholder="Company name"></div>
+      <div><label for="cbClRole" data-en="Role" data-ar="الوظيفة">الوظيفة</label><input id="cbClRole" type="text" placeholder="e.g. IT Support Specialist"></div>
+    </div>
+    <div class="row">
+      <div><label for="cbClManager" data-en="Hiring manager (if known)" data-ar="مدير التوظيف (إن عُرف)">مدير التوظيف (إن عُرف)</label><input id="cbClManager" type="text" placeholder="e.g. Mr. Ahmed"></div>
+      <div><label for="cbClProof" data-en="Your strongest proof (one result with a number)" data-ar="أقوى دليل لديك (نتيجة واحدة برقم)">أقوى دليل لديك (نتيجة واحدة برقم)</label><input id="cbClProof" type="text" placeholder="e.g. Resolved 50+ tickets a week with 95% satisfaction"></div>
+    </div>
+    <div><label for="cbClWhy" data-en="Why this company (one specific reason)" data-ar="لماذا هذه الشركة (سبب واحد محدد)">لماذا هذه الشركة (سبب واحد محدد)</label><input id="cbClWhy" type="text" placeholder="e.g. Your branch expansion in Cairo"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" type="button" onclick="cvbMakeCover()" data-en="Generate cover letter" data-ar="إنشاء خطاب التقديم">إنشاء خطاب التقديم</button>
+      <button class="btn secondary" type="button" onclick="cvbCopyCover()" data-en="Copy letter" data-ar="نسخ الخطاب">نسخ الخطاب</button>
+      <button class="btn secondary" type="button" onclick="cvbDownloadCover()" data-en="Download .txt" data-ar="تنزيل .txt">تنزيل .txt</button>
+    </div>
+    <textarea id="cbClOut" rows="10" style="margin-top:12px" readonly placeholder="Your cover letter will appear here…"></textarea>
+    <p class="hint" id="cbClCount"></p>
+  </section>
+
+  <!-- 8. SAVED -->
+  <section class="card" id="sec-saved">
+    <h2 data-en="Saved CVs" data-ar="السير المحفوظة">السير المحفوظة</h2>
+    <p class="hint" data-en="Keep several versions — one per job. Saved only in this browser, separately per entity." data-ar="احتفظ بعدة نسخ — نسخة لكل وظيفة. تُحفظ في هذا المتصفح فقط، ولكل جهة على حدة.">احتفظ بعدة نسخ — نسخة لكل وظيفة. تُحفظ في هذا المتصفح فقط، ولكل جهة على حدة.</p>
+    <div class="row">
+      <div><label for="cbVersionName" data-en="Version name" data-ar="اسم النسخة">اسم النسخة</label><input id="cbVersionName" type="text" placeholder="e.g. Gulf version / نسخة السعودية"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" type="button" onclick="cvbSaveVersion()" style="width:100%" data-en="Save version" data-ar="حفظ نسخة">حفظ نسخة</button></div>
+    </div>
+    <div id="cbSavedList" style="margin-top:12px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn secondary" type="button" onclick="cvbExportJson()" data-en="Export all CVs (JSON)" data-ar="تصدير كل السير (JSON)">تصدير كل السير (JSON)</button>
+      <button class="btn secondary" type="button" onclick="cvbImportJson()" data-en="Import JSON" data-ar="استيراد JSON">استيراد JSON</button>
+      <input type="file" id="cbJsonFile" accept="application/json,.json" hidden onchange="cvbImportJsonFile(this)">
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="card no-print" id="sec-settings">
+    <h2 data-en="Security &amp; settings" data-ar="الأمان والإعدادات">الأمان والإعدادات</h2>
+    <div class="row">
+      <div>
+        <label for="cbPinSet" data-en="Set a 4-digit PIN (optional — locks the app on this device)" data-ar="عيّن رقمًا سريًا من 4 أرقام (اختياري — يقفل التطبيق على هذا الجهاز)">عيّن رقمًا سريًا من 4 أرقام (اختياري — يقفل التطبيق على هذا الجهاز)</label>
+        <input id="cbPinSet" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+        <button class="btn secondary" type="button" onclick="cvbSetPin()" data-en="Set PIN" data-ar="تعيين الرقم السري">تعيين الرقم السري</button>
+        <button class="btn secondary" type="button" onclick="cvbRemovePin()" data-en="Remove PIN" data-ar="إزالة الرقم السري">إزالة الرقم السري</button>
+      </div>
+    </div>
+    <p id="cbPinMsg" class="hint"></p>
+    <p class="hint"><span data-en="Entity: switch from the selector in the top bar. The shared entity store is the same one used by NetTools, the Hub and the HR app." data-ar="الجهة: بدّل من القائمة في الشريط العلوي. مخزن الجهات المشترك هو نفسه المستخدم في NetTools والـ Hub وتطبيق HR.">الجهة: بدّل من القائمة في الشريط العلوي. مخزن الجهات المشترك هو نفسه المستخدم في NetTools والـ Hub وتطبيق HR.</span></p>
+  </section>
+
+  <p class="credit">Developed by Amr Mahdey</p>
+</div>
+
+<script>
+/* CV Builder — standalone app (Round 27). HTML + CSS + JavaScript only.
+   Data: localStorage only, per entity (shared 'amr-entities-v1' store).
+   Migration: saved CVs from NetTools key 'nettools-cvbuilder-v1' are adopted
+   on first load — the NetTools key is NEVER deleted. Evidence base: the CV
+   mistakes research report (29 Nov 2026) and the fresh-graduate IT-support
+   research report — no invented sentences or figures. */
+var cvbLang = 'ar';
+var cvbTemplate = 'ats';
+var cvbDocLang = 'ar';
+var cvbAtsRan = false;
+var CVB_KEY = 'cvbuilder-v1';
+var CVB_ENT_KEY = 'amr-entities-v1';
+var CVB_LANG_KEY = 'amr-lang-v1';
+var CVB_THEME_KEY = 'cvbuilder-theme-v1';
+var CVB_PIN_KEY = 'cvbuilder-pin-v1';
+var CVB_NETTOOLS_KEY = 'nettools-cvbuilder-v1';
+var CVB_KEYWORDS = ['network','networks','networking','tcp/ip','dns','dhcp','vpn','firewall','ccna','windows','active directory','lan','wan','router','switch','troubleshoot','support','help desk','hardware','software','security','subnet','الشبكة','شبكات','دعم','أمن','راوتر','سويتش'];
+var CVB_CLICHES = ['hard-working team player','team player','results-driven','seeking a challenging position','fast learner','go the extra mile','hard worker','dynamic professional','detail-oriented professional'];
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function escA(s) { return esc(s).replace(/"/g, '&quot;'); }
+function cvbT(ar, en, it) { if (cvbLang === 'ar') return ar; if (cvbLang === 'it' && it) return it; return en; }
+
+/* ---------- Language: AR + EN complete; FR/IT/ES/DE/TR fall back to EN ---------- */
+var CVB_LANG_NAMES = { ar: 'العربية', en: 'English', fr: 'Français', it: 'Italiano', es: 'Español', de: 'Deutsch', tr: 'Türkçe' };
+function cvbApplyLang() {
+  var els = document.querySelectorAll('[data-en]');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var v = (cvbLang === 'ar' && el.getAttribute('data-ar')) ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    if (v !== null && v !== undefined) el.textContent = v;
+  }
+  document.documentElement.lang = cvbLang;
+  document.documentElement.dir = (cvbLang === 'ar') ? 'rtl' : 'ltr';
+  var b = $('cvbLangBtn'); if (b) b.textContent = CVB_LANG_NAMES[cvbLang] || 'English';
+  var m = $('cvbLangMenu'); if (m) m.hidden = true;
+  var lb = $('cvbLangBtn'); if (lb) lb.setAttribute('aria-expanded', 'false');
+}
+function cvbSetLang(l) {
+  cvbLang = CVB_LANG_NAMES[l] ? l : 'en';
+  try { localStorage.setItem(CVB_LANG_KEY, cvbLang); } catch (e) {}
+  cvbApplyLang(); cvbRenderAll();
+}
+function cvbToggleLangMenu(ev) {
+  if (ev) ev.stopPropagation();
+  var m = $('cvbLangMenu'); if (!m) return;
+  m.hidden = !m.hidden;
+  var b = $('cvbLangBtn'); if (b) b.setAttribute('aria-expanded', String(!m.hidden));
+}
+document.addEventListener('click', function (ev) {
+  var m = $('cvbLangMenu');
+  if (m && !m.hidden && !(ev.target.closest && ev.target.closest('.lang-menu'))) { m.hidden = true; }
+});
+function cvbToggleTheme() {
+  var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  try { localStorage.setItem(CVB_THEME_KEY, cur); } catch (e) {}
+  var b = $('cvbThemeBtn'); if (b) b.textContent = cur === 'dark' ? cvbT('وضع فاتح', 'Light mode', 'Modalità chiara') : cvbT('وضع داكن', 'Dark mode', 'Modalità scura');
+}
+
+/* ---------- Entities (shared store, same as NetTools / Hub / HR) ---------- */
+var CVB_ENT_TYPES = ['factory', 'company', 'other'];
+function cvbEntDefaults() {
+  var list = [], i;
+  for (i = 1; i <= 10; i++) list.push({ id: 'ent-factory-' + i, name: 'المصنع ' + i, type: 'factory' });
+  list.push({ id: 'ent-company-1', name: 'شركة 1', type: 'company' });
+  list.push({ id: 'ent-company-2', name: 'شركة 2', type: 'company' });
+  list.push({ id: 'ent-other-1', name: 'مكان آخر 1', type: 'other' });
+  list.push({ id: 'ent-other-2', name: 'مكان آخر 2', type: 'other' });
+  return { activeId: 'ent-factory-1', entities: list };
+}
+function cvbEntSanitize(o) {
+  var d = cvbEntDefaults();
+  if (!o || !Array.isArray(o.entities) || !o.entities.length) return d;
+  var seen = {}, out = [];
+  for (var i = 0; i < o.entities.length; i++) {
+    var e = o.entities[i];
+    if (!e || typeof e.id !== 'string' || !e.id || seen[e.id]) continue;
+    seen[e.id] = true;
+    out.push({ id: e.id, name: (typeof e.name === 'string' && e.name.trim()) ? e.name.trim() : e.id, type: CVB_ENT_TYPES.indexOf(e.type) >= 0 ? e.type : 'other' });
+  }
+  if (!out.length) return d;
+  var active = o.activeId;
+  if (!active || !seen[active]) active = out[0].id;
+  return { activeId: active, entities: out };
+}
+function cvbEntLoad() {
+  try { var raw = localStorage.getItem(CVB_ENT_KEY); if (raw) return cvbEntSanitize(JSON.parse(raw)); } catch (e) {}
+  var d = cvbEntDefaults();
+  try { localStorage.setItem(CVB_ENT_KEY, JSON.stringify(d)); } catch (e) {}
+  return d;
+}
+function cvbEntSave(o) { try { localStorage.setItem(CVB_ENT_KEY, JSON.stringify(o)); } catch (e) {} }
+function cvbEntActive() {
+  var s = cvbEntLoad();
+  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === s.activeId) return s.entities[i];
+  return s.entities[0];
+}
+function cvbEntDisplayName(e) {
+  if (!e) return '';
+  if (cvbLang !== 'ar') {
+    var m = /^المصنع (\d+)$/.exec(e.name); if (m) return 'Factory ' + m[1];
+    m = /^شركة (\d+)$/.exec(e.name); if (m) return 'Company ' + m[1];
+    m = /^مكان آخر (\d+)$/.exec(e.name); if (m) return 'Other place ' + m[1];
+  }
+  return e.name;
+}
+function cvbEntTypeName(type) {
+  if (type === 'factory') return cvbT('مصنع', 'Factory', 'Fabbrica');
+  if (type === 'company') return cvbT('شركة', 'Company', 'Azienda');
+  return cvbT('مكان آخر', 'Other place', 'Altro luogo');
+}
+function cvbEntTag() { var e = cvbEntActive(); return e.id === 'ent-factory-1' ? '' : e.id; }
+function cvbKey() { var t = cvbEntTag(); return t ? 'cvbuilder-' + t + '-v1' : CVB_KEY; }
+function cvbRenderEntSel() {
+  var sel = $('cvbEntSel'); if (!sel) return;
+  var s = cvbEntLoad(), cur = cvbEntActive(), h = '';
+  for (var i = 0; i < s.entities.length; i++) {
+    var e = s.entities[i];
+    h += '<option value="' + escA(e.id) + '"' + (e.id === cur.id ? ' selected' : '') + '>' + esc(cvbEntDisplayName(e)) + ' — ' + esc(cvbEntTypeName(e.type)) + '</option>';
+  }
+  sel.innerHTML = h;
+}
+function cvbSwitchEntity(id) {
+  var s = cvbEntLoad(), ok = false;
+  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === id) ok = true;
+  if (!ok) return;
+  s.activeId = id; cvbEntSave(s);
+  cvbRenderEntSel(); cvbRenderSaved();
+  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم التبديل إلى جهة: ', 'Switched to entity: ', 'Passato all\'entità: ') + cvbEntDisplayName(cvbEntActive());
+}
+
+/* ---------- Storage + migration from NetTools (key is kept, never deleted) ---------- */
+function cvbLoadVersions() {
+  try { var s = JSON.parse(localStorage.getItem(cvbKey()) || '{"versions":[]}'); return (s && s.versions) || []; } catch (e) { return []; }
+}
+function cvbSaveVersions(list) { try { localStorage.setItem(cvbKey(), JSON.stringify({ versions: list })); } catch (e) {} }
+function cvbMigrateFromNetTools() {
+  try {
+    var mine = localStorage.getItem(cvbKey());
+    if (mine) return 0;
+    var raw = localStorage.getItem(CVB_NETTOOLS_KEY);
+    if (!raw) return 0;
+    var s = JSON.parse(raw);
+    var vers = (s && s.versions) || [];
+    if (!vers.length) return 0;
+    localStorage.setItem(cvbKey(), JSON.stringify({ versions: vers }));
+    var banner = $('cvbMigrated');
+    if (banner) {
+      banner.hidden = false;
+      banner.textContent = cvbT('تم استيراد ' + vers.length + ' نسخة محفوظة من باني السيرة في NetTools — بياناتك القديمة محفوظة كما هي ولم يُحذف شيء.', 'Imported ' + vers.length + ' saved version(s) from the NetTools CV builder — your old data is kept as-is and nothing was deleted.', 'Importate ' + vers.length + ' versione/i salvate dal CV builder di NetTools — i tuoi vecchi dati sono conservati così come sono e non è stato eliminato nulla.');
+    }
+    return vers.length;
+  } catch (e) { return 0; }
+}
+
+/* ---------- Data model ---------- */
+function cvbVal(id) { var el = $(id); return el ? el.value.trim() : ''; }
+function cvbSet(id, v) { var el = $(id); if (el) el.value = (v === undefined || v === null) ? '' : v; }
+function cvbSplit(s) { return (s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+function cvbRowsRaw(listId, cls, fields) {
+  var rows = [], list = $(listId);
+  if (!list) return rows;
+  var els = list.querySelectorAll('.' + cls);
+  for (var i = 0; i < els.length; i++) {
+    var r = els[i], o = {};
+    fields.forEach(function (f) { var e = r.querySelector('.' + f); o[f] = e ? e.value.trim() : ''; });
+    rows.push(o);
+  }
+  return rows;
+}
+function cvbData() {
+  return {
+    name: cvbVal('cbName'), title: cvbVal('cbTitle'), phone: cvbVal('cbPhone'), email: cvbVal('cbEmail'),
+    city: cvbVal('cbCity'), nationality: cvbVal('cbNationality'), military: cvbVal('cbMilitary'), visa: cvbVal('cbVisa'),
+    linkedin: cvbVal('cbLinkedin'), github: cvbVal('cbGithub'), portfolio: cvbVal('cbPortfolio'), notice: cvbVal('cbNotice'),
+    summary: cvbVal('cbSummary'),
+    skills: cvbSplit(cvbVal('cbSkills')), languages: cvbSplit(cvbVal('cbLanguages')),
+    exps: cvbRowsRaw('cbExpList', 'exp-row', ['cb-exp-title', 'cb-exp-co', 'cb-exp-dates', 'cb-exp-desc']).filter(function (e) { return e['cb-exp-title']; }).map(function (e) { return { title: e['cb-exp-title'], co: e['cb-exp-co'], dates: e['cb-exp-dates'], desc: e['cb-exp-desc'] }; }),
+    edu: cvbRowsRaw('cbEduList', 'edu-row', ['cb-edu-degree', 'cb-edu-school', 'cb-edu-year']).filter(function (e) { return e['cb-edu-degree'] || e['cb-edu-school']; }).map(function (e) { return { degree: e['cb-edu-degree'], school: e['cb-edu-school'], year: e['cb-edu-year'] }; }),
+    proj: cvbRowsRaw('cbProjList', 'proj-row', ['cb-proj-name', 'cb-proj-role', 'cb-proj-tools', 'cb-proj-result', 'cb-proj-link']).filter(function (e) { return e['cb-proj-name']; }).map(function (e) { return { name: e['cb-proj-name'], role: e['cb-proj-role'], tools: e['cb-proj-tools'], result: e['cb-proj-result'], link: e['cb-proj-link'] }; }),
+    certs: cvbSplit(cvbVal('cbCerts')),
+    photo: !!($('cbPhoto') && $('cbPhoto').checked),
+    template: cvbTemplate, docLang: cvbDocLang
+  };
+}
+function cvbRenderExpRows(rows) {
+  var list = $('cbExpList'); if (!list) return;
+  var h = '';
+  rows.forEach(function (e, i) {
+    h += '<div class="exp-row"><div class="row"><div><label>' + cvbT('المسمى الوظيفي', 'Job title', 'Titolo di lavoro') + '</label><input class="cb-exp-title" type="text" list="cbTitleList" value="' + escA(e.title || '') + '" placeholder="e.g. IT Support Specialist"></div>'
+      + '<div><label>' + cvbT('الشركة', 'Company', 'Azienda') + '</label><input class="cb-exp-co" type="text" value="' + escA(e.co || '') + '" placeholder="Company name"></div></div>'
+      + '<div class="row"><div><label>' + cvbT('الفترة', 'Period', 'Periodo') + '</label><input class="cb-exp-dates" type="text" value="' + escA(e.dates || '') + '" placeholder="e.g. March 2022 – June 2024"></div>'
+      + '<div><label>' + cvbT('الوصف — فعل إنجاز + نتيجة برقم', 'Description — achievement verb + result with a number', 'Descrizione — verbo di risultato + risultato con un numero') + '</label><input class="cb-exp-desc" type="text" value="' + escA(e.desc || '') + '" placeholder="e.g. Resolved 50+ tickets a week…"></div></div>'
+      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveExp(' + i + ')">' + cvbT('حذف هذه الخبرة', 'Remove this job', 'Rimuovi questa esperienza') + '</button>' : '') + '</div>';
+  });
+  list.innerHTML = h;
+}
+function cvbRenderEduRows(rows) {
+  var list = $('cbEduList'); if (!list) return;
+  var h = '';
+  rows.forEach(function (e, i) {
+    h += '<div class="edu-row"><div class="row"><div><label>' + cvbT('الدرجة العلمية', 'Degree', 'Titolo di studio') + '</label><input class="cb-edu-degree" type="text" value="' + escA(e.degree || '') + '" placeholder="e.g. Bachelor of Business Information Systems"></div>'
+      + '<div><label>' + cvbT('الجامعة / المعهد', 'University / Institute', 'Università / Istituto') + '</label><input class="cb-edu-school" type="text" value="' + escA(e.school || '') + '"></div></div>'
+      + '<div class="row"><div><label>' + cvbT('سنة التخرج', 'Graduation year', 'Anno di laurea') + '</label><input class="cb-edu-year" type="text" value="' + escA(e.year || '') + '" placeholder="e.g. 2025"></div><div></div></div>'
+      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveEdu(' + i + ')">' + cvbT('حذف هذا المؤهل', 'Remove this education', 'Rimuovi questo titolo di studio') + '</button>' : '') + '</div>';
+  });
+  list.innerHTML = h;
+}
+function cvbRenderProjRows(rows) {
+  var list = $('cbProjList'); if (!list) return;
+  var h = '';
+  rows.forEach(function (e, i) {
+    h += '<div class="proj-row"><div class="row"><div><label>' + cvbT('اسم المشروع', 'Project name', 'Nome del progetto') + '</label><input class="cb-proj-name" type="text" value="' + escA(e.name || '') + '" placeholder="e.g. Graduation project — network lab"></div>'
+      + '<div><label>' + cvbT('دورك', 'Your role', 'Il tuo ruolo') + '</label><input class="cb-proj-role" type="text" value="' + escA(e.role || '') + '" placeholder="e.g. Designed the network"></div></div>'
+      + '<div class="row"><div><label>' + cvbT('الأدوات', 'Tools', 'Strumenti') + '</label><input class="cb-proj-tools" type="text" value="' + escA(e.tools || '') + '" placeholder="e.g. Cisco Packet Tracer, VLANs, OSPF"></div>'
+      + '<div><label>' + cvbT('النتيجة', 'Result', 'Risultato') + '</label><input class="cb-proj-result" type="text" value="' + escA(e.result || '') + '" placeholder="e.g. Cut setup time by 30%"></div></div>'
+      + '<div><label>' + cvbT('رابط حي (إن وُجد)', 'Live link (if any)', 'Link live (se presente)') + '</label><input class="cb-proj-link" type="text" value="' + escA(e.link || '') + '" placeholder="https://…"></div>'
+      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveProj(' + i + ')">' + cvbT('حذف هذا المشروع', 'Remove this project', 'Rimuovi questo progetto') + '</button>' : '') + '</div>';
+  });
+  list.innerHTML = h;
+}
+function cvbExpsAll() { return cvbRowsRaw('cbExpList', 'exp-row', ['cb-exp-title', 'cb-exp-co', 'cb-exp-dates', 'cb-exp-desc']).map(function (e) { return { title: e['cb-exp-title'], co: e['cb-exp-co'], dates: e['cb-exp-dates'], desc: e['cb-exp-desc'] }; }); }
+function cvbEduAll() { return cvbRowsRaw('cbEduList', 'edu-row', ['cb-edu-degree', 'cb-edu-school', 'cb-edu-year']).map(function (e) { return { degree: e['cb-edu-degree'], school: e['cb-edu-school'], year: e['cb-edu-year'] }; }); }
+function cvbProjAll() { return cvbRowsRaw('cbProjList', 'proj-row', ['cb-proj-name', 'cb-proj-role', 'cb-proj-tools', 'cb-proj-result', 'cb-proj-link']).map(function (e) { return { name: e['cb-proj-name'], role: e['cb-proj-role'], tools: e['cb-proj-tools'], result: e['cb-proj-result'], link: e['cb-proj-link'] }; }); }
+// NOTE (round-27 completeness fix): cvbAddExp/Edu/Proj must read rows WITHOUT
+// the cvbData() empty-row filter — otherwise clicking "add" while the current
+// row is still empty visibly does nothing (the empty row is filtered out).
+function cvbAddExp() { var r = cvbExpsAll(); r.push({ title: '', co: '', dates: '', desc: '' }); cvbRenderExpRows(r); cvbLive(); }
+function cvbRemoveExp(i) { var r = cvbExpsAll(); r.splice(i, 1); if (!r.length) r.push({ title: '', co: '', dates: '', desc: '' }); cvbRenderExpRows(r); cvbLive(); }
+function cvbAddEdu() { var r = cvbEduAll(); r.push({ degree: '', school: '', year: '' }); cvbRenderEduRows(r); cvbLive(); }
+function cvbRemoveEdu(i) { var r = cvbEduAll(); r.splice(i, 1); if (!r.length) r.push({ degree: '', school: '', year: '' }); cvbRenderEduRows(r); cvbLive(); }
+function cvbAddProj() { var r = cvbProjAll(); r.push({ name: '', role: '', tools: '', result: '', link: '' }); cvbRenderProjRows(r); cvbLive(); }
+function cvbRemoveProj(i) { var r = cvbProjAll(); r.splice(i, 1); if (!r.length) r.push({ name: '', role: '', tools: '', result: '', link: '' }); cvbRenderProjRows(r); cvbLive(); }
+function cvbRenderSkillChips() {
+  var box = $('cbSkillChips'); if (!box) return;
+  var skills = cvbSplit(cvbVal('cbSkills')), h = '';
+  skills.forEach(function (s, i) { h += '<span class="chip">' + esc(s) + ' <button type="button" onclick="cvbRemoveSkill(' + i + ')" aria-label="Remove skill">×</button></span>'; });
+  box.innerHTML = h;
+}
+function cvbAddSkill() {
+  var inp = $('cbSkillAdd'); if (!inp) return;
+  var v = inp.value.trim(); if (!v) return;
+  var cur = cvbVal('cbSkills');
+  cvbSet('cbSkills', cur ? cur + ', ' + v : v);
+  inp.value = ''; cvbRenderSkillChips(); cvbLive();
+}
+function cvbRemoveSkill(i) { var s = cvbSplit(cvbVal('cbSkills')); s.splice(i, 1); cvbSet('cbSkills', s.join(', ')); cvbRenderSkillChips(); cvbLive(); }
+function cvbFillForm(d) {
+  d = d || {};
+  cvbSet('cbName', d.name); cvbSet('cbTitle', d.title); cvbSet('cbPhone', d.phone); cvbSet('cbEmail', d.email);
+  cvbSet('cbCity', d.city); cvbSet('cbNationality', d.nationality); cvbSet('cbMilitary', d.military); cvbSet('cbVisa', d.visa);
+  cvbSet('cbLinkedin', d.linkedin); cvbSet('cbGithub', d.github); cvbSet('cbPortfolio', d.portfolio); cvbSet('cbNotice', d.notice);
+  cvbSet('cbSummary', d.summary);
+  cvbSet('cbSkills', (d.skills || []).join(', '));
+  cvbSet('cbLanguages', (d.languages || []).join(', '));
+  cvbSet('cbCerts', (d.certs || []).join(', '));
+  var ph = $('cbPhoto'); if (ph) ph.checked = !!d.photo;
+  cvbRenderExpRows((d.exps && d.exps.length) ? d.exps : [{ title: '', co: '', dates: '', desc: '' }]);
+  cvbRenderEduRows((d.edu && d.edu.length) ? d.edu : [{ degree: '', school: '', year: '' }]);
+  cvbRenderProjRows((d.proj && d.proj.length) ? d.proj : [{ name: '', role: '', tools: '', result: '', link: '' }]);
+  if (d.template) cvbTemplate = d.template;
+  if (d.docLang) cvbDocLang = d.docLang;
+  cvbRenderSkillChips(); cvbSyncTemplateButtons();
+}
+
+/* ---------- Plain text + HTML preview ---------- */
+function cvbPlainText(d) {
+  d = d || {};
+  var L = [];
+  L.push(d.name || ''); L.push(d.title || '');
+  var contact = [d.phone, d.email, d.city].filter(Boolean).join(' | ');
+  if (contact) L.push(contact);
+  if (d.nationality) L.push(cvbT('الجنسية: ', 'Nationality: ', 'Nazionalità: ') + d.nationality);
+  if (d.military) L.push(cvbT('الموقف من التجنيد: ', 'Military status: ', 'Posizione militare: ') + cvbMilLabel(d.military, cvbLang));
+  if (d.visa) L.push(cvbT('التأشيرة / التوفر: ', 'Visa / availability: ', 'Visto / disponibilità: ') + d.visa);
+  L.push('');
+  if (d.summary) { L.push('SUMMARY'); L.push(d.summary); L.push(''); }
+  if ((d.skills || []).length) { L.push('SKILLS'); L.push(d.skills.join(', ')); L.push(''); }
+  if ((d.exps || []).length) {
+    L.push('EXPERIENCE');
+    d.exps.forEach(function (e) { L.push(e.title + (e.co ? ' — ' + e.co : '') + (e.dates ? ' (' + e.dates + ')' : '')); if (e.desc) L.push(e.desc); L.push(''); });
+  }
+  if ((d.edu || []).length) { L.push('EDUCATION'); d.edu.forEach(function (e) { L.push([e.degree, e.school, e.year].filter(Boolean).join(' — ')); }); L.push(''); }
+  if ((d.proj || []).length) {
+    L.push('PROJECTS');
+    d.proj.forEach(function (p) { L.push(p.name + (p.role ? ' — ' + p.role : '')); if (p.tools) L.push(cvbT('الأدوات: ', 'Tools: ', 'Strumenti: ') + p.tools); if (p.result) L.push(cvbT('النتيجة: ', 'Result: ', 'Risultato: ') + p.result); if (p.link) L.push(p.link); L.push(''); });
+  }
+  if ((d.certs || []).length) { L.push('CERTIFICATIONS'); L.push(d.certs.join(', ')); L.push(''); }
+  if ((d.languages || []).length) { L.push('LANGUAGES'); L.push(d.languages.join(', ')); L.push(''); }
+  var links = [d.linkedin, d.github, d.portfolio].filter(Boolean);
+  if (links.length) { L.push('LINKS'); links.forEach(function (x) { L.push(x); }); }
+  return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function cvbWordCount(d) { var t = cvbPlainText(d || cvbData()); return t ? t.split(/\s+/).filter(Boolean).length : 0; }
+function cvbHeadings(lang) {
+  if (lang === 'ar') return { summary: 'نبذة مهنية', skills: 'المهارات', exp: 'الخبرة العملية', edu: 'التعليم', proj: 'المشاريع', certs: 'الشهادات', langs: 'اللغات', links: 'الروابط' };
+  return { summary: 'Professional Summary', skills: 'Skills', exp: 'Work Experience', edu: 'Education', proj: 'Projects', certs: 'Certifications', langs: 'Languages', links: 'Links' };
+}
+function cvbBuildHtml(d, template, docLang) {
+  d = d || {};
+  template = template || cvbTemplate || 'ats';
+  docLang = docLang || cvbDocLang || 'ar';
+  var H = cvbHeadings(docLang);
+  var dir = docLang === 'ar' ? 'rtl' : 'ltr';
+  var h = '<div class="cv-doc cv-tpl-' + template + '" dir="' + dir + '" lang="' + docLang + '">';
+  h += '<h2>' + esc(d.name || '—') + '</h2>';
+  if (d.title) h += '<p style="margin:2px 0"><b>' + esc(d.title) + '</b></p>';
+  var contact = [d.phone, d.email, d.city].filter(Boolean).join(' • ');
+  if (contact) h += '<p>' + esc(contact) + '</p>';
+  if (template === 'gulf') {
+    var gulf = [];
+    if (d.nationality) gulf.push((docLang === 'ar' ? 'الجنسية: ' : 'Nationality: ') + d.nationality);
+    if (d.visa) gulf.push((docLang === 'ar' ? 'التأشيرة / التوفر: ' : 'Visa / availability: ') + d.visa);
+    if (d.notice) gulf.push((docLang === 'ar' ? 'التوفر: ' : 'Availability: ') + d.notice);
+    if (d.military) gulf.push((docLang === 'ar' ? 'الموقف من التجنيد: ' : 'Military status: ') + cvbMilLabel(d.military, docLang));
+    if (gulf.length) h += '<p>' + esc(gulf.join(' • ')) + '</p>';
+  }
+  if (d.summary) h += '<h3>' + H.summary + '</h3><p>' + esc(d.summary) + '</p>';
+  if ((d.skills || []).length) h += '<h3>' + H.skills + '</h3><p>' + esc(d.skills.join(' • ')) + '</p>';
+  if ((d.exps || []).length) {
+    h += '<h3>' + H.exp + '</h3>';
+    d.exps.forEach(function (e) {
+      h += '<p><b>' + esc(e.title) + '</b>' + (e.co ? ' — ' + esc(e.co) : '') + (e.dates ? ' <span style="color:#555">(' + esc(e.dates) + ')</span>' : '') + '</p>';
+      if (e.desc) h += '<p>' + esc(e.desc) + '</p>';
+    });
+  }
+  if ((d.edu || []).length) {
+    h += '<h3>' + H.edu + '</h3>';
+    d.edu.forEach(function (e) { h += '<p>' + esc([e.degree, e.school, e.year].filter(Boolean).join(' — ')) + '</p>'; });
+  }
+  if ((d.proj || []).length) {
+    h += '<h3>' + H.proj + '</h3>';
+    d.proj.forEach(function (p) {
+      h += '<p><b>' + esc(p.name) + '</b>' + (p.role ? ' — ' + esc(p.role) : '') + '</p>';
+      if (p.tools) h += '<p>' + esc(p.tools) + '</p>';
+      if (p.result) h += '<p>' + esc(p.result) + '</p>';
+      if (p.link) h += '<p>' + esc(p.link) + '</p>';
+    });
+  }
+  if ((d.certs || []).length) h += '<h3>' + H.certs + '</h3><p>' + esc(d.certs.join(' • ')) + '</p>';
+  if ((d.languages || []).length) h += '<h3>' + H.langs + '</h3><p>' + esc(d.languages.join(' • ')) + '</p>';
+  var links = [d.linkedin, d.github, d.portfolio].filter(Boolean);
+  if (links.length) h += '<h3>' + H.links + '</h3>' + links.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+  h += '</div>';
+  return h;
+}
+function cvbFileName(d) {
+  d = d || cvbData();
+  var parts = (d.name || 'FirstName LastName').split(/\s+/).filter(Boolean);
+  var first = (parts[0] || 'FirstName').replace(/[^A-Za-z\u0600-\u06FF0-9_-]/g, '') || 'FirstName';
+  var last = (parts.length > 1 ? parts[parts.length - 1] : 'LastName').replace(/[^A-Za-z\u0600-\u06FF0-9_-]/g, '') || 'LastName';
+  var role = (d.title || 'Role').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'Role';
+  return first + '_' + last + '_' + role;
+}
+function cvbMilLabel(v, lang) {
+  var m = { completed: { ar: 'أدى الخدمة', en: 'Completed' }, exempt: { ar: 'معفى', en: 'Exempt' }, postponed: { ar: 'مؤجل', en: 'Postponed' }, na: { ar: 'لا ينطبق', en: 'Not applicable' } };
+  if (!v || !m[v]) return v || '';
+  return (lang === 'ar' ? m[v].ar : m[v].en);
+}
+function cvbRender() {
+  var d = cvbData();
+  var area = $('cvPreview'); if (!area) return;
+  var wc = $('cbWordCount');
+  if (wc) wc.textContent = cvbT('عدد الكلمات: ', 'Word count: ', 'Numero di parole: ') + cvbWordCount(d) + cvbT(' — صفحة واحدة لمن خبرته أقل من 5 سنوات؛ وصفحتان للخبرة 10+ سنوات.', ' — one page for under 5 years of experience; two pages for 10+ years.', ' — una pagina per meno di 5 anni di esperienza; due pagine per 10+ anni.');
+  var fn = $('cbFileName'); if (fn) fn.textContent = cvbFileName(d) + '.pdf';
+  if (!d.name && !d.title) { area.innerHTML = '<p class="hint">' + cvbT('املأ الاسم والمسمى الوظيفي على الأقل لعرض المعاينة.', 'Fill in at least the name and job title to show the preview.', 'Compila almeno il nome e il titolo di lavoro per mostrare l\'anteprima.') + '</p>'; return; }
+  area.innerHTML = cvbBuildHtml(d, cvbTemplate, cvbDocLang);
+}
+function cvbSyncTemplateButtons() {
+  var btns = document.querySelectorAll('#cbTplGrid .tpl');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-tpl') === cvbTemplate);
+  var ar = $('cbDocLangAr'), en = $('cbDocLangEn');
+  if (ar) ar.classList.toggle('on', cvbDocLang === 'ar');
+  if (en) en.classList.toggle('on', cvbDocLang === 'en');
+}
+function cvbSetTemplate(t) {
+  if (['classic', 'modern', 'minimal', 'ats', 'gulf', 'elegant'].indexOf(t) < 0) return;
+  cvbTemplate = t; cvbSyncTemplateButtons(); cvbRender();
+}
+function cvbSetDocLang(l) { cvbDocLang = (l === 'en') ? 'en' : 'ar'; cvbSyncTemplateButtons(); cvbRender(); }
+
+/* ---------- Continuous review: checks the CV on every edit ---------- */
+function cvbReview(d) {
+  d = d || cvbData();
+  var alerts = [];
+  var text = cvbPlainText(d).toLowerCase();
+  var words = cvbWordCount(d);
+  function bad(id, ar, en) { alerts.push({ lvl: 'bad', id: id, ar: ar, en: en }); }
+  function warn(id, ar, en) { alerts.push({ lvl: 'warn', id: id, ar: ar, en: en }); }
+  if (!d.name) bad('name', 'أضف اسمك الكامل — بدونه لا يمكن التواصل معك.', 'Add your full name — without it nobody can contact you.');
+  if (!d.phone) bad('phone', 'أضف رقم هاتفك — 93% من أصحاب العمل يريدون رؤية رقم هاتف في السيرة.', 'Add your phone number — 93% of employers want to see a phone number on the CV.');
+  if (!d.email) bad('email', 'أضف بريدك الإلكتروني.', 'Add your email address.');
+  else if (!/.+@.+\..+/.test(d.email)) bad('email2', 'البريد الإلكتروني غير صحيح — تحقق منه.', 'The email address looks invalid — check it.');
+  else {
+    var local = d.email.split('@')[0].toLowerCase();
+    if (/(cool|sexy|king|queen|baby|love|hot|badboy|badgirl|xxx|12345)/.test(local)) warn('email3', 'بريدك غير احترافي — استخدم firstname.lastname@… فـ 76% من مسؤولي التوظيف يتجاهلون الطلبات ببريد غير احترافي.', 'Your email looks unprofessional — use firstname.lastname@…; 76% of recruiters ignore applications with unprofessional emails.');
+  }
+  if (!d.linkedin) warn('linkedin', 'أضف رابط LinkedIn — 90% من مسؤولي التوظيف يبحثون في LinkedIn، و47% من أصحاب العمل لن يدعوك لمقابلة إن لم يجدوك أونلاين.', 'Add your LinkedIn link — 90% of recruiters search LinkedIn, and 47% of employers will not invite you to interview if they cannot find you online.');
+  if ((d.summary || '').length < 20) warn('summary', 'النبذة قصيرة جدًا — اكتب 3–4 سطور: من أنت، وأقوى مهاراتك، ودليل واحد.', 'Your summary is too short — write 3–4 lines: who you are, your strongest skills, one proof.');
+  CVB_CLICHES.forEach(function (c) {
+    if ((d.summary || '').toLowerCase().indexOf(c) >= 0) warn('cliche', 'النبذة فيها عبارة مبتذلة: «' + c + '» — أكثر من 50% من مسؤولي التوظيف يرفضون سيرة مليئة بالكليشيهات. استبدلها بحقيقة.', 'Your summary uses a cliché: "' + c + '" — over 50% of recruiters reject a CV full of clichés. Replace it with a fact.');
+  });
+  var duty = false;
+  (d.exps || []).forEach(function (e) { if (/responsible for|handled customer|مسؤول عن/.test((e.desc || '').toLowerCase())) duty = true; });
+  if (duty) warn('duty', 'نقطة خبرة تصف الواجبات لا الإنجازات («Responsible for…») — أعد صياغتها: فعل إنجاز + نتيجة برقم.', 'An experience bullet lists duties instead of achievements ("Responsible for…") — rewrite it: achievement verb + result with a number.');
+  var kw = 0;
+  CVB_KEYWORDS.forEach(function (k) { if (text.indexOf(k) >= 0) kw++; });
+  if (kw < 3) warn('keywords', 'كلمات تقنية قليلة جدًا في سيرتك (' + kw + ') — أضف أسماء التقنيات بالضبط من الإعلان.', 'Very few technical keywords in your CV (' + kw + ') — add the exact technology names from the job ad.');
+  if ((d.skills || []).length < 5) warn('skills', 'مهارات قليلة (' + (d.skills || []).length + ') — اذكر 5 مهارات على الأقل تستطيع إثباتها.', 'Too few skills (' + (d.skills || []).length + ') — list at least 5 skills you can demonstrate.');
+  if (words > 0 && (words < 150 || words > 600)) warn('length', 'طول السيرة الآن ' + words + ' كلمة — الطول المناسب 150–600 كلمة (صفحة واحدة لحديث التخرج).', 'Your CV is now ' + words + ' words — the suitable length is 150–600 words (one page for a fresh graduate).');
+  (d.exps || []).forEach(function (e) { if (e.title && !e.dates) warn('dates', 'خبرة «' + e.title + '» بلا تواريخ — التواريخ الغامضة أو المحذوفة تكلفك ثواني من فحص 7 ثوانٍ.', 'The job "' + e.title + '" has no dates — vague or missing dates cost you seconds of a 7-second scan.'); });
+  if (d.photo) warn('photo', 'الصورة مفعّلة — الصورة تكسر قراءة أنظمة التتبع في التقديم أونلاين. أبقها مغلقة إلا إذا طلبها صاحب العمل.', 'Photo is on — photos break tracking-system parsing for online applications. Keep it off unless the employer asks for one.');
+  if (!d.title) warn('title', 'أضف المسمى الوظيفي بالضبط كما في الإعلان — المطابقة التامة تجعلك أكثر احتمالًا للمقابلة بـ 10.6 أضعاف.', 'Add the exact job title from the ad — an exact title match makes you 10.6× more likely to be interviewed.');
+  return alerts;
+}
+function cvbRenderReview() {
+  var bar = $('reviewBar'); if (!bar) return;
+  var alerts = cvbReview();
+  if (!alerts.length) {
+    bar.innerHTML = '<div class="alert ok">✓ ' + cvbT('لا أخطاء مكتشفة في سيرتك الآن — شغّل فحص ATS أيضًا قبل الإرسال.', 'No mistakes detected in your CV right now — run the ATS check too before sending.', 'Nessun errore rilevato nel tuo CV in questo momento — esegui anche il controllo ATS prima di inviare.') + '</div>';
+    return;
+  }
+  var h = '';
+  alerts.forEach(function (a) {
+    h += '<div class="alert ' + a.lvl + '">' + (a.lvl === 'bad' ? '✕ ' : '⚠ ') + esc(cvbLang === 'ar' ? a.ar : a.en) + '</div>';
+  });
+  bar.innerHTML = h;
+}
+function cvbLive() { cvbRenderSkillChips(); cvbRender(); cvbRenderReview(); if (cvbAtsRan) cvbRunAts(); }
+function cvbRenderAll() { cvbRenderSkillChips(); cvbRender(); cvbRenderReview(); cvbRenderSaved(); cvbRenderMistakes(); cvbRenderAlts(); cvbRenderLibrary(); cvbSyncTemplateButtons(); }
+
+/* ---------- ATS checker ---------- */
+function cvbAtsCheck(d, jd) {
+  d = d || {};
+  var text = cvbPlainText(d).toLowerCase();
+  var words = cvbWordCount(d);
+  var kw = 0;
+  CVB_KEYWORDS.forEach(function (k) { if (text.indexOf(k) >= 0) kw++; });
+  var skills = (d.skills || []).length;
+  var items = [];
+  function add(id, en, ar, pts, max, pass) { items.push({ id: id, en: en, ar: ar, pts: pts, max: max, pass: pass }); }
+  add('name', 'Full name present', 'الاسم الكامل موجود', d.name ? 10 : 0, 10, !!d.name);
+  add('phone', 'Phone number present', 'رقم الهاتف موجود', d.phone ? 5 : 0, 5, !!d.phone);
+  add('email', 'Valid email present', 'بريد إلكتروني صحيح موجود', /.+@.+\..+/.test(d.email || '') ? 5 : 0, 5, /.+@.+\..+/.test(d.email || ''));
+  add('summary', 'Summary present (at least 20 characters)', 'نبذة مهنية موجودة (20 حرفًا على الأقل)', (d.summary || '').length >= 20 ? 10 : 0, 10, (d.summary || '').length >= 20);
+  add('exp', 'Work experience present', 'خبرة عملية موجودة', (d.exps || []).length ? 15 : 0, 15, (d.exps || []).length > 0);
+  add('edu', 'Education present', 'التعليم موجود', (d.edu && d.edu.length) ? 10 : 0, 10, !!((d.edu && d.edu.length)));
+  add('skills', 'At least 5 skills listed', '5 مهارات على الأقل', skills >= 5 ? 10 : (skills >= 3 ? 5 : 0), 10, skills >= 5);
+  add('keywords', 'IT / networking keywords found (at least 3)', 'كلمات شبكات وتقنية معلومات موجودة (3 على الأقل)', kw >= 3 ? 10 : (kw >= 1 ? 5 : 0), 10, kw >= 3);
+  var lenPts = (words >= 150 && words <= 600) ? 10 : ((words >= 80 && words < 150) || (words > 600 && words <= 800) ? 5 : 0);
+  add('length', 'Reasonable length: 150–600 words (now ' + words + ')', 'طول مناسب: 150–600 كلمة (الآن ' + words + ')', lenPts, 10, words >= 150 && words <= 600);
+  var hasLink = !!(d.linkedin || d.github || d.portfolio);
+  add('links', 'At least one link (LinkedIn / GitHub / portfolio)', 'رابط واحد على الأقل (LinkedIn / GitHub / بورتفوليو)', hasLink ? 10 : 0, 10, hasLink);
+  var score = 0;
+  items.forEach(function (it) { score += it.pts; });
+  var jdMatch = null;
+  if (jd && jd.trim()) {
+    var stop = new Set('the a an and or of to in for with on at by is are was were be been being you your we our they their it its this that from as will can should must have has had do does did not no per via into over under more most other some any all each when where which who whom what how why if then than so such about between through after before during without within upon out up down off own same too very just also'.split(' '));
+    var norm = jd.toLowerCase().replace(/[^a-z0-9+#./ -]/g, ' ');
+    var words2 = norm.split(/\s+/).filter(function (w) { return w.length >= 3 && !stop.has(w); });
+    var uniq = {};
+    words2.forEach(function (w) { uniq[w] = true; });
+    var terms = Object.keys(uniq);
+    var matched = terms.filter(function (t) { return text.indexOf(t) >= 0; });
+    var phrases = ['active directory', 'it support', 'help desk', 'customer service', 'microsoft office', 'microsoft 365', 'office 365', 'windows 10', 'windows 11', 'technical support', 'remote support', 'ticketing system', 'network troubleshooting', 'hardware troubleshooting', 'software installation', 'data entry', 'problem solving', 'communication skills', 'time management', 'comptia a', 'servicenow', 'zendesk', 'jira', 'service desk', 'remote desktop'];
+    phrases.forEach(function (p) { if (jd.toLowerCase().indexOf(p) >= 0 && terms.indexOf(p) < 0) { terms.push(p); if (text.indexOf(p) >= 0) matched.push(p); } });
+    jdMatch = { total: terms.length, matched: matched.length, missing: terms.filter(function (t) { return text.indexOf(t) < 0; }).slice(0, 12), pct: terms.length ? Math.round(matched.length / terms.length * 100) : 0 };
+  }
+  return { score: score, words: words, keywords: kw, items: items, jdMatch: jdMatch };
+}
+function cvbRunAts() {
+  var d = cvbData();
+  var jd = cvbVal('cbJd');
+  var r = cvbAtsCheck(d, jd);
+  cvbAtsRan = true;
+  var box = $('cbAtsBox'); if (box) box.style.display = 'block';
+  var sc = $('cbAtsScore'); if (sc) sc.textContent = r.score + ' / 100';
+  var bar = $('cbAtsBar'); if (bar) bar.style.width = r.score + '%';
+  var vd = $('cbAtsVerdict');
+  if (vd) vd.textContent = r.score >= 80 ? cvbT('ممتازة — جاهزة للتقديم', 'Excellent — ready to apply', 'Eccellente — pronto per candidarsi') : r.score >= 60 ? cvbT('جيدة — أكمل النواقص أدناه', 'Good — complete the missing items below', 'Buono — completa gli elementi mancanti qui sotto') : cvbT('تحتاج تكملة — راجع النواقص أدناه', 'Needs work — see the missing items below', 'Da completare — vedi gli elementi mancanti qui sotto');
+  var list = $('cbAtsList');
+  if (list) {
+    var h = '';
+    r.items.forEach(function (it) {
+      h += '<li><span>' + (it.pass ? '✓' : '✕') + '</span><span>' + esc(cvbLang === 'ar' ? it.ar : it.en) + '</span><span class="pts">' + it.pts + ' / ' + it.max + '</span></li>';
+    });
+    list.innerHTML = h;
+  }
+  var km = $('cbKwMatch');
+  if (km) {
+    if (r.jdMatch) {
+      var verdict = r.jdMatch.pct >= 60 && r.jdMatch.pct <= 80 ? cvbT(' — ضمن الهدف 60–80% ✓', ' — inside the 60–80% target ✓', ' — entro l\'obiettivo 60–80% ✓') : r.jdMatch.pct < 60 ? cvbT(' — أقل من الهدف 60–80%: أضف كلمات الإعلان بالضبط حيث تنطبق عليك بصدق.', ' — below the 60–80% target: add the advert\'s exact words where they honestly apply to you.', ' — sotto l\'obiettivo 60–80%: aggiungi le parole esatte dell\'annuncio dove ti riguardano davvero.') : cvbT(' — فوق 80%: تأكد أن كل كلمة مضافة مهارة تملكها فعلًا.', ' — above 80%: make sure every added word is a skill you genuinely have.', ' — sopra l\'80%: assicurati che ogni parola aggiunta sia una competenza che possiedi davvero.');
+      km.textContent = cvbT('مطابقة كلمات وصف الوظيفة: ', 'Job-description keyword match: ', 'Corrispondenza delle parole chiave della descrizione del lavoro: ') + r.jdMatch.matched + ' / ' + r.jdMatch.total + ' (' + r.jdMatch.pct + '%)' + verdict;
+    } else {
+      km.textContent = cvbT('الصق وصف الوظيفة أعلاه لقياس مطابقة الكلمات المفتاحية.', 'Paste the job description above to measure keyword matching.', 'Incolla sopra la descrizione del lavoro per misurare la corrispondenza delle parole chiave.');
+    }
+  }
+  var mk = $('cbMissingKw');
+  if (mk) {
+    if (r.jdMatch && r.jdMatch.missing.length) {
+      mk.innerHTML = '<h3>' + cvbT('كلمات ناقصة من وصف الوظيفة — أضفها فقط إن كنت تملكها فعلًا:', 'Missing words from the job description — add them only if you genuinely have them:', 'Parole mancanti dalla descrizione del lavoro — aggiungile solo se le possiedi davvero:') + '</h3><p>' + r.jdMatch.missing.map(function (w) { return '<span class="chip">' + esc(w) + '</span>'; }).join('') + '</p><p class="hint">' + cvbT('لا تضف مهارة لا تملكها — ستظهر في المقابلة. هذه النتيجة تقدير فقط؛ فأنظمة التتبع الحقيقية تزن أيضًا التنسيق والتواريخ وعناوين الأقسام.', 'Never add a skill you do not have — it will come up in the interview. This score is an estimate only; real tracking systems also weigh formatting, dates and section headings.', 'Non aggiungere mai una competenza che non possiedi — verrà fuori al colloquio. Questo punteggio è solo una stima; i veri sistemi di tracciamento valutano anche formattazione, date e titoli delle sezioni.') + '</p>';
+    } else if (r.jdMatch) {
+      mk.innerHTML = '<p class="hint">✓ ' + cvbT('كل كلمات وصف الوظيفة موجودة في سيرتك.', 'Every job-description word is already in your CV.', 'Tutte le parole della descrizione del lavoro sono già nel tuo CV.') + '</p>';
+    } else mk.innerHTML = '';
+  }
+  return r;
+}
+
+/* ---------- Mistakes unit (from the research report only) ---------- */
+var CVB_MISTAKES = [
+{ n: 1, t: 'Typos and grammar errors', tAr: 'أخطاء إملائية ونحوية', fig: '77% of hiring managers say typos or bad grammar are a deal-breaker; 59% reject for typos alone (Zippia, via JobSprout 2026).', figAr: '77% من مديري التوظيف يقولون إن الأخطاء الإملائية أو النحوية سبب للرفض؛ و59% يرفضون بسبب الأخطاء وحدها (Zippia، عبر JobSprout 2026).', fix: 'Read the CV aloud once slowly; have someone else read it; check every proper noun (company names, job titles) separately.', fixAr: 'اقرأ السيرة بصوت عالٍ مرة ببطء؛ واطلب من شخص آخر قراءتها؛ وتحقق من كل اسم علم (أسماء الشركات والمسميات) على حدة.', before: 'Recieved customer complants and sloved network isues.', after: 'Received customer complaints and solved network issues.' },
+{ n: 2, t: 'Generic, untailored CV', tAr: 'سيرة عامة غير مخصصة', fig: '72% of recruiters reject CVs not customised to the role; 54% of candidates send the same CV everywhere (CareerBuilder; Jobscan 2025).', figAr: '72% من مسؤولي التوظيف يرفضون سيرة غير مخصصة للدور؛ و54% من المرشحين يرسلون السيرة نفسها لكل مكان (CareerBuilder؛ Jobscan 2025).', fix: 'Keep one master CV; for each application, copy it and change the headline to match the job title, reorder experience so the most relevant comes first, and mirror the advert\'s wording where it honestly describes your skills.', fixAr: 'احتفظ بسيرة رئيسية واحدة؛ ولكل طلب انسخها وغيّر العنوان ليطابق مسمى الوظيفة، وأعد ترتيب الخبرة بحيث تأتي الأكثر صلة أولًا، وطابق صياغة الإعلان حيث تصف مهاراتك بصدق.', before: 'IT Support Specialist (same CV sent to every job)', after: 'IT Support Specialist | Windows & Networking | CCNA — tailored to this ad' },
+{ n: 3, t: 'Missing keywords (ATS mismatch)', tAr: 'كلمات مفتاحية ناقصة', fig: 'Candidates include only 51% of relevant keywords; 66% of ATS cannot understand synonyms (Zippia; Jobscan 2025). Ideal match: 60–80%.', figAr: 'المرشحون يضيفون 51% فقط من الكلمات ذات الصلة؛ و66% من أنظمة التتبع لا تفهم المرادفات (Zippia؛ Jobscan 2025). والمطابقة المثالية: 60–80%.', fix: 'Copy the exact terms from the advert (e.g. "Microsoft Excel", not just "spreadsheets"; exact tech names like Active Directory). Spread keywords across summary, experience and skills.', fixAr: 'انسخ المصطلحات بالضبط من الإعلان (مثال: «Microsoft Excel» وليس «spreadsheets» فقط؛ وأسماء تقنيات دقيقة مثل Active Directory). ووزّع الكلمات على النبذة والخبرة والمهارات.', before: 'Good with spreadsheets and computers', after: 'Microsoft Excel, Windows 11, Active Directory' },
+{ n: 4, t: 'Duties instead of achievements', tAr: 'واجبات بدل إنجازات', fig: '43% of employers cite failure to show impact; CVs with quantified achievements are 40% more likely to make the shortlist (OfficeNeedle; TalentWorks 2023).', figAr: '43% من أصحاب العمل يذكرون عدم إظهار الأثر كسبب رفض؛ والسير ذات الإنجازات المُقاسة أكثر احتمالًا للقائمة المختصرة بـ 40% (OfficeNeedle؛ TalentWorks 2023).', fix: 'Action verb + what you did + result/scope with a number. If figures are confidential, describe scope and the before/after change.', fixAr: 'فعل إنجاز + ماذا فعلت + نتيجة/نطاق برقم. وإن كانت الأرقام سرية، فصف النطاق والتغيير قبل/بعد.', before: 'Handled customer calls.', after: 'Resolved 50+ customer inquiries daily with a 95% satisfaction score.' },
+{ n: 5, t: 'ATS-unfriendly format', tAr: 'تنسيق لا يناسب أنظمة التتبع', fig: '34% of rejected CVs had a critical format failure (ResumeAdapter Q1 2026, n=10,000 — vendor study, own scoring). Plain .docx parse failure: 4%.', figAr: '34% من السير المرفوضة فيها فشل تنسيق حرج (ResumeAdapter الربع الأول 2026، 10,000 — دراسة بائع بتقييمه الخاص). ونسبة فشل قراءة .docx العادي: 4%.', fix: 'Single column, standard font (Arial/Calibri/Times New Roman), standard headings, contact details in the body — never in header/footer. Plain .docx is safest; text-based PDF is fine; never a scanned/image PDF.', fixAr: 'عمود واحد، وخط قياسي (Arial/Calibri/Times New Roman)، وعناوين قياسية، وبيانات اتصال في نص السيرة — وليس في الترويسة أو التذييل. و.docx العادي هو الأأمن؛ وPDF النصي مقبول؛ ولا ترسل أبدًا PDF ممسوحًا أو مصورًا.', before: 'Two-column Canva design with skill bars and icons', after: 'Single-column .docx, standard headings, contact details in the body' },
+{ n: 6, t: 'Lying or exaggerating', tAr: 'الكذب أو المبالغة', fig: '70% of workers admit lying on CVs; 41% of caught liars had their offer rescinded (ResumeLab 2023; Resume Builder).', figAr: '70% من العاملين يعترفون بالكذب في السير؛ و41% ممن كُشف كذبهم سُحب عرضهم (ResumeLab 2023؛ Resume Builder).', fix: 'Claim only what you can prove in an interview or a test. For a skill you are learning, say "currently learning". Honest wording for training: "completed practical training" — never "certified" unless it is a real certificate.', fixAr: 'ادّعِ فقط ما تستطيع إثباته في مقابلة أو اختبار. ولمهارة تتعلمها قل «أتعلمها حاليًا». والصياغة الصادقة للتدريب: «أكملت تدريبًا عمليًا» — ولا تقل «معتمد» أبدًا إلا بشهادة حقيقية.', before: 'Certified Network Engineer — Linux expert', after: 'Completed practical training in networking; CCNA in progress; Linux CLI: currently learning' },
+{ n: 7, t: 'Unprofessional email', tAr: 'بريد إلكتروني غير احترافي', fig: '76% of recruiters instantly ignore applications with unprofessional email addresses (Interview Guys compilation).', figAr: '76% من مسؤولي التوظيف يتجاهلون فورًا الطلبات ببريد إلكتروني غير احترافي (تجميع Interview Guys).', fix: 'A plain professional email (firstname.lastname@…). Phone with country code (+20 for Egypt). LinkedIn URL.', fixAr: 'بريد احترافي بسيط (firstname.lastname@…). وهاتف برمز الدولة (+20 لمصر). ورابط LinkedIn.', before: 'coolking12345@example.com', after: 'amr.mahdey@example.com' },
+{ n: 8, t: 'Wrong length / wrong format', tAr: 'طول أو صيغة خاطئة', fig: '57% of employers would likely reject a CV longer than two pages (OfficeNeedle). Gulf: file under 1 MB, Word or PDF only.', figAr: '57% من أصحاب العمل قد يرفضون سيرة أطول من صفحتين (OfficeNeedle). وفي الخليج: الملف أقل من 1 ميجابايت، Word أو PDF فقط.', fix: 'Fresh graduates: 1 page. Experienced (10+ years): 2 pages. Cut old/irrelevant jobs and hobbies that do not help.', fixAr: 'حديثو التخرج: صفحة واحدة. وأصحاب الخبرة (10+ سنوات): صفحتان. واحذف الوظائف القديمة غير ذات الصلة والهوايات التي لا تفيد.', before: '5-page CV for a fresh graduate', after: '1-page CV: newest experience first, projects with links' },
+{ n: 9, t: 'Unexplained gaps / vague dates', tAr: 'فجوات بلا تفسير أو تواريخ غامضة', fig: 'Only 18% of employers want gaps explained — but deleting dates is worse; vague dates cost 3–5 seconds of a 7-second scan (OfficeNeedle; ResuAI).', figAr: '18% فقط من أصحاب العمل يريدون تفسير الفجوات — لكن حذف التواريخ أسوأ؛ والتواريخ الغامضة تكلف 3–5 ثوانٍ من فحص 7 ثوانٍ (OfficeNeedle؛ ResuAI).', fix: 'Keep real dates in one format throughout (e.g. March 2022 – June 2024), reverse-chronological, most recent first. Explain gaps briefly and honestly. Never delete dates.', fixAr: 'احتفظ بتواريخ حقيقية بصيغة واحدة طوال السيرة (مثال: مارس 2022 – يونيو 2024)، وبترتيب زمني عكسي، الأحدث أولًا. وفسّر الفجوات باختصار وصدق. ولا تحذف التواريخ أبدًا.', before: '2022–2023 (job, no months, no explanation)', after: 'March 2022 – June 2024 — IT Support, Al-Ahram (gap: military service, completed)' },
+{ n: 10, t: 'Wrong company name / bad file name / missing LinkedIn', tAr: 'اسم شركة خاطئ / اسم ملف سيئ / بلا LinkedIn', fig: 'Clear file names received 40% more views and were 2.3× more likely to progress (TalentWall 2023 — secondary report, no published methodology; treat as weak evidence).', figAr: 'أسماء الملفات الواضحة حصلت على مشاهدات أكثر بـ 40% وكانت أكثر احتمالًا للتقدم بـ 2.3 ضعف (TalentWall 2023 — تقرير ثانوي بلا منهجية منشورة؛ دليل ضعيف).', fix: 'Search the document for every proper noun and the target company before each send. Name the file FirstName-LastName-Role.pdf. Keep LinkedIn updated and consistent with the CV.', fixAr: 'ابحث في المستند عن كل اسم علم وعن الشركة المستهدفة قبل كل إرسال. وسمِّ الملف FirstName-LastName-Role.pdf. وحافظ على تحديث LinkedIn واتساقه مع السيرة.', before: 'resume_final_v3 (2).pdf — addressed to the wrong company', after: 'Amr-Mahdey-IT-Support-Specialist.pdf' },
+{ n: 11, t: 'Clichés and generic objectives', tAr: 'كليشيهات وأهداف عامة', fig: 'Over 50% of recruiters will reject a CV full of clichés; 94% consider objective statements outdated (Zippia; TopResume 2023).', figAr: 'أكثر من 50% من مسؤولي التوظيف يرفضون سيرة مليئة بالكليشيهات؛ و94% يرون عبارات الهدف قديمة (Zippia؛ TopResume 2023).', fix: 'Replace the objective with a 3–4 line professional summary (what you are, your strongest skills, one proof). List only skills you can demonstrate.', fixAr: 'استبدل الهدف بنبذة مهنية من 3–4 سطور (من أنت، وأقوى مهاراتك، ودليل واحد). واذكر فقط المهارات التي تستطيع إثباتها.', before: 'Hard-working team player seeking a challenging position in a reputable company.', after: 'IT Support Specialist with hands-on experience in Windows, Active Directory and network troubleshooting, supporting 40+ users a day.' },
+{ n: 12, t: 'Photo on the CV', tAr: 'صورة في السيرة', fig: 'US context: 88% of CVs rejected for including a photo (SHRM 2023, via DEV.to). Regional exception: photos are common in Egypt/Gulf CVs — but Egypt tech guidance says never include one.', figAr: 'في السياق الأمريكي: 88% من السير تُرفض لإرفاق صورة (SHRM 2023، عبر DEV.to). واستثناء إقليمي: الصور شائعة في سير مصر والخليج — لكن إرشاد التقنية في مصر يقول لا صورة أبدًا.', fix: 'Photo OFF by default for online/ATS submissions; photo ON only as an explicit user choice for employers who ask for it.', fixAr: 'الصورة مغلقة افتراضيًا للتقديم أونلاين/عبر أنظمة التتبع؛ وتُفعّل فقط باختيار صريح منك لأصحاب العمل الذين يطلبونها.', before: 'Selfie photo at the top of an online-application CV', after: 'No photo — photo added only when the employer asks for one' },
+{ n: 13, t: 'Machine-generated CV without personalisation', tAr: 'سيرة مولّدة آليًا دون تخصيص', fig: '62% of employers say machine-generated CVs without customisation are more likely to be rejected; 53% of hiring managers flag it as the biggest CV red flag in 2026 (Clever.cv, 2026).', figAr: '62% من أصحاب العمل يقولون إن السير المولّدة آليًا دون تخصيص أكثر احتمالًا للرفض؛ و53% من مديري التوظيف يرونها أكبر علامة حمراء في 2026 (Clever.cv، 2026).', fix: 'Use templates for structure and wording help — then rewrite every bullet with your own real numbers, projects and wording.', fixAr: 'استخدم القوالب للمساعدة في البنية والصياغة — ثم أعد كتابة كل نقطة بأرقامك ومشاريعك وصياغتك الحقيقية.', before: 'Generic machine-written bullets, identical to thousands of others', after: 'Same structure, rewritten with my own projects, tools and results' },
+{ n: 14, t: 'Applying without reading the job description', tAr: 'التقديم دون قراءة وصف الوظيفة', fig: '70% of hirers say fewer than half their applicants even meet the role\'s criteria (LinkedIn data, via FoundRole).', figAr: '70% من أصحاب العمل يقولون إن أقل من نصف المتقدمين يستوفون معايير الدور أصلًا (بيانات LinkedIn، عبر FoundRole).', fix: 'Read the JD fully; check every "required" item before applying; do not apply if you miss a hard requirement (e.g. a licence or a location you cannot move to).', fixAr: 'اقرأ وصف الوظيفة كاملًا؛ وتحقق من كل بند «مطلوب» قبل التقديم؛ ولا تقدم إن كنت تفتقد شرطًا صلبًا (مثل رخصة أو موقع لا تستطيع الانتقال إليه).', before: 'Applied to 50 jobs in one hour without reading any ad', after: 'Read the ad, checked every required item, tailored the CV, then applied' },
+{ n: 15, t: 'Wrong job title / wrong headline', tAr: 'مسمى وظيفي خاطئ', fig: 'A resume title matching the job title exactly makes a candidate 10.6× more likely to be interviewed (Jobscan 2025, via CoverSentry).', figAr: 'مطابقة عنوان السيرة لمسمى الوظيفة تمامًا تجعل المرشح أكثر احتمالًا للمقابلة بـ 10.6 أضعاف (Jobscan 2025، عبر CoverSentry).', fix: 'Headline = the exact job title you are applying for + 2–3 key skills (e.g. "IT Support Specialist | Windows & Networking | CCNA").', fixAr: 'العنوان = مسمى الوظيفة بالضبط + 2–3 مهارات أساسية (مثال: «IT Support Specialist | Windows & Networking | CCNA»).', before: 'Sales Professional (for a Business Development Manager role)', after: 'IT Support Specialist | Windows & Networking | CCNA' },
+{ n: 16, t: 'Incomplete profiles / no follow-up / sloppy submission', tAr: 'ملفات ناقصة / بلا متابعة / إرسال مهمل', fig: '67% of employers research candidates on social media before deciding; 54% have rejected applicants based solely on what they found (CareerBuilder, via CareerEnlightenment 2026).', figAr: '67% من أصحاب العمل يبحثون عن المرشحين في وسائل التواصل قبل القرار؛ و54% رفضوا متقدمين بناءً على ما وجدوه فقط (CareerBuilder، عبر CareerEnlightenment 2026).', fix: 'Keep LinkedIn complete and consistent with the CV; follow up once after applying; re-check company name, file name and attachments before every send.', fixAr: 'حافظ على اكتمال LinkedIn واتساقه مع السيرة؛ وتابع مرة واحدة بعد التقديم؛ وأعد فحص اسم الشركة واسم الملف والمرفقات قبل كل إرسال.', before: 'Outdated LinkedIn, no follow-up, wrong file attached', after: 'LinkedIn matches the CV; one polite follow-up; file name checked before sending' }
+];
+function cvbRenderMistakes() {
+  var box = $('cbMistakes'); if (!box) return;
+  var h = '';
+  CVB_MISTAKES.forEach(function (m) {
+    h += '<div class="mistake"><h3>' + m.n + '. ' + esc(cvbLang === 'ar' ? m.tAr : m.t) + '</h3>'
+      + '<p>' + esc(cvbLang === 'ar' ? m.figAr : m.fig) + '</p>'
+      + '<div class="fix"><b>' + cvbT('الإصلاح: ', 'Fix: ', 'Correzione: ') + '</b>' + esc(cvbLang === 'ar' ? m.fixAr : m.fix) + '</div>'
+      + '<div class="before-after"><div class="ba bad"><b>✕ ' + cvbT('قبل: ', 'Before: ', 'Prima: ') + '</b>' + esc(m.before) + '</div><div class="ba good"><b>✓ ' + cvbT('بعد: ', 'After: ', 'Dopo: ') + '</b>' + esc(m.after) + '</div></div></div>';
+  });
+  box.innerHTML = h;
+}
+
+/* ---------- Alternative sentences (documented wording only) ---------- */
+var CVB_ALTS = {
+  summary: [
+    { en: 'IT Support Specialist with hands-on experience in Windows, Active Directory and network troubleshooting, supporting [number] users a day and resolving [number]% of tickets at first contact.', ar: 'أخصائي دعم فني بخبرة عملية في Windows وActive Directory وتشخيص أعطال الشبكات، أدعم [عدد] مستخدمًا يوميًا وأحل [نسبة]% من التذاكر من أول تواصل.' },
+    { en: 'Fresh BIS graduate (2025) with practical training in help-desk support, TCP/IP, DNS and DHCP, and a graduation project in [project] using [tools].', ar: 'خريج نظم معلومات إدارية جديد (2025) بتدريب عملي في دعم Help Desk وTCP/IP وDNS وDHCP، ومشروع تخرج في [المشروع] باستخدام [الأدوات].' },
+    { en: 'Technical Support Specialist | Windows & Networking | CCNA (in progress) — practical experience from [place], focused on fast first-contact resolution.', ar: 'أخصائي دعم فني | Windows والشبكات | CCNA (قيد الدراسة) — خبرة عملية من [المكان]، مع تركيز على الحل السريع من أول تواصل.' }
+  ],
+  bullets: [
+    { before: 'Responsible for reporting', after: 'Prepared a weekly fault report covering [number] tickets, cutting repeat faults by [number]%.' },
+    { before: 'Handled customer calls.', after: 'Resolved 50+ customer inquiries daily with a 95% satisfaction score.' },
+    { before: 'Worked on the network.', after: 'Configured VLANs and DHCP for [number] devices, restoring connectivity within [time].' },
+    { before: 'Helped users with computers.', after: 'Supported [number] users a day on Windows and printers, resolving [number]% of issues at first contact.' },
+    { before: 'Responsible for the graduation project.', after: 'Built [project] with [tools] as my graduation project, delivering [result] for [number] users.' }
+  ],
+  skills: [
+    { before: 'spreadsheets', after: 'Microsoft Excel' },
+    { before: 'computers', after: 'Windows 11, Hardware Troubleshooting' },
+    { before: 'networks', after: 'TCP/IP, DNS, DHCP' },
+    { before: 'support', after: 'Help Desk, Ticketing System, Remote Desktop' }
+  ]
+};
+function cvbRenderAlts() {
+  var box = $('cbAlts'); if (!box) return;
+  var h = '<h3>' + cvbT('النبذة المهنية — بدائل جاهزة', 'Professional summary — ready alternatives', 'Riepilogo professionale — alternative pronte') + '</h3>';
+  CVB_ALTS.summary.forEach(function (a, i) {
+    h += '<div class="alt-card"><p>' + esc(cvbLang === 'ar' ? a.ar : a.en) + '</p><button class="mini-btn" type="button" onclick="cvbUseSummaryAlt(' + i + ')">' + cvbT('استخدم هذه في النبذة', 'Use this in the summary', 'Usa questa nel riepilogo') + '</button></div>';
+  });
+  h += '<h3>' + cvbT('نقاط الخبرة — من واجب إلى إنجاز', 'Experience bullets — from duty to achievement', 'Punti di esperienza — da mansione a risultato') + '</h3>';
+  CVB_ALTS.bullets.forEach(function (a, i) {
+    h += '<div class="alt-card"><div class="before-after"><div class="ba bad"><b>✕ </b>' + esc(a.before) + '</div><div class="ba good"><b>✓ </b>' + esc(a.after) + '</div></div><button class="mini-btn" type="button" style="margin-top:8px" onclick="cvbCopyAlt(' + i + ')">' + cvbT('نسخ الصياغة الأفضل', 'Copy the better wording', 'Copia la formulazione migliore') + '</button></div>';
+  });
+  h += '<h3>' + cvbT('المهارات — الكلمة الدقيقة بدل العامة', 'Skills — the exact word instead of the vague one', 'Competenze — la parola esatta invece di quella generica') + '</h3>';
+  CVB_ALTS.skills.forEach(function (a, i) {
+    h += '<div class="alt-card"><p>✕ ' + esc(a.before) + ' → ✓ ' + esc(a.after) + '</p><button class="mini-btn" type="button" onclick="cvbUseSkillAlt(' + i + ')">' + cvbT('أضفها إلى مهاراتي', 'Add it to my skills', 'Aggiungila alle mie competenze') + '</button></div>';
+  });
+  box.innerHTML = h;
+}
+function cvbShowAlts(kind) { var el = $('sec-alts'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+function cvbUseSummaryAlt(i) {
+  var a = CVB_ALTS.summary[i]; if (!a) return;
+  cvbSet('cbSummary', cvbLang === 'ar' ? a.ar : a.en);
+  cvbLive();
+  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم إدخال النبذة — استبدل ما بين القوسين بأرقامك الحقيقية.', 'Summary inserted — replace the bracketed numbers with your own real figures.', 'Riepilogo inserito — sostituisci i numeri tra parentesi con i tuoi dati reali.');
+}
+function cvbCopyAlt(i) {
+  var a = CVB_ALTS.bullets[i]; if (!a) return;
+  var cvbCopyAltDone = function (ok) { var m = $('cbMsg'); if (m) m.textContent = ok ? cvbT('تم النسخ — الصقها في وصف الخبرة واستبدل الأقواس بأرقامك.', 'Copied — paste it into an experience description and replace the brackets with your figures.', 'Copiato — incollalo nella descrizione dell\'esperienza e sostituisci le parentesi con i tuoi dati.') : cvbT('تعذر النسخ التلقائي — انسخها يدويًا.', 'Automatic copy failed — copy it manually.', 'Copia automatica non riuscita — copialo manualmente.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(a.after).then(function () { cvbCopyAltDone(true); }, function () { cvbCopyAltDone(false); }); }
+  else { try { var ta = document.createElement('textarea'); ta.value = a.after; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); cvbCopyAltDone(true); } catch (e) { cvbCopyAltDone(false); } }
+}
+function cvbUseSkillAlt(i) {
+  var a = CVB_ALTS.skills[i]; if (!a) return;
+  var cur = cvbVal('cbSkills');
+  var parts = a.after.split(',').map(function (x) { return x.trim(); });
+  parts.forEach(function (p) { if (cur.toLowerCase().indexOf(p.toLowerCase()) < 0) cur = cur ? cur + ', ' + p : p; });
+  cvbSet('cbSkills', cur); cvbLive();
+}
+
+/* ---------- Keyword / title library ---------- */
+var CVB_LIBRARY = {
+  titles: ['IT Support Specialist', 'Help Desk Technician', 'Technical Support Engineer', 'Desktop Support Technician', 'NOC Technician', 'Network Technician', 'Network Administrator', 'System Administrator', 'IT Support Engineer', 'Customer Support Specialist (IT)', 'BPO Technical Support Agent', 'Junior Network Engineer'],
+  it: ['Windows 10', 'Windows 11', 'Active Directory', 'Microsoft 365', 'Office 365', 'TCP/IP', 'DNS', 'DHCP', 'VPN', 'Remote Desktop', 'Ticketing System', 'ServiceNow', 'Zendesk', 'Jira', 'Hardware Troubleshooting', 'Software Installation', 'Network Troubleshooting', 'Printer Support', 'Customer Service', 'Problem Solving'],
+  net: ['CCNA', 'VLAN', 'OSPF', 'Subnetting', 'IPv6', 'Routing', 'Switching', 'Firewall', 'Cisco IOS', 'Wireshark', 'Network Monitoring'],
+  general: ['Communication Skills', 'Time Management', 'Teamwork', 'Microsoft Excel', 'Data Entry', 'English (B2)', 'Documentation', 'Adaptability']
+};
+function cvbRenderLibrary() {
+  var box = $('cbLibrary'); if (!box) return;
+  function group(title, items, fn) {
+    var h = '<div class="lib-group"><h3>' + title + '</h3>';
+    items.forEach(function (it) { h += '<button class="mini-btn" type="button" onclick="' + fn + '(\'' + it.replace(/'/g, "\\'") + '\')">' + esc(it) + '</button>'; });
+    return h + '</div>';
+  }
+  box.innerHTML = group(cvbT('المسميات الوظيفية المستهدفة — اضغط لتعيين المسمى', 'Targeted job titles — tap to set the title', 'Titoli di lavoro mirati — tocca per impostare il titolo'), CVB_LIBRARY.titles, 'cvbPickTitle')
+    + group(cvbT('مهارات الدعم الفني', 'IT support skills', 'Competenze di supporto IT'), CVB_LIBRARY.it, 'cvbPickSkill')
+    + group(cvbT('مهارات الشبكات', 'Networking skills', 'Competenze di rete'), CVB_LIBRARY.net, 'cvbPickSkill')
+    + group(cvbT('مهارات عامة لحديثي التخرج — أي مجال', 'General fresh-graduate skills — any field', 'Competenze generali per neolaureati — qualsiasi settore'), CVB_LIBRARY.general, 'cvbPickSkill');
+  var dl = $('cbTitleList');
+  if (dl) dl.innerHTML = CVB_LIBRARY.titles.map(function (t) { return '<option value="' + escA(t) + '">'; }).join('');
+}
+function cvbPickTitle(t) { cvbSet('cbTitle', t); cvbLive(); var el = $('sec-build'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+function cvbPickSkill(s) {
+  var cur = cvbVal('cbSkills');
+  if (cur.toLowerCase().indexOf(s.toLowerCase()) < 0) cvbSet('cbSkills', cur ? cur + ', ' + s : s);
+  cvbLive();
+}
+
+/* ---------- Cover letter ---------- */
+function cvbMakeCover() {
+  var d = cvbData();
+  var company = cvbVal('cbClCompany') || cvbT('[اسم الشركة]', '[Company name]', '[Nome dell\'azienda]');
+  var role = cvbVal('cbClRole') || d.title || cvbT('[المسمى الوظيفي]', '[Job title]', '[Titolo di lavoro]');
+  var mgr = cvbVal('cbClManager');
+  var proof = (cvbVal('cbClProof') || cvbT('[أقوى نتيجة لديك برقم]', '[your strongest result with a number]', '[Il tuo risultato più forte con un numero]')).replace(/[.،,;\s]+$/, '');
+  var why = (cvbVal('cbClWhy') || cvbT('[سبب محدد يتعلق بالشركة]', '[one specific reason about the company]', '[Un motivo specifico legato all\'azienda]')).replace(/[.،,;\s]+$/, '');
+  var name = d.name || cvbT('[اسمك]', '[Your name]', '[Il tuo nome]');
+  var contact = [d.phone, d.email].filter(Boolean).join(' | ');
+  var skills = (d.skills || []).slice(0, 6).join(cvbDocLang === 'ar' ? '، ' : ', ');
+  var exp0 = (d.exps && d.exps[0] && d.exps[0].title) ? d.exps[0] : null;
+  var expLine = exp0 ? (cvbDocLang === 'ar' ? 'أعمل حاليًا ' + exp0.title + (exp0.co ? ' في ' + exp0.co : '') + (exp0.dates ? ' (' + exp0.dates + ')' : '') : 'I currently work as ' + exp0.title + (exp0.co ? ' at ' + exp0.co : '') + (exp0.dates ? ' (' + exp0.dates + ')' : '')) : '';
+  var edu0 = (d.edu && d.edu[0] && d.edu[0].degree) ? d.edu[0] : null;
+  var eduLine = edu0 ? (cvbDocLang === 'ar' ? 'أنا خريج ' + edu0.degree + (edu0.school ? ' من ' + edu0.school : '') + (edu0.year ? ' (' + edu0.year + ')' : '') : 'I hold a ' + edu0.degree + (edu0.school ? ' from ' + edu0.school : '') + (edu0.year ? ' (' + edu0.year + ')' : '')) : '';
+  var availBits = [];
+  if (d.notice) availBits.push(cvbDocLang === 'ar' ? 'متاح للالتحاق: ' + d.notice : 'Availability: ' + d.notice);
+  if (d.military) availBits.push(cvbDocLang === 'ar' ? 'الموقف من التجنيد: ' + cvbMilLabel(d.military, 'ar') : 'Military status: ' + cvbMilLabel(d.military, 'en'));
+  if (d.city) availBits.push(cvbDocLang === 'ar' ? 'الموقع: ' + d.city : 'Based in: ' + d.city);
+  var avail = availBits.join(cvbDocLang === 'ar' ? ' — ' : ' — ');
+  var out;
+  if (cvbDocLang === 'ar') {
+    out = 'السيد/ة ' + (mgr || 'مدير التوظيف') + '،\n\n'
+      + 'أكتب إليكم للتقدم لوظيفة ' + role + ' في ' + company + '. أنا ' + name + '، ' + (d.title || 'أخصائي دعم فني') + '، وما جذبني إلى ' + company + ' هو ' + why + '.\n\n'
+      + 'في عملي السابق تعلمت أن الدعم الفني الجيد يُقاس بالنتائج لا بالوعود: ' + proof + '. ' + (expLine ? expLine + '، وأتعامل يوميًا مع أجهزة المستخدمين والشبكات والطابعات، وأوثّق كل خطوة حتى لا يتكرر العطل نفسه. ' : '')
+      + 'وأجيد ' + (skills || 'Windows والشبكات ودعم المستخدمين') + '، وأركز على حل المشكلة من أول تواصل بدل تحويلها من شخص إلى آخر.\n\n'
+      + 'ما يجعلني مناسبًا لهذا الدور هو الجمع بين الخبرة العملية والأساس الدراسي: ' + (eduLine ? eduLine + '. ' : '') + 'أتعلم بسرعة من كل تذكرة دعم، وأهتم بأن يفهم المستخدم ما حدث وأن يعرف كيف يتجنبه لاحقًا. ' + (avail ? avail + '. ' : '')
+      + 'وأرغب في مقابلة قصيرة لعرض كيف يمكنني مساعدة فريقكم من أول أسبوع. يمكنكم التواصل معي على ' + (contact || '[بيانات التواصل]') + '.\n\n'
+      + 'مع خالص التقدير،\n' + name;
+  } else {
+    out = 'Dear ' + (mgr || 'Hiring Manager') + ',\n\n'
+      + 'I am writing to apply for the ' + role + ' role at ' + company + '. I am ' + name + ', ' + (d.title || 'an IT Support Specialist') + ', and what drew me to ' + company + ' is ' + why + '.\n\n'
+      + 'In my previous work I learned that good support is measured by results, not promises: ' + proof + '. ' + (expLine ? expLine + ', and I deal daily with user devices, networks and printers, documenting every step so the same fault does not come back. ' : '')
+      + 'I work with ' + (skills || 'Windows, networking and user support') + ', and I focus on resolving the issue at first contact instead of passing it from one person to another.\n\n'
+      + 'What makes me a good fit for this role is the combination of hands-on experience and formal study: ' + (eduLine ? eduLine + '. ' : '') + 'I learn quickly from every support ticket, and I make sure the user understands what happened and how to avoid it next time. ' + (avail ? avail + '. ' : '')
+      + 'I would welcome a short interview to show how I can help your team from the first week. You can reach me at ' + (contact || '[contact details]') + '.\n\n'
+      + 'Kind regards,\n' + name;
+  }
+  var ta = $('cbClOut'); if (ta) ta.value = out;
+  var c = $('cbClCount'); if (c) c.textContent = cvbT('عدد الكلمات: ', 'Word count: ', 'Numero di parole: ') + out.split(/\s+/).filter(Boolean).length + cvbT(' — الهدف نحو 250 كلمة.', ' — aim for about 250 words.', ' — punta a circa 250 parole.');
+  return out;
+}
+function cvbCopyCover() {
+  var ta = $('cbClOut'); if (!ta || !ta.value) return;
+  var cvbCopyCoverDone = function (ok) { var c = $('cbClCount'); if (c) c.textContent = ok ? cvbT('تم نسخ الخطاب.', 'Letter copied.', 'Lettera copiata.') : cvbT('تعذر النسخ — انسخها يدويًا.', 'Copy failed — copy it manually.', 'Copia non riuscita — copiala manualmente.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(function () { cvbCopyCoverDone(true); }, function () { cvbCopyCoverDone(false); }); }
+  else { try { ta.select(); document.execCommand('copy'); cvbCopyCoverDone(true); } catch (e) { cvbCopyCoverDone(false); } }
+}
+function cvbDownloadFile(name, content, type) {
+  var blob = new Blob([content], { type: type || 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+}
+function cvbDownloadCover() {
+  var ta = $('cbClOut'); if (!ta || !ta.value) { cvbMakeCover(); ta = $('cbClOut'); }
+  if (ta && ta.value) cvbDownloadFile('Cover-Letter.txt', ta.value, 'text/plain;charset=utf-8');
+}
+
+/* ---------- DOCX export: hand-rolled stored ZIP + CRC32 (no dependencies) ---------- */
+var CVB_CRC_TABLE = (function () {
+  var t = [], c, n, k;
+  for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+  return t;
+})();
+function cvbCrc32(bytes) {
+  var c = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) c = CVB_CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function cvbXmlEsc(s) {
+  return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function cvbDocxXml(d) {
+  d = d || cvbData();
+  var rtl = (cvbDocLang === 'ar');
+  var paras = [];
+  function p(text, kind) { paras.push({ text: text, kind: kind || 'p' }); }
+  p(d.name || '', 'h1');
+  if (d.title) p(d.title, 'b');
+  var contact = [d.phone, d.email, d.city].filter(Boolean).join('  |  ');
+  if (contact) p(contact);
+  if (cvbTemplate === 'gulf') {
+    var g = [];
+    if (d.nationality) g.push((rtl ? 'الجنسية: ' : 'Nationality: ') + d.nationality);
+    if (d.visa) g.push((rtl ? 'التأشيرة / التوفر: ' : 'Visa / availability: ') + d.visa);
+    if (d.notice) g.push((rtl ? 'التوفر: ' : 'Availability: ') + d.notice);
+    if (d.military) g.push((rtl ? 'الموقف من التجنيد: ' : 'Military status: ') + cvbMilLabel(d.military, rtl ? 'ar' : 'en'));
+    if (g.length) p(g.join('  |  '));
+  }
+  var H = cvbHeadings(cvbDocLang);
+  if (d.summary) { p(H.summary, 'h2'); p(d.summary); }
+  if ((d.skills || []).length) { p(H.skills, 'h2'); p(d.skills.join('  •  ')); }
+  if ((d.exps || []).length) {
+    p(H.exp, 'h2');
+    d.exps.forEach(function (e) { p(e.title + (e.co ? ' — ' + e.co : '') + (e.dates ? ' (' + e.dates + ')' : ''), 'b'); if (e.desc) p(e.desc); });
+  }
+  if ((d.edu || []).length) { p(H.edu, 'h2'); d.edu.forEach(function (e) { p([e.degree, e.school, e.year].filter(Boolean).join(' — ')); }); }
+  if ((d.proj || []).length) {
+    p(H.proj, 'h2');
+    d.proj.forEach(function (pr) {
+      p(pr.name + (pr.role ? ' — ' + pr.role : ''), 'b');
+      if (pr.tools) p(pr.tools);
+      if (pr.result) p(pr.result);
+      if (pr.link) p(pr.link);
+    });
+  }
+  if ((d.certs || []).length) { p(H.certs, 'h2'); p(d.certs.join('  •  ')); }
+  if ((d.languages || []).length) { p(H.langs, 'h2'); p(d.languages.join('  •  ')); }
+  var links = [d.linkedin, d.github, d.portfolio].filter(Boolean);
+  if (links.length) { p(H.links, 'h2'); links.forEach(function (x) { p(x); }); }
+  var body = '';
+  paras.forEach(function (pa) {
+    var sz = pa.kind === 'h1' ? 44 : pa.kind === 'h2' ? 26 : 22;
+    var b = (pa.kind === 'h1' || pa.kind === 'h2' || pa.kind === 'b') ? '<w:b/>' : '';
+    var color = pa.kind === 'h2' ? '<w:color w:val="1F4E8C"/>' : '';
+    var rtlPr = rtl ? '<w:bidi w:val="1"/><w:rtl w:val="1"/>' : '';
+    var jc = rtl ? '<w:jc w:val="right"/>' : '';
+    body += '<w:p><w:pPr>' + jc + '<w:spacing w:after="60"/>' + rtlPr + '</w:pPr><w:r><w:rPr><w:sz w:val="' + sz + '"/>' + b + color + (rtl ? '<w:rtl w:val="1"/>' : '') + '</w:rPr><w:t xml:space="preserve">' + cvbXmlEsc(pa.text) + '</w:t></w:r></w:p>';
+  });
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>';
+}
+function cvbZipBuild(files) {
+  var enc = new TextEncoder();
+  var chunks = [], central = [], offset = 0;
+  files.forEach(function (f) {
+    var data = (typeof f.data === 'string') ? enc.encode(f.data) : f.data;
+    var name = enc.encode(f.name);
+    var crc = cvbCrc32(data);
+    var lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+    lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+    lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(lh.buffer), name, data);
+    var ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+    ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+    ch.setUint16(28, name.length, true);
+    ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + data.length;
+  });
+  var cdSize = 0;
+  central.forEach(function (c) { cdSize += c.length; });
+  var eo = new DataView(new ArrayBuffer(22));
+  eo.setUint32(0, 0x06054b50, true); eo.setUint16(8, files.length, true); eo.setUint16(10, files.length, true);
+  eo.setUint32(12, cdSize, true); eo.setUint32(16, offset, true);
+  var all = chunks.concat(central, [new Uint8Array(eo.buffer)]);
+  var total = 0; all.forEach(function (a) { total += a.length; });
+  var out = new Uint8Array(total), pos = 0;
+  all.forEach(function (a) { out.set(a, pos); pos += a.length; });
+  return out;
+}
+function cvbBuildDocxBytes(d) {
+  d = d || cvbData();
+  var docXml = cvbDocxXml(d);
+  var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>';
+  var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  return cvbZipBuild([
+    { name: '[Content_Types].xml', data: ct },
+    { name: '_rels/.rels', data: rels },
+    { name: 'word/document.xml', data: docXml },
+    { name: 'word/styles.xml', data: styles },
+    { name: 'word/_rels/document.xml.rels', data: docRels }
+  ]);
+}
+function cvbExportDocx() {
+  var d = cvbData();
+  var m = $('cbMsg');
+  function msg(t) { if (m) m.textContent = t; }
+  try {
+    var bytes = cvbBuildDocxBytes(d);
+    var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = cvbFileName(d) + '.docx';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+    msg(cvbT('تم تنزيل ملف Word (.docx) — تحقق منه قبل الإرسال.', 'Word (.docx) file downloaded — check it before sending.', 'File Word (.docx) scaricato — controllalo prima di inviare.'));
+  } catch (e) {
+    msg(cvbT('تعذر تصدير Word — جرّب الطباعة / حفظ PDF.', 'Word export failed — try Print / Save as PDF.', 'Esportazione Word non riuscita — prova Stampa / Salva come PDF.'));
+  }
+}
+function cvbPrint() { cvbRender(); window.print(); }
+function cvbExportTxt() {
+  var d = cvbData();
+  cvbDownloadFile(cvbFileName(d) + '.txt', cvbPlainText(d), 'text/plain;charset=utf-8');
+  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم تنزيل النسخة النصية (ATS).', 'Plain-text (ATS) version downloaded.', 'Versione in testo semplice (ATS) scaricata.');
+}
+function cvbCopyText() {
+  var txt = cvbPlainText(cvbData());
+  var m = $('cbMsg');
+  function cvbCopyDone(ok) { if (m) m.textContent = ok ? cvbT('تم نسخ نص السيرة الذاتية.', 'CV text copied.', 'Testo del CV copiato.') : cvbT('تعذر النسخ التلقائي — انسخ النص من المعاينة.', 'Automatic copying failed — copy the text from the preview.', 'Copia automatica non riuscita — copia il testo dall\'anteprima.'); }
+  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { cvbCopyDone(true); }, function () { cvbCopyDone(false); }); }
+  else { try { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); cvbCopyDone(true); } catch (e) { cvbCopyDone(false); } }
+}
+
+/* ---------- Saved versions + JSON ---------- */
+function cvbSaveVersion() {
+  var d = cvbData();
+  var nameEl = $('cbVersionName');
+  var nm = nameEl ? nameEl.value.trim() : '';
+  if (!nm) nm = (d.name || cvbT('سيرة ذاتية', 'CV', 'CV')) + ' — ' + new Date().toISOString().slice(0, 10);
+  var list = cvbLoadVersions();
+  list.unshift({ id: 'cvb' + Date.now(), name: nm, updated: new Date().toISOString().slice(0, 10), data: d, template: cvbTemplate, docLang: cvbDocLang });
+  cvbSaveVersions(list);
+  cvbRenderSaved();
+  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم حفظ النسخة: ', 'Version saved: ', 'Versione salvata: ') + nm;
+}
+function cvbRenderSaved() {
+  var box = $('cbSavedList'); if (!box) return;
+  var list = cvbLoadVersions();
+  if (!list.length) {
+    box.innerHTML = '<div class="hint">' + cvbT('لا توجد نسخ محفوظة بعد — املأ بياناتك واحفظ أول نسخة.', 'No saved versions yet — fill in your details and save your first version.', 'Nessuna versione salvata ancora — compila i tuoi dati e salva la tua prima versione.') + '</div>';
+    return;
+  }
+  var h = '';
+  list.forEach(function (v) {
+    h += '<div class="saved-row"><div style="min-width:0"><b>' + esc(v.name) + '</b><div class="hint">' + esc(v.updated || '') + ' • ' + esc((v.data && v.data.name) || '') + '</div></div>'
+      + '<div class="acts">'
+      + '<button class="mini-btn" type="button" onclick="cvbLoadVersion(\'' + v.id + '\')">' + cvbT('تحميل', 'Load', 'Carica') + '</button>'
+      + '<button class="mini-btn" type="button" onclick="cvbDuplicateVersion(\'' + v.id + '\')">' + cvbT('نسخ', 'Duplicate', 'Duplica') + '</button>'
+      + '<button class="mini-btn danger" type="button" onclick="cvbDeleteVersion(\'' + v.id + '\')">' + cvbT('حذف', 'Delete', 'Elimina') + '</button>'
+      + '</div></div>';
+  });
+  box.innerHTML = h;
+}
+function cvbLoadVersion(id) {
+  var list = cvbLoadVersions(), found = null;
+  list.forEach(function (v) { if (v.id === id) found = v; });
+  if (!found) return;
+  cvbFillForm(found.data || {});
+  var ne = $('cbVersionName'); if (ne) ne.value = found.name;
+  cvbRender();
+  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم تحميل النسخة: ', 'Version loaded: ', 'Versione caricata: ') + found.name;
+}
+function cvbDuplicateVersion(id) {
+  var list = cvbLoadVersions(), found = null;
+  list.forEach(function (v) { if (v.id === id) found = v; });
+  if (!found) return;
+  var copy = JSON.parse(JSON.stringify(found));
+  copy.id = 'cvb' + Date.now();
+  copy.name = found.name + cvbT(' (نسخة)', ' (copy)', ' (copia)');
+  list.unshift(copy);
+  cvbSaveVersions(list);
+  cvbRenderSaved();
+}
+function cvbDeleteVersion(id) {
+  if (typeof window !== 'undefined' && window.confirm && !window.confirm(cvbT('حذف هذه النسخة المحفوظة؟', 'Delete this saved version?', 'Eliminare questa versione salvata?'))) return;
+  cvbSaveVersions(cvbLoadVersions().filter(function (v) { return v.id !== id; }));
+  cvbRenderSaved();
+}
+function cvbExportJson() {
+  cvbDownloadFile('cv-builder-backup.json', JSON.stringify({ app: 'cv-builder', v: 1, exported: new Date().toISOString(), current: cvbData(), versions: cvbLoadVersions() }, null, 2), 'application/json;charset=utf-8');
+}
+function cvbImportJson() { var f = $('cbJsonFile'); if (f) f.click(); }
+function cvbImportJsonFile(input) {
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var o = JSON.parse(reader.result);
+      var vers = (o && o.versions) || [];
+      if (!Array.isArray(vers)) throw new Error('bad file');
+      var cur = cvbLoadVersions();
+      vers.forEach(function (v) { if (v && v.id && v.data) cur.unshift(v); });
+      cvbSaveVersions(cur);
+      cvbRenderSaved();
+      var m = $('cbMsg'); if (m) m.textContent = cvbT('تم استيراد ', 'Imported ', 'Importate ') + vers.length + cvbT(' نسخة.', ' version(s).', ' versione/i.');
+    } catch (e) {
+      var m2 = $('cbMsg'); if (m2) m2.textContent = cvbT('ملف غير صالح — اختر ملف نسخة احتياطية من هذا التطبيق.', 'Invalid file — pick a backup file from this app.', 'File non valido — scegli un file di backup di questa app.');
+    }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+
+/* ---------- PIN (optional device lock) ---------- */
+function cvbPinHash(pin) {
+  if (typeof crypto !== 'undefined' && crypto.subtle && crypto.subtle.digest) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode('cvb-pin:' + pin)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  return Promise.resolve('plain:' + pin);
+}
+function cvbSetPin() {
+  var inp = $('cbPinSet'); if (!inp) return;
+  var pin = (inp.value || '').trim();
+  var msg = $('cbPinMsg');
+  if (!/^\d{4}$/.test(pin)) { if (msg) msg.textContent = cvbT('الرقم السري 4 أرقام بالضبط.', 'The PIN must be exactly 4 digits.', 'Il PIN deve essere esattamente di 4 cifre.'); return; }
+  cvbPinHash(pin).then(function (h) {
+    try { localStorage.setItem(CVB_PIN_KEY, h); } catch (e) {}
+    try { sessionStorage.setItem('cvb-unlocked', '1'); } catch (e) {}
+    inp.value = '';
+    if (msg) msg.textContent = cvbT('تم تعيين الرقم السري — سيُطلب عند فتح التطبيق.', 'PIN set — it will be asked when the app opens.', 'PIN impostato — verrà richiesto all\'apertura dell\'app.');
+  });
+}
+function cvbRemovePin() {
+  try { localStorage.removeItem(CVB_PIN_KEY); } catch (e) {}
+  try { sessionStorage.setItem('cvb-unlocked', '1'); } catch (e) {}
+  var msg = $('cbPinMsg'); if (msg) msg.textContent = cvbT('تمت إزالة الرقم السري.', 'PIN removed.', 'PIN rimosso.');
+}
+function cvbUnlock() {
+  var inp = $('cvbPinInput'); if (!inp) return;
+  var pin = (inp.value || '').trim();
+  cvbPinHash(pin).then(function (h) {
+    var saved = null;
+    try { saved = localStorage.getItem(CVB_PIN_KEY); } catch (e) {}
+    if (h === saved) {
+      try { sessionStorage.setItem('cvb-unlocked', '1'); } catch (e) {}
+      var ov = $('pinOverlay'); if (ov) ov.hidden = true;
+    } else {
+      var err = $('cvbPinErr'); if (err) err.textContent = cvbT('رقم سري خاطئ — حاول مرة أخرى.', 'Wrong PIN — try again.', 'PIN errato — riprova.');
+    }
+  });
+}
+
+/* ---------- Init ---------- */
+function cvbInit() {
+  try { var l = localStorage.getItem(CVB_LANG_KEY); if (l && CVB_LANG_NAMES[l]) cvbLang = l; } catch (e) {}
+  try { var th = localStorage.getItem(CVB_THEME_KEY); if (th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th); } catch (e) {}
+  var tb = $('cvbThemeBtn');
+  if (tb) tb.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? cvbT('وضع فاتح', 'Light mode', 'Modalità chiara') : cvbT('وضع داكن', 'Dark mode', 'Modalità scura');
+  cvbApplyLang();
+  cvbEntLoad();
+  cvbRenderEntSel();
+  cvbMigrateFromNetTools();
+  cvbRenderExpRows([{ title: '', co: '', dates: '', desc: '' }]);
+  cvbRenderEduRows([{ degree: '', school: '', year: '' }]);
+  cvbRenderProjRows([{ name: '', role: '', tools: '', result: '', link: '' }]);
+  cvbRenderSkillChips();
+  cvbRenderMistakes();
+  cvbRenderAlts();
+  cvbRenderLibrary();
+  cvbRenderSaved();
+  cvbSyncTemplateButtons();
+  document.addEventListener('input', function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest('#sec-build, #sec-ats')) cvbLive();
+    if (ev.target && ev.target.id === 'cbSkillAdd' && ev.key === 'Enter') { /* handled below */ }
+  });
+  var add = $('cbSkillAdd');
+  if (add) add.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cvbAddSkill(); } });
+  var pinInp = $('cvbPinInput');
+  if (pinInp) pinInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cvbUnlock(); } });
+  var locked = false;
+  try { locked = !!localStorage.getItem(CVB_PIN_KEY) && sessionStorage.getItem('cvb-unlocked') !== '1'; } catch (e) {}
+  var ov = $('pinOverlay');
+  if (ov) ov.hidden = !locked;
+  cvbRender();
+  cvbRenderReview();
+}
+if (typeof document !== 'undefined') { cvbInit(); }
+if (typeof module !== 'undefined') {
+  module.exports = { cvbPlainText: cvbPlainText, cvbWordCount: cvbWordCount, cvbAtsCheck: cvbAtsCheck, cvbReview: cvbReview, cvbDocxXml: cvbDocxXml, cvbBuildDocxBytes: cvbBuildDocxBytes, cvbCrc32: cvbCrc32, cvbFileName: cvbFileName, CVB_MISTAKES: CVB_MISTAKES, CVB_ALTS: CVB_ALTS, CVB_LIBRARY: CVB_LIBRARY };
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>تطبيق الموارد البشرية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -487,6 +487,101 @@
   .contract .sig{display:flex;justify-content:space-between;gap:24px;margin-top:20px}
   .contract .sig div{flex:1;text-align:center}
   .contract .sig .line{border-top:1px solid var(--ink);margin-top:56px;padding-top:6px}
+  /* ---- ROUND 26 — responsiveness (audit fixes) ---- */
+  /* Tablets (768px iPad portrait and similar) are touch devices even when
+     the browser reports a fine pointer: give every interactive control a
+     44px target from 1024px down, not only under 640px. */
+  @media (max-width:1024px){
+    .btn{min-height:44px}
+    .btn.small{min-height:44px}
+    .toolbar button,.toolbar select{min-height:44px}
+    input,select,textarea{min-height:44px}
+  }
+  /* iOS zooms the page when an input's font is under 16px: keep form text
+     at 16px on phones and coarse-pointer devices. */
+  @media (max-width:640px),(pointer:coarse){
+    input,select,textarea{font-size:16px}
+    .toolbar select{font-size:16px}
+  }
+  /* Safe-area: the sticky app bar and the sticky nav (mobile) sit below
+     the notch / home indicator instead of under it. */
+  .appbar{top:env(safe-area-inset-top,0px)}
+  @media (max-width:640px){ nav{top:env(safe-area-inset-top,0px)} }
+  main{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+  /* ---- ROUND 26 — database tab + entity UI ---- */
+  .db-group td{background:var(--surface-2);font-weight:700;color:var(--brand);font-size:14px}
+  .db-preview{font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+  .badge-cur{display:inline-block;font-size:11px;font-weight:700;color:var(--good);background:var(--good-bg);border-radius:var(--r-pill);padding:2px 8px;margin-inline-start:6px}
+  #entSel{max-width:220px}
+  .ent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .imp-report ul{margin:8px 0 0;padding-inline-start:16px;font-size:14px}
+  .imp-report li{margin-bottom:4px}
+  .fb-panel input{margin-bottom:8px}
+  .fb-status{margin-top:10px;font-size:13px;font-weight:600;color:var(--muted)}
+  .fb-user{font-size:14px;font-weight:700;margin:0 0 10px}
+
+/* ROUND 28 — Template upgrade v5 (Amr Mahdey UI): extended tokens, full component set, responsive + iOS.
+   Applied identically to all four apps and the portal. Tokens only — no logic changes. */
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px}
+body.dark{--focus-ring:0 0 0 3px rgba(56,189,248,.4)}
+html,body{overflow-x:clip}
+body{min-height:100vh;min-height:100dvh;min-height:100svh}
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-danger:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.card{transition:box-shadow var(--ease),transform var(--ease)}
+.card:hover{box-shadow:var(--shadow-md)}
+@media(min-width:1280px){main{max-width:var(--container-wide)}}
+@media(min-width:1920px){main{max-width:var(--container-xl)}}
+@media(max-width:640px){input,select,textarea{font-size:16px}}
+@media(max-width:768px){button.b,button.g,button.s,button.x,.btn,.btn-ghost,.btn-danger{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
+.tw thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
+.r28-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media(max-width:1024px){.r28-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.r28-grid3{grid-template-columns:1fr}}
+.r28-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.r28-stage b{display:block;font-size:15px;margin-bottom:6px}
+.r28-stage p{margin:0;font-size:13px;color:var(--muted)}
+.r28-model{margin:0 0 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:13px}
+.r28-model summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.r28-model p{margin:8px 0 0}
+.r28-ar{color:var(--muted)}
+.r28-progress{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
+.r28-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:var(--r-sm)}
+.r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin:12px 0;border:1px solid var(--line)}
+.r28-alert.is-good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.r28-alert.is-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.r28-alert.is-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.r28-alert.is-info{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
+.r28-modal-overlay{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;background:rgba(10,27,51,.6);padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.r28-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
+.r28-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.r28-modal-head h3{margin:0;font-size:16px}
+.r28-modal-body{padding:20px;overflow-y:auto}
+.r28-modal-foot{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
+.r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
+.r28-toast.show{opacity:1;transform:translate(-50%,0)}
+.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
+.r28-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.r28-switch .track{width:48px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background var(--ease);flex:none}
+.r28-switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--ease)}
+.r28-switch input:checked+.track{background:var(--brand)}
+.r28-switch input:checked+.track::after{transform:translateX(20px)}
+[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
+.r28-switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
+.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font:600 12px/1.5 var(--font)}
+.r28-demo-preview{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface-2)}
+.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview{background:#0b1424;color:#e6edf5}
+.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-alert.is-info{background:#0c2f45;color:#e6edf5}
+.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-model{background:#152238;color:#e6edf5;border-color:#27394f}
+
 </style>
 </head>
 <body>
@@ -503,6 +598,7 @@
   <div class="toolbar noprint">
     <div class="lang-wrap"><button id="langBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
     <button id="darkBtn" onclick="toggleDark()">الوضع الليلي</button>
+    <select id="entSel" onchange="switchEntity(this.value)" title="الجهة / Entity" aria-label="الجهة"></select>
     <select id="roleSel" onchange="setRole(this.value)" title="الدور / Role">
       <option value="admin" data-i18n="role_admin">مسؤول</option>
       <option value="manager" data-i18n="role_manager">مدير</option>
@@ -534,6 +630,7 @@
   <button data-t="investigations" data-i18n="nav_investigations" onclick="showTab('investigations')">التحقيقات</button>
   <button data-t="buslines" data-i18n="nav_buslines" onclick="showTab('buslines')">خطوط الباصات</button>
   <button data-t="closing" data-i18n="nav_closing" onclick="showTab('closing')">إقفال الشهر</button>
+  <button data-t="database" data-i18n="nav_database" onclick="showTab('database')">قاعدة البيانات</button>
   <button data-t="penalties" data-i18n="nav_penalties" onclick="showTab('penalties')">الجزاءات والمكافآت</button>
   <button data-t="evaluations" data-i18n="nav_evaluations" onclick="showTab('evaluations')">تقييم الأداء</button>
   <button data-t="reports" data-i18n="nav_reports" onclick="showTab('reports')">التقارير</button>
@@ -681,6 +778,10 @@
         <div><p class="muted field-note" data-i18n="lbl_ins_number_note">يُستخدم في تقرير التأمينات الشهرية. اتركه فارغاً إذا لم يكن معروفاً.</p></div>
       </div>
       <div class="row">
+        <div><label data-i18n="lbl_fppin">رقم البصمة في جهاز الحضور (اختياري)</label><input id="fFpPin" type="text" placeholder="مثال: 104"></div>
+        <div><p class="muted field-note" data-i18n="lbl_fppin_note">رقم الموظف (PIN) المسجَّل في جهاز البصمة — يُستخدم لمطابقة سجلات جهاز البصمة (ZKTeco) مع الموظف عند الاستيراد.</p></div>
+      </div>
+      <div class="row">
         <div><label data-i18n="lbl_shift">الوردية</label><select id="fShift">
           <option value="day" data-i18n="shift_day">صباحية (07:30 – 15:30)</option>
           <option value="evening" data-i18n="shift_evening">مسائية (15:30 – 23:30)</option>
@@ -762,8 +863,15 @@
       <p class="muted" data-i18n="att_import_note">ارفع ملف CSV بأعمدة: التاريخ (YYYY-MM-DD)، الموظف (الاسم كما هو مسجَّل)، الحالة (حاضر/غائب/متأخر)، وقت الحضور، وقت الانصراف، ساعات إضافية. السجلات الموجودة لنفس الموظف والتاريخ تُحدَّث بدلاً من التكرار، والصفوف غير الصالحة تُعرض في تقرير بالأخطاء ولا تُستورَد.</p>
       <div class="actions"><button class="btn" onclick="document.getElementById('attImportFile').click()" data-i18n="btn_att_import">استيراد ملف CSV</button>
       <button class="btn secondary" onclick="downloadAttTemplate()" data-i18n="btn_att_template">تحميل قالب CSV</button></div>
-      <input type="file" id="attImportFile" accept=".csv,text/csv" style="display:none" onchange="importAttendanceFile(event)"></p>
+      <input type="file" id="attImportFile" accept=".csv,text/csv" style="display:none" onchange="importAttendanceFile(event)">
       <div id="attImportReport" class="imp-report"></div>
+    </div>
+    <div class="card noprint">
+      <h2 data-i18n="fp_title">استيراد الحضور من جهاز بصمة (ZKTeco)</h2>
+      <p class="muted" data-i18n="fp_note">ارفع ملف ‎_attlog.dat‎ من جهاز ZKTeco (القائمة ← USB Manager ← Download ← Attendance Data). الصيغة الموثقة: رقم الموظف، التاريخ والوقت، رقم الجهاز، حالة الدخول/الخروج، طريقة التحقق، كود العمل — مفصولة بعلامة Tab. تُطابَق البصمات برقم البصمة المسجَّل لكل موظف في تبويب «الموظفون». صيغ أجهزة أخرى (Hikvision وDahua وAnviz وغيرها) تحتاج تأكيداً من جهاز حقيقي قبل دعمها.</p>
+      <div class="actions"><button class="btn" onclick="document.getElementById('fpImportFile').click()" data-i18n="fp_import">استيراد ملف البصمة (.dat)</button></div>
+      <input type="file" id="fpImportFile" accept=".dat,.txt" style="display:none" onchange="importFingerprintFile(event)">
+      <div id="fpImportReport" class="imp-report"></div>
     </div>
   </section>
 
@@ -1622,6 +1730,98 @@
 
 
   <!-- ============ What's new (Round 20) ============ -->
+  <!-- ============ Database (ROUND 26) ============ -->
+  <section class="tab" id="tab-database">
+    <div class="card">
+      <h2 data-i18n="db_title">قاعدة البيانات</h2>
+      <p class="muted" data-i18n="db_sub">كل بيانات هذا التطبيق في مكان واحد — بالأقسام، مع بحث وتصدير لكل قسم.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="db_ent_title">الجهة الحالية</h2>
+      <p class="muted" data-i18n="db_ent_note">الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — وبيانات كل جهة منفصلة عن غيرها. البيانات الحالية أصبحت «المصنع 1» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير.</p>
+      <p><strong id="dbEntCurrent"></strong></p>
+      <div class="row">
+        <div><label data-i18n="db_ent_name">اسم الجهة</label><input id="dbEntName" type="text"></div>
+        <div><label data-i18n="db_ent_type">نوع الجهة</label><select id="dbEntType"><option value="factory" data-i18n="ent_type_factory">مصنع</option><option value="company" data-i18n="ent_type_company">شركة</option><option value="other" data-i18n="ent_type_other">مكان آخر</option></select></div>
+      </div>
+      <div class="actions"><button class="btn" onclick="entRename();entChangeType()" data-i18n="db_ent_rename">حفظ الاسم</button></div>
+      <h3 data-i18n="db_ent_list_title">كل الجهات</h3>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="db_ent_th_name">الجهة</th><th data-i18n="db_ent_th_type">النوع</th><th data-i18n="db_ent_th_emp">الموظفون</th><th data-i18n="db_ent_th_total">كل السجلات</th><th></th></tr></thead>
+        <tbody id="dbEntList"></tbody>
+      </table></div>
+      <h3 data-i18n="db_ent_add_title">إضافة جهة جديدة</h3>
+      <div class="row">
+        <div><label data-i18n="db_ent_add_name">اسم الجهة الجديدة</label><input id="entNewName" type="text" placeholder="مثال: المصنع 11"></div>
+        <div><label data-i18n="db_ent_type">نوع الجهة</label><select id="entNewType"><option value="factory" data-i18n="ent_type_factory">مصنع</option><option value="company" data-i18n="ent_type_company">شركة</option><option value="other" data-i18n="ent_type_other">مكان آخر</option></select></div>
+      </div>
+      <div class="actions"><button class="btn" onclick="entAdd()" data-i18n="db_ent_add">إضافة الجهة</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="db_title">قاعدة البيانات</h2>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="db_th_section">القسم</th><th data-i18n="db_th_count">السجلات</th><th data-i18n="db_th_search">بحث</th><th data-i18n="db_th_export">تصدير</th></tr></thead>
+        <tbody id="dbSections"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="health_title">سلامة البيانات</h2>
+      <p class="muted" data-i18n="health_note">يفحص السجلات اليتيمة (تشير لموظف غير موجود) والحقول المطلوبة الناقصة والتكرارات — في الجهة الحالية فقط.</p>
+      <div class="actions"><button class="btn" onclick="runHealthCheck()" data-i18n="health_run">فحص سلامة البيانات</button></div>
+      <div id="healthOut" class="imp-report"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="ent_exp_title">تصدير واستيراد الجهة</h2>
+      <p class="muted" data-i18n="ent_exp_note">صدّر بيانات الجهة الحالية وحدها، أو كل الجهات معاً، أو التطبيق كاملاً. الاستيراد يتحقق من الملف أولاً: الدمج يضيف السجلات الجديدة فقط، والاستبدال يبدّل بيانات الجهة كلها.</p>
+      <div class="actions">
+        <button class="btn" onclick="exportEntityJSON()" data-i18n="ent_exp_one">تصدير الجهة الحالية (JSON)</button>
+        <button class="btn secondary" onclick="exportAllEntitiesJSON()" data-i18n="ent_exp_all">تصدير كل الجهات (JSON)</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label><input type="radio" name="entImpMode" value="merge" checked style="width:auto;height:auto"> <span data-i18n="ent_imp_merge">دمج (إضافة الجديد فقط)</span></label>
+          <label><input type="radio" name="entImpMode" value="replace" style="width:auto;height:auto"> <span data-i18n="ent_imp_replace">استبدال بيانات الجهة</span></label>
+        </div>
+        <div><button class="btn" onclick="document.getElementById('entImportFile').click()" data-i18n="ent_imp_file">استيراد ملف JSON للجهة</button>
+        <input type="file" id="entImportFile" accept=".json,application/json" style="display:none" onchange="importEntityJSONFile(event)"></div>
+      </div>
+      <div id="entImportReport" class="imp-report"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="acc_title">تصدير شهري للمحاسب / البنك</h2>
+      <p class="muted" data-i18n="acc_note">ملف CSV منظم لشهر واحد: الرواتب + التأمينات (حصة الموظف وصاحب العمل) + ضريبة الدخل — بنفس أرقام كشف الرواتب في التطبيق، مع صف إجمالي.</p>
+      <div class="row">
+        <div><label data-i18n="lbl_month">اختر الشهر</label><input type="month" id="accMonth"></div>
+        <div><label>&nbsp;</label><button class="btn" onclick="exportAccountantCSV()" data-i18n="acc_export">تصدير CSV للمحاسب</button></div>
+      </div>
+      <p id="accOut" class="muted"></p>
+    </div>
+    <div class="card fb-panel">
+      <h2 data-i18n="fb_title">الحساب والمزامنة السحابية</h2>
+      <p class="muted" data-i18n="fb_note">سجّل الدخول لمزامنة بيانات كل الجهات مع سحابتك (نفس الحساب في كل التطبيقات). localStorage يبقى مصدر الحقيقة، والخروج لا يحذف أي بيانات محلية، والقفل والتشفير مستقلان تماماً عن الحساب.</p>
+      <div id="fbSignedOut">
+        <div class="row">
+          <div><label data-i18n="fb_email">البريد الإلكتروني</label><input id="fbEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+          <div><label data-i18n="fb_pass">كلمة المرور</label><input id="fbPass" type="password" autocomplete="current-password"></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" onclick="fbSignInEmail()" data-i18n="fb_signin">تسجيل الدخول</button>
+          <button class="btn secondary" type="button" onclick="fbSignUpEmail()" data-i18n="fb_signup">إنشاء حساب</button>
+          <button class="btn secondary" type="button" onclick="fbSignInGoogle()" data-i18n="fb_google">الدخول بحساب Google</button>
+        </div>
+      </div>
+      <div id="fbSignedIn" style="display:none">
+        <p class="fb-user"><span data-i18n="fb_signedin_as">مسجّل الدخول باسم</span> <span id="fbUserEmail"></span></p>
+        <div class="actions">
+          <button class="btn" type="button" onclick="fbSyncNow()" data-i18n="fb_sync">مزامنة الآن</button>
+          <button class="btn secondary" type="button" onclick="fbRestore()" data-i18n="fb_restore">استعادة من السحابة</button>
+          <button class="btn danger" type="button" onclick="fbSignOut()" data-i18n="fb_signout">تسجيل الخروج</button>
+        </div>
+        <p id="fbSyncInfo" class="muted"></p>
+      </div>
+      <p id="fbStatus" class="fb-status" style="display:none"></p>
+    </div>
+  </section>
   <section class="tab" id="tab-whatsnew">
     <div class="card">
       <h2 data-i18n="wn_title">ما الجديد في التطبيق</h2>
@@ -1713,6 +1913,12 @@
   </div>
 </div>
 
+<!-- Firebase (compat SDKs, CDN). If the CDN is unreachable the app keeps working
+     fully offline: the guard in the Firebase section below no-ops when the
+     global `firebase` object is missing. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 var KEY = 'hr-app.v1';
 /* ROUND19-LANG-7 v1: 7-language UI (ar/en/fr/it/es/de/tr). Shared choice
@@ -1794,15 +2000,15 @@ function defaultLaborFile(){
   return out;
 }
 var SHIFTS = {
-  day:{ar:'صباحية (07:30–15:30)', en:'Day (07:30–15:30)'},
-  evening:{ar:'مسائية (15:30–23:30)', en:'Evening (15:30–23:30)'},
-  night:{ar:'ليلية (23:30–07:30)', en:'Night (23:30–07:30)'},
-  day12:{ar:'12 ساعة نهارية (07:30–19:30)', en:'12h day (07:30–19:30)'},
-  night12:{ar:'12 ساعة ليلية (19:30–07:30)', en:'12h night (19:30–07:30)'},
-  rotating:{ar:'متناوبة (دوّارة)', en:'Rotating'},
-  ramadan:{ar:'رمضان (ساعات مخفّضة)', en:'Ramadan (reduced hours)'}
+  day:{ar:'صباحية (07:30–15:30)', en:'Day (07:30–15:30)', it:'Giorno (07:30–15:30)'},
+  evening:{ar:'مسائية (15:30–23:30)', en:'Evening (15:30–23:30)', it:'Sera (15:30–23:30)'},
+  night:{ar:'ليلية (23:30–07:30)', en:'Night (23:30–07:30)', it:'Notte (23:30–07:30)'},
+  day12:{ar:'12 ساعة نهارية (07:30–19:30)', en:'12h day (07:30–19:30)', it:'12 ore di giorno (07:30–19:30)'},
+  night12:{ar:'12 ساعة ليلية (19:30–07:30)', en:'12h night (19:30–07:30)', it:'12 ore di notte (19:30–07:30)'},
+  rotating:{ar:'متناوبة (دوّارة)', en:'Rotating', it:'Rotazione'},
+  ramadan:{ar:'رمضان (ساعات مخفّضة)', en:'Ramadan (reduced hours)', it:'Ramadan (orario ridotto)'}
 };
-function shiftLabel(e){ var k = e.shift==='shift16' ? 'night12' : e.shift; var s = SHIFTS[k] || SHIFTS.day; return lang!=='ar' ? s.en : s.ar; }
+function shiftLabel(e){ var k = e.shift==='shift16' ? 'night12' : e.shift; var s = SHIFTS[k] || SHIFTS.day; return lang==='ar' ? s.ar : (lang==='it' && s.it ? s.it : s.en); }
 /* Annual income tax on annual taxable income (after exemption, floored
    to the nearest EGP 10). Applies the bracket-elimination tables of
    Law 7/2024 for net income above EGP 600,000. */
@@ -1846,7 +2052,7 @@ function insurableWage(e, month){
 
 function load(){
   try {
-    var raw = localStorage.getItem(KEY);
+    var raw = localStorage.getItem(hrDataKey());
     if (raw){
       var parsed = JSON.parse(raw);
       /* Encrypted envelope: data stays locked until the passphrase is
@@ -1857,7 +2063,7 @@ function load(){
       data = parsed; migrate(); return;
     }
   } catch(e){}
-  data = seedDemo();
+  data = entIsDefault(entActive()) ? seedDemo() : seedEmpty();
   save();
 }
 /* Default Ramadan settings. Dates are astronomical estimates for the
@@ -1924,6 +2130,7 @@ function migrate(){
     if (e.shift === 'shift16') e.shift = 'night12';
     if (e.insWage === undefined) e.insWage = '';
     if (e.insNumber === undefined) e.insNumber = '';
+    if (e.fpPin === undefined) e.fpPin = '';
     if (e.leaveAnnual === undefined || e.leaveAnnual === null) e.leaveAnnual = 21;
   }
   /* §8 decision (Amr, 29 Nov 2026): old stored 'shift16' roster cells
@@ -1968,12 +2175,787 @@ function save(){
     /* WebCrypto is async: queue encrypted writes so they never interleave. */
     var snap = JSON.stringify(data);
     encSaveChain = encSaveChain.then(function(){ return encryptEnvelope(snap); }).then(function(env){
-      try { localStorage.setItem(KEY, JSON.stringify(env)); } catch(e){}
+      try { localStorage.setItem(hrDataKey(), JSON.stringify(env)); } catch(e){}
     }).catch(function(){});
     return;
   }
-  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+  try { localStorage.setItem(hrDataKey(), JSON.stringify(data)); } catch(e){}
 }
+
+/* ================= ROUND 26 — unified entities + database + cloud sync =================
+   Shared entity store (same origin as the other apps): localStorage key
+   'amr-entities-v1'. One store for all three apps, so the active entity and
+   its name/type are the same everywhere. The default entity is 'المصنع 1'
+   (factory 1) — the user's current factory; its stored data key is the
+   legacy 'hr-app.v1', so existing data migrates to it automatically and
+   nothing is lost. Every other entity keeps its own key
+   'hr-app.v1:ent-<id>'. Placeholder entities have NO data (empty) and are
+   never counted as real data in any report or export. localStorage stays
+   the source of truth; signing out of the cloud never deletes local data.
+   The cloud mirrors local data per app: users/{uid}/apps/hr (+ chunks). */
+var ENT_KEY = 'amr-entities-v1';
+var ENT_TYPES = ['factory', 'company', 'other'];
+function entDefaults(){
+  var list = [], i;
+  for (i = 1; i <= 10; i++) list.push({id:'ent-factory-' + i, name:'المصنع ' + i, type:'factory'});
+  list.push({id:'ent-company-1', name:'شركة 1', type:'company'});
+  list.push({id:'ent-company-2', name:'شركة 2', type:'company'});
+  list.push({id:'ent-other-1', name:'مكان آخر 1', type:'other'});
+  list.push({id:'ent-other-2', name:'مكان آخر 2', type:'other'});
+  return {activeId:'ent-factory-1', entities:list};
+}
+function entSanitize(o){
+  var d = entDefaults();
+  if (!o || !Array.isArray(o.entities) || !o.entities.length) return d;
+  var seen = {}, out = [];
+  for (var i = 0; i < o.entities.length; i++){
+    var e = o.entities[i];
+    if (!e || typeof e.id !== 'string' || !e.id || seen[e.id]) continue;
+    seen[e.id] = true;
+    out.push({id:e.id, name:(typeof e.name === 'string' && e.name.trim()) ? e.name.trim() : e.id, type:ENT_TYPES.indexOf(e.type) >= 0 ? e.type : 'other'});
+  }
+  if (!out.length) return d;
+  var active = o.activeId;
+  if (!active || !seen[active]) active = out[0].id;
+  return {activeId:active, entities:out};
+}
+function entLoad(){
+  try {
+    var raw = localStorage.getItem(ENT_KEY);
+    if (raw){ var o = entSanitize(JSON.parse(raw)); return o; }
+  } catch(e){}
+  var d = entDefaults();
+  try { localStorage.setItem(ENT_KEY, JSON.stringify(d)); } catch(e){}
+  return d;
+}
+function entSave(o){ try { localStorage.setItem(ENT_KEY, JSON.stringify(o)); } catch(e){} }
+function entActive(){
+  var s = entLoad();
+  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === s.activeId) return s.entities[i];
+  return s.entities[0];
+}
+function entIsDefault(e){ return !!e && e.id === 'ent-factory-1'; }
+function entSetActive(id){
+  var s = entLoad(), ok = false;
+  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === id) ok = true;
+  if (!ok) return false;
+  s.activeId = id; entSave(s); return true;
+}
+/* Default placeholder names are stored in Arabic; show them translated in
+   other languages. A renamed entity keeps its custom name as-is. */
+function entDisplayName(e){
+  if (!e) return '';
+  if (lang !== 'ar'){
+    var m = /^المصنع (\d+)$/.exec(e.name); if (m) return 'Factory ' + m[1];
+    m = /^شركة (\d+)$/.exec(e.name); if (m) return 'Company ' + m[1];
+    m = /^مكان آخر (\d+)$/.exec(e.name); if (m) return 'Other place ' + m[1];
+  }
+  return e.name;
+}
+function entTypeName(type){
+  if (type === 'factory') return t('ent_type_factory');
+  if (type === 'company') return t('ent_type_company');
+  return t('ent_type_other');
+}
+function hrDataKey(){
+  var e = entActive();
+  return entIsDefault(e) ? KEY : KEY + ':ent-' + e.id;
+}
+function hrEntityStoreKey(e){ return entIsDefault(e) ? KEY : KEY + ':ent-' + e.id; }
+function renderEntSel(){
+  var sel = document.getElementById('entSel'); if (!sel) return;
+  var s = entLoad(), cur = entActive();
+  var html = '';
+  for (var i = 0; i < s.entities.length; i++){
+    var e = s.entities[i];
+    html += '<option value="' + esc(e.id) + '"' + (e.id === cur.id ? ' selected' : '') + '>' + esc(entDisplayName(e)) + ' — ' + esc(entTypeName(e.type)) + '</option>';
+  }
+  sel.innerHTML = html;
+}
+function switchEntity(id){
+  if (!entSetActive(id)) return;
+  if (typeof encOn !== 'undefined' && encOn){ location.reload(); return; }
+  load();
+  if (!data){ location.reload(); return; }
+  renderEntSel();
+  renderAll();
+  showTab('dashboard');
+}
+function seedEmpty(){
+  data = {};
+  migrate();
+  data.demo = false;
+  return data;
+}
+function entRename(){
+  var inp = document.getElementById('dbEntName'); if (!inp) return;
+  var name = inp.value.trim();
+  if (!name){ alert(t('ent_name_empty')); return; }
+  var s = entLoad(), cur = entActive();
+  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === cur.id) s.entities[i].name = name;
+  entSave(s); renderEntSel(); renderDatabase();
+}
+function entChangeType(){
+  var sel = document.getElementById('dbEntType'); if (!sel) return;
+  var type = sel.value;
+  if (ENT_TYPES.indexOf(type) < 0) return;
+  var s = entLoad(), cur = entActive();
+  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === cur.id) s.entities[i].type = type;
+  entSave(s); renderEntSel(); renderDatabase();
+}
+function entAdd(){
+  var nameInp = document.getElementById('entNewName'), typeSel = document.getElementById('entNewType');
+  if (!nameInp || !typeSel) return;
+  var name = nameInp.value.trim();
+  if (!name){ alert(t('ent_name_empty')); return; }
+  var type = typeSel.value; if (ENT_TYPES.indexOf(type) < 0) type = 'other';
+  var s = entLoad();
+  var id = 'ent-' + type + '-' + Date.now().toString(36);
+  s.entities.push({id:id, name:name, type:type});
+  entSave(s); nameInp.value = '';
+  renderEntSel(); renderDatabase();
+}
+function entDelete(id){
+  var s = entLoad();
+  var e = null;
+  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === id) e = s.entities[i];
+  if (!e || entIsDefault(e)) return;
+  var stored = hrEntityStored(e);
+  if (stored && stored.data && hrEntityHasData(stored.data)){ alert(t('ent_delete_nonempty')); return; }
+  if (!confirm(t('ent_delete_confirm'))) return;
+  s.entities = s.entities.filter(function(x){ return x.id !== id; });
+  if (s.activeId === id) s.activeId = 'ent-factory-1';
+  try { localStorage.removeItem(hrEntityStoreKey(e)); } catch(err){}
+  entSave(s); renderEntSel(); renderDatabase();
+}
+function hrEntityStored(e){
+  try {
+    var raw = localStorage.getItem(hrEntityStoreKey(e));
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    if (o && o.enc === true) return {encrypted:true};
+    return {data:o};
+  } catch(err){ return {error:true}; }
+}
+function hrClosingHasData(c){
+  if (!c || typeof c !== 'object') return false;
+  if (c.locked) return true;
+  if (c.closedBy || c.closedDate || c.notes) return true;
+  if (c.items && typeof c.items === 'object') for (var k in c.items) if (c.items[k]) return true;
+  return false;
+}
+function hrEntityHasData(d){
+  if (!d || typeof d !== 'object') return false;
+  var keys = ['employees','attendance','leaves','advances','departments','overtime','documents','penalties','evaluations','candidates','trainings','investigations','busLines','seasons'];
+  for (var i = 0; i < keys.length; i++) if (Array.isArray(d[keys[i]]) && d[keys[i]].length) return true;
+  if (d.closing && typeof d.closing === 'object') for (var m in d.closing) if (hrClosingHasData(d.closing[m])) return true;
+  if (d.meals && d.meals.entries && typeof d.meals.entries === 'object' && Object.keys(d.meals.entries).length) return true;
+  if (d.roster && typeof d.roster === 'object' && Object.keys(d.roster).length) return true;
+  return false;
+}
+function hrEntityCounts(e){
+  var st = hrEntityStored(e);
+  if (!st) return {employees:0, attendance:0, total:0, empty:true};
+  if (st.encrypted || st.error) return {employees:'—', attendance:'—', total:'—', empty:false, locked:true};
+  var d = st.data, tot = 0;
+  var keys = ['employees','attendance','leaves','advances','departments','overtime','documents','penalties','evaluations','candidates','trainings','investigations','busLines','seasons'];
+  for (var i = 0; i < keys.length; i++) if (Array.isArray(d[keys[i]])) tot += d[keys[i]].length;
+  if (d.closing) for (var m2 in d.closing) if (hrClosingHasData(d.closing[m2])) tot += 1;
+  if (d.meals && d.meals.entries) tot += Object.keys(d.meals.entries).length;
+  return {employees:(d.employees||[]).length, attendance:(d.attendance||[]).length, total:tot, empty:!hrEntityHasData(d)};
+}
+
+/* ---------- Database tab: sections from the REAL hr-app.v1 model ---------- */
+var DB_ARR_KEYS = ['employees','attendance','leaves','advances','departments','overtime','documents','penalties','evaluations','candidates','holidays','laborFile','trainings','investigations','busLines','seasons'];
+var DB_OBJ_KEYS = ['roster','ramadan','meals','closing','settings'];
+function dbPayrollRows(m){
+  var rows = [];
+  for (var i = 0; i < data.employees.length; i++){
+    var p = payrollFor(data.employees[i].id, m);
+    if (p) rows.push(p);
+  }
+  return rows;
+}
+function dbSectionDefs(){
+  var m = monthStr();
+  function empLabel(r){ var e = empById(r.empId); return (e ? e.name : '—') + (r.date ? ' — ' + r.date : ''); }
+  function empName(r){ return r.name || ''; }
+  return [
+    {id:'employees', group:'personnel', label:'db_sec_employees', get:function(){ return data.employees; }, labelOf:empName},
+    {id:'departments', group:'personnel', label:'db_sec_departments', get:function(){ return data.departments; }, labelOf:function(r){ return r.name || ''; }},
+    {id:'documents', group:'personnel', label:'db_sec_documents', get:function(){ return data.documents; }, labelOf:function(r){ var e = empById(r.empId); return (e ? e.name : '—') + ' — ' + (r.name || r.type || r.title || ''); }},
+    {id:'contracts', group:'personnel', label:'db_sec_contracts', derived:true, get:function(){ return data.employees.filter(function(e){ return !!e.contractEnd; }); }, labelOf:function(r){ return r.name + ' — ' + (r.contractEnd || ''); }},
+    {id:'candidates', group:'personnel', label:'db_sec_candidates', get:function(){ return data.candidates; }, labelOf:empName},
+    {id:'attendance', group:'ops', label:'db_sec_attendance', get:function(){ return data.attendance; }, labelOf:empLabel},
+    {id:'leaves', group:'ops', label:'db_sec_leaves', get:function(){ return data.leaves; }, labelOf:empLabel},
+    {id:'advances', group:'ops', label:'db_sec_advances', get:function(){ return data.advances; }, labelOf:empLabel},
+    {id:'overtime', group:'ops', label:'db_sec_overtime', get:function(){ return data.overtime; }, labelOf:empLabel},
+    {id:'penalties', group:'ops', label:'db_sec_penalties', get:function(){ return data.penalties; }, labelOf:empLabel},
+    {id:'investigations', group:'ops', label:'db_sec_investigations', get:function(){ return data.investigations; }, labelOf:function(r){ return (r.title || r.subject || '') + (r.date ? ' — ' + r.date : ''); }},
+    {id:'evaluations', group:'ops', label:'db_sec_evaluations', get:function(){ return data.evaluations; }, labelOf:empLabel},
+    {id:'payroll', group:'finance', label:'db_sec_payroll', computed:true, get:function(){ return dbPayrollRows(m); }, labelOf:function(p){ return p.emp.name + ' — ' + m; }},
+    {id:'insurance', group:'finance', label:'db_sec_insurance', computed:true, get:function(){ return dbPayrollRows(m); }, labelOf:function(p){ return p.emp.name + ' — ' + m; }},
+    {id:'closing', group:'finance', label:'db_sec_closing', get:function(){ return Object.keys(data.closing || {}).map(function(k){ var o = {month:k}; var v = data.closing[k] || {}; for (var kk in v) o[kk] = v[kk]; return o; }); }, labelOf:function(r){ return r.month; }},
+    {id:'trainings', group:'services', label:'db_sec_trainings', get:function(){ return data.trainings; }, labelOf:function(r){ return (r.title || r.name || '') + (r.date ? ' — ' + r.date : ''); }},
+    {id:'buslines', group:'services', label:'db_sec_buslines', get:function(){ return data.busLines; }, labelOf:function(r){ return r.name || ''; }},
+    {id:'meals', group:'services', label:'db_sec_meals', get:function(){ return Object.keys((data.meals && data.meals.entries) || {}).map(function(k){ var v = data.meals.entries[k] || {}; return {date:k, count:v.count, notes:v.notes || ''}; }); }, labelOf:function(r){ return r.date + ' — ' + r.count; }},
+    {id:'holidays', group:'ref', label:'db_sec_holidays', get:function(){ return data.holidays; }, labelOf:function(r){ return (r.name || '') + ' — ' + (r.date || ''); }},
+    {id:'laborfile', group:'ref', label:'db_sec_laborfile', get:function(){ return data.laborFile; }, labelOf:function(r){ return r.name || ''; }},
+    {id:'roster', group:'ref', label:'db_sec_roster', get:function(){ var out = []; var ro = data.roster || {}; for (var mo in ro){ for (var eid in ro[mo]){ var e = empById(eid); for (var d in ro[mo][eid]) out.push({month:mo, emp:(e ? e.name : eid), day:d, shift:ro[mo][eid][d]}); } } return out; }, labelOf:function(r){ return r.emp + ' — ' + r.month + ' ' + r.day; }},
+    {id:'seasons', group:'ref', label:'db_sec_seasons', get:function(){ return data.seasons; }, labelOf:function(r){ return r.name || ''; }}
+  ];
+}
+var dbSearch = {};
+function dbFilteredRows(def){
+  var rows = [];
+  try { rows = def.get() || []; } catch(e){ rows = []; }
+  var q = (dbSearch[def.id] || '').trim().toLowerCase();
+  if (!q) return rows;
+  return rows.filter(function(r){
+    var s = '';
+    try { s = (def.labelOf(r) + ' ' + JSON.stringify(r)).toLowerCase(); } catch(e){ s = String(def.labelOf(r) || '').toLowerCase(); }
+    return s.indexOf(q) >= 0;
+  });
+}
+function dbFilter(input){
+  var id = input.getAttribute('data-dbsec');
+  dbSearch[id] = input.value;
+  renderDbSections();
+  var again = document.querySelector('input[data-dbsec="' + id + '"]');
+  if (again){ again.focus(); var v = again.value; again.value = ''; again.value = v; }
+}
+function dbExportSection(id){
+  var defs = dbSectionDefs(), def = null;
+  for (var i = 0; i < defs.length; i++) if (defs[i].id === id) def = defs[i];
+  if (!def) return;
+  var rows = dbFilteredRows(def);
+  var e = entActive();
+  downloadFile('hr-' + id + '-' + e.id + '-' + todayStr() + '.json', JSON.stringify({format:'hr-section-v1', section:id, entity:{id:e.id, name:e.name, type:e.type}, exportedAt:new Date().toISOString(), count:rows.length, records:rows}, null, 2), 'application/json');
+}
+function renderDbSections(){
+  var body = document.getElementById('dbSections'); if (!body) return;
+  var defs = dbSectionDefs();
+  var groups = {personnel:'db_group_personnel', ops:'db_group_ops', finance:'db_group_finance', services:'db_group_services', ref:'db_group_ref'};
+  var html = '', lastGroup = '';
+  for (var i = 0; i < defs.length; i++){
+    var def = defs[i];
+    if (def.group !== lastGroup){
+      lastGroup = def.group;
+      html += '<tr class="db-group"><td colspan="4">' + esc(t(groups[def.group])) + '</td></tr>';
+    }
+    var rows = dbFilteredRows(def);
+    var total = 0;
+    try { total = (def.get() || []).length; } catch(e){ total = 0; }
+    var preview = rows.slice(0, 3).map(function(r){ try { return esc(def.labelOf(r)); } catch(e){ return ''; } }).filter(Boolean).join(' • ');
+    var note = def.derived ? ' <span class="muted">(' + esc(t('db_derived')) + ')</span>' : (def.computed ? ' <span class="muted">(' + esc(t('db_computed')) + ')</span>' : '');
+    html += '<tr><td><strong>' + esc(t(def.label)) + '</strong>' + note + (preview ? '<div class="muted db-preview">' + preview + '</div>' : '') + '</td>' +
+      '<td><strong>' + rows.length + '</strong>' + (total !== rows.length ? ' <span class="muted">/ ' + total + '</span>' : '') + '</td>' +
+      '<td><input class="search" data-dbsec="' + def.id + '" value="' + esc(dbSearch[def.id] || '') + '" oninput="dbFilter(this)" placeholder="' + esc(t('db_search_ph')) + '" aria-label="' + esc(t('db_search_ph')) + '"></td>' +
+      '<td><button class="btn small ghost" onclick="dbExportSection(\'' + def.id + '\')">' + esc(t('db_export_json')) + '</button></td></tr>';
+  }
+  body.innerHTML = html;
+}
+function renderDbEntities(){
+  var list = document.getElementById('dbEntList'); if (!list) return;
+  var s = entLoad(), cur = entActive();
+  var html = '';
+  for (var i = 0; i < s.entities.length; i++){
+    var e = s.entities[i];
+    var c = hrEntityCounts(e);
+    var del = (!entIsDefault(e) && c.empty) ? ' <button class="btn small danger" onclick="entDelete(\'' + esc(e.id) + '\')">' + esc(t('ent_delete')) + '</button>' : '';
+    html += '<tr><td>' + esc(entDisplayName(e)) + (e.id === cur.id ? ' <span class="badge-cur">' + esc(t('ent_current')) + '</span>' : '') + '</td><td>' + esc(entTypeName(e.type)) + '</td><td>' + (c.locked ? '—' : c.employees) + '</td><td>' + (c.locked ? '—' : c.total) + '</td><td>' + del + '</td></tr>';
+  }
+  list.innerHTML = html;
+  var cur2 = entActive();
+  var nm = document.getElementById('dbEntName'); if (nm && document.activeElement !== nm) nm.value = cur2.name;
+  var ty = document.getElementById('dbEntType'); if (ty) ty.value = cur2.type;
+  var cur3 = document.getElementById('dbEntCurrent'); if (cur3) cur3.textContent = entDisplayName(cur2) + ' — ' + entTypeName(cur2.type);
+}
+function renderDatabase(){
+  renderDbEntities();
+  renderDbSections();
+  var m = document.getElementById('accMonth'); if (m && !m.value) m.value = monthStr();
+  try { fbRenderAccount(); } catch(e){}
+}
+
+/* ---------- Data health check ---------- */
+function runHealthCheck(){
+  var out = document.getElementById('healthOut'); if (!out) return;
+  var issues = [];
+  var empIds = {};
+  for (var i = 0; i < data.employees.length; i++) empIds[data.employees[i].id] = data.employees[i];
+  var pairs = [['attendance', data.attendance], ['leaves', data.leaves], ['advances', data.advances], ['overtime', data.overtime], ['documents', data.documents], ['penalties', data.penalties], ['evaluations', data.evaluations]];
+  for (var p = 0; p < pairs.length; p++){
+    var arr = pairs[p][1] || [];
+    for (var j = 0; j < arr.length; j++){
+      if (arr[j].empId && !empIds[arr[j].empId]) issues.push({type:'orphan', section:pairs[p][0], label:(arr[j].date || '') + ' — ' + arr[j].empId});
+    }
+  }
+  var ro = data.roster || {};
+  for (var mo in ro) for (var eid in ro[mo]) if (!empIds[eid]) issues.push({type:'orphan', section:'roster', label:mo + ' — ' + eid});
+  for (var k = 0; k < data.employees.length; k++){
+    var e = data.employees[k];
+    if (!e.name || !String(e.name).trim()) issues.push({type:'missing', section:'employees', label:t('health_missing_name') + ' (' + (e.id || '') + ')'});
+    if (!(+e.salary > 0)) issues.push({type:'missing', section:'employees', label:(e.name || e.id) + ' — ' + t('health_missing_salary')});
+    if (!e.deptId && !e.dept) issues.push({type:'missing', section:'employees', label:(e.name || e.id) + ' — ' + t('health_missing_dept')});
+  }
+  var seenName = {};
+  for (var n = 0; n < data.employees.length; n++){
+    var nm = String(data.employees[n].name || '').trim().toLowerCase();
+    if (!nm) continue;
+    if (seenName[nm]) issues.push({type:'duplicate', section:'employees', label:data.employees[n].name});
+    else seenName[nm] = true;
+  }
+  var seenAtt = {};
+  for (var a = 0; a < data.attendance.length; a++){
+    var key = data.attendance[a].empId + '|' + data.attendance[a].date;
+    if (seenAtt[key]) issues.push({type:'duplicate', section:'attendance', label:key});
+    else seenAtt[key] = true;
+  }
+  var counts = {orphan:0, missing:0, duplicate:0};
+  for (var c = 0; c < issues.length; c++) counts[issues[c].type]++;
+  var html = '';
+  if (!issues.length){
+    html = '<p style="color:var(--good);font-weight:700">' + esc(t('health_clean')) + '</p>';
+  } else {
+    html = '<p><strong>' + esc(t('health_found')) + ':</strong> ' + esc(t('health_orphan')) + ' ' + counts.orphan + ' • ' + esc(t('health_missing')) + ' ' + counts.missing + ' • ' + esc(t('health_duplicate')) + ' ' + counts.duplicate + '</p><ul>';
+    var shown = issues.slice(0, 50);
+    for (var s2 = 0; s2 < shown.length; s2++) html += '<li><strong>' + esc(t('health_' + shown[s2].type)) + '</strong> — ' + esc(shown[s2].section) + ' — ' + esc(shown[s2].label) + '</li>';
+    html += '</ul>';
+    if (issues.length > 50) html += '<p class="muted">' + esc(tf('health_more', {n:issues.length - 50})) + '</p>';
+  }
+  out.innerHTML = html;
+}
+
+/* ---------- Entity export / import with validation ---------- */
+function hrValidateEntityData(d){
+  var errors = [], warnings = [];
+  if (!d || typeof d !== 'object' || Array.isArray(d)){ errors.push(t('imp_err_not_object')); return {errors:errors, warnings:warnings}; }
+  for (var i = 0; i < DB_ARR_KEYS.length; i++){
+    var k = DB_ARR_KEYS[i];
+    if (d[k] === undefined) continue;
+    if (!Array.isArray(d[k])) errors.push(tf('imp_err_not_array', {key:k}));
+  }
+  for (var j = 0; j < DB_OBJ_KEYS.length; j++){
+    var ok2 = DB_OBJ_KEYS[j];
+    if (d[ok2] === undefined) continue;
+    if (typeof d[ok2] !== 'object' || d[ok2] === null || Array.isArray(d[ok2])) errors.push(tf('imp_err_not_object_key', {key:ok2}));
+  }
+  if (Array.isArray(d.employees)){
+    for (var e = 0; e < d.employees.length; e++){
+      var emp = d.employees[e];
+      if (!emp || typeof emp !== 'object' || !emp.name || !String(emp.name).trim()) errors.push(tf('imp_err_emp_name', {n:e + 1}));
+    }
+  }
+  return {errors:errors, warnings:warnings};
+}
+function exportEntityJSON(){
+  var e = entActive();
+  var st = hrEntityStored(e);
+  if (!st || st.encrypted || st.error){ alert(t('imp_err_no_data')); return; }
+  downloadFile('hr-entity-' + e.id + '-' + todayStr() + '.json', JSON.stringify({format:'hr-entity-v1', version:1, entity:{id:e.id, name:e.name, type:e.type}, exportedAt:new Date().toISOString(), data:st.data}, null, 2), 'application/json');
+}
+function exportAllEntitiesJSON(){
+  var s = entLoad(), out = [];
+  for (var i = 0; i < s.entities.length; i++){
+    var e = s.entities[i];
+    var st = hrEntityStored(e);
+    out.push({entity:{id:e.id, name:e.name, type:e.type}, data:(!st ? null : (st.encrypted ? {encrypted:true} : (st.error ? {error:true} : st.data)))});
+  }
+  downloadFile('hr-all-entities-' + todayStr() + '.json', JSON.stringify({format:'hr-full-v1', version:1, exportedAt:new Date().toISOString(), entities:out}, null, 2), 'application/json');
+}
+function importEntityJSONFile(ev){
+  var f = ev.target.files && ev.target.files[0]; if (!f) return;
+  var mode = 'merge';
+  try { var r = document.querySelector('input[name="entImpMode"]:checked'); if (r) mode = r.value; } catch(e){}
+  var rep = document.getElementById('entImportReport');
+  var rd = new FileReader();
+  rd.onload = function(){
+    var res = {ok:0, errors:[], skipped:0};
+    try {
+      var obj = JSON.parse(rd.result);
+      if (!obj || obj.format !== 'hr-entity-v1' || !obj.data || typeof obj.data !== 'object') throw new Error('format');
+      var v = hrValidateEntityData(obj.data);
+      if (v.errors.length){ res.errors = v.errors; }
+      else {
+        /* Import always lands in the CURRENTLY ACTIVE entity — the file's
+           entity id is only informational (where the export came from).
+           Importing Factory 1's file while on Factory 11 fills Factory 11. */
+        var target = entActive().id;
+        var prevActive = target;
+        load();
+        if (mode === 'replace'){
+          data = obj.data; migrate(); data.demo = false; save();
+          res.ok = 1;
+        } else {
+          var added = 0, skipped = 0;
+          for (var k = 0; k < DB_ARR_KEYS.length; k++){
+            var key = DB_ARR_KEYS[k];
+            if (!Array.isArray(obj.data[key])) continue;
+            if (!Array.isArray(data[key])) data[key] = [];
+            var ids = {};
+            for (var a = 0; a < data[key].length; a++) if (data[key][a] && data[key][a].id) ids[data[key][a].id] = true;
+            for (var b = 0; b < obj.data[key].length; b++){
+              var rec = obj.data[key][b];
+              if (rec && rec.id && ids[rec.id]){ skipped++; continue; }
+              data[key].push(rec); added++;
+            }
+          }
+          for (var o = 0; o < DB_OBJ_KEYS.length; o++){
+            var ok3 = DB_OBJ_KEYS[o];
+            if (obj.data[ok3] && typeof obj.data[ok3] === 'object'){
+              if (!data[ok3] || typeof data[ok3] !== 'object') data[ok3] = {};
+              for (var kk in obj.data[ok3]) data[ok3][kk] = obj.data[ok3][kk];
+            }
+          }
+          migrate(); data.demo = false; save();
+          res.ok = added; res.skipped = skipped;
+        }
+        entSetActive(prevActive);
+        load();
+        renderEntSel(); renderAll(); renderDatabase();
+      }
+    } catch(err){ res.errors = [t('imp_err_file')]; }
+    var html = '';
+    if (res.ok) html += '<p style="color:var(--good);font-weight:700">' + esc(tf('imp_ok', {n:res.ok, skipped:res.skipped || 0})) + '</p>';
+    if (res.errors.length){ html += '<p style="color:var(--bad);font-weight:700">' + esc(t('imp_err_title')) + '</p><ul>'; for (var q = 0; q < res.errors.length; q++) html += '<li>' + esc(res.errors[q]) + '</li>'; html += '</ul>'; }
+    if (!html) html = '<p class="muted">' + esc(t('imp_none')) + '</p>';
+    if (rep) rep.innerHTML = html;
+  };
+  rd.readAsText(f, 'UTF-8');
+  ev.target.value = '';
+}
+
+/* ---------- Accountant / bank monthly CSV ---------- */
+function numFmt(v){
+  if (typeof v === 'number') return v;
+  var n = parseFloat(String(v == null ? '' : v).replace(/[^\d.\-]/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+function exportAccountantCSV(){
+  var mEl = document.getElementById('accMonth');
+  var m = (mEl && mEl.value) || monthStr();
+  var rows = [];
+  var tot = {basic:0, allow:0, otH:0, otPay:0, gross:0, insW:0, ins:0, erIns:0, tax:0, martyrs:0, extra:0, pen:0, bon:0, inst:0, net:0};
+  for (var i = 0; i < data.employees.length; i++){
+    var p = payrollFor(data.employees[i].id, m);
+    if (!p) continue;
+    var ins = numFmt(p.insurance), erIns = numFmt(p.employerInsurance), tax = numFmt(p.tax), mar = numFmt(p.martyrs), ex = numFmt(p.extraInsurance), pen = numFmt(p.penalties), bon = numFmt(p.bonuses), inst = numFmt(p.installment);
+    rows.push([p.emp.name, p.emp.insNumber || '', deptNameOf(p.emp), p.basic, p.allowances, p.otHours, p.otPay, p.gross, p.insurable, ins, erIns, tax, mar, ex, pen, bon, inst, p.net]);
+    tot.basic += p.basic; tot.allow += p.allowances; tot.otH += p.otHours; tot.otPay += p.otPay; tot.gross += p.gross; tot.insW += p.insurable; tot.ins += ins; tot.erIns += erIns; tot.tax += tax; tot.martyrs += mar; tot.extra += ex; tot.pen += pen; tot.bon += bon; tot.inst += inst; tot.net += p.net;
+  }
+  rows.push([t('th_total'), '', '', tot.basic, tot.allow, tot.otH, tot.otPay, tot.gross, tot.insW, tot.ins, tot.erIns, tot.tax, tot.martyrs, tot.extra, tot.pen, tot.bon, tot.inst, tot.net]);
+  downloadCSV('accountant-' + m + '.csv', [t('acc_h_emp'), t('acc_h_insnum'), t('acc_h_dept'), t('acc_h_basic'), t('acc_h_allow'), t('acc_h_oth'), t('acc_h_otpay'), t('acc_h_gross'), t('acc_h_insw'), t('acc_h_ins'), t('acc_h_erins'), t('acc_h_tax'), t('acc_h_martyrs'), t('acc_h_extra'), t('acc_h_pen'), t('acc_h_bon'), t('acc_h_inst'), t('acc_h_net')], rows);
+  var out = document.getElementById('accOut');
+  if (out) out.textContent = tf('acc_done', {n:rows.length - 1, m:m});
+}
+
+/* ---------- Fingerprint import: ZKTeco attlog.dat (verified format) ---------- */
+/* Verified from multiple independent sources (device-software guides and
+   converters that all agree on the USB export layout; the vendor's own
+   site does not publish the file spec): a ZKTeco terminal exports
+   '<id>_attlog.dat' from Menu > USB Manager > Download > Attendance Data
+   as plain tab-separated text, one punch per line:
+   PIN \t YYYY-MM-DD HH:MM:SS \t DeviceID \t InOutStatus \t VerifyMode \t WorkCode
+   InOutStatus: 0 = check-in, 1 = check-out, 2/3 = break out/in,
+   4/5 = overtime in/out. VerifyMode: 0 = password, 1 = fingerprint,
+   15 = face. With export-data protection on, the first line is the device
+   serial and the last line is a check code — both are skipped, not punches.
+   Other vendors' exports (Hikvision, Dahua, Anviz and others) are NOT
+   built in: their file layouts need confirmation from a real device. */
+function importFingerprintText(text){
+  var rawLines = String(text || '').replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
+  var lines = [];
+  for (var i = 0; i < rawLines.length; i++) if (rawLines[i].trim()) lines.push({no:i + 1, text:rawLines[i]});
+  var errors = [], ok = 0, upd = 0;
+  var report = document.getElementById('fpImportReport');
+  var byPin = {};
+  for (var e = 0; e < data.employees.length; e++){
+    var pin = String(data.employees[e].fpPin || '').trim();
+    if (pin) byPin[pin] = data.employees[e];
+  }
+  var groups = {};
+  var order = [];
+  for (var l = 0; l < lines.length; l++){
+    var line = lines[l];
+    var cols = line.text.split('\t');
+    var firstOrLast = (l === 0 || l === lines.length - 1);
+    if (cols.length < 6){
+      if (!firstOrLast) errors.push({row:line.no, reason:t('fp_err_line')});
+      continue;
+    }
+    var pin2 = cols[0].trim(), dt = cols[1].trim(), io = cols[3].trim();
+    if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(dt)){
+      if (!firstOrLast) errors.push({row:line.no, reason:t('fp_err_time')});
+      continue;
+    }
+    var date = dt.slice(0, 10), time = dt.slice(11, 16);
+    var emp = byPin[pin2];
+    if (!emp){ errors.push({row:line.no, reason:tf('fp_err_pin', {pin:pin2})}); continue; }
+    if (isMonthLocked(date.slice(0, 7))){ errors.push({row:line.no, reason:t('close_att_locked')}); continue; }
+    var k = emp.id + '|' + date;
+    if (!groups[k]){ groups[k] = {emp:emp, date:date, times:[]}; order.push(k); }
+    groups[k].times.push({time:time, io:io});
+  }
+  for (var g = 0; g < order.length; g++){
+    var gr = groups[order[g]];
+    gr.times.sort(function(a, b){ return a.time < b.time ? -1 : (a.time > b.time ? 1 : 0); });
+    var dedup = [], seenT = {};
+    for (var d = 0; d < gr.times.length; d++){ if (!seenT[gr.times[d].time]){ seenT[gr.times[d].time] = true; dedup.push(gr.times[d]); } }
+    var ins = [], outs = [];
+    for (var f = 0; f < dedup.length; f++){
+      if (dedup[f].io === '0' || dedup[f].io === '4' || dedup[f].io === '2') ins.push(dedup[f].time);
+      else if (dedup[f].io === '1' || dedup[f].io === '5' || dedup[f].io === '3') outs.push(dedup[f].time);
+    }
+    var inT = ins.length ? ins[0] : dedup[0].time;
+    var outT = outs.length ? outs[outs.length - 1] : (dedup.length > 1 ? dedup[dedup.length - 1].time : '');
+    var existing = null;
+    for (var a2 = 0; a2 < data.attendance.length; a2++){ if (data.attendance[a2].date === gr.date && data.attendance[a2].empId === gr.emp.id){ existing = data.attendance[a2]; break; } }
+    if (existing){ existing.status = 'present'; existing.inTime = inT; if (outT) existing.outTime = outT; upd++; }
+    else { data.attendance.push({id:uid(), date:gr.date, empId:gr.emp.id, status:'present', inTime:inT, outTime:outT || '17:00', overtime:0}); ok++; }
+  }
+  data.demo = false;
+  save(); renderAttendance(); renderDashboard();
+  var html = '';
+  if (ok + upd > 0) html += '<p style="color:var(--good);font-weight:600">' + esc(tf('fp_imp_ok', {ok:ok + upd, upd:upd})) + '</p>';
+  if (errors.length){
+    html += '<p style="color:var(--bad);font-weight:600">' + esc(tf('att_imp_err_title', {n:errors.length})) + '</p><ul>';
+    for (var k2 = 0; k2 < errors.length; k2++) html += '<li>' + esc(tf('att_imp_row', {n:errors[k2].row, reason:errors[k2].reason})) + '</li>';
+    html += '</ul>';
+  }
+  if (!html) html = '<p class="muted">' + esc(t('att_imp_none')) + '</p>';
+  if (report) report.innerHTML = html;
+  return {ok:ok + upd, updated:upd, errors:errors};
+}
+function importFingerprintFile(ev){
+  var f = ev.target.files && ev.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ importFingerprintText(r.result); };
+  r.readAsText(f, 'UTF-8');
+  ev.target.value = '';
+}
+
+/* ---------- Firebase — accounts & cloud sync (optional, same pattern as NetTools) ----------
+   Path: users/{uid}/apps/hr (meta doc) + users/{uid}/apps/hr/chunks/cN.
+   OFFLINE-FIRST: localStorage is always the source of truth. The PIN lock
+   and the encryption passphrase are fully independent of the cloud account
+   and are never synced. Signing out never deletes local data. */
+var HR_FB_CONFIG = {apiKey:'<redacted>', authDomain:'amr-mahdey-apps.firebaseapp.com', projectId:'amr-mahdey-apps', storageBucket:'amr-mahdey-apps.firebasestorage.app', messagingSenderId:'95599769424', appId:'1:95599769424:web:de0ec19dfe272e9e1bde55'};
+var HR_FB_APP = null, HR_FB_AUTH = null, HR_FB_DB = null;
+var HR_FB_SYNC_KEY = 'hr-sync-v1';
+var HR_FB_CHUNK = 300000;
+var HR_FB_STR = {
+  signedOut:{ar:'غير مسجّل الدخول — بياناتك تبقى على هذا الجهاز.', en:'Not signed in — your data stays on this device.', it:'Non hai effettuato l\'accesso — i tuoi dati restano su questo dispositivo.'},
+  signedInAs:{ar:'مسجّل الدخول باسم', en:'Signed in as', it:'Accesso effettuato come'},
+  cloudOff:{ar:'السحابة غير متاحة (دون اتصال أو محظورة) — كل شيء يعمل على هذا الجهاز.', en:'Cloud unavailable (offline or blocked) — everything still works on this device.', it:'Cloud non disponibile (offline o bloccato) — tutto funziona comunque su questo dispositivo.'},
+  rules:{ar:'قواعد السحابة لم تُنشر بعد — طبّق firestore.rules من كونسول Firebase ثم حاول المزامنة مجدداً.', en:'Cloud rules are not published yet — apply firestore.rules from the Firebase console, then sync again.', it:'Le regole cloud non sono ancora pubblicate — applica firestore.rules dalla console Firebase, poi sincronizza di nuovo.'},
+  syncing:{ar:'جارٍ المزامنة…', en:'Syncing…', it:'Sincronizzazione…'},
+  synced:{ar:'تمت المزامنة مع سحابتك الآن.', en:'Synced to your cloud just now.', it:'Sincronizzato con il tuo cloud proprio ora.'},
+  restored:{ar:'تمت الاستعادة من السحابة.', en:'Restored from the cloud.', it:'Ripristinato dal cloud.'},
+  restoreConfirm:{ar:'استبدال بيانات هذا الجهاز بنسخة السحابة؟', en:'Replace the data on this device with the cloud copy?', it:'Sostituire i dati di questo dispositivo con la copia cloud?'},
+  noCloud:{ar:'لا توجد نسخة سحابية بعد — اضغط «مزامنة الآن» لرفع بيانات هذا الجهاز أولاً.', en:'No cloud backup yet — press “Sync now” to upload this device first.', it:'Non c\'è ancora una copia cloud — premi «Sincronizza ora» per caricare prima i dati di questo dispositivo.'},
+  badLogin:{ar:'البريد أو كلمة المرور غير صحيحة.', en:'Wrong email or password.', it:'Email o password errata.'},
+  emailInUse:{ar:'هذا البريد لديه حساب بالفعل — سجّل الدخول بدلاً من ذلك.', en:'This email already has an account — sign in instead.', it:'Questa email ha già un account — accedi invece.'},
+  weakPass:{ar:'كلمة المرور 6 أحرف على الأقل.', en:'Password must be at least 6 characters.', it:'La password deve avere almeno 6 caratteri.'},
+  genericErr:{ar:'حدث خطأ — حاول مجدداً.', en:'Something went wrong — try again.', it:'Si è verificato un errore — riprova.'},
+  lastSync:{ar:'آخر مزامنة:', en:'Last sync:', it:'Ultima sincronizzazione:'},
+  neverSync:{ar:'لم تتم المزامنة من هذا الجهاز بعد.', en:'Never synced from this device.', it:'Mai sincronizzato da questo dispositivo.'},
+  popupBlocked:{ar:'تم حظر نافذة دخول Google — اسمح بالنوافذ المنبثقة وحاول مجدداً.', en:'The Google sign-in popup was blocked — allow popups and try again.', it:'Il popup di accesso Google è stato bloccato — consenti i popup e riprova.'},
+  needEmailPass:{ar:'اكتب بريدك وكلمة المرور أولاً.', en:'Enter your email and password first.', it:'Inserisci prima email e password.'},
+  cloudNewer:{ar:'نسخة السحابة أحدث — تم تنزيلها على هذا الجهاز.', en:'The cloud copy is newer — it was downloaded to this device.', it:'La copia cloud è più recente — è stata scaricata su questo dispositivo.'}
+};
+function hrFbT(key){ var d = HR_FB_STR[key] || {}; return d[lang] || d.en || d.ar || key; }
+function hrFbAvailable(){ try { return (typeof firebase !== 'undefined' && firebase && firebase.apps && !!HR_FB_APP); } catch(e){ return false; } }
+function hrFbCurrentUser(){ try { return HR_FB_AUTH ? HR_FB_AUTH.currentUser : null; } catch(e){ return null; } }
+function hrFbLoadMeta(){ try { var raw = localStorage.getItem(HR_FB_SYNC_KEY); return raw ? JSON.parse(raw) : {}; } catch(e){ return {}; } }
+function hrFbSaveMeta(m){ try { localStorage.setItem(HR_FB_SYNC_KEY, JSON.stringify(m)); } catch(e){} }
+function hrFbHash(s){ var h = 5381; for (var i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) | 0; } return h; }
+function hrFbCollectLocal(){
+  var out = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (!k || k === HR_FB_SYNC_KEY) continue;
+      if (k === KEY || k.indexOf(KEY + ':ent-') === 0 || k === 'amr-lang-v1' || k === ENT_KEY){
+        try { out[k] = localStorage.getItem(k); } catch(e){}
+      }
+    }
+  } catch(e){}
+  return out;
+}
+function hrFbSetStatus(key){
+  try { var el = document.getElementById('fbStatus'); if (!el) return; el.textContent = hrFbT(key); el.style.display = 'block'; } catch(e){}
+}
+function hrFbSetSyncInfo(){
+  try {
+    var el = document.getElementById('fbSyncInfo'); if (!el) return;
+    var meta = hrFbLoadMeta();
+    el.textContent = meta.lastSyncAt ? (hrFbT('lastSync') + ' ' + new Date(meta.lastSyncAt).toLocaleString()) : hrFbT('neverSync');
+  } catch(e){}
+}
+function fbRenderAccount(){
+  try {
+    var u = hrFbCurrentUser();
+    var out = document.getElementById('fbSignedOut');
+    var inn = document.getElementById('fbSignedIn');
+    var em = document.getElementById('fbUserEmail');
+    if (out) out.style.display = u ? 'none' : '';
+    if (inn) inn.style.display = u ? '' : 'none';
+    if (em) em.textContent = u ? (u.email || '') : '';
+    if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); }
+    else if (!u){ hrFbSetStatus('signedOut'); }
+    else { hrFbSetSyncInfo(); }
+  } catch(e){}
+}
+function hrFbHandleError(e){
+  try {
+    var code = (e && e.code) || '';
+    if (code === 'permission-denied'){ hrFbSetStatus('rules'); return; }
+    if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request'){ hrFbSetStatus('popupBlocked'); return; }
+    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found' || code === 'auth/invalid-email'){ hrFbSetStatus('badLogin'); return; }
+    if (code === 'auth/email-already-in-use'){ hrFbSetStatus('emailInUse'); return; }
+    if (code === 'auth/weak-password'){ hrFbSetStatus('weakPass'); return; }
+    if (code === 'auth/network-request-failed'){ hrFbSetStatus('cloudOff'); return; }
+  } catch(err){}
+  hrFbSetStatus('genericErr');
+}
+function hrFbInit(){
+  try {
+    if (typeof firebase === 'undefined' || !firebase || !firebase.apps) return false;
+    if (!firebase.apps.length) firebase.initializeApp(HR_FB_CONFIG);
+    HR_FB_APP = firebase.app();
+    HR_FB_AUTH = firebase.auth();
+    HR_FB_DB = firebase.firestore();
+    try {
+      HR_FB_AUTH.onAuthStateChanged(function(u){
+        try { fbRenderAccount(); } catch(e){}
+        if (u){ try { hrFbAutoSync(); } catch(e){} }
+      });
+    } catch(e){}
+    return true;
+  } catch(e){ HR_FB_APP = null; HR_FB_AUTH = null; HR_FB_DB = null; return false; }
+}
+function fbSignInGoogle(){
+  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  hrFbSetStatus('syncing');
+  try { var provider = new firebase.auth.GoogleAuthProvider(); HR_FB_AUTH.signInWithPopup(provider).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
+}
+function fbSignInEmail(){
+  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  var em = document.getElementById('fbEmail'), pw = document.getElementById('fbPass');
+  var email = em ? em.value.trim() : '', pass = pw ? pw.value : '';
+  if (!email || !pass){ hrFbSetStatus('needEmailPass'); return; }
+  hrFbSetStatus('syncing');
+  try { HR_FB_AUTH.signInWithEmailAndPassword(email, pass).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
+}
+function fbSignUpEmail(){
+  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  var em = document.getElementById('fbEmail'), pw = document.getElementById('fbPass');
+  var email = em ? em.value.trim() : '', pass = pw ? pw.value : '';
+  if (!email || !pass){ hrFbSetStatus('needEmailPass'); return; }
+  hrFbSetStatus('syncing');
+  try { HR_FB_AUTH.createUserWithEmailAndPassword(email, pass).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
+}
+function fbSignOut(){
+  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  try { HR_FB_AUTH.signOut().catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
+  /* Local data is never touched by sign-out. */
+}
+function hrFbUpload(user){
+  var data = hrFbCollectLocal();
+  var json = JSON.stringify(data);
+  var chunks = [];
+  for (var i = 0; i < json.length; i += HR_FB_CHUNK) chunks.push(json.slice(i, i + HR_FB_CHUNK));
+  var metaRef = HR_FB_DB.collection('users').doc(user.uid).collection('apps').doc('hr');
+  var chunksRef = metaRef.collection('chunks');
+  return metaRef.get().then(function(snap){
+    var oldN = (snap.exists && snap.data() && snap.data().chunks) ? snap.data().chunks : 0;
+    var batch = HR_FB_DB.batch();
+    for (var j = 0; j < chunks.length; j++) batch.set(chunksRef.doc('c' + j), {i:j, data:chunks[j]});
+    for (var k = chunks.length; k < oldN; k++) batch.delete(chunksRef.doc('c' + k));
+    batch.set(metaRef, {updatedAt:firebase.firestore.FieldValue.serverTimestamp(), chunks:chunks.length, size:json.length, keys:Object.keys(data).length}, {merge:true});
+    return batch.commit();
+  }).then(function(){
+    hrFbSaveMeta({lastSyncAt:Date.now(), lastCloudAt:Date.now(), localHash:hrFbHash(json)});
+    hrFbSetSyncInfo();
+    return chunks.length;
+  });
+}
+function hrFbDownload(user, n){
+  var metaRef = HR_FB_DB.collection('users').doc(user.uid).collection('apps').doc('hr');
+  var jobs = [];
+  for (var i = 0; i < n; i++) jobs.push(metaRef.collection('chunks').doc('c' + i).get());
+  return Promise.all(jobs).then(function(snaps){
+    var parts = [];
+    snaps.forEach(function(s){ if (s.exists && s.data() && typeof s.data().data === 'string') parts[s.data().i || 0] = s.data().data; });
+    return JSON.parse(parts.join(''));
+  });
+}
+function hrFbApplyCloud(data){
+  try {
+    Object.keys(data).forEach(function(k){ try { localStorage.setItem(k, data[k]); } catch(e){} });
+  } catch(e){}
+  try { load(); if (!data){ location.reload(); return; } renderEntSel(); renderAll(); renderDatabase(); } catch(e){}
+}
+function hrFbAutoSync(){
+  var user = hrFbCurrentUser();
+  if (!user || !hrFbAvailable()) return;
+  var meta = hrFbLoadMeta();
+  var localJson = JSON.stringify(hrFbCollectLocal());
+  var hash = hrFbHash(localJson);
+  var metaRef = HR_FB_DB.collection('users').doc(user.uid).collection('apps').doc('hr');
+  metaRef.get().then(function(snap){
+    if (!snap.exists || !snap.data() || !snap.data().chunks){ return hrFbUpload(user).then(function(){ hrFbSetStatus('synced'); }); }
+    var d = snap.data();
+    var cloudAt = (d.updatedAt && d.updatedAt.toMillis) ? d.updatedAt.toMillis() : 0;
+    var n = d.chunks || 0;
+    if (!meta.lastSyncAt){
+      return hrFbDownload(user, n).then(function(data){
+        hrFbApplyCloud(data);
+        hrFbSaveMeta({lastSyncAt:Date.now(), lastCloudAt:cloudAt, localHash:hrFbHash(JSON.stringify(data))});
+        hrFbSetStatus('cloudNewer');
+      });
+    }
+    if (cloudAt > (meta.lastCloudAt || 0) + 5000 && hash === meta.localHash){
+      return hrFbDownload(user, n).then(function(data){
+        hrFbApplyCloud(data);
+        hrFbSaveMeta({lastSyncAt:Date.now(), lastCloudAt:cloudAt, localHash:hrFbHash(JSON.stringify(data))});
+        hrFbSetStatus('cloudNewer');
+      });
+    }
+    if (hash !== meta.localHash){ return hrFbUpload(user).then(function(){ hrFbSetStatus('synced'); }); }
+    hrFbSetStatus('synced');
+  }).catch(function(e){ hrFbHandleError(e); });
+}
+function fbSyncNow(){
+  var user = hrFbCurrentUser();
+  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!user){ hrFbSetStatus('signedOut'); return; }
+  hrFbSetStatus('syncing');
+  try { hrFbUpload(user).then(function(){ hrFbSetStatus('synced'); }).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
+}
+function fbRestore(){
+  var user = hrFbCurrentUser();
+  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!user){ hrFbSetStatus('signedOut'); return; }
+  try { if (!window.confirm(hrFbT('restoreConfirm'))) return; } catch(e){ return; }
+  hrFbSetStatus('syncing');
+  try {
+    var metaRef = HR_FB_DB.collection('users').doc(user.uid).collection('apps').doc('hr');
+    metaRef.get().then(function(snap){
+      if (!snap.exists || !snap.data() || !snap.data().chunks){ hrFbSetStatus('noCloud'); return; }
+      var d = snap.data();
+      var cloudAt = (d.updatedAt && d.updatedAt.toMillis) ? d.updatedAt.toMillis() : 0;
+      return hrFbDownload(user, d.chunks || 0).then(function(data){
+        hrFbApplyCloud(data);
+        hrFbSaveMeta({lastSyncAt:Date.now(), lastCloudAt:cloudAt, localHash:hrFbHash(JSON.stringify(data))});
+        hrFbSetStatus('restored');
+      });
+    }).catch(function(e){ hrFbHandleError(e); });
+  } catch(e){ hrFbHandleError(e); }
+}
+try { hrFbInit(); } catch(e){}
+try { fbRenderAccount(); } catch(e){}
 
 /* ================= Security: PIN lock, auto-lock, AES-GCM encryption =================
    Lock state lives in a separate key (hr-app.v1-lock), following the existing
@@ -2147,7 +3129,7 @@ function lockNow(){
        from memory so the lock screen needs the passphrase again. */
     var snap = JSON.stringify(data);
     encryptEnvelope(snap).then(function(env){
-      try { localStorage.setItem(KEY, JSON.stringify(env)); } catch(e){}
+      try { localStorage.setItem(hrDataKey(), JSON.stringify(env)); } catch(e){}
       encEnvelope = env;
       data = null; encKey = null; encPending = true;
       showLock();
@@ -2164,11 +3146,14 @@ function forgotPinFlow(){
 }
 function wipeAppStorage(){
   try {
-    localStorage.removeItem(KEY);
+    var rm = [];
+    for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && (k === KEY || k.indexOf(KEY + ':ent-') === 0)) rm.push(k); }
+    for (var j = 0; j < rm.length; j++) localStorage.removeItem(rm[j]);
     localStorage.removeItem(LOCK_KEY);
     localStorage.removeItem(KEY + '-role');
     localStorage.removeItem(KEY + '-lang');
     localStorage.removeItem(KEY + '-dark');
+    localStorage.removeItem(ENT_KEY);
   } catch(e){}
 }
 function wipeAllData(){
@@ -2247,7 +3232,7 @@ function enableEncryption(){
     encKey = key; encSalt = salt; encOn = true;
     return encryptEnvelope(JSON.stringify(data));
   }).then(function(env){
-    try { localStorage.setItem(KEY, JSON.stringify(env)); } catch(e){}
+    try { localStorage.setItem(hrDataKey(), JSON.stringify(env)); } catch(e){}
     encEnvelope = env;
     document.getElementById('encPass').value = '';
     document.getElementById('encPass2').value = '';
@@ -2259,7 +3244,7 @@ function disableEncryption(){
   if (!encOn) return;
   var p = document.getElementById('encPassOff').value || '';
   var env = null;
-  try { env = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
+  try { env = JSON.parse(localStorage.getItem(hrDataKey())); } catch(e){}
   if (!env || env.enc !== true){
     encOn = false; encKey = null; encSalt = null; encEnvelope = null;
     save(); renderSettings(); return;
@@ -2412,7 +3397,7 @@ function clearAll(){
 }
 
 function showTab(name){
-  if (currentRole!=='admin' && (name==='payroll' || name==='settings' || name==='eos' || name==='insurance' || name==='laborfile' || name==='analytics' || name==='contracts' || name==='investigations' || name==='closing')) name = currentRole==='employee' ? 'myfile' : 'dashboard';
+  if (currentRole!=='admin' && (name==='payroll' || name==='settings' || name==='eos' || name==='insurance' || name==='laborfile' || name==='analytics' || name==='contracts' || name==='investigations' || name==='closing' || name==='database')) name = currentRole==='employee' ? 'myfile' : 'dashboard';
   /* Round 19 guard: resolve the panel BEFORE stripping .on from every tab.
      An unknown name used to throw on null.classList AFTER all tabs had
      lost .on, leaving the whole main area blank white (same failure class
@@ -2456,9 +3441,11 @@ function showTab(name){
   if (name==='investigations') renderInvestigations();
   if (name==='buslines') renderBusLines();
   if (name==='closing') renderClosing();
+  if (name==='database') renderDatabase();
 }
 
 function renderAll(){
+  try { renderEntSel(); } catch(e){}
   document.getElementById('demoBanner').style.display = data.demo ? 'block' : 'none';
   document.getElementById('attDate').value = todayStr();
   document.getElementById('repMonth').value = monthStr();
@@ -2544,21 +3531,22 @@ function saveEmployee(){
   var insWage = document.getElementById('fInsWage').value;
   insWage = insWage === '' ? '' : (+insWage || 0);
   var insNumber = document.getElementById('fInsNumber').value.trim();
+  var fpPin = document.getElementById('fFpPin').value.trim();
   var shift = document.getElementById('fShift').value || 'day';
   if (!name){ alert('من فضلك أدخل اسم الموظف'); return; }
   if (editingId){
     var e = empById(editingId);
-    if (e){ e.name=name; e.title=title; e.deptId=deptId; e.dept=deptNameOf({deptId:deptId}); e.salary=salary; e.leaveBalance=leave; e.leaveAnnual=leaveAnnual; e.contractEnd=contractEnd; e.allowances=allowances; e.hazardAllowance=hazardAllowance; e.insKind=insKind; e.insValue=insValue; e.insWage=insWage; e.insNumber=insNumber; e.shift=shift; }
+    if (e){ e.name=name; e.title=title; e.deptId=deptId; e.dept=deptNameOf({deptId:deptId}); e.salary=salary; e.leaveBalance=leave; e.leaveAnnual=leaveAnnual; e.contractEnd=contractEnd; e.allowances=allowances; e.hazardAllowance=hazardAllowance; e.insKind=insKind; e.insValue=insValue; e.insWage=insWage; e.insNumber=insNumber; e.fpPin=fpPin; e.shift=shift; }
     cancelEdit();
   } else {
-    data.employees.push({id:uid(), name:name, title:title, dept:deptNameOf({deptId:deptId}), deptId:deptId, salary:salary, leaveBalance:leave, leaveAnnual:leaveAnnual, contractEnd:contractEnd, allowances:allowances, hazardAllowance:hazardAllowance, insKind:insKind, insValue:insValue, insWage:insWage, insNumber:insNumber, shift:shift});
+    data.employees.push({id:uid(), name:name, title:title, dept:deptNameOf({deptId:deptId}), deptId:deptId, salary:salary, leaveBalance:leave, leaveAnnual:leaveAnnual, contractEnd:contractEnd, allowances:allowances, hazardAllowance:hazardAllowance, insKind:insKind, insValue:insValue, insWage:insWage, insNumber:insNumber, fpPin:fpPin, shift:shift});
   }
   data.demo = false;
   save(); renderAll();
   document.getElementById('fName').value=''; document.getElementById('fTitle').value='';
   document.getElementById('fSalary').value=''; document.getElementById('fLeave').value=''; document.getElementById('fLeaveAnnual').value='';
   document.getElementById('fContractEnd').value=''; document.getElementById('fAllowances').value=''; document.getElementById('fHazard').value=''; document.getElementById('fInsValue').value='';
-  document.getElementById('fInsWage').value=''; document.getElementById('fInsNumber').value=''; document.getElementById('fShift').value='day';
+  document.getElementById('fInsWage').value=''; document.getElementById('fInsNumber').value=''; document.getElementById('fFpPin').value=''; document.getElementById('fShift').value='day';
 }
 function editEmployee(id){
   var e = empById(id); if (!e) return;
@@ -2576,6 +3564,7 @@ function editEmployee(id){
   document.getElementById('fInsValue').value = e.insValue || 0;
   document.getElementById('fInsWage').value = (e.insWage!==undefined && e.insWage!=='' && e.insWage!==null) ? e.insWage : '';
   document.getElementById('fInsNumber').value = e.insNumber || '';
+  document.getElementById('fFpPin').value = e.fpPin || '';
   var fsEl = document.getElementById('fShift');
   var oldLeg = fsEl.querySelector('option[data-legacy]');
   if (oldLeg) oldLeg.remove();
@@ -3729,7 +4718,7 @@ function docStatus(d){
   var today = todayStr();
   if (d.expiryDate < today) return {label:stx('expired'), cls:'rejected'};
   var diff = Math.round((new Date(d.expiryDate+'T00:00:00') - new Date(today+'T00:00:00'))/86400000);
-  if (diff <= 30) return {label:(lang!=='ar' ? 'Expires in '+diff+' days' : 'ينتهي خلال '+diff+' يوم'), cls:'late'};
+  if (diff <= 30) return {label:(lang==='ar' ? 'ينتهي خلال '+diff+' يوم' : lang==='it' ? 'Scade tra '+diff+' giorni' : 'Expires in '+diff+' days'), cls:'late'};
   return {label:stx('valid'), cls:'approved'};
 }
 function addDocument(){
@@ -4096,7 +5085,7 @@ function eosCompute(wage, years, reason){
 function fillEosWage(){
   var id = document.getElementById('eosEmp').value;
   var e = id ? empById(id) : null;
-  if (e) document.getElementById('eosWage').value = (+e.salary||0) + (+e.allowances||0);
+  if (e) document.getElementById('eosWage').value = (+e.salary||0) + (+e.allowances||0) + (+e.hazardAllowance||0); /* PUBLISH 16 (Amr 2026-11-30 00:33 EET): hazard allowance included in the EOS settlement wage */
 }
 function calcEOS(){
   var wage = +document.getElementById('eosWage').value || 0;
@@ -5799,7 +6788,6 @@ var I18N = {
   th_hours:{ar:'الساعات', en:'Hours'},
   th_notes:{ar:'ملاحظات', en:'Notes'},
   th_period:{ar:'الفترة', en:'Period'},
-  th_reason:{ar:'السبب', en:'Reason'},
   emp_all:{ar:'كل الموظفين', en:'All employees'},
   lbl_month2:{ar:'الشهر', en:'Month'},
   unit_hour:{ar:'ساعة', en:'hour'},
@@ -6099,7 +7087,7 @@ var I18N = {
   tr_report_note:{ar:'الشهادات مرتبة حسب أقرب تاريخ انتهاء. التنبيهات تظهر في الرئيسية قبل 30 يومًا من الانتهاء.', en:'Certificates sorted by nearest expiry date. Alerts appear on the dashboard 30 days before expiry.'},
   tr_export:{ar:'تصدير تقرير الشهادات CSV', en:'Export certificates CSV'},
   tr_empty:{ar:'لا توجد دورات أو شهادات مسجلة بعد.', en:'No courses or certificates recorded yet.'},
-  tr_soon_d:{ar:'تنتهي خلال {n} يوم', en:'Expires in {n} days'},
+  tr_soon_d:{ar:'تنتهي خلال {n} يوم', en:'Expires in {n} days', it:'Scade tra {n} giorni'},
   tr_need:{ar:'اختر الموظف وأدخل اسم الدورة.', en:'Please choose an employee and enter the course name.'},
   tr_bad_dates:{ar:'تاريخ الانتهاء قبل تاريخ الحصول على الدورة.', en:'The expiry date is before the course date.'},
   btn_delete_c:{ar:'هل تريد حذف هذا السجل؟', en:'Delete this record?'},
@@ -6276,7 +7264,137 @@ var I18N = {
   close_notes_ph:{ar:'مثال: تم صرف الرواتب يوم 28، وتأخر تقرير التأمينات ليوم واحد', en:'e.g. Payroll paid on the 28th; insurance report one day late'},
   close_print:{ar:'طباعة ورقة الإقفال', en:'Print closing sheet'},
   close_att_locked:{ar:'هذا الشهر مقفل — لا يمكن تعديل الحضور فيه. فكّ القفل من تبويب «إقفال الشهر» أولاً.', en:'This month is locked — attendance cannot be edited. Unlock it from the “Month-End Closing” tab first.'},
-  close_att_locked_note:{ar:'هذا الشهر مقفل من تبويب «إقفال الشهر» — لا يمكن تعديل الحضور فيه. فكّ القفل أولاً من تبويب الإقفال.', en:'This month is locked from the “Month-End Closing” tab — attendance cannot be edited here. Unlock it from the Closing tab first.'}
+  close_att_locked_note:{ar:'هذا الشهر مقفل من تبويب «إقفال الشهر» — لا يمكن تعديل الحضور فيه. فكّ القفل أولاً من تبويب الإقفال.', en:'This month is locked from the “Month-End Closing” tab — attendance cannot be edited here. Unlock it from the Closing tab first.'},
+  /* ROUND 26 — unified database + entities + fingerprint + accountant export */
+  nav_database:{ar:'قاعدة البيانات', en:'Database'},
+  db_title:{ar:'قاعدة البيانات', en:'Database'},
+  db_sub:{ar:'كل بيانات هذا التطبيق في مكان واحد — بالأقسام، مع بحث وتصدير لكل قسم.', en:'All of this app’s data in one place — by section, with search and export per section.'},
+  db_group_personnel:{ar:'شئون العاملين', en:'Personnel Affairs'},
+  db_group_ops:{ar:'الحضور والعمليات', en:'Attendance & Operations'},
+  db_group_finance:{ar:'المالية', en:'Finance'},
+  db_group_services:{ar:'الخدمات', en:'Services'},
+  db_group_ref:{ar:'مرجعية', en:'Reference'},
+  db_sec_employees:{ar:'الموظفون', en:'Employees'},
+  db_sec_departments:{ar:'الأقسام', en:'Departments'},
+  db_sec_documents:{ar:'المستندات', en:'Documents'},
+  db_sec_contracts:{ar:'عقود العمل', en:'Employment contracts'},
+  db_sec_candidates:{ar:'مسوغات التعيين (المرشحون)', en:'Hiring papers (candidates)'},
+  db_sec_attendance:{ar:'الحضور والانصراف', en:'Attendance'},
+  db_sec_leaves:{ar:'الإجازات', en:'Leaves'},
+  db_sec_advances:{ar:'السلف', en:'Advances'},
+  db_sec_overtime:{ar:'الساعات الإضافية', en:'Overtime'},
+  db_sec_penalties:{ar:'الجزاءات والمكافآت', en:'Penalties & bonuses'},
+  db_sec_investigations:{ar:'التحقيقات', en:'Investigations'},
+  db_sec_evaluations:{ar:'تقييم الأداء', en:'Performance evaluations'},
+  db_sec_payroll:{ar:'الرواتب', en:'Payroll'},
+  db_sec_insurance:{ar:'التأمينات', en:'Social insurance'},
+  db_sec_closing:{ar:'إقفال الشهر', en:'Month-end closing'},
+  db_sec_trainings:{ar:'التدريب والشهادات', en:'Training & certificates'},
+  db_sec_buslines:{ar:'خطوط الباصات', en:'Bus lines'},
+  db_sec_meals:{ar:'وجبات رمضان', en:'Ramadan meals'},
+  db_sec_holidays:{ar:'الإجازات الرسمية', en:'Public holidays'},
+  db_sec_laborfile:{ar:'ملف مكتب العمل', en:'Labour office file'},
+  db_sec_roster:{ar:'جدول الورديات', en:'Shift roster'},
+  db_sec_seasons:{ar:'المواسم', en:'Seasons'},
+  db_derived:{ar:'مشتقة من بيانات الموظفين', en:'derived from employee data'},
+  db_computed:{ar:'محسوبة للشهر الحالي', en:'computed for the current month'},
+  db_search_ph:{ar:'بحث داخل القسم…', en:'Search this section…'},
+  db_export_json:{ar:'تصدير JSON', en:'Export JSON'},
+  db_th_section:{ar:'القسم', en:'Section'},
+  db_th_count:{ar:'السجلات', en:'Records'},
+  db_th_search:{ar:'بحث', en:'Search'},
+  db_th_export:{ar:'تصدير', en:'Export'},
+  db_ent_title:{ar:'الجهة الحالية', en:'Current entity'},
+  db_ent_note:{ar:'الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — وبيانات كل جهة منفصلة عن غيرها. البيانات الحالية أصبحت «المصنع 1» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير.', en:'Entities (factories, companies and other places) share the same apps — each entity’s data is separate. Your current data automatically became “Factory 1”. Empty entities never count in any report or export.'},
+  db_ent_name:{ar:'اسم الجهة', en:'Entity name'},
+  db_ent_type:{ar:'نوع الجهة', en:'Entity type'},
+  db_ent_rename:{ar:'حفظ الاسم', en:'Save name'},
+  db_ent_list_title:{ar:'كل الجهات', en:'All entities'},
+  db_ent_add_title:{ar:'إضافة جهة جديدة', en:'Add a new entity'},
+  db_ent_add_name:{ar:'اسم الجهة الجديدة', en:'New entity name'},
+  db_ent_add:{ar:'إضافة الجهة', en:'Add entity'},
+  db_ent_current:{ar:'الحالية', en:'current'},
+  db_ent_th_name:{ar:'الجهة', en:'Entity'},
+  db_ent_th_type:{ar:'النوع', en:'Type'},
+  db_ent_th_emp:{ar:'الموظفون', en:'Employees'},
+  db_ent_th_total:{ar:'كل السجلات', en:'All records'},
+  ent_type_factory:{ar:'مصنع', en:'Factory'},
+  ent_type_company:{ar:'شركة', en:'Company'},
+  ent_type_other:{ar:'مكان آخر', en:'Other place'},
+  ent_name_empty:{ar:'اكتب اسم الجهة أولاً.', en:'Enter the entity name first.'},
+  ent_delete:{ar:'حذف', en:'Delete'},
+  ent_delete_nonempty:{ar:'لا يمكن حذف جهة فيها بيانات — انقل بياناتها أو امسحها أولاً.', en:'Cannot delete an entity that has data — move or clear its data first.'},
+  ent_delete_confirm:{ar:'حذف هذه الجهة الفارغة نهائياً؟', en:'Delete this empty entity permanently?'},
+  health_title:{ar:'سلامة البيانات', en:'Data health check'},
+  health_note:{ar:'يفحص السجلات اليتيمة (تشير لموظف غير موجود) والحقول المطلوبة الناقصة والتكرارات — في الجهة الحالية فقط.', en:'Checks orphaned records (pointing to a missing employee), missing required fields and duplicates — in the current entity only.'},
+  health_run:{ar:'فحص سلامة البيانات', en:'Run health check'},
+  health_clean:{ar:'لا مشاكل — بيانات الجهة سليمة.', en:'No problems — this entity’s data is clean.'},
+  health_found:{ar:'مشاكل وُجدت', en:'Issues found'},
+  health_orphan:{ar:'سجلات يتيمة', en:'Orphaned'},
+  health_missing:{ar:'حقول ناقصة', en:'Missing fields'},
+  health_duplicate:{ar:'تكرارات', en:'Duplicates'},
+  health_more:{ar:'و{n} مشكلة أخرى…', en:'and {n} more issues…'},
+  health_missing_name:{ar:'موظف بلا اسم', en:'Employee without a name'},
+  health_missing_salary:{ar:'بلا راتب', en:'no salary'},
+  health_missing_dept:{ar:'بلا قسم', en:'no department'},
+  ent_exp_title:{ar:'تصدير واستيراد الجهة', en:'Entity export & import'},
+  ent_exp_note:{ar:'صدّر بيانات الجهة الحالية وحدها، أو كل الجهات معاً، أو التطبيق كاملاً. الاستيراد يتحقق من الملف أولاً: الدمج يضيف السجلات الجديدة فقط، والاستبدال يبدّل بيانات الجهة كلها.', en:'Export the current entity alone, all entities together, or the whole app. Import validates the file first: merge adds only new records, replace swaps the whole entity’s data.'},
+  ent_exp_one:{ar:'تصدير الجهة الحالية (JSON)', en:'Export current entity (JSON)'},
+  ent_exp_all:{ar:'تصدير كل الجهات (JSON)', en:'Export all entities (JSON)'},
+  ent_imp_merge:{ar:'دمج (إضافة الجديد فقط)', en:'Merge (add new records only)'},
+  ent_imp_replace:{ar:'استبدال بيانات الجهة', en:'Replace entity data'},
+  ent_imp_file:{ar:'استيراد ملف JSON للجهة', en:'Import entity JSON file'},
+  imp_ok:{ar:'تم الاستيراد: {n} سجلاً جديداً ({skipped} مكرراً تم تخطيه).', en:'Imported: {n} new records ({skipped} duplicates skipped).'},
+  imp_none:{ar:'لا شيء للاستيراد.', en:'Nothing to import.'},
+  imp_err_title:{ar:'تعذّر الاستيراد — أخطاء في الملف:', en:'Import failed — file errors:'},
+  imp_err_file:{ar:'الملف ليس نسخة جهة صالحة (صيغة hr-entity-v1).', en:'The file is not a valid entity backup (hr-entity-v1 format).'},
+  imp_err_no_data:{ar:'لا بيانات للتصدير في هذه الجهة (أو البيانات مشفرة — افتح القفل أولاً).', en:'No data to export in this entity (or the data is encrypted — unlock first).'},
+  imp_err_not_object:{ar:'بيانات الجهة ليست كائناً صالحاً.', en:'Entity data is not a valid object.'},
+  imp_err_not_array:{ar:'الحقل «{key}» يجب أن يكون قائمة.', en:'Field “{key}” must be a list.'},
+  imp_err_not_object_key:{ar:'الحقل «{key}» يجب أن يكون كائناً.', en:'Field “{key}” must be an object.'},
+  imp_err_emp_name:{ar:'الموظف رقم {n} بلا اسم.', en:'Employee #{n} has no name.'},
+  acc_title:{ar:'تصدير شهري للمحاسب / البنك', en:'Monthly export for the accountant / bank'},
+  acc_note:{ar:'ملف CSV منظم لشهر واحد: الرواتب + التأمينات (حصة الموظف وصاحب العمل) + ضريبة الدخل — بنفس أرقام كشف الرواتب في التطبيق، مع صف إجمالي.', en:'One organised CSV file for one month: payroll + social insurance (employee and employer shares) + income tax — the same figures as the payroll sheet in this app, with a totals row.'},
+  acc_export:{ar:'تصدير CSV للمحاسب', en:'Export accountant CSV'},
+  acc_done:{ar:'تم تصدير {n} موظفاً لشهر {m}.', en:'Exported {n} employees for {m}.'},
+  acc_h_emp:{ar:'الموظف', en:'Employee'},
+  acc_h_insnum:{ar:'الرقم التأميني', en:'Insurance number'},
+  acc_h_dept:{ar:'القسم', en:'Department'},
+  acc_h_basic:{ar:'الأساسي', en:'Basic'},
+  acc_h_allow:{ar:'البدلات', en:'Allowances'},
+  acc_h_oth:{ar:'ساعات إضافية', en:'OT hours'},
+  acc_h_otpay:{ar:'قيمة الإضافي', en:'OT pay'},
+  acc_h_gross:{ar:'الإجمالي', en:'Gross'},
+  acc_h_insw:{ar:'الأجر التأميني', en:'Insurable wage'},
+  acc_h_ins:{ar:'حصة الموظف تأمينات', en:'Employee insurance'},
+  acc_h_erins:{ar:'حصة صاحب العمل تأمينات', en:'Employer insurance'},
+  acc_h_tax:{ar:'ضريبة الدخل', en:'Income tax'},
+  acc_h_martyrs:{ar:'صندوق الشهداء', en:'Martyrs fund'},
+  acc_h_extra:{ar:'خصم إضافي', en:'Extra deduction'},
+  acc_h_pen:{ar:'جزاءات', en:'Penalties'},
+  acc_h_bon:{ar:'مكافآت', en:'Bonuses'},
+  acc_h_inst:{ar:'قسط سلفة', en:'Advance installment'},
+  acc_h_net:{ar:'الصافي', en:'Net'},
+  fp_title:{ar:'استيراد الحضور من جهاز بصمة (ZKTeco)', en:'Import attendance from a fingerprint device (ZKTeco)'},
+  fp_note:{ar:'ارفع ملف ‎_attlog.dat‎ من جهاز ZKTeco (القائمة ← USB Manager ← Download ← Attendance Data). الصيغة الموثقة: رقم الموظف، التاريخ والوقت، رقم الجهاز، حالة الدخول/الخروج، طريقة التحقق، كود العمل — مفصولة بعلامة Tab. تُطابَق البصمات برقم البصمة المسجَّل لكل موظف في تبويب «الموظفون». صيغ أجهزة أخرى (Hikvision وDahua وAnviz وغيرها) تحتاج تأكيداً من جهاز حقيقي قبل دعمها.', en:'Upload the _attlog.dat file from a ZKTeco terminal (Menu → USB Manager → Download → Attendance Data). Verified format: employee number, date and time, device ID, in/out status, verify mode, work code — tab-separated. Punches are matched by the fingerprint number saved for each employee in the “Employees” tab. Other vendors’ formats (Hikvision, Dahua, Anviz and others) need confirmation from a real device before they are supported.'},
+  fp_import:{ar:'استيراد ملف البصمة (.dat)', en:'Import fingerprint file (.dat)'},
+  fp_imp_ok:{ar:'تم الاستيراد: {ok} سجلاً ({upd} محدَّثاً).', en:'Imported: {ok} records ({upd} updated).'},
+  fp_err_line:{ar:'سطر ليس بصيغة attlog الصحيحة', en:'Line is not in valid attlog format'},
+  fp_err_time:{ar:'تاريخ/وقت غير صالح', en:'Invalid date/time'},
+  fp_err_pin:{ar:'رقم بصمة غير معروف: {pin} — سجّل رقم البصمة للموظف أولاً', en:'Unknown fingerprint number: {pin} — save the employee’s fingerprint number first'},
+  lbl_fppin:{ar:'رقم البصمة في جهاز الحضور (اختياري)', en:'Fingerprint number on the attendance device (optional)'},
+  lbl_fppin_note:{ar:'رقم الموظف (PIN) المسجَّل في جهاز البصمة — يُستخدم لمطابقة سجلات جهاز البصمة (ZKTeco) مع الموظف عند الاستيراد.', en:'The employee’s number (PIN) enrolled on the fingerprint device — used to match ZKTeco device records to the employee on import.'},
+  fb_title:{ar:'الحساب والمزامنة السحابية', en:'Account & cloud sync'},
+  fb_note:{ar:'سجّل الدخول لمزامنة بيانات كل الجهات مع سحابتك (نفس الحساب في كل التطبيقات). localStorage يبقى مصدر الحقيقة، والخروج لا يحذف أي بيانات محلية، والقفل والتشفير مستقلان تماماً عن الحساب.', en:'Sign in to sync all entities’ data with your cloud (the same account in every app). localStorage stays the source of truth, signing out never deletes local data, and the PIN lock and encryption are fully independent of the account.'},
+  fb_email:{ar:'البريد الإلكتروني', en:'Email'},
+  fb_pass:{ar:'كلمة المرور', en:'Password'},
+  fb_signin:{ar:'تسجيل الدخول', en:'Sign in'},
+  fb_signup:{ar:'إنشاء حساب', en:'Create account'},
+  fb_google:{ar:'الدخول بحساب Google', en:'Sign in with Google'},
+  fb_signout:{ar:'تسجيل الخروج', en:'Sign out'},
+  fb_sync:{ar:'مزامنة الآن', en:'Sync now'},
+  fb_restore:{ar:'استعادة من السحابة', en:'Restore from cloud'},
+  fb_signedin_as:{ar:'مسجّل الدخول باسم', en:'Signed in as'}
 };
 var STXT = {
   present:{ar:'حاضر', en:'Present', fr:'Présent', it:'Presente', es:'Presente', de:'Anwesend', tr:'Mevcut'},
