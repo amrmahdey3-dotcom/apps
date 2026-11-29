@@ -204,7 +204,7 @@
   .toolbar button:hover{background:rgba(255,255,255,.22)}
 /* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button). */
 .lang-wrap{position:relative;flex:none}
-#langBtn::after{content:"\u25be";font-size:11px;line-height:1}
+#langBtn::after{content:"▾";font-size:11px;line-height:1}
 .lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:50}
 .lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start}
 .lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
@@ -1747,7 +1747,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="actions"><button class="btn" onclick="entRename();entChangeType()" data-i18n="db_ent_rename">حفظ الاسم</button></div>
       <h3 data-i18n="db_ent_list_title">كل الجهات</h3>
       <div class="wrap"><table>
-        <thead><tr><th data-i18n="db_ent_th_name">الجهة</th><th data-i18n="db_ent_th_type">النوع</th><th data-i18n="db_ent_th_emp">الموظفون</th><th data-i18n="db_ent_th_total">كل السجلات</th><th></th></tr></thead>
+        <thead><tr><th data-i18n="db_ent_th_name">الجهة</th><th data-i18n="db_ent_th_type">النوع</th><th data-i18n="db_ent_th_emp">الموظفون</th><th data-i18n="db_ent_th_hub">طلبات Hub</th><th data-i18n="db_ent_th_total">كل السجلات</th><th></th></tr></thead>
         <tbody id="dbEntList"></tbody>
       </table></div>
       <h3 data-i18n="db_ent_add_title">إضافة جهة جديدة</h3>
@@ -1756,6 +1756,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <div><label data-i18n="db_ent_type">نوع الجهة</label><select id="entNewType"><option value="factory" data-i18n="ent_type_factory">مصنع</option><option value="company" data-i18n="ent_type_company">شركة</option><option value="other" data-i18n="ent_type_other">مكان آخر</option></select></div>
       </div>
       <div class="actions"><button class="btn" onclick="entAdd()" data-i18n="db_ent_add">إضافة الجهة</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="db_x_title">ملخص كل التطبيقات</h2>
+      <p class="muted" data-i18n="db_x_sub">أرقام التطبيقات الأربعة — الجهة الحالية وكل الجهات معاً.</p>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="db_x_th_app">التطبيق</th><th data-i18n="db_x_th_cur">الجهة الحالية</th><th data-i18n="db_x_th_all">كل الجهات</th></tr></thead>
+        <tbody id="dbXSummary"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="db_gs_title">بحث في كل البيانات</h2>
+      <input id="dbGlobalSearch" class="search" type="text" data-i18n-ph="db_gs_ph" placeholder="ابحث في كل بياناتك… (اسم موظف، شركة، طلب، قسم)" oninput="dbGlobalSearch(this.value)">
+      <p class="muted" data-i18n="db_gs_hint">البحث يشمل الموظفين والطلبات وجهات الاتصال والمقابلات وأسماء مفاتيح NetTools — في كل الجهات.</p>
+      <div id="dbGlobalOut"></div>
     </div>
     <div class="card">
       <h2 data-i18n="db_title">قاعدة البيانات</h2>
@@ -1776,7 +1790,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="actions">
         <button class="btn" onclick="exportEntityJSON()" data-i18n="ent_exp_one">تصدير الجهة الحالية (JSON)</button>
         <button class="btn secondary" onclick="exportAllEntitiesJSON()" data-i18n="ent_exp_all">تصدير كل الجهات (JSON)</button>
+        <button class="btn secondary" onclick="exportUnifiedAllJSON()" data-i18n="db_x_export">تصدير موحد لكل التطبيقات (JSON)</button>
       </div>
+      <p class="muted" data-i18n="db_x_export_note">ملف واحد فيه كل مفاتيح التطبيقات الأربعة + الجهات — البيانات المشفرة تُصدَّر كما هي (مقفلة).</p>
       <div class="row" style="margin-top:12px">
         <div>
           <label><input type="radio" name="entImpMode" value="merge" checked style="width:auto;height:auto"> <span data-i18n="ent_imp_merge">دمج (إضافة الجديد فقط)</span></label>
@@ -2462,8 +2478,9 @@ function renderDbEntities(){
   for (var i = 0; i < s.entities.length; i++){
     var e = s.entities[i];
     var c = hrEntityCounts(e);
+    var hb = dbHubCounts(e);
     var del = (!entIsDefault(e) && c.empty) ? ' <button class="btn small danger" onclick="entDelete(\'' + esc(e.id) + '\')">' + esc(t('ent_delete')) + '</button>' : '';
-    html += '<tr><td>' + esc(entDisplayName(e)) + (e.id === cur.id ? ' <span class="badge-cur">' + esc(t('ent_current')) + '</span>' : '') + '</td><td>' + esc(entTypeName(e.type)) + '</td><td>' + (c.locked ? '—' : c.employees) + '</td><td>' + (c.locked ? '—' : c.total) + '</td><td>' + del + '</td></tr>';
+    html += '<tr><td>' + esc(entDisplayName(e)) + (e.id === cur.id ? ' <span class="badge-cur">' + esc(t('ent_current')) + '</span>' : '') + '</td><td>' + esc(entTypeName(e.type)) + '</td><td>' + (c.locked ? '—' : c.employees) + '</td><td>' + (hb.locked ? '—' : hb.apps) + '</td><td>' + (c.locked ? '—' : c.total) + '</td><td>' + del + '</td></tr>';
   }
   list.innerHTML = html;
   var cur2 = entActive();
@@ -2471,8 +2488,176 @@ function renderDbEntities(){
   var ty = document.getElementById('dbEntType'); if (ty) ty.value = cur2.type;
   var cur3 = document.getElementById('dbEntCurrent'); if (cur3) cur3.textContent = entDisplayName(cur2) + ' — ' + entTypeName(cur2.type);
 }
+/* ---------- Cross-app summary + global search + unified export ----------
+   Moved here from the portal (round 26 unified view): the portal home no
+   longer shows entities — the HR Database tab is their single correct
+   home. Same logic the portal used, adapted to HR's t()/esc()/lang. */
+var DB_HUB_BASES = ['jobhunthub.v1', 'jobhunthub-interviews-v1', 'jobhunthub-contacts-v1', 'jobhunthub-practice-v1', 'jobhunthub-gulf-v1', 'jobhunthub-star-v1', 'jobhunthub-followups-v1', 'jobhunthub-ivcal-v1', 'jobhunthub-refs-v1', 'jobhunthub-searches-v1', 'jobhunthub-profile-v1'];
+function dbHubKeyFor(e, base){
+  if (entIsDefault(e)) return base;
+  return base.replace('jobhunthub', 'jobhunthub-' + e.id);
+}
+function dbParseRaw(raw){
+  try {
+    var o = JSON.parse(raw);
+    if (o && (o.enc === true || o.enc === 1)) return {encrypted:true};
+    return {data:o};
+  } catch(e){ return {error:true}; }
+}
+function dbHubCounts(e){
+  var c = {apps:0, iv:0, contacts:0, total:0, locked:false};
+  for (var i = 0; i < DB_HUB_BASES.length; i++){
+    var raw = null;
+    try { raw = localStorage.getItem(dbHubKeyFor(e, DB_HUB_BASES[i])); } catch(err){}
+    if (!raw) continue;
+    var p = dbParseRaw(raw);
+    if (p.encrypted){ c.locked = true; continue; }
+    if (!p.data) continue;
+    var v = p.data;
+    if (DB_HUB_BASES[i] === 'jobhunthub.v1' && v && Array.isArray(v.apps)){ c.apps = v.apps.length; c.total += v.apps.length; if (Array.isArray(v.accts)) c.total += v.accts.length; }
+    else if (Array.isArray(v)){ c.total += v.length; if (DB_HUB_BASES[i] === 'jobhunthub-interviews-v1') c.iv = v.length; if (DB_HUB_BASES[i] === 'jobhunthub-contacts-v1') c.contacts = v.length; }
+    else if (v && typeof v === 'object'){ c.total += Object.keys(v).length; }
+  }
+  return c;
+}
+function dbNetStats(){
+  var keys = 0, bytes = 0;
+  try {
+    for (var k = 0; k < localStorage.length; k++){
+      var key = localStorage.key(k);
+      if (!key || key.indexOf('nettools-') !== 0) continue;
+      keys++;
+      try { bytes += (localStorage.getItem(key) || '').length; } catch(err){}
+    }
+  } catch(err){}
+  return {keys:keys, bytes:bytes};
+}
+function dbCvStats(){
+  var keys = 0, bytes = 0, vers = 0;
+  try {
+    for (var k2 = 0; k2 < localStorage.length; k2++){
+      var key2 = localStorage.key(k2);
+      if (!key2 || key2.indexOf('cvbuilder') !== 0) continue;
+      keys++;
+      try { var raw2 = localStorage.getItem(key2) || ''; bytes += raw2.length; var p2 = dbParseRaw(raw2); if (p2.data && Array.isArray(p2.data.versions)) vers += p2.data.versions.length; } catch(err2){}
+    }
+  } catch(err){}
+  return {keys:keys, bytes:bytes, vers:vers};
+}
+function dbKb(b){ return b < 1024 ? b + ' B' : Math.round(b / 102.4) / 10 + ' KB'; }
+function renderDbCrossApp(){
+  var body = document.getElementById('dbXSummary'); if (!body) return;
+  var s = entLoad(), cur = entActive();
+  var hrCur = {employees:0, total:0, locked:false}, hrAll = 0, hrEmpAll = 0;
+  var hubCur = {apps:0, iv:0, total:0, locked:false}, hubAll = 0, hubAppsAll = 0;
+  for (var i = 0; i < s.entities.length; i++){
+    var e = s.entities[i];
+    var hc = hrEntityCounts(e);
+    var ub = dbHubCounts(e);
+    if (typeof hc.total === 'number') hrAll += hc.total;
+    if (typeof hc.employees === 'number') hrEmpAll += hc.employees;
+    hubAll += ub.total; hubAppsAll += ub.apps;
+    if (e.id === cur.id){
+      hrCur = {employees:hc.employees, total:hc.total, locked:!!hc.locked};
+      hubCur = ub;
+    }
+  }
+  var net = dbNetStats(), cv = dbCvStats();
+  var hrCurTxt = (hrCur.locked ? t('db_x_locked') : hrCur.employees + ' ' + t('db_ent_th_emp') + ' · ' + hrCur.total + ' ' + t('db_ent_th_total'));
+  var hrAllTxt = hrEmpAll + ' ' + t('db_ent_th_emp') + ' · ' + hrAll + ' ' + t('db_ent_th_total');
+  var hubCurTxt = (hubCur.locked ? t('db_x_locked') : hubCur.apps + ' ' + t('db_x_apps') + ' · ' + hubCur.iv + ' ' + t('db_x_iv') + ' · ' + hubCur.total + ' ' + t('db_ent_th_total'));
+  var hubAllTxt = hubAppsAll + ' ' + t('db_x_apps') + ' · ' + hubAll + ' ' + t('db_ent_th_total');
+  var netTxt = net.keys + ' ' + t('db_x_keys') + ' · ' + t('db_x_size') + ': ' + dbKb(net.bytes);
+  var cvTxt = cv.vers + ' ' + t('db_x_vers') + ' · ' + cv.keys + ' ' + t('db_x_keys') + ' · ' + t('db_x_size') + ': ' + dbKb(cv.bytes);
+  body.innerHTML =
+    '<tr><td><strong>' + esc(t('db_x_app_hr')) + '</strong></td><td>' + esc(hrCurTxt) + '</td><td>' + esc(hrAllTxt) + '</td></tr>' +
+    '<tr><td><strong>' + esc(t('db_x_app_hub')) + '</strong></td><td>' + esc(hubCurTxt) + '</td><td>' + esc(hubAllTxt) + '</td></tr>' +
+    '<tr><td><strong>' + esc(t('db_x_app_net')) + '</strong></td><td>' + esc(netTxt) + '</td><td>' + esc(netTxt) + '</td></tr>' +
+    '<tr><td><strong>' + esc(t('db_x_app_cv')) + '</strong></td><td>' + esc(cvTxt) + '</td><td>' + esc(cvTxt) + '</td></tr>';
+}
+function dbGlobalSearch(q){
+  var out = document.getElementById('dbGlobalOut'); if (!out) return;
+  q = String(q || '').trim().toLowerCase();
+  if (q.length < 2){ out.innerHTML = ''; return; }
+  var results = [];
+  function hit(app, label, detail){
+    if (results.length < 40) results.push({app:app, label:label, detail:detail});
+  }
+  function matchText(s){ return String(s || '').toLowerCase().indexOf(q) >= 0; }
+  var s = entLoad();
+  for (var i = 0; i < s.entities.length; i++){
+    var e = s.entities[i];
+    var hrRaw = null;
+    try { hrRaw = localStorage.getItem(hrEntityStoreKey(e)); } catch(err){}
+    if (hrRaw){
+      var hp = dbParseRaw(hrRaw);
+      if (hp.data){
+        var d = hp.data;
+        (d.employees || []).forEach(function(emp){
+          if (matchText(emp.name) || matchText(emp.title) || matchText(emp.dept)) hit('hr', emp.name, entDisplayName(e) + ' · ' + (emp.title || '') + ' · ' + (emp.dept || ''));
+        });
+        (d.candidates || []).forEach(function(c){ if (matchText(c.name)) hit('hr', c.name, entDisplayName(e) + ' · ' + t('db_gs_candidate')); });
+        (d.departments || []).forEach(function(dp){ if (matchText(dp.name)) hit('hr', dp.name, entDisplayName(e) + ' · ' + t('db_gs_dept')); });
+        (d.busLines || []).forEach(function(b){ if (matchText(b.name)) hit('hr', b.name, entDisplayName(e) + ' · ' + t('db_gs_bus')); });
+      }
+    }
+    for (var b2 = 0; b2 < DB_HUB_BASES.length; b2++){
+      var raw = null;
+      try { raw = localStorage.getItem(dbHubKeyFor(e, DB_HUB_BASES[b2])); } catch(err){}
+      if (!raw) continue;
+      var p = dbParseRaw(raw);
+      if (!p.data) continue;
+      var v = p.data;
+      if (DB_HUB_BASES[b2] === 'jobhunthub.v1' && v && Array.isArray(v.apps)){
+        v.apps.forEach(function(a){ if (matchText(a.company) || matchText(a.title) || matchText(a.role)) hit('hub', (a.company || '') + ' — ' + (a.title || a.role || ''), entDisplayName(e) + ' · ' + (a.status || '')); });
+      }
+      if (DB_HUB_BASES[b2] === 'jobhunthub-interviews-v1' && Array.isArray(v)) v.forEach(function(iv){ if (matchText(iv.company)) hit('hub', iv.company, entDisplayName(e) + ' · ' + t('db_gs_interview') + ' · ' + (iv.date || '')); });
+      if (DB_HUB_BASES[b2] === 'jobhunthub-contacts-v1' && Array.isArray(v)) v.forEach(function(ct){ if (matchText(ct.name) || matchText(ct.company)) hit('hub', ct.name, entDisplayName(e) + ' · ' + (ct.company || '')); });
+    }
+    if (matchText(e.name)) hit('ent', e.name, entTypeName(e.type));
+  }
+  try {
+    for (var k = 0; k < localStorage.length; k++){
+      var key = localStorage.key(k);
+      if (!key || (key.indexOf('nettools-') !== 0 && key.indexOf('cvbuilder') !== 0)) continue;
+      var val = '';
+      try { val = localStorage.getItem(key) || ''; } catch(err){}
+      if (matchText(key) || (val.length < 20000 && matchText(val))){
+        var snip = '';
+        if (matchText(val)){ var idx = val.toLowerCase().indexOf(q); snip = val.slice(Math.max(0, idx - 30), idx + 60).replace(/[\n\r]+/g, ' '); }
+        hit(key.indexOf('cvbuilder') === 0 ? 'cv' : 'net', key, snip);
+      }
+    }
+  } catch(err){}
+  if (!results.length){ out.innerHTML = '<p class="muted">' + esc(t('db_gs_noresults')) + '</p>'; return; }
+  var appName = {hr:t('db_gs_app_hr'), hub:t('db_gs_app_hub'), net:t('db_gs_app_net'), ent:t('db_gs_ent'), cv:t('db_gs_cv')};
+  var html = '<p class="muted">' + results.length + ' ' + esc(t('db_gs_results')) + '</p><ul>';
+  for (var r = 0; r < results.length; r++){
+    html += '<li><strong>[' + esc(appName[results[r].app] || results[r].app) + ']</strong> ' + esc(results[r].label) + ' <span class="muted">' + esc(results[r].detail || '') + '</span></li>';
+  }
+  out.innerHTML = html + '</ul>';
+}
+function exportUnifiedAllJSON(){
+  var out = {}, manifest = [];
+  var skip = {'hr-app.v1-lock':1, 'hr-app.v1-role':1, 'hr-app.v1-lang':1, 'hr-app.v1-dark':1, 'jobhunthub-security-v1':1, 'jobhunthub-theme':1, 'hr-sync-v1':1, 'hub-sync-v1':1, 'nettools-sync-v1':1, 'nettools-last-error':1, 'cvbuilder-pin-v1':1};
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (!k || skip[k]) continue;
+      var ok = (k.indexOf('hr-app.v1') === 0) || (k.indexOf('jobhunthub') === 0) || (k.indexOf('nettools-') === 0) || (k.indexOf('cvbuilder') === 0) || k === 'amr-lang-v1' || k === 'amr-entities-v1' || k === 'amr-theme-v1';
+      if (!ok) continue;
+      var raw = '';
+      try { raw = localStorage.getItem(k); } catch(err){ continue; }
+      var p = dbParseRaw(raw);
+      out[k] = p.encrypted ? {encrypted:true} : (p.data !== undefined ? p.data : raw);
+      manifest.push({key:k, encrypted:!!p.encrypted});
+    }
+  } catch(err){}
+  downloadFile('amr-apps-unified-backup-' + todayStr() + '.json', JSON.stringify({format:'amr-apps-unified-v1', version:1, exportedAt:new Date().toISOString(), keys:manifest, data:out}, null, 2), 'application/json');
+}
 function renderDatabase(){
   renderDbEntities();
+  renderDbCrossApp();
   renderDbSections();
   var m = document.getElementById('accMonth'); if (m && !m.value) m.value = monthStr();
   try { fbRenderAccount(); } catch(e){}
@@ -7325,6 +7510,38 @@ var I18N = {
   ent_delete:{ar:'حذف', en:'Delete'},
   ent_delete_nonempty:{ar:'لا يمكن حذف جهة فيها بيانات — انقل بياناتها أو امسحها أولاً.', en:'Cannot delete an entity that has data — move or clear its data first.'},
   ent_delete_confirm:{ar:'حذف هذه الجهة الفارغة نهائياً؟', en:'Delete this empty entity permanently?'},
+  db_ent_th_hub:{ar:'طلبات Hub', en:'Hub applications'},
+  db_x_title:{ar:'ملخص كل التطبيقات', en:'All apps summary'},
+  db_x_sub:{ar:'أرقام التطبيقات الأربعة — الجهة الحالية وكل الجهات معاً.', en:'Counts from all four apps — current entity and all entities together.'},
+  db_x_th_app:{ar:'التطبيق', en:'App'},
+  db_x_th_cur:{ar:'الجهة الحالية', en:'Current entity'},
+  db_x_th_all:{ar:'كل الجهات', en:'All entities'},
+  db_x_app_hr:{ar:'تطبيق الموارد البشرية', en:'HR Application'},
+  db_x_app_hub:{ar:'Job Hunt Hub', en:'Job Hunt Hub'},
+  db_x_app_net:{ar:'NetTools', en:'NetTools'},
+  db_x_app_cv:{ar:'CV Builder', en:'CV Builder'},
+  db_x_apps:{ar:'طلبات', en:'Applications'},
+  db_x_iv:{ar:'مقابلات', en:'Interviews'},
+  db_x_keys:{ar:'مفاتيح محفوظة', en:'Stored keys'},
+  db_x_size:{ar:'الحجم', en:'Size'},
+  db_x_vers:{ar:'نسخ محفوظة', en:'Saved versions'},
+  db_x_locked:{ar:'مقفلة', en:'Locked'},
+  db_gs_title:{ar:'بحث في كل البيانات', en:'Search all data'},
+  db_gs_ph:{ar:'ابحث في كل بياناتك… (اسم موظف، شركة، طلب، قسم)', en:'Search all your data… (employee, company, application, department)'},
+  db_gs_hint:{ar:'البحث يشمل الموظفين والطلبات وجهات الاتصال والمقابلات وأسماء مفاتيح NetTools — في كل الجهات.', en:'Search covers employees, applications, contacts, interviews and NetTools key names — across all entities.'},
+  db_gs_noresults:{ar:'لا نتائج مطابقة.', en:'No matching results.'},
+  db_gs_results:{ar:'نتائج', en:'results'},
+  db_gs_app_hr:{ar:'الموارد البشرية', en:'HR'},
+  db_gs_app_hub:{ar:'البحث عن عمل', en:'Job hunt'},
+  db_gs_app_net:{ar:'الشبكات', en:'Networking'},
+  db_gs_cv:{ar:'باني السيرة', en:'CV Builder'},
+  db_gs_ent:{ar:'جهة', en:'Entity'},
+  db_gs_candidate:{ar:'مرشح', en:'candidate'},
+  db_gs_dept:{ar:'قسم', en:'department'},
+  db_gs_bus:{ar:'خط باص', en:'bus line'},
+  db_gs_interview:{ar:'مقابلة', en:'interview'},
+  db_x_export:{ar:'تصدير موحد لكل التطبيقات (JSON)', en:'Export all apps (unified JSON)'},
+  db_x_export_note:{ar:'ملف واحد فيه كل مفاتيح التطبيقات الأربعة + الجهات — البيانات المشفرة تُصدَّر كما هي (مقفلة).', en:'One file with every key from all four apps + entities — encrypted data is exported as-is (locked).'},
   health_title:{ar:'سلامة البيانات', en:'Data health check'},
   health_note:{ar:'يفحص السجلات اليتيمة (تشير لموظف غير موجود) والحقول المطلوبة الناقصة والتكرارات — في الجهة الحالية فقط.', en:'Checks orphaned records (pointing to a missing employee), missing required fields and duplicates — in the current entity only.'},
   health_run:{ar:'فحص سلامة البيانات', en:'Run health check'},

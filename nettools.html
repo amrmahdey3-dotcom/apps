@@ -56,7 +56,6 @@
   header p.credit{color:var(--gold);font-weight:600}
   .h-controls{display:flex;align-items:center;gap:8px;flex:none}
   .theme-btn,.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;cursor:pointer;transition:background .15s ease}
-  .ent-sel{min-height:44px;font-size:16px}
   .theme-btn:hover,.lang-btn:hover{background:rgba(255,255,255,.22)}
 /* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button).
    Shared verbatim block — already applied identically in
@@ -647,7 +646,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <p class="credit">Developed by <strong>Amr Mahdey</strong></p>
     </div>
     <div class="h-controls">
-      <select id="ntEntSel" class="ent-sel" onchange="switchNtEntity(this.value)" aria-label="Entity" style="max-width:170px"></select>
       <span id="offlineBadge" class="offline-badge" data-en="Offline" data-fr="Hors ligne" data-it="Offline" data-es="Sin conexión" data-de="Offline" data-tr="Çevrimdışı" data-ar="Offline — أوفلاين">Offline — أوفلاين</span>
       <button id="themeBtn" class="theme-btn" type="button">Dark mode</button>
       <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> عربي</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
@@ -2700,7 +2698,7 @@ Branch South</textarea>
       <div class="about-item"><b data-en="Cheat Sheet" data-fr="Aide-mémoire" data-it="Scheda riassuntiva" data-es="Hoja de referencia rápida" data-de="Spickzettel" data-tr="Hızlı Referans Kartı" data-ar="ورقة الغش">ورقة الغش</b> — <span data-en="A quick table of /16, /20 and /24 to /30 with masks, subnets per /24 and usable hosts at a glance." data-ar="جدول سريع لـ /16 و/20 و/24 حتى /30 بالأقنعة وعدد الشبكات والأجهزة الصالحة.">جدول سريع لـ /16 و/20 و/24 حتى /30 بالأقنعة وعدد الشبكات والأجهزة الصالحة.</span></div>
       <div class="about-item"><b data-en="Troubleshooting Simulator" data-fr="Simulateur de dépannage" data-it="Simulatore di risoluzione problemi" data-es="Simulador de solución de problemas" data-de="Simulator zur Fehlerbehebung" data-tr="Sorun Giderme Simülatörü" data-ar="محاكي الأعطال">محاكي الأعطال</b> — <span data-en="14 realistic network-fault cases with a simulated terminal (ping, ipconfig, nslookup, tracert) — diagnose the fault, pick the fix, read the explanation in Arabic." data-ar="14 حالة عطل واقعية بطرفية محاكاة (ping وipconfig وnslookup وtracert) — شخّص العطل واختار الحل واقرأ الشرح بالعربي.">14 حالة عطل واقعية بطرفية محاكاة (ping وipconfig وnslookup وtracert) — شخّص العطل واختار الحل واقرأ الشرح بالعربي.</span></div>
       <div class="about-item"><b data-en="Network Designer" data-fr="Concepteur réseau" data-it="Progettista di rete" data-es="Diseñador de redes" data-de="Netzwerk-Designer" data-tr="Ağ Tasarımcısı" data-ar="مصمم الشبكات">مصمم الشبكات</b> — <span data-en="Enter departments and host counts (or use a preset) and get a full VLSM plan with VLANs, gateways and DNS, printable and copyable." data-ar="دخل الإدارات وعدد الأجهزة (أو استخدم إعداد جاهز) وخد خطة VLSM كاملة بـ VLANs والبوابات وDNS، قابلة للطباعة والنسخ.">دخل الإدارات وعدد الأجهزة (أو استخدم إعداد جاهز) وخد خطة VLSM كاملة بـ VLANs والبوابات وDNS، قابلة للطباعة والنسخ.</span></div>
-      <div class="about-item"><b data-en="CCNA Question Bank" data-fr="Banque de questions CCNA" data-it="Banca domande CCNA" data-es="Banco de preguntas CCNA" data-de="CCNA-Fragenbank" data-tr="CCNA Soru Bankası" data-ar="بنك أسئلة CCNA">بنك أسئلة CCNA</b> — <span data-en="200 CCNA 200-301 questions across 12 topics, each with an Arabic explanation, plus per-topic score tracking." data-ar="200 سؤال CCNA 200-301 في 12 موضوعًا، كل سؤال بشرح عربي، مع تتبع النتيجة لكل موضوع.">200 سؤال CCNA 200-301 في 12 موضوعًا، كل سؤال بشرح عربي، مع تتبع النتيجة لكل موضوع.</span></div>
+      <div class="about-item"><b data-en="CCNA Question Bank" data-fr="Banque de questions CCNA" data-it="Banca domande CCNA" data-es="Banco de preguntas CCNA" data-de="CCNA-Fragenbank" data-tr="CCNA Soru Bankası" data-ar="بنك أسئلة CCNA">بنك أسئلة CCNA</b> — <span data-en="2,070 CCNA 200-301 questions across 12 topics, each with an Arabic explanation, plus per-topic score tracking." data-ar="2,070 سؤال CCNA 200-301 في 12 موضوعًا، كل سؤال بشرح عربي، مع تتبع النتيجة لكل موضوع.">2,070 سؤال CCNA 200-301 في 12 موضوعًا، كل سؤال بشرح عربي، مع تتبع النتيجة لكل موضوع.</span></div>
       <div class="about-item"><b data-en="Interview Questions" data-fr="Questions d'entretien" data-it="Domande di colloquio" data-es="Preguntas de entrevista" data-de="Fragen zum Vorstellungsgespräch" data-tr="Mülakat Soruları" data-ar="أسئلة المقابلات">أسئلة المقابلات</b> — <span data-en="46 real IT support and networking interview questions in English and Arabic with model answers, plus salary ranges for Egypt and the Gulf." data-ar="46 سؤال مقابلة حقيقي للدعم الفني والشبكات بالإنجليزي والعربي مع إجابات نموذجية، ونطاقات رواتب لمصر والخليج.">46 سؤال مقابلة حقيقي للدعم الفني والشبكات بالإنجليزي والعربي مع إجابات نموذجية، ونطاقات رواتب لمصر والخليج.</span></div>
       <div class="about-item"><b data-en="Daily Challenge" data-fr="Défi quotidien" data-it="Sfida giornaliera" data-es="Reto diario" data-de="Tägliche Herausforderung" data-tr="Günlük Görev" data-ar="التحدي اليومي">التحدي اليومي</b> — <span data-en="One new subnetting question every day, with a streak counter, XP points and levels." data-ar="سؤال Subnetting جديد كل يوم، مع عدّاد استمرارية ونقاط XP ومستويات.">سؤال Subnetting جديد كل يوم، مع عدّاد استمرارية ونقاط XP ومستويات.</span></div>
       <div class="about-item"><b data-en="Weekly Challenge" data-fr="Défi hebdomadaire" data-it="Sfida settimanale" data-es="Reto semanal" data-de="Wöchentliche Herausforderung" data-tr="Haftalık Görev" data-ar="التحدي الأسبوعي">التحدي الأسبوعي</b> — <span data-en="One CCNA topic every week, one question a day for seven days, with a weekly streak and a local leaderboard on this device." data-ar="موضوع CCNA كل أسبوع، وسؤال كل يوم لمدة سبعة أيام، مع سلسلة أسابيع ولوحة شرف محلية على جهازك.">موضوع CCNA كل أسبوع، وسؤال كل يوم لمدة سبعة أيام، مع سلسلة أسابيع ولوحة شرف محلية على جهازك.</span></div>
@@ -2779,7 +2777,7 @@ Branch South</textarea>
       </ol>
       <h3 data-ar="2. التدريب" data-en="2. Training" data-fr="2. Formation" data-it="2. Formazione" data-es="2. Formación" data-de="2. Training" data-tr="2. Eğitim">2. التدريب</h3>
       <ol class="guide-list">
-        <li data-ar="ابدأ باختبار CCNA (30 سؤالًا) أو بنك الأسئلة (200 سؤال)." data-en="Start with the CCNA Quiz (30 questions) or the question bank (200 questions).">ابدأ باختبار CCNA (30 سؤالًا) أو بنك الأسئلة (200 سؤال).</li>
+        <li data-ar="ابدأ باختبار CCNA (30 سؤالًا) أو بنك الأسئلة (2,070 سؤال)." data-en="Start with the CCNA Quiz (30 questions) or the question bank (2,070 questions).">ابدأ باختبار CCNA (30 سؤالًا) أو بنك الأسئلة (2,070 سؤال).</li>
         <li data-ar="اقرأ شرح كل إجابة بعد ما تجاوب." data-en="Read the explanation of every answer after you answer.">اقرأ شرح كل إجابة بعد ما تجاوب.</li>
         <li data-ar="استخدم البطاقات التعليمية والتحدي اليومي كل يوم." data-en="Use the flashcards and the daily challenge every day.">استخدم البطاقات التعليمية والتحدي اليومي كل يوم.</li>
         <li data-ar="شارك في التحدي الأسبوعي: سؤال كل يوم من موضوع الأسبوع، وأكمل 5 من 7 لتحافظ على سلسلة أسابيعك." data-en="Join the weekly challenge: one question a day from the week's topic — finish 5 of 7 to keep your weekly streak alive.">شارك في التحدي الأسبوعي: سؤال كل يوم من موضوع الأسبوع، وأكمل 5 من 7 لتحافظ على سلسلة أسابيعك.</li>
@@ -2878,8 +2876,7 @@ Branch South</textarea>
       <div class="card" style="margin-top:12px">
         <h3 data-en="Current entity" data-ar="الجهة الحالية">الجهة الحالية</h3>
         <p class="ar" style="color:var(--muted);font-size:.92rem;line-height:1.7" data-en="One shared entity store for all apps (factories, companies and other places). Your NOC Day results are saved per entity; the default entity keeps the existing data. Rename an entity or change its type from the HR app." data-ar="مخزن جهات واحد مشترك لكل التطبيقات (مصانع وشركات وأماكن أخرى). نتائج يوم NOC تُحفظ لكل جهة على حدة؛ والجهة الافتراضية تحتفظ بالبيانات الحالية. أعد تسمية جهة أو غيّر نوعها من تطبيق HR.">مخزن جهات واحد مشترك لكل التطبيقات (مصانع وشركات وأماكن أخرى). نتائج يوم NOC تُحفظ لكل جهة على حدة؛ والجهة الافتراضية تحتفظ بالبيانات الحالية. أعد تسمية جهة أو غيّر نوعها من تطبيق HR.</p>
-        <p><b><span id="ntEntCurrent"></span></b></p>
-        <p class="ar" style="font-size:.85rem;color:var(--muted)" data-en="Switch entities from the selector in the top bar." data-ar="بدّل بين الجهات من القائمة في الشريط العلوي.">بدّل بين الجهات من القائمة في الشريط العلوي.</p>
+        <p class="ar" style="font-size:.85rem;color:var(--muted)" data-en="Switch entities from the HR app." data-ar="بدّل بين الجهات من تطبيق الموارد البشرية.">بدّل بين الجهات من تطبيق الموارد البشرية.</p>
       </div>
       <div class="ar" data-en="Sign in to back up your NetTools data to your private cloud and restore it on another device. Everything keeps working offline and without an account — the data on this device is the source of truth." data-fr="Connectez-vous pour sauvegarder vos données NetTools dans votre cloud privé et les restaurer sur un autre appareil. Tout continue de fonctionner hors ligne et sans compte — les données de cet appareil font foi." data-it="Accedi per salvare i tuoi dati NetTools nel tuo cloud privato e ripristinarli su un altro dispositivo. Tutto continua a funzionare offline e senza account — i dati su questo dispositivo sono la fonte di verità." data-es="Inicia sesión para respaldar tus datos de NetTools en tu nube privada y restaurarlos en otro dispositivo. Todo sigue funcionando sin conexión y sin cuenta — los datos de este dispositivo son la fuente de verdad." data-de="Melde dich an, um deine NetTools-Daten in deiner privaten Cloud zu sichern und auf einem anderen Gerät wiederherzustellen. Alles funktioniert weiterhin offline und ohne Konto — die Daten auf diesem Gerät sind die Quelle der Wahrheit." data-tr="NetTools verilerinizi özel bulutunuza yedeklemek ve başka bir cihazda geri yüklemek için giriş yapın. Her şey çevrimdışı ve hesapsız çalışmaya devam eder — bu cihazdaki veriler doğruluk kaynağıdır." data-ar="سجّل الدخول لنسخ بيانات NetTools احتياطياً إلى سحابتك الخاصة واستعادتها على جهاز آخر. كل شيء يعمل دون اتصال ودون حساب — بيانات هذا الجهاز هي المصدر الأساسي.">سجّل الدخول لنسخ بيانات NetTools احتياطياً إلى سحابتك الخاصة واستعادتها على جهاز آخر. كل شيء يعمل دون اتصال ودون حساب — بيانات هذا الجهاز هي المصدر الأساسي.</div>
       <div id="fbStatus" class="sec-note"></div>
@@ -10190,7 +10187,6 @@ function initBatch1() {
   renderSimCases();
   simLoad(0);
   try { r22Init(); } catch (e) {}
-  try { renderNtEntSel(); } catch (e) {}
   try { nocInit(); } catch (e) {}
   trainerNew();
   desRenderRows(DES_PRESETS.office);
@@ -11241,25 +11237,6 @@ function ntEntSetActive(id) {
   for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === id) ok = true;
   if (!ok) return false;
   s.activeId = id; ntEntSave(s); return true;
-}
-function renderNtEntSel() {
-  var sel = document.getElementById('ntEntSel'); if (!sel) return;
-  var s = ntEntLoad(), cur = ntEntActive(), h = '';
-  for (var i = 0; i < s.entities.length; i++) {
-    var e = s.entities[i];
-    h += '<option value="' + escapeAttr(e.id) + '"' + (e.id === cur.id ? ' selected' : '') + '>' + escapeHtml(ntEntDisplayName(e)) + ' — ' + escapeHtml(ntEntTypeName(e.type)) + '</option>';
-  }
-  sel.innerHTML = h;
-  var lbl = document.getElementById('ntEntCurrent'); if (lbl) lbl.textContent = ntEntDisplayName(cur) + ' — ' + ntEntTypeName(cur.type);
-}
-function switchNtEntity(id) {
-  if (!ntEntSetActive(id)) return;
-  renderNtEntSel();
-  nocState = nocLoad(); nocActiveId = null;
-  var r = document.getElementById('nocReport'); if (r) r.innerHTML = '';
-  var a = document.getElementById('nocActive'); if (a) a.innerHTML = '';
-  nocRenderAll();
-  try { if (typeof r22Render === 'function') r22Render(); } catch (e) {}
 }
 
 /* ---------- Certificates & salary roadmap ----------

@@ -50,7 +50,7 @@ header p.credit{color:var(--gold);font-weight:600}
 .theme-btn:hover{background:rgba(255,255,255,.22)}
 /* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button). */
 .lang-wrap{position:relative;flex:none}
-#langBtn::after{content:"\u25be";font-size:11px;line-height:1}
+#langBtn::after{content:"▾";font-size:11px;line-height:1}
 .lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:190px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:50}
 .lang-menu [role="menuitemradio"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start}
 .lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
@@ -303,31 +303,22 @@ body.locked{overflow:hidden}
   @media (max-width:1024px){
     button.b,button.g,button.s,button.x,.btn,.btn-primary,.btn-ghost,.btn-secondary,.btn-danger,.theme-btn,.fbtns button,.view-toggle button{min-height:44px}
     input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
-    .ent-sel{min-height:44px}
   }
   /* iOS zooms the page when an input's font is under 16px: keep form text
      at 16px on phones and coarse-pointer devices. */
   @media (max-width:640px),(pointer:coarse){
     input,select,textarea{font-size:16px}
-    .ent-sel{font-size:16px}
   }
   /* Safe-area: the sticky top bar and the sticky nav (mobile) sit below
      the notch / home indicator instead of under it. */
   .topbar{top:env(safe-area-inset-top,0px)}
   @media (max-width:640px){ nav{top:env(safe-area-inset-top,0px)} }
-  /* The entity switcher joins the header controls: let the header wrap on
-     phones instead of overflowing (the controls are 451px wide at 360px
-     without wrapping). */
+  /* Let the header wrap on phones instead of overflowing. */
   @media (max-width:640px){
     .h-inner{flex-wrap:wrap}
     .h-controls{flex-wrap:wrap;justify-content:flex-end}
-    .ent-sel{max-width:150px}
   }
   main{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
-  /* ---- ROUND 26 — entity switcher + entity cards ---- */
-  .ent-sel{display:inline-flex;align-items:center;height:44px;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;cursor:pointer;max-width:210px;width:auto}
-  .ent-sel:hover{background:rgba(255,255,255,.22)}
-  .ent-sel option{color:var(--ink)}
   .fb-status{margin-top:10px;font-size:13px;font-weight:600;color:var(--muted)}
   .fb-user{font-size:14px;font-weight:700;margin:0 0 10px}
   .imp-report ul{margin:8px 0 0;padding-inline-start:16px;font-size:14px}
@@ -410,7 +401,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <p id="lockWipeWrap" style="display:none"><button class="x" onclick="wipeAllData()">Wipe all app data</button></p>
  </div>
 </div>
-<div class="topbar"><header><div class="h-inner"><div class="h-title"><div class="brand-row"><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg><h1>Job Hunt Hub</h1></div><p data-en="Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser." data-ar="أدخل معلوماتك مرة واحدة. سيرتك الذاتية وطلباتك وحساباتك تبقى مترابطة. كل شيء محفوظ في هذا المتصفح فقط." data-fr="Saisissez vos informations une seule fois. Votre CV, vos candidatures et vos comptes restent liés. Tout est enregistré uniquement dans ce navigateur." data-it="Inserisci le tue informazioni una sola volta. Il tuo CV, le tue candidature e i tuoi account restano collegati. Tutto viene salvato solo in questo browser." data-es="Introduce tu información una sola vez. Tu CV, tus solicitudes y tus cuentas quedan vinculados. Todo se guarda solo en este navegador." data-de="Gib deine Daten einmal ein. Dein Lebenslauf, deine Bewerbungen und deine Konten bleiben verknüpft. Alles wird nur in diesem Browser gespeichert." data-tr="Bilgilerini bir kez gir. CV'n, başvuruların ve hesapların bağlı kalır. Her şey yalnızca bu tarayıcıda saklanır." data-i18n="hub.header.sub">Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p><p class="credit">Developed by Amr Mahdey</p></div><div class="h-controls"><select id="hubEntSel" class="ent-sel" onchange="switchHubEntity(this.value)" aria-label="Entity"></select> <button id="themeBtn" class="theme-btn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark mode</span></button> <div class="lang-wrap"><button id="langBtn" class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>English</span></button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div></div></div></header>
+<div class="topbar"><header><div class="h-inner"><div class="h-title"><div class="brand-row"><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg><h1>Job Hunt Hub</h1></div><p data-en="Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser." data-ar="أدخل معلوماتك مرة واحدة. سيرتك الذاتية وطلباتك وحساباتك تبقى مترابطة. كل شيء محفوظ في هذا المتصفح فقط." data-fr="Saisissez vos informations une seule fois. Votre CV, vos candidatures et vos comptes restent liés. Tout est enregistré uniquement dans ce navigateur." data-it="Inserisci le tue informazioni una sola volta. Il tuo CV, le tue candidature e i tuoi account restano collegati. Tutto viene salvato solo in questo browser." data-es="Introduce tu información una sola vez. Tu CV, tus solicitudes y tus cuentas quedan vinculados. Todo se guarda solo en este navegador." data-de="Gib deine Daten einmal ein. Dein Lebenslauf, deine Bewerbungen und deine Konten bleiben verknüpft. Alles wird nur in diesem Browser gespeichert." data-tr="Bilgilerini bir kez gir. CV'n, başvuruların ve hesapların bağlı kalır. Her şey yalnızca bu tarayıcıda saklanır." data-i18n="hub.header.sub">Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.</p><p class="credit">Developed by Amr Mahdey</p></div><div class="h-controls"><button id="themeBtn" class="theme-btn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark mode</span></button> <div class="lang-wrap"><button id="langBtn" class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>English</span></button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div></div></div></header>
 <nav id="nav">
 <button data-t="home" data-en="Home" data-ar="الرئيسية" data-fr="Accueil" data-it="Home" data-es="Inicio" data-de="Startseite" data-tr="Ana Sayfa" data-i18n="hub.nav.home" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button><button data-t="profile" data-en="Profile &amp; CV" data-ar="الملف الشخصي والسيرة الذاتية" data-fr="Profil et CV" data-it="Profilo e CV" data-es="Perfil y CV" data-de="Profil und Lebenslauf" data-tr="Profil ve CV" data-i18n="hub.nav.profile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile &amp; CV</button><button data-t="biz" data-en="Business Profile" data-ar="الملف المهني" data-fr="Profil professionnel" data-it="Profilo professionale" data-es="Perfil profesional" data-de="Berufliches Profil" data-tr="İş Profili" data-i18n="hub.nav.biz"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Business Profile</button><button data-t="apps" data-en="Applications" data-ar="الطلبات" data-fr="Candidatures" data-it="Candidature" data-es="Solicitudes" data-de="Bewerbungen" data-tr="Başvurular" data-i18n="hub.nav.apps"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Applications</button><button data-t="searches" data-en="Saved Searches" data-ar="عمليات البحث المحفوظة" data-fr="Recherches enregistrées" data-it="Ricerche salvate" data-es="Búsquedas guardadas" data-de="Gespeicherte Suchen" data-tr="Kayıtlı Aramalar" data-i18n="hub.nav.searches"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>Saved Searches</button><button data-t="iv" data-en="Interviews" data-ar="المقابلات" data-fr="Entretiens" data-it="Colloqui" data-es="Entrevistas" data-de="Vorstellungsgespräche" data-tr="Mülakatlar" data-i18n="hub.nav.iv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Interviews</button><button data-t="cal" data-en="Interview Calendar" data-ar="تقويم المقابلات" data-fr="Calendrier des entretiens" data-it="Calendario dei colloqui" data-es="Calendario de entrevistas" data-de="Kalender für Vorstellungsgespräche" data-tr="Mülakat Takvimi" data-i18n="hub.nav.cal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>Interview Calendar</button><button data-t="tpls" data-en="Email Templates" data-ar="قوالب البريد" data-fr="Modèles d'e-mails" data-it="Modelli di e-mail" data-es="Plantillas de correo" data-de="E-Mail-Vorlagen" data-tr="E-posta Şablonları" data-i18n="hub.nav.tpls"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Templates</button><button data-t="followup" data-en="Follow-up Emails" data-ar="رسائل المتابعة" data-fr="E-mails de suivi" data-it="E-mail di follow-up" data-es="Correos de seguimiento" data-de="Follow-up-E-Mails" data-tr="Takip E-postaları" data-i18n="hub.nav.followup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 17-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>Follow-up Emails</button><button data-t="prep" data-en="Interview Prep" data-ar="التحضير للمقابلات" data-fr="Préparation aux entretiens" data-it="Preparazione ai colloqui" data-es="Preparación de entrevistas" data-de="Vorbereitung auf Vorstellungsgespräche" data-tr="Mülakat Hazırlığı" data-i18n="hub.nav.prep"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>Interview Prep</button><button data-t="practice" data-en="Practice" data-ar="التدريب" data-fr="Entraînement" data-it="Esercitazione" data-es="Práctica" data-de="Übung" data-tr="Alıştırma" data-i18n="hub.nav.practice"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>Practice</button><button data-t="sim" data-en="Interview Sim" data-ar="محاكاة المقابلة" data-fr="Simulation d'entretien" data-it="Simulazione colloquio" data-es="Simulación de entrevista" data-de="Interview-Simulation" data-tr="Mülakat Simülasyonu" data-i18n="hub.nav.sim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Interview Sim</button><button data-t="salary" data-en="Salary" data-ar="الراتب" data-fr="Salaire" data-it="Stipendio" data-es="Salario" data-de="Gehalt" data-tr="Maaş" data-i18n="hub.nav.salary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>Salary</button><button data-t="gulf" data-en="Gulf Readiness" data-ar="جاهزية الخليج" data-i18n="hub.nav.gulf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Gulf Readiness</button><button data-t="contacts" data-en="Contacts" data-ar="جهات الاتصال" data-fr="Contacts" data-it="Contatti" data-es="Contactos" data-de="Kontakte" data-tr="Kişiler" data-i18n="hub.nav.contacts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>Contacts</button><button data-t="refs" data-en="References" data-ar="التوصيات" data-fr="Références" data-it="Referenze" data-es="Referencias" data-de="Referenzen" data-tr="Referanslar" data-i18n="hub.nav.refs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>References</button><button data-t="li" data-en="LinkedIn" data-ar="لينكدإن" data-fr="LinkedIn" data-it="LinkedIn" data-es="LinkedIn" data-de="LinkedIn" data-tr="LinkedIn" data-i18n="hub.nav.li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</button><button data-t="weekly" data-en="Weekly Plan" data-ar="الخطة الأسبوعية" data-fr="Plan hebdomadaire" data-it="Piano settimanale" data-es="Plan semanal" data-de="Wochenplan" data-tr="Haftalık Plan" data-i18n="hub.nav.weekly"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Weekly Plan</button><button data-t="ats" data-en="ATS Check" data-ar="فحص ATS" data-fr="Vérification ATS" data-it="Verifica ATS" data-es="Revisión ATS" data-de="ATS-Prüfung" data-tr="ATS Kontrolü" data-i18n="hub.nav.ats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>ATS Check</button><button data-t="star" data-en="STAR Answers" data-ar="إجابات STAR" data-fr="Réponses STAR" data-it="Risposte STAR" data-es="Respuestas STAR" data-de="STAR-Antworten" data-tr="STAR Cevapları" data-i18n="hub.nav.star"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>STAR Answers</button><button data-t="analytics" data-en="Analytics" data-ar="التحليلات" data-fr="Statistiques" data-it="Statistiche" data-es="Estadísticas" data-de="Statistiken" data-tr="İstatistikler" data-i18n="hub.nav.analytics"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Analytics</button><button data-t="accts" data-en="Accounts" data-ar="الحسابات" data-fr="Comptes" data-it="Account" data-es="Cuentas" data-de="Konten" data-tr="Hesaplar" data-i18n="hub.nav.accts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Accounts</button><button data-t="data" data-en="Backup" data-ar="النسخ الاحتياطي" data-fr="Sauvegarde" data-it="Backup" data-es="Copia de seguridad" data-de="Sicherung" data-tr="Yedekleme" data-i18n="hub.nav.data"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Backup</button><button data-t="whatsnew" data-en="What's New" data-ar="ما الجديد" data-fr="Nouveautés" data-it="Novità" data-es="Novedades" data-de="Neuigkeiten" data-tr="Yenilikler" data-i18n="hub.nav.whatsnew"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1 1.275-1.275L12 3Z"/></svg>What's New</button><button data-t="guide" data-en="How to Use" data-ar="كيف تستخدم التطبيق" data-fr="Mode d'emploi" data-it="Come si usa" data-es="Cómo usarla" data-de="Anleitung" data-tr="Nasıl Kullanılır" data-i18n="hub.nav.guide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>How to Use</button></nav></div>
 <main>
@@ -1346,23 +1337,6 @@ function hubReloadState(){
   SRCH = parseStored(localStorage.getItem(SRCHKEY)); if (!SRCH || (!isEnv(SRCH) && !Array.isArray(SRCH))) SRCH = [];
   PROF = parseStored(localStorage.getItem(PROFKEY)); if (!PROF || (!isEnv(PROF) && typeof PROF !== 'object')) PROF = {};
 }
-function renderHubEntSel(){
-  var sel = document.getElementById('hubEntSel'); if (!sel) return;
-  var s = entLoad(), cur = entActive();
-  var html = '';
-  for (var i = 0; i < s.entities.length; i++){
-    var e = s.entities[i];
-    html += '<option value="' + esc(e.id) + '"' + (e.id === cur.id ? ' selected' : '') + '>' + esc(entDisplayName(e)) + ' — ' + esc(entTypeName(e.type)) + '</option>';
-  }
-  sel.innerHTML = html;
-}
-function switchHubEntity(id){
-  if (!entSetActive(id)) return;
-  if (typeof encOn !== 'undefined' && encOn){ location.reload(); return; }
-  hubReloadState();
-  renderHubEntSel();
-  renderAll();
-}
 function hubEntityStored(e){
   try {
     var out = {};
@@ -1392,7 +1366,6 @@ function hubEntityCounts(e){
 }
 function renderHubEntities(){
   var list = document.getElementById('hubEntList'); if (!list) return;
-  renderHubEntSel();
   var s = entLoad(), cur = entActive();
   var html = '';
   for (var i = 0; i < s.entities.length; i++){
@@ -1412,7 +1385,7 @@ function hubEntRename(){
   if (!name){ alert(gulfT('اكتب اسم الجهة أولاً.', 'Enter the entity name first.')); return; }
   var s = entLoad(), cur = entActive();
   for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === cur.id) s.entities[i].name = name;
-  entSave(s); renderHubEntSel(); renderHubEntities();
+  entSave(s); renderHubEntities();
 }
 function hubEntChangeType(){
   var sel = document.getElementById('hubEntType'); if (!sel) return;
@@ -1420,7 +1393,7 @@ function hubEntChangeType(){
   if (ENT_TYPES.indexOf(type) < 0) return;
   var s = entLoad(), cur = entActive();
   for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === cur.id) s.entities[i].type = type;
-  entSave(s); renderHubEntSel(); renderHubEntities();
+  entSave(s); renderHubEntities();
 }
 function hubEntAdd(){
   var nameInp = document.getElementById('hubEntNewName'), typeSel = document.getElementById('hubEntNewType');
@@ -1432,7 +1405,7 @@ function hubEntAdd(){
   var id = 'ent-' + type + '-' + Date.now().toString(36);
   s.entities.push({id:id, name:name, type:type});
   entSave(s); nameInp.value = '';
-  renderHubEntSel(); renderHubEntities();
+  renderHubEntities();
 }
 function hubEntDelete(id){
   var s = entLoad(), e = null;
@@ -1445,7 +1418,7 @@ function hubEntDelete(id){
   for (var j = 0; j < bases.length; j++){ try { localStorage.removeItem(hubDataKeyFor(id, bases[j])); } catch(err){} }
   s.entities = s.entities.filter(function(x){ return x.id !== id; });
   if (s.activeId === id) s.activeId = 'ent-factory-1';
-  entSave(s); renderHubEntSel(); renderHubEntities();
+  entSave(s); renderHubEntities();
 }
 
 /* ---------- Entity export / import with validation ---------- */
@@ -1517,7 +1490,7 @@ function importHubEntityFile(inp){
         hubSaveAll();
         entSetActive(prevActive);
         hubReloadState();
-        renderHubEntSel(); renderAll();
+        renderAll();
       }
     } catch(err){ errors = [gulfT('الملف ليس نسخة جهة صالحة (صيغة jobhunthub-entity-v1).', 'The file is not a valid entity backup (jobhunthub-entity-v1 format).')]; }
     var html = '';
@@ -3681,7 +3654,7 @@ function hubFbApplyCloud(data){
   try {
     Object.keys(data).forEach(function(k){ try { localStorage.setItem(k, data[k]); } catch(e){} });
   } catch(e){}
-  try { hubReloadState(); renderHubEntSel(); renderAll(); } catch(e){}
+  try { hubReloadState(); renderAll(); } catch(e){}
 }
 function hubFbAutoSync(){
   var user = hubFbCurrentUser();

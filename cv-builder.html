@@ -21,7 +21,6 @@ label{display:block;font-weight:600;margin-top:12px}
 button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .topbar h1{color:#fff}.topbar .sub{color:#cdd8ea;font-size:.85rem}
-.topbar select{width:auto;min-width:0;background:#fff;color:#17202e;margin-top:0}
 .btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
 html[data-theme="dark"] .btn{background:var(--gold);border-color:var(--gold);color:#17202e}
 .btn.secondary{background:var(--surface);color:var(--text);border-color:var(--line)}
@@ -179,7 +178,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="sub" data-en="A complete CV, checked as you type — Word, PDF or plain text." data-ar="سيرة ذاتية كاملة تُراجَع أثناء الكتابة — Word أو PDF أو نص عادي.">سيرة ذاتية كاملة تُراجَع أثناء الكتابة — Word أو PDF أو نص عادي.</div>
     <div class="sub" style="font-size:.8rem">Developed by Amr Mahdey</div>
   </div>
-  <select id="cvbEntSel" aria-label="Entity" onchange="cvbSwitchEntity(this.value)" style="max-width:180px"></select>
   <button class="btn secondary" type="button" id="cvbThemeBtn" onclick="cvbToggleTheme()" style="min-height:44px">Dark mode</button>
   <span class="lang-menu">
     <button class="btn secondary" type="button" id="cvbLangBtn" onclick="cvbToggleLangMenu(event)" aria-haspopup="true" aria-expanded="false">English</button>
@@ -422,7 +420,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       </div>
     </div>
     <p id="cbPinMsg" class="hint"></p>
-    <p class="hint"><span data-en="Entity: switch from the selector in the top bar. The shared entity store is the same one used by NetTools, the Hub and the HR app." data-ar="الجهة: بدّل من القائمة في الشريط العلوي. مخزن الجهات المشترك هو نفسه المستخدم في NetTools والـ Hub وتطبيق HR.">الجهة: بدّل من القائمة في الشريط العلوي. مخزن الجهات المشترك هو نفسه المستخدم في NetTools والـ Hub وتطبيق HR.</span></p>
+    <p class="hint"><span data-en="Entity: switch from the HR app. The shared entity store is the same one used by NetTools, the Hub and the HR app." data-ar="الجهة: بدّل من تطبيق الموارد البشرية. مخزن الجهات المشترك هو نفسه المستخدم في NetTools والـ Hub وتطبيق HR.">الجهة: بدّل من تطبيق الموارد البشرية. مخزن الجهات المشترك هو نفسه المستخدم في NetTools والـ Hub وتطبيق HR.</span></p>
   </section>
 
   <p class="credit">Developed by Amr Mahdey</p>
@@ -543,23 +541,6 @@ function cvbEntTypeName(type) {
 }
 function cvbEntTag() { var e = cvbEntActive(); return e.id === 'ent-factory-1' ? '' : e.id; }
 function cvbKey() { var t = cvbEntTag(); return t ? 'cvbuilder-' + t + '-v1' : CVB_KEY; }
-function cvbRenderEntSel() {
-  var sel = $('cvbEntSel'); if (!sel) return;
-  var s = cvbEntLoad(), cur = cvbEntActive(), h = '';
-  for (var i = 0; i < s.entities.length; i++) {
-    var e = s.entities[i];
-    h += '<option value="' + escA(e.id) + '"' + (e.id === cur.id ? ' selected' : '') + '>' + esc(cvbEntDisplayName(e)) + ' — ' + esc(cvbEntTypeName(e.type)) + '</option>';
-  }
-  sel.innerHTML = h;
-}
-function cvbSwitchEntity(id) {
-  var s = cvbEntLoad(), ok = false;
-  for (var i = 0; i < s.entities.length; i++) if (s.entities[i].id === id) ok = true;
-  if (!ok) return;
-  s.activeId = id; cvbEntSave(s);
-  cvbRenderEntSel(); cvbRenderSaved();
-  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم التبديل إلى جهة: ', 'Switched to entity: ', 'Passato all\'entità: ') + cvbEntDisplayName(cvbEntActive());
-}
 
 /* ---------- Storage + migration from NetTools (key is kept, never deleted) ---------- */
 function cvbLoadVersions() {
@@ -1388,7 +1369,6 @@ function cvbInit() {
   if (tb) tb.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? cvbT('وضع فاتح', 'Light mode', 'Modalità chiara') : cvbT('وضع داكن', 'Dark mode', 'Modalità scura');
   cvbApplyLang();
   cvbEntLoad();
-  cvbRenderEntSel();
   cvbMigrateFromNetTools();
   cvbRenderExpRows([{ title: '', co: '', dates: '', desc: '' }]);
   cvbRenderEduRows([{ degree: '', school: '', year: '' }]);
