@@ -1,8 +1,15 @@
-/* NetTools service worker — cache-first app shell for offline use.
+/* NetTools service worker — automatic updates + offline fallback.
    Must be served over HTTP(S) next to nettools.html (e.g. GitHub Pages).
-   A service worker cannot run from file:// or from an in-app preview. */
-var CACHE = 'nettools-v4'; /* Bump this version on EVERY publish, or browsers keep serving the old cached HTML (cache-first). The SW only re-installs when this file's bytes change. */
-var FILES = ['./', './nettools.html'];
+   A service worker cannot run from file:// or from an in-app preview.
+   HOW UPDATES REACH THE PHONE AUTOMATICALLY:
+   - Page navigations are NETWORK-FIRST: every online visit fetches the newest
+     nettools.html from the server and refreshes the cache, so a new publish
+     applies on the very next visit — no manual cache clearing, no incognito tab.
+   - If the network fails, the cached copy is served (offline still works).
+   - skipWaiting + clients.claim make a new SW take over immediately.
+   - The CACHE version is bumped by publish-prep.sh on EVERY publish. */
+var CACHE = 'nettools-v5'; /* Bump this version on EVERY publish (publish-prep.sh does it) — the SW only re-installs when this file's bytes change. */
+var FILES = ['./', './nettools.html', './job-hunt-hub.html', './hr-application.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
@@ -13,6 +20,18 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  var isPage = e.request.mode === 'navigate' || e.request.destination === 'document';
+  if (isPage) {
+    /* Network-first for pages: always the newest published version when online. */
+    e.respondWith(fetch(e.request).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(e.request).then(function (hit) { return hit || caches.match('./nettools.html'); });
+    }));
+    return;
+  }
   e.respondWith(caches.match(e.request).then(function (hit) {
     return hit || fetch(e.request).then(function (res) {
       var copy = res.clone();

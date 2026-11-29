@@ -39,8 +39,21 @@
   header h1{margin:0;font-size:var(--fs-display);font-weight:800;line-height:1.3}
   header p{margin:4px 0 0;font-size:var(--fs-small);color:var(--header-text)}
   header .credit{margin:8px 0 0;font-size:var(--fs-small);font-weight:600;color:var(--gold);letter-spacing:.4px}
+  /* Round 20: brand mark next to the title; footer brand + rights line */
+  .head-title{display:flex;align-items:center;gap:12px}
+  .head-title .brand-mark{flex:none}
+  .head-text{min-width:0}
+  footer .brand-mark{display:block;margin:0 auto 8px}
+  footer p{margin:4px 0}
+  /* Round 20: "What's new" lists + guide steps */
+  .upd-list{margin:8px 0 0;padding-inline-start:20px}
+  .upd-list li{margin-bottom:8px;line-height:1.7}
+  .guide-steps{display:flex;flex-direction:column;gap:12px}
+  .guide-step{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px}
+  .guide-step h3{margin:0 0 6px;font-size:15px}
+  .guide-step p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
   /* ---- Tab navigation (§6): underline indicator, scroll-snap, fade edges ---- */
-  nav{display:flex;gap:4px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;overflow-x:auto;padding:0 var(--sp-3);box-shadow:var(--shadow-sm);scroll-snap-type:inline mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent)}
+  nav{display:flex;gap:4px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;padding:0 var(--sp-3);box-shadow:var(--shadow-sm);scroll-snap-type:inline mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent)}
   html[dir="rtl"] nav{-webkit-mask-image:linear-gradient(to left,transparent,black 24px,black calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,black 24px,black calc(100% - 24px),transparent)}
   nav::-webkit-scrollbar{display:none}
   nav button{position:relative;border:0;background:none;height:44px;padding:0 var(--sp-4);font-size:14px;cursor:pointer;color:var(--muted);white-space:nowrap;font-weight:600;transition:color .15s ease,background-color .15s ease;display:inline-flex;align-items:center;gap:var(--sp-2);scroll-snap-align:start}
@@ -50,6 +63,10 @@
   main{max-width:1080px;margin:0 auto;padding:var(--sp-5) var(--sp-4) 40px}
   .tab{display:none}
   .tab.on{display:block}
+  /* Round 19: the sticky appbar (header + nav, up to ~200px when the header
+     wraps on tablet widths) must not cover a card scrolled into view
+     (payslip / bulk-payroll scrollIntoView). Reserve its height. */
+  .card,section.tab{scroll-margin-top:220px}
   /* ---- Cards (§6) ---- */
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);margin-bottom:var(--sp-4);box-shadow:var(--shadow-sm)}
   .card h2{display:flex;align-items:center;gap:12px;font-size:var(--fs-card-title);margin:0 0 12px;font-weight:700}
@@ -59,13 +76,42 @@
   .sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
   .sec-grid h3{margin:0}
   .sec-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-  .sec-card h3{font-size:15px;font-weight:700;margin:0}
+  .sec-card h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:0}
+  .sec-card h3::before{content:"";flex:none;width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center;color:var(--brand)}
   .sec-card p{margin:0;color:var(--muted);font-size:13px;flex:1}
   .sec-card .actions{margin-top:4px}
+  /* ---- Month summary rows (H6): icon + number + link to the tab ---- */
+  .sum-row{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;font:inherit;color:var(--ink);cursor:pointer;text-align:start}
+  .sum-row:last-child{border-bottom:0}
+  .sum-row:hover{background:var(--surface-2)}
+  .sum-row::before{content:"";flex:none;width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center;color:var(--brand)}
+  .sum-row span:first-of-type{flex:1}
+  .sum-row strong{color:var(--brand);font-size:16px;white-space:nowrap}
+  .sum-row .sum-go{color:var(--muted);font-weight:700}
+  .sum-row.ic-ot::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3Cpath%20d%3D%22M19%203v4%22%2F%3E%3Cpath%20d%3D%22M17%205h4%22%2F%3E%3C%2Fsvg%3E")}
+  .sum-row.ic-adv::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2220%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M6%2012h.01%22%2F%3E%3Cpath%20d%3D%22M18%2012h.01%22%2F%3E%3C%2Fsvg%3E")}
+  .sum-row.ic-att::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m8.5%2012.3%202.4%202.4%204.6-4.9%22%2F%3E%3C%2Fsvg%3E")}
+  .sum-row.ic-night::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M16%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2018h.01%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3Cpath%20d%3D%22M16%2018h.01%22%2F%3E%3C%2Fsvg%3E")}
+  /* ---- Today card (H7) + clickable stats ---- */
+  .today-rows{display:flex;flex-direction:column;gap:8px}
+  .today-row{display:flex;align-items:center;gap:10px;width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:start}
+  .today-row:hover{box-shadow:var(--shadow-sm)}
+  .today-row::before{content:"";flex:none;width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center;color:var(--brand)}
+  .today-row .t-lbl{flex:1}
+  .today-row b{color:var(--brand);font-size:18px;white-space:nowrap}
+  .today-row .t-go{color:var(--muted);font-weight:700}
+  .quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .stat.clickable{cursor:pointer}
+  .stat.clickable:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .stat.clickable:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .today-row.ic-att::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m8.5%2012.3%202.4%202.4%204.6-4.9%22%2F%3E%3C%2Fsvg%3E")}
+  .today-row.ic-lv::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22m9%2016%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+  .today-row.ic-pend::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3.5%202%22%2F%3E%3C%2Fsvg%3E")}
   /* ---- Page titles (§11): first card's h2 is the tab title; dashboard gets a real page head ---- */
   .tab>.card:first-child>h2{font-size:var(--fs-section)}
   .page-head{margin-bottom:var(--sp-4)}
   .page-head h1{margin:0;font-size:var(--fs-section);font-weight:700;line-height:1.4}
+  .page-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
   /* ---- Forms (§6) ---- */
   label{display:block;font-size:var(--fs-label);color:var(--muted);margin:var(--sp-2) 0 4px;font-weight:600}
   input,select,textarea{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--input-bg);color:var(--ink)}
@@ -159,6 +205,7 @@
     --good:#4ADE80; --good-bg:#14532D; --warn:#FBBF24; --warn-bg:#451A03; --bad:#F87171; --bad-bg:#450A0A;
     --warn-line:#92400E; --due-bg:#422006; --soon-bg:#14532D; --header-text:#CFE0F2;
     --late:#FBBF24; --late-bg:#451A03;
+    --select-option-ink:#E6EDF5;
     --shadow-sm:0 1px 3px rgba(0,0,0,.35);
     --shadow-md:0 4px 18px rgba(0,0,0,.35);
     --shadow-lg:0 8px 28px rgba(0,0,0,.45);
@@ -176,10 +223,19 @@
     .stat b{font-size:24px}
     .stat-ic{width:32px;height:32px}
     nav{padding:0 8px}
+    .appbar{display:contents}
+    nav{position:sticky;top:0;z-index:10}
     nav button{height:44px;padding:0 12px;font-size:13px}
     table{font-size:13px}
     th,td{padding:8px}
-    .btn{padding:0 14px}
+    .btn{height:44px;padding:0 14px}
+    /* Round 19: 44px touch targets on mobile (primary + in-table actions,
+       toolbar controls, form fields). Only the sticky 44px nav is pinned
+       here, so cards reserve just its height. */
+    .btn.small{height:44px}
+    .toolbar button,.toolbar select{height:44px}
+    input,select,textarea{height:44px}
+    .card,section.tab{scroll-margin-top:56px}
     body{font-size:14px}
   }
   @media print{
@@ -339,6 +395,38 @@
   .btn[data-i18n="close_print"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
   #langBtn::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%202a14.5%2014.5%200%200%200%200%2020%2014.5%2014.5%200%200%200%200-20%22%2F%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3C%2Fsvg%3E")}
   #darkBtn::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a6%206%200%200%200%209%209%209%209%200%201%201-9-9Z%22%2F%3E%3C%2Fsvg%3E")}
+  body.dark #darkBtn::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202v2%22%2F%3E%3Cpath%20d%3D%22M12%2020v2%22%2F%3E%3Cpath%20d%3D%22m4.93%204.93%201.41%201.41%22%2F%3E%3Cpath%20d%3D%22m17.66%2017.66%201.41%201.41%22%2F%3E%3Cpath%20d%3D%22M2%2012h2%22%2F%3E%3Cpath%20d%3D%22M20%2012h2%22%2F%3E%3Cpath%20d%3D%22m6.34%2017.66-1.41%201.41%22%2F%3E%3Cpath%20d%3D%22m19.07%204.93-1.41%201.41%22%2F%3E%3C%2Fsvg%3E")}
+  /* ---- Section-card icons (T2): same set as the nav buttons ---- */
+  .sec-card h3[data-i18n="nav_dashboard"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_myfile"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_employees"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_departments"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2220%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2022v-4h6v4%22%2F%3E%3Cpath%20d%3D%22M8%206h.01%22%2F%3E%3Cpath%20d%3D%22M16%206h.01%22%2F%3E%3Cpath%20d%3D%22M12%206h.01%22%2F%3E%3Cpath%20d%3D%22M12%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M16%2010h.01%22%2F%3E%3Cpath%20d%3D%22M16%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2010h.01%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_recruitment"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021a8%208%200%200%201%2013.292-6%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%228%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M19%2016v6%22%2F%3E%3Cpath%20d%3D%22M22%2019h-6%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_evaluations"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%2212%202%2015.09%208.26%2022%209.27%2017%2014.14%2018.18%2021.02%2012%2017.77%205.82%2021.02%207%2014.14%202%209.27%208.91%208.26%2012%202%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_training"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%2010%2012%205%202%2010l10%205%2010-5z%22%2F%3E%3Cpath%20d%3D%22M6%2012v5c0%201.7%202.7%203%206%203s6-1.3%206-3v-5%22%2F%3E%3Cpath%20d%3D%22M22%2010v6%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_attendance"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m8.5%2012.3%202.4%202.4%204.6-4.9%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_leaves"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22m9%2016%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_holidays"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_roster"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M16%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2018h.01%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3Cpath%20d%3D%22M16%2018h.01%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_ramadan"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a6%206%200%200%200%209%209%209%209%200%201%201-9-9Z%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_meals"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2017h16%22%2F%3E%3Cpath%20d%3D%22M12%207a8%208%200%200%201%208%208H4a8%208%200%200%201%208-8Z%22%2F%3E%3Cpath%20d%3D%22M12%207V5%22%2F%3E%3Cpath%20d%3D%22M10%205h4%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_buslines"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%206v6%22%2F%3E%3Cpath%20d%3D%22M15%206v6%22%2F%3E%3Cpath%20d%3D%22M2%2012h19.6%22%2F%3E%3Cpath%20d%3D%22M18%2018h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2%200-.4-.1-.8-.2-1.2l-1.4-5C20.1%206.8%2019.1%206%2018%206H4a2%202%200%200%200-2%202v10h3%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2018h5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_payroll"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%202v20l2-1%202%201%202-1%202%201%202-1%202%201%202-1%202%201V2l-2%201-2-1-2%201-2-1-2%201-2-1-2%201Z%22%2F%3E%3Cpath%20d%3D%22M8%207h8%22%2F%3E%3Cpath%20d%3D%22M8%2011h8%22%2F%3E%3Cpath%20d%3D%22M8%2015h5%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_overtime"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3Cpath%20d%3D%22M19%203v4%22%2F%3E%3Cpath%20d%3D%22M17%205h4%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_advances"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2220%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M6%2012h.01%22%2F%3E%3Cpath%20d%3D%22M18%2012h.01%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_insurance"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_eos"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2216%22%20height%3D%2220%22%20x%3D%224%22%20y%3D%222%22%20rx%3D%222%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%226%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%2216%22%20x2%3D%2216%22%20y1%3D%2214%22%20y2%3D%2218%22%2F%3E%3Cpath%20d%3D%22M16%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2010h.01%22%2F%3E%3Cpath%20d%3D%22M8%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3Cpath%20d%3D%22M8%2018h.01%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_documents"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_contracts"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_laborfile"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%2F%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%2F%3E%3Cpath%20d%3D%22m9%2014%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_investigations"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M4.268%2021a2%202%200%200%200%201.727%201H18a2%202%200%200%200%202-2V7l-5-5H6a2%202%200%200%200-2%202v3%22%2F%3E%3Cpath%20d%3D%22m9%2018-1.5-1.5%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_penalties"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3Z%22%2F%3E%3Cpath%20d%3D%22M12%209v4%22%2F%3E%3Cpath%20d%3D%22M12%2017h.01%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_analytics"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3Cpath%20d%3D%22M18%2017V9%22%2F%3E%3Cpath%20d%3D%22M13%2017V5%22%2F%3E%3Cpath%20d%3D%22M8%2017v-3%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_reports"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3Cpath%20d%3D%22M18%2017V9%22%2F%3E%3Cpath%20d%3D%22M13%2017V5%22%2F%3E%3Cpath%20d%3D%22M8%2017v-3%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_closing"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%2F%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%2F%3E%3Cpath%20d%3D%22m9%2014%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_settings"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12.22%202h-.44a2%202%200%200%200-2%202v.18a2%202%200%200%201-1%201.73l-.43.25a2%202%200%200%201-2%200l-.15-.08a2%202%200%200%200-2.73.73l-.22.38a2%202%200%200%200%20.73%202.73l.15.1a2%202%200%200%201%201%201.72v.51a2%202%200%200%201-1%201.74l-.15.09a2%202%200%200%200-.73%202.73l.22.38a2%202%200%200%200%202.73.73l.15-.08a2%202%200%200%201%202%200l.43.25a2%202%200%200%201%201%201.73V20a2%202%200%200%200%202%202h.44a2%202%200%200%200%202-2v-.18a2%202%200%200%201%201-1.73l.43-.25a2%202%200%200%201%202%200l.15.08a2%202%200%200%200%202.73-.73l.22-.39a2%202%200%200%200-.73-2.73l-.15-.08a2%202%200%200%201-1-1.74v-.5a2%202%200%200%201%201-1.74l.15-.09a2%202%200%200%200%20.73-2.73l-.22-.38a2%202%200%200%200-2.73-.73l-.15.08a2%202%200%200%201-2%200l-.43-.25a2%202%200%200%201-1-1.73V4a2%202%200%200%200-2-2z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_whatsnew"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2011%2018-5v12L3%2014v-3z%22%2F%3E%3Cpath%20d%3D%22M11.6%2016.8a3%203%200%201%201-5.8-1.6%22%2F%3E%3C%2Fsvg%3E")}
+  .sec-card h3[data-i18n="nav_guide"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207v14%22%2F%3E%3Cpath%20d%3D%22M3%2018a1%201%200%200%201-1-1V4a1%201%200%200%201%201-1h5a4%204%200%200%201%204%204%204%204%200%200%201%204-4h5a1%201%200%200%201%201%201v13a1%201%200%200%201-1%201h-6a3%203%200%200%200-3%203%203%203%200%200%200-3-3z%22%2F%3E%3C%2Fsvg%3E")}
   .stat-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--brand);margin-bottom:8px}
   .stat-ic svg{width:22px;height:22px;flex:none}
   tbody td.muted{text-align:center!important;padding:24px 16px;font-size:14px;background:var(--surface-2);border-top:1.5px dashed var(--line-strong)!important;border-bottom:1.5px dashed var(--line-strong)!important}
@@ -389,9 +477,12 @@
 <div class="appbar">
 <header>
   <div class="head-title">
+  <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg>
+  <div class="head-text">
   <h1 data-i18n="app_title">تطبيق الموارد البشرية</h1>
   <p data-i18n="app_sub">الموظفون • الحضور • الإجازات • السلف • الرواتب • الساعات الإضافية • الأقسام • المستندات • الجزاءات والمكافآت • التقييم • التقارير الشهرية</p>
   <p class="credit">Developed by Amr Mahdey</p>
+  </div>
   </div>
   <div class="toolbar noprint">
     <button id="langBtn" onclick="toggleLang()">English</button>
@@ -432,6 +523,8 @@
   <button data-t="reports" data-i18n="nav_reports" onclick="showTab('reports')">التقارير</button>
   <button data-t="recruitment" data-i18n="nav_recruitment" onclick="showTab('recruitment')">التوظيف</button>
   <button data-t="settings" data-i18n="nav_settings" onclick="showTab('settings')">الإعدادات</button>
+  <button data-t="whatsnew" data-i18n="nav_whatsnew" onclick="showTab('whatsnew')">ما الجديد</button>
+  <button data-t="guide" data-i18n="nav_guide" onclick="showTab('guide')">كيف تستخدم التطبيق</button>
 </nav>
 </div>
 <main>
@@ -439,12 +532,25 @@
 
   <!-- ============ Dashboard ============ -->
   <section class="tab on" id="tab-dashboard">
-    <div class="page-head"><h1 data-i18n="nav_dashboard">الرئيسية</h1></div>
+    <div class="page-head"><h1 data-i18n="nav_dashboard">الرئيسية</h1><p class="muted" id="dashHeadSub"></p></div>
     <div class="stats">
-      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b id="stEmp">0</b><span data-i18n="stat_emp">إجمالي الموظفين</span></div>
-      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></span><b id="stPresent">0</b><span data-i18n="stat_present">حاضرون اليوم</span></div>
-      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b id="stPending">0</b><span data-i18n="stat_pending">طلبات إجازة معلّقة</span></div>
-      <div class="stat"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></span><b id="stAdv">0</b><span data-i18n="stat_adv">سلف نشطة</span></div>
+      <div class="stat clickable" tabindex="0" onclick="showTab('employees')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTab('employees')}"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b id="stEmp">0</b><span data-i18n="stat_emp">إجمالي الموظفين</span></div>
+      <div class="stat clickable" tabindex="0" onclick="showTab('attendance')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTab('attendance')}"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></span><b id="stPresent">0</b><span data-i18n="stat_present">حاضرون اليوم</span></div>
+      <div class="stat clickable" tabindex="0" onclick="showTab('leaves')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTab('leaves')}"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b id="stPending">0</b><span data-i18n="stat_pending">طلبات إجازة معلّقة</span></div>
+      <div class="stat clickable" tabindex="0" onclick="showTab('advances')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTab('advances')}"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></span><b id="stAdv">0</b><span data-i18n="stat_adv">سلف نشطة</span></div>
+    </div>
+    <div class="card" id="todayCard">
+      <h2 data-i18n="dash_today_title">اليوم</h2>
+      <div class="today-rows">
+        <button class="today-row ic-att" onclick="showTab('attendance')"><span class="t-lbl" data-i18n="dash_today_att">حاضرون اليوم</span><b id="tdPresent">0</b><span class="t-go">‹</span></button>
+        <button class="today-row ic-lv" onclick="showTab('leaves')"><span class="t-lbl" data-i18n="dash_today_lv">في إجازة اليوم</span><b id="tdLeaves">0</b><span class="t-go">‹</span></button>
+        <button class="today-row ic-pend" onclick="showTab('leaves')"><span class="t-lbl" data-i18n="dash_today_pend">موافقات معلّقة</span><b id="tdPending">0</b><span class="t-go">‹</span></button>
+      </div>
+      <div class="quick-actions">
+        <button class="btn" onclick="showTab('attendance')" data-i18n="dash_qa_att">تسجيل حضور</button>
+        <button class="btn secondary" onclick="showTab('employees')" data-i18n="dash_qa_emp">إضافة موظف</button>
+        <button class="btn secondary" onclick="showTab('leaves')" data-i18n="dash_qa_leave">طلب إجازة جديد</button>
+      </div>
     </div>
     <div class="card">
       <h2 data-i18n="dash_alerts">التنبيهات</h2>
@@ -452,11 +558,10 @@
     </div>
     <div class="card">
       <h2 data-i18n="dash_month">ملخص الشهر الحالي</h2>
-      <p><span data-i18n="dash_ot">إجمالي ساعات العمل الإضافية هذا الشهر:</span> <strong id="sumOt">0</strong> <span data-i18n="unit_hour">ساعة</span></p>
-      <p><span data-i18n="dash_adv">إجمالي خصومات السلف هذا الشهر:</span> <strong id="sumAdv">0</strong> <span data-i18n="unit_egp">جنيه</span></p>
-      <p><span data-i18n="dash_days">أيام الحضور المسجلة هذا الشهر:</span> <strong id="sumDays">0</strong> <span data-i18n="unit_day">يوم</span></p>
-      <p><span data-i18n="dash_night">موظفو الوردية الليلية:</span> <strong id="sumNight">0</strong></p>
-      <p class="muted"><span data-i18n="dash_today">التاريخ اليوم:</span> <span id="todayLbl"></span></p>
+      <button class="sum-row ic-ot" onclick="showTab('overtime')"><span data-i18n="dash_ot">إجمالي ساعات العمل الإضافية هذا الشهر:</span><strong id="sumOt">0</strong><span data-i18n="unit_hour">ساعة</span><span class="sum-go">‹</span></button>
+      <button class="sum-row ic-adv" onclick="showTab('advances')"><span data-i18n="dash_adv">إجمالي خصومات السلف هذا الشهر:</span><strong id="sumAdv">0</strong><span data-i18n="unit_egp">جنيه</span><span class="sum-go">‹</span></button>
+      <button class="sum-row ic-att" onclick="showTab('attendance')"><span data-i18n="dash_days">أيام الحضور المسجلة هذا الشهر:</span><strong id="sumDays">0</strong><span data-i18n="unit_day">يوم</span><span class="sum-go">‹</span></button>
+      <button class="sum-row ic-night" onclick="showTab('roster')"><span data-i18n="dash_night">موظفو الوردية الليلية:</span><strong id="sumNight">0</strong><span class="sum-go">‹</span></button>
     </div>
     <div class="card" id="secGrid">
       <h2 data-i18n="dash_sections">كل أقسام التطبيق</h2>
@@ -502,6 +607,8 @@
         <div class="sec-card"><h3 data-i18n="nav_reports">التقارير</h3><p data-i18n="dash_sec_reports"></p><div class="actions"><button class="btn secondary" onclick="showTab('reports')" data-i18n="dash_open">فتح</button></div></div>
         <div class="sec-card" data-admin="1"><h3 data-i18n="nav_closing">إقفال الشهر</h3><p data-i18n="dash_sec_closing"></p><div class="actions"><button class="btn secondary" onclick="showTab('closing')" data-i18n="dash_open">فتح</button></div></div>
         <div class="sec-card" data-admin="1"><h3 data-i18n="nav_settings">الإعدادات</h3><p data-i18n="dash_sec_settings"></p><div class="actions"><button class="btn secondary" onclick="showTab('settings')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_whatsnew">ما الجديد</h3><p data-i18n="dash_sec_whatsnew"></p><div class="actions"><button class="btn secondary" onclick="showTab('whatsnew')" data-i18n="dash_open">فتح</button></div></div>
+        <div class="sec-card"><h3 data-i18n="nav_guide">كيف تستخدم التطبيق</h3><p data-i18n="dash_sec_guide"></p><div class="actions"><button class="btn secondary" onclick="showTab('guide')" data-i18n="dash_open">فتح</button></div></div>
       </div>
     </div>
     <div class="card noprint">
@@ -1477,6 +1584,60 @@
     </div>
   </section>
 
+
+  <!-- ============ What's new (Round 20) ============ -->
+  <section class="tab" id="tab-whatsnew">
+    <div class="card">
+      <h2 data-i18n="wn_title">ما الجديد في التطبيق</h2>
+      <p class="muted" data-i18n="wn_sub">أبرز التحديثات الأخيرة — الجولتان 18 و19.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="wn_r18_t">الجولة 18 — القالب والوضع الليلي والصفحة الرئيسية ووجبات رمضان</h2>
+      <ul class="upd-list">
+        <li data-i18n="wn_r18_1">قالب احترافي جديد (v3 Pro): أزرار وبطاقات وجداول بشكل منظم وموحد في كل التطبيق.</li>
+        <li data-i18n="wn_r18_2">الوضع الليلي: ألوان داكنة مريحة للعين، ويتبع إعداد نظام هاتفك تلقائياً.</li>
+        <li data-i18n="wn_r18_3">صفحة رئيسية جديدة: بطاقة «اليوم»، وملخص الشهر، وكل أقسام التطبيق في مكان واحد.</li>
+        <li data-i18n="wn_r18_4">تبويب «وجبات رمضان»: سجّل كل يوم عدد حاضرين الشيفت الثاني، والوجبات والعصير تُحسب تلقائياً، مع ورقة يومية وملف شهري للطباعة.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 data-i18n="wn_r19_t">الجولة 19 — إصلاح الشاشات الفارغة والتجاوب و7 لغات</h2>
+      <ul class="upd-list">
+        <li data-i18n="wn_r19_1">إصلاح الشاشات الفارغة: التنقل بين التبويبات أصبح ثابتاً ولا يترك صفحة بيضاء.</li>
+        <li data-i18n="wn_r19_2">تجاوب كامل مع كل الأجهزة: من موبايل 360px حتى شاشات سطح المكتب الكبيرة، بدون تمرير أفقي.</li>
+        <li data-i18n="wn_r19_3">سبع لغات: العربية والإنجليزية والفرنسية والإيطالية والإسبانية والألمانية والتركية — بدّل من زر اللغة في الأعلى.</li>
+        <li data-i18n="wn_r19_4">تدقيق استباقي شامل: فحص كل التبويبات والأزرار والجداول وإصلاح ما وُجد قبل أن يظهر كمشكلة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ How to use the app (Round 20) ============ -->
+  <section class="tab" id="tab-guide">
+    <div class="card">
+      <h2 data-i18n="guide_title">كيف تستخدم التطبيق</h2>
+      <p class="muted" data-i18n="guide_sub">دليل سريع خطوة بخطوة لأهم الأقسام — ابدأ من هنا لو أول مرة تستخدم التطبيق.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="guide_steps_t">الأقسام الأساسية</h2>
+      <div class="guide-steps">
+        <div class="guide-step"><h3 data-i18n="guide_s1_t">1 — الموظفون</h3><p data-i18n="guide_s1_b">افتح تبويب «الموظفون»، واضغط «إضافة موظف» واملأ الاسم والقسم والراتب الأساسي، ثم احفظ. يظهر الموظف في الجدول، ومن هناك تعدّل بياناته أو تطبع ملفه.</p></div>
+        <div class="guide-step"><h3 data-i18n="guide_s2_t">2 — الحضور</h3><p data-i18n="guide_s2_b">افتح تبويب «الحضور»، واختر التاريخ، ثم سجّل كل موظف: حاضر أو غائب أو متأخر. ومن الصفحة الرئيسية اضغط «تسجيل حضور» للانتقال السريع إلى هنا.</p></div>
+        <div class="guide-step"><h3 data-i18n="guide_s3_t">3 — الرواتب</h3><p data-i18n="guide_s3_b">افتح تبويب «الرواتب»، واختر الشهر، ثم اضغط «تشغيل الرواتب الجماعية». يحسب التطبيق الراتب الأساسي والإضافي والسلف والتأمينات والضريبة تلقائياً، ويمكنك طباعة كشف الراتب لكل موظف.</p></div>
+        <div class="guide-step"><h3 data-i18n="guide_s4_t">4 — الإجازات</h3><p data-i18n="guide_s4_b">افتح تبويب «الإجازات»، وسجّل طلب إجازة جديد: الموظف ونوع الإجازة وتواريخها. تظهر الطلبات المعلّقة في الصفحة الرئيسية للاعتماد أو الرفض، ويُخصم الرصيد تلقائياً.</p></div>
+        <div class="guide-step"><h3 data-i18n="guide_s5_t">5 — وجبات رمضان</h3><p data-i18n="guide_s5_b">في رمضان افتح تبويب «وجبات رمضان»، وسجّل كل يوم عدد الحاضرين في الشيفت الثاني. تُحسب الوجبة والعصير تلقائياً (واحد لكل حاضر)، واطبع ورقة اليوم أو الملف الشهري كاملاً.</p></div>
+        <div class="guide-step"><h3 data-i18n="guide_s6_t">6 — التقارير</h3><p data-i18n="guide_s6_b">افتح تبويب «التقارير»، واختر الشهر، وستجد تقريراً شهرياً جاهزاً للطباعة والتصدير: الحضور والإجازات والرواتب والإضافي والسلف في مكان واحد.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="guide_tips_t">نصائح سريعة</h2>
+      <ul class="upd-list">
+        <li data-i18n="guide_tip1">كل بياناتك محفوظة في متصفحك فقط — صدّر نسخة احتياطية JSON من الصفحة الرئيسية بانتظام.</li>
+        <li data-i18n="guide_tip2">بدّل اللغة من زر اللغة في الأعلى، وبدّل الوضع الليلي من زر «الوضع الليلي».</li>
+        <li data-i18n="guide_tip3">لو دورك «موظف» سترى تبويب «ملفي» لعرض بياناتك وكشف راتبك — بدون تعديل.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Employee file modal -->
   <div id="empFileModal" class="modal-overlay noprint" style="display:none" onclick="if(event.target===this) closeEmpFile()">
     <div class="modal" role="dialog" aria-modal="true">
@@ -1486,7 +1647,9 @@
   </div>
 </main>
 <footer>
-  Developed by Amr Mahdey
+  <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg>
+  <p>Developed by Amr Mahdey</p>
+  <p>© Amr Mahdey — جميع الحقوق محفوظة</p>
 </footer>
 
 <!-- ============ Security lock overlay ============ -->
@@ -1511,6 +1674,13 @@
 
 <script>
 var KEY = 'hr-app.v1';
+/* ROUND19-LANG-7 v1: 7-language UI (ar/en/fr/it/es/de/tr). Shared choice
+   key 'amr-lang-v1' (same key in all three apps); legacy KEY+'-lang'
+   is still read once for migration and still written for compat. */
+var LANGS7 = ['ar', 'en', 'fr', 'it', 'es', 'de', 'tr'];
+var LANG_NAMES = {ar:'العربية', en:'English', fr:'Français', it:'Italiano', es:'Español', de:'Deutsch', tr:'Türkçe'};
+var LANG5_KEY = 'amr-lang-v1';
+var DARK_LABELS = {ar:{dark:'الوضع الليلي',light:'الوضع الفاتح'},en:{dark:'Dark mode',light:'Light mode'},fr:{dark:'Mode sombre',light:'Mode clair'},it:{dark:'Modalità scura',light:'Modalità chiara'},es:{dark:'Modo oscuro',light:'Modo claro'},de:{dark:'Dunkelmodus',light:'Hellmodus'},tr:{dark:'Koyu mod',light:'Açık mod'}};
 var data = null;
 var editingId = null;
 
@@ -1591,7 +1761,7 @@ var SHIFTS = {
   rotating:{ar:'متناوبة (دوّارة)', en:'Rotating'},
   ramadan:{ar:'رمضان (ساعات مخفّضة)', en:'Ramadan (reduced hours)'}
 };
-function shiftLabel(e){ var k = e.shift==='shift16' ? 'night12' : e.shift; var s = SHIFTS[k] || SHIFTS.day; return lang==='en' ? s.en : s.ar; }
+function shiftLabel(e){ var k = e.shift==='shift16' ? 'night12' : e.shift; var s = SHIFTS[k] || SHIFTS.day; return lang!=='ar' ? s.en : s.ar; }
 /* Annual income tax on annual taxable income (after exemption, floored
    to the nearest EGP 10). Applies the bracket-elimination tables of
    Law 7/2024 for net income above EGP 600,000. */
@@ -2201,9 +2371,17 @@ function clearAll(){
 
 function showTab(name){
   if (currentRole!=='admin' && (name==='payroll' || name==='settings' || name==='eos' || name==='insurance' || name==='laborfile' || name==='analytics' || name==='contracts' || name==='investigations' || name==='closing')) name = currentRole==='employee' ? 'myfile' : 'dashboard';
+  /* Round 19 guard: resolve the panel BEFORE stripping .on from every tab.
+     An unknown name used to throw on null.classList AFTER all tabs had
+     lost .on, leaving the whole main area blank white (same failure class
+     as the NetTools blank-tab reports). Unknown names now fall back to
+     the dashboard instead of blanking the app. */
+  var panel = document.getElementById('tab-'+name);
+  if (!panel){ name = 'dashboard'; panel = document.getElementById('tab-dashboard'); }
+  if (!panel) return;
   var tabs = document.querySelectorAll('.tab');
   for (var i=0;i<tabs.length;i++) tabs[i].classList.remove('on');
-  document.getElementById('tab-'+name).classList.add('on');
+  panel.classList.add('on');
   var btns = document.querySelectorAll('#nav button');
   for (var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-t')===name);
   var activeBtn = document.querySelector('#nav button.on');
@@ -2240,7 +2418,6 @@ function showTab(name){
 
 function renderAll(){
   document.getElementById('demoBanner').style.display = data.demo ? 'block' : 'none';
-  document.getElementById('todayLbl').textContent = todayStr();
   document.getElementById('attDate').value = todayStr();
   document.getElementById('repMonth').value = monthStr();
   document.getElementById('payMonth').value = monthStr();
@@ -2290,7 +2467,23 @@ function renderDashboard(){
   document.getElementById('sumAdv').textContent = ded;
   document.getElementById('sumDays').textContent = days;
   document.getElementById('sumNight').textContent = night;
+  var lvToday = 0;
+  for (var r2=0;r2<data.leaves.length;r2++){ var lv = data.leaves[r2]; if (lv.status==='approved' && lv.from<=today && today<=lv.to) lvToday++; }
+  var tdP = document.getElementById('tdPresent'); if (tdP) tdP.textContent = present;
+  var tdL = document.getElementById('tdLeaves'); if (tdL) tdL.textContent = lvToday;
+  var tdPe = document.getElementById('tdPending'); if (tdPe) tdPe.textContent = pending;
+  var hd = document.getElementById('dashHeadSub');
+  if (hd){ var sh = dominantShiftToday(); hd.textContent = weekdayName(today) + ' · ' + today + (sh ? ' • ' + t('dash_head_shift') + ': ' + sh : ''); }
   renderAlerts();
+}
+
+/* Dominant shift scheduled today (read-only roster read; no calculation change) */
+function dominantShiftToday(){
+  var today = todayStr(); var counts = {}; var best = null, bestN = 0;
+  var rm = rosterGet(monthStr());
+  for (var eid in rm){ var cell = rm[eid]; if (!cell) continue; var k = cell[today]; if (!k) continue; if (k==='shift16') k = 'night12'; counts[k] = (counts[k]||0) + 1; if (counts[k] > bestN){ bestN = counts[k]; best = k; } }
+  if (!best || !SHIFTS[best]) return '';
+  return lang!=='ar' ? SHIFTS[best].en : SHIFTS[best].ar;
 }
 
 /* ---------- Employees ---------- */
@@ -3429,7 +3622,7 @@ function docStatus(d){
   var today = todayStr();
   if (d.expiryDate < today) return {label:stx('expired'), cls:'rejected'};
   var diff = Math.round((new Date(d.expiryDate+'T00:00:00') - new Date(today+'T00:00:00'))/86400000);
-  if (diff <= 30) return {label:(lang==='en' ? 'Expires in '+diff+' days' : 'ينتهي خلال '+diff+' يوم'), cls:'late'};
+  if (diff <= 30) return {label:(lang!=='ar' ? 'Expires in '+diff+' days' : 'ينتهي خلال '+diff+' يوم'), cls:'late'};
   return {label:stx('valid'), cls:'approved'};
 }
 function addDocument(){
@@ -3556,7 +3749,7 @@ function missingDocs(c){
   }
   return miss;
 }
-function listSep(){ return lang==='en' ? ', ' : '، '; }
+function listSep(){ return lang!=='ar' ? ', ' : '، '; }
 /* Enable/disable the conditional checkboxes in the candidate form and
    show a "not required" note when the condition does not apply. */
 function updateRcDocStates(){
@@ -3878,12 +4071,12 @@ function printInsurance(){
 }
 
 /* ---------- Public holidays ---------- */
-function holName(h){ return (lang==='en' && h.nameEn) ? h.nameEn : h.name; }
+function holName(h){ return (lang!=='ar' && h.nameEn) ? h.nameEn : h.name; }
 function weekdayName(dateStr){
   var daysAr = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   var daysEn = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var d = new Date(dateStr + 'T00:00:00');
-  return (lang==='en' ? daysEn : daysAr)[d.getDay()];
+  return (lang!=='ar' ? daysEn : daysAr)[d.getDay()];
 }
 function holidaysBetween(from, to){
   if (!from || !to || to < from) return [];
@@ -3946,8 +4139,8 @@ function delHoliday(id){
 }
 
 /* ---------- Labor office file ---------- */
-function laborName(it){ return (lang==='en' && it.nameEn) ? it.nameEn : it.name; }
-function laborDesc(it){ return (lang==='en' && it.descEn) ? it.descEn : (it.desc || ''); }
+function laborName(it){ return (lang!=='ar' && it.nameEn) ? it.nameEn : it.name; }
+function laborDesc(it){ return (lang!=='ar' && it.descEn) ? it.descEn : (it.desc || ''); }
 function laborReadiness(){
   var total = data.laborFile.length, ready = 0;
   for (var i=0;i<total;i++) if (data.laborFile[i].status==='ready') ready++;
@@ -4026,7 +4219,7 @@ function importBackup(ev){
 /* ================= Round 3: roster, analytics, contracts, training ================= */
 
 var SHIFT_SHORT = {day:{ar:'ص',en:'D'}, evening:{ar:'م',en:'E'}, night:{ar:'ل',en:'N'}, day12:{ar:'12ن',en:'12D'}, night12:{ar:'12ل',en:'12N'}, shift16:{ar:'12ل+',en:'12N+'}, rotating:{ar:'دوّارة',en:'Rot'}, ramadan:{ar:'رم',en:'Ram'}};
-function shiftShort(k){ var o = SHIFT_SHORT[k]; if (!o) return k; return lang==='en' ? o.en : o.ar; }
+function shiftShort(k){ var o = SHIFT_SHORT[k]; if (!o) return k; return lang!=='ar' ? o.en : o.ar; }
 function rosterGet(m){ return (data.roster && data.roster[m]) || {}; }
 function daysInMonth(m){ var y=+m.slice(0,4), mo=+m.slice(5,7); return new Date(y, mo, 0).getDate(); }
 function overlapDays(a1,a2,b1,b2){ var s = a1>b1?a1:b1, e = a2<b2?a2:b2; if (e<s) return 0; return daysBetween(s,e); }
@@ -5037,78 +5230,123 @@ function applyRole(){
 
 /* ---------- Language & dark mode ---------- */
 var lang = 'ar';
-try { lang = localStorage.getItem(KEY + '-lang') || 'ar'; } catch(e){}
+try { var __hl5 = localStorage.getItem(LANG5_KEY); if (__hl5 && LANGS7.indexOf(__hl5) >= 0) { lang = __hl5; } else { lang = localStorage.getItem(KEY + '-lang') || 'ar'; } } catch(e){}
 var darkMode = false;
-try { darkMode = localStorage.getItem(KEY + '-dark') === '1'; } catch(e){}
+try { var _savedDark = localStorage.getItem(KEY + '-dark'); darkMode = _savedDark === null ? (window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false) : _savedDark === '1'; } catch(e){}
 var I18N = {
-  app_title:{ar:'تطبيق الموارد البشرية', en:'HR Management App'},
-  app_sub:{ar:'الموظفون • الحضور • الإجازات • السلف • الرواتب • الساعات الإضافية • الأقسام • المستندات • الجزاءات والمكافآت • التقييم • التقارير الشهرية', en:'Employees • Attendance • Leaves • Advances • Payroll • Overtime • Departments • Documents • Penalties & Bonuses • Evaluations • Monthly Reports'},
-  nav_dashboard:{ar:'الرئيسية', en:'Dashboard'},
-  nav_employees:{ar:'الموظفون', en:'Employees'},
-  nav_attendance:{ar:'الحضور', en:'Attendance'},
-  nav_leaves:{ar:'الإجازات', en:'Leaves'},
-  nav_advances:{ar:'السلف', en:'Advances'},
-  nav_payroll:{ar:'الرواتب', en:'Payroll'},
-  nav_overtime:{ar:'الساعات الإضافية', en:'Overtime'},
-  nav_departments:{ar:'الأقسام', en:'Departments'},
-  nav_documents:{ar:'المستندات والعقود', en:'Documents & Contracts'},
-  nav_penalties:{ar:'الجزاءات والمكافآت', en:'Penalties & Bonuses'},
-  nav_evaluations:{ar:'تقييم الأداء', en:'Evaluations'},
-  nav_reports:{ar:'التقارير', en:'Reports'},
-  nav_recruitment:{ar:'التوظيف', en:'Recruitment'},
-  nav_settings:{ar:'الإعدادات', en:'Settings'},
-  nav_myfile:{ar:'ملفي', en:'My file'},
-  role_admin:{ar:'مسؤول', en:'Admin'},
-  role_manager:{ar:'مدير', en:'Manager'},
-  role_employee:{ar:'موظف', en:'Employee'},
-  dash_alerts:{ar:'التنبيهات', en:'Alerts'},
-  dash_month:{ar:'ملخص الشهر الحالي', en:'Current month summary'},
-  dash_ot:{ar:'إجمالي ساعات العمل الإضافية هذا الشهر:', en:'Total overtime hours this month:'},
-  dash_adv:{ar:'إجمالي خصومات السلف هذا الشهر:', en:'Total advance deductions this month:'},
-  dash_days:{ar:'أيام الحضور المسجلة هذا الشهر:', en:'Attendance days recorded this month:'},
-  dash_night:{ar:'موظفو الوردية الليلية:', en:'Night-shift employees:'},
-  dash_today:{ar:'التاريخ اليوم:', en:'Today:'},
-  dash_data:{ar:'إدارة البيانات', en:'Data management'},
-  dash_data_note:{ar:'كل البيانات محفوظة في متصفحك فقط (localStorage) — لا تُرسل لأي خادم.', en:'All data is stored only in your browser (localStorage) — nothing is sent to any server.'},
-  dash_demo:{ar:'تحميل بيانات تجريبية', en:'Load demo data'},
-  dash_clear:{ar:'مسح كل البيانات', en:'Clear all data'},
-  dash_backup:{ar:'تصدير نسخة احتياطية JSON', en:'Export JSON backup'},
-  dash_import:{ar:'استيراد نسخة احتياطية', en:'Import backup'},
-  dash_sections:{ar:'كل أقسام التطبيق', en:'All app sections'},
-  dash_open:{ar:'فتح', en:'Open'},
-  dash_grp_emp:{ar:'الموظفون', en:'Employees'},
-  dash_grp_att:{ar:'الحضور والإجازات', en:'Attendance & Leaves'},
-  dash_grp_pay:{ar:'الرواتب والمزايا', en:'Payroll & Benefits'},
-  dash_grp_legal:{ar:'المستندات والقانون', en:'Documents & Legal'},
-  dash_grp_tools:{ar:'أدوات الموارد البشرية', en:'HR Tools'},
-  dash_sec_dashboard:{ar:'نظرة عامة: مؤشرات اليوم وتنبيهاتك وملخص الشهر.', en:'Overview: today indicators, your alerts and the month summary.'},
-  dash_sec_myfile:{ar:'ملفك الشخصي وكشف راتبك وإجازاتك ومستنداتك.', en:'Your personal file, payslip, leaves and documents.'},
-  dash_sec_employees:{ar:'ملفات الموظفين وبياناتهم وعقودهم.', en:'Employee files, details and contracts.'},
-  dash_sec_departments:{ar:'أقسام الشركة وهيكلها التنظيمي.', en:'Company departments and structure.'},
-  dash_sec_recruitment:{ar:'المرشحون ومسوغات التعيين ومتابعة فترة الاختبار.', en:'Candidates, hiring documents and probation follow-up.'},
-  dash_sec_evaluations:{ar:'تقييم أداء الموظفين الدوري.', en:'Periodic employee performance evaluations.'},
-  dash_sec_training:{ar:'الدورات التدريبية والشهادات وتواريخ انتهائها.', en:'Training courses, certificates and expiry dates.'},
-  dash_sec_attendance:{ar:'تسجيل الحضور والانصراف اليومي.', en:'Daily check-in and check-out records.'},
-  dash_sec_leaves:{ar:'طلبات الإجازات وأرصدتها واعتمادها.', en:'Leave requests, balances and approvals.'},
-  dash_sec_holidays:{ar:'الإجازات الرسمية وتقويم العطلات.', en:'Public holidays and the holiday calendar.'},
-  dash_sec_roster:{ar:'جدول الورديات والمناوبات.', en:'Shift and rota schedules.'},
-  dash_sec_ramadan:{ar:'مواعيد رمضان وخطط العمل الموسمية.', en:'Ramadan timings and seasonal work plans.'},
-  dash_sec_meals:{ar:'وجبات رمضان اليومية للشيفت التاني: العدد والملفات.', en:'Daily Ramadan meals for the second shift: headcounts and files.'},
-  dash_sec_buslines:{ar:'خطوط الباصات والسائقون والركاب.', en:'Bus lines, drivers and riders.'},
-  dash_sec_payroll:{ar:'حساب الرواتب الشهرية وكشوف الصرف.', en:'Monthly payroll calculation and payslips.'},
-  dash_sec_overtime:{ar:'تسجيل الساعات الإضافية وحساب قيمتها.', en:'Overtime hours recording and pay.'},
-  dash_sec_advances:{ar:'السلف والخصومات والأقساط الشهرية.', en:'Advances, deductions and monthly instalments.'},
-  dash_sec_insurance:{ar:'التأمينات الاجتماعية والأجور التأمينية.', en:'Social insurance and insurable wages.'},
-  dash_sec_eos:{ar:'حساب مكافأة نهاية الخدمة.', en:'End-of-service benefit calculation.'},
-  dash_sec_documents:{ar:'مستندات الموظفين وصلاحيتها.', en:'Employee documents and their validity.'},
-  dash_sec_contracts:{ar:'إنشاء عقود العمل وطباعتها.', en:'Create and print employment contracts.'},
-  dash_sec_laborfile:{ar:'ملف مكتب العمل ونسبة اكتماله.', en:'Labour office file and its completeness.'},
-  dash_sec_investigations:{ar:'التحقيقات والإنذارات والجزاءات الإدارية.', en:'Investigations, warnings and disciplinary actions.'},
-  dash_sec_penalties:{ar:'الجزاءات والمكافآت الشهرية.', en:'Monthly penalties and bonuses.'},
-  dash_sec_analytics:{ar:'تحليلات الموارد البشرية ومؤشراتها.', en:'HR analytics and indicators.'},
-  dash_sec_reports:{ar:'التقارير الشهرية والتصدير.', en:'Monthly reports and export.'},
-  dash_sec_closing:{ar:'إقفال الشهر ومراجعة الرواتب والحضور.', en:'Month-end closing and payroll and attendance review.'},
-  dash_sec_settings:{ar:'إعدادات الرواتب والتأمينات والأمان.', en:'Payroll, insurance and security settings.'},
+  app_title:{ar:'تطبيق الموارد البشرية', en:'HR Management App', fr:'Application de gestion RH', it:'App gestione HR', es:'App de gestión de RR. HH.', de:'HR-Verwaltungs-App', tr:'İK Yönetim Uygulaması'},
+  app_sub:{ar:'الموظفون • الحضور • الإجازات • السلف • الرواتب • الساعات الإضافية • الأقسام • المستندات • الجزاءات والمكافآت • التقييم • التقارير الشهرية', en:'Employees • Attendance • Leaves • Advances • Payroll • Overtime • Departments • Documents • Penalties & Bonuses • Evaluations • Monthly Reports', fr:'Employés • Présences • Congés • Avances • Paie • Heures supplémentaires • Départements • Documents • Sanctions et primes • Évaluations • Rapports mensuels', it:'Dipendenti • Presenze • Ferie • Anticipi • Buste paga • Straordinari • Reparti • Documenti • Sanzioni e premi • Valutazioni • Report mensili', es:'Empleados • Asistencia • Permisos • Anticipos • Nómina • Horas extra • Departamentos • Documentos • Sanciones y bonificaciones • Evaluaciones • Informes mensuales', de:'Mitarbeiter • Anwesenheit • Urlaub • Vorschüsse • Gehalt • Überstunden • Abteilungen • Dokumente • Strafen und Boni • Bewertungen • Monatsberichte', tr:'Çalışanlar • Devam • İzinler • Avanslar • Maaş • Fazla Mesai • Departmanlar • Belgeler • Cezalar ve Primler • Değerlendirmeler • Aylık Raporlar'},
+  nav_dashboard:{ar:'الرئيسية', en:'Dashboard', fr:'Tableau de bord', it:'Dashboard', es:'Panel principal', de:'Übersicht', tr:'Panel'},
+  nav_employees:{ar:'الموظفون', en:'Employees', fr:'Employés', it:'Dipendenti', es:'Empleados', de:'Mitarbeiter', tr:'Çalışanlar'},
+  nav_attendance:{ar:'الحضور', en:'Attendance', fr:'Présences', it:'Presenze', es:'Asistencia', de:'Anwesenheit', tr:'Devam'},
+  nav_leaves:{ar:'الإجازات', en:'Leaves', fr:'Congés', it:'Ferie', es:'Permisos', de:'Urlaub', tr:'İzinler'},
+  nav_advances:{ar:'السلف', en:'Advances', fr:'Avances', it:'Anticipi', es:'Anticipos', de:'Vorschüsse', tr:'Avanslar'},
+  nav_payroll:{ar:'الرواتب', en:'Payroll', fr:'Paie', it:'Buste paga', es:'Nómina', de:'Gehalt', tr:'Maaş'},
+  nav_overtime:{ar:'الساعات الإضافية', en:'Overtime', fr:'Heures supplémentaires', it:'Straordinari', es:'Horas extra', de:'Überstunden', tr:'Fazla Mesai'},
+  nav_departments:{ar:'الأقسام', en:'Departments', fr:'Départements', it:'Reparti', es:'Departamentos', de:'Abteilungen', tr:'Departmanlar'},
+  nav_documents:{ar:'المستندات والعقود', en:'Documents & Contracts', fr:'Documents et contrats', it:'Documenti e contratti', es:'Documentos y contratos', de:'Dokumente und Verträge', tr:'Belgeler ve Sözleşmeler'},
+  nav_penalties:{ar:'الجزاءات والمكافآت', en:'Penalties & Bonuses', fr:'Sanctions et primes', it:'Sanzioni e premi', es:'Sanciones y bonificaciones', de:'Strafen und Boni', tr:'Cezalar ve Primler'},
+  nav_evaluations:{ar:'تقييم الأداء', en:'Evaluations', fr:'Évaluations', it:'Valutazioni', es:'Evaluaciones', de:'Bewertungen', tr:'Değerlendirmeler'},
+  nav_reports:{ar:'التقارير', en:'Reports', fr:'Rapports', it:'Report', es:'Informes', de:'Berichte', tr:'Raporlar'},
+  nav_recruitment:{ar:'التوظيف', en:'Recruitment', fr:'Recrutement', it:'Selezione', es:'Contratación', de:'Einstellung', tr:'İşe Alım'},
+  nav_settings:{ar:'الإعدادات', en:'Settings', fr:'Paramètres', it:'Impostazioni', es:'Ajustes', de:'Einstellungen', tr:'Ayarlar'},
+  /* Round 20: whatsnew + guide nav */
+  nav_whatsnew:{ar:'ما الجديد',en:'What\'s new',fr:'Nouveautés',it:'Novità',es:'Novedades',de:'Neuigkeiten',tr:'Yenilikler'},
+  nav_guide:{ar:'كيف تستخدم التطبيق',en:'How to use the app',fr:'Comment utiliser l\'application',it:'Come usare l\'app',es:'Cómo usar la aplicación',de:'So benutzen Sie die App',tr:'Uygulama nasıl kullanılır'},
+  nav_myfile:{ar:'ملفي', en:'My file', fr:'Mon dossier', it:'Il mio fascicolo', es:'Mi expediente', de:'Meine Akte', tr:'Dosyam'},
+  role_admin:{ar:'مسؤول', en:'Admin', fr:'Administrateur', it:'Amministratore', es:'Administrador', de:'Administrator', tr:'Yönetici'},
+  role_manager:{ar:'مدير', en:'Manager', fr:'Responsable', it:'Responsabile', es:'Gerente', de:'Manager', tr:'Müdür'},
+  role_employee:{ar:'موظف', en:'Employee', fr:'Employé', it:'Dipendente', es:'Empleado', de:'Mitarbeiter', tr:'Çalışan'},
+  dash_alerts:{ar:'التنبيهات', en:'Alerts', fr:'Alertes', it:'Avvisi', es:'Alertas', de:'Hinweise', tr:'Uyarılar'},
+  dash_month:{ar:'ملخص الشهر الحالي', en:'Current month summary', fr:'Résumé du mois en cours', it:'Riepilogo del mese corrente', es:'Resumen del mes actual', de:'Zusammenfassung des laufenden Monats', tr:'Bu ayın özeti'},
+  dash_ot:{ar:'إجمالي ساعات العمل الإضافية هذا الشهر:', en:'Total overtime hours this month:', fr:'Total des heures supplémentaires ce mois-ci :', it:'Totale ore di straordinario questo mese:', es:'Total de horas extra este mes:', de:'Gesamte Überstunden in diesem Monat:', tr:'Bu ayki toplam fazla mesai saati:'},
+  dash_adv:{ar:'إجمالي خصومات السلف هذا الشهر:', en:'Total advance deductions this month:', fr:'Total des retenues sur avances ce mois-ci :', it:'Totale trattenute per anticipi questo mese:', es:'Total de deducciones por anticipos este mes:', de:'Gesamte Vorschussabzüge in diesem Monat:', tr:'Bu ayki toplam avans kesintileri:'},
+  dash_days:{ar:'أيام الحضور المسجلة هذا الشهر:', en:'Attendance days recorded this month:', fr:'Jours de présence enregistrés ce mois-ci :', it:'Giorni di presenza registrati questo mese:', es:'Días de asistencia registrados este mes:', de:'Anwesenheitstage in diesem Monat:', tr:'Bu ay kaydedilen devam günleri:'},
+  dash_night:{ar:'موظفو الوردية الليلية:', en:'Night-shift employees:', fr:'Employés de nuit :', it:'Dipendenti del turno notturno:', es:'Empleados del turno nocturno:', de:'Mitarbeiter der Nachtschicht:', tr:'Gece vardiyası çalışanları:'},
+  dash_today:{ar:'التاريخ اليوم:', en:'Today:', fr:'Aujourd\'hui :', it:'Oggi:', es:'Hoy:', de:'Heute:', tr:'Bugün:'},
+  dash_head_shift:{ar:'وردية اليوم', en:"Today's shift"},
+  dash_today_title:{ar:'اليوم', en:'Today', fr:'Aujourd\'hui', it:'Oggi', es:'Hoy', de:'Heute', tr:'Bugün'},
+  dash_today_att:{ar:'حاضرون اليوم', en:'Present today', fr:'Présents aujourd\'hui', it:'Presenti oggi', es:'Presentes hoy', de:'Heute anwesend', tr:'Bugün mevcut'},
+  dash_today_lv:{ar:'في إجازة اليوم', en:'On leave today', fr:'En congé aujourd\'hui', it:'In ferie oggi', es:'De permiso hoy', de:'Heute im Urlaub', tr:'Bugün izinli'},
+  dash_today_pend:{ar:'موافقات معلّقة', en:'Pending approvals', fr:'Approbations en attente', it:'Approvazioni in sospeso', es:'Aprobaciones pendientes', de:'Ausstehende Genehmigungen', tr:'Bekleyen onaylar'},
+  dash_qa_att:{ar:'تسجيل حضور', en:'Record attendance', fr:'Enregistrer une présence', it:'Registra presenza', es:'Registrar asistencia', de:'Anwesenheit erfassen', tr:'Devam kaydet'},
+  dash_qa_emp:{ar:'إضافة موظف', en:'Add employee', fr:'Ajouter un employé', it:'Aggiungi dipendente', es:'Agregar empleado', de:'Mitarbeiter hinzufügen', tr:'Çalışan ekle'},
+  dash_qa_leave:{ar:'طلب إجازة جديد', en:'New leave request', fr:'Nouvelle demande de congé', it:'Nuova richiesta di ferie', es:'Nueva solicitud de permiso', de:'Neuer Urlaubsantrag', tr:'Yeni izin talebi'},
+  dash_data:{ar:'إدارة البيانات', en:'Data management', fr:'Gestion des données', it:'Gestione dati', es:'Gestión de datos', de:'Datenverwaltung', tr:'Veri yönetimi'},
+  dash_data_note:{ar:'كل البيانات محفوظة في متصفحك فقط (localStorage) — لا تُرسل لأي خادم.', en:'All data is stored only in your browser (localStorage) — nothing is sent to any server.', fr:'Toutes les données sont stockées uniquement dans votre navigateur (localStorage) — rien n\'est envoyé à un serveur.', it:'Tutti i dati sono salvati solo nel tuo browser (localStorage) — nulla viene inviato ad alcun server.', es:'Todos los datos se guardan solo en tu navegador (localStorage) — no se envía nada a ningún servidor.', de:'Alle Daten werden nur in deinem Browser gespeichert (localStorage) — nichts wird an einen Server gesendet.', tr:'Tüm veriler yalnızca tarayıcında saklanır (localStorage) — hiçbir sunucuya gönderilmez.'},
+  dash_demo:{ar:'تحميل بيانات تجريبية', en:'Load demo data', fr:'Charger des données de démonstration', it:'Carica dati dimostrativi', es:'Cargar datos de demostración', de:'Demodaten laden', tr:'Deneme verilerini yükle'},
+  dash_clear:{ar:'مسح كل البيانات', en:'Clear all data', fr:'Effacer toutes les données', it:'Cancella tutti i dati', es:'Borrar todos los datos', de:'Alle Daten löschen', tr:'Tüm verileri temizle'},
+  dash_backup:{ar:'تصدير نسخة احتياطية JSON', en:'Export JSON backup', fr:'Exporter une sauvegarde JSON', it:'Esporta backup JSON', es:'Exportar copia de seguridad JSON', de:'JSON-Sicherung exportieren', tr:'JSON yedeğini dışa aktar'},
+  dash_import:{ar:'استيراد نسخة احتياطية', en:'Import backup', fr:'Importer une sauvegarde', it:'Importa backup', es:'Importar copia de seguridad', de:'Sicherung importieren', tr:'Yedeği içe aktar'},
+  dash_sections:{ar:'كل أقسام التطبيق', en:'All app sections', fr:'Toutes les sections de l\'application', it:'Tutte le sezioni dell\'app', es:'Todas las secciones de la app', de:'Alle Bereiche der App', tr:'Uygulamanın tüm bölümleri'},
+  dash_open:{ar:'فتح', en:'Open', fr:'Ouvrir', it:'Apri', es:'Abrir', de:'Öffnen', tr:'Aç'},
+  dash_grp_emp:{ar:'الموظفون', en:'Employees', fr:'Employés', it:'Dipendenti', es:'Empleados', de:'Mitarbeiter', tr:'Çalışanlar'},
+  dash_grp_att:{ar:'الحضور والإجازات', en:'Attendance & Leaves', fr:'Présences et congés', it:'Presenze e ferie', es:'Asistencia y permisos', de:'Anwesenheit und Urlaub', tr:'Devam ve İzinler'},
+  dash_grp_pay:{ar:'الرواتب والمزايا', en:'Payroll & Benefits', fr:'Paie et avantages', it:'Buste paga e benefit', es:'Nómina y beneficios', de:'Gehalt und Leistungen', tr:'Maaş ve Haklar'},
+  dash_grp_legal:{ar:'المستندات والقانون', en:'Documents & Legal', fr:'Documents et juridique', it:'Documenti e aspetti legali', es:'Documentos y legal', de:'Dokumente und Rechtliches', tr:'Belgeler ve Hukuk'},
+  dash_grp_tools:{ar:'أدوات الموارد البشرية', en:'HR Tools', fr:'Outils RH', it:'Strumenti HR', es:'Herramientas de RR. HH.', de:'HR-Werkzeuge', tr:'İK Araçları'},
+  dash_sec_dashboard:{ar:'نظرة عامة: مؤشرات اليوم وتنبيهاتك وملخص الشهر.', en:'Overview: today indicators, your alerts and the month summary.', fr:'Aperçu : indicateurs du jour, vos alertes et le résumé du mois.', it:'Panoramica: indicatori di oggi, i tuoi avvisi e il riepilogo del mese.', es:'Resumen: indicadores de hoy, tus alertas y el resumen del mes.', de:'Überblick: heutige Kennzahlen, deine Hinweise und die Monatszusammenfassung.', tr:'Genel bakış: bugünün göstergeleri, uyarıların ve ay özeti.'},
+  dash_sec_myfile:{ar:'ملفك الشخصي وكشف راتبك وإجازاتك ومستنداتك.', en:'Your personal file, payslip, leaves and documents.', fr:'Votre dossier personnel, fiche de paie, congés et documents.', it:'Il tuo fascicolo personale, busta paga, ferie e documenti.', es:'Tu expediente personal, nómina, permisos y documentos.', de:'Deine Personalakte, Gehaltsabrechnung, Urlaub und Dokumente.', tr:'Kişisel dosyan, maaş bordron, izinlerin ve belgelerin.'},
+  dash_sec_employees:{ar:'ملفات الموظفين وبياناتهم وعقودهم.', en:'Employee files, details and contracts.', fr:'Dossiers des employés, détails et contrats.', it:'Schede dei dipendenti, dettagli e contratti.', es:'Expedientes de los empleados, detalles y contratos.', de:'Personalakten, Details und Verträge.', tr:'Çalışan dosyaları, ayrıntılar ve sözleşmeler.'},
+  dash_sec_departments:{ar:'أقسام الشركة وهيكلها التنظيمي.', en:'Company departments and structure.', fr:'Départements de l\'entreprise et structure.', it:'Reparti aziendali e struttura.', es:'Departamentos de la empresa y estructura.', de:'Abteilungen und Struktur des Unternehmens.', tr:'Şirket departmanları ve yapısı.'},
+  dash_sec_recruitment:{ar:'المرشحون ومسوغات التعيين ومتابعة فترة الاختبار.', en:'Candidates, hiring documents and probation follow-up.', fr:'Candidats, documents d\'embauche et suivi de la période d\'essai.', it:'Candidati, documenti di assunzione e follow-up del periodo di prova.', es:'Candidatos, documentos de contratación y seguimiento del período de prueba.', de:'Bewerber, Einstellungsunterlagen und Probezeit-Nachverfolgung.', tr:'Adaylar, işe alım belgeleri ve deneme süresi takibi.'},
+  dash_sec_evaluations:{ar:'تقييم أداء الموظفين الدوري.', en:'Periodic employee performance evaluations.', fr:'Évaluations périodiques de la performance des employés.', it:'Valutazioni periodiche delle prestazioni dei dipendenti.', es:'Evaluaciones periódicas del desempeño de los empleados.', de:'Regelmäßige Leistungsbeurteilungen der Mitarbeiter.', tr:'Çalışanların periyodik performans değerlendirmeleri.'},
+  dash_sec_training:{ar:'الدورات التدريبية والشهادات وتواريخ انتهائها.', en:'Training courses, certificates and expiry dates.', fr:'Formations, certificats et dates d\'expiration.', it:'Corsi di formazione, certificati e date di scadenza.', es:'Cursos de formación, certificados y fechas de vencimiento.', de:'Schulungen, Zertifikate und Ablaufdaten.', tr:'Eğitim kursları, sertifikalar ve bitiş tarihleri.'},
+  dash_sec_attendance:{ar:'تسجيل الحضور والانصراف اليومي.', en:'Daily check-in and check-out records.', fr:'Enregistrements quotidiens d\'arrivée et de départ.', it:'Registrazioni giornaliere di entrata e uscita.', es:'Registros diarios de entrada y salida.', de:'Tägliche Aufzeichnungen von An- und Abmeldung.', tr:'Günlük giriş ve çıkış kayıtları.'},
+  dash_sec_leaves:{ar:'طلبات الإجازات وأرصدتها واعتمادها.', en:'Leave requests, balances and approvals.', fr:'Demandes de congés, soldes et approbations.', it:'Richieste di ferie, saldi e approvazioni.', es:'Solicitudes de permisos, saldos y aprobaciones.', de:'Urlaubsanträge, Salden und Genehmigungen.', tr:'İzin talepleri, bakiyeler ve onaylar.'},
+  dash_sec_holidays:{ar:'الإجازات الرسمية وتقويم العطلات.', en:'Public holidays and the holiday calendar.', fr:'Jours fériés et calendrier des congés.', it:'Festività e calendario delle ferie.', es:'Días festivos y calendario de vacaciones.', de:'Feiertage und Ferienkalender.', tr:'Resmî tatiller ve tatil takvimi.'},
+  dash_sec_roster:{ar:'جدول الورديات والمناوبات.', en:'Shift and rota schedules.', fr:'Planning des équipes et des rotations.', it:'Pianificazione dei turni.', es:'Horarios de turnos.', de:'Schicht- und Dienstpläne.', tr:'Vardiya çizelgeleri.'},
+  dash_sec_ramadan:{ar:'مواعيد رمضان وخطط العمل الموسمية.', en:'Ramadan timings and seasonal work plans.', fr:'Horaires du Ramadan et plans de travail saisonniers.', it:'Orari del Ramadan e piani di lavoro stagionali.', es:'Horarios de Ramadán y planes de trabajo de temporada.', de:'Ramadan-Zeiten und saisonale Arbeitspläne.', tr:'Ramazan saatleri ve sezonluk çalışma planları.'},
+  dash_sec_meals:{ar:'وجبات رمضان اليومية للشيفت التاني: العدد والملفات.', en:'Daily Ramadan meals for the second shift: headcounts and files.', fr:'Repas quotidiens du Ramadan pour la deuxième équipe : effectifs et dossiers.', it:'Pasti giornalieri del Ramadan per il secondo turno: presenze e documenti.', es:'Comidas diarias de Ramadán para el segundo turno: asistencia y archivos.', de:'Tägliche Ramadan-Mahlzeiten für die zweite Schicht: Personenzahlen und Unterlagen.', tr:'İkinci vardiya için günlük Ramazan yemekleri: sayılar ve dosyalar.'},
+  dash_sec_buslines:{ar:'خطوط الباصات والسائقون والركاب.', en:'Bus lines, drivers and riders.', fr:'Lignes de bus, chauffeurs et passagers.', it:'Linee bus, autisti e passeggeri.', es:'Líneas de autobús, conductores y pasajeros.', de:'Buslinien, Fahrer und Fahrgäste.', tr:'Otobüs hatları, sürücüler ve yolcular.'},
+  dash_sec_payroll:{ar:'حساب الرواتب الشهرية وكشوف الصرف.', en:'Monthly payroll calculation and payslips.', fr:'Calcul mensuel de la paie et fiches de paie.', it:'Calcolo mensile delle buste paga.', es:'Cálculo mensual de la nómina y recibos de pago.', de:'Monatliche Gehaltsberechnung und Gehaltsabrechnungen.', tr:'Aylık maaş hesaplaması ve bordrolar.'},
+  dash_sec_overtime:{ar:'تسجيل الساعات الإضافية وحساب قيمتها.', en:'Overtime hours recording and pay.', fr:'Enregistrement des heures supplémentaires et leur paiement.', it:'Registrazione delle ore di straordinario e relativo pagamento.', es:'Registro de horas extra y su pago.', de:'Erfassung der Überstunden und deren Bezahlung.', tr:'Fazla mesai saatlerinin kaydı ve ödemesi.'},
+  dash_sec_advances:{ar:'السلف والخصومات والأقساط الشهرية.', en:'Advances, deductions and monthly instalments.', fr:'Avances, retenues et versements mensuels.', it:'Anticipi, trattenute e rate mensili.', es:'Anticipos, deducciones y cuotas mensuales.', de:'Vorschüsse, Abzüge und Monatsraten.', tr:'Avanslar, kesintiler ve aylık taksitler.'},
+  dash_sec_insurance:{ar:'التأمينات الاجتماعية والأجور التأمينية.', en:'Social insurance and insurable wages.', fr:'Assurance sociale et salaires assurables.', it:'Previdenza sociale e retribuzioni imponibili.', es:'Seguridad social y salarios asegurables.', de:'Sozialversicherung und versicherungspflichtige Löhne.', tr:'Sosyal sigorta ve sigortaya esas ücretler.'},
+  dash_sec_eos:{ar:'حساب مكافأة نهاية الخدمة.', en:'End-of-service benefit calculation.', fr:'Calcul de l\'indemnité de fin de service.', it:'Calcolo del trattamento di fine rapporto.', es:'Cálculo de la indemnización por fin de servicio.', de:'Berechnung der Abfindung bei Dienstende.', tr:'Hizmet sonu tazminatı hesaplaması.'},
+  dash_sec_documents:{ar:'مستندات الموظفين وصلاحيتها.', en:'Employee documents and their validity.', fr:'Documents des employés et leur validité.', it:'Documenti dei dipendenti e loro validità.', es:'Documentos de los empleados y su validez.', de:'Dokumente der Mitarbeiter und ihre Gültigkeit.', tr:'Çalışan belgeleri ve geçerlilikleri.'},
+  dash_sec_contracts:{ar:'إنشاء عقود العمل وطباعتها.', en:'Create and print employment contracts.', fr:'Créer et imprimer des contrats de travail.', it:'Crea e stampa contratti di lavoro.', es:'Crear e imprimir contratos de trabajo.', de:'Arbeitsverträge erstellen und drucken.', tr:'İş sözleşmeleri oluştur ve yazdır.'},
+  dash_sec_laborfile:{ar:'ملف مكتب العمل ونسبة اكتماله.', en:'Labour office file and its completeness.', fr:'Dossier du bureau du travail et son exhaustivité.', it:'Fascicolo dell\'ufficio del lavoro e sua completezza.', es:'Expediente de la oficina de trabajo y su integridad.', de:'Akte des Arbeitsamts und ihre Vollständigkeit.', tr:'Çalışma ofisi dosyası ve bütünlüğü.'},
+  dash_sec_investigations:{ar:'التحقيقات والإنذارات والجزاءات الإدارية.', en:'Investigations, warnings and disciplinary actions.', fr:'Enquêtes, avertissements et mesures disciplinaires.', it:'Indagini, avvertimenti e provvedimenti disciplinari.', es:'Investigaciones, advertencias y medidas disciplinarias.', de:'Untersuchungen, Verwarnungen und Disziplinarmaßnahmen.', tr:'Soruşturmalar, uyarılar ve disiplin işlemleri.'},
+  dash_sec_penalties:{ar:'الجزاءات والمكافآت الشهرية.', en:'Monthly penalties and bonuses.', fr:'Sanctions et primes mensuelles.', it:'Sanzioni e premi mensili.', es:'Sanciones y bonificaciones mensuales.', de:'Monatliche Strafen und Boni.', tr:'Aylık cezalar ve primler.'},
+  dash_sec_analytics:{ar:'تحليلات الموارد البشرية ومؤشراتها.', en:'HR analytics and indicators.', fr:'Analyses RH et indicateurs.', it:'Analisi HR e indicatori.', es:'Analíticas de RR. HH. e indicadores.', de:'HR-Analysen und Kennzahlen.', tr:'İK analizleri ve göstergeler.'},
+  dash_sec_reports:{ar:'التقارير الشهرية والتصدير.', en:'Monthly reports and export.', fr:'Rapports mensuels et exportation.', it:'Report mensili ed esportazione.', es:'Informes mensuales y exportación.', de:'Monatsberichte und Export.', tr:'Aylık raporlar ve dışa aktarma.'},
+  dash_sec_closing:{ar:'إقفال الشهر ومراجعة الرواتب والحضور.', en:'Month-end closing and payroll and attendance review.', fr:'Clôture mensuelle et révision de la paie et des présences.', it:'Chiusura mensile e revisione di buste paga e presenze.', es:'Cierre mensual y revisión de nómina y asistencia.', de:'Monatsabschluss und Prüfung von Gehalt und Anwesenheit.', tr:'Ay sonu kapanışı ve maaş ile devam incelemesi.'},
+  dash_sec_settings:{ar:'إعدادات الرواتب والتأمينات والأمان.', en:'Payroll, insurance and security settings.', fr:'Paramètres de paie, d\'assurance et de sécurité.', it:'Impostazioni di buste paga, previdenza e sicurezza.', es:'Ajustes de nómina, seguro y seguridad.', de:'Einstellungen für Gehalt, Versicherung und Sicherheit.', tr:'Maaş, sigorta ve güvenlik ayarları.'},
+  /* Round 20: whatsnew + guide content */
+  dash_sec_whatsnew:{ar:'أبرز تحديثات الجولتين 18 و19.',en:'Highlights of rounds 18 and 19.',fr:'Points forts des versions 18 et 19.',it:'Le novità delle versioni 18 e 19.',es:'Lo más destacado de las versiones 18 y 19.',de:'Die wichtigsten Neuerungen der Runden 18 und 19.',tr:'18. ve 19. turların öne çıkanları.'},
+  dash_sec_guide:{ar:'دليل سريع خطوة بخطوة لأهم الأقسام.',en:'A quick step-by-step guide to the main sections.',fr:'Guide rapide, étape par étape, des sections principales.',it:'Guida rapida passo passo alle sezioni principali.',es:'Guía rápida paso a paso de las secciones principales.',de:'Kurzanleitung Schritt für Schritt zu den wichtigsten Bereichen.',tr:'Ana bölümler için adım adım hızlı kılavuz.'},
+  wn_title:{ar:'ما الجديد في التطبيق',en:'What\'s new in the app',fr:'Nouveautés de l\'application',it:'Novità dell\'app',es:'Novedades de la aplicación',de:'Neuigkeiten in der App',tr:'Uygulamadaki yenilikler'},
+  wn_sub:{ar:'أبرز التحديثات الأخيرة — الجولتان 18 و19.',en:'The latest highlights — rounds 18 and 19.',fr:'Les dernières nouveautés — versions 18 et 19.',it:'Le ultime novità — versioni 18 e 19.',es:'Lo último — versiones 18 y 19.',de:'Die neuesten Highlights — Runden 18 und 19.',tr:'En son yenilikler — 18. ve 19. turlar.'},
+  wn_r18_t:{ar:'الجولة 18 — القالب والوضع الليلي والصفحة الرئيسية ووجبات رمضان',en:'Round 18 — New template, dark mode, home page and Ramadan meals',fr:'Version 18 — Nouveau modèle, mode sombre, page d’accueil et repas du Ramadan',it:'Versione 18 — Nuovo modello, modalità scura, home page e pasti del Ramadan',es:'Versión 18 — Nueva plantilla, modo oscuro, página principal y comidas de Ramadán',de:'Runde 18 — Neues Design, Dunkelmodus, Startseite und Ramadan-Mahlzeiten',tr:'18. Tur — Yeni şablon, koyu mod, ana sayfa ve Ramazan yemekleri'},
+  wn_r18_1:{ar:'قالب احترافي جديد (v3 Pro): أزرار وبطاقات وجداول بشكل منظم وموحد في كل التطبيق.',en:'New professional template (v3 Pro): buttons, cards and tables with one tidy, consistent look across the app.',fr:'Nouveau modèle professionnel (v3 Pro) : boutons, cartes et tableaux au style soigné et uniforme dans toute l’application.',it:'Nuovo modello professionale (v3 Pro): pulsanti, schede e tabelle con uno stile ordinato e uniforme in tutta l’app.',es:'Nueva plantilla profesional (v3 Pro): botones, tarjetas y tablas con un aspecto ordenado y uniforme en toda la aplicación.',de:'Neues professionelles Design (v3 Pro): Schaltflächen, Karten und Tabellen in einem ordentlichen, einheitlichen Look in der ganzen App.',tr:'Yeni profesyonel şablon (v3 Pro): uygulamanın her yerinde düzenli ve tutarlı düğmeler, kartlar ve tablolar.'},
+  wn_r18_2:{ar:'الوضع الليلي: ألوان داكنة مريحة للعين، ويتبع إعداد نظام هاتفك تلقائياً.',en:'Dark mode: comfortable dark colours, following your phone system setting automatically.',fr:'Mode sombre : des couleurs sombres reposantes, qui suivent automatiquement le réglage de votre téléphone.',it:'Modalità scura: colori scuri e riposanti, che seguono automaticamente l’impostazione del telefono.',es:'Modo oscuro: colores oscuros y cómodos, que siguen automáticamente el ajuste de tu teléfono.',de:'Dunkelmodus: augenschonende dunkle Farben, die automatisch der Systemeinstellung Ihres Telefons folgen.',tr:'Koyu mod: göze rahat koyu renkler, telefonunuzun sistem ayarını otomatik olarak izler.'},
+  wn_r18_3:{ar:'صفحة رئيسية جديدة: بطاقة «اليوم»، وملخص الشهر، وكل أقسام التطبيق في مكان واحد.',en:'New home page: a “Today” card, a month summary, and every section of the app in one place.',fr:'Nouvelle page d’accueil : une carte « Aujourd’hui », un résumé du mois et toutes les sections de l’application au même endroit.',it:'Nuova home page: una scheda «Oggi», un riepilogo del mese e tutte le sezioni dell’app in un unico posto.',es:'Nueva página principal: tarjeta «Hoy», resumen del mes y todas las secciones de la aplicación en un solo lugar.',de:'Neue Startseite: eine „Heute“-Karte, eine Monatsübersicht und alle Bereiche der App an einem Ort.',tr:'Yeni ana sayfa: “Bugün” kartı, ay özeti ve uygulamanın tüm bölümleri tek bir yerde.'},
+  wn_r18_4:{ar:'تبويب «وجبات رمضان»: سجّل كل يوم عدد حاضرين الشيفت الثاني، والوجبات والعصير تُحسب تلقائياً، مع ورقة يومية وملف شهري للطباعة.',en:'“Ramadan meals” tab: record each day how many second-shift workers attended; meals and juice are counted automatically, with a daily sheet and a monthly file to print.',fr:'Onglet « Repas du Ramadan » : saisissez chaque jour le nombre de présents du deuxième poste ; repas et jus sont comptés automatiquement, avec une fiche du jour et un dossier mensuel à imprimer.',it:'Scheda «Pasti del Ramadan»: registra ogni giorno i presenti del secondo turno; pasti e succhi vengono calcolati automaticamente, con un foglio giornaliero e un file mensile da stampare.',es:'Pestaña «Comidas de Ramadán»: registra cada día cuántos trabajadores del segundo turno asistieron; las comidas y los jugos se calculan automáticamente, con una hoja diaria y un archivo mensual para imprimir.',de:'Register „Ramadan-Mahlzeiten“: Erfassen Sie täglich die Anwesenden der zweiten Schicht; Mahlzeiten und Saft werden automatisch gezählt, mit Tagesblatt und Monatsdatei zum Ausdrucken.',tr:'“Ramazan yemekleri” sekmesi: her gün ikinci vardiyaya katılan sayısını kaydedin; yemekler ve meyve suları otomatik hesaplanır, günlük sayfa ve aylık dosya yazdırılabilir.'},
+  wn_r19_t:{ar:'الجولة 19 — إصلاح الشاشات الفارغة والتجاوب و7 لغات',en:'Round 19 — Blank-screen fixes, full responsiveness and 7 languages',fr:'Version 19 — Correction des écrans vides, adaptabilité complète et 7 langues',it:'Versione 19 — Correzione delle schermate vuote, piena adattabilità e 7 lingue',es:'Versión 19 — Corrección de pantallas en blanco, adaptabilidad total y 7 idiomas',de:'Runde 19 — Behebung leerer Bildschirme, volle Responsivität und 7 Sprachen',tr:'19. Tur — Boş ekran düzeltmeleri, tam uyumluluk ve 7 dil'},
+  wn_r19_1:{ar:'إصلاح الشاشات الفارغة: التنقل بين التبويبات أصبح ثابتاً ولا يترك صفحة بيضاء.',en:'Blank screens fixed: switching tabs is now stable and never leaves a blank page.',fr:'Écrans vides corrigés : le passage d’un onglet à l’autre est désormais stable et ne laisse plus de page blanche.',it:'Schermate vuote corrette: il passaggio tra le schede ora è stabile e non lascia più pagine vuote.',es:'Pantallas en blanco corregidas: cambiar de pestaña ahora es estable y nunca deja una página en blanco.',de:'Leere Bildschirme behoben: Der Wechsel zwischen Registerkarten ist jetzt stabil und hinterlässt keine leere Seite mehr.',tr:'Boş ekranlar düzeltildi: sekmeler arası geçiş artık kararlı ve boş sayfa bırakmıyor.'},
+  wn_r19_2:{ar:'تجاوب كامل مع كل الأجهزة: من موبايل 360px حتى شاشات سطح المكتب الكبيرة، بدون تمرير أفقي.',en:'Fully responsive on every device: from a 360px phone to large desktop screens, with no horizontal scrolling.',fr:'Entièrement adaptable à tous les appareils : d’un téléphone de 360 px aux grands écrans d’ordinateur, sans défilement horizontal.',it:'Completamente adattabile a ogni dispositivo: da un telefono da 360 px ai grandi schermi desktop, senza scorrimento orizzontale.',es:'Totalmente adaptable a todos los dispositivos: desde un móvil de 360 px hasta pantallas grandes de escritorio, sin desplazamiento horizontal.',de:'Vollständig responsiv auf jedem Gerät: vom 360-px-Handy bis zu großen Desktop-Bildschirmen, ohne horizontales Scrollen.',tr:'Her cihazda tam uyumlu: 360 piksellik telefondan büyük masaüstü ekranlarına kadar, yatay kaydırma olmadan.'},
+  wn_r19_3:{ar:'سبع لغات: العربية والإنجليزية والفرنسية والإيطالية والإسبانية والألمانية والتركية — بدّل من زر اللغة في الأعلى.',en:'Seven languages: Arabic, English, French, Italian, Spanish, German and Turkish — switch from the language button at the top.',fr:'Sept langues : arabe, anglais, français, italien, espagnol, allemand et turc — changez depuis le bouton de langue en haut.',it:'Sette lingue: arabo, inglese, francese, italiano, spagnolo, tedesco e turco — cambia dal pulsante della lingua in alto.',es:'Siete idiomas: árabe, inglés, francés, italiano, español, alemán y turco — cambia desde el botón de idioma de arriba.',de:'Sieben Sprachen: Arabisch, Englisch, Französisch, Italienisch, Spanisch, Deutsch und Türkisch — wechseln Sie über die Sprachtaste oben.',tr:'Yedi dil: Arapça, İngilizce, Fransızca, İtalyanca, İspanyolca, Almanca ve Türkçe — üstteki dil düğmesinden değiştirin.'},
+  wn_r19_4:{ar:'تدقيق استباقي شامل: فحص كل التبويبات والأزرار والجداول وإصلاح ما وُجد قبل أن يظهر كمشكلة.',en:'Full proactive audit: every tab, button and table was checked and anything found was fixed before it could become a problem.',fr:'Audit préventif complet : chaque onglet, bouton et tableau a été vérifié, et tout problème trouvé a été corrigé avant de se manifester.',it:'Controllo preventivo completo: ogni scheda, pulsante e tabella è stato verificato e ogni problema trovato è stato corretto prima che diventasse un problema.',es:'Auditoría preventiva completa: cada pestaña, botón y tabla fue revisada y todo lo encontrado se corrigió antes de convertirse en problema.',de:'Umfassende proaktive Prüfung: Jede Registerkarte, Schaltfläche und Tabelle wurde geprüft und alles Gefundene behoben, bevor es zum Problem werden konnte.',tr:'Kapsamlı önleyici denetim: her sekme, düğme ve tablo kontrol edildi ve bulunan her şey sorun olmadan önce düzeltildi.'},
+  guide_title:{ar:'كيف تستخدم التطبيق',en:'How to use the app',fr:'Comment utiliser l\'application',it:'Come usare l\'app',es:'Cómo usar la aplicación',de:'So benutzen Sie die App',tr:'Uygulama nasıl kullanılır'},
+  guide_sub:{ar:'دليل سريع خطوة بخطوة لأهم الأقسام — ابدأ من هنا لو أول مرة تستخدم التطبيق.',en:'A quick step-by-step guide to the main sections — start here if this is your first time using the app.',fr:'Guide rapide, étape par étape, des sections principales — commencez ici si c’est votre première utilisation de l’application.',it:'Guida rapida passo passo alle sezioni principali — inizia da qui se usi l’app per la prima volta.',es:'Guía rápida paso a paso de las secciones principales — empieza aquí si es la primera vez que usas la aplicación.',de:'Kurzanleitung Schritt für Schritt zu den wichtigsten Bereichen — beginnen Sie hier, wenn Sie die App zum ersten Mal benutzen.',tr:'Ana bölümler için adım adım hızlı kılavuz — uygulamayı ilk kez kullanıyorsanız buradan başlayın.'},
+  guide_steps_t:{ar:'الأقسام الأساسية',en:'The main sections',fr:'Les sections principales',it:'Le sezioni principali',es:'Las secciones principales',de:'Die wichtigsten Bereiche',tr:'Ana bölümler'},
+  guide_s1_t:{ar:'1 — الموظفون',en:'1 — Employees',fr:'1 — Employés',it:'1 — Dipendenti',es:'1 — Empleados',de:'1 — Mitarbeiter',tr:'1 — Çalışanlar'},
+  guide_s1_b:{ar:'افتح تبويب «الموظفون»، واضغط «إضافة موظف» واملأ الاسم والقسم والراتب الأساسي، ثم احفظ. يظهر الموظف في الجدول، ومن هناك تعدّل بياناته أو تطبع ملفه.',en:'Open the “Employees” tab, press “Add employee” and fill in the name, department and basic salary, then save. The employee appears in the table, where you can edit their details or print their file.',fr:'Ouvrez l’onglet « Employés », appuyez sur « Ajouter un employé » et remplissez le nom, le département et le salaire de base, puis enregistrez. L’employé apparaît dans le tableau, où vous pouvez modifier ses données ou imprimer son dossier.',it:'Apri la scheda «Dipendenti», premi «Aggiungi dipendente» e compila nome, reparto e stipendio base, poi salva. Il dipendente appare nella tabella, dove puoi modificare i dati o stampare il suo fascicolo.',es:'Abre la pestaña «Empleados», pulsa «Añadir empleado» y completa el nombre, el departamento y el salario base, luego guarda. El empleado aparece en la tabla, donde puedes editar sus datos o imprimir su expediente.',de:'Öffnen Sie die Registerkarte „Mitarbeiter“, tippen Sie auf „Mitarbeiter hinzufügen“ und tragen Sie Name, Abteilung und Grundgehalt ein, dann speichern Sie. Der Mitarbeiter erscheint in der Tabelle, wo Sie seine Daten bearbeiten oder seine Akte ausdrucken können.',tr:'“Çalışanlar” sekmesini açın, “Çalışan ekle”ye basın ve adı, departmanı ve temel maaşı doldurup kaydedin. Çalışan tabloda görünür; oradan bilgilerini düzenleyebilir veya dosyasını yazdırabilirsiniz.'},
+  guide_s2_t:{ar:'2 — الحضور',en:'2 — Attendance',fr:'2 — Présences',it:'2 — Presenze',es:'2 — Asistencia',de:'2 — Anwesenheit',tr:'2 — Devam'},
+  guide_s2_b:{ar:'افتح تبويب «الحضور»، واختر التاريخ، ثم سجّل كل موظف: حاضر أو غائب أو متأخر. ومن الصفحة الرئيسية اضغط «تسجيل حضور» للانتقال السريع إلى هنا.',en:'Open the “Attendance” tab, pick the date, then record each employee: present, absent or late. From the home page, press “Record attendance” to jump straight here.',fr:'Ouvrez l’onglet « Présences », choisissez la date, puis saisissez chaque employé : présent, absent ou en retard. Depuis la page d’accueil, appuyez sur « Enregistrer une présence » pour y accéder directement.',it:'Apri la scheda «Presenze», scegli la data, poi registra ogni dipendente: presente, assente o in ritardo. Dalla home page, premi «Registra presenza» per arrivarci direttamente.',es:'Abre la pestaña «Asistencia», elige la fecha y registra a cada empleado: presente, ausente o tarde. Desde la página principal, pulsa «Registrar asistencia» para ir directamente.',de:'Öffnen Sie die Registerkarte „Anwesenheit“, wählen Sie das Datum und erfassen Sie jeden Mitarbeiter: anwesend, abwesend oder verspätet. Tippen Sie auf der Startseite auf „Anwesenheit erfassen“, um direkt dorthin zu gelangen.',tr:'“Devam” sekmesini açın, tarihi seçin, sonra her çalışanı kaydedin: mevcut, yok veya geç. Ana sayfadan “Devam kaydet”e basarak doğrudan buraya gidebilirsiniz.'},
+  guide_s3_t:{ar:'3 — الرواتب',en:'3 — Payroll',fr:'3 — Paie',it:'3 — Buste paga',es:'3 — Nómina',de:'3 — Gehalt',tr:'3 — Maaş'},
+  guide_s3_b:{ar:'افتح تبويب «الرواتب»، واختر الشهر، ثم اضغط «تشغيل الرواتب الجماعية». يحسب التطبيق الراتب الأساسي والإضافي والسلف والتأمينات والضريبة تلقائياً، ويمكنك طباعة كشف الراتب لكل موظف.',en:'Open the “Payroll” tab, pick the month, then press “Run bulk payroll”. The app works out the basic salary, overtime, advances, insurance and tax automatically, and you can print a payslip for each employee.',fr:'Ouvrez l’onglet « Paie », choisissez le mois, puis appuyez sur « Exécuter la paie groupée ». L’application calcule automatiquement le salaire de base, les heures supplémentaires, les avances, l’assurance et l’impôt, et vous pouvez imprimer un bulletin de paie pour chaque employé.',it:'Apri la scheda «Buste paga», scegli il mese, poi premi «Esegui buste paga collettive». L’app calcola automaticamente stipendio base, straordinari, anticipi, previdenza e tasse, e puoi stampare la busta paga di ogni dipendente.',es:'Abre la pestaña «Nómina», elige el mes y pulsa «Ejecutar nómina masiva». La aplicación calcula automáticamente el salario base, las horas extra, los anticipos, el seguro y los impuestos, y puedes imprimir la nómina de cada empleado.',de:'Öffnen Sie die Registerkarte „Gehalt“, wählen Sie den Monat und tippen Sie auf „Sammelabrechnung ausführen“. Die App berechnet Grundgehalt, Überstunden, Vorschüsse, Versicherung und Steuer automatisch, und Sie können für jeden Mitarbeiter eine Gehaltsabrechnung ausdrucken.',tr:'“Maaş” sekmesini açın, ayı seçin, sonra “Toplu maaş çalıştır”a basın. Uygulama temel maaş, fazla mesai, avans, sigorta ve vergiyi otomatik hesaplar; her çalışan için maaş bordrosu yazdırabilirsiniz.'},
+  guide_s4_t:{ar:'4 — الإجازات',en:'4 — Leaves',fr:'4 — Congés',it:'4 — Ferie',es:'4 — Permisos',de:'4 — Urlaub',tr:'4 — İzinler'},
+  guide_s4_b:{ar:'افتح تبويب «الإجازات»، وسجّل طلب إجازة جديد: الموظف ونوع الإجازة وتواريخها. تظهر الطلبات المعلّقة في الصفحة الرئيسية للاعتماد أو الرفض، ويُخصم الرصيد تلقائياً.',en:'Open the “Leaves” tab and record a new leave request: the employee, the leave type and the dates. Pending requests appear on the home page for approval or rejection, and the balance is deducted automatically.',fr:'Ouvrez l’onglet « Congés » et saisissez une nouvelle demande : l’employé, le type de congé et les dates. Les demandes en attente apparaissent sur la page d’accueil pour approbation ou refus, et le solde est déduit automatiquement.',it:'Apri la scheda «Ferie» e registra una nuova richiesta: dipendente, tipo di ferie e date. Le richieste in sospeso appaiono nella home page per l’approvazione o il rifiuto, e il saldo viene scalato automaticamente.',es:'Abre la pestaña «Permisos» y registra una nueva solicitud: el empleado, el tipo de permiso y las fechas. Las solicitudes pendientes aparecen en la página principal para aprobarlas o rechazarlas, y el saldo se descuenta automáticamente.',de:'Öffnen Sie die Registerkarte „Urlaub“ und erfassen Sie einen neuen Urlaubsantrag: Mitarbeiter, Urlaubsart und Daten. Offene Anträge erscheinen auf der Startseite zur Genehmigung oder Ablehnung, und der Saldo wird automatisch abgezogen.',tr:'“İzinler” sekmesini açın ve yeni bir izin talebi kaydedin: çalışan, izin türü ve tarihler. Bekleyen talepler ana sayfada onay veya ret için görünür ve bakiye otomatik olarak düşülür.'},
+  guide_s5_t:{ar:'5 — وجبات رمضان',en:'5 — Ramadan meals',fr:'5 — Repas du Ramadan',it:'5 — Pasti del Ramadan',es:'5 — Comidas de Ramadán',de:'5 — Ramadan-Mahlzeiten',tr:'5 — Ramazan yemekleri'},
+  guide_s5_b:{ar:'في رمضان افتح تبويب «وجبات رمضان»، وسجّل كل يوم عدد الحاضرين في الشيفت الثاني. تُحسب الوجبة والعصير تلقائياً (واحد لكل حاضر)، واطبع ورقة اليوم أو الملف الشهري كاملاً.',en:'During Ramadan, open the “Ramadan meals” tab and record each day how many second-shift workers attended. One meal and one juice per attendee are counted automatically; print the daily sheet or the full monthly file.',fr:'Pendant le Ramadan, ouvrez l’onglet « Repas du Ramadan » et saisissez chaque jour le nombre de présents du deuxième poste. Un repas et un jus par présent sont comptés automatiquement ; imprimez la fiche du jour ou le dossier mensuel complet.',it:'Durante il Ramadan, apri la scheda «Pasti del Ramadan» e registra ogni giorno i presenti del secondo turno. Un pasto e un succo per ogni presente vengono calcolati automaticamente; stampa il foglio del giorno o l’intero file mensile.',es:'Durante el Ramadán, abre la pestaña «Comidas de Ramadán» y registra cada día cuántos trabajadores del segundo turno asistieron. Una comida y un jugo por asistente se calculan automáticamente; imprime la hoja del día o el archivo mensual completo.',de:'Öffnen Sie im Ramadan die Registerkarte „Ramadan-Mahlzeiten“ und erfassen Sie täglich die Anwesenden der zweiten Schicht. Eine Mahlzeit und ein Saft pro Anwesendem werden automatisch gezählt; drucken Sie das Tagesblatt oder die komplette Monatsdatei.',tr:'Ramazan’da “Ramazan yemekleri” sekmesini açın ve her gün ikinci vardiyaya katılan sayısını kaydedin. Katılımcı başına bir yemek ve bir meyve suyu otomatik hesaplanır; günlük sayfayı veya tüm aylık dosyayı yazdırın.'},
+  guide_s6_t:{ar:'6 — التقارير',en:'6 — Reports',fr:'6 — Rapports',it:'6 — Report',es:'6 — Informes',de:'6 — Berichte',tr:'6 — Raporlar'},
+  guide_s6_b:{ar:'افتح تبويب «التقارير»، واختر الشهر، وستجد تقريراً شهرياً جاهزاً للطباعة والتصدير: الحضور والإجازات والرواتب والإضافي والسلف في مكان واحد.',en:'Open the “Reports” tab, pick the month, and you will find a monthly report ready to print and export: attendance, leaves, payroll, overtime and advances in one place.',fr:'Ouvrez l’onglet « Rapports », choisissez le mois : vous y trouverez un rapport mensuel prêt à imprimer et à exporter — présences, congés, paie, heures supplémentaires et avances au même endroit.',it:'Apri la scheda «Report», scegli il mese e troverai un report mensile pronto da stampare ed esportare: presenze, ferie, buste paga, straordinari e anticipi in un unico posto.',es:'Abre la pestaña «Informes», elige el mes y encontrarás un informe mensual listo para imprimir y exportar: asistencia, permisos, nómina, horas extra y anticipos en un solo lugar.',de:'Öffnen Sie die Registerkarte „Berichte“, wählen Sie den Monat: Dort finden Sie einen Monatsbericht, druckfertig und exportierbar — Anwesenheit, Urlaub, Gehalt, Überstunden und Vorschüsse an einem Ort.',tr:'“Raporlar” sekmesini açın, ayı seçin; yazdırmaya ve dışa aktarmaya hazır bir aylık rapor bulacaksınız: devam, izinler, maaş, fazla mesai ve avanslar tek bir yerde.'},
+  guide_tips_t:{ar:'نصائح سريعة',en:'Quick tips',fr:'Conseils rapides',it:'Consigli rapidi',es:'Consejos rápidos',de:'Kurztipps',tr:'Hızlı ipuçları'},
+  guide_tip1:{ar:'كل بياناتك محفوظة في متصفحك فقط — صدّر نسخة احتياطية JSON من الصفحة الرئيسية بانتظام.',en:'All your data is stored only in your browser — export a JSON backup from the home page regularly.',fr:'Toutes vos données sont stockées uniquement dans votre navigateur — exportez régulièrement une sauvegarde JSON depuis la page d’accueil.',it:'Tutti i tuoi dati sono salvati solo nel browser — esporta regolarmente un backup JSON dalla home page.',es:'Todos tus datos se guardan solo en tu navegador — exporta regularmente una copia de seguridad JSON desde la página principal.',de:'Alle Ihre Daten werden nur in Ihrem Browser gespeichert — exportieren Sie regelmäßig ein JSON-Backup von der Startseite.',tr:'Tüm verileriniz yalnızca tarayıcınızda saklanır — ana sayfadan düzenli olarak JSON yedeği alın.'},
+  guide_tip2:{ar:'بدّل اللغة من زر اللغة في الأعلى، وبدّل الوضع الليلي من زر «الوضع الليلي».',en:'Switch language from the language button at the top, and switch dark mode from the “Dark mode” button.',fr:'Changez de langue avec le bouton de langue en haut, et de mode sombre avec le bouton « Mode sombre ».',it:'Cambia lingua dal pulsante in alto e la modalità scura dal pulsante «Modalità scura».',es:'Cambia el idioma con el botón de idioma de arriba y el modo oscuro con el botón «Modo oscuro».',de:'Wechseln Sie die Sprache über die Sprachtaste oben und den Dunkelmodus über die Schaltfläche „Dunkelmodus“.',tr:'Dili üstteki dil düğmesinden, koyu modu “Koyu mod” düğmesinden değiştirin.'},
+  guide_tip3:{ar:'لو دورك «موظف» سترى تبويب «ملفي» لعرض بياناتك وكشف راتبك — بدون تعديل.',en:'If your role is “Employee”, you will see the “My file” tab to view your details and payslip — read-only.',fr:'Si votre rôle est « Employé », vous verrez l’onglet « Mon dossier » pour consulter vos données et votre bulletin de paie — en lecture seule.',it:'Se il tuo ruolo è «Dipendente», vedrai la scheda «Il mio fascicolo» per consultare i tuoi dati e la busta paga — in sola lettura.',es:'Si tu rol es «Empleado», verás la pestaña «Mi expediente» para consultar tus datos y tu nómina — solo lectura.',de:'Wenn Ihre Rolle „Mitarbeiter“ ist, sehen Sie die Registerkarte „Meine Akte“, um Ihre Daten und Ihre Gehaltsabrechnung anzusehen — nur lesbar.',tr:'Rolünüz “Çalışan” ise bilgilerinizi ve bordronuzu görüntülemek için “Dosyam” sekmesini görürsünüz — salt okunur.'},
   stat_emp:{ar:'إجمالي الموظفين', en:'Total employees'},
   stat_present:{ar:'حاضرون اليوم', en:'Present today'},
   stat_pending:{ar:'طلبات إجازة معلّقة', en:'Pending leave requests'},
@@ -5480,10 +5718,10 @@ var I18N = {
   myfile_docs:{ar:'المستندات', en:'Documents'},
   myfile_att:{ar:'الحضور', en:'Attendance'},
   btn_my_print:{ar:'طباعة ملفي', en:'Print my file'},
-  nav_holidays:{ar:'الإجازات الرسمية', en:'Public Holidays'},
-  nav_insurance:{ar:'التأمينات الاجتماعية', en:'Social Insurance'},
-  nav_eos:{ar:'نهاية الخدمة', en:'End of Service'},
-  nav_laborfile:{ar:'ملف مكتب العمل', en:'Labor Office File'},
+  nav_holidays:{ar:'الإجازات الرسمية', en:'Public Holidays', fr:'Jours fériés', it:'Festività', es:'Días festivos', de:'Feiertage', tr:'Resmî Tatiller'},
+  nav_insurance:{ar:'التأمينات الاجتماعية', en:'Social Insurance', fr:'Assurance sociale', it:'Previdenza sociale', es:'Seguridad social', de:'Sozialversicherung', tr:'Sosyal Sigorta'},
+  nav_eos:{ar:'نهاية الخدمة', en:'End of Service', fr:'Fin de service', it:'Fine rapporto', es:'Fin de servicio', de:'Dienstende', tr:'Hizmet Sonu'},
+  nav_laborfile:{ar:'ملف مكتب العمل', en:'Labor Office File', fr:'Dossier du bureau du travail', it:'Fascicolo ufficio del lavoro', es:'Expediente de la oficina de trabajo', de:'Akte des Arbeitsamts', tr:'Çalışma Ofisi Dosyası'},
   th_day:{ar:'اليوم', en:'Day'},
   lbl_year:{ar:'السنة', en:'Year'},
   eos_title:{ar:'حاسبة مكافأة نهاية الخدمة', en:'End-of-Service Calculator'},
@@ -5577,17 +5815,17 @@ var I18N = {
   btn_labor_add:{ar:'إضافة البند', en:'Add item'},
   al_labor:{ar:'ملف مكتب العمل غير مكتمل: {n} من {total} بند جاهز ({pct}%)', en:'Labor office file incomplete: {n} of {total} items ready ({pct}%)'},
   al_ins_no:{ar:'الموظف {name} بلا رقم تأميني', en:'Employee {name} has no insurance number'},
-  lock_title:{ar:'التطبيق مقفل', en:'App locked'},
-  lock_sub:{ar:'أدخل بيانات الفتح للمتابعة — لا تظهر أي بيانات خلف هذه الشاشة.', en:'Enter the unlock details to continue — no data is shown behind this screen.'},
-  lock_pass_lbl:{ar:'كلمة سر التشفير', en:'Encryption passphrase'},
-  lock_pin_lbl:{ar:'الرقم السري (PIN)', en:'PIN code'},
-  lock_unlock:{ar:'فتح التطبيق', en:'Unlock app'},
-  lock_forgot:{ar:'نسيت الرقم السري؟', en:'Forgot your PIN?'},
-  lock_forgot_c1:{ar:'سيتم مسح كل بيانات التطبيق نهائياً من هذا المتصفح ولن يمكن استرجاعها. هل أنت متأكد؟', en:'All app data will be permanently deleted from this browser and cannot be recovered. Are you sure?'},
-  lock_forgot_c2:{ar:'تأكيد أخير: سيتم مسح كل الموظفين والرواتب والحضور وكل البيانات. متابعة؟', en:'Final confirmation: all employees, payroll, attendance and all data will be deleted. Continue?'},
-  lock_attempts_left:{ar:'محاولات متبقية: {n}', en:'Attempts remaining: {n}'},
-  lock_locked_out:{ar:'تم قفل التطبيق مؤقتاً بعد محاولات خاطئة — حاول بعد {n} ثانية.', en:'The app is temporarily locked after wrong attempts — try again in {n} seconds.'},
-  lock_enter_pass:{ar:'من فضلك أدخل كلمة سر التشفير.', en:'Please enter the encryption passphrase.'},
+  lock_title:{ar:'التطبيق مقفل', en:'App locked', fr:'Application verrouillée', it:'App bloccata', es:'App bloqueada', de:'App gesperrt', tr:'Uygulama kilitli'},
+  lock_sub:{ar:'أدخل بيانات الفتح للمتابعة — لا تظهر أي بيانات خلف هذه الشاشة.', en:'Enter the unlock details to continue — no data is shown behind this screen.', fr:'Saisissez les informations de déverrouillage pour continuer — aucune donnée n\'est affichée derrière cet écran.', it:'Inserisci i dati di sblocco per continuare — dietro questa schermata non viene mostrato alcun dato.', es:'Introduce los datos de desbloqueo para continuar — no se muestra ningún dato detrás de esta pantalla.', de:'Gib die Entsperrdaten ein, um fortzufahren — hinter diesem Bildschirm werden keine Daten angezeigt.', tr:'Devam etmek için kilit açma bilgilerini gir — bu ekranın arkasında hiçbir veri gösterilmez.'},
+  lock_pass_lbl:{ar:'كلمة سر التشفير', en:'Encryption passphrase', fr:'Phrase secrète de chiffrement', it:'Frase segreta di crittografia', es:'Frase de contraseña de cifrado', de:'Verschlüsselungs-Passphrase', tr:'Şifreleme parolası'},
+  lock_pin_lbl:{ar:'الرقم السري (PIN)', en:'PIN code', fr:'Code PIN', it:'Codice PIN', es:'Código PIN', de:'PIN-Code', tr:'PIN kodu'},
+  lock_unlock:{ar:'فتح التطبيق', en:'Unlock app', fr:'Déverrouiller l\'application', it:'Sblocca l\'app', es:'Desbloquear la app', de:'App entsperren', tr:'Uygulamanın kilidini aç'},
+  lock_forgot:{ar:'نسيت الرقم السري؟', en:'Forgot your PIN?', fr:'PIN oublié ?', it:'Hai dimenticato il PIN?', es:'¿Olvidaste tu PIN?', de:'PIN vergessen?', tr:'PIN\'ini mi unuttun?'},
+  lock_forgot_c1:{ar:'سيتم مسح كل بيانات التطبيق نهائياً من هذا المتصفح ولن يمكن استرجاعها. هل أنت متأكد؟', en:'All app data will be permanently deleted from this browser and cannot be recovered. Are you sure?', fr:'Toutes les données de l\'application seront définitivement supprimées de ce navigateur et ne pourront pas être récupérées. Êtes-vous sûr ?', it:'Tutti i dati dell\'app saranno eliminati definitivamente da questo browser e non potranno essere recuperati. Sei sicuro?', es:'Todos los datos de la app se eliminarán permanentemente de este navegador y no se podrán recuperar. ¿Estás seguro?', de:'Alle App-Daten werden endgültig aus diesem Browser gelöscht und können nicht wiederhergestellt werden. Bist du sicher?', tr:'Tüm uygulama verileri bu tarayıcıdan kalıcı olarak silinecek ve geri getirilemeyecek. Emin misin?'},
+  lock_forgot_c2:{ar:'تأكيد أخير: سيتم مسح كل الموظفين والرواتب والحضور وكل البيانات. متابعة؟', en:'Final confirmation: all employees, payroll, attendance and all data will be deleted. Continue?', fr:'Confirmation finale : tous les employés, la paie, les présences et toutes les données seront supprimés. Continuer ?', it:'Conferma finale: tutti i dipendenti, le buste paga, le presenze e tutti i dati saranno eliminati. Continuare?', es:'Confirmación final: todos los empleados, la nómina, la asistencia y todos los datos se eliminarán. ¿Continuar?', de:'Letzte Bestätigung: Alle Mitarbeiter, Gehälter, Anwesenheiten und alle Daten werden gelöscht. Fortfahren?', tr:'Son onay: tüm çalışanlar, maaşlar, devam kayıtları ve tüm veriler silinecek. Devam edilsin mi?'},
+  lock_attempts_left:{ar:'محاولات متبقية: {n}', en:'Attempts remaining: {n}', fr:'Tentatives restantes : {n}', it:'Tentativi rimasti: {n}', es:'Intentos restantes: {n}', de:'Verbleibende Versuche: {n}', tr:'Kalan deneme: {n}'},
+  lock_locked_out:{ar:'تم قفل التطبيق مؤقتاً بعد محاولات خاطئة — حاول بعد {n} ثانية.', en:'The app is temporarily locked after wrong attempts — try again in {n} seconds.', fr:'L\'application est temporairement verrouillée après des tentatives erronées — réessayez dans {n} secondes.', it:'L\'app è temporaneamente bloccata dopo tentativi errati — riprova tra {n} secondi.', es:'La app está bloqueada temporalmente tras intentos incorrectos — inténtalo de nuevo en {n} segundos.', de:'Die App ist nach falschen Versuchen vorübergehend gesperrt — versuche es in {n} Sekunden erneut.', tr:'Yanlış denemelerden sonra uygulama geçici olarak kilitlendi — {n} saniye sonra tekrar dene.'},
+  lock_enter_pass:{ar:'من فضلك أدخل كلمة سر التشفير.', en:'Please enter the encryption passphrase.', fr:'Veuillez saisir la phrase secrète de chiffrement.', it:'Inserisci la frase segreta di crittografia.', es:'Introduce la frase de contraseña de cifrado.', de:'Bitte gib die Verschlüsselungs-Passphrase ein.', tr:'Lütfen şifreleme parolasını gir.'},
   sec_title:{ar:'الأمان وقفل التطبيق', en:'Security & app lock'},
   sec_note:{ar:'اقفل التطبيق برقم سري، وفعّل القفل التلقائي، وشفّر بياناتك. الرقم السري وكلمة سر التشفير محفوظان على جهازك فقط — ولا يمكن لأحد استرجاعهما إذا نسيتهما.', en:'Lock the app with a PIN, enable auto-lock, and encrypt your data. The PIN and encryption passphrase stay only on your device — nobody can recover them if you forget them.'},
   sec_pin_title:{ar:'الرقم السري (PIN)', en:'PIN code'},
@@ -5643,10 +5881,10 @@ var I18N = {
   sec_wipe_btn:{ar:'مسح كل بيانات التطبيق', en:'Delete all app data'},
   sec_wipe_c1:{ar:'سيتم مسح كل بيانات التطبيق نهائياً. هل أنت متأكد؟', en:'All app data will be permanently deleted. Are you sure?'},
   sec_wipe_c2:{ar:'تأكيد أخير: لا يمكن التراجع بعد المسح. متابعة؟', en:'Final confirmation: this cannot be undone. Continue?'},
-  nav_roster:{ar:'جدول الورديات', en:'Roster'},
-  nav_analytics:{ar:'تحليلات الموارد البشرية', en:'HR Analytics'},
-  nav_contracts:{ar:'عقود العمل', en:'Contracts'},
-  nav_training:{ar:'التدريب والشهادات', en:'Training & Certificates'},
+  nav_roster:{ar:'جدول الورديات', en:'Roster', fr:'Planning des équipes', it:'Turni', es:'Horarios de turnos', de:'Dienstplan', tr:'Vardiya Çizelgesi'},
+  nav_analytics:{ar:'تحليلات الموارد البشرية', en:'HR Analytics', fr:'Analyses RH', it:'Analisi HR', es:'Analíticas de RR. HH.', de:'HR-Analysen', tr:'İK Analizleri'},
+  nav_contracts:{ar:'عقود العمل', en:'Contracts', fr:'Contrats de travail', it:'Contratti di lavoro', es:'Contratos de trabajo', de:'Arbeitsverträge', tr:'İş Sözleşmeleri'},
+  nav_training:{ar:'التدريب والشهادات', en:'Training & Certificates', fr:'Formation et certificats', it:'Formazione e certificati', es:'Formación y certificados', de:'Schulung und Zertifikate', tr:'Eğitim ve Sertifikalar'},
   ro_title:{ar:'جدول الورديات الشهري', en:'Monthly shift roster'},
   ro_note:{ar:'اختر وردية كل موظف في كل يوم من الشهر. أيام الجمعة والسبت مظللة (عطلة أسبوعية). التعارضات تظهر أسفل النموذج.', en:'Pick each employee’s shift for every day of the month. Fridays and Saturdays are shaded (weekend). Conflicts appear below the form.'},
   ro_cap_note:{ar:'أقصى مدة للتواجد اليومي في المنشأة 12 ساعة (م121، قانون العمل 14 لسنة 2025: «وفي جميع الأحوال»)؛ لا يوجد قرار وزاري يجيز وردية 16 ساعة، واتفاق العاملين بينهم على المبادلة لا يرفع السقف (م6: بطلان أي اتفاق ينتقص من حقوق العامل)؛ ومبادلة 4 ساعات خيار متاح فقط وليست قاعدة أساسية ولا حقًا قانونيًا ولا أجرًا إضافيًا — أكّد مع الشؤون القانونية قبل الاعتماد عليها.', en:'Maximum daily presence in the establishment is 12 hours (Art. 121, Labour Law 14/2025: “in all cases”); no ministerial decision authorises a 16-hour shift, and an agreement between employees to swap does not lift the cap (Art. 6: any agreement reducing a worker’s rights is void); a 4-hour swap is only an available option — not a basic rule, not a legal right, and never overtime pay — confirm with legal affairs before relying on it.'},
@@ -5754,11 +5992,11 @@ var I18N = {
   ph_tr_course:{ar:'مثال: شهادة الإسعافات الأولية', en:'e.g. First aid certificate'},
   ph_tr_provider:{ar:'مثال: الهلال الأحمر', en:'e.g. Red Crescent'},
   lbl_wage:{ar:'الأجر الشهري (جنيه)', en:'Monthly wage (EGP)'},
-  nav_ramadan:{ar:'مخطط رمضان والمواسم', en:'Ramadan & Seasons'},
-  nav_investigations:{ar:'التحقيقات', en:'Investigations'},
-  nav_buslines:{ar:'خطوط الباصات', en:'Bus Lines'},
-  nav_closing:{ar:'إقفال الشهر', en:'Month-End Closing'},
-  nav_meals:{ar:'وجبات رمضان', en:'Ramadan Meals'},
+  nav_ramadan:{ar:'مخطط رمضان والمواسم', en:'Ramadan & Seasons', fr:'Ramadan et saisons', it:'Ramadan e stagioni', es:'Ramadán y temporadas', de:'Ramadan und Saisons', tr:'Ramazan ve Sezonlar'},
+  nav_investigations:{ar:'التحقيقات', en:'Investigations', fr:'Enquêtes', it:'Indagini', es:'Investigaciones', de:'Untersuchungen', tr:'Soruşturmalar'},
+  nav_buslines:{ar:'خطوط الباصات', en:'Bus Lines', fr:'Lignes de bus', it:'Linee bus', es:'Líneas de autobús', de:'Buslinien', tr:'Otobüs Hatları'},
+  nav_closing:{ar:'إقفال الشهر', en:'Month-End Closing', fr:'Clôture mensuelle', it:'Chiusura mensile', es:'Cierre mensual', de:'Monatsabschluss', tr:'Ay Sonu Kapanışı'},
+  nav_meals:{ar:'وجبات رمضان', en:'Ramadan Meals', fr:'Repas du Ramadan', it:'Pasti del Ramadan', es:'Comidas de Ramadán', de:'Ramadan-Mahlzeiten', tr:'Ramazan Yemekleri'},
   ra_title:{ar:'مخطط ساعات رمضان والمواسم', en:'Ramadan & seasonal-hours planner'},
   ra_note:{ar:'تخفيض ساعات العمل في رمضان سياسة شركة / عرف وليس حقاً قانونياً — القانون لا ينص على أي تخفيض لساعات رمضان، والحد القانوني 8 ساعات يومياً / 48 ساعة أسبوعياً (م117–121) يسري طوال السنة. حدّد فترة رمضان وساعات العمل المخفّضة كسياسة داخلية، ثم طبّقها على جدول الورديات — تظهر أيام رمضان في الجدول بوردية «رمضان» المميزة. تواريخ رمضان تقدير فلكي — أكّدها مع إعلان دار الإفتاء قبل الاعتماد.', en:'Reducing working hours in Ramadan is company policy / custom, not a legal entitlement — the law provides no Ramadan hours reduction, and the statutory limit of 8 hours a day / 48 hours a week (Arts. 117–121) applies year-round. Set the Ramadan period and reduced hours as an internal policy, then apply them to the roster — Ramadan days appear in the roster with the distinct “Ramadan” shift. Ramadan dates are an astronomical estimate — confirm them with the official announcement before relying on them.'},
   ra_day_start:{ar:'بداية الوردية النهارية في رمضان', en:'Ramadan day-shift start'},
@@ -5920,29 +6158,29 @@ var I18N = {
   close_att_locked_note:{ar:'هذا الشهر مقفل من تبويب «إقفال الشهر» — لا يمكن تعديل الحضور فيه. فكّ القفل أولاً من تبويب الإقفال.', en:'This month is locked from the “Month-End Closing” tab — attendance cannot be edited here. Unlock it from the Closing tab first.'}
 };
 var STXT = {
-  present:{ar:'حاضر', en:'Present'},
-  absent:{ar:'غائب', en:'Absent'},
-  late:{ar:'متأخر', en:'Late'},
-  pending:{ar:'معلّقة', en:'Pending'},
-  approved:{ar:'معتمدة', en:'Approved'},
-  rejected:{ar:'مرفوضة', en:'Rejected'},
-  valid:{ar:'ساري', en:'Valid'},
-  expired:{ar:'منتهي', en:'Expired'},
-  noexpiry:{ar:'بدون تاريخ انتهاء', en:'No expiry date'},
-  penalty:{ar:'جزاء', en:'Penalty'},
-  bonus:{ar:'مكافأة', en:'Bonus'}
+  present:{ar:'حاضر', en:'Present', fr:'Présent', it:'Presente', es:'Presente', de:'Anwesend', tr:'Mevcut'},
+  absent:{ar:'غائب', en:'Absent', fr:'Absent', it:'Assente', es:'Ausente', de:'Abwesend', tr:'Yok'},
+  late:{ar:'متأخر', en:'Late', fr:'En retard', it:'In ritardo', es:'Tarde', de:'Verspätet', tr:'Geç'},
+  pending:{ar:'معلّقة', en:'Pending', fr:'En attente', it:'In sospeso', es:'Pendiente', de:'Ausstehend', tr:'Beklemede'},
+  approved:{ar:'معتمدة', en:'Approved', fr:'Approuvée', it:'Approvata', es:'Aprobada', de:'Genehmigt', tr:'Onaylandı'},
+  rejected:{ar:'مرفوضة', en:'Rejected', fr:'Rejetée', it:'Rifiutata', es:'Rechazada', de:'Abgelehnt', tr:'Reddedildi'},
+  valid:{ar:'ساري', en:'Valid', fr:'Valide', it:'Valido', es:'Válido', de:'Gültig', tr:'Geçerli'},
+  expired:{ar:'منتهي', en:'Expired', fr:'Expiré', it:'Scaduto', es:'Vencido', de:'Abgelaufen', tr:'Süresi doldu'},
+  noexpiry:{ar:'بدون تاريخ انتهاء', en:'No expiry date', fr:'Sans date d\'expiration', it:'Senza data di scadenza', es:'Sin fecha de vencimiento', de:'Kein Ablaufdatum', tr:'Bitiş tarihi yok'},
+  penalty:{ar:'جزاء', en:'Penalty', fr:'Sanction', it:'Sanzione', es:'Sanción', de:'Strafe', tr:'Ceza'},
+  bonus:{ar:'مكافأة', en:'Bonus', fr:'Prime', it:'Premio', es:'Bonificación', de:'Bonus', tr:'Prim'}
 };
-function t(key){ var d = I18N[key]; if (!d) return key; return lang==='en' ? (d.en || d.ar) : d.ar; }
+function t(key){ var d = I18N[key]; if (!d) return key; return d[lang] || d.en || d.ar || key; }
 function tf(key, map){ var s = t(key); for (var k in map) s = s.split('{'+k+'}').join(map[k]); return s; }
-function stx(k){ var o = STXT[k]; return o ? (lang==='en' ? o.en : o.ar) : k; }
+function stx(k){ var o = STXT[k]; if (!o) return k; return o[lang] || o.en || o.ar || k; }
 function applyLangText(){
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang==='en' ? 'ltr' : 'rtl';
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
   var els = document.querySelectorAll('[data-i18n]');
   for (var i=0;i<els.length;i++){ var k = els[i].getAttribute('data-i18n'); els[i].textContent = t(k); }
   var phs = document.querySelectorAll('[data-i18n-ph]');
   for (var j=0;j<phs.length;j++){ var k2 = phs[j].getAttribute('data-i18n-ph'); phs[j].setAttribute('placeholder', t(k2)); }
-  document.getElementById('langBtn').textContent = lang==='en' ? 'العربية' : 'English';
+  document.getElementById('langBtn').textContent = LANG_NAMES[lang] || 'English';
   updateDarkBtn();
 }
 function applyLang(){
@@ -5950,14 +6188,17 @@ function applyLang(){
   renderAll();
 }
 function toggleLang(){
-  lang = lang==='en' ? 'ar' : 'en';
-  try { localStorage.setItem(KEY + '-lang', lang); } catch(e){}
+  var i = LANGS7.indexOf(lang);
+  lang = LANGS7[(i + 1) % LANGS7.length];
+  try { localStorage.setItem(LANG5_KEY, lang); localStorage.setItem(KEY + '-lang', lang); } catch(e){}
   applyLang();
 }
+function setLang7(l){ if (LANGS7.indexOf(l) >= 0) { lang = l; try { localStorage.setItem(LANG5_KEY, lang); localStorage.setItem(KEY + '-lang', lang); } catch(e){} applyLang(); } }
 function updateDarkBtn(){
   var b = document.getElementById('darkBtn');
   if (!b) return;
-  b.textContent = lang==='en' ? (darkMode ? 'Light mode' : 'Dark mode') : (darkMode ? 'الوضع الفاتح' : 'الوضع الليلي');
+  var dl = DARK_LABELS[lang] || DARK_LABELS.en;
+  b.textContent = darkMode ? dl.light : dl.dark;
 }
 function toggleDark(){
   darkMode = !darkMode;

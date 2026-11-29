@@ -1,31 +1,325 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apps - Amr Mahdey</title>
+<title>Amr Mahdey Apps</title>
+<meta name="description" content="Amr Mahdey Apps — NetTools, Job Hunt Hub, HR Application, and the Amr Template. Browser apps by Amr Mahdey.">
 <style>
-:root{--ink:#14181d;--mute:#5c6672;--line:#e2e5e9;--accent:#0b5d3b}
+:root{
+  --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --navy-700:#1F4E8C;
+  --navy-600:#2E6DB4; --navy-500:#3E84C7; --sky-500:#0EA5E9; --sky-100:#E0F2FE;
+  --gold:#FFD666; --gold-500:#E9B949; --gold-soft:#FEF3C7; --gold-text:#92600A;
+  --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#17222E; --muted:#5B6B7C;
+  --line:#DBE2EA; --line-strong:#C3CEDB; --input-bg:#FFFFFF;
+  --brand:#1F4E8C; --brand-2:#2E6DB4; --brand-deep:#16365C; --accent:#0EA5E9; --accent-soft:#E0F2FE;
+  --good:#067647; --good-bg:#DCFAE6; --warn:#B54708; --warn-bg:#FFFAEB; --bad:#B42318; --bad-bg:#FEF3F2;
+  --header-text:#CFE0F2;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);
+  --shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);
+  --shadow-lg:0 8px 28px rgba(16,24,40,.14);
+}
+body.dark{
+  --bg:#0B1424; --surface:#152238; --surface-2:#1B2C47; --ink:#E6EDF5; --muted:#93A3B8;
+  --line:#27394F; --line-strong:#3A4F6A; --input-bg:#0E1A2E;
+  --brand:#3B82F6; --brand-2:#60A5FA; --brand-deep:#93C5FD; --accent:#38BDF8; --accent-soft:#0C2F45;
+  --gold:#FFD666; --gold-soft:#3A2E05; --gold-text:#FFD666;
+  --good:#4ADE80; --good-bg:#14532D; --warn:#FBBF24; --warn-bg:#451A03; --bad:#F87171; --bad-bg:#450A0A;
+  --header-text:#CFE0F2;
+  --shadow-md:0 4px 18px rgba(0,0,0,.35);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fbfbfa;line-height:1.55}
-main{max-width:680px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
-p.lead{color:var(--mute);margin:0 0 32px}
-a.card{display:block;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px;background:#fff;text-decoration:none;color:inherit}
-a.card:hover{border-color:var(--accent)}
-a.card h2{margin:0 0 6px;font-size:18px}
-a.card span{color:var(--mute);font-size:14px}
-footer{margin-top:32px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+a{color:var(--brand)}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-600));color:#fff;border-bottom:2px solid var(--accent)}
+.header-in{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.brand-mark{flex:none;width:36px;height:36px}
+.brand h1{font-size:22px;font-weight:800;margin:0;line-height:1.2;white-space:nowrap}
+.brand p{margin:0;font-size:13px;color:var(--header-text)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.ctl{height:36px;padding:0 14px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ctl:hover{background:rgba(255,255,255,.22)}
+.ctl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl svg{flex:none}
+/* Main */
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.hero{margin:4px 0 16px}
+.hero .kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--gold-text);background:var(--gold-soft);border:1px solid var(--gold-500);border-radius:var(--r-pill);padding:3px 10px;margin-bottom:8px}
+body.dark .hero .kicker{border-color:var(--gold)}
+.hero h2{font-size:20px;font-weight:700;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted);max-width:720px}
+section{margin-bottom:16px}
+.sec-head{margin:0 0 12px}
+.sec-head h2{font-size:20px;font-weight:700;margin:0}
+.sec-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:16px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.card h3::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+a.app-card{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+a.app-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:var(--brand)}
+a.app-card .ic-chip{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+a.app-card .ic-chip svg{width:22px;height:22px}
+.open-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--brand)}
+.open-link svg{width:18px;height:18px;flex:none}
+[dir="rtl"] .open-link svg{transform:scaleX(-1)}
+/* What's new */
+.news-list{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14px}
+.news-list li{margin-bottom:8px}
+.news-list li::marker{color:var(--brand)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--gold-text);background:var(--gold-soft);border-radius:var(--r-pill);padding:3px 10px;margin-inline-start:8px}
+/* Template */
+.template{border:1px solid var(--gold-500)}
+.template h3::before{background:linear-gradient(180deg,var(--gold-500),var(--gold))}
+.tpl-inc{margin:0 0 12px;padding-inline-start:20px;color:var(--muted);font-size:14px}
+.tpl-inc li{margin-bottom:6px}
+.tpl-inc li::marker{color:var(--gold-500)}
+.price{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.price b{font-size:14px}
+.price span{font-size:14px;color:var(--muted)}
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+a.contact-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);min-height:56px;transition:transform .15s ease,box-shadow .15s ease}
+a.contact-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+a.contact-card .ic-chip{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+a.contact-card .ic-chip svg{width:18px;height:18px}
+a.contact-card b{display:block;font-size:14px}
+a.contact-card span{display:block;font-size:13px;color:var(--muted);direction:ltr;text-align:start;word-break:break-all}
+/* Footer */
+footer{max-width:1080px;margin:0 auto;padding:24px 16px 32px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer .credit{color:var(--ink);font-weight:600;margin-top:4px}
+footer .foot-mark svg{display:block;margin:0 auto 10px}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:10px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:#fff;box-shadow:var(--shadow-sm);text-decoration:none}
+.btn:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.secondary{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink);font-weight:600}
+/* Responsive */
+@media (max-width:640px){
+  main{padding:14px 12px 32px}
+  .card{padding:16px}
+  .brand h1{font-size:19px}
+  .header-in{padding:10px 12px}
+  .hero h2,.sec-head h2{font-size:19px}
+}
+@media (pointer:coarse){
+  .ctl{min-height:44px}
+  .btn{min-height:44px}
+  a.app-card,a.contact-card{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
+<header>
+  <div class="header-in">
+    <div class="brand">
+      <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg>
+      <div>
+        <h1>Amr Mahdey Apps</h1>
+        <p data-i18n="brandSub">تطبيقات عمرو مهدي</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="ctl" id="themeBtn" type="button" aria-label="Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="themeLabel" data-i18n="themeToDark">الوضع الليلي</span>
+      </button>
+      <button class="ctl" id="langBtn" type="button" aria-label="Language">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="langLabel">العربية</span>
+      </button>
+    </div>
+  </div>
+</header>
+
 <main>
-<h1>Apps</h1>
-<p class="lead">Small browser tools I built. They run entirely in the browser and store nothing on a server.</p>
-<a class="card" href="nettools.html"><h2>NetTools</h2><span>Subnet calculator and CCNA practice questions.</span></a>
-<a class="card" href="job-hunt-hub.html"><h2>Job Hunt Hub</h2><span>Track applications and job sites. Data stays in your own browser.</span></a>
-<a class="card" href="hr-application.html"><h2>HR Application</h2><span>Employees, departments, attendance, overtime, leave, advances, payroll, documents, evaluations and reports. Arabic interface.</span></a>
-<footer>Built by Amr Mahdey.</footer>
+  <div class="hero">
+    <span class="kicker" data-i18n="heroKicker">تطبيقات تعمل في المتصفح</span>
+    <h2 data-i18n="heroTitle">أدوات عملية — بلا خادم، بلا حساب</h2>
+    <p data-i18n="heroLead">ثلاثة تطبيقات مجانية تعمل بالكامل في متصفحك: بياناتك تبقى في جهازك، وتعمل حتى دون اتصال بعد أول تحميل.</p>
+  </div>
+
+  <section aria-labelledby="appsTitle">
+    <div class="sec-head">
+      <h2 id="appsTitle" data-i18n="appsTitle">التطبيقات</h2>
+      <p data-i18n="appsSub">اختر تطبيقاً للبدء — كل تطبيق ملف واحد يعمل مباشرة.</p>
+    </div>
+    <div class="grid">
+      <a class="card app-card" href="nettools.html">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>
+        <h3>NetTools</h3>
+        <p data-i18n="netDesc">حاسبات الشبكات وتدريب CCNA: سابنت، VLSM، IPv6، ومحاكي اختبار كامل.</p>
+        <span class="open-link"><span data-i18n="openApp">افتح التطبيق</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="card app-card" href="job-hunt-hub.html">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <h3>Job Hunt Hub</h3>
+        <p data-i18n="hubDesc">متابعة البحث عن عمل: الطلبات والمقابلات ومواقع التوظيف — كلها في مكان واحد.</p>
+        <span class="open-link"><span data-i18n="openApp">افتح التطبيق</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="card app-card" href="hr-application.html">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <h3>HR Application</h3>
+        <p data-i18n="hrDesc">شؤون الموظفين والرواتب: الحضور والإجازات والسلف والرواتب والمستندات والتقارير.</p>
+        <span class="open-link"><span data-i18n="openApp">افتح التطبيق</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="newTitle">
+    <div class="sec-head">
+      <h2 id="newTitle" data-i18n="newTitle">ما الجديد</h2>
+      <p data-i18n="newSub">أبرز تحديثات الجولتين 18 و19.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3><span data-i18n="r18Title">الجولة 18 — القالب والوضع الليلي</span><span class="tag">18</span></h3>
+        <ul class="news-list">
+          <li data-i18n="r18a">تطوير القالب والوضع الليلي والصفحة الرئيسية في التطبيقات الثلاثة.</li>
+          <li data-i18n="r18b">إصلاح المعمل التفاعلي على الموبايل بأحجام لمس 44px.</li>
+          <li data-i18n="r18c">الكاش التلقائي: التحديثات تصل من الزيارة التالية دون مسح يدوي.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span data-i18n="r19Title">الجولة 19 — الشاشات الفارغة و7 لغات</span><span class="tag">19</span></h3>
+        <ul class="news-list">
+          <li data-i18n="r19a">إصلاح الشاشات الفارغة: تمرير فوري واحد بإزاحة تُقاس وقت التشغيل.</li>
+          <li data-i18n="r19b">سبع لغات كاملة لواجهة التطبيقات: عربي، إنجليزي، فرنسي، إيطالي، إسباني، ألماني، تركي.</li>
+          <li data-i18n="r19c">تجاوب كل الأجهزة من 360px حتى 2560px بلا تمرير أفقي.</li>
+          <li data-i18n="r19d">إصلاح حجب الخط لزمن ربط أسرع، وتدقيق استباقي بلا أخطاء.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tplTitle">
+    <div class="sec-head">
+      <h2 id="tplTitle" data-i18n="tplTitle">قالب عمرو — Amr Template</h2>
+      <p data-i18n="tplSub">قالب التطبيقات الاحترافي — نفس التصميم الكحلي/الذهبي المستخدم في التطبيقات الثلاثة.</p>
+    </div>
+    <div class="card template">
+      <h3 data-i18n="tplIncTitle">ما يشمله القالب</h3>
+      <ul class="tpl-inc">
+        <li data-i18n="tplInc1">نظام التصميم الموحد الكحلي/الذهبي.</li>
+        <li data-i18n="tplInc2">الوضع الليلي.</li>
+        <li data-i18n="tplInc3">سبع لغات.</li>
+        <li data-i18n="tplInc4">متجاوب لكل الأجهزة.</li>
+        <li data-i18n="tplInc5">مكونات جاهزة: بطاقات وأزرار وجداول ونماذج.</li>
+      </ul>
+      <div class="price"><b data-i18n="tplPriceLabel">السعر:</b><span data-i18n="tplPrice">يُحدد لاحقاً بواسطة عمرو</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="contactTitle">
+    <div class="sec-head">
+      <h2 id="contactTitle" data-i18n="contactTitle">تواصل مع عمرو</h2>
+      <p data-i18n="contactSub">لأي استفسار عن التطبيقات أو القالب.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="tel:+201099163280">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span><b data-i18n="cPhone">الهاتف</b><span>01099163280</span></span>
+      </a>
+      <a class="contact-card" href="mailto:amr.osama.mehdy@gmail.com">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <span><b data-i18n="cEmail">البريد الإلكتروني</b><span>amr.osama.mehdy@gmail.com</span></span>
+      </a>
+      <a class="contact-card" href="https://wa.me/201099163280" target="_blank" rel="noopener">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span><b>WhatsApp</b><span>wa.me/201099163280</span></span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/amr-osama-mahdey-029868418" target="_blank" rel="noopener">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+        <span><b>LinkedIn</b><span>linkedin.com/in/amr-osama-mahdey-029868418</span></span>
+      </a>
+      <a class="contact-card" href="https://github.com/amrmahdey3-dotcom/it-support-portfolio" target="_blank" rel="noopener">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+        <span><b>GitHub</b><span>github.com/amrmahdey3-dotcom/it-support-portfolio</span></span>
+      </a>
+      <a class="contact-card" href="https://mehdymind.gumroad.com" target="_blank" rel="noopener">
+        <span class="ic-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <span><b data-i18n="cGumroad">متجر Gumroad</b><span>mehdymind.gumroad.com</span></span>
+      </a>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="foot-mark"><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg></div>
+  <div data-i18n="footerRights">© Amr Mahdey — جميع الحقوق محفوظة</div>
+  <div class="credit">Developed by Amr Mahdey</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var LANGS=["ar","en","fr","it","es","de","tr"];
+  var LANG_NAMES={ar:"العربية",en:"English",fr:"Français",it:"Italiano",es:"Español",de:"Deutsch",tr:"Türkçe"};
+  var DICT={
+  ar:{brandSub:"تطبيقات عمرو مهدي",heroKicker:"تطبيقات تعمل في المتصفح",heroTitle:"أدوات عملية — بلا خادم، بلا حساب",heroLead:"ثلاثة تطبيقات مجانية تعمل بالكامل في متصفحك: بياناتك تبقى في جهازك، وتعمل حتى دون اتصال بعد أول تحميل.",appsTitle:"التطبيقات",appsSub:"اختر تطبيقاً للبدء — كل تطبيق ملف واحد يعمل مباشرة.",netDesc:"حاسبات الشبكات وتدريب CCNA: سابنت، VLSM، IPv6، ومحاكي اختبار كامل.",hubDesc:"متابعة البحث عن عمل: الطلبات والمقابلات ومواقع التوظيف — كلها في مكان واحد.",hrDesc:"شؤون الموظفين والرواتب: الحضور والإجازات والسلف والرواتب والمستندات والتقارير.",openApp:"افتح التطبيق",newTitle:"ما الجديد",newSub:"أبرز تحديثات الجولتين 18 و19.",r18Title:"الجولة 18 — القالب والوضع الليلي",r18a:"تطوير القالب والوضع الليلي والصفحة الرئيسية في التطبيقات الثلاثة.",r18b:"إصلاح المعمل التفاعلي على الموبايل بأحجام لمس 44px.",r18c:"الكاش التلقائي: التحديثات تصل من الزيارة التالية دون مسح يدوي.",r19Title:"الجولة 19 — الشاشات الفارغة و7 لغات",r19a:"إصلاح الشاشات الفارغة: تمرير فوري واحد بإزاحة تُقاس وقت التشغيل.",r19b:"سبع لغات كاملة لواجهة التطبيقات: عربي، إنجليزي، فرنسي، إيطالي، إسباني، ألماني، تركي.",r19c:"تجاوب كل الأجهزة من 360px حتى 2560px بلا تمرير أفقي.",r19d:"إصلاح حجب الخط لزمن ربط أسرع، وتدقيق استباقي بلا أخطاء.",tplTitle:"قالب عمرو — Amr Template",tplSub:"قالب التطبيقات الاحترافي — نفس التصميم الكحلي/الذهبي المستخدم في التطبيقات الثلاثة.",tplIncTitle:"ما يشمله القالب",tplInc1:"نظام التصميم الموحد الكحلي/الذهبي.",tplInc2:"الوضع الليلي.",tplInc3:"سبع لغات.",tplInc4:"متجاوب لكل الأجهزة.",tplInc5:"مكونات جاهزة: بطاقات وأزرار وجداول ونماذج.",tplPriceLabel:"السعر:",tplPrice:"يُحدد لاحقاً بواسطة عمرو",contactTitle:"تواصل مع عمرو",contactSub:"لأي استفسار عن التطبيقات أو القالب.",cPhone:"الهاتف",cEmail:"البريد الإلكتروني",cGumroad:"متجر Gumroad",footerRights:"© Amr Mahdey — جميع الحقوق محفوظة",themeToDark:"الوضع الليلي",themeToLight:"الوضع النهاري"},
+  en:{brandSub:"Apps by Amr Mahdey",heroKicker:"Browser apps",heroTitle:"Practical tools — no server, no account",heroLead:"Three free apps that run entirely in your browser: your data stays on your device, and they keep working offline after the first load.",appsTitle:"Apps",appsSub:"Pick an app to start — each one is a single file that just works.",netDesc:"Network calculators and CCNA training: subnetting, VLSM, IPv6, and a full exam simulator.",hubDesc:"Track your job search: applications, interviews, and job sites — all in one place.",hrDesc:"Personnel affairs and payroll: attendance, leave, advances, payroll, documents, and reports.",openApp:"Open app",newTitle:"What is new",newSub:"Highlights of rounds 18 and 19.",r18Title:"Round 18 — Template and night mode",r18a:"Template, night mode, and home pages improved in all three apps.",r18b:"Interactive lab fixed on mobile with 44px touch targets.",r18c:"Automatic cache: updates apply from the next visit, no manual clearing.",r19Title:"Round 19 — Blank screens and 7 languages",r19a:"Blank screens fixed: a single instant scroll with a runtime-measured offset.",r19b:"Seven full languages for the app interfaces: Arabic, English, French, Italian, Spanish, German, Turkish.",r19c:"Responsive on every device, from 360px to 2560px, with no horizontal scrolling.",r19d:"Font-blocking fix for faster binding, plus a proactive audit with zero errors.",tplTitle:"Amr Template — قالب عمرو",tplSub:"The professional app template — the same navy/gold design used in all three apps.",tplIncTitle:"What the template includes",tplInc1:"Unified navy/gold design system.",tplInc2:"Night mode.",tplInc3:"Seven languages.",tplInc4:"Responsive on every device.",tplInc5:"Ready components: cards, buttons, tables, and forms.",tplPriceLabel:"Price:",tplPrice:"To be decided by Amr",contactTitle:"Contact Amr",contactSub:"For any question about the apps or the template.",cPhone:"Phone",cEmail:"Email",cGumroad:"Gumroad Store",footerRights:"© Amr Mahdey — All rights reserved",themeToDark:"Night mode",themeToLight:"Light mode"},
+  fr:{brandSub:"Applications par Amr Mahdey",heroKicker:"Applications web",heroTitle:"Des outils pratiques — sans serveur, sans compte",heroLead:"Trois applications gratuites qui fonctionnent entièrement dans votre navigateur : vos données restent sur votre appareil, et elles continuent de fonctionner hors ligne après le premier chargement.",appsTitle:"Applications",appsSub:"Choisissez une application pour commencer — chacune est un fichier unique qui fonctionne directement.",netDesc:"Calculateurs réseau et formation CCNA : subnetting, VLSM, IPv6 et un simulateur d'examen complet.",hubDesc:"Suivez votre recherche d'emploi : candidatures, entretiens et sites d'emploi — tout au même endroit.",hrDesc:"Affaires du personnel et paie : présence, congés, avances, paie, documents et rapports.",openApp:"Ouvrir l'application",newTitle:"Nouveautés",newSub:"Points forts des cycles 18 et 19.",r18Title:"Cycle 18 — Modèle et mode nuit",r18a:"Modèle, mode nuit et pages d'accueil améliorés dans les trois applications.",r18b:"Laboratoire interactif corrigé sur mobile avec des cibles tactiles de 44px.",r18c:"Cache automatique : les mises à jour s'appliquent dès la visite suivante, sans effacement manuel.",r19Title:"Cycle 19 — Écrans vides et 7 langues",r19a:"Écrans vides corrigés : un seul défilement instantané avec un décalage mesuré à l'exécution.",r19b:"Sept langues complètes pour les interfaces : arabe, anglais, français, italien, espagnol, allemand, turc.",r19c:"Adapté à tous les appareils, de 360px à 2560px, sans défilement horizontal.",r19d:"Correction du blocage de la police pour une liaison plus rapide, et audit proactif sans erreur.",tplTitle:"Modèle Amr — Amr Template",tplSub:"Le modèle d'application professionnel — le même design bleu marine et or utilisé dans les trois applications.",tplIncTitle:"Ce que le modèle inclut",tplInc1:"Système de design unifié bleu marine et or.",tplInc2:"Mode nuit.",tplInc3:"Sept langues.",tplInc4:"Adapté à tous les appareils.",tplInc5:"Composants prêts : cartes, boutons, tableaux et formulaires.",tplPriceLabel:"Prix :",tplPrice:"À décider par Amr",contactTitle:"Contacter Amr",contactSub:"Pour toute question sur les applications ou le modèle.",cPhone:"Téléphone",cEmail:"E-mail",cGumroad:"Boutique Gumroad",footerRights:"© Amr Mahdey — Tous droits réservés",themeToDark:"Mode nuit",themeToLight:"Mode clair"},
+  it:{brandSub:"App di Amr Mahdey",heroKicker:"App del browser",heroTitle:"Strumenti pratici — senza server, senza account",heroLead:"Tre app gratuite che funzionano interamente nel browser: i tuoi dati restano sul tuo dispositivo e continuano a funzionare offline dopo il primo caricamento.",appsTitle:"App",appsSub:"Scegli un'app per iniziare — ognuna è un unico file che funziona subito.",netDesc:"Calcolatori di rete e formazione CCNA: subnetting, VLSM, IPv6 e un simulatore d'esame completo.",hubDesc:"Segui la ricerca di lavoro: candidature, colloqui e siti di lavoro — tutto in un unico posto.",hrDesc:"Affari del personale e paghe: presenze, ferie, anticipi, paghe, documenti e rapporti.",openApp:"Apri l'app",newTitle:"Novità",newSub:"I punti salienti dei cicli 18 e 19.",r18Title:"Ciclo 18 — Modello e modalità notte",r18a:"Modello, modalità notte e pagine iniziali migliorati in tutte e tre le app.",r18b:"Laboratorio interattivo corretto su mobile con target touch da 44px.",r18c:"Cache automatica: gli aggiornamenti si applicano dalla visita successiva, senza cancellazione manuale.",r19Title:"Ciclo 19 — Schermate vuote e 7 lingue",r19a:"Schermate vuote corrette: un unico scorrimento istantaneo con offset misurato in esecuzione.",r19b:"Sette lingue complete per le interfacce: arabo, inglese, francese, italiano, spagnolo, tedesco, turco.",r19c:"Adatto a ogni dispositivo, da 360px a 2560px, senza scorrimento orizzontale.",r19d:"Correzione del blocco del font per un collegamento più rapido, e controllo proattivo senza errori.",tplTitle:"Modello Amr — Amr Template",tplSub:"Il modello professionale per app — lo stesso design blu navy e oro usato nelle tre app.",tplIncTitle:"Cosa include il modello",tplInc1:"Sistema di design unificato blu navy e oro.",tplInc2:"Modalità notte.",tplInc3:"Sette lingue.",tplInc4:"Adatto a ogni dispositivo.",tplInc5:"Componenti pronti: schede, pulsanti, tabelle e moduli.",tplPriceLabel:"Prezzo:",tplPrice:"Da decidere da Amr",contactTitle:"Contatta Amr",contactSub:"Per qualsiasi domanda sulle app o sul modello.",cPhone:"Telefono",cEmail:"E-mail",cGumroad:"Negozio Gumroad",footerRights:"© Amr Mahdey — Tutti i diritti riservati",themeToDark:"Modalità notte",themeToLight:"Modalità chiara"},
+  es:{brandSub:"Aplicaciones de Amr Mahdey",heroKicker:"Aplicaciones del navegador",heroTitle:"Herramientas prácticas — sin servidor, sin cuenta",heroLead:"Tres aplicaciones gratuitas que funcionan por completo en tu navegador: tus datos quedan en tu dispositivo y siguen funcionando sin conexión después de la primera carga.",appsTitle:"Aplicaciones",appsSub:"Elige una aplicación para empezar — cada una es un solo archivo que funciona directamente.",netDesc:"Calculadoras de red y formación CCNA: subnetting, VLSM, IPv6 y un simulador de examen completo.",hubDesc:"Sigue tu búsqueda de empleo: solicitudes, entrevistas y portales de empleo — todo en un solo lugar.",hrDesc:"Asuntos de personal y nómina: asistencia, permisos, anticipos, nómina, documentos e informes.",openApp:"Abrir la aplicación",newTitle:"Novedades",newSub:"Lo más destacado de las rondas 18 y 19.",r18Title:"Ronda 18 — Plantilla y modo nocturno",r18a:"Plantilla, modo nocturno y páginas de inicio mejorados en las tres aplicaciones.",r18b:"Laboratorio interactivo corregido en móvil con objetivos táctiles de 44px.",r18c:"Caché automática: las actualizaciones se aplican desde la siguiente visita, sin borrar nada a mano.",r19Title:"Ronda 19 — Pantallas en blanco y 7 idiomas",r19a:"Pantallas en blanco corregidas: un solo desplazamiento instantáneo con un offset medido en ejecución.",r19b:"Siete idiomas completos para las interfaces: árabe, inglés, francés, italiano, español, alemán, turco.",r19c:"Adaptable a todos los dispositivos, de 360px a 2560px, sin desplazamiento horizontal.",r19d:"Corrección del bloqueo de la fuente para una vinculación más rápida, y auditoría proactiva sin errores.",tplTitle:"Plantilla Amr — Amr Template",tplSub:"La plantilla profesional de aplicaciones — el mismo diseño azul marino y dorado de las tres aplicaciones.",tplIncTitle:"Qué incluye la plantilla",tplInc1:"Sistema de diseño unificado azul marino y dorado.",tplInc2:"Modo nocturno.",tplInc3:"Siete idiomas.",tplInc4:"Adaptable a todos los dispositivos.",tplInc5:"Componentes listos: tarjetas, botones, tablas y formularios.",tplPriceLabel:"Precio:",tplPrice:"A decidir por Amr",contactTitle:"Contactar a Amr",contactSub:"Para cualquier pregunta sobre las aplicaciones o la plantilla.",cPhone:"Teléfono",cEmail:"Correo electrónico",cGumroad:"Tienda Gumroad",footerRights:"© Amr Mahdey — Todos los derechos reservados",themeToDark:"Modo nocturno",themeToLight:"Modo claro"},
+  de:{brandSub:"Apps von Amr Mahdey",heroKicker:"Browser-Apps",heroTitle:"Praktische Werkzeuge — ohne Server, ohne Konto",heroLead:"Drei kostenlose Apps, die vollständig im Browser laufen: Deine Daten bleiben auf Deinem Gerät und funktionieren nach dem ersten Laden auch offline.",appsTitle:"Apps",appsSub:"Wähle eine App zum Starten — jede ist eine einzige Datei, die sofort funktioniert.",netDesc:"Netzwerkrechner und CCNA-Training: Subnetting, VLSM, IPv6 und ein vollständiger Prüfungssimulator.",hubDesc:"Verfolge Deine Jobsuche: Bewerbungen, Vorstellungsgespräche und Jobportale — alles an einem Ort.",hrDesc:"Personalangelegenheiten und Gehaltsabrechnung: Anwesenheit, Urlaub, Vorschüsse, Gehälter, Dokumente und Berichte.",openApp:"App öffnen",newTitle:"Neuigkeiten",newSub:"Höhepunkte der Runden 18 und 19.",r18Title:"Runde 18 — Vorlage und Nachtmodus",r18a:"Vorlage, Nachtmodus und Startseiten in allen drei Apps verbessert.",r18b:"Interaktives Labor auf Mobilgeräten mit 44px-Touchzielen korrigiert.",r18c:"Automatischer Cache: Updates gelten ab dem nächsten Besuch, ohne manuelles Löschen.",r19Title:"Runde 19 — Leere Bildschirme und 7 Sprachen",r19a:"Leere Bildschirme behoben: ein einziger sofortiger Scroll mit zur Laufzeit gemessenem Offset.",r19b:"Sieben vollständige Sprachen für die Oberflächen: Arabisch, Englisch, Französisch, Italienisch, Spanisch, Deutsch, Türkisch.",r19c:"Responsiv auf jedem Gerät, von 360px bis 2560px, ohne horizontales Scrollen.",r19d:"Font-Blockierung behoben für schnelleres Binden, plus proaktive Prüfung ohne Fehler.",tplTitle:"Amr-Vorlage — Amr Template",tplSub:"Die professionelle App-Vorlage — dasselbe Navy-Gold-Design wie in allen drei Apps.",tplIncTitle:"Was die Vorlage enthält",tplInc1:"Einheitliches Navy-Gold-Designsystem.",tplInc2:"Nachtmodus.",tplInc3:"Sieben Sprachen.",tplInc4:"Responsiv auf jedem Gerät.",tplInc5:"Fertige Komponenten: Karten, Buttons, Tabellen und Formulare.",tplPriceLabel:"Preis:",tplPrice:"Wird von Amr entschieden",contactTitle:"Amr kontaktieren",contactSub:"Bei Fragen zu den Apps oder der Vorlage.",cPhone:"Telefon",cEmail:"E-Mail",cGumroad:"Gumroad-Shop",footerRights:"© Amr Mahdey — Alle Rechte vorbehalten",themeToDark:"Nachtmodus",themeToLight:"Hellmodus"},
+  tr:{brandSub:"Amr Mahdey Uygulamaları",heroKicker:"Tarayıcı uygulamaları",heroTitle:"Pratik araçlar — sunucu yok, hesap yok",heroLead:"Tamamen tarayıcınızda çalışan üç ücretsiz uygulama: verileriniz cihazınızda kalır ve ilk yüklemeden sonra çevrimdışı da çalışır.",appsTitle:"Uygulamalar",appsSub:"Başlamak için bir uygulama seçin — her biri doğrudan çalışan tek bir dosyadır.",netDesc:"Ağ hesaplayıcıları ve CCNA eğitimi: subnet, VLSM, IPv6 ve tam bir sınav simülatörü.",hubDesc:"İş aramanızı takip edin: başvurular, görüşmeler ve iş siteleri — hepsi tek bir yerde.",hrDesc:"Personel işleri ve bordro: devam, izin, avans, bordro, belgeler ve raporlar.",openApp:"Uygulamayı aç",newTitle:"Yenilikler",newSub:"18. ve 19. turların öne çıkanları.",r18Title:"Tur 18 — Şablon ve gece modu",r18a:"Şablon, gece modu ve ana sayfalar üç uygulamada da iyileştirildi.",r18b:"Etkileşimli laboratuvar mobilde 44px dokunma hedefleriyle düzeltildi.",r18c:"Otomatik önbellek: güncellemeler bir sonraki ziyarette uygulanır, elle silmeye gerek yok.",r19Title:"Tur 19 — Boş ekranlar ve 7 dil",r19a:"Boş ekranlar düzeltildi: çalışma anında ölçülen kaydırmayla tek bir anlık kaydırma.",r19b:"Arayüzler için yedi tam dil: Arapça, İngilizce, Fransızca, İtalyanca, İspanyolca, Almanca, Türkçe.",r19c:"360px ile 2560px arasında her cihazda uyumlu, yatay kaydırma yok.",r19d:"Daha hızlı bağlanma için yazı tipi engeli düzeltildi ve hatasız önleyici denetim.",tplTitle:"Amr Şablonu — Amr Template",tplSub:"Profesyonel uygulama şablonu — üç uygulamada da kullanılan aynı lacivert/altın tasarım.",tplIncTitle:"Şablonun içerdiği",tplInc1:"Birleşik lacivert/altın tasarım sistemi.",tplInc2:"Gece modu.",tplInc3:"Yedi dil.",tplInc4:"Her cihazda uyumlu.",tplInc5:"Hazır bileşenler: kartlar, düğmeler, tablolar ve formlar.",tplPriceLabel:"Fiyat:",tplPrice:"Amr tarafından belirlenecek",contactTitle:"Amr ile iletişim",contactSub:"Uygulamalar veya şablon hakkında her türlü soru için.",cPhone:"Telefon",cEmail:"E-posta",cGumroad:"Gumroad Mağazası",footerRights:"© Amr Mahdey — Tüm hakları saklıdır",themeToDark:"Gece modu",themeToLight:"Gündüz modu"}
+  };
+  function t(lang,key){var d=DICT[lang]||{};if(d[key]!=null)return d[key];if(DICT.en[key]!=null)return DICT.en[key];return DICT.ar[key]||"";}
+  var currentLang="ar";
+  function applyLang(lang){
+    if(LANGS.indexOf(lang)<0)lang="en";
+    currentLang=lang;
+    var root=document.documentElement;
+    root.lang=lang;
+    root.dir=(lang==="ar")?"rtl":"ltr";
+    var els=document.querySelectorAll("[data-i18n]");
+    for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i18n");els[i].textContent=t(lang,k);}
+    var ll=document.getElementById("langLabel");if(ll)ll.textContent=LANG_NAMES[lang]||lang;
+    try{localStorage.setItem("amr-lang-v1",lang);}catch(e){}
+    updateThemeLabel();
+  }
+  function updateThemeLabel(){
+    var lab=document.getElementById("themeLabel");if(!lab)return;
+    var dark=document.body.classList.contains("dark");
+    lab.textContent=t(currentLang,dark?"themeToLight":"themeToDark");
+  }
+  function applyTheme(dark){
+    document.body.classList.toggle("dark",!!dark);
+    try{localStorage.setItem("amr-theme-v1",dark?"dark":"light");}catch(e){}
+    updateThemeLabel();
+  }
+  function cycleLang(){
+    var i=LANGS.indexOf(currentLang);
+    applyLang(LANGS[(i+1)%LANGS.length]);
+  }
+  try{
+    var savedLang=null;try{savedLang=localStorage.getItem("amr-lang-v1");}catch(e){}
+    applyLang(savedLang||"ar");
+  }catch(e){try{applyLang("ar");}catch(e2){}}
+  try{
+    var savedTheme=null;try{savedTheme=localStorage.getItem("amr-theme-v1");}catch(e){}
+    if(savedTheme==="dark")applyTheme(true);
+    else if(savedTheme==="light")applyTheme(false);
+    else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)applyTheme(true);
+    else updateThemeLabel();
+  }catch(e){}
+  try{
+    var lb=document.getElementById("langBtn");if(lb)lb.addEventListener("click",cycleLang);
+    var tb=document.getElementById("themeBtn");if(tb)tb.addEventListener("click",function(){applyTheme(!document.body.classList.contains("dark"));});
+  }catch(e){}
+  window.__portal={applyLang:applyLang,cycleLang:cycleLang,applyTheme:applyTheme,getLang:function(){return currentLang;},langs:LANGS};
+})();
+</script>
 </body>
 </html>
