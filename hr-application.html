@@ -765,14 +765,14 @@
   <section class="tab" id="tab-eos">
     <div class="card">
       <h2 data-i18n="eos_title">حاسبة مكافأة نهاية الخدمة</h2>
-      <p class="muted" data-i18n="eos_law_note">وفق قانون العمل 12 لسنة 2003 (المادة 122) للعقد غير محدد المدة: أجر نصف شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر عن كل سنة تالية. هذه أداة حسابية استرشادية وليست استشارة قانونية.</p>
+      <p class="muted" data-i18n="eos_law_note">وفق قانون العمل 14 لسنة 2025 (ساري من 1 سبتمبر 2025): لا توجد مكافأة نهاية خدمة عامة لكل عامل. تُستحق المكافأة في حالات محددة فقط: العمل بعد الستين بلا حقوق تأمينية (م172: نصف شهر عن كل سنة من أول 5 سنوات، وشهر عن كل سنة بعدها)، أو إنهاء صاحب العمل لعقد محدد المدة (م154: شهر عن كل سنة)، أو الإنهاء لأسباب اقتصادية (م241: شهر عن أول 5 سنوات وشهر ونصف بعدها). والفصل غير المشروع له تعويض مستقل لا يقل عن شهرين عن كل سنة (م165). هذه أداة حسابية استرشادية وليست استشارة قانونية.</p>
       <div class="row">
         <div><label data-i18n="lbl_emp">الموظف (اختياري — يملأ الأجر تلقائياً)</label><select id="eosEmp" onchange="fillEosWage()"><option value="" data-i18n="eos_manual">إدخال يدوي</option></select></div>
         <div><label data-i18n="lbl_wage">الأجر الشهري (جنيه)</label><input id="eosWage" type="number" min="0" placeholder="10000"></div>
       </div>
       <div class="row">
         <div><label data-i18n="eos_years_lbl">سنوات الخدمة</label><input id="eosYears" type="number" min="0" step="0.5" placeholder="8"></div>
-        <div><label data-i18n="eos_contract_lbl">نوع العقد</label><select id="eosContract"><option value="indefinite" data-i18n="eos_indef">غير محدد المدة</option><option value="fixed" data-i18n="eos_fixed">محدد المدة (غير مدعوم — راجع الشؤون القانونية)</option></select></div>
+        <div><label data-i18n="eos_reason_lbl">سبب انتهاء العمل</label><select id="eosReason"><option value="art172" data-i18n="eos_r172">العمل بعد سن الستين بلا حقوق تأمينية (م172)</option><option value="art154" data-i18n="eos_r154">إنهاء صاحب العمل لعقد محدد المدة (م154)</option><option value="art241" data-i18n="eos_r241">الإنهاء لأسباب اقتصادية — إغلاق/تقليص (م241)</option><option value="art165" data-i18n="eos_r165">الفصل غير المشروع (م165)</option><option value="none" data-i18n="eos_r_none">الاستقالة أو انتهاء العقد بانقضاء مدته (لا مكافأة قانونية)</option></select></div>
       </div>
       <div class="actions"><button class="btn" onclick="calcEOS()" data-i18n="btn_eos_calc">احسب مكافأة نهاية الخدمة</button></div>
     </div>
@@ -1054,10 +1054,18 @@
         <div><label data-i18n="lbl_ins_min">الحد الأدنى للأجر التأميني (جنيه/شهر)</label><input id="sInsMin" type="number" min="0"></div>
         <div><label data-i18n="lbl_ins_max">الحد الأقصى للأجر التأميني (جنيه/شهر)</label><input id="sInsMax" type="number" min="0"></div>
       </div>
-      <h3 data-i18n="set_eos">مكافأة نهاية الخدمة (قانون العمل 12 لسنة 2003)</h3>
+      <h3 data-i18n="set_eos">مكافأة نهاية الخدمة (قانون العمل 14 لسنة 2025)</h3>
       <div class="row">
-        <div><label data-i18n="lbl_eos_first">أجر كل سنة من السنوات الخمس الأولى (شهر)</label><input id="sEosFirst" type="number" min="0" step="0.05"></div>
-        <div><label data-i18n="lbl_eos_after">أجر كل سنة تالية (شهر)</label><input id="sEosAfter" type="number" min="0" step="0.05"></div>
+        <div><label data-i18n="lbl_eos_first">أجر كل سنة من السنوات الخمس الأولى — العمل بعد الستين (م172) (شهر)</label><input id="sEosFirst" type="number" min="0" step="0.05"></div>
+        <div><label data-i18n="lbl_eos_after">أجر كل سنة تالية — العمل بعد الستين (م172) (شهر)</label><input id="sEosAfter" type="number" min="0" step="0.05"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="lbl_eos_154">أجر كل سنة — إنهاء صاحب العمل لعقد محدد المدة (م154) (شهر)</label><input id="sEos154" type="number" min="0" step="0.05"></div>
+        <div><label data-i18n="lbl_eos_165">أجر كل سنة — الفصل غير المشروع (م165) (شهر، حد أدنى)</label><input id="sEos165" type="number" min="0" step="0.05"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="lbl_eos_241_first">أجر كل سنة من السنوات الخمس الأولى — أسباب اقتصادية (م241) (شهر)</label><input id="sEos241First" type="number" min="0" step="0.05"></div>
+        <div><label data-i18n="lbl_eos_241_after">أجر كل سنة تالية — أسباب اقتصادية (م241) (شهر)</label><input id="sEos241After" type="number" min="0" step="0.05"></div>
       </div>
       <div class="actions"><button class="btn" onclick="saveSettings()" data-i18n="btn_set_save">حفظ الإعدادات</button></div>
     </div>
@@ -1423,7 +1431,7 @@ function daysBetween(a,b){ var d1 = new Date(a+'T00:00:00'), d2 = new Date(b+'T0
    Insurance Law 148/2019 (employee 11%, employer 18.75%, insurable
    wage EGP 2,700–16,700/month in 2026). Martyrs Fund 0.05% of gross. */
 function defaultSettings(){
-  return {taxExemption:20000, insEmployeeRate:11, insEmployerRate:18.75, insMin:2700, insMax:16700, martyrsRate:0.05, eosFirst5Rate:0.5, eosAfterRate:1};
+  return {taxExemption:20000, insEmployeeRate:11, insEmployerRate:18.75, insMin:2700, insMax:16700, martyrsRate:0.05, eosFirst5Rate:0.5, eosAfterRate:1, eosArt154Rate:1, eosArt241FirstRate:1, eosArt241AfterRate:1.5, eosArt165Rate:2};
 }
 /* Standard Egyptian public holidays for a year. Fixed-date holidays are
    the official ones; Islamic holidays are astronomical estimates for
@@ -3505,6 +3513,10 @@ function renderSettings(){
   document.getElementById('sInsMax').value = s.insMax;
   document.getElementById('sEosFirst').value = (s.eosFirst5Rate!==undefined && s.eosFirst5Rate!==null) ? s.eosFirst5Rate : 0.5;
   document.getElementById('sEosAfter').value = (s.eosAfterRate!==undefined && s.eosAfterRate!==null) ? s.eosAfterRate : 1;
+  document.getElementById('sEos154').value = (s.eosArt154Rate!==undefined && s.eosArt154Rate!==null) ? s.eosArt154Rate : 1;
+  document.getElementById('sEos165').value = (s.eosArt165Rate!==undefined && s.eosArt165Rate!==null) ? s.eosArt165Rate : 2;
+  document.getElementById('sEos241First').value = (s.eosArt241FirstRate!==undefined && s.eosArt241FirstRate!==null) ? s.eosArt241FirstRate : 1;
+  document.getElementById('sEos241After').value = (s.eosArt241AfterRate!==undefined && s.eosArt241AfterRate!==null) ? s.eosArt241AfterRate : 1.5;
   /* Security section */
   var pinSt = document.getElementById('pinStatus');
   if (pinSt) pinSt.textContent = lockState.pinHash ? t('sec_pin_status_on') : t('sec_pin_status_off');
@@ -3532,27 +3544,60 @@ function saveSettings(){
   s.insMax = +document.getElementById('sInsMax').value || 0;
   s.eosFirst5Rate = +document.getElementById('sEosFirst').value || 0;
   s.eosAfterRate = +document.getElementById('sEosAfter').value || 0;
+  s.eosArt154Rate = +document.getElementById('sEos154').value || 0;
+  s.eosArt165Rate = +document.getElementById('sEos165').value || 0;
+  s.eosArt241FirstRate = +document.getElementById('sEos241First').value || 0;
+  s.eosArt241AfterRate = +document.getElementById('sEos241After').value || 0;
   data.settings = s;
   data.demo = false;
   save(); renderPayroll(); renderReport();
   alert('تم حفظ الإعدادات');
 }
 
-/* ---------- End of service (Labour Law 12/2003, Art. 122) ----------
-   Indefinite contract: half a month's wage for each of the first five
-   years of service, one month's wage for each year after that.
-   Fractional years are prorated. Rates are editable in Settings. */
-function eosCompute(wage, years){
+/* ---------- End of service (Labour Law 14/2025, in force 1 Sep 2025) ----------
+   No general gratuity for every worker. Gratuity only in specific cases:
+   Art. 172 — work after age 60 with no insurance rights: half a month's
+   wage per year for the first five years, one month per year after, on
+   last wage. Art. 154 — employer ends a fixed-term contract: one month's
+   wage per year. Art. 241 — termination for economic reasons: one month
+   per year for the first five years, 1.5 months per year after.
+   Art. 165 — unlawful dismissal: separate compensation of at least two
+   months' wage per year. Resignation or expiry of the term: no statutory
+   gratuity (final settlement only). Fractional years are prorated.
+   Rates are editable in Settings. */
+var EOS_REASON_KEYS = {art172:'eos_r172', art154:'eos_r154', art241:'eos_r241', art165:'eos_r165', none:'eos_r_none'};
+var EOS_FORMULA_KEYS = {art172:'eos_f172', art154:'eos_f154', art241:'eos_f241', art165:'eos_f165'};
+function eosRate(key, def){
   var s = data.settings || defaultSettings();
-  var r1 = (s.eosFirst5Rate!==undefined && s.eosFirst5Rate!==null) ? +s.eosFirst5Rate : 0.5;
-  var r2 = (s.eosAfterRate!==undefined && s.eosAfterRate!==null) ? +s.eosAfterRate : 1;
+  var v = s[key];
+  return (v!==undefined && v!==null) ? +v : def;
+}
+function eosCompute(wage, years, reason){
   wage = +wage || 0; years = Math.max(0, +years || 0);
-  var firstYears = Math.min(years, 5);
-  var afterYears = Math.max(0, years - 5);
-  var firstMonths = fmt(firstYears * r1);
-  var afterMonths = fmt(afterYears * r2);
-  var totalMonths = fmt(firstMonths + afterMonths);
-  return {wage:wage, years:years, rate1:r1, rate2:r2, firstYears:firstYears, firstMonths:firstMonths, afterYears:afterYears, afterMonths:afterMonths, totalMonths:totalMonths, total:fmt(totalMonths * wage)};
+  var rows = [], totalMonths = 0;
+  if (reason === 'art154'){
+    var r154 = eosRate('eosArt154Rate', 1);
+    var m154 = fmt(years * r154);
+    rows.push({labelKey:'eos_all_years', years:years, rate:r154, months:m154});
+    totalMonths = m154;
+  } else if (reason === 'art165'){
+    var r165 = eosRate('eosArt165Rate', 2);
+    var m165 = fmt(years * r165);
+    rows.push({labelKey:'eos_all_years', years:years, rate:r165, months:m165});
+    totalMonths = m165;
+  } else {
+    var r1, r2;
+    if (reason === 'art241'){ r1 = eosRate('eosArt241FirstRate', 1); r2 = eosRate('eosArt241AfterRate', 1.5); }
+    else { r1 = eosRate('eosFirst5Rate', 0.5); r2 = eosRate('eosAfterRate', 1); } /* art172 (default) */
+    var firstYears = Math.min(years, 5);
+    var afterYears = Math.max(0, years - 5);
+    var firstMonths = fmt(firstYears * r1);
+    var afterMonths = fmt(afterYears * r2);
+    rows.push({labelKey:'eos_first5', years:firstYears, rate:r1, months:firstMonths});
+    rows.push({labelKey:'eos_after5', years:afterYears, rate:r2, months:afterMonths});
+    totalMonths = fmt(firstMonths + afterMonths);
+  }
+  return {wage:wage, years:years, reason:reason, rows:rows, totalMonths:totalMonths, total:fmt(totalMonths * wage)};
 }
 function fillEosWage(){
   var id = document.getElementById('eosEmp').value;
@@ -3562,18 +3607,26 @@ function fillEosWage(){
 function calcEOS(){
   var wage = +document.getElementById('eosWage').value || 0;
   var years = +document.getElementById('eosYears').value || 0;
-  var contract = document.getElementById('eosContract').value;
-  var res = eosCompute(wage, years);
+  var reason = document.getElementById('eosReason').value;
   var e = null, id = document.getElementById('eosEmp').value;
   if (id) e = empById(id);
-  var html = '<p><strong>' + (e ? esc(e.name) : t('eos_manual')) + '</strong> — ' + t('eos_wage_lbl') + ': ' + fmt(res.wage) + ' ' + t('unit_egp') + ' • ' + t('eos_years_lbl') + ': ' + res.years + '</p>' +
-    '<div class="wrap"><table><thead><tr><th>' + t('eos_part') + '</th><th>' + t('eos_years_col') + '</th><th>' + t('eos_rate_col') + '</th><th>' + t('eos_months_col') + '</th><th>' + t('eos_amount_col') + '</th></tr></thead><tbody>' +
-    '<tr><td>' + t('eos_first5') + '</td><td>' + res.firstYears + '</td><td>' + res.rate1 + ' ' + t('eos_month_unit') + '</td><td>' + res.firstMonths + '</td><td>' + fmt(res.firstMonths * res.wage) + ' ' + t('unit_egp') + '</td></tr>' +
-    '<tr><td>' + t('eos_after5') + '</td><td>' + res.afterYears + '</td><td>' + res.rate2 + ' ' + t('eos_month_unit') + '</td><td>' + res.afterMonths + '</td><td>' + fmt(res.afterMonths * res.wage) + ' ' + t('unit_egp') + '</td></tr>' +
-    '<tr class="total"><td>' + t('eos_total') + '</td><td>' + res.years + '</td><td>—</td><td>' + res.totalMonths + ' ' + t('eos_month_unit') + '</td><td><strong>' + fmt(res.total) + ' ' + t('unit_egp') + '</strong></td></tr>' +
-    '</tbody></table></div>' +
-    '<p class="muted">' + t('eos_formula') + '</p>';
-  if (contract === 'fixed') html += '<p class="note">' + t('eos_fixed_note') + '</p>';
+  var html = '<p><strong>' + (e ? esc(e.name) : t('eos_manual')) + '</strong> — ' + t('eos_wage_lbl') + ': ' + fmt(wage) + ' ' + t('unit_egp') + ' • ' + t('eos_years_lbl') + ': ' + years + ' • ' + t('eos_reason_lbl') + ': ' + t(EOS_REASON_KEYS[reason] || 'eos_r172') + '</p>';
+  if (reason === 'none'){
+    html += '<p class="note">' + t('eos_no_gratuity') + '</p>';
+  } else {
+    var res = eosCompute(wage, years, reason);
+    var rowsHtml = '';
+    for (var i = 0; i < res.rows.length; i++){
+      var rw = res.rows[i];
+      rowsHtml += '<tr><td>' + t(rw.labelKey) + '</td><td>' + rw.years + '</td><td>' + rw.rate + ' ' + t('eos_month_unit') + '</td><td>' + rw.months + '</td><td>' + fmt(rw.months * res.wage) + ' ' + t('unit_egp') + '</td></tr>';
+    }
+    html += '<div class="wrap"><table><thead><tr><th>' + t('eos_part') + '</th><th>' + t('eos_years_col') + '</th><th>' + t('eos_rate_col') + '</th><th>' + t('eos_months_col') + '</th><th>' + t('eos_amount_col') + '</th></tr></thead><tbody>' +
+      rowsHtml +
+      '<tr class="total"><td>' + t('eos_total') + '</td><td>' + res.years + '</td><td>—</td><td>' + res.totalMonths + ' ' + t('eos_month_unit') + '</td><td><strong>' + fmt(res.total) + ' ' + t('unit_egp') + '</strong></td></tr>' +
+      '</tbody></table></div>' +
+      '<p class="muted">' + t(EOS_FORMULA_KEYS[reason] || 'eos_f172') + '</p>';
+    if (reason === 'art165') html += '<p class="note">' + t('eos_min_note') + '</p>';
+  }
   document.getElementById('eosResult').innerHTML = html;
   document.getElementById('eosResultCard').style.display = 'block';
 }
@@ -5045,13 +5098,16 @@ var I18N = {
   th_day:{ar:'اليوم', en:'Day'},
   lbl_year:{ar:'السنة', en:'Year'},
   eos_title:{ar:'حاسبة مكافأة نهاية الخدمة', en:'End-of-Service Calculator'},
-  eos_law_note:{ar:'وفق قانون العمل 12 لسنة 2003 (المادة 122) للعقد غير محدد المدة: أجر نصف شهر عن كل سنة من السنوات الخمس الأولى، وأجر شهر عن كل سنة تالية. هذه أداة حسابية استرشادية وليست استشارة قانونية.', en:'Per Labour Law 12/2003 (Art. 122) for indefinite contracts: half a month\u2019s wage for each of the first five years, one month\u2019s wage for each year after. This is a calculation aid, not legal advice.'},
+  eos_law_note:{ar:'وفق قانون العمل 14 لسنة 2025 (ساري من 1 سبتمبر 2025): لا توجد مكافأة نهاية خدمة عامة لكل عامل. تُستحق المكافأة في حالات محددة فقط: العمل بعد الستين بلا حقوق تأمينية (م172: نصف شهر عن كل سنة من أول 5 سنوات، وشهر عن كل سنة بعدها)، أو إنهاء صاحب العمل لعقد محدد المدة (م154: شهر عن كل سنة)، أو الإنهاء لأسباب اقتصادية (م241: شهر عن أول 5 سنوات وشهر ونصف بعدها). والفصل غير المشروع له تعويض مستقل لا يقل عن شهرين عن كل سنة (م165). هذه أداة حسابية استرشادية وليست استشارة قانونية.', en:'Under Labour Law 14/2025 (in force from 1 September 2025): there is no general end-of-service gratuity for every worker. Gratuity is due only in specific cases: work after age 60 with no insurance rights (Art. 172: half a month\u2019s wage for each of the first five years, and one month\u2019s wage for each year after), or the employer ending a fixed-term contract (Art. 154: one month\u2019s wage per year), or termination for economic reasons (Art. 241: one month per year for the first five years and one and a half months per year after). Unlawful dismissal carries separate compensation of at least two months\u2019 wage per year (Art. 165). This is a calculation aid, not legal advice.'},
   eos_manual:{ar:'إدخال يدوي', en:'Manual entry'},
   eos_wage_lbl:{ar:'الأجر الشهري', en:'Monthly wage'},
   eos_years_lbl:{ar:'سنوات الخدمة', en:'Years of service'},
-  eos_contract_lbl:{ar:'نوع العقد', en:'Contract type'},
-  eos_indef:{ar:'غير محدد المدة', en:'Indefinite term'},
-  eos_fixed:{ar:'محدد المدة (غير مدعوم — راجع الشؤون القانونية)', en:'Fixed term (not covered — consult legal affairs)'},
+  eos_reason_lbl:{ar:'سبب انتهاء العمل', en:'Reason for termination'},
+  eos_r172:{ar:'العمل بعد سن الستين بلا حقوق تأمينية (م172)', en:'Work after age 60 with no insurance rights (Art. 172)'},
+  eos_r154:{ar:'إنهاء صاحب العمل لعقد محدد المدة (م154)', en:'Employer ends a fixed-term contract (Art. 154)'},
+  eos_r241:{ar:'الإنهاء لأسباب اقتصادية — إغلاق/تقليص (م241)', en:'Termination for economic reasons — closure/downsizing (Art. 241)'},
+  eos_r165:{ar:'الفصل غير المشروع (م165)', en:'Unlawful dismissal (Art. 165)'},
+  eos_r_none:{ar:'الاستقالة أو انتهاء العقد بانقضاء مدته (لا مكافأة قانونية)', en:'Resignation or expiry of the contract term (no statutory gratuity)'},
   eos_result:{ar:'نتيجة الحساب', en:'Calculation result'},
   eos_part:{ar:'البند', en:'Part'},
   eos_years_col:{ar:'السنوات', en:'Years'},
@@ -5062,13 +5118,22 @@ var I18N = {
   eos_after5:{ar:'السنوات التالية', en:'Later years'},
   eos_total:{ar:'إجمالي مكافأة نهاية الخدمة', en:'Total end-of-service compensation'},
   eos_month_unit:{ar:'شهر', en:'month'},
-  eos_formula:{ar:'المعادلة: (أول 5 سنوات × 0.5 شهر) + (السنوات التالية × 1 شهر) × الأجر الشهري — المعدلات قابلة للتعديل من الإعدادات.', en:'Formula: (first 5 years × 0.5 month) + (later years × 1 month) × monthly wage — rates are editable in Settings.'},
-  eos_fixed_note:{ar:'العقد محدد المدة: التعويض يختلف حسب المدة المتبقية من العقد ونصوصه — راجع الشؤون القانونية قبل الاعتماد.', en:'Fixed-term contract: compensation depends on the remaining contract period and its terms — consult legal affairs before relying on this figure.'},
+  eos_f172:{ar:'المعادلة (م172): (أول 5 سنوات × 0.5 شهر) + (السنوات التالية × 1 شهر) × الأجر الشهري — المعدلات قابلة للتعديل من الإعدادات.', en:'Formula (Art. 172): (first 5 years × 0.5 month) + (later years × 1 month) × monthly wage — rates are editable in Settings.'},
+  eos_f154:{ar:'المعادلة (م154): سنوات الخدمة × 1 شهر × الأجر الشهري — المعدل قابل للتعديل من الإعدادات.', en:'Formula (Art. 154): years of service × 1 month × monthly wage — the rate is editable in Settings.'},
+  eos_f241:{ar:'المعادلة (م241): (أول 5 سنوات × 1 شهر) + (السنوات التالية × 1.5 شهر) × الأجر الشهري — المعدلات قابلة للتعديل من الإعدادات.', en:'Formula (Art. 241): (first 5 years × 1 month) + (later years × 1.5 months) × monthly wage — rates are editable in Settings.'},
+  eos_f165:{ar:'التعويض (م165): لا يقل عن سنوات الخدمة × 2 شهر × الأجر الشهري — هذا هو الحد الأدنى، والمعدل قابل للتعديل من الإعدادات.', en:'Compensation (Art. 165): at least years of service × 2 months × monthly wage — this is the minimum, and the rate is editable in Settings.'},
+  eos_no_gratuity:{ar:'لا توجد مكافأة قانونية في هذه الحالة — التسوية النهائية فقط (الأجر + رصيد الإجازات + بدل الإخطار).', en:'No statutory gratuity in this case — final settlement only (wage + leave balance + notice allowance).'},
+  eos_min_note:{ar:'هذا المبلغ هو الحد الأدنى للتعويض وفق المادة 165، وقد يُقدَّر التعويض بأكثر من ذلك.', en:'This amount is the minimum compensation under Art. 165; the compensation may be assessed higher.'},
+  eos_all_years:{ar:'كل سنوات الخدمة', en:'All years of service'},
   btn_eos_calc:{ar:'احسب مكافأة نهاية الخدمة', en:'Calculate end-of-service'},
   btn_eos_print:{ar:'طباعة النتيجة', en:'Print result'},
-  set_eos:{ar:'مكافأة نهاية الخدمة (قانون العمل 12 لسنة 2003)', en:'End of Service (Labour Law 12/2003)'},
-  lbl_eos_first:{ar:'أجر كل سنة من السنوات الخمس الأولى (شهر)', en:'Wage per year of the first five years (months)'},
-  lbl_eos_after:{ar:'أجر كل سنة تالية (شهر)', en:'Wage per later year (months)'},
+  set_eos:{ar:'مكافأة نهاية الخدمة (قانون العمل 14 لسنة 2025)', en:'End of Service (Labour Law 14/2025)'},
+  lbl_eos_first:{ar:'أجر كل سنة من السنوات الخمس الأولى — العمل بعد الستين (م172) (شهر)', en:'Wage per year of the first five years — work after 60 (Art. 172) (months)'},
+  lbl_eos_after:{ar:'أجر كل سنة تالية — العمل بعد الستين (م172) (شهر)', en:'Wage per later year — work after 60 (Art. 172) (months)'},
+  lbl_eos_154:{ar:'أجر كل سنة — إنهاء صاحب العمل لعقد محدد المدة (م154) (شهر)', en:'Wage per year — employer ends a fixed-term contract (Art. 154) (months)'},
+  lbl_eos_241_first:{ar:'أجر كل سنة من السنوات الخمس الأولى — أسباب اقتصادية (م241) (شهر)', en:'Wage per year of the first five years — economic reasons (Art. 241) (months)'},
+  lbl_eos_241_after:{ar:'أجر كل سنة تالية — أسباب اقتصادية (م241) (شهر)', en:'Wage per later year — economic reasons (Art. 241) (months)'},
+  lbl_eos_165:{ar:'أجر كل سنة — الفصل غير المشروع (م165) (شهر، حد أدنى)', en:'Wage per year — unlawful dismissal (Art. 165) (months, minimum)'},
   ins_title:{ar:'ملف التأمينات الاجتماعية', en:'Social Insurance File'},
   ins_note:{ar:'حصص التأمينات تُحسب من الأجر التأميني (بحد أدنى وأقصى من الإعدادات) بنفس نسب كشف الرواتب: حصة الموظف 11% وحصة صاحب العمل 18.75% حسب قانون التأمينات الاجتماعية 148 لسنة 2019.', en:'Contributions are calculated on the insurable wage (min/max from Settings) at the same rates as payroll: employee 11% and employer 18.75% per Social Insurance Law 148/2019.'},
   ins_rep_title:{ar:'تقرير التأمينات الشهرية', en:'Monthly Insurance Report'},
@@ -5262,7 +5327,7 @@ var I18N = {
   ct_a7_t:{ar:'المادة السابعة: التأمينات الاجتماعية', en:'Article 7: Social insurance'},
   ct_a7_b:{ar:'يُؤمَّن على الطرف الثاني لدى الهيئة القومية للتأمين الاجتماعي وفقًا لقانون التأمينات الاجتماعية رقم 148 لسنة 2019.'},
   ct_a8_t:{ar:'المادة الثامنة: إنهاء العقد', en:'Article 8: Termination'},
-  ct_a8_b:{ar:'ينتهي هذا العقد وفقًا لأحكام قانون العمل رقم 12 لسنة 2003، وتُحسب مكافأة نهاية الخدمة وفقًا للمادة 122 من القانون.'},
+  ct_a8_b:{ar:'ينتهي هذا العقد وفقًا لأحكام قانون العمل رقم 14 لسنة 2025، وتُحسب مكافأة نهاية الخدمة وفقًا لأحكام القانون.', en:'This contract ends in accordance with the provisions of Labour Law 14/2025, and the end-of-service gratuity is calculated in accordance with the provisions of the Law.'},
   ct_a9_t:{ar:'المادة التاسعة: أحكام عامة', en:'Article 9: General provisions'},
   ct_a9_b:{ar:'يخضع هذا العقد لأحكام قانون العمل رقم 14 لسنة 2025، ويختص مكتب العمل والمحكمة العمالية بنظر أي نزاع ينشأ عنه.', en:'This contract is governed by Labour Law 14/2025, and the labour office and the labour court have jurisdiction over any dispute arising from it.'},
   ct_sig1:{ar:'الطرف الأول (عن الشركة)', en:'First party (for the company)'},
