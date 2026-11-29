@@ -119,6 +119,8 @@
   .card-inner h3{margin-top:0}
   .progress{height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;margin-top:12px}
   .progress-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--accent))}
+  .check-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);margin-bottom:8px;cursor:pointer;font-size:15px}
+  .check-row input[type="checkbox"]{width:20px;height:20px;flex:none;accent-color:var(--brand);cursor:pointer}
   .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 16px;color:var(--warn);font-size:14px}
   .empty-state{border:1.5px dashed var(--line-strong);background:var(--surface-2);border-radius:var(--r-lg);padding:24px 16px;text-align:center;color:var(--muted);font-size:14px}
   /* ---- Alerts (§6): mini-cards with semantic inline-start bar ---- */
@@ -247,6 +249,10 @@
   #nav button[data-t="insurance"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
   #nav button[data-t="eos"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2216%22%20height%3D%2220%22%20x%3D%224%22%20y%3D%222%22%20rx%3D%222%22%2F%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%226%22%20y2%3D%226%22%2F%3E%3Cline%20x1%3D%2216%22%20x2%3D%2216%22%20y1%3D%2214%22%20y2%3D%2218%22%2F%3E%3Cpath%20d%3D%22M16%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2010h.01%22%2F%3E%3Cpath%20d%3D%22M8%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3Cpath%20d%3D%22M8%2018h.01%22%2F%3E%3C%2Fsvg%3E")}
   #nav button[data-t="laborfile"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%2F%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%2F%3E%3Cpath%20d%3D%22m9%2014%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="ramadan"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a6%206%200%200%200%209%209%209%209%200%201%201-9-9Z%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="investigations"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M4.268%2021a2%202%200%200%200%201.727%201H18a2%202%200%200%200%202-2V7l-5-5H6a2%202%200%200%200-2%202v3%22%2F%3E%3Cpath%20d%3D%22m9%2018-1.5-1.5%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="buslines"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%206v6%22%2F%3E%3Cpath%20d%3D%22M15%206v6%22%2F%3E%3Cpath%20d%3D%22M2%2012h19.6%22%2F%3E%3Cpath%20d%3D%22M18%2018h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2%200-.4-.1-.8-.2-1.2l-1.4-5C20.1%206.8%2019.1%206%2018%206H4a2%202%200%200%200-2%202v10h3%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2018h5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E")}
+  #nav button[data-t="closing"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%2F%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%2F%3E%3Cpath%20d%3D%22m9%2014%202%202%204-4%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_save_emp"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_dept_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_rc_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
@@ -278,7 +284,7 @@
   .btn[data-i18n="dash_clear"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18%22%2F%3E%3Cpath%20d%3D%22M19%206v14a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V6%22%2F%3E%3Cpath%20d%3D%22M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2%22%2F%3E%3Cline%20x1%3D%2210%22%20y1%3D%2211%22%20x2%3D%2210%22%20y2%3D%2217%22%2F%3E%3Cline%20x1%3D%2214%22%20y1%3D%2211%22%20x2%3D%2214%22%20y2%3D%2217%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="dash_backup"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%2220%22%20height%3D%225%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M4%208v11a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8%22%2F%3E%3Cpath%20d%3D%22M10%2012h4%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="dash_import"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%2217%208%2012%203%207%208%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%223%22%20x2%3D%2212%22%20y2%3D%2215%22%2F%3E%3C%2Fsvg%3E")}
-  .btn[data-i18n="an_print"],.btn[data-i18n="btn_cancel"],.btn[data-i18n="btn_close"],.btn[data-i18n="ct_generate"],.btn[data-i18n="ct_print"],.btn[data-i18n="lock_unlock"],.btn[data-i18n="ro_clear"],.btn[data-i18n="ro_export"],.btn[data-i18n="ro_fill"],.btn[data-i18n="ro_print"],.btn[data-i18n="sec_enc_backup_first"],.btn[data-i18n="sec_enc_disable"],.btn[data-i18n="sec_enc_enable"],.btn[data-i18n="sec_enc_export"],.btn[data-i18n="sec_enc_import"],.btn[data-i18n="sec_lock_now"],.btn[data-i18n="sec_pin_remove"],.btn[data-i18n="sec_pin_set"],.btn[data-i18n="sec_wipe_btn"],.btn[data-i18n="tr_export"],.btn[data-i18n="tr_save"]::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .btn[data-i18n="an_print"],.btn[data-i18n="btn_cancel"],.btn[data-i18n="btn_close"],.btn[data-i18n="ct_generate"],.btn[data-i18n="ct_print"],.btn[data-i18n="lock_unlock"],.btn[data-i18n="ro_clear"],.btn[data-i18n="ro_export"],.btn[data-i18n="ro_fill"],.btn[data-i18n="ro_print"],.btn[data-i18n="sec_enc_backup_first"],.btn[data-i18n="sec_enc_disable"],.btn[data-i18n="sec_enc_enable"],.btn[data-i18n="sec_enc_export"],.btn[data-i18n="sec_enc_import"],.btn[data-i18n="sec_lock_now"],.btn[data-i18n="sec_pin_remove"],.btn[data-i18n="sec_pin_set"],.btn[data-i18n="sec_wipe_btn"],.btn[data-i18n="tr_export"],.btn[data-i18n="tr_save"],.btn[data-i18n="ra_save"],.btn[data-i18n="ra_apply"],.btn[data-i18n="seas_add"],.btn[data-i18n="inv_save"],.btn[data-i18n="inv_export"],.btn[data-i18n="bus_add"],.btn[data-i18n="bus_export"],.btn[data-i18n="close_lock"],.btn[data-i18n="close_unlock"],.btn[data-i18n="close_print"]::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
   .btn[data-i18n="an_print"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_cancel"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_close"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E")}
@@ -300,6 +306,16 @@
   .btn[data-i18n="sec_wipe_btn"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18%22%2F%3E%3Cpath%20d%3D%22M19%206v14a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V6%22%2F%3E%3Cpath%20d%3D%22M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2%22%2F%3E%3Cline%20x1%3D%2210%22%20y1%3D%2211%22%20x2%3D%2210%22%20y2%3D%2217%22%2F%3E%3Cline%20x1%3D%2214%22%20y1%3D%2211%22%20x2%3D%2214%22%20y2%3D%2217%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="tr_export"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="tr_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="ra_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="ra_apply"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22M10%2016h4%22%2F%3E%3Cpath%20d%3D%22M12%2014v4%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="seas_add"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%2F%3E%3Cpath%20d%3D%22M12%205v14%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="inv_save"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="inv_export"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="bus_add"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%2F%3E%3Cpath%20d%3D%22M12%205v14%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="bus_export"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="close_lock"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="close_unlock"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%209.9-1%22%2F%3E%3C%2Fsvg%3E")}
+  .btn[data-i18n="close_print"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
   #langBtn::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%202a14.5%2014.5%200%200%200%200%2020%2014.5%2014.5%200%200%200%200-20%22%2F%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3C%2Fsvg%3E")}
   #darkBtn::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a6%206%200%200%200%209%209%209%209%200%201%201-9-9Z%22%2F%3E%3C%2Fsvg%3E")}
   .stat-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--brand);margin-bottom:8px}
@@ -385,6 +401,10 @@
   <button data-t="analytics" data-i18n="nav_analytics" onclick="showTab('analytics')">تحليلات الموارد البشرية</button>
   <button data-t="contracts" data-i18n="nav_contracts" onclick="showTab('contracts')">عقود العمل</button>
   <button data-t="training" data-i18n="nav_training" onclick="showTab('training')">التدريب والشهادات</button>
+  <button data-t="ramadan" data-i18n="nav_ramadan" onclick="showTab('ramadan')">مخطط رمضان والمواسم</button>
+  <button data-t="investigations" data-i18n="nav_investigations" onclick="showTab('investigations')">التحقيقات</button>
+  <button data-t="buslines" data-i18n="nav_buslines" onclick="showTab('buslines')">خطوط الباصات</button>
+  <button data-t="closing" data-i18n="nav_closing" onclick="showTab('closing')">إقفال الشهر</button>
   <button data-t="penalties" data-i18n="nav_penalties" onclick="showTab('penalties')">الجزاءات والمكافآت</button>
   <button data-t="evaluations" data-i18n="nav_evaluations" onclick="showTab('evaluations')">تقييم الأداء</button>
   <button data-t="reports" data-i18n="nav_reports" onclick="showTab('reports')">التقارير</button>
@@ -513,6 +533,7 @@
         <div><label data-i18n="lbl_date">التاريخ</label><input type="date" id="attDate" onchange="renderAttendance()"></div>
       </div>
       <p class="muted" data-i18n="att_note">غيّر أي حقل وسيُحفظ تلقائياً. الساعات الإضافية تُسجَّل هنا لكل موظف في اليوم، أو من تبويب «الساعات الإضافية» — وكلاهما يُحتسب في الرواتب.</p>
+      <p id="attLockNote" class="note" style="display:none" data-i18n="close_att_locked_note">هذا الشهر مقفل من تبويب «إقفال الشهر» — لا يمكن تعديل الحضور فيه. فكّ القفل أولاً من تبويب الإقفال.</p>
       <div class="wrap"><table>
         <thead><tr><th data-i18n="th_emp">الموظف</th><th data-i18n="th_shift">الوردية</th><th data-i18n="th_status">الحالة</th><th data-i18n="th_in">وقت الحضور</th><th data-i18n="th_out">وقت الانصراف</th><th data-i18n="th_ot">ساعات إضافية</th></tr></thead>
         <tbody id="attRows"></tbody>
@@ -1161,6 +1182,145 @@
     </div>
   </section>
 
+
+  <!-- ============ Ramadan & seasons planner (Round 4) ============ -->
+  <section class="tab" id="tab-ramadan">
+    <div class="card">
+      <h2 data-i18n="ra_title">مخطط ساعات رمضان والمواسم</h2>
+      <p class="muted" data-i18n="ra_note">حدّد فترة رمضان وساعات العمل المخفّضة، ثم طبّقها على جدول الورديات — تظهر أيام رمضان في الجدول بوردية «رمضان» المميزة. تواريخ رمضان تقدير فلكي — أكّدها مع إعلان دار الإفتاء قبل الاعتماد.</p>
+      <div class="row">
+        <div><label data-i18n="lbl_from">من تاريخ</label><input type="date" id="raStart"></div>
+        <div><label data-i18n="lbl_to">إلى تاريخ</label><input type="date" id="raEnd"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="ra_day_start">بداية الوردية النهارية في رمضان</label><input type="time" id="raDayStart"></div>
+        <div><label data-i18n="ra_day_end">نهاية الوردية النهارية في رمضان</label><input type="time" id="raDayEnd"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="ra_night_start">بداية الوردية الليلية في رمضان</label><input type="time" id="raNightStart"></div>
+        <div><label data-i18n="ra_night_end">نهاية الوردية الليلية في رمضان</label><input type="time" id="raNightEnd"></div>
+      </div>
+      <div class="actions"><button class="btn" onclick="saveRamadan()" data-i18n="ra_save">حفظ إعدادات رمضان</button>
+        <button class="btn ghost" onclick="presetRamadan(2027)" data-i18n="ra_preset_2027">تعبئة رمضان 2027</button>
+        <button class="btn ghost" onclick="presetRamadan(2028)" data-i18n="ra_preset_2028">تعبئة رمضان 2028</button></div>
+      <p id="raMsg" class="muted"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="ra_summary">ملخص فترة رمضان</h2>
+      <div class="totals"><div class="stat"><b id="raPeriodDays">—</b><span data-i18n="ra_period_days">أيام الفترة</span></div><div class="stat"><b id="raWorkDays">—</b><span data-i18n="ra_work_days">أيام عمل (الأحد–الخميس)</span></div><div class="stat"><b id="raDayHrs">—</b><span data-i18n="ra_day_hrs">ساعات الوردية النهارية</span></div><div class="stat"><b id="raNightHrs">—</b><span data-i18n="ra_night_hrs">ساعات الوردية الليلية</span></div></div>
+      <p class="muted" data-i18n="ra_total_note">إجمالي ساعات رمضان لكل موظف = أيام العمل × ساعات ورديته. ساعات رمضان المخفّضة لا تُحتسب ساعات إضافية ولا تُخصم من الأجر — الوردية نفسها أقصر في هذه الفترة.</p>
+      <div class="actions"><button class="btn" onclick="applyRamadanToRoster()" data-i18n="ra_apply">تطبيق على جدول الورديات</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="seas_title">الجداول الموسمية</h2>
+      <p class="muted" data-i18n="seas_note">فترات عمل موسمية أخرى (مثلاً جدول الصيف أو جدول الشتاء) بساعات مختلفة. زر «تطبيق» يعبّئ الورديات الافتراضية لكل موظف في أيام الفترة (الأحد–الخميس) داخل جدول الورديات.</p>
+      <div class="row">
+        <div><label data-i18n="seas_name">اسم الموسم</label><input id="seasName" data-i18n-ph="seas_name_ph" placeholder="مثال: جدول الصيف"></div>
+        <div><label data-i18n="lbl_from">من تاريخ</label><input type="date" id="seasStart"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="lbl_to">إلى تاريخ</label><input type="date" id="seasEnd"></div>
+        <div><label data-i18n="seas_day_start">بداية العمل اليومي</label><input type="time" id="seasDayStart"></div>
+        <div><label data-i18n="seas_day_end">نهاية العمل اليومي</label><input type="time" id="seasDayEnd"></div>
+      </div>
+      <div><label data-i18n="lbl_notes">ملاحظات</label><input id="seasNotes" data-i18n-ph="ph_doc_notes" placeholder="اختياري"></div>
+      <div class="actions"><button class="btn" onclick="addSeason()" data-i18n="seas_add">إضافة الموسم</button></div>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="seas_name">الموسم</th><th data-i18n="lbl_from">من</th><th data-i18n="lbl_to">إلى</th><th data-i18n="seas_days">أيام العمل</th><th data-i18n="seas_hours">ساعات اليوم</th><th data-i18n="lbl_notes">ملاحظات</th><th></th></tr></thead>
+        <tbody id="seasRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ Investigations & disciplinary log (Round 4) ============ -->
+  <section class="tab" id="tab-investigations">
+    <div class="card">
+      <h2 data-i18n="inv_new">تسجيل تحقيق / إنذار / جزاء</h2>
+      <p class="muted" data-i18n="inv_note">هذا السجل يوثّق التحقيقات والإنذارات ولفت النظر — أما الخصومات المالية فتُسجَّل في تبويب «الجزاءات والمكافآت» وتظهر في الرواتب.</p>
+      <div class="row">
+        <div><label data-i18n="lbl_emp">الموظف</label><select id="invEmp"></select></div>
+        <div><label data-i18n="inv_type">النوع</label><select id="invType"><option value="investigation" data-i18n="inv_type_investigation">تحقيق</option><option value="warning" data-i18n="inv_type_warning">إنذار</option><option value="penalty" data-i18n="inv_type_penalty">جزاء إداري</option><option value="notice" data-i18n="inv_type_notice">لفت نظر</option></select></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="inv_subject">الموضوع</label><input id="invSubject" data-i18n-ph="inv_subject_ph" placeholder="مثال: تأخير متكرر عن موعد الحضور"></div>
+        <div><label data-i18n="lbl_date">التاريخ</label><input type="date" id="invDate"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="inv_doc">المستند المرتبط (اختياري)</label><select id="invDoc"></select></div>
+        <div><label data-i18n="inv_docref">مرجع المحضر / المستند</label><input id="invDocRef" data-i18n-ph="inv_docref_ph" placeholder="مثال: محضر رقم 5/2026"></div>
+      </div>
+      <div><label data-i18n="inv_outcome">النتيجة / القرار</label><input id="invOutcome" data-i18n-ph="inv_outcome_ph" placeholder="مثال: إنذار كتابي أول — يُحفظ في الملف"></div>
+      <div class="actions"><button class="btn" onclick="addInvestigation()" data-i18n="inv_save">حفظ التحقيق</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="inv_list">سجل التحقيقات والجزاءات</h2>
+      <div class="totals"><div class="stat"><b id="invTotal">0</b><span data-i18n="inv_total">إجمالي الحالات</span></div><div class="stat"><b id="invOpen">0</b><span data-i18n="inv_open_count">حالات مفتوحة</span></div><div class="stat"><b id="invWarn">0</b><span data-i18n="inv_warn_count">إنذارات هذا العام</span></div></div>
+      <div class="actions"><button class="btn secondary" onclick="exportInvCSV()" data-i18n="inv_export">تصدير السجل CSV</button></div>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="inv_case">رقم الحالة</th><th data-i18n="th_emp">الموظف</th><th data-i18n="inv_type">النوع</th><th data-i18n="inv_subject">الموضوع</th><th data-i18n="lbl_date">التاريخ</th><th data-i18n="th_status">الحالة</th><th data-i18n="inv_doc">المستند المرتبط</th><th data-i18n="inv_outcome">النتيجة</th><th></th></tr></thead>
+        <tbody id="invRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ Bus lines / staff transport (Round 4) ============ -->
+  <section class="tab" id="tab-buslines">
+    <div class="card">
+      <h2 data-i18n="bus_new">إضافة خط باص</h2>
+      <p class="muted" data-i18n="bus_note">خطوط نقل الموظفين: كل خط له محطات وسعة مقاعد وسائق. السعة صفر تعني «غير محددة» — لا يُمنع إضافة ركاب حينها.</p>
+      <div class="row">
+        <div><label data-i18n="bus_name">اسم الخط</label><input id="busName" data-i18n-ph="bus_name_ph" placeholder="مثال: خط شبين الكوم"></div>
+        <div><label data-i18n="bus_capacity">سعة المقاعد</label><input id="busCap" type="number" min="0" placeholder="25"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="bus_driver">السائق</label><input id="busDriver" data-i18n-ph="bus_driver_ph" placeholder="مثال: أحمد محمد"></div>
+        <div><label data-i18n="bus_phone">هاتف السائق</label><input id="busPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <div><label data-i18n="bus_stops">المحطات (محطة في كل سطر)</label><textarea id="busStops" rows="3" data-i18n-ph="bus_stops_ph" placeholder="مثال:&#10;الموقف الرئيسي&#10;الجامعة&#10;ميدان شرف"></textarea></div>
+      <div class="actions"><button class="btn" onclick="addBusLine()" data-i18n="bus_add">إضافة الخط</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="bus_list">خطوط الباصات</h2>
+      <div class="totals"><div class="stat"><b id="busTotalLines">0</b><span data-i18n="bus_total_lines">عدد الخطوط</span></div><div class="stat"><b id="busTotalRiders">0</b><span data-i18n="bus_total_riders">إجمالي الركاب</span></div><div class="stat"><b id="busTotalSeats">0</b><span data-i18n="bus_total_seats">إجمالي المقاعد</span></div><div class="stat"><b id="busOcc">—</b><span data-i18n="bus_occupancy">نسبة الإشغال</span></div></div>
+      <div class="actions"><button class="btn secondary" onclick="exportBusCSV()" data-i18n="bus_export">تصدير الخطوط CSV</button></div>
+      <div class="wrap"><table>
+        <thead><tr><th data-i18n="bus_name">الخط</th><th data-i18n="bus_stops">المحطات</th><th data-i18n="bus_driver">السائق</th><th data-i18n="bus_capacity">المقاعد</th><th data-i18n="bus_riders">الركاب</th><th data-i18n="bus_free">مقاعد خالية</th><th></th></tr></thead>
+        <tbody id="busRows"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="bus_assign">تسكين الموظفين على الخطوط</h2>
+      <div id="busAssign"></div>
+    </div>
+  </section>
+
+  <!-- ============ Month-end closing checklist (Round 4) ============ -->
+  <section class="tab" id="tab-closing">
+    <div class="card">
+      <h2 data-i18n="close_title">إقفال نهاية الشهر</h2>
+      <p class="muted" data-i18n="close_note">قائمة إقفال الشهر: أكمل كل البنود ثم اقفل الشهر. الشهر المقفل لا تُعدَّل فيه سجلات الحضور (تظهر ملاحظة في تبويب الحضور) — ويمكن فكّ القفل عند الحاجة للتصحيح.</p>
+      <div class="row">
+        <div><label data-i18n="lbl_month">اختر الشهر</label><input type="month" id="clMonth" onchange="renderClosing()"></div>
+        <div><label data-i18n="close_by">أقفل بواسطة</label><input id="clBy" data-i18n-ph="close_by_ph" placeholder="مثال: مسؤول الموارد البشرية"></div>
+      </div>
+      <div class="totals"><div class="stat"><b id="closePct">0%</b><span data-i18n="close_progress">نسبة الإنجاز</span></div><div class="stat"><b id="closeDone">0/7</b><span data-i18n="close_done_of">بنود مكتملة</span></div><div class="stat"><b id="closeState">—</b><span data-i18n="th_status">الحالة</span></div></div>
+      <div class="progress"><div id="closeBar" class="progress-fill"></div></div>
+      <p id="closeLockedInfo" class="note" style="display:none"></p>
+      <div class="actions"><button class="btn" id="closeLockBtn" onclick="lockClosing()" data-i18n="close_lock">قفل الشهر</button>
+        <button class="btn ghost" id="closeUnlockBtn" onclick="unlockClosing()" data-i18n="close_unlock" style="display:none">فكّ قفل الشهر</button>
+        <button class="btn secondary" onclick="window.print()" data-i18n="close_print">طباعة ورقة الإقفال</button></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="close_items">بنود الإقفال</h2>
+      <div id="closeItems"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="close_notes">ملاحظات الإقفال</h2>
+      <textarea id="clNotes" rows="3" data-i18n-ph="close_notes_ph" placeholder="مثال: تم صرف الرواتب يوم 28، وتأخر تقرير التأمينات ليوم واحد"></textarea>
+      <div class="actions"><button class="btn" onclick="saveClosingNotes()" data-i18n="btn_save_emp">حفظ الملاحظات</button></div>
+    </div>
+  </section>
+
   <!-- Employee file modal -->
   <div id="empFileModal" class="modal-overlay noprint" style="display:none" onclick="if(event.target===this) closeEmpFile()">
     <div class="modal" role="dialog" aria-modal="true">
@@ -1270,7 +1430,8 @@ var SHIFTS = {
   day12:{ar:'12 ساعة نهارية (07:30–19:30)', en:'12h day (07:30–19:30)'},
   night12:{ar:'12 ساعة ليلية (19:30–07:30)', en:'12h night (19:30–07:30)'},
   shift16:{ar:'16 ساعة (15:30–07:30)', en:'16h (15:30–07:30)'},
-  rotating:{ar:'متناوبة (دوّارة)', en:'Rotating'}
+  rotating:{ar:'متناوبة (دوّارة)', en:'Rotating'},
+  ramadan:{ar:'رمضان (ساعات مخفّضة)', en:'Ramadan (reduced hours)'}
 };
 function shiftLabel(e){ var s = SHIFTS[e.shift] || SHIFTS.day; return lang==='en' ? s.en : s.ar; }
 /* Annual income tax on annual taxable income (after exemption, floored
@@ -1321,6 +1482,13 @@ function load(){
   data = seedDemo();
   save();
 }
+/* Default Ramadan settings. Dates are astronomical estimates for the
+   next Ramadan (1448H ≈ 8 Feb – 9 Mar 2027, Eid al-Fitr 10 Mar 2027
+   per the holidays list) — the user must confirm them against the
+   official announcement. Hours are editable defaults. */
+function defaultRamadan(){
+  return {start:'2027-02-08', end:'2027-03-09', dayStart:'09:00', dayEnd:'14:00', nightStart:'22:00', nightEnd:'03:00'};
+}
 /* Migrate data saved by older versions: add the new collections and
    convert the old free-text department into a department record. */
 function migrate(){
@@ -1339,6 +1507,12 @@ function migrate(){
   if (!Array.isArray(data.laborFile)) data.laborFile = defaultLaborFile();
   if (!data.roster || typeof data.roster !== 'object' || Array.isArray(data.roster)) data.roster = {};
   if (!Array.isArray(data.trainings)) data.trainings = [];
+  if (!Array.isArray(data.investigations)) data.investigations = [];
+  if (!Array.isArray(data.busLines)) data.busLines = [];
+  if (!Array.isArray(data.seasons)) data.seasons = [];
+  if (!data.ramadan || typeof data.ramadan !== 'object') data.ramadan = defaultRamadan();
+  else { var dr = defaultRamadan(); for (var rk in dr) if (data.ramadan[rk]===undefined) data.ramadan[rk]=dr[rk]; }
+  if (!data.closing || typeof data.closing !== 'object' || Array.isArray(data.closing)) data.closing = {};
   if (!data.settings || typeof data.settings !== 'object') data.settings = defaultSettings();
   else { var ds = defaultSettings(); for (var k in ds) if (data.settings[k]===undefined) data.settings[k]=ds[k]; }
   for (var i=0;i<data.employees.length;i++){
@@ -1806,7 +1980,18 @@ function seedDemo(){
     {id:uid(), empId:emps[1].id, course:'شهادة إدارة الموارد البشرية', provider:'معهد تدريب', date:monthStr(t)+'-01', expiryDate:todayStr(trFar), notes:''},
     {id:uid(), empId:emps[2].id, course:'دورة الإسعافات الأولية', provider:'الهلال الأحمر', date:'2025-11-01', expiryDate:todayStr(trPast), notes:'يجب التجديد'}
   ];
-  return {demo:true, settings:defaultSettings(), employees:emps, attendance:att, leaves:leaves, advances:advances, departments:depts, overtime:overtime, documents:documents, penalties:penalties, evaluations:evaluations, candidates:candidates, holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:roster, trainings:trainings};
+  var investigations = [
+    {id:uid(), caseNo:'INV-'+t.getFullYear()+'-001', empId:emps[2].id, type:'warning', subject:'تأخير متكرر عن موعد الحضور', date:monthStr(t)+'-08', status:'open', outcome:'إنذار كتابي أول — يُحفظ في الملف', docRef:'', docId:''},
+    {id:uid(), caseNo:'INV-'+t.getFullYear()+'-002', empId:emps[0].id, type:'notice', subject:'عدم ارتداء مهمات السلامة', date:monthStr(t)+'-11', status:'closed', outcome:'لفت نظر شفهي مع تعهّد بالالتزام', docRef:'', docId:documents[0].id}
+  ];
+  var busLines = [
+    {id:uid(), name:'خط شبين الكوم', route:'الموقف الرئيسي\nالجامعة\nميدان شرف', capacity:25, driver:'سائق تجريبي', phone:'01000000003', riders:[emps[0].id, emps[1].id]},
+    {id:uid(), name:'خط قويسنا', route:'ميدان قويسنا\nالطريق الزراعي', capacity:14, driver:'', phone:'', riders:[]}
+  ];
+  var seasons = [
+    {id:uid(), name:'جدول الصيف', start:monthStr(t)+'-01', end:monthStr(t)+'-28', dayStart:'08:00', dayEnd:'16:00', notes:'مثال توضيحي — عدّل التواريخ والساعات'}
+  ];
+  return {demo:true, settings:defaultSettings(), employees:emps, attendance:att, leaves:leaves, advances:advances, departments:depts, overtime:overtime, documents:documents, penalties:penalties, evaluations:evaluations, candidates:candidates, holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:roster, trainings:trainings, investigations:investigations, busLines:busLines, seasons:seasons, ramadan:defaultRamadan(), closing:{}};
 }
 
 function loadDemo(ask){
@@ -1817,13 +2002,13 @@ function loadDemo(ask){
 }
 function clearAll(){
   if (!confirm('سيتم مسح كل البيانات نهائياً. هل أنت متأكد؟')) return;
-  data = {demo:false, settings:defaultSettings(), employees:[], attendance:[], leaves:[], advances:[], departments:[], overtime:[], documents:[], penalties:[], evaluations:[], candidates:[], holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:{}, trainings:[]};
+  data = {demo:false, settings:defaultSettings(), employees:[], attendance:[], leaves:[], advances:[], departments:[], overtime:[], documents:[], penalties:[], evaluations:[], candidates:[], holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:{}, trainings:[], investigations:[], busLines:[], seasons:[], ramadan:defaultRamadan(), closing:{}};
   save();
   renderAll();
 }
 
 function showTab(name){
-  if (currentRole!=='admin' && (name==='payroll' || name==='settings' || name==='eos' || name==='insurance' || name==='laborfile' || name==='analytics' || name==='contracts')) name = currentRole==='employee' ? 'myfile' : 'dashboard';
+  if (currentRole!=='admin' && (name==='payroll' || name==='settings' || name==='eos' || name==='insurance' || name==='laborfile' || name==='analytics' || name==='contracts' || name==='investigations' || name==='closing')) name = currentRole==='employee' ? 'myfile' : 'dashboard';
   var tabs = document.querySelectorAll('.tab');
   for (var i=0;i<tabs.length;i++) tabs[i].classList.remove('on');
   document.getElementById('tab-'+name).classList.add('on');
@@ -1854,6 +2039,10 @@ function showTab(name){
   if (name==='analytics') renderAnalytics();
   if (name==='contracts') renderContracts();
   if (name==='training') renderTraining();
+  if (name==='ramadan') renderRamadan();
+  if (name==='investigations') renderInvestigations();
+  if (name==='buslines') renderBusLines();
+  if (name==='closing') renderClosing();
 }
 
 function renderAll(){
@@ -1868,9 +2057,10 @@ function renderAll(){
   document.getElementById('insMonth').value = monthStr();
   document.getElementById('roMonth').value = monthStr();
   document.getElementById('anMonth').value = monthStr();
+  document.getElementById('clMonth').value = monthStr();
   fillDeptSelects(); fillEmpSelects();
   renderDashboard(); renderEmployees(); renderAttendance(); renderLeaves(); renderAdvances();
-  renderPayroll(); renderOvertime(); renderDepartments(); renderDocuments(); renderPenalties(); renderEvaluations(); renderReport(); renderRecruitment(); renderSettings(); renderMyFile(); renderHolidays(); renderInsurance(); renderEOS(); renderLaborFile(); renderRoster(); renderAnalytics(); renderContracts(); renderTraining();
+  renderPayroll(); renderOvertime(); renderDepartments(); renderDocuments(); renderPenalties(); renderEvaluations(); renderReport(); renderRecruitment(); renderSettings(); renderMyFile(); renderHolidays(); renderInsurance(); renderEOS(); renderLaborFile(); renderRoster(); renderAnalytics(); renderContracts(); renderTraining(); renderRamadan(); renderInvestigations(); renderBusLines(); renderClosing();
   applyRole();
 }
 
@@ -2102,23 +2292,29 @@ function attRecord(date, empId){
     if (a.date===date && a.empId===empId) return a;
   }
   var rec = {id:uid(), date:date, empId:empId, status:'present', inTime:'08:00', outTime:'17:00', overtime:0};
+  /* A locked month accepts no new records: return a transient record
+     so viewing it never writes into the closed month. */
+  if (isMonthLocked(date.slice(0,7))){ rec.id = 'tmp-'+date+'-'+empId; return rec; }
   data.attendance.push(rec);
   return rec;
 }
 function renderAttendance(){
   var date = document.getElementById('attDate').value || todayStr();
+  var locked = isMonthLocked(date.slice(0,7));
+  document.getElementById('attLockNote').style.display = locked ? 'block' : 'none';
+  var dis = locked ? ' disabled' : '';
   var rows = '';
   for (var i=0;i<data.employees.length;i++){
     var e = data.employees[i];
     var a = attRecord(date, e.id);
     rows += '<tr><td>'+esc(e.name)+'</td><td>'+esc(shiftLabel(e))+'</td>' +
-      '<td><select onchange="setAtt(\''+a.id+'\',\'status\',this.value)">' +
+      '<td><select'+dis+' onchange="setAtt(\''+a.id+'\',\'status\',this.value)">' +
         '<option value="present"'+(a.status==='present'?' selected':'')+'>'+stx('present')+'</option>' +
         '<option value="absent"'+(a.status==='absent'?' selected':'')+'>'+stx('absent')+'</option>' +
         '<option value="late"'+(a.status==='late'?' selected':'')+'>'+stx('late')+'</option></select></td>' +
-      '<td><input type="time" value="'+esc(a.inTime||'')+'" onchange="setAtt(\''+a.id+'\',\'inTime\',this.value)"></td>' +
-      '<td><input type="time" value="'+esc(a.outTime||'')+'" onchange="setAtt(\''+a.id+'\',\'outTime\',this.value)"></td>' +
-      '<td><input type="number" min="0" step="0.5" value="'+(+a.overtime||0)+'" onchange="setAtt(\''+a.id+'\',\'overtime\',this.value)"></td></tr>';
+      '<td><input type="time"'+dis+' value="'+esc(a.inTime||'')+'" onchange="setAtt(\''+a.id+'\',\'inTime\',this.value)"></td>' +
+      '<td><input type="time"'+dis+' value="'+esc(a.outTime||'')+'" onchange="setAtt(\''+a.id+'\',\'outTime\',this.value)"></td>' +
+      '<td><input type="number" min="0" step="0.5"'+dis+' value="'+(+a.overtime||0)+'" onchange="setAtt(\''+a.id+'\',\'overtime\',this.value)"></td></tr>';
   }
   document.getElementById('attRows').innerHTML = rows || '<tr><td colspan="6" class="muted">'+t('att_empty')+'</td></tr>';
   renderLateEarly();
@@ -2126,6 +2322,7 @@ function renderAttendance(){
 function setAtt(id, field, value){
   for (var i=0;i<data.attendance.length;i++){
     if (data.attendance[i].id===id){
+      if (isMonthLocked(data.attendance[i].date.slice(0,7))){ alert(t('close_att_locked')); renderAttendance(); return; }
       data.attendance[i][field] = (field==='overtime') ? (+value||0) : value;
       break;
     }
@@ -2271,6 +2468,7 @@ function importAttendanceText(text){
     var get = function(idx){ return idx>=0 && idx<cols.length ? cols[idx].trim() : ''; };
     var date = get(ci.date);
     if (!attDateValid(date)){ errors.push({row:rowNo, reason:t('att_err_date')}); continue; }
+    if (isMonthLocked(date.slice(0,7))){ errors.push({row:rowNo, reason:t('close_att_locked')}); continue; }
     var empName = get(ci.emp);
     var emp = null;
     for (var e=0;e<data.employees.length;e++){ if (data.employees[e].name.trim()===empName || data.employees[e].id===empName){ emp = data.employees[e]; break; } }
@@ -2331,6 +2529,8 @@ function fillEmpSelects(){
   if (eosSel){ var eosVal = eosSel.value; eosSel.innerHTML = '<option value="">'+t('eos_manual')+'</option>' + opts; if (eosVal) eosSel.value = eosVal; }
   var trSel = document.getElementById('trEmp');
   if (trSel){ var trVal = trSel.value; trSel.innerHTML = opts; if (trVal) trSel.value = trVal; }
+  var invSel = document.getElementById('invEmp');
+  if (invSel){ var invVal = invSel.value; invSel.innerHTML = opts; if (invVal) invSel.value = invVal; }
   var ctSel = document.getElementById('ctEmp');
   if (ctSel){ var ctVal = ctSel.value; ctSel.innerHTML = opts; if (ctVal) ctSel.value = ctVal; }
 }
@@ -3524,7 +3724,7 @@ function importBackup(ev){
 
 /* ================= Round 3: roster, analytics, contracts, training ================= */
 
-var SHIFT_SHORT = {day:{ar:'ص',en:'D'}, evening:{ar:'م',en:'E'}, night:{ar:'ل',en:'N'}, day12:{ar:'12ن',en:'12D'}, night12:{ar:'12ل',en:'12N'}, shift16:{ar:'16س',en:'16H'}, rotating:{ar:'دوّارة',en:'Rot'}};
+var SHIFT_SHORT = {day:{ar:'ص',en:'D'}, evening:{ar:'م',en:'E'}, night:{ar:'ل',en:'N'}, day12:{ar:'12ن',en:'12D'}, night12:{ar:'12ل',en:'12N'}, shift16:{ar:'16س',en:'16H'}, rotating:{ar:'دوّارة',en:'Rot'}, ramadan:{ar:'رم',en:'Ram'}};
 function shiftShort(k){ var o = SHIFT_SHORT[k]; if (!o) return k; return lang==='en' ? o.en : o.ar; }
 function rosterGet(m){ return (data.roster && data.roster[m]) || {}; }
 function daysInMonth(m){ var y=+m.slice(0,4), mo=+m.slice(5,7); return new Date(y, mo, 0).getDate(); }
@@ -3624,7 +3824,7 @@ function rosterConflicts(m){
     for (var d2=1; d2<dim; d2++){
       var dA = m+'-'+('0'+d2).slice(-2), dB = m+'-'+('0'+(d2+1)).slice(-2);
       var a = sched[dA], b = sched[dB];
-      if ((a==='night'||a==='night12'||a==='shift16') && (b==='day'||b==='day12')) out.push({cls:'warn', text:tf('ro_conf_night', {name:e.name, date:dB})});
+      if ((a==='night'||a==='night12'||a==='shift16') && (b==='day'||b==='day12'||b==='ramadan')) out.push({cls:'warn', text:tf('ro_conf_night', {name:e.name, date:dB})});
     }
     for (var d3=1; d3<=dim; d3++){
       var dh = m+'-'+('0'+d3).slice(-2);
@@ -3903,6 +4103,439 @@ function exportTrainingCSV(){
   downloadCSV('trainings-'+todayStr()+'.csv', [t('th_emp'), t('tr_course'), t('tr_provider'), t('lbl_date'), t('tr_expiry'), t('tr_days_left'), t('th_status')], rows);
 }
 
+
+/* ================= Round 4: Ramadan & seasons, investigations, bus lines, month-end closing ================= */
+
+/* ---------- Shared helpers ---------- */
+function isMonthLocked(m){ return !!(data.closing && data.closing[m] && data.closing[m].locked); }
+function minsBetween(a, b){
+  var x = timeToMin(a), y = timeToMin(b);
+  if (x===null || y===null) return null;
+  var d = y - x; if (d < 0) d += 1440;
+  return d;
+}
+function minsToHrs(m){ if (m===null || m===undefined) return '—'; return String(Math.round(m/6)/10); }
+/* Iterate every date from start to end (inclusive). Returns the day count.
+   The callback gets (dateStr, weekday 0=Sun..6=Sat). */
+function iterDates(start, end, fn){
+  var d = new Date(start+'T00:00:00'), last = new Date(end+'T00:00:00');
+  if (isNaN(d.getTime()) || isNaN(last.getTime()) || d > last) return 0;
+  var n = 0;
+  while (d <= last){ fn(todayStr(d), d.getDay()); n++; d.setDate(d.getDate()+1); }
+  return n;
+}
+/* Working days = Sun–Thu (Fri/Sat are the weekend, same as the roster). */
+function workDaysInRange(start, end){
+  var n = 0;
+  iterDates(start, end, function(ds, dow){ if (dow!==5 && dow!==6) n++; });
+  return n;
+}
+
+/* ---------- Ramadan & seasonal-hours planner ---------- */
+function renderRamadan(){
+  var r = data.ramadan || defaultRamadan();
+  document.getElementById('raStart').value = r.start || '';
+  document.getElementById('raEnd').value = r.end || '';
+  document.getElementById('raDayStart').value = r.dayStart || '';
+  document.getElementById('raDayEnd').value = r.dayEnd || '';
+  document.getElementById('raNightStart').value = r.nightStart || '';
+  document.getElementById('raNightEnd').value = r.nightEnd || '';
+  var total = 0, work = 0;
+  if (r.start && r.end){ total = iterDates(r.start, r.end, function(){}); work = workDaysInRange(r.start, r.end); }
+  document.getElementById('raPeriodDays').textContent = total ? total : '—';
+  document.getElementById('raWorkDays').textContent = total ? work : '—';
+  var dh = minsBetween(r.dayStart, r.dayEnd), nh = minsBetween(r.nightStart, r.nightEnd);
+  document.getElementById('raDayHrs').textContent = dh===null ? '—' : minsToHrs(dh);
+  document.getElementById('raNightHrs').textContent = nh===null ? '—' : minsToHrs(nh);
+  renderSeasons();
+}
+function saveRamadan(){
+  var r = {
+    start: document.getElementById('raStart').value,
+    end: document.getElementById('raEnd').value,
+    dayStart: document.getElementById('raDayStart').value,
+    dayEnd: document.getElementById('raDayEnd').value,
+    nightStart: document.getElementById('raNightStart').value,
+    nightEnd: document.getElementById('raNightEnd').value
+  };
+  if (!r.start || !r.end || r.start > r.end || !r.dayStart || !r.dayEnd || !r.nightStart || !r.nightEnd){ alert(t('ra_dates_err')); return; }
+  data.ramadan = r;
+  data.demo = false;
+  save(); renderRamadan();
+  document.getElementById('raMsg').textContent = t('ra_saved');
+}
+function presetRamadan(year){
+  var presets = {
+    2027:{start:'2027-02-08', end:'2027-03-09'},
+    2028:{start:'2028-01-28', end:'2028-02-26'}
+  };
+  var p = presets[year]; if (!p) return;
+  document.getElementById('raStart').value = p.start;
+  document.getElementById('raEnd').value = p.end;
+  saveRamadan();
+}
+/* Apply the Ramadan shift to every working day of the period in the
+   roster (Fri/Sat skipped, like the roster defaults). Cells that already
+   hold another shift are replaced — the user confirms first. The
+   Ramadan shift is a roster marker only: it never creates overtime. */
+function applyRamadanToRoster(){
+  var r = data.ramadan || defaultRamadan();
+  if (!r.start || !r.end || r.start > r.end){ alert(t('ra_dates_err')); return; }
+  if (!confirm(t('ra_apply_c'))) return;
+  var days = 0;
+  iterDates(r.start, r.end, function(ds, dow){
+    if (dow===5 || dow===6) return;
+    var m = ds.slice(0,7);
+    if (!data.roster[m]) data.roster[m] = {};
+    for (var i=0;i<data.employees.length;i++){
+      var e = data.employees[i];
+      if (!data.roster[m][e.id]) data.roster[m][e.id] = {};
+      data.roster[m][e.id][ds] = 'ramadan';
+    }
+    days++;
+  });
+  data.demo = false;
+  save(); renderRoster();
+  document.getElementById('raMsg').textContent = tf('ra_apply_ok', {days:days, n:data.employees.length});
+}
+function renderSeasons(){
+  var rows = '';
+  var list = (data.seasons||[]).slice().sort(function(a,b){ return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
+  for (var i=0;i<list.length;i++){
+    var sn = list[i];
+    var wd = workDaysInRange(sn.start, sn.end);
+    var hrs = minsBetween(sn.dayStart, sn.dayEnd);
+    rows += '<tr><td>'+esc(sn.name)+'</td><td>'+esc(sn.start)+'</td><td>'+esc(sn.end)+'</td><td>'+wd+'</td><td>'+(hrs===null?'—':minsToHrs(hrs))+'</td><td class="muted">'+esc(sn.notes||'')+'</td><td><button class="btn small ghost" onclick="applySeason(\''+sn.id+'\')">'+t('seas_apply')+'</button> <button class="btn small danger" onclick="delSeason(\''+sn.id+'\')">'+t('btn_delete')+'</button></td></tr>';
+  }
+  document.getElementById('seasRows').innerHTML = rows || '<tr><td colspan="7" class="muted">'+t('seas_empty')+'</td></tr>';
+}
+function addSeason(){
+  var name = document.getElementById('seasName').value.trim();
+  var start = document.getElementById('seasStart').value;
+  var end = document.getElementById('seasEnd').value;
+  var ds = document.getElementById('seasDayStart').value;
+  var de = document.getElementById('seasDayEnd').value;
+  if (!name || !start || !end || start > end || !ds || !de){ alert(t('seas_add_err')); return; }
+  data.seasons.push({id:uid(), name:name, start:start, end:end, dayStart:ds, dayEnd:de, notes:document.getElementById('seasNotes').value.trim()});
+  data.demo = false;
+  save(); renderSeasons();
+  document.getElementById('seasName').value = '';
+  document.getElementById('seasNotes').value = '';
+}
+function delSeason(id){
+  if (!confirm(t('seas_del_c'))) return;
+  data.seasons = data.seasons.filter(function(x){ return x.id!==id; });
+  data.demo = false;
+  save(); renderSeasons();
+}
+/* A season has no dedicated shift key: applying it fills each
+   employee's default shift on the working days of the period. */
+function applySeason(id){
+  var sn = null;
+  for (var i=0;i<data.seasons.length;i++) if (data.seasons[i].id===id){ sn = data.seasons[i]; break; }
+  if (!sn) return;
+  if (!confirm(t('seas_apply_c'))) return;
+  var days = 0;
+  iterDates(sn.start, sn.end, function(ds, dow){
+    if (dow===5 || dow===6) return;
+    var m = ds.slice(0,7);
+    if (!data.roster[m]) data.roster[m] = {};
+    for (var j=0;j<data.employees.length;j++){
+      var e = data.employees[j];
+      if (!data.roster[m][e.id]) data.roster[m][e.id] = {};
+      data.roster[m][e.id][ds] = e.shift || 'day';
+    }
+    days++;
+  });
+  data.demo = false;
+  save(); renderRoster();
+  alert(tf('seas_apply_ok', {days:days, n:data.employees.length}));
+}
+
+/* ---------- Investigations & disciplinary log ---------- */
+function invTypeLabel(ty){
+  if (ty==='warning') return t('inv_type_warning');
+  if (ty==='penalty') return t('inv_type_penalty');
+  if (ty==='notice') return t('inv_type_notice');
+  return t('inv_type_investigation');
+}
+function invDocLabel(id){
+  if (!id) return '—';
+  for (var i=0;i<data.documents.length;i++){
+    var d = data.documents[i];
+    if (d.id===id){
+      var e = empById(d.empId);
+      return esc(d.type) + (e ? ' — '+esc(e.name) : '') + (d.issueDate ? ' ('+esc(d.issueDate)+')' : '');
+    }
+  }
+  return '—';
+}
+function nextCaseNo(){
+  var y = new Date().getFullYear();
+  var n = 0;
+  for (var i=0;i<data.investigations.length;i++){
+    if (String(data.investigations[i].caseNo||'').indexOf('INV-'+y+'-')===0) n++;
+  }
+  return 'INV-'+y+'-'+('00'+(n+1)).slice(-3);
+}
+function renderInvestigations(){
+  var opts = '<option value="">'+t('inv_doc_none')+'</option>';
+  for (var i=0;i<data.documents.length;i++){
+    var d = data.documents[i];
+    var e = empById(d.empId);
+    opts += '<option value="'+d.id+'">'+esc(d.type) + (e ? ' — '+esc(e.name) : '') + (d.issueDate ? ' ('+esc(d.issueDate)+')' : '') + '</option>';
+  }
+  var sel = document.getElementById('invDoc');
+  var prev = sel.value;
+  sel.innerHTML = opts;
+  if (prev) sel.value = prev;
+  var open = 0, warn = 0, y = new Date().getFullYear();
+  var rows = '';
+  var list = data.investigations.slice().sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  for (var j=0;j<list.length;j++){
+    var c = list[j];
+    if (c.status==='open') open++;
+    if (c.type==='warning' && (c.date||'').indexOf(String(y))===0) warn++;
+    var e2 = empById(c.empId);
+    var badge = c.status==='open' ? '<span class="badge pending">'+t('inv_open')+'</span>' : '<span class="badge approved">'+t('inv_closed')+'</span>';
+    var docTxt = c.docId ? invDocLabel(c.docId) : (c.docRef ? esc(c.docRef) : '—');
+    rows += '<tr><td><strong>'+esc(c.caseNo)+'</strong></td><td>'+esc(e2?e2.name:'—')+'</td><td>'+esc(invTypeLabel(c.type))+'</td><td>'+esc(c.subject)+'</td><td>'+esc(c.date||'—')+'</td><td>'+badge+'</td><td>'+docTxt+'</td><td class="muted">'+esc(c.outcome||'—')+'</td><td><button class="btn small ghost" onclick="toggleInv(\''+c.id+'\')">'+(c.status==='open'?t('inv_close_btn'):t('inv_reopen_btn'))+'</button> <button class="btn small danger" onclick="delInv(\''+c.id+'\')">'+t('btn_delete')+'</button></td></tr>';
+  }
+  document.getElementById('invRows').innerHTML = rows || '<tr><td colspan="9" class="muted">'+t('inv_empty')+'</td></tr>';
+  document.getElementById('invTotal').textContent = data.investigations.length;
+  document.getElementById('invOpen').textContent = open;
+  document.getElementById('invWarn').textContent = warn;
+}
+function addInvestigation(){
+  var empId = document.getElementById('invEmp').value;
+  var subject = document.getElementById('invSubject').value.trim();
+  var date = document.getElementById('invDate').value;
+  if (!empId || !subject || !date){ alert(t('inv_add_err')); return; }
+  data.investigations.push({
+    id:uid(), caseNo:nextCaseNo(), empId:empId,
+    type:document.getElementById('invType').value,
+    subject:subject, date:date, status:'open',
+    outcome:document.getElementById('invOutcome').value.trim(),
+    docRef:document.getElementById('invDocRef').value.trim(),
+    docId:document.getElementById('invDoc').value
+  });
+  data.demo = false;
+  save(); renderInvestigations();
+  document.getElementById('invSubject').value = '';
+  document.getElementById('invOutcome').value = '';
+  document.getElementById('invDocRef').value = '';
+}
+function toggleInv(id){
+  for (var i=0;i<data.investigations.length;i++){
+    if (data.investigations[i].id===id){ data.investigations[i].status = data.investigations[i].status==='open' ? 'closed' : 'open'; break; }
+  }
+  data.demo = false;
+  save(); renderInvestigations();
+}
+function delInv(id){
+  if (!confirm(t('inv_del_c'))) return;
+  data.investigations = data.investigations.filter(function(x){ return x.id!==id; });
+  data.demo = false;
+  save(); renderInvestigations();
+}
+function exportInvCSV(){
+  var rows = [];
+  var list = data.investigations.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+  for (var i=0;i<list.length;i++){
+    var c = list[i];
+    var e = empById(c.empId);
+    rows.push([c.caseNo, e?e.name:'—', invTypeLabel(c.type), c.subject, c.date||'', c.status==='open'?t('inv_open'):t('inv_closed'), c.docRef||'', c.outcome||'']);
+  }
+  downloadCSV('investigations-'+todayStr()+'.csv', [t('inv_case'), t('th_emp'), t('inv_type'), t('inv_subject'), t('lbl_date'), t('th_status'), t('inv_docref'), t('inv_outcome')], rows);
+}
+
+/* ---------- Bus lines / staff transport ---------- */
+function busStopsOf(line){ return String(line.route||'').split('\n').map(function(x){ return x.trim(); }).filter(function(x){ return x; }); }
+function busFreeSeats(line){
+  var cap = +line.capacity || 0;
+  if (cap <= 0) return null; /* capacity 0 = unlimited */
+  return cap - (line.riders||[]).length;
+}
+function renderBusLines(){
+  var totalRiders = 0, totalSeats = 0, hasCap = false;
+  var rows = '';
+  for (var i=0;i<data.busLines.length;i++){
+    var line = data.busLines[i];
+    var stops = busStopsOf(line);
+    var riders = line.riders||[];
+    totalRiders += riders.length;
+    var cap = +line.capacity || 0;
+    if (cap > 0){ totalSeats += cap; hasCap = true; }
+    var free = busFreeSeats(line);
+    var freeTxt = free===null ? t('bus_unlimited') : String(free);
+    var preview = stops.slice(0,2).join(' ← ') + (stops.length > 2 ? ' …' : '');
+    rows += '<tr><td><strong>'+esc(line.name)+'</strong></td><td>'+stops.length+' — '+esc(preview||'')+'</td><td>'+esc(line.driver||'—')+(line.phone ? '<br><span class="muted" dir="ltr">'+esc(line.phone)+'</span>' : '')+'</td><td>'+(cap>0?cap:t('bus_unlimited'))+'</td><td>'+riders.length+'</td><td>'+freeTxt+'</td><td><button class="btn small danger" onclick="delBusLine(\''+line.id+'\')">'+t('btn_delete')+'</button></td></tr>';
+  }
+  document.getElementById('busRows').innerHTML = rows || '<tr><td colspan="7" class="muted">'+t('bus_empty')+'</td></tr>';
+  document.getElementById('busTotalLines').textContent = data.busLines.length;
+  document.getElementById('busTotalRiders').textContent = totalRiders;
+  document.getElementById('busTotalSeats').textContent = hasCap ? totalSeats : '—';
+  document.getElementById('busOcc').textContent = (hasCap && totalSeats > 0) ? Math.round(totalRiders/totalSeats*100)+'%' : '—';
+  renderBusAssign();
+}
+function renderBusAssign(){
+  var h = '';
+  if (!data.busLines.length){ h = '<p class="empty-state">'+t('bus_empty')+'</p>'; }
+  for (var i=0;i<data.busLines.length;i++){
+    var line = data.busLines[i];
+    var riders = line.riders||[];
+    var opts = '';
+    for (var j=0;j<data.employees.length;j++){
+      var e = data.employees[j];
+      if (riders.indexOf(e.id)===-1) opts += '<option value="'+e.id+'">'+esc(e.name)+'</option>';
+    }
+    h += '<h3>'+esc(line.name)+'</h3>';
+    if (riders.length){
+      h += '<ul class="alerts">';
+      for (var k=0;k<riders.length;k++){
+        var re = empById(riders[k]);
+        h += '<li>'+esc(re?re.name:'—')+' <button class="btn small danger" onclick="removeBusRider(\''+line.id+'\',\''+riders[k]+'\')">'+t('btn_delete')+'</button></li>';
+      }
+      h += '</ul>';
+    } else {
+      h += '<p class="muted">'+t('bus_no_riders')+'</p>';
+    }
+    if (opts) h += '<div class="row"><div><label>'+t('bus_add_rider')+'</label><select id="busSel_'+line.id+'">'+opts+'</select></div></div><div class="actions"><button class="btn" onclick="addBusRider(\''+line.id+'\')">'+t('bus_add_rider')+'</button></div>';
+    else h += '<p class="muted">'+t('bus_all_assigned')+'</p>';
+  }
+  document.getElementById('busAssign').innerHTML = h;
+}
+function addBusLine(){
+  var name = document.getElementById('busName').value.trim();
+  var stops = document.getElementById('busStops').value.trim();
+  var cap = +document.getElementById('busCap').value || 0;
+  if (!name || !stops){ alert(t('bus_add_err')); return; }
+  data.busLines.push({id:uid(), name:name, route:stops, capacity:cap, driver:document.getElementById('busDriver').value.trim(), phone:document.getElementById('busPhone').value.trim(), riders:[]});
+  data.demo = false;
+  save(); renderBusLines();
+  document.getElementById('busName').value = '';
+  document.getElementById('busStops').value = '';
+  document.getElementById('busCap').value = '';
+  document.getElementById('busDriver').value = '';
+  document.getElementById('busPhone').value = '';
+}
+function delBusLine(id){
+  if (!confirm(t('bus_del_c'))) return;
+  data.busLines = data.busLines.filter(function(x){ return x.id!==id; });
+  data.demo = false;
+  save(); renderBusLines();
+}
+function addBusRider(lineId){
+  var sel = document.getElementById('busSel_'+lineId);
+  if (!sel || !sel.value) return;
+  for (var i=0;i<data.busLines.length;i++){
+    if (data.busLines[i].id===lineId){
+      var line = data.busLines[i];
+      if (!line.riders) line.riders = [];
+      var free = busFreeSeats(line);
+      if (free !== null && free <= 0){ alert(t('bus_full')); return; }
+      if (line.riders.indexOf(sel.value)===-1) line.riders.push(sel.value);
+      break;
+    }
+  }
+  data.demo = false;
+  save(); renderBusLines();
+}
+function removeBusRider(lineId, empId){
+  for (var i=0;i<data.busLines.length;i++){
+    if (data.busLines[i].id===lineId){ data.busLines[i].riders = (data.busLines[i].riders||[]).filter(function(x){ return x!==empId; }); break; }
+  }
+  data.demo = false;
+  save(); renderBusLines();
+}
+function exportBusCSV(){
+  var rows = [];
+  for (var i=0;i<data.busLines.length;i++){
+    var line = data.busLines[i];
+    var stops = busStopsOf(line);
+    rows.push([line.name, stops.join(' | '), line.driver||'', line.phone||'', (+line.capacity||0)>0?line.capacity:'', (line.riders||[]).length]);
+  }
+  downloadCSV('bus-lines-'+todayStr()+'.csv', [t('bus_name'), t('bus_stops'), t('bus_driver'), t('bus_phone'), t('bus_capacity'), t('bus_riders')], rows);
+}
+
+/* ---------- Month-end closing checklist ---------- */
+var CLOSING_ITEMS = ['payroll','overtime','advances','attendance','reports','backup','approval'];
+function closingGet(m){
+  if (!data.closing) data.closing = {};
+  if (!data.closing[m]) data.closing[m] = {items:{payroll:false, overtime:false, advances:false, attendance:false, reports:false, backup:false, approval:false}, locked:false, closedBy:'', closedDate:'', notes:''};
+  return data.closing[m];
+}
+function closingProgress(m){
+  var c = closingGet(m), done = 0;
+  for (var i=0;i<CLOSING_ITEMS.length;i++) if (c.items[CLOSING_ITEMS[i]]) done++;
+  return {done:done, total:CLOSING_ITEMS.length, pct:Math.round(done/CLOSING_ITEMS.length*100)};
+}
+function renderClosing(){
+  var m = document.getElementById('clMonth').value || monthStr();
+  document.getElementById('clMonth').value = m;
+  var c = closingGet(m);
+  var p = closingProgress(m);
+  document.getElementById('closePct').textContent = p.pct+'%';
+  document.getElementById('closeDone').textContent = p.done+'/'+p.total;
+  document.getElementById('closeBar').style.width = p.pct+'%';
+  document.getElementById('closeState').textContent = c.locked ? t('close_locked') : t('close_open');
+  var byEl = document.getElementById('clBy');
+  if (document.activeElement !== byEl) byEl.value = c.closedBy || '';
+  var info = document.getElementById('closeLockedInfo');
+  if (c.locked){
+    info.style.display = 'block';
+    info.textContent = tf('close_locked_by', {by:c.closedBy||'—', date:c.closedDate||'—'});
+  } else info.style.display = 'none';
+  document.getElementById('closeLockBtn').style.display = c.locked ? 'none' : '';
+  document.getElementById('closeUnlockBtn').style.display = c.locked ? '' : 'none';
+  var h = '';
+  for (var i=0;i<CLOSING_ITEMS.length;i++){
+    var k = CLOSING_ITEMS[i];
+    var checked = c.items[k] ? ' checked' : '';
+    var dis = c.locked ? ' disabled' : '';
+    h += '<label class="check-row"><input type="checkbox"'+checked+dis+' onchange="toggleClosingItem(\''+k+'\')"> <span>'+t('close_item_'+k)+'</span></label>';
+  }
+  document.getElementById('closeItems').innerHTML = h;
+  var notes = document.getElementById('clNotes');
+  if (document.activeElement !== notes) notes.value = c.notes || '';
+}
+function toggleClosingItem(k){
+  var m = document.getElementById('clMonth').value || monthStr();
+  var c = closingGet(m);
+  if (c.locked){ renderClosing(); return; }
+  c.items[k] = !c.items[k];
+  data.demo = false;
+  save(); renderClosing();
+}
+function lockClosing(){
+  var m = document.getElementById('clMonth').value || monthStr();
+  var c = closingGet(m);
+  if (c.locked) return;
+  var p = closingProgress(m);
+  if (p.done < p.total && !confirm(tf('close_lock_c', {n:p.total-p.done}))) return;
+  c.locked = true;
+  c.closedDate = todayStr();
+  c.closedBy = document.getElementById('clBy').value.trim();
+  data.demo = false;
+  save(); renderClosing(); renderAttendance();
+}
+function unlockClosing(){
+  var m = document.getElementById('clMonth').value || monthStr();
+  var c = closingGet(m);
+  if (!c.locked) return;
+  if (!confirm(t('close_unlock_c'))) return;
+  c.locked = false;
+  data.demo = false;
+  save(); renderClosing(); renderAttendance();
+}
+function saveClosingNotes(){
+  var m = document.getElementById('clMonth').value || monthStr();
+  var c = closingGet(m);
+  c.notes = document.getElementById('clNotes').value.trim();
+  data.demo = false;
+  save(); renderClosing();
+}
+
 /* ---------- Roles ---------- */
 var currentRole = 'admin';
 try { currentRole = localStorage.getItem(KEY + '-role') || 'admin'; } catch(e){}
@@ -3913,7 +4546,7 @@ function setRole(role){
 }
 function applyRole(){
   var isAdmin = currentRole==='admin';
-  var hide = ['payroll','settings','eos','insurance','laborfile','analytics','contracts'];
+  var hide = ['payroll','settings','eos','insurance','laborfile','analytics','contracts','investigations','closing'];
   var btns = document.querySelectorAll('#nav button');
   for (var i=0;i<btns.length;i++){
     var tb = btns[i].getAttribute('data-t');
@@ -4569,7 +5202,131 @@ var I18N = {
   ph_ct_location:{ar:'مثال: مقر الشركة', en:'e.g. company premises'},
   ph_tr_course:{ar:'مثال: شهادة الإسعافات الأولية', en:'e.g. First aid certificate'},
   ph_tr_provider:{ar:'مثال: الهلال الأحمر', en:'e.g. Red Crescent'},
-  lbl_wage:{ar:'الأجر الشهري (جنيه)', en:'Monthly wage (EGP)'}
+  lbl_wage:{ar:'الأجر الشهري (جنيه)', en:'Monthly wage (EGP)'},
+  nav_ramadan:{ar:'مخطط رمضان والمواسم', en:'Ramadan & Seasons'},
+  nav_investigations:{ar:'التحقيقات', en:'Investigations'},
+  nav_buslines:{ar:'خطوط الباصات', en:'Bus Lines'},
+  nav_closing:{ar:'إقفال الشهر', en:'Month-End Closing'},
+  ra_title:{ar:'مخطط ساعات رمضان والمواسم', en:'Ramadan & seasonal-hours planner'},
+  ra_note:{ar:'حدّد فترة رمضان وساعات العمل المخفّضة، ثم طبّقها على جدول الورديات — تظهر أيام رمضان في الجدول بوردية «رمضان» المميزة. تواريخ رمضان تقدير فلكي — أكّدها مع إعلان دار الإفتاء قبل الاعتماد.', en:'Set the Ramadan period and reduced working hours, then apply them to the roster — Ramadan days appear in the roster with the distinct “Ramadan” shift. Ramadan dates are an astronomical estimate — confirm them with the official announcement before relying on them.'},
+  ra_day_start:{ar:'بداية الوردية النهارية في رمضان', en:'Ramadan day-shift start'},
+  ra_day_end:{ar:'نهاية الوردية النهارية في رمضان', en:'Ramadan day-shift end'},
+  ra_night_start:{ar:'بداية الوردية الليلية في رمضان', en:'Ramadan night-shift start'},
+  ra_night_end:{ar:'نهاية الوردية الليلية في رمضان', en:'Ramadan night-shift end'},
+  ra_save:{ar:'حفظ إعدادات رمضان', en:'Save Ramadan settings'},
+  ra_preset_2027:{ar:'تعبئة رمضان 2027', en:'Fill Ramadan 2027'},
+  ra_preset_2028:{ar:'تعبئة رمضان 2028', en:'Fill Ramadan 2028'},
+  ra_saved:{ar:'تم حفظ إعدادات رمضان.', en:'Ramadan settings saved.'},
+  ra_apply:{ar:'تطبيق على جدول الورديات', en:'Apply to roster'},
+  ra_apply_c:{ar:'سيتم وضع وردية «رمضان» في جدول الورديات لكل موظف في كل يوم عمل داخل فترة رمضان، واستبدال أي وردية موجودة في هذه الأيام. متابعة؟', en:'This will set the “Ramadan” shift in the roster for every employee on every working day of the Ramadan period, replacing any shift already set on those days. Continue?'},
+  ra_apply_ok:{ar:'تم تطبيق وردية رمضان على {days} يوم عمل لـ {n} موظف في جدول الورديات.', en:'Ramadan shift applied to {days} working days for {n} employees in the roster.'},
+  ra_summary:{ar:'ملخص فترة رمضان', en:'Ramadan period summary'},
+  ra_period_days:{ar:'أيام الفترة', en:'Days in period'},
+  ra_work_days:{ar:'أيام عمل (الأحد–الخميس)', en:'Working days (Sun–Thu)'},
+  ra_day_hrs:{ar:'ساعات الوردية النهارية', en:'Day-shift hours'},
+  ra_night_hrs:{ar:'ساعات الوردية الليلية', en:'Night-shift hours'},
+  ra_total_note:{ar:'إجمالي ساعات رمضان لكل موظف = أيام العمل × ساعات ورديته. ساعات رمضان المخفّضة لا تُحتسب ساعات إضافية ولا تُخصم من الأجر — الوردية نفسها أقصر في هذه الفترة.', en:'Each employee’s total Ramadan hours = working days × their shift hours. Reduced Ramadan hours are not counted as overtime and are not deducted from pay — the shift itself is shorter in this period.'},
+  ra_dates_err:{ar:'أدخل تواريخ رمضان كاملة وصحيحة (البداية قبل النهاية) وساعات بداية ونهاية لكل وردية.', en:'Enter complete, valid Ramadan dates (start before end) and start/end times for both shifts.'},
+  seas_title:{ar:'الجداول الموسمية', en:'Seasonal schedules'},
+  seas_note:{ar:'فترات عمل موسمية أخرى (مثلاً جدول الصيف أو جدول الشتاء) بساعات مختلفة. زر «تطبيق» يعبّئ الورديات الافتراضية لكل موظف في أيام الفترة (الأحد–الخميس) داخل جدول الورديات.', en:'Other seasonal working periods (e.g. a summer or winter schedule) with different hours. The “Apply” button fills each employee’s default shift on the working days of the period (Sun–Thu) in the roster.'},
+  seas_name:{ar:'اسم الموسم', en:'Season name'},
+  seas_name_ph:{ar:'مثال: جدول الصيف', en:'e.g. Summer schedule'},
+  seas_add:{ar:'إضافة الموسم', en:'Add season'},
+  seas_days:{ar:'أيام العمل', en:'Working days'},
+  seas_hours:{ar:'ساعات اليوم', en:'Hours per day'},
+  seas_empty:{ar:'لا توجد جداول موسمية بعد — أضف أول موسم من النموذج أعلاه.', en:'No seasonal schedules yet — add the first one from the form above.'},
+  seas_apply:{ar:'تطبيق', en:'Apply'},
+  seas_apply_c:{ar:'سيتم تعبئة الورديات الافتراضية لكل موظف في أيام عمل هذه الفترة داخل جدول الورديات. متابعة؟', en:'This will fill each employee’s default shift on the working days of this period in the roster. Continue?'},
+  seas_apply_ok:{ar:'تم تطبيق الموسم على {days} يوم عمل لـ {n} موظف في جدول الورديات.', en:'Season applied to {days} working days for {n} employees in the roster.'},
+  seas_add_err:{ar:'أدخل اسم الموسم وتواريخ صحيحة (البداية قبل النهاية) وساعات بداية ونهاية لليوم.', en:'Enter a season name, valid dates (start before end) and start/end times for the day.'},
+  seas_del_c:{ar:'سيتم حذف هذا الموسم نهائياً. متابعة؟', en:'This season will be permanently deleted. Continue?'},
+  seas_day_start:{ar:'بداية العمل اليومي', en:'Daily work start'},
+  seas_day_end:{ar:'نهاية العمل اليومي', en:'Daily work end'},
+  inv_new:{ar:'تسجيل تحقيق / إنذار / جزاء', en:'Record an investigation / warning / penalty'},
+  inv_note:{ar:'هذا السجل يوثّق التحقيقات والإنذارات ولفت النظر — أما الخصومات المالية فتُسجَّل في تبويب «الجزاءات والمكافآت» وتظهر في الرواتب.', en:'This log records investigations, warnings and notices — financial deductions are recorded in the “Penalties & Bonuses” tab and appear in payroll.'},
+  inv_type:{ar:'النوع', en:'Type'},
+  inv_type_investigation:{ar:'تحقيق', en:'Investigation'},
+  inv_type_warning:{ar:'إنذار', en:'Warning'},
+  inv_type_penalty:{ar:'جزاء إداري', en:'Disciplinary penalty'},
+  inv_type_notice:{ar:'لفت نظر', en:'Notice'},
+  inv_subject:{ar:'الموضوع', en:'Subject'},
+  inv_subject_ph:{ar:'مثال: تأخير متكرر عن موعد الحضور', en:'e.g. Repeated late arrival'},
+  inv_doc:{ar:'المستند المرتبط (اختياري)', en:'Linked document (optional)'},
+  inv_doc_none:{ar:'بدون مستند مرتبط', en:'No linked document'},
+  inv_docref:{ar:'مرجع المحضر / المستند', en:'Minutes / document reference'},
+  inv_docref_ph:{ar:'مثال: محضر رقم 5/2026', en:'e.g. Minutes no. 5/2026'},
+  inv_outcome:{ar:'النتيجة / القرار', en:'Outcome / decision'},
+  inv_outcome_ph:{ar:'مثال: إنذار كتابي أول — يُحفظ في الملف', en:'e.g. First written warning — kept on file'},
+  inv_status:{ar:'الحالة', en:'Status'},
+  inv_open:{ar:'مفتوحة', en:'Open'},
+  inv_closed:{ar:'مغلقة', en:'Closed'},
+  inv_save:{ar:'حفظ التحقيق', en:'Save case'},
+  inv_list:{ar:'سجل التحقيقات والجزاءات', en:'Investigations & penalties log'},
+  inv_empty:{ar:'لا توجد حالات بعد — سجّل أول حالة من النموذج أعلاه.', en:'No cases yet — record the first one from the form above.'},
+  inv_export:{ar:'تصدير السجل CSV', en:'Export log CSV'},
+  inv_del_c:{ar:'سيتم حذف هذه الحالة نهائياً. متابعة؟', en:'This case will be permanently deleted. Continue?'},
+  inv_add_err:{ar:'اختر الموظف وأدخل الموضوع والتاريخ.', en:'Choose the employee and enter the subject and date.'},
+  inv_case:{ar:'رقم الحالة', en:'Case no.'},
+  inv_total:{ar:'إجمالي الحالات', en:'Total cases'},
+  inv_open_count:{ar:'حالات مفتوحة', en:'Open cases'},
+  inv_warn_count:{ar:'إنذارات هذا العام', en:'Warnings this year'},
+  inv_close_btn:{ar:'إغلاق', en:'Close'},
+  inv_reopen_btn:{ar:'إعادة فتح', en:'Reopen'},
+  bus_new:{ar:'إضافة خط باص', en:'Add bus line'},
+  bus_note:{ar:'خطوط نقل الموظفين: كل خط له محطات وسعة مقاعد وسائق. السعة صفر تعني «غير محددة» — لا يُمنع إضافة ركاب حينها.', en:'Staff transport lines: each line has stops, a seat capacity and a driver. Capacity zero means “unlimited” — riders are never blocked then.'},
+  bus_name:{ar:'اسم الخط', en:'Line name'},
+  bus_name_ph:{ar:'مثال: خط شبين الكوم', en:'e.g. Shebin El-Kom line'},
+  bus_stops:{ar:'المحطات', en:'Stops'},
+  bus_stops_ph:{ar:'مثال:\nالموقف الرئيسي\nالجامعة\nميدان شرف', en:'e.g.\nMain station\nUniversity\nSharaf square'},
+  bus_capacity:{ar:'سعة المقاعد', en:'Seat capacity'},
+  bus_driver:{ar:'السائق', en:'Driver'},
+  bus_driver_ph:{ar:'مثال: أحمد محمد', en:'e.g. Ahmed Mohamed'},
+  bus_phone:{ar:'هاتف السائق', en:'Driver phone'},
+  bus_add:{ar:'إضافة الخط', en:'Add line'},
+  bus_list:{ar:'خطوط الباصات', en:'Bus lines'},
+  bus_empty:{ar:'لا توجد خطوط باصات بعد — أضف أول خط من النموذج أعلاه.', en:'No bus lines yet — add the first one from the form above.'},
+  bus_export:{ar:'تصدير الخطوط CSV', en:'Export lines CSV'},
+  bus_del_c:{ar:'سيتم حذف هذا الخط نهائياً (دون حذف الموظفين). متابعة؟', en:'This line will be permanently deleted (employees are not deleted). Continue?'},
+  bus_add_err:{ar:'أدخل اسم الخط ومحطة واحدة على الأقل.', en:'Enter a line name and at least one stop.'},
+  bus_assign:{ar:'تسكين الموظفين على الخطوط', en:'Assign employees to lines'},
+  bus_riders:{ar:'الركاب', en:'Riders'},
+  bus_free:{ar:'مقاعد خالية', en:'Free seats'},
+  bus_full:{ar:'الخط ممتلئ — لا توجد مقاعد خالية.', en:'The line is full — no free seats.'},
+  bus_unlimited:{ar:'غير محددة', en:'Unlimited'},
+  bus_total_lines:{ar:'عدد الخطوط', en:'Lines'},
+  bus_total_riders:{ar:'إجمالي الركاب', en:'Total riders'},
+  bus_total_seats:{ar:'إجمالي المقاعد', en:'Total seats'},
+  bus_occupancy:{ar:'نسبة الإشغال', en:'Occupancy'},
+  bus_add_rider:{ar:'إضافة راكب', en:'Add rider'},
+  bus_no_riders:{ar:'لا يوجد ركاب على هذا الخط بعد.', en:'No riders on this line yet.'},
+  bus_all_assigned:{ar:'كل الموظفين مسكّنون على هذا الخط.', en:'All employees are already assigned to this line.'},
+  close_title:{ar:'إقفال نهاية الشهر', en:'Month-end closing'},
+  close_note:{ar:'قائمة إقفال الشهر: أكمل كل البنود ثم اقفل الشهر. الشهر المقفل لا تُعدَّل فيه سجلات الحضور (تظهر ملاحظة في تبويب الحضور) — ويمكن فكّ القفل عند الحاجة للتصحيح.', en:'Month-end closing checklist: complete every item, then lock the month. Attendance records of a locked month cannot be edited (a note appears in the Attendance tab) — the lock can be removed if a correction is needed.'},
+  close_month:{ar:'اختر الشهر', en:'Choose month'},
+  close_by:{ar:'أقفل بواسطة', en:'Closed by'},
+  close_by_ph:{ar:'مثال: مسؤول الموارد البشرية', en:'e.g. HR officer'},
+  close_progress:{ar:'نسبة الإنجاز', en:'Progress'},
+  close_done_of:{ar:'بنود مكتملة', en:'Items done'},
+  close_items:{ar:'بنود الإقفال', en:'Closing items'},
+  close_item_payroll:{ar:'تشغيل الرواتب الشهرية', en:'Run monthly payroll'},
+  close_item_overtime:{ar:'مراجعة الساعات الإضافية', en:'Review overtime hours'},
+  close_item_advances:{ar:'مراجعة السلف والجزاءات', en:'Review advances & penalties'},
+  close_item_attendance:{ar:'مراجعة وقفل الحضور', en:'Review & lock attendance'},
+  close_item_reports:{ar:'إصدار التقارير الشهرية', en:'Issue monthly reports'},
+  close_item_backup:{ar:'تصدير نسخة احتياطية من البيانات', en:'Export a data backup'},
+  close_item_approval:{ar:'اعتماد المدير', en:'Manager approval'},
+  close_lock:{ar:'قفل الشهر', en:'Lock month'},
+  close_unlock:{ar:'فكّ قفل الشهر', en:'Unlock month'},
+  close_lock_c:{ar:'ما زالت {n} بنود غير مكتملة. اقفل الشهر على أي حال؟', en:'{n} items are still incomplete. Lock the month anyway?'},
+  close_unlock_c:{ar:'سيتم فكّ قفل الشهر والسماح بتعديل الحضور مرة أخرى. متابعة؟', en:'This will unlock the month and allow attendance edits again. Continue?'},
+  close_locked:{ar:'مقفل', en:'Locked'},
+  close_open:{ar:'مفتوح', en:'Open'},
+  close_locked_by:{ar:'الشهر مقفل بواسطة {by} بتاريخ {date}.', en:'Month locked by {by} on {date}.'},
+  close_notes:{ar:'ملاحظات الإقفال', en:'Closing notes'},
+  close_notes_ph:{ar:'مثال: تم صرف الرواتب يوم 28، وتأخر تقرير التأمينات ليوم واحد', en:'e.g. Payroll paid on the 28th; insurance report one day late'},
+  close_print:{ar:'طباعة ورقة الإقفال', en:'Print closing sheet'},
+  close_att_locked:{ar:'هذا الشهر مقفل — لا يمكن تعديل الحضور فيه. فكّ القفل من تبويب «إقفال الشهر» أولاً.', en:'This month is locked — attendance cannot be edited. Unlock it from the “Month-End Closing” tab first.'},
+  close_att_locked_note:{ar:'هذا الشهر مقفل من تبويب «إقفال الشهر» — لا يمكن تعديل الحضور فيه. فكّ القفل أولاً من تبويب الإقفال.', en:'This month is locked from the “Month-End Closing” tab — attendance cannot be edited here. Unlock it from the Closing tab first.'}
 };
 var STXT = {
   present:{ar:'حاضر', en:'Present'},
