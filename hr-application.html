@@ -87,7 +87,7 @@
   .sum-row::before{content:"";flex:none;width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center;color:var(--brand)}
   .sum-row span:first-of-type{flex:1}
   .sum-row strong{color:var(--brand);font-size:16px;white-space:nowrap}
-  .sum-row .sum-go{color:var(--muted);font-weight:700}
+  .sum-row .sum-go{display:inline-block;color:var(--muted);font-weight:700}
   .sum-row.ic-ot::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3Cpath%20d%3D%22M19%203v4%22%2F%3E%3Cpath%20d%3D%22M17%205h4%22%2F%3E%3C%2Fsvg%3E")}
   .sum-row.ic-adv::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2220%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M6%2012h.01%22%2F%3E%3Cpath%20d%3D%22M18%2012h.01%22%2F%3E%3C%2Fsvg%3E")}
   .sum-row.ic-att::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m8.5%2012.3%202.4%202.4%204.6-4.9%22%2F%3E%3C%2Fsvg%3E")}
@@ -99,7 +99,7 @@
   .today-row::before{content:"";flex:none;width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center;color:var(--brand)}
   .today-row .t-lbl{flex:1}
   .today-row b{color:var(--brand);font-size:18px;white-space:nowrap}
-  .today-row .t-go{color:var(--muted);font-weight:700}
+  .today-row .t-go{display:inline-block;color:var(--muted);font-weight:700}
   .quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .stat.clickable{cursor:pointer}
   .stat.clickable:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -112,6 +112,10 @@
   .page-head{margin-bottom:var(--sp-4)}
   .page-head h1{margin:0;font-size:var(--fs-section);font-weight:700;line-height:1.4}
   .page-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  /* Jobzira hero (round 31): one eyebrow + one headline + one primary CTA; logical flex so RTL/LTR both read correctly. */
+  .page-head.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .page-head.hero .hero-eyebrow{margin:0 0 4px;font-size:12px;font-weight:700;color:var(--brand)}
+  .page-head.hero .hero-cta{flex:none}
   /* ---- Forms (§6) ---- */
   label{display:block;font-size:var(--fs-label);color:var(--muted);margin:var(--sp-2) 0 4px;font-weight:600}
   input,select,textarea{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--input-bg);color:var(--ink)}
@@ -121,7 +125,7 @@
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
   @media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
   /* ---- Buttons (§5): solid primary, no gradient ---- */
-  .btn{height:40px;background:var(--brand);color:var(--on-brand);border:0;border-radius:10px;padding:0 18px;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+  .btn{height:40px;background:var(--brand);color:var(--on-brand);border:0;border-radius:10px;padding:0 18px;font-size:14px;line-height:1.2;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
   .btn:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
   .btn:active{transform:translateY(0)}
   .btn.ghost{background:var(--surface);color:var(--brand);border:1px solid var(--brand);box-shadow:none;font-weight:600}
@@ -179,6 +183,11 @@
   .card-inner h3{margin-top:0}
   .progress{height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;margin-top:12px}
   .progress-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--accent))}
+  /* Round 31 final-pass (stronger form of shared D.6): mirror the fill
+     gradient in RTL so the brand colour stays at the leading edge,
+     like .r28-progress>i. The fill block itself already starts at
+     inline-start by the over-constrained-margin rule. */
+  [dir="rtl"] .progress-fill{background:linear-gradient(270deg,var(--brand),var(--accent))}
   .check-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);margin-bottom:8px;cursor:pointer;font-size:15px}
   .check-row input[type="checkbox"]{width:20px;height:20px;flex:none;accent-color:var(--brand);cursor:pointer}
   .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 16px;color:var(--warn);font-size:14px}
@@ -511,37 +520,239 @@
   .db-group td{background:var(--surface-2);font-weight:700;color:var(--brand);font-size:14px}
   .db-preview{font-size:12px;margin-top:4px;overflow-wrap:anywhere}
   .badge-cur{display:inline-block;font-size:11px;font-weight:700;color:var(--good);background:var(--good-bg);border-radius:var(--r-pill);padding:2px 8px;margin-inline-start:6px}
-  #entSel{max-width:220px}
+  #entSel,#entSelDb{max-width:220px}
+  .ent-switch{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .ent-switch label{margin:0}
   .fb-panel input{margin-bottom:8px}
   .fb-status{margin-top:10px;font-size:13px;font-weight:600;color:var(--muted)}
   .fb-user{font-size:14px;font-weight:700;margin:0 0 10px}
 
-/* ROUND 28 — Template upgrade v5 (Amr Mahdey UI): extended tokens, full component set, responsive + iOS.
-   Applied identically to all four apps and the portal. Tokens only — no logic changes. */
-:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px}
+/* AMUI:START — Amr Mahdey UI shared template. Do NOT edit by hand; edit template/amr-mahdey-ui.css and run template/inject.py. */
+/* Amr Mahdey UI v7.0 — single source of truth.
+   DO NOT EDIT the injected copy inside the app files by hand.
+   Edit this file, then run template/inject.py (it replaces the region
+   between the AMUI:START / AMUI:END markers in each of the 5 files).
+   Registry: template/icons.json (64 icons, verbatim from the shipped apps).
+   Audit: template/drift-audit.md. Design system: ../design-system.md (v6).
+   v7 rule (round 31, RTL hardening): every NEW rule is scoped to
+   [dir="rtl"] or to opt-in utility classes, so LTR renders stay
+   pixel-identical to v6. The two converted rules (main padding,
+   toast centring) use logical properties with identical LTR
+   computed values. Per-file RTL leftovers are listed in
+   template/rtl-audit.md — the shared source cannot fix them
+   (per-app selectors outrank the shared rules).
+   Base palette/type/spacing tokens stay per-app for now (see drift-audit §B):
+   unifying them is Step 2, because CV Builder's values differ and injecting
+   the canonical set now would change its pixels. This file holds the token
+   set that is provably shared today (the v5 extension tokens, byte-identical
+   in all 5 files) + the icon registry as CSS variables. */
+
+/* ---- A. Extended tokens (v5, byte-identical in all 5 files) ---- */
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px;
+  /* ---- B. Icon registry as CSS variables (from template/icons.json) ----
+     Usage (Step 2): background-image:var(--ic-users). The SVG uses
+     stroke=currentColor, exactly as the shipped data-URI icons do. ---- */
+  --ic-archive:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%225%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M5%208v11a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8%22%2F%3E%3Cpath%20d%3D%22M10%2012h4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-award:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M15.477%2012.89%2017%2022l-5-3-5%203%201.523-9.11%22%2F%3E%3C%2Fsvg%3E");
+  --ic-badge-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.85%208.62a4%204%200%200%201%204.78-4.77%204%204%200%200%201%206.74%200%204%204%200%200%201%204.78%204.78%204%204%200%200%201%200%206.74%204%204%200%200%201-4.77%204.78%204%204%200%200%201-6.75%200%204%204%200%200%201-4.78-4.77%204%204%200%200%201%200-6.76Z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-banknote:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2220%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M6%2012h.01%22%2F%3E%3Cpath%20d%3D%22M18%2012h.01%22%2F%3E%3C%2Fsvg%3E");
+  --ic-bar-chart-3:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3Cpath%20d%3D%22M18%2017V9%22%2F%3E%3Cpath%20d%3D%22M13%2017V5%22%2F%3E%3Cpath%20d%3D%22M8%2017v-3%22%2F%3E%3C%2Fsvg%3E");
+  --ic-book-open:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%203h6a4%204%200%200%201%204%204v14a3%203%200%200%200-3-3H2z%22%2F%3E%3Cpath%20d%3D%22M22%203h-6a4%204%200%200%200-4%204v14a3%203%200%200%201%203-3h7z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-bookmark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m19%2021-7-4-7%204V5a2%202%200%200%201%202-2h10a2%202%200%200%201%202%202v16z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-briefcase:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%2220%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%2021V5a2%202%200%200%200-2-2h-4a2%202%200%200%200-2%202v16%22%2F%3E%3C%2Fsvg%3E");
+  --ic-building:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2220%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2022v-4h6v4%22%2F%3E%3Cpath%20d%3D%22M8%206h.01%22%2F%3E%3Cpath%20d%3D%22M16%206h.01%22%2F%3E%3Cpath%20d%3D%22M12%206h.01%22%2F%3E%3Cpath%20d%3D%22M12%2010h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M16%2010h.01%22%2F%3E%3Cpath%20d%3D%22M16%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2010h.01%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3C%2Fsvg%3E");
+  --ic-bus-front:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%206v6%22%2F%3E%3Cpath%20d%3D%22M15%206v6%22%2F%3E%3Cpath%20d%3D%22M2%2012h19.6%22%2F%3E%3Cpath%20d%3D%22M18%2018h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2%200-.4-.1-.8-.2-1.2l-1.4-5C20.1%206.8%2019.1%206%2018%206H4a2%202%200%200%200-2%202v10h3%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%2018h5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+  --ic-calendar:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%224%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3C%2Fsvg%3E");
+  --ic-calendar-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22m9%2016%202%202%204-4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-calendar-days:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22M8%2014h.01%22%2F%3E%3Cpath%20d%3D%22M12%2014h.01%22%2F%3E%3Cpath%20d%3D%22M16%2014h.01%22%2F%3E%3Cpath%20d%3D%22M8%2018h.01%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3Cpath%20d%3D%22M16%2018h.01%22%2F%3E%3C%2Fsvg%3E");
+  --ic-calendar-plus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3Cpath%20d%3D%22M10%2016h4%22%2F%3E%3Cpath%20d%3D%22M12%2014v4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-calendar-search:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%207.5V6a2%202%200%200%200-2-2H5a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h3.5%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M3%2010h5%22%2F%3E%3Cpath%20d%3D%22M17.5%2017.5%2016%2016.3V14%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%226%22%2F%3E%3C%2Fsvg%3E");
+  --ic-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%3C%2Fsvg%3E");
+  --ic-circle-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22m8.5%2012.3%202.4%202.4%204.6-4.9%22%2F%3E%3C%2Fsvg%3E");
+  --ic-circle-x:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22m15%209-6%206%22%2F%3E%3Cpath%20d%3D%22m9%209%206%206%22%2F%3E%3C%2Fsvg%3E");
+  --ic-clipboard-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%228%22%20height%3D%224%22%20x%3D%228%22%20y%3D%222%22%20rx%3D%221%22%20ry%3D%221%22%2F%3E%3Cpath%20d%3D%22M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%22%2F%3E%3Cpath%20d%3D%22m9%2014%202%202%204-4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-cloche:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2017h16%22%2F%3E%3Cpath%20d%3D%22M12%207a8%208%200%200%201%208%208H4a8%208%200%200%201%208-8Z%22%2F%3E%3Cpath%20d%3D%22M12%207V5%22%2F%3E%3Cpath%20d%3D%22M10%205h4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-clock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%206v6l4%202%22%2F%3E%3C%2Fsvg%3E");
+  --ic-clock-plus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3Cpath%20d%3D%22M19%203v4%22%2F%3E%3Cpath%20d%3D%22M17%205h4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-columns-3:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%203v18M15%203v18%22%2F%3E%3C%2Fsvg%3E");
+  --ic-copy:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%2213%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M5%2015H4a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h9a2%202%200%200%201%202%202v1%22%2F%3E%3C%2Fsvg%3E");
+  --ic-download:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%227%2010%2012%2015%2017%2010%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2215%22%20x2%3D%2212%22%20y2%3D%223%22%2F%3E%3C%2Fsvg%3E");
+  --ic-eye:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M1%2012s4-8%2011-8%2011%208%2011%208-4%208-11%208-11-8-11-8z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E");
+  --ic-file-search:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M4.268%2021a2%202%200%200%200%201.727%201H18a2%202%200%200%200%202-2V7l-5-5H6a2%202%200%200%200-2%202v3%22%2F%3E%3Cpath%20d%3D%22m9%2018-1.5-1.5%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E");
+  --ic-file-text:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E");
+  --ic-flag:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2015s1-1%204-1%205%202%208%202%204-1%204-1V3s-1%201-4%201-5-2-8-2-4%201-4%201z%22%2F%3E%3Cline%20x1%3D%224%22%20x2%3D%224%22%20y1%3D%2222%22%20y2%3D%2215%22%2F%3E%3C%2Fsvg%3E");
+  --ic-globe:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M12%202a14.5%2014.5%200%200%200%200%2020%2014.5%2014.5%200%200%200%200-20%22%2F%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3C%2Fsvg%3E");
+  --ic-graduation-cap:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%2010%2012%205%202%2010l10%205%2010-5z%22%2F%3E%3Cpath%20d%3D%22M6%2012v5c0%201.7%202.7%203%206%203s6-1.3%206-3v-5%22%2F%3E%3Cpath%20d%3D%22M22%2010v6%22%2F%3E%3C%2Fsvg%3E");
+  --ic-guide-book:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207v14%22%2F%3E%3Cpath%20d%3D%22M3%2018a1%201%200%200%201-1-1V4a1%201%200%200%201%201-1h5a4%204%200%200%201%204%204%204%204%200%200%201%204-4h5a1%201%200%200%201%201%201v13a1%201%200%200%201-1%201h-6a3%203%200%200%200-3%203%203%203%200%200%200-3-3z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-home:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%209%209-7%209%207v11a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%2F%3E%3Cpolyline%20points%3D%229%2022%209%2012%2015%2012%2015%2022%22%2F%3E%3C%2Fsvg%3E");
+  --ic-layout-grid:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --ic-linkedin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%208a6%206%200%200%201%206%206v7h-4v-7a2%202%200%200%200-2-2%202%202%200%200%200-2%202v7h-4v-7a6%206%200%200%201%206-6z%22%2F%3E%3Crect%20width%3D%224%22%20height%3D%2212%22%20x%3D%222%22%20y%3D%229%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+  --ic-lock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-lock-open:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%209.9-1%22%2F%3E%3C%2Fsvg%3E");
+  --ic-mail:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%2220%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m22%207-10%206L2%207%22%2F%3E%3C%2Fsvg%3E");
+  --ic-megaphone:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2011%2018-5v12L3%2014v-3z%22%2F%3E%3Cpath%20d%3D%22M11.6%2016.8a3%203%200%201%201-5.8-1.6%22%2F%3E%3C%2Fsvg%3E");
+  --ic-mic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202a3%203%200%200%200-3%203v7a3%203%200%200%200%206%200V5a3%203%200%200%200-3-3Z%22%2F%3E%3Cpath%20d%3D%22M19%2010v2a7%207%200%200%201-14%200v-2%22%2F%3E%3Cpath%20d%3D%22M12%2019v3%22%2F%3E%3C%2Fsvg%3E");
+  --ic-moon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a6%206%200%200%200%209%209%209%209%200%201%201-9-9Z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-play:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%226%203%2020%2012%206%2021%206%203%22%2F%3E%3C%2Fsvg%3E");
+  --ic-plus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E");
+  --ic-printer:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E");
+  --ic-scroll-text:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%202v20l2-1%202%201%202-1%202%201%202-1%202%201%202-1%202%201V2l-2%201-2-1-2%201-2-1-2%201-2-1-2%201Z%22%2F%3E%3Cpath%20d%3D%22M8%207h8%22%2F%3E%3Cpath%20d%3D%22M8%2011h8%22%2F%3E%3Cpath%20d%3D%22M8%2015h5%22%2F%3E%3C%2Fsvg%3E");
+  --ic-search:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22m21%2021-4.3-4.3%22%2F%3E%3C%2Fsvg%3E");
+  --ic-send:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m22%202-7%2020-4-9-9-4Z%22%2F%3E%3Cpath%20d%3D%22M22%202%2011%2013%22%2F%3E%3C%2Fsvg%3E");
+  --ic-settings:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12.22%202h-.44a2%202%200%200%200-2%202v.18a2%202%200%200%201-1%201.73l-.43.25a2%202%200%200%201-2%200l-.15-.08a2%202%200%200%200-2.73.73l-.22.38a2%202%200%200%200%20.73%202.73l.15.1a2%202%200%200%201%201%201.72v.51a2%202%200%200%201-1%201.74l-.15.09a2%202%200%200%200-.73%202.73l.22.38a2%202%200%200%200%202.73.73l.15-.08a2%202%200%200%201%202%200l.43.25a2%202%200%200%201%201%201.73V20a2%202%200%200%200%202%202h.44a2%202%200%200%200%202-2v-.18a2%202%200%200%201%201-1.73l.43-.25a2%202%200%200%201%202%200l.15.08a2%202%200%200%200%202.73-.73l.22-.39a2%202%200%200%200-.73-2.73l-.15-.08a2%202%200%200%201-1-1.74v-.5a2%202%200%200%201%201-1.74l.15-.09a2%202%200%200%200%20.73-2.73l-.22-.38a2%202%200%200%200-2.73-.73l-.15.08a2%202%200%200%201-2%200l-.43-.25a2%202%200%200%201-1-1.73V4a2%202%200%200%200-2-2z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E");
+  --ic-shield:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-shield-check:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-sparkles:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203-1.912%205.813a2%202%200%200%201-1.275%201.275L3%2012l5.813%201.912a2%202%200%200%201%201.275%201.275L12%2021l1.912-5.813a2%202%200%200%201%201.275-1.275L21%2012l-5.813-1.912a2%202%200%200%201%201.275-1.275L12%203Z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-star:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%2212%202%2015.09%208.26%2022%209.27%2017%2014.14%2018.18%2021.02%2012%2017.77%205.82%2021.02%207%2014.14%202%209.27%208.91%208.26%2012%202%22%2F%3E%3C%2Fsvg%3E");
+  --ic-sun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202v2%22%2F%3E%3Cpath%20d%3D%22M12%2020v2%22%2F%3E%3Cpath%20d%3D%22m4.93%204.93%201.41%201.41%22%2F%3E%3Cpath%20d%3D%22m17.66%2017.66%201.41%201.41%22%2F%3E%3Cpath%20d%3D%22M2%2012h2%22%2F%3E%3Cpath%20d%3D%22M20%2012h2%22%2F%3E%3Cpath%20d%3D%22m6.34%2017.66-1.41%201.41%22%2F%3E%3Cpath%20d%3D%22m19.07%204.93-1.41%201.41%22%2F%3E%3C%2Fsvg%3E");
+  --ic-table:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M3%2015h18M9%203v18M15%203v18%22%2F%3E%3C%2Fsvg%3E");
+  --ic-timer:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cline%20x1%3D%2210%22%20x2%3D%2214%22%20y1%3D%222%22%20y2%3D%222%22%2F%3E%3Cline%20x1%3D%2212%22%20x2%3D%2215%22%20y1%3D%2214%22%20y2%3D%2211%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214%22%20r%3D%228%22%2F%3E%3C%2Fsvg%3E");
+  --ic-trash-2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18%22%2F%3E%3Cpath%20d%3D%22M19%206v14a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V6%22%2F%3E%3Cpath%20d%3D%22M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2%22%2F%3E%3Cline%20x1%3D%2210%22%20y1%3D%2211%22%20x2%3D%2210%22%20y2%3D%2217%22%2F%3E%3Cline%20x1%3D%2214%22%20y1%3D%2211%22%20x2%3D%2214%22%20y2%3D%2217%22%2F%3E%3C%2Fsvg%3E");
+  --ic-trending-up:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m22%207-8.5%208.5-5-5L2%2017%22%2F%3E%3Cpath%20d%3D%22M16%207h6v6%22%2F%3E%3C%2Fsvg%3E");
+  --ic-triangle-alert:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3Z%22%2F%3E%3Cpath%20d%3D%22M12%209v4%22%2F%3E%3Cpath%20d%3D%22M12%2017h.01%22%2F%3E%3C%2Fsvg%3E");
+  --ic-undo-2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2017-5-5%205-5%22%2F%3E%3Cpath%20d%3D%22M20%2018v-2a4%204%200%200%200-4-4H4%22%2F%3E%3C%2Fsvg%3E");
+  --ic-upload:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%2217%208%2012%203%207%208%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%223%22%20x2%3D%2212%22%20y2%3D%2215%22%2F%3E%3C%2Fsvg%3E");
+  --ic-user:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E");
+  --ic-user-plus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021a8%208%200%200%201%2013.292-6%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%228%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M19%2016v6%22%2F%3E%3Cpath%20d%3D%22M22%2019h-6%22%2F%3E%3C%2Fsvg%3E");
+  --ic-users:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M17%2021v-2a4%204%200%200%200-4-4H5a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M23%2021v-2a4%204%200%200%200-3-3.87%22%2F%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3C%2Fsvg%3E");
+  --ic-x:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ---- C. Shared rules (union of the v5 tails; see drift-audit.md §A) ---- */
 body.dark{--focus-ring:0 0 0 3px rgba(56,189,248,.4)}
 html,body{overflow-x:clip}
 body{min-height:100vh;min-height:100dvh;min-height:100svh}
-main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+main{padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline-end:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-danger:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .card{transition:box-shadow var(--ease),transform var(--ease)}
 .card:hover{box-shadow:var(--shadow-md)}
 @media(min-width:1280px){main{max-width:var(--container-wide)}}
 @media(min-width:1920px){main{max-width:var(--container-xl)}}
 @media(max-width:640px){input,select,textarea{font-size:16px}}
-@media(max-width:768px){button.b,button.g,button.s,button.x,.btn{min-height:44px}}
+@media(max-width:768px){button.b,button.g,button.s,button.x,.btn,.btn-ghost,.btn-danger{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
 .tw thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
+.r28-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media(max-width:1024px){.r28-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.r28-grid3{grid-template-columns:1fr}}
+.r28-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.r28-stage b{display:block;font-size:15px;margin-bottom:6px}
+.r28-stage p{margin:0;font-size:13px;color:var(--muted)}
+.r28-model{margin:0 0 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:13px}
+.r28-model summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.r28-model p{margin:8px 0 0}
+.r28-ar{color:var(--muted)}
+.r28-progress{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
+.r28-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:var(--r-sm)}
+.r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin:12px 0;border:1px solid var(--line)}
+.r28-alert.is-good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.r28-alert.is-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.r28-alert.is-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.r28-alert.is-info{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
+.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
+.r28-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.r28-switch .track{width:48px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background var(--ease);flex:none}
+.r28-switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--ease)}
+.r28-switch input:checked+.track{background:var(--brand)}
+.r28-switch input:checked+.track::after{transform:translateX(20px)}
+[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
+.r28-switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
+.r28-modal-overlay{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;background:rgba(10,27,51,.6);padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.r28-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
+.r28-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.r28-modal-head h3{margin:0;font-size:16px}
+.r28-modal-body{padding:20px;overflow-y:auto}
+.r28-modal-foot{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
+.r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
+.r28-toast.show{opacity:1;transform:translate(-50%,0)}
+.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font-size:12px;font-weight:600}
+
+/* ---- D. RTL hardening (v7, round 31) ----
+   Every rule here is scoped to [dir="rtl"] (or to opt-in utility
+   classes no element uses yet), so LTR renders are pixel-identical
+   to v6. Verified on /tmp copies: LTR screenshots before/after are
+   identical (see template/rtl-audit.md §5). What the shared source
+   CANNOT fix — per-app selectors that outrank these rules, inline
+   styles, and JS-rendered markup — is listed per file in the audit
+   as exact fixes for the file agents. */
+
+/* D.0 Safe-area insets are PHYSICAL screen edges: in RTL the
+   inline-start edge is the physical right edge, so it must take
+   the right inset (and vice versa). LTR keeps the v6 values. */
+[dir="rtl"] main{padding-inline-start:max(16px,env(safe-area-inset-right,0px));padding-inline-end:max(16px,env(safe-area-inset-left,0px))}
+
+/* D.1 Directional icons flip; symmetric icons never do. Mark an
+   icon directional in markup: class="ic ic--dir", class="flip-rtl",
+   or svg[data-dir="flip"]. Applies to arrows, chevrons, send,
+   undo/redo, forward/back, external-link arrows. (The portal's
+   .open-link arrow already flips per-app; this is the shared rule
+   for the other four files.) */
+[dir="rtl"] .ic--dir,[dir="rtl"] .flip-rtl,[dir="rtl"] svg[data-dir="flip"]{transform:scaleX(-1)}
+
+/* D.2 Nav / tab fade edges mirror in RTL. (NetTools, Hub and HR
+   already carry this per-app; the shared rule covers the portal
+   and CV Builder navs too.) */
+[dir="rtl"] nav,[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+
+/* D.3 Tables: cell text follows the reading direction. This beats
+   per-app `th,td{text-align:left}` on specificity, and the injected
+   region sits after the per-app rules, so it wins ties too.
+   Cells that must stay put (mono results, numbers) keep their own
+   rule — see the per-file fixes in rtl-audit.md. */
+[dir="rtl"] th,[dir="rtl"] td{text-align:start}
+
+/* D.4 Forms: fields and labels read from the inline-start side.
+   Latin-only fields NEVER flip — the type-specific rules below
+   beat the generic rule on specificity. */
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:start}
+[dir="rtl"] input::placeholder,[dir="rtl"] textarea::placeholder{text-align:start}
+[dir="rtl"] label{text-align:start}
+[dir="rtl"] input[type="email"],[dir="rtl"] input[type="tel"],[dir="rtl"] input[type="url"],[dir="rtl"] input[type="number"],[dir="rtl"] input[type="password"],[dir="rtl"] input.ltr,[dir="rtl"] select.ltr,[dir="rtl"] textarea.ltr{direction:ltr;text-align:left}
+
+/* D.5 Bidi isolation: numbers, Latin terms, code and keyboard hints
+   inside RTL sentences must not leak direction into neighbours.
+   Wrap them in <bdi>, a dir="ltr" span, .ltr, or .bidi-num.
+   .ltr is free to use in any file; nothing uses it yet, so LTR
+   renders cannot change. */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.bidi-num{unicode-bidi:isolate}
+[dir="rtl"] code,[dir="rtl"] pre,[dir="rtl"] kbd,[dir="rtl"] .mono,[dir="rtl"] .r28-kbd{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .r28-chip,[dir="rtl"] .r28-alert{unicode-bidi:isolate}
+
+/* D.6 Progress fill grows from the inline-start edge in RTL (the
+   block already aligns there by the over-constrained-margin rule);
+   only the gradient direction needs mirroring so the brand colour
+   stays at the leading edge. */
+[dir="rtl"] .r28-progress>i{background:linear-gradient(270deg,var(--brand),var(--accent))}
+
+/* D.7 Language switch cleanliness: the switch sets
+   documentElement.dir (ar -> rtl, else ltr) AND .lang. A page that
+   flips its strings without flipping dir is broken by definition —
+   never add a rule that hides [dir] dependence. The language menu
+   itself is anchored with inset-inline-end:0 in four files; CV
+   Builder's right:0 menu is a per-file fix (see rtl-audit.md). */
+[dir="rtl"] .lang-menu [role="menuitemradio"]{text-align:start}
+/* AMUI:END */
 
 </style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <div class="appbar">
 <header>
   <div class="head-title">
-  <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg>
+  <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg>
   <div class="head-text">
   <h1 data-i18n="app_title">تطبيق الموارد البشرية</h1>
   <p data-i18n="app_sub">الموظفون • الحضور • الإجازات • السلف • الرواتب • الساعات الإضافية • الأقسام • المستندات • الجزاءات والمكافآت • التقييم • التقارير الشهرية</p>
@@ -551,7 +762,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div class="toolbar noprint">
     <div class="lang-wrap"><button id="langBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
     <button id="darkBtn" onclick="toggleDark()">الوضع الليلي</button>
-    <select id="entSel" onchange="switchEntity(this.value)" title="الجهة / Entity" aria-label="الجهة"></select>
     <select id="roleSel" onchange="setRole(this.value)" title="الدور / Role">
       <option value="admin" data-i18n="role_admin">مسؤول</option>
       <option value="manager" data-i18n="role_manager">مدير</option>
@@ -598,7 +808,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
   <!-- ============ Dashboard ============ -->
   <section class="tab on" id="tab-dashboard">
-    <div class="page-head"><h1 data-i18n="nav_dashboard">الرئيسية</h1><p class="muted" id="dashHeadSub"></p></div>
+    <div class="page-head hero"><div class="hero-text"><p class="muted hero-eyebrow" id="dashHeadSub"></p><h1 data-i18n="nav_dashboard">الرئيسية</h1></div><button class="btn hero-cta" onclick="showTab('attendance')" data-i18n="dash_qa_att">تسجيل حضور</button></div>
+    <div class="ent-switch"><label for="entSel" data-i18n="db_ent_title">الجهة الحالية</label><select id="entSel" onchange="switchEntity(this.value)" title="الجهة / Entity" aria-label="الجهة"></select></div>
     <div class="stats">
       <div class="stat clickable" tabindex="0" onclick="showTab('employees')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTab('employees')}"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b id="stEmp">0</b><span data-i18n="stat_emp">إجمالي الموظفين</span></div>
       <div class="stat clickable" tabindex="0" onclick="showTab('attendance')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showTab('attendance')}"><span class="stat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></span><b id="stPresent">0</b><span data-i18n="stat_present">حاضرون اليوم</span></div>
@@ -608,9 +819,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="card" id="todayCard">
       <h2 data-i18n="dash_today_title">اليوم</h2>
       <div class="today-rows">
-        <button class="today-row ic-att" onclick="showTab('attendance')"><span class="t-lbl" data-i18n="dash_today_att">حاضرون اليوم</span><b id="tdPresent">0</b><span class="t-go">‹</span></button>
-        <button class="today-row ic-lv" onclick="showTab('leaves')"><span class="t-lbl" data-i18n="dash_today_lv">في إجازة اليوم</span><b id="tdLeaves">0</b><span class="t-go">‹</span></button>
-        <button class="today-row ic-pend" onclick="showTab('leaves')"><span class="t-lbl" data-i18n="dash_today_pend">موافقات معلّقة</span><b id="tdPending">0</b><span class="t-go">‹</span></button>
+        <button class="today-row ic-att" onclick="showTab('attendance')"><span class="t-lbl" data-i18n="dash_today_att">حاضرون اليوم</span><b id="tdPresent">0</b><span class="t-go ic ic--dir">›</span></button>
+        <button class="today-row ic-lv" onclick="showTab('leaves')"><span class="t-lbl" data-i18n="dash_today_lv">في إجازة اليوم</span><b id="tdLeaves">0</b><span class="t-go ic ic--dir">›</span></button>
+        <button class="today-row ic-pend" onclick="showTab('leaves')"><span class="t-lbl" data-i18n="dash_today_pend">موافقات معلّقة</span><b id="tdPending">0</b><span class="t-go ic ic--dir">›</span></button>
       </div>
       <div class="quick-actions">
         <button class="btn" onclick="showTab('attendance')" data-i18n="dash_qa_att">تسجيل حضور</button>
@@ -624,10 +835,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
     <div class="card">
       <h2 data-i18n="dash_month">ملخص الشهر الحالي</h2>
-      <button class="sum-row ic-ot" onclick="showTab('overtime')"><span data-i18n="dash_ot">إجمالي ساعات العمل الإضافية هذا الشهر:</span><strong id="sumOt">0</strong><span data-i18n="unit_hour">ساعة</span><span class="sum-go">‹</span></button>
-      <button class="sum-row ic-adv" onclick="showTab('advances')"><span data-i18n="dash_adv">إجمالي خصومات السلف هذا الشهر:</span><strong id="sumAdv">0</strong><span data-i18n="unit_egp">جنيه</span><span class="sum-go">‹</span></button>
-      <button class="sum-row ic-att" onclick="showTab('attendance')"><span data-i18n="dash_days">أيام الحضور المسجلة هذا الشهر:</span><strong id="sumDays">0</strong><span data-i18n="unit_day">يوم</span><span class="sum-go">‹</span></button>
-      <button class="sum-row ic-night" onclick="showTab('roster')"><span data-i18n="dash_night">موظفو الوردية الليلية:</span><strong id="sumNight">0</strong><span class="sum-go">‹</span></button>
+      <button class="sum-row ic-ot" onclick="showTab('overtime')"><span data-i18n="dash_ot">إجمالي ساعات العمل الإضافية هذا الشهر:</span><strong id="sumOt">0</strong><span data-i18n="unit_hour">ساعة</span><span class="sum-go ic ic--dir">›</span></button>
+      <button class="sum-row ic-adv" onclick="showTab('advances')"><span data-i18n="dash_adv">إجمالي خصومات السلف هذا الشهر:</span><strong id="sumAdv">0</strong><span data-i18n="unit_egp">جنيه</span><span class="sum-go ic ic--dir">›</span></button>
+      <button class="sum-row ic-att" onclick="showTab('attendance')"><span data-i18n="dash_days">أيام الحضور المسجلة هذا الشهر:</span><strong id="sumDays">0</strong><span data-i18n="unit_day">يوم</span><span class="sum-go ic ic--dir">›</span></button>
+      <button class="sum-row ic-night" onclick="showTab('roster')"><span data-i18n="dash_night">موظفو الوردية الليلية:</span><strong id="sumNight">0</strong><span class="sum-go ic ic--dir">›</span></button>
     </div>
     <div class="card" id="secGrid">
       <h2 data-i18n="dash_sections">كل أقسام التطبيق</h2>
@@ -680,8 +891,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="card noprint">
       <h2 data-i18n="dash_data">إدارة البيانات</h2>
       <p class="muted" data-i18n="dash_data_note">كل البيانات محفوظة في متصفحك فقط (localStorage) — لا تُرسل لأي خادم.</p>
-      <div class="actions"><button class="btn ghost" onclick="loadDemo(true)" data-i18n="dash_demo">تحميل بيانات تجريبية</button>
-      <button class="btn danger" onclick="clearAll()" data-i18n="dash_clear">مسح كل البيانات</button>
+      <div class="actions"><button class="btn danger" onclick="clearAll()" data-i18n="dash_clear">مسح كل البيانات</button>
       <button class="btn secondary" onclick="exportBackup()" data-i18n="dash_backup">تصدير نسخة احتياطية JSON</button>
       <button class="btn secondary" onclick="document.getElementById('importFile').click()" data-i18n="dash_import">استيراد نسخة احتياطية</button></div>
       <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
@@ -720,18 +930,18 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="row3">
         <div><label data-i18n="lbl_contract_end">نهاية العقد</label><input id="fContractEnd" type="date"></div>
         <div><label data-i18n="lbl_allowances">البدلات الشهرية (جنيه)</label><input id="fAllowances" type="number" min="0" placeholder="0"></div>
-        <div><label data-i18n="lbl_ins_wage">الأجر التأميني (جنيه — اختياري)</label><input id="fInsWage" type="number" min="0" placeholder="افتراضياً = الراتب الأساسي"></div>
+        <div><label data-i18n="lbl_ins_wage">الأجر التأميني (جنيه — اختياري)</label><input id="fInsWage" type="number" min="0" data-i18n-ph="ph_ins_wage" placeholder="افتراضياً = الراتب الأساسي"></div>
       </div>
       <div class="row">
         <div><label data-i18n="lbl_hazard">بدل خطر (جنيه)</label><input id="fHazard" type="number" min="0" placeholder="0"></div>
         <div><p class="muted field-note" data-i18n="lbl_hazard_note">يُحدَّد بدل الخطر من اللائحة الداخلية والعقد، وليس من القانون — ويُضاف إلى إجمالي البدلات في كشف الراتب.</p></div>
       </div>
       <div class="row">
-        <div><label data-i18n="lbl_ins_number">الرقم التأميني (اختياري)</label><input id="fInsNumber" type="text" placeholder="مثال: 100123456"></div>
+        <div><label data-i18n="lbl_ins_number">الرقم التأميني (اختياري)</label><input id="fInsNumber" type="text" data-i18n-ph="ph_ins_number" placeholder="مثال: 100123456"></div>
         <div><p class="muted field-note" data-i18n="lbl_ins_number_note">يُستخدم في تقرير التأمينات الشهرية. اتركه فارغاً إذا لم يكن معروفاً.</p></div>
       </div>
       <div class="row">
-        <div><label data-i18n="lbl_fppin">رقم البصمة في جهاز الحضور (اختياري)</label><input id="fFpPin" type="text" placeholder="مثال: 104"></div>
+        <div><label data-i18n="lbl_fppin">رقم البصمة في جهاز الحضور (اختياري)</label><input id="fFpPin" type="text" data-i18n-ph="ph_fppin" placeholder="مثال: 104"></div>
         <div><p class="muted field-note" data-i18n="lbl_fppin_note">رقم الموظف (PIN) المسجَّل في جهاز البصمة — يُستخدم لمطابقة سجلات جهاز البصمة (ZKTeco) مع الموظف عند الاستيراد.</p></div>
       </div>
       <div class="row">
@@ -1693,6 +1903,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <h2 data-i18n="db_ent_title">الجهة الحالية</h2>
       <p class="muted" data-i18n="db_ent_note">الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — وبيانات كل جهة منفصلة عن غيرها. البيانات الحالية أصبحت «الهوائي» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير.</p>
       <p><strong id="dbEntCurrent"></strong></p>
+      <div class="row"><div><label for="entSelDb" data-i18n="db_ent_title">الجهة الحالية</label><select id="entSelDb" onchange="switchEntity(this.value)" title="الجهة / Entity" aria-label="الجهة"></select></div></div>
       <div class="row">
         <div><label data-i18n="db_ent_name">اسم الجهة</label><input id="dbEntName" type="text"></div>
         <div><label data-i18n="db_ent_type">نوع الجهة</label><select id="dbEntType"><option value="factory" data-i18n="ent_type_factory">مصنع</option><option value="company" data-i18n="ent_type_company">شركة</option><option value="other" data-i18n="ent_type_other">مكان آخر</option></select></div>
@@ -1705,7 +1916,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       </table></div>
       <h3 data-i18n="db_ent_add_title">إضافة جهة جديدة</h3>
       <div class="row">
-        <div><label data-i18n="db_ent_add_name">اسم الجهة الجديدة</label><input id="entNewName" type="text" placeholder="مثال: المصنع 11"></div>
+        <div><label data-i18n="db_ent_add_name">اسم الجهة الجديدة</label><input id="entNewName" type="text" data-i18n-ph="ph_ent_new_name" placeholder="مثال: مصنع جديد"></div>
         <div><label data-i18n="db_ent_type">نوع الجهة</label><select id="entNewType"><option value="factory" data-i18n="ent_type_factory">مصنع</option><option value="company" data-i18n="ent_type_company">شركة</option><option value="other" data-i18n="ent_type_other">مكان آخر</option></select></div>
       </div>
       <div class="actions"><button class="btn" onclick="entAdd()" data-i18n="db_ent_add">إضافة الجهة</button></div>
@@ -1754,6 +1965,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <div><button class="btn" onclick="document.getElementById('entImportFile').click()" data-i18n="ent_imp_file">استيراد ملف JSON للجهة</button>
         <input type="file" id="entImportFile" accept=".json,application/json" style="display:none" onchange="importEntityJSONFile(event)"></div>
       </div>
+      <div class="actions" style="margin-top:12px"><button class="btn ghost" onclick="loadDemo(true)" data-i18n="dash_demo">تحميل بيانات تجريبية</button></div>
       <div id="entImportReport" class="imp-report"></div>
     </div>
     <div class="card">
@@ -1794,7 +2006,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <section class="tab" id="tab-whatsnew">
     <div class="card">
       <h2 data-i18n="wn_title">ما الجديد في التطبيق</h2>
-      <p class="muted" data-i18n="wn_sub">أبرز التحديثات الأخيرة — الجولتان 18 و19.</p>
+      <p class="muted" data-i18n="wn_sub">أبرز التحديثات الأخيرة — الجولتان 30 و31.</p>
     </div>
     <div class="card">
       <h2 data-i18n="wn_r18_t">الجولة 18 — القالب والوضع الليلي والصفحة الرئيسية ووجبات رمضان</h2>
@@ -1857,7 +2069,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   </div>
 </main>
 <footer>
-  <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#FFD666">AM</text></svg>
+  <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg>
   <p>Developed by Amr Mahdey</p>
   <p>© Amr Mahdey — جميع الحقوق محفوظة</p>
 </footer>
@@ -2238,14 +2450,14 @@ function hrDataKey(){
 }
 function hrEntityStoreKey(e){ return entIsDefault(e) ? KEY : KEY + ':ent-' + e.id; }
 function renderEntSel(){
-  var sel = document.getElementById('entSel'); if (!sel) return;
   var s = entLoad(), cur = entActive();
   var html = '';
   for (var i = 0; i < s.entities.length; i++){
     var e = s.entities[i];
     html += '<option value="' + esc(e.id) + '"' + (e.id === cur.id ? ' selected' : '') + '>' + esc(entDisplayName(e)) + ' — ' + esc(entTypeName(e.type)) + '</option>';
   }
-  sel.innerHTML = html;
+  var sel = document.getElementById('entSel'); if (sel) sel.innerHTML = html;
+  var selDb = document.getElementById('entSelDb'); if (selDb) selDb.innerHTML = html;
 }
 function switchEntity(id){
   if (!entSetActive(id)) return;
@@ -3451,14 +3663,20 @@ function seedDemo(){
   emps[1].contractEnd = todayStr(soon);
   emps[2].contractEnd = todayStr(past);
   var att = [];
-  // Attendance for the last 5 working days (skip Fri/Sat), relative to today
+  // Attendance for the last 5 working days (skip Fri/Sat), relative to today.
+  // Seed times match each employee's shift (day 07:30-15:30, evening
+  // 15:30-23:30, night 23:30-07:30) so the late/early table shows no false
+  // flags. One deliberate late day stays (employee 3, 15 min past shift
+  // start) so the demo still shows one genuine late row.
+  var SEED_LATE_IN = {day:'07:45', evening:'15:45', night:'23:45'};
   var d = new Date(t); var made = 0;
   while (made < 5) {
     d.setDate(d.getDate() - 1);
     var dow = d.getDay();
     if (dow === 5 || dow === 6) continue;
     for (var i=0;i<emps.length;i++) {
-      att.push({id:uid(), date:todayStr(d), empId:emps[i].id, status: (i===2 && made===1) ? 'late' : 'present', inTime:'08:00', outTime:'17:00', overtime: (i===0 && made<2) ? 2 : 0});
+      var lateDay = (i===2 && made===1);
+      att.push({id:uid(), date:todayStr(d), empId:emps[i].id, status: lateDay ? 'late' : 'present', inTime: lateDay ? (SEED_LATE_IN[emps[i].shift]||'07:45') : (SHIFT_DEFAULT_IN[emps[i].shift]||'07:30'), outTime: SHIFT_DEFAULT_OUT[emps[i].shift]||'15:30', overtime: (i===0 && made<2) ? 2 : 0});
     }
     made++;
   }
@@ -3528,13 +3746,13 @@ function seedDemo(){
 }
 
 function loadDemo(ask){
-  if (ask && !confirm('سيتم استبدال البيانات الحالية بالبيانات التجريبية. هل تريد المتابعة؟')) return;
+  if (ask && !confirm(t('cf_demo'))) return;
   data = seedDemo();
   save();
   renderAll();
 }
 function clearAll(){
-  if (!confirm('سيتم مسح كل البيانات نهائياً. هل أنت متأكد؟')) return;
+  if (!confirm(t('cf_clear'))) return;
   data = {demo:false, settings:defaultSettings(), employees:[], attendance:[], leaves:[], advances:[], departments:[], overtime:[], documents:[], penalties:[], evaluations:[], candidates:[], holidays:defaultHolidaysAll(), laborFile:defaultLaborFile(), roster:{}, trainings:[], investigations:[], busLines:[], seasons:[], ramadan:defaultRamadan(), meals:defaultMeals(), closing:{}};
   save();
   renderAll();
@@ -3677,7 +3895,7 @@ function saveEmployee(){
   var insNumber = document.getElementById('fInsNumber').value.trim();
   var fpPin = document.getElementById('fFpPin').value.trim();
   var shift = document.getElementById('fShift').value || 'day';
-  if (!name){ alert('من فضلك أدخل اسم الموظف'); return; }
+  if (!name){ alert(t('al_emp_name')); return; }
   if (editingId){
     var e = empById(editingId);
     if (e){ e.name=name; e.title=title; e.deptId=deptId; e.dept=deptNameOf({deptId:deptId}); e.salary=salary; e.leaveBalance=leave; e.leaveAnnual=leaveAnnual; e.contractEnd=contractEnd; e.allowances=allowances; e.hazardAllowance=hazardAllowance; e.insKind=insKind; e.insValue=insValue; e.insWage=insWage; e.insNumber=insNumber; e.fpPin=fpPin; e.shift=shift; }
@@ -3731,7 +3949,7 @@ function cancelEdit(){
 }
 function deleteEmployee(id){
   var e = empById(id); if (!e) return;
-  if (!confirm('سيتم حذف الموظف "' + e.name + '" وكل سجلاته (حضور/إجازات/سلف). هل تريد المتابعة؟')) return;
+  if (!confirm(tf('cf_del_emp', {name:e.name}))) return;
   data.employees = data.employees.filter(function(x){ return x.id!==id; });
   data.attendance = data.attendance.filter(function(x){ return x.empId!==id; });
   data.leaves = data.leaves.filter(function(x){ return x.empId!==id; });
@@ -3866,7 +4084,10 @@ function attRecord(date, empId){
     var a = data.attendance[i];
     if (a.date===date && a.empId===empId) return a;
   }
-  var rec = {id:uid(), date:date, empId:empId, status:'present', inTime:'08:00', outTime:'17:00', overtime:0};
+  var emp = empById(empId);
+  var inT = (emp && SHIFT_DEFAULT_IN[emp.shift]) || '07:30';
+  var outT = (emp && SHIFT_DEFAULT_OUT[emp.shift]) || '15:30';
+  var rec = {id:uid(), date:date, empId:empId, status:'present', inTime:inT, outTime:outT, overtime:0};
   /* A locked month accepts no new records: return a transient record
      so viewing it never writes into the closed month. */
   if (isMonthLocked(date.slice(0,7))){ rec.id = 'tmp-'+date+'-'+empId; return rec; }
@@ -3914,6 +4135,12 @@ function setAtt(id, field, value){
    12h/16h/rotating shifts never appear. Absent records are skipped:
    their stored times are not real arrivals. */
 var SHIFT8 = {day:1, evening:1, night:1};
+/* Default in/out times for a new attendance record, per timed shift — the
+   same times the demo seed uses, so a fresh record never shows false
+   late/early flags. Rotating/Ramadan shifts have no fixed times and fall
+   back to the day shift. */
+var SHIFT_DEFAULT_IN = {day:'07:30', evening:'15:30', night:'23:30', day12:'07:30', night12:'19:30'};
+var SHIFT_DEFAULT_OUT = {day:'15:30', evening:'23:30', night:'07:30', day12:'19:30', night12:'07:30'};
 function timeToMin(s){
   if (!s) return null;
   var p = String(s).split(':');
@@ -4142,7 +4369,7 @@ function importAttendanceFile(ev){
   ev.target.value = '';
 }
 function downloadAttTemplate(){
-  downloadCSV('attendance-template.csv', ['التاريخ','الموظف','الحالة','وقت الحضور','وقت الانصراف','ساعات إضافية'], [['2026-11-28','موظف تجريبي ١','حاضر','08:00','17:00','2']]);
+  downloadCSV('attendance-template.csv', [t('th_date'), t('th_emp'), t('th_status'), t('th_in'), t('th_out'), t('th_ot')], [['2026-11-28','موظف تجريبي ١',stx('present'),'08:00','17:00','2']]);
 }
 
 /* ---------- Leaves ---------- */
@@ -4182,8 +4409,8 @@ function addLeave(){
   var from = document.getElementById('lvFrom').value;
   var to = document.getElementById('lvTo').value;
   var type = document.getElementById('lvType').value;
-  if (!empId || !from || !to){ alert('من فضلك اختر الموظف وتواريخ الإجازة'); return; }
-  if (to < from){ alert('تاريخ النهاية قبل تاريخ البداية'); return; }
+  if (!empId || !from || !to){ alert(t('al_leave_pick')); return; }
+  if (to < from){ alert(t('al_leave_dates')); return; }
   data.leaves.push({id:uid(), empId:empId, from:from, to:to, type:type, status:'pending'});
   data.demo = false;
   save(); renderLeaves(); renderDashboard();
@@ -4196,7 +4423,7 @@ function setLeaveStatus(id, status){
     if (status==='approved' && lv.status!=='approved'){
       var e = empById(lv.empId);
       var days = daysBetween(lv.from, lv.to);
-      if (deducts && e && e.leaveBalance < days){ alert('رصيد إجازات ' + e.name + ' لا يكفي (' + e.leaveBalance + ' يوم) — الإجازة ' + days + ' يوم'); return; }
+      if (deducts && e && e.leaveBalance < days){ alert(tf('al_leave_balance', {name:e.name, bal:e.leaveBalance, days:days})); return; }
       if (deducts && e) e.leaveBalance -= days;
       lv.status = 'approved';
     } else if (status==='rejected' && lv.status==='approved'){
@@ -4235,7 +4462,7 @@ function addAdvance(){
   var amount = +document.getElementById('adAmount').value || 0;
   var date = document.getElementById('adDate').value || todayStr();
   var inst = +document.getElementById('adInst').value || 0;
-  if (!empId || amount<=0 || inst<=0){ alert('من فضلك اختر الموظف وأدخل مبلغاً وقسطاً صحيحين'); return; }
+  if (!empId || amount<=0 || inst<=0){ alert(t('al_adv_amount')); return; }
   data.advances.push({id:uid(), empId:empId, amount:amount, date:date, installment:inst, paidCount:0});
   data.demo = false;
   save(); renderAdvances(); renderDashboard();
@@ -4245,7 +4472,7 @@ function payInstallment(id){
     var ad = data.advances[i];
     if (ad.id===id){
       var remaining = ad.amount - ad.paidCount*ad.installment;
-      if (remaining <= 0){ alert('السلفة مسدَّدة بالكامل'); return; }
+      if (remaining <= 0){ alert(t('al_adv_paid')); return; }
       ad.paidCount++;
       break;
     }
@@ -4317,7 +4544,7 @@ function exportEmployeesCSV(){
     var e = data.employees[i];
     rows.push([e.name, e.title, deptNameOf(e), shiftLabel(e), e.salary, e.allowances||0, (e.insWage!==undefined && e.insWage!=='' && e.insWage!==null) ? e.insWage : '', e.contractEnd||'', e.leaveBalance]);
   }
-  downloadCSV('employees.csv', ['الاسم','المسمى','القسم','الوردية','الراتب','البدلات','الأجر التأميني','نهاية العقد','رصيد الإجازات'], rows);
+  downloadCSV('employees.csv', [t('th_name'), t('th_title'), t('th_dept'), t('th_shift'), t('th_salary'), t('th_allow'), t('th_ins_wage'), t('lbl_contract_end'), t('th_leave_bal')], rows);
 }
 function exportAttendanceCSV(){
   var m = document.getElementById('repMonth').value || monthStr();
@@ -4327,9 +4554,9 @@ function exportAttendanceCSV(){
     var a = sorted[i];
     if (a.date.indexOf(m)!==0) continue;
     var e = empById(a.empId);
-    rows.push([e?e.name:'—', e?shiftLabel(e):'—', a.date, a.status==='present'?'حاضر':a.status==='absent'?'غائب':'متأخر', a.inTime||'', a.outTime||'', a.overtime||0]);
+    rows.push([e?e.name:'—', e?shiftLabel(e):'—', a.date, stx(a.status==='present'?'present':a.status==='absent'?'absent':'late'), a.inTime||'', a.outTime||'', a.overtime||0]);
   }
-  downloadCSV('attendance-'+m+'.csv', ['الموظف','الوردية','التاريخ','الحالة','وقت الحضور','وقت الانصراف','ساعات إضافية'], rows);
+  downloadCSV('attendance-'+m+'.csv', [t('th_emp'), t('th_shift'), t('th_date'), t('th_status'), t('th_in'), t('th_out'), t('th_ot')], rows);
 }
 function exportPayrollCSV(){
   var m = document.getElementById('payMonth').value || monthStr();
@@ -4339,7 +4566,7 @@ function exportPayrollCSV(){
     if (!p) continue;
     rows.push([p.emp.name, fmt(p.basic), fmt(p.allowances), p.otHours, fmt(p.otPay), fmt(p.insurable), fmt(p.insurance), fmt(p.tax), fmt(p.martyrs), fmt(p.employerInsurance), fmt(p.penalties), fmt(p.bonuses), fmt(p.installment), fmt(p.net)]);
   }
-  downloadCSV('payroll-'+m+'.csv', ['الموظف','الراتب الأساسي','البدلات','ساعات إضافية','أجر الساعات الإضافية','الأجر التأميني','التأمينات (حصة الموظف)','ضريبة الدخل','صندوق الشهداء','حصة صاحب العمل','الجزاءات','المكافآت','قسط السلفة','صافي الراتب'], rows);
+  downloadCSV('payroll-'+m+'.csv', [t('th_emp'), t('ps_basic'), t('th_allow'), t('th_ot'), t('th_ot_pay'), t('th_ins_wage'), t('th_ins') + ' (' + t('th_ins_emp') + ')', t('th_tax'), t('ps_martyrs'), t('th_ins_er'), t('th_pen'), t('th_bon'), t('th_inst'), t('th_net')], rows);
 }
 
 /* ---------- Alerts (dashboard) ---------- */
@@ -4507,7 +4734,7 @@ function renderPayroll(){
     var p = payrollFor(data.employees[i].id, m);
     if (!p) continue;
     rows += '<tr><td>'+esc(p.emp.name)+'</td><td>'+fmt(p.basic)+'</td><td>'+fmt(p.allowances)+'</td><td>'+p.otHours+'</td><td>'+fmt(p.otPay)+'</td><td>'+fmt(p.insurance)+'</td><td>'+fmt(p.tax)+'</td><td>'+fmt(p.penalties)+'</td><td>'+fmt(p.bonuses)+'</td><td>'+fmt(p.installment)+'</td><td><strong>'+fmt(p.net)+'</strong></td>' +
-      '<td><button class="btn small ghost" onclick="showPayslip(\''+p.emp.id+'\')">كشف راتب</button></td></tr>';
+      '<td><button class="btn small ghost" onclick="showPayslip(\''+p.emp.id+'\')">'+t('btn_payslip')+'</button></td></tr>';
   }
   document.getElementById('payRows').innerHTML = rows || '<tr><td colspan="12" class="muted">'+t('pay_empty')+'</td></tr>';
   renderPayrollHistory(m);
@@ -4523,16 +4750,16 @@ function showPayslip(empId){
     '<tr><td>'+t('ps_basic')+'</td><td>' + fmt(p.basic) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_allow')+'</td><td>' + fmt(p.allowances) + ' '+t('unit_egp')+'</td></tr>' +
     (p.hazard ? '<tr><td>'+t('ps_hazard')+'</td><td>' + fmt(p.hazard) + ' '+t('unit_egp')+'</td></tr>' : '') +
-    '<tr><td>'+t('ps_ot')+' (' + p.otHours + ' ساعة × ' + fmt(p.rate) + (p.otDetail ? ' — ' + p.otDetail : '') + ')</td><td>' + fmt(p.otPay) + ' '+t('unit_egp')+'</td></tr>' +
-    '<tr><td>'+t('ps_ins_emp')+' (' + (p.insEmpRate!==undefined ? p.insEmpRate : (+s.insEmployeeRate||0)) + '% من الأجر التأميني ' + fmt(p.insurable) + ')</td><td>− ' + fmt(p.insurance) + ' '+t('unit_egp')+'</td></tr>' +
+    '<tr><td>'+t('ps_ot')+' (' + p.otHours + ' ' + t('ps_ot_x') + ' ' + fmt(p.rate) + (p.otDetail ? ' — ' + p.otDetail : '') + ')</td><td>' + fmt(p.otPay) + ' '+t('unit_egp')+'</td></tr>' +
+    '<tr><td>'+t('ps_ins_emp')+' (' + (p.insEmpRate!==undefined ? p.insEmpRate : (+s.insEmployeeRate||0)) + t('ps_ins_of_wage') + ' ' + fmt(p.insurable) + ')</td><td>− ' + fmt(p.insurance) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_tax')+'</td><td>− ' + fmt(p.tax) + ' '+t('unit_egp')+'</td></tr>' +
-    '<tr><td>'+t('ps_martyrs')+' (' + (+s.martyrsRate||0) + '% من الإجمالي)</td><td>− ' + fmt(p.martyrs) + ' '+t('unit_egp')+'</td></tr>' +
+    '<tr><td>'+t('ps_martyrs')+' (' + (+s.martyrsRate||0) + t('ps_of_gross') + ')</td><td>− ' + fmt(p.martyrs) + ' '+t('unit_egp')+'</td></tr>' +
     (p.extraInsurance ? '<tr><td>'+t('ps_extra')+'</td><td>− ' + fmt(p.extraInsurance) + ' '+t('unit_egp')+'</td></tr>' : '') +
     '<tr><td>'+t('ps_pen')+'</td><td>− ' + fmt(p.penalties) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_bon')+'</td><td>+ ' + fmt(p.bonuses) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr><td>'+t('ps_inst')+'</td><td>− ' + fmt(p.installment) + ' '+t('unit_egp')+'</td></tr>' +
     '<tr class="total"><td>'+t('ps_net')+'</td><td>' + fmt(p.net) + ' '+t('unit_egp')+'</td></tr>' +
-    '<tr><td>'+t('ps_er_ins')+' (' + (p.insErRate!==undefined ? p.insErRate : (+s.insEmployerRate||0)) + '% — لا تُخصم من الراتب)</td><td>' + fmt(p.employerInsurance) + ' '+t('unit_egp')+'</td></tr>' +
+    '<tr><td>'+t('ps_er_ins')+' (' + (p.insErRate!==undefined ? p.insErRate : (+s.insEmployerRate||0)) + t('ps_er_suffix') + ')</td><td>' + fmt(p.employerInsurance) + ' '+t('unit_egp')+'</td></tr>' +
     '</tbody></table>';
   document.getElementById('paySlipBody').innerHTML = html;
   document.getElementById('paySlipCard').style.display = 'block';
@@ -4586,14 +4813,14 @@ function addOvertime(){
   var hours = +document.getElementById('otHours').value || 0;
   var note = document.getElementById('otNote').value.trim();
   var type = document.getElementById('otType') ? document.getElementById('otType').value : 'day';
-  if (!empId || hours<=0){ alert('من فضلك اختر الموظف وأدخل عدد ساعات صحيحاً'); return; }
+  if (!empId || hours<=0){ alert(t('al_ot_hours')); return; }
   data.overtime.push({id:uid(), empId:empId, date:date, hours:hours, note:note, type:type});
   data.demo = false;
   save(); renderOvertime(); renderDashboard();
   document.getElementById('otHours').value=''; document.getElementById('otNote').value='';
 }
 function deleteOvertime(id){
-  if (!confirm('حذف هذا السجل؟')) return;
+  if (!confirm(t('cf_del_record'))) return;
   data.overtime = data.overtime.filter(function(x){ return x.id!==id; });
   data.demo = false;
   save(); renderOvertime(); renderDashboard();
@@ -4810,7 +5037,7 @@ var editingDeptId = null;
 function saveDepartment(){
   var name = document.getElementById('deptName').value.trim();
   var managerId = document.getElementById('deptMgr').value;
-  if (!name){ alert('من فضلك أدخل اسم القسم'); return; }
+  if (!name){ alert(t('al_dept_name')); return; }
   if (editingDeptId){
     var d = deptById(editingDeptId);
     if (d){ d.name = name; d.managerId = managerId; }
@@ -4837,7 +5064,7 @@ function cancelDeptEdit(){
 }
 function deleteDepartment(id){
   var d = deptById(id); if (!d) return;
-  if (!confirm('سيتم حذف القسم "' + d.name + '" — وسيصبح موظفوه بدون قسم. هل تريد المتابعة؟')) return;
+  if (!confirm(tf('cf_del_dept', {name:d.name}))) return;
   data.departments = data.departments.filter(function(x){ return x.id!==id; });
   for (var i=0;i<data.employees.length;i++) if (data.employees[i].deptId===id){ data.employees[i].deptId=''; data.employees[i].dept=''; }
   save(); fillDeptSelects(); renderDepartments(); renderEmployees();
@@ -4871,14 +5098,14 @@ function addDocument(){
   var issue = document.getElementById('docIssue').value || '';
   var expiry = document.getElementById('docExpiry').value || '';
   var notes = document.getElementById('docNotes').value.trim();
-  if (!empId){ alert('من فضلك اختر الموظف'); return; }
+  if (!empId){ alert(t('al_emp_pick')); return; }
   data.documents.push({id:uid(), empId:empId, type:type, issueDate:issue, expiryDate:expiry, notes:notes});
   data.demo = false;
   save(); renderDocuments(); renderDashboard();
   document.getElementById('docNotes').value='';
 }
 function deleteDocument(id){
-  if (!confirm('حذف هذا المستند؟')) return;
+  if (!confirm(t('cf_del_doc'))) return;
   data.documents = data.documents.filter(function(x){ return x.id!==id; });
   data.demo = false;
   save(); renderDocuments(); renderDashboard();
@@ -4903,14 +5130,14 @@ function addPenalty(){
   var kind = document.getElementById('penKind').value;
   var amount = +document.getElementById('penAmount').value || 0;
   var reason = document.getElementById('penReason').value.trim();
-  if (!empId || amount<=0){ alert('من فضلك اختر الموظف وأدخل مبلغاً صحيحاً'); return; }
+  if (!empId || amount<=0){ alert(t('al_pen_amount')); return; }
   data.penalties.push({id:uid(), empId:empId, date:date, kind:kind, amount:amount, reason:reason});
   data.demo = false;
   save(); renderPenalties(); renderDashboard();
   document.getElementById('penAmount').value=''; document.getElementById('penReason').value='';
 }
 function deletePenalty(id){
-  if (!confirm('حذف هذا السجل؟')) return;
+  if (!confirm(t('cf_del_record'))) return;
   data.penalties = data.penalties.filter(function(x){ return x.id!==id; });
   data.demo = false;
   save(); renderPenalties(); renderDashboard();
@@ -4940,14 +5167,14 @@ function addEvaluation(){
   var tw = +document.getElementById('evTeamwork').value;
   var ini = +document.getElementById('evInitiative').value;
   var notes = document.getElementById('evNotes').value.trim();
-  if (!empId || !period){ alert('من فضلك اختر الموظف وأدخل الفترة'); return; }
+  if (!empId || !period){ alert(t('al_eval_period')); return; }
   data.evaluations.push({id:uid(), empId:empId, date:date, period:period, quality:q, attendance:a, teamwork:tw, initiative:ini, notes:notes});
   data.demo = false;
   save(); renderEvaluations();
   document.getElementById('evPeriod').value=''; document.getElementById('evNotes').value='';
 }
 function deleteEvaluation(id){
-  if (!confirm('حذف هذا التقييم؟')) return;
+  if (!confirm(t('cf_del_eval'))) return;
   data.evaluations = data.evaluations.filter(function(x){ return x.id!==id; });
   data.demo = false;
   save(); renderEvaluations();
@@ -5021,7 +5248,7 @@ function saveCandidate(){
   var docs = {birth:document.getElementById('rcDocBirth').checked, qual:document.getElementById('rcDocQual').checked, mil:document.getElementById('rcDocMil').checked, crim:document.getElementById('rcDocCrim').checked, k3b:document.getElementById('rcDocK3b').checked, idcopy:document.getElementById('rcDocIdcopy').checked, photos:document.getElementById('rcDocPhotos').checked, insprint:document.getElementById('rcDocInsprint').checked, form111:document.getElementById('rcDocForm111').checked, s6:document.getElementById('rcDocS6').checked, folder:document.getElementById('rcDocFolder').checked};
   if (gender !== 'male') docs.mil = false;
   if (!prevInsured) docs.s6 = false;
-  if (!name || !position){ alert('من فضلك أدخل اسم المرشح والوظيفة'); return; }
+  if (!name || !position){ alert(t('al_cand_fields')); return; }
   if (editingRcId){
     var c = null;
     for (var i=0;i<data.candidates.length;i++) if (data.candidates[i].id===editingRcId) c = data.candidates[i];
@@ -5081,7 +5308,7 @@ function cancelRcEdit(){
   document.getElementById('cancelRcEdit').style.display = 'none';
 }
 function deleteCandidate(id){
-  if (!confirm('حذف هذا المرشح؟')) return;
+  if (!confirm(t('cf_del_cand'))) return;
   data.candidates = data.candidates.filter(function(x){ return x.id!==id; });
   data.demo = false;
   save(); renderRecruitment(); renderDashboard();
@@ -5176,7 +5403,7 @@ function saveSettings(){
   data.settings = s;
   data.demo = false;
   save(); renderPayroll(); renderReport();
-  alert('تم حفظ الإعدادات');
+  alert(t('al_settings_saved'));
 }
 
 /* ---------- End of service (Labour Law 14/2025, in force 1 Sep 2025) ----------
@@ -5443,12 +5670,12 @@ function importBackup(ev){
     try {
       var obj = JSON.parse(r.result);
       if (!obj || !Array.isArray(obj.employees)) throw new Error('bad file');
-      if (!confirm('سيتم استبدال كل البيانات الحالية بالنسخة المستوردة. هل تريد المتابعة؟')) return;
+      if (!confirm(t('cf_import_replace'))) return;
       data = obj;
       migrate(); save(); renderAll();
-      alert('تم استيراد النسخة الاحتياطية بنجاح');
+      alert(t('al_backup_ok'));
     } catch(e){
-      alert('ملف النسخة الاحتياطية غير صالح');
+      alert(t('al_backup_bad'));
     }
   };
   r.readAsText(f);
@@ -6553,10 +6780,10 @@ var I18N = {
   dash_sec_closing:{ar:'إقفال الشهر ومراجعة الرواتب والحضور.', en:'Month-end closing and payroll and attendance review.', fr:'Clôture mensuelle et révision de la paie et des présences.', it:'Chiusura mensile e revisione di buste paga e presenze.', es:'Cierre mensual y revisión de nómina y asistencia.', de:'Monatsabschluss und Prüfung von Gehalt und Anwesenheit.', tr:'Ay sonu kapanışı ve maaş ile devam incelemesi.'},
   dash_sec_settings:{ar:'إعدادات الرواتب والتأمينات والأمان.', en:'Payroll, insurance and security settings.', fr:'Paramètres de paie, d\'assurance et de sécurité.', it:'Impostazioni di buste paga, previdenza e sicurezza.', es:'Ajustes de nómina, seguro y seguridad.', de:'Einstellungen für Gehalt, Versicherung und Sicherheit.', tr:'Maaş, sigorta ve güvenlik ayarları.'},
   /* Round 20: whatsnew + guide content */
-  dash_sec_whatsnew:{ar:'أبرز تحديثات الجولتين 18 و19.',en:'Highlights of rounds 18 and 19.',fr:'Points forts des versions 18 et 19.',it:'Le novità delle versioni 18 e 19.',es:'Lo más destacado de las versiones 18 y 19.',de:'Die wichtigsten Neuerungen der Runden 18 und 19.',tr:'18. ve 19. turların öne çıkanları.'},
+  dash_sec_whatsnew:{ar:'أبرز تحديثات الجولتين 30 و31.',en:'Highlights of rounds 30 and 31.',fr:'Points forts des versions 30 et 31.',it:'Le novità delle versioni 30 e 31.',es:'Lo más destacado de las versiones 30 y 31.',de:'Die wichtigsten Neuerungen der Runden 30 und 31.',tr:'30. ve 31. turların öne çıkanları.'},
   dash_sec_guide:{ar:'دليل سريع خطوة بخطوة لأهم الأقسام.',en:'A quick step-by-step guide to the main sections.',fr:'Guide rapide, étape par étape, des sections principales.',it:'Guida rapida passo passo alle sezioni principali.',es:'Guía rápida paso a paso de las secciones principales.',de:'Kurzanleitung Schritt für Schritt zu den wichtigsten Bereichen.',tr:'Ana bölümler için adım adım hızlı kılavuz.'},
   wn_title:{ar:'ما الجديد في التطبيق',en:'What\'s new in the app',fr:'Nouveautés de l\'application',it:'Novità dell\'app',es:'Novedades de la aplicación',de:'Neuigkeiten in der App',tr:'Uygulamadaki yenilikler'},
-  wn_sub:{ar:'أبرز التحديثات الأخيرة — الجولتان 18 و19.',en:'The latest highlights — rounds 18 and 19.',fr:'Les dernières nouveautés — versions 18 et 19.',it:'Le ultime novità — versioni 18 e 19.',es:'Lo último — versiones 18 y 19.',de:'Die neuesten Highlights — Runden 18 und 19.',tr:'En son yenilikler — 18. ve 19. turlar.'},
+  wn_sub:{ar:'أبرز التحديثات الأخيرة — الجولتان 30 و31.',en:'The latest highlights — rounds 30 and 31.',fr:'Les dernières nouveautés — versions 30 et 31.',it:'Le ultime novità — versioni 30 e 31.',es:'Lo último — versiones 30 y 31.',de:'Die neuesten Highlights — Runden 30 und 31.',tr:'En son yenilikler — 30. ve 31. turlar.'},
   wn_r18_t:{ar:'الجولة 18 — القالب والوضع الليلي والصفحة الرئيسية ووجبات رمضان',en:'Round 18 — New template, dark mode, home page and Ramadan meals',fr:'Version 18 — Nouveau modèle, mode sombre, page d’accueil et repas du Ramadan',it:'Versione 18 — Nuovo modello, modalità scura, home page e pasti del Ramadan',es:'Versión 18 — Nueva plantilla, modo oscuro, página principal y comidas de Ramadán',de:'Runde 18 — Neues Design, Dunkelmodus, Startseite und Ramadan-Mahlzeiten',tr:'18. Tur — Yeni şablon, koyu mod, ana sayfa ve Ramazan yemekleri'},
   wn_r18_1:{ar:'قالب احترافي جديد (v3 Pro): أزرار وبطاقات وجداول بشكل منظم وموحد في كل التطبيق.',en:'New professional template (v3 Pro): buttons, cards and tables with one tidy, consistent look across the app.',fr:'Nouveau modèle professionnel (v3 Pro) : boutons, cartes et tableaux au style soigné et uniforme dans toute l’application.',it:'Nuovo modello professionale (v3 Pro): pulsanti, schede e tabelle con uno stile ordinato e uniforme in tutta l’app.',es:'Nueva plantilla profesional (v3 Pro): botones, tarjetas y tablas con un aspecto ordenado y uniforme en toda la aplicación.',de:'Neues professionelles Design (v3 Pro): Schaltflächen, Karten und Tabellen in einem ordentlichen, einheitlichen Look in der ganzen App.',tr:'Yeni profesyonel şablon (v3 Pro): uygulamanın her yerinde düzenli ve tutarlı düğmeler, kartlar ve tablolar.'},
   wn_r18_2:{ar:'الوضع الليلي: ألوان داكنة مريحة للعين، ويتبع إعداد نظام هاتفك تلقائياً.',en:'Dark mode: comfortable dark colours, following your phone system setting automatically.',fr:'Mode sombre : des couleurs sombres reposantes, qui suivent automatiquement le réglage de votre téléphone.',it:'Modalità scura: colori scuri e riposanti, che seguono automaticamente l’impostazione del telefono.',es:'Modo oscuro: colores oscuros y cómodos, que siguen automáticamente el ajuste de tu teléfono.',de:'Dunkelmodus: augenschonende dunkle Farben, die automatisch der Systemeinstellung Ihres Telefons folgen.',tr:'Koyu mod: göze rahat koyu renkler, telefonunuzun sistem ayarını otomatik olarak izler.'},
@@ -7562,7 +7789,40 @@ var I18N = {
   fb_signout:{ar:'تسجيل الخروج', en:'Sign out'},
   fb_sync:{ar:'مزامنة الآن', en:'Sync now'},
   fb_restore:{ar:'استعادة من السحابة', en:'Restore from cloud'},
-  fb_signedin_as:{ar:'مسجّل الدخول باسم', en:'Signed in as'}
+  fb_signedin_as:{ar:'مسجّل الدخول باسم', en:'Signed in as'},
+  /* Round 31 — P8: alert/confirm, placeholder and payslip keys */
+  al_emp_name:{ar:'من فضلك أدخل اسم الموظف', en:'Please enter the employee name'},
+  al_leave_pick:{ar:'من فضلك اختر الموظف وتواريخ الإجازة', en:'Please choose the employee and the leave dates'},
+  al_leave_dates:{ar:'تاريخ النهاية قبل تاريخ البداية', en:'The end date is before the start date'},
+  al_leave_balance:{ar:'رصيد إجازات {name} لا يكفي ({bal} يوم) — الإجازة {days} يوم', en:'{name} has only {bal} days of leave balance — this leave is {days} days'},
+  al_adv_amount:{ar:'من فضلك اختر الموظف وأدخل مبلغاً وقسطاً صحيحين', en:'Please choose the employee and enter a valid amount and installment'},
+  al_adv_paid:{ar:'السلفة مسدَّدة بالكامل', en:'This advance is fully paid'},
+  al_ot_hours:{ar:'من فضلك اختر الموظف وأدخل عدد ساعات صحيحاً', en:'Please choose the employee and enter a valid number of hours'},
+  al_dept_name:{ar:'من فضلك أدخل اسم القسم', en:'Please enter the department name'},
+  al_emp_pick:{ar:'من فضلك اختر الموظف', en:'Please choose the employee'},
+  al_pen_amount:{ar:'من فضلك اختر الموظف وأدخل مبلغاً صحيحاً', en:'Please choose the employee and enter a valid amount'},
+  al_eval_period:{ar:'من فضلك اختر الموظف وأدخل الفترة', en:'Please choose the employee and enter the period'},
+  al_cand_fields:{ar:'من فضلك أدخل اسم المرشح والوظيفة', en:'Please enter the candidate name and position'},
+  al_settings_saved:{ar:'تم حفظ الإعدادات', en:'Settings saved'},
+  al_backup_ok:{ar:'تم استيراد النسخة الاحتياطية بنجاح', en:'Backup imported successfully'},
+  al_backup_bad:{ar:'ملف النسخة الاحتياطية غير صالح', en:'Invalid backup file'},
+  cf_demo:{ar:'سيتم استبدال البيانات الحالية بالبيانات التجريبية. هل تريد المتابعة؟', en:'Current data will be replaced with demo data. Continue?'},
+  cf_clear:{ar:'سيتم مسح كل البيانات نهائياً. هل أنت متأكد؟', en:'All data will be permanently deleted. Are you sure?'},
+  cf_del_emp:{ar:'سيتم حذف الموظف "{name}" وكل سجلاته (حضور/إجازات/سلف). هل تريد المتابعة؟', en:'Employee "{name}" and all their records (attendance, leaves, advances) will be deleted. Continue?'},
+  cf_del_record:{ar:'حذف هذا السجل؟', en:'Delete this record?'},
+  cf_del_dept:{ar:'سيتم حذف القسم "{name}" — وسيصبح موظفوه بدون قسم. هل تريد المتابعة؟', en:'Department "{name}" will be deleted — its employees will have no department. Continue?'},
+  cf_del_doc:{ar:'حذف هذا المستند؟', en:'Delete this document?'},
+  cf_del_eval:{ar:'حذف هذا التقييم؟', en:'Delete this evaluation?'},
+  cf_del_cand:{ar:'حذف هذا المرشح؟', en:'Delete this candidate?'},
+  cf_import_replace:{ar:'سيتم استبدال كل البيانات الحالية بالنسخة المستوردة. هل تريد المتابعة؟', en:'All current data will be replaced with the imported backup. Continue?'},
+  ph_ins_wage:{ar:'افتراضياً = الراتب الأساسي', en:'Defaults to the basic salary'},
+  ph_ins_number:{ar:'مثال: 100123456', en:'e.g. 100123456'},
+  ph_fppin:{ar:'مثال: 104', en:'e.g. 104'},
+  ph_ent_new_name:{ar:'مثال: مصنع جديد', en:'e.g. New factory'},
+  ps_ot_x:{ar:'ساعة ×', en:'h ×'},
+  ps_ins_of_wage:{ar:'% من الأجر التأميني', en:'% of the insurable wage'},
+  ps_of_gross:{ar:'% من الإجمالي', en:'% of gross'},
+  ps_er_suffix:{ar:'% — لا تُخصم من الراتب', en:'% — not deducted from salary'},
 };
 var STXT = {
   present:{ar:'حاضر', en:'Present', fr:'Présent', it:'Presente', es:'Presente', de:'Anwesend', tr:'Mevcut'},
