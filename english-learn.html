@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10233f">
-<title>Learn English — تعلّم الإنجليزية | Amr Mahdey</title>
+<title>Learn English | Amr Mahdey</title>
 <meta name="description" content="Learn English from zero in Arabic: 302 words, 210 everyday sentences, 8 grammar rules, 100 work and IT support sentences, daily training and 2 tests. Free, works in the browser, no sign-up.">
 <style>
-:root{--navy:#10233f;--navy-2:#16305a;--navy-800:#16365c;--gold:#e9b949;--gold-500:#e9b949;--gold-soft:#fef3c7;--bg:#f4f6fa;--surface:#ffffff;--surface-2:#eef1f6;--text:#17202e;--muted:#5b6b82;--line:#d7dee9;--line-strong:#b9c4d4;--brand:#10233f;--accent:#0ea5e9;--ok:#16a34a;--good:#067647;--good-bg:#dcfae6;--warn:#b45309;--bad:#dc2626;--bad-bg:#fef3f2;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-html[data-theme="dark"]{--bg:#0d1526;--surface:#14213d;--surface-2:#1b2c4e;--text:#e8edf5;--muted:#a7b4c9;--line:#2a3c5e;--line-strong:#3a4f6a;--brand:#ffd666;--gold-soft:#3a2f10;--good-bg:#0e3b2c;--bad-bg:#3b1414}
+:root{--navy:#10233f;--navy-2:#16305a;--navy-800:#16365c;--navy-700:#1f4e8c;--gold:#ffd666;--gold-500:#e9b949;--gold-soft:#fef3c7;--gold-text:#92600a;--brand:#1f4e8c;--brand-2:#2e6db4;--brand-deep:#16365c;--accent:#0ea5e9;--accent-soft:#e0f2fe;--bg:#eef2f7;--surface:#ffffff;--surface-2:#f5f8fb;--ink:#17222e;--muted:#5b6b82;--line:#dbe2ea;--line-strong:#c3cedb;--input-bg:#ffffff;--ok:#16a34a;--good:#067647;--good-bg:#dcfae6;--warn:#b45309;--warn-bg:#fffaeb;--bad:#b42318;--bad-bg:#fef3f2;--fs-display:22px;--fs-section:20px;--fs-card-title:16px;--fs-body:15px;--fs-label:12px;--fs-small:13px;--fs-stat-num:28px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);--shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);--shadow-lg:0 8px 28px rgba(16,24,40,.14);--font:"Inter","Cairo",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body.dark{--brand:#3b82f6;--brand-2:#60a5fa;--brand-deep:#93c5fd;--accent:#38bdf8;--accent-soft:#0c2f45;--bg:#0b1424;--surface:#152238;--surface-2:#1b2c47;--ink:#e6edf5;--muted:#93a3b8;--line:#27394f;--line-strong:#3a4f6a;--input-bg:#0e1a2e;--good:#4ade80;--good-bg:#14532d;--warn:#fbbf24;--warn-bg:#451a03;--bad:#f87171;--bad-bg:#450a0a;--gold-soft:#3a2f10;--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);--shadow-md:0 4px 18px rgba(0,0,0,.35);--shadow-lg:0 8px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Inter","Cairo",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;font:16px/1.7 var(--font);background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.35rem;margin:0}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1.05rem;margin:16px 0 6px}
 a{color:var(--brand)}
-button,input,select,textarea{font:inherit;font-size:16px;color:var(--text)}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
 input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);margin-top:4px}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 label{display:block;font-weight:600;margin-top:12px}
@@ -22,24 +23,25 @@ button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .topbar h1{color:#fff}.topbar h1 span{color:var(--gold)}
 .topbar .sub{color:#cdd8ea;font-size:.85rem}
-.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
-html[data-theme="dark"] .btn{background:var(--gold);border-color:var(--gold);color:#17202e}
-.btn.secondary{background:var(--surface);color:var(--text);border-color:var(--line-strong)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;min-height:40px;padding:0 18px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;box-shadow:var(--shadow-sm)}
+.btn.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#17202e}
-.btn.danger{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn.danger{background:var(--surface);border:1px solid var(--bad);color:var(--bad);box-shadow:none}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.active{background:var(--navy-800);color:#fff;border-color:var(--navy-800)}
-html[data-theme="dark"] .btn.active{background:var(--gold);color:#17202e;border-color:var(--gold)}
-.wrap{max-width:1060px;margin:0 auto;padding:14px 14px 40px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+.btn.active{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+body.dark .btn.active{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-top:14px;box-shadow:var(--shadow-sm)}
+.card h2{display:flex;align-items:center;gap:10px;font-size:var(--fs-card-title);margin:0 0 12px;font-weight:700}
+.card h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
 section.card{scroll-margin-top:120px}
 @media(max-width:640px){section.card{scroll-margin-top:200px}}
 .hint{color:var(--muted);font-size:.92rem;line-height:1.7}
 .lead{color:var(--muted);margin-bottom:14px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--text);font-size:.92rem;font-weight:600}
-.nav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-html[data-theme="dark"] .nav a.on{background:var(--gold);color:#17202e;border-color:var(--gold)}
+.nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:600}
+.nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+body.dark .nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .hero{background:linear-gradient(135deg,var(--navy),var(--navy-800));color:#fff;border-radius:var(--radius);padding:28px 20px;text-align:center;margin-top:14px}
 .hero h1{font-size:clamp(1.4rem,5vw,2rem);line-height:1.4}
 .hero h1 span{color:var(--gold)}
@@ -50,25 +52,25 @@ html[data-theme="dark"] .nav a.on{background:var(--gold);color:#17202e;border-co
 .stat b{display:block;font-size:1.4rem;color:var(--gold)}
 .stat span{font-size:.88rem;color:#cfe0f2}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tabs .btn.active{background:var(--navy-800);color:#fff;border-color:var(--navy-800)}
-html[data-theme="dark"] .tabs .btn.active{background:var(--gold);color:#17202e;border-color:var(--gold)}
+.tabs .btn.active{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+body.dark .tabs .btn.active{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
 .pill{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;margin:3px;font-size:.95rem}
 .en{font-family:"Inter","Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:plaintext;font-weight:700;color:var(--brand)}
-html[data-theme="dark"] .en{color:#8db4f2}
+body.dark .en{color:#8db4f2}
 .pron{color:var(--muted);font-size:.9rem}
 .wordrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap;align-items:baseline}
 .wordrow:last-child{border-bottom:0}
 .speak{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:8px;padding:2px 10px;cursor:pointer;font-family:inherit;font-size:.85rem;min-height:32px}
 .note{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
 .quiz-q{font-weight:700;font-size:1.05rem;margin-bottom:12px}
-.opt{display:block;width:100%;text-align:start;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--text);min-height:44px}
+.opt{display:block;width:100%;text-align:start;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--ink);min-height:44px}
 .opt:hover{border-color:var(--brand)}
 .opt.correct{background:var(--good-bg);border-color:var(--good)}
 .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
 .opt:disabled{cursor:default;opacity:.85}
 .explain{background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.95rem}
 .progress{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
-.progress i{display:block;height:100%;background:var(--gold);width:0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0}
 .grid{display:grid;gap:14px}
 .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -80,7 +82,7 @@ html[data-theme="dark"] .en{color:#8db4f2}
 .flip-back{transform:rotateY(180deg)}
 .flip-face .w-en{font-size:1.15rem;font-weight:700;color:var(--brand);direction:ltr;text-align:start}
 .flip-face .speak{position:absolute;top:8px;inset-inline-end:8px}
-html[data-theme="dark"] .flip-face .w-en{color:#8db4f2}
+body.dark .flip-face .w-en{color:#8db4f2}
 .flip-face .w-ar{font-size:1.05rem;font-weight:700}
 .flip-face .w-ex{font-size:.85rem;color:var(--muted);line-height:1.5}
 .flip-face .w-ex .en{font-weight:600}
@@ -88,19 +90,19 @@ html[data-theme="dark"] .flip-face .w-en{color:#8db4f2}
 .flip-card .learn-btn{margin-top:6px;align-self:flex-start;min-height:36px;padding:4px 12px;font-size:.85rem}
 .flip-hint{font-size:.82rem;color:var(--muted)}
 .tag{display:inline-block;background:var(--gold-soft);color:#92600a;border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
-html[data-theme="dark"] .tag{color:var(--gold)}
+body.dark .tag{color:var(--gold)}
 .lang-menu{position:relative}
-.lang-menu .menu{position:absolute;inset-inline-end:0;max-width:calc(100vw - 24px);top:calc(100% + 6px);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30;overflow:hidden}
-.lang-menu .menu button{display:block;width:100%;text-align:start;background:none;border:0;padding:12px 14px;min-height:44px;color:var(--text)}
+.lang-menu .menu{position:absolute;inset-inline-end:0;max-width:calc(100vw - 24px);top:calc(100% + 6px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:30;overflow:hidden}
+.lang-menu .menu button{display:block;width:100%;text-align:start;background:none;border:0;padding:12px 14px;min-height:44px;color:var(--ink)}
 .lang-menu .menu button:hover{background:var(--surface-2)}
 #pinOverlay{position:fixed;inset:0;background:rgba(10,20,40,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 #pinOverlay[hidden]{display:none}
-#pinOverlay .pin-box{background:var(--surface);color:var(--text);border-radius:14px;padding:22px;max-width:420px;width:100%}
+#pinOverlay .pin-box{background:var(--surface);color:var(--ink);border-radius:14px;padding:22px;max-width:420px;width:100%}
 .alert{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.95rem;line-height:1.7}
 .alert.bad{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
 .alert.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
-html[data-theme="dark"] .alert.bad{background:#3b1111;color:#fecaca}
-html[data-theme="dark"] .alert.ok{background:#0a2e18;color:#bbf7d0}
+body.dark .alert.bad{background:#3b1111;color:#fecaca}
+body.dark .alert.ok{background:#0a2e18;color:#bbf7d0}
 footer{background:var(--navy);color:#cfe0f2;padding:28px 0;text-align:center;margin-top:24px}
 footer a{color:var(--gold)}
 footer p{margin:6px 0}
@@ -110,9 +112,9 @@ footer p{margin:6px 0}
 /* Amr Mahdey UI v7.0 — single source of truth.
    DO NOT EDIT the injected copy inside the app files by hand.
    Edit this file, then run template/inject.py (it replaces the region
-   between the AMUI:START / AMUI:END markers in each of the 5 files).
+   between the AMUI:START / AMUI:END markers in each of the 6 files).
    Registry: template/icons.json (64 icons, verbatim from the shipped apps).
-   Audit: template/drift-audit.md. Design system: ../design-system.md (v6).
+   Audit: template/drift-audit.md. Design system: ../design-system.md (v7).
    v7 rule (round 31, RTL hardening): every NEW rule is scoped to
    [dir="rtl"] or to opt-in utility classes, so LTR renders stay
    pixel-identical to v6. The two converted rules (main padding,
@@ -124,7 +126,7 @@ footer p{margin:6px 0}
    unifying them is Step 2, because CV Builder's values differ and injecting
    the canonical set now would change its pixels. This file holds the token
    set that is provably shared today (the v5 extension tokens, byte-identical
-   in all 5 files) + the icon registry as CSS variables. */
+   in all 6 files) + the icon registry as CSS variables. */
 
 /* ---- Self-hosted fonts (round 32, console fix) ----
    Inter + Cairo are served from ../fonts/ (woff2, repo root) instead of
@@ -141,7 +143,7 @@ footer p{margin:6px 0}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/cairo-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/cairo-arabic-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC,U+FE80-FEFC;}
 
-/* ---- A. Extended tokens (v5, byte-identical in all 5 files) ---- */
+/* ---- A. Extended tokens (v5, byte-identical in all 6 files) ---- */
 :root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px;
   /* ---- B. Icon registry as CSS variables (from template/icons.json) ----
      Usage (Step 2): background-image:var(--ic-users). The SVG uses
@@ -372,20 +374,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <body>
 <div id="pinOverlay" hidden>
   <div class="pin-box">
-    <h2 data-en="Locked — enter your PIN" data-ar="مقفول — أدخل رقمك السري">مقفول — أدخل رقمك السري</h2>
-    <p class="hint" data-en="Your English progress is protected by a 4-digit PIN on this device." data-ar="تقدّمك في الإنجليزية محمي برقم سري من 4 أرقام على هذا الجهاز.">تقدّمك في الإنجليزية محمي برقم سري من 4 أرقام على هذا الجهاز.</p>
+    <h2 data-en="Locked — enter your PIN" data-ar="مقفول — أدخل رقمك السري">Locked — enter your PIN</h2>
+    <p class="hint" data-en="Your English progress is protected by a 4-digit PIN on this device." data-ar="تقدّمك في الإنجليزية محمي برقم سري من 4 أرقام على هذا الجهاز.">Your English progress is protected by a 4-digit PIN on this device.</p>
     <label for="elPinInput">PIN</label>
     <input id="elPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="direction:ltr;text-align:left">
     <p class="alert bad" id="elPinErr" hidden></p>
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-      <button class="btn" type="button" onclick="elUnlock()" data-en="Unlock" data-ar="فتح">فتح</button>
+      <button class="btn" type="button" id="elUnlockBtn" onclick="elUnlock()" data-en="Unlock" data-ar="فتح">Unlock</button>
     </div>
   </div>
 </div>
 
 <header class="topbar">
   <h1><span data-i18n="brandA">Learn English</span> <span data-i18n="brandB">with Amr</span></h1>
-  <span class="sub" data-en="From zero to work English — step by step" data-ar="من الصفر لإنجليزي الشغل — خطوة خطوة">من الصفر لإنجليزي الشغل — خطوة خطوة</span>
+  <span class="sub" data-i18n="topSub">From zero to work English — step by step</span>
   <span class="lang-menu" style="margin-inline-start:auto">
     <button class="btn secondary" type="button" id="elLangBtn" aria-haspopup="true" aria-expanded="false" onclick="elToggleLangMenu(event)">English</button>
     <span class="menu" id="elLangMenu" hidden role="menu">
@@ -404,13 +406,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <main class="wrap" id="top">
   <div class="hero">
-    <h1><span data-en="Learn English from Zero" data-ar="تعلّم الإنجليزية من الصفر">تعلّم الإنجليزية من الصفر</span> — <span data-en="step by step" data-ar="بالعربي، خطوة خطوة">بالعربي، خطوة خطوة</span></h1>
-    <p data-en="A completely free app, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The app is in English by default, and the «عربي» button above switches everything to Arabic." data-ar="تطبيق مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. التطبيق بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.">تطبيق مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. التطبيق بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.</p>
+    <h1><span data-en="Learn English from Zero" data-ar="تعلّم الإنجليزية من الصفر">Learn English from Zero</span> — <span data-en="step by step" data-ar="بالعربي، خطوة خطوة">step by step</span></h1>
+    <p data-en="A completely free app, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The app is in English by default, and the «عربي» button above switches everything to Arabic." data-ar="تطبيق مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. التطبيق بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.">A completely free app, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The app is in English by default, and the «عربي» button above switches everything to Arabic.</p>
     <div class="stats">
-      <div class="stat"><b>302</b><span data-en="important words with meaning and example" data-ar="كلمة مهمة بمعناها وجملة عليها">كلمة مهمة بمعناها وجملة عليها</span></div>
-      <div class="stat"><b>210</b><span data-en="full everyday sentences" data-ar="جملة كاملة من الحياة اليومية">جملة كاملة من الحياة اليومية</span></div>
-      <div class="stat"><b>100</b><span data-en="IT support and job interview sentences" data-ar="جملة دعم فني ومقابلات شغل">جملة دعم فني ومقابلات شغل</span></div>
-      <div class="stat"><b>8</b><span data-en="grammar rules, explained simply" data-ar="قواعد مشروحة ببساطة">قواعد مشروحة ببساطة</span></div>
+      <div class="stat"><b>302</b><span data-en="important words with meaning and example" data-ar="كلمة مهمة بمعناها وجملة عليها">important words with meaning and example</span></div>
+      <div class="stat"><b>210</b><span data-en="full everyday sentences" data-ar="جملة كاملة من الحياة اليومية">full everyday sentences</span></div>
+      <div class="stat"><b>100</b><span data-en="IT support and job interview sentences" data-ar="جملة دعم فني ومقابلات شغل">IT support and job interview sentences</span></div>
+      <div class="stat"><b>8</b><span data-en="grammar rules, explained simply" data-ar="قواعد مشروحة ببساطة">grammar rules, explained simply</span></div>
     </div>
     <p class="credit">Developed by Amr Mahdey</p>
   </div>
@@ -428,54 +430,54 @@ button:disabled{opacity:.55;cursor:not-allowed}
   </nav>
 
   <section class="card" id="progressSec">
-    <h2 data-en="📊 My Progress" data-ar="📊 تقدّمي">📊 تقدّمي</h2>
-    <p class="lead" data-en="Your progress is saved on this device, and stays even if you close the app and come back." data-ar="تقدمك بيتحفظ على جهازك لوحده، وبيفضل حتى لو قفلت التطبيق ورجعت.">تقدمك بيتحفظ على جهازك لوحده، وبيفضل حتى لو قفلت التطبيق ورجعت.</p>
+    <h2 data-en="📊 My Progress" data-ar="📊 تقدّمي">📊 My Progress</h2>
+    <p class="lead" data-en="Your progress is saved on this device, and stays even if you close the app and come back." data-ar="تقدمك بيتحفظ على جهازك لوحده، وبيفضل حتى لو قفلت التطبيق ورجعت.">Your progress is saved on this device, and stays even if you close the app and come back.</p>
     <div class="grid cols-3">
-      <div><b><span data-en="Lessons completed:" data-ar="دروس مكتملة:">دروس مكتملة:</span> <span id="statLessons">0</span></b></div>
-      <div><b><span data-en="Day streak:" data-ar="أيام متتالية:">أيام متتالية:</span> <span id="statStreak">0</span></b></div>
-      <div><b><span data-en="Best quiz score:" data-ar="أحسن نتيجة اختبار:">أحسن نتيجة اختبار:</span> <span id="statBest">—</span></b></div>
-      <div><b><span data-en="Words learned:" data-ar="كلمات متعلمة:">كلمات متعلمة:</span> <span id="statLearned">0 / 302</span></b></div>
-      <div><b><span data-en="XP:" data-ar="النقاط:">النقاط:</span> <span id="statXP">0</span></b></div>
-      <div><b><span data-en="Level:" data-ar="المستوى:">المستوى:</span> <span id="statLevel">Beginner</span></b></div>
+      <div><b><span data-en="Lessons completed:" data-ar="دروس مكتملة:">Lessons completed:</span> <span id="statLessons">0</span></b></div>
+      <div><b><span data-en="Day streak:" data-ar="أيام متتالية:">Day streak:</span> <span id="statStreak">0</span></b></div>
+      <div><b><span data-en="Best quiz score:" data-ar="أحسن نتيجة اختبار:">Best quiz score:</span> <span id="statBest">—</span></b></div>
+      <div><b><span data-en="Words learned:" data-ar="كلمات متعلمة:">Words learned:</span> <span id="statLearned">0 / 302</span></b></div>
+      <div><b><span data-en="XP:" data-ar="النقاط:">XP:</span> <span id="statXP">0</span></b></div>
+      <div><b><span data-en="Level:" data-ar="المستوى:">Level:</span> <span id="statLevel">Beginner</span></b></div>
     </div>
     <div class="progress" style="margin-top:14px"><i id="progBar"></i></div>
-    <div style="margin-top:12px"><button class="btn secondary" type="button" onclick="elResetProgress()" data-en="Reset my progress" data-ar="إعادة ضبط تقدّمي">إعادة ضبط تقدّمي</button></div>
+    <div style="margin-top:12px"><button class="btn secondary" type="button" onclick="elResetProgress()" data-en="Reset my progress" data-ar="إعادة ضبط تقدّمي">Reset my progress</button></div>
   </section>
 
   <section class="card" id="levelSec">
-    <h2 data-en="🎯 Choose your level" data-ar="🎯 اختر مستواك">🎯 اختر مستواك</h2>
-    <p class="lead" data-en="Everything below — words, sentences and grammar — follows the level you pick. Work English lives in the Advanced level." data-ar="كل حاجة تحت — الكلمات والجمل والقواعد — بتتغير حسب المستوى اللي تختاره. إنجليزي الشغل موجود في المستوى المتقدم.">كل حاجة تحت — الكلمات والجمل والقواعد — بتتغير حسب المستوى اللي تختاره. إنجليزي الشغل موجود في المستوى المتقدم.</p>
+    <h2 data-en="🎯 Choose your level" data-ar="🎯 اختر مستواك">🎯 Choose your level</h2>
+    <p class="lead" data-en="Everything below — words, sentences and grammar — follows the level you pick. Work English lives in the Advanced level." data-ar="كل حاجة تحت — الكلمات والجمل والقواعد — بتتغير حسب المستوى اللي تختاره. إنجليزي الشغل موجود في المستوى المتقدم.">Everything below — words, sentences and grammar — follows the level you pick. Work English lives in the Advanced level.</p>
     <div class="tabs" id="levelTabs" role="tablist">
-      <button class="btn active" type="button" id="lvlTab-beginner" role="tab" onclick="elSetLevel('beginner')" data-en="🟢 Beginner" data-ar="🟢 مبتدئ">🟢 مبتدئ</button>
-      <button class="btn" type="button" id="lvlTab-intermediate" role="tab" onclick="elSetLevel('intermediate')" data-en="🟡 Intermediate" data-ar="🟡 متوسط">🟡 متوسط</button>
-      <button class="btn" type="button" id="lvlTab-advanced" role="tab" onclick="elSetLevel('advanced')" data-en="🔴 Advanced" data-ar="🔴 متقدم">🔴 متقدم</button>
+      <button class="btn active" type="button" id="lvlTab-beginner" role="tab" onclick="elSetLevel('beginner')" data-en="🟢 Beginner" data-ar="🟢 مبتدئ">🟢 Beginner</button>
+      <button class="btn" type="button" id="lvlTab-intermediate" role="tab" onclick="elSetLevel('intermediate')" data-en="🟡 Intermediate" data-ar="🟡 متوسط">🟡 Intermediate</button>
+      <button class="btn" type="button" id="lvlTab-advanced" role="tab" onclick="elSetLevel('advanced')" data-en="🔴 Advanced" data-ar="🔴 متقدم">🔴 Advanced</button>
     </div>
     <p class="hint" id="levelRule"></p>
   </section>
 
   <section class="card" id="zeroSec">
-    <h2 data-en="🅰️ Level Zero — From Absolute Zero" data-ar="🅰️ المستوى صفر — من الصفر تماماً">🅰️ المستوى صفر — من الصفر تماماً</h2>
-    <p class="lead" data-en="If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences." data-ar="لو متعرفش أي حاجة، ابدأ من هنا. احفظ الحروف الأول، وبعدها الأرقام والأيام، وبعدها أول جمل ليك.">لو متعرفش أي حاجة، ابدأ من هنا. احفظ الحروف الأول، وبعدها الأرقام والأيام، وبعدها أول جمل ليك.</p>
-    <h3 data-en="The Alphabet — 26 Letters" data-ar="الحروف — 26 حرفاً">الحروف — 26 حرفاً</h3>
+    <h2 data-en="🅰️ Level Zero — From Absolute Zero" data-ar="🅰️ المستوى صفر — من الصفر تماماً">🅰️ Level Zero — From Absolute Zero</h2>
+    <p class="lead" data-en="If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences." data-ar="لو متعرفش أي حاجة، ابدأ من هنا. احفظ الحروف الأول، وبعدها الأرقام والأيام، وبعدها أول جمل ليك.">If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences.</p>
+    <h3 data-en="The Alphabet — 26 Letters" data-ar="الحروف — 26 حرفاً">The Alphabet — 26 Letters</h3>
     <div id="alphaBox"></div>
-    <div class="note" data-en="💡 How to memorize: split the letters into small groups — 5 letters a day." data-ar="💡 طريقة الحفظ: قسّم الحروف لمجموعات صغيرة — 5 حروف كل يوم. النطق المكتوب بالعربي تقريبي ويساعدك في البداية، واسمع النطق بزر السماعة 🔊 جنب كل جملة.">💡 طريقة الحفظ: قسّم الحروف لمجموعات صغيرة — 5 حروف كل يوم. النطق المكتوب بالعربي تقريبي ويساعدك في البداية، واسمع النطق بزر السماعة 🔊 جنب كل جملة.</div>
-    <h3 data-en="Numbers — From 0 to 100" data-ar="الأرقام — من 0 إلى 100">الأرقام — من 0 إلى 100</h3>
+    <div class="note" data-en="💡 How to memorize: split the letters into small groups — 5 letters a day." data-ar="💡 طريقة الحفظ: قسّم الحروف لمجموعات صغيرة — 5 حروف كل يوم. النطق المكتوب بالعربي تقريبي ويساعدك في البداية، واسمع النطق بزر السماعة 🔊 جنب كل جملة.">💡 How to memorize: split the letters into small groups — 5 letters a day.</div>
+    <h3 data-en="Numbers — From 0 to 100" data-ar="الأرقام — من 0 إلى 100">Numbers — From 0 to 100</h3>
     <div class="tabs" id="numTabs"></div>
     <div id="numBox"></div>
-    <div class="note"><span data-en="💡 Number rule: after 20, a number is tens + ones. Example: 21 = " data-ar="💡 قاعدة الأرقام: بعد 20، الرقم بيتكون من العشرات + الواحدات. مثال: 21 = ">💡 قاعدة الأرقام: بعد 20، الرقم بيتكون من العشرات + الواحدات. مثال: 21 = </span><span class="en">twenty-one</span><span data-en=" — 45 = " data-ar=" (تونتي وَن) — 45 = "> (تونتي وَن) — 45 = </span><span class="en">forty-five</span><span data-en=". Memorize the tens (20, 30, 40...) then build any number." data-ar=" (فورتي فايف). احفظ العشرات (20، 30، 40...) وبعدها ركّب أي رقم."> (فورتي فايف). احفظ العشرات (20، 30، 40...) وبعدها ركّب أي رقم.</span></div>
-    <h3 data-en="Days of the Week and Months" data-ar="أيام الأسبوع والشهور">أيام الأسبوع والشهور</h3>
+    <div class="note"><span data-en="💡 Number rule: after 20, a number is tens + ones. Example: 21 = " data-ar="💡 قاعدة الأرقام: بعد 20، الرقم بيتكون من العشرات + الواحدات. مثال: 21 = ">💡 Number rule: after 20, a number is tens + ones. Example: 21 = </span><span class="en">twenty-one</span><span data-en=" — 45 = " data-ar=" (تونتي وَن) — 45 = "> — 45 = </span><span class="en">forty-five</span><span data-en=". Memorize the tens (20, 30, 40...) then build any number." data-ar=" (فورتي فايف). احفظ العشرات (20، 30، 40...) وبعدها ركّب أي رقم.">. Memorize the tens (20, 30, 40...) then build any number.</span></div>
+    <h3 data-en="Days of the Week and Months" data-ar="أيام الأسبوع والشهور">Days of the Week and Months</h3>
     <div class="grid cols-2">
-      <div><h3 data-en="Days of the Week" data-ar="أيام الأسبوع">أيام الأسبوع</h3><div id="daysBox"></div></div>
-      <div><h3 data-en="Months of the Year" data-ar="شهور السنة">شهور السنة</h3><div id="monthsBox"></div></div>
+      <div><h3 data-en="Days of the Week" data-ar="أيام الأسبوع">Days of the Week</h3><div id="daysBox"></div></div>
+      <div><h3 data-en="Months of the Year" data-ar="شهور السنة">Months of the Year</h3><div id="monthsBox"></div></div>
     </div>
-    <h3 data-en="Greetings and Introducing Yourself — Your First Sentences" data-ar="التحية والتعارف — أول جمل ليك">التحية والتعارف — أول جمل ليك</h3>
+    <h3 data-en="Greetings and Introducing Yourself — Your First Sentences" data-ar="التحية والتعارف — أول جمل ليك">Greetings and Introducing Yourself — Your First Sentences</h3>
     <div id="greetBox"></div>
   </section>
 
   <section class="card" id="wordsSec">
-    <h2 data-en="📖 Word Bank" data-ar="📖 بنك الكلمات">📖 بنك الكلمات</h2>
-    <p class="lead" id="wordsLead" data-en="Tap a card to flip it: English on the front, meaning and example on the back. Mark words you know with ✓ Learned." data-ar="دوس على الكارت عشان يقلب: الإنجليزي قدّام، والمعنى والمثال ورا. علّم الكلمات اللي عرفتها بـ ✓ اتعلمتها.">دوس على الكارت عشان يقلب: الإنجليزي قدّام، والمعنى والمثال ورا. علّم الكلمات اللي عرفتها بـ ✓ اتعلمتها.</p>
-    <label for="wordSearch" data-en="Search words" data-ar="ابحث في الكلمات">ابحث في الكلمات</label>
+    <h2 data-en="📖 Word Bank" data-ar="📖 بنك الكلمات">📖 Word Bank</h2>
+    <p class="lead" id="wordsLead" data-en="Tap a card to flip it: English on the front, meaning and example on the back. Mark words you know with ✓ Learned." data-ar="دوس على الكارت عشان يقلب: الإنجليزي قدّام، والمعنى والمثال ورا. علّم الكلمات اللي عرفتها بـ ✓ اتعلمتها.">Tap a card to flip it: English on the front, meaning and example on the back. Mark words you know with ✓ Learned.</p>
+    <label for="wordSearch" data-en="Search words" data-ar="ابحث في الكلمات">Search words</label>
     <input id="wordSearch" type="text" oninput="renderWords()" autocomplete="off">
     <div class="tabs" id="wordTabs" style="margin-top:12px"></div>
     <p class="lead" id="wordCount"></p>
@@ -483,116 +485,116 @@ button:disabled{opacity:.55;cursor:not-allowed}
   </section>
 
   <section class="card" id="sentSec">
-    <h2 data-en="💬 Full Sentences" data-ar="💬 الجمل الكاملة">💬 الجمل الكاملة</h2>
-    <p class="lead" data-en="Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it." data-ar="مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.">مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.</p>
+    <h2 data-en="💬 Full Sentences" data-ar="💬 الجمل الكاملة">💬 Full Sentences</h2>
+    <p class="lead" data-en="Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it." data-ar="مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.">Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it.</p>
     <div class="tabs" id="sentTabs"></div>
     <div id="sentBox"></div>
   </section>
 
   <section class="card" id="gramSec">
-    <h2 data-en="📏 Grammar — From Zero, Simply" data-ar="📏 القواعد — من الصفر وببساطة">📏 القواعد — من الصفر وببساطة</h2>
-    <p class="lead" data-en="Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud." data-ar="كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.">كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.</p>
+    <h2 data-en="📏 Grammar — From Zero, Simply" data-ar="📏 القواعد — من الصفر وببساطة">📏 Grammar — From Zero, Simply</h2>
+    <p class="lead" data-en="Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud." data-ar="كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.">Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud.</p>
     <div id="grammarBox"></div>
   </section>
 
   <section class="card" id="workSec">
-    <h2 data-en="💼 Work and IT Support English" data-ar="💼 إنجليزي الشغل والدعم الفني">💼 إنجليزي الشغل والدعم الفني</h2>
-    <p class="lead" data-en="Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation." data-ar="جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.">جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.</p>
+    <h2 data-en="💼 Work and IT Support English" data-ar="💼 إنجليزي الشغل والدعم الفني">💼 Work and IT Support English</h2>
+    <p class="lead" data-en="Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation." data-ar="جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.">Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation.</p>
     <div id="workNote" class="note" hidden></div>
     <div class="tabs" id="workTabs"></div>
     <div id="workBox"></div>
   </section>
 
   <section class="card" id="practiceSec">
-    <h2 data-en="✏️ Practice Every Day" data-ar="✏️ تدرّب كل يوم">✏️ تدرّب كل يوم</h2>
-    <p class="lead" data-en="A daily lesson of 10 sentences, two quizzes, and a review screen at the end showing your question, your answer, and the correct answer." data-ar="درس يومي 10 جمل، واختبارين، وشاشة مراجعة في الآخر بتوريك سؤالك وإجابتك والإجابة الصح.">درس يومي 10 جمل، واختبارين، وشاشة مراجعة في الآخر بتوريك سؤالك وإجابتك والإجابة الصح.</p>
+    <h2 data-en="✏️ Practice Every Day" data-ar="✏️ تدرّب كل يوم">✏️ Practice Every Day</h2>
+    <p class="lead" data-en="A daily lesson of 10 sentences, two quizzes, and a review screen at the end showing your question, your answer, and the correct answer." data-ar="درس يومي 10 جمل، واختبارين، وشاشة مراجعة في الآخر بتوريك سؤالك وإجابتك والإجابة الصح.">A daily lesson of 10 sentences, two quizzes, and a review screen at the end showing your question, your answer, and the correct answer.</p>
     <div class="grid cols-2">
       <div class="card">
-        <h3 data-en="📅 Today's Lesson — 10 Sentences" data-ar="📅 درس اليوم — 10 جمل">📅 درس اليوم — 10 جمل</h3>
-        <p data-en="A new lesson every day from the app's sentences, in order." data-ar="درس جديد كل يوم من جمل التطبيق، بالترتيب.">درس جديد كل يوم من جمل التطبيق، بالترتيب.</p>
+        <h3 data-en="📅 Today's Lesson — 10 Sentences" data-ar="📅 درس اليوم — 10 جمل">📅 Today's Lesson — 10 Sentences</h3>
+        <p data-en="A new lesson every day from the app's sentences, in order." data-ar="درس جديد كل يوم من جمل التطبيق، بالترتيب.">A new lesson every day from the app's sentences, in order.</p>
         <div id="dailyBox"></div>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn gold" type="button" onclick="showDaily()" data-en="Show Today's Lesson" data-ar="عرض درس اليوم">عرض درس اليوم</button>
-          <button class="btn secondary" type="button" onclick="completeLesson()" data-en="✔️ Lesson Done" data-ar="✔️ خلصت الدرس">✔️ خلصت الدرس</button>
+          <button class="btn gold" type="button" onclick="showDaily()" data-en="Show Today's Lesson" data-ar="عرض درس اليوم">Show Today's Lesson</button>
+          <button class="btn secondary" type="button" onclick="completeLesson()" data-en="✔️ Lesson Done" data-ar="✔️ خلصت الدرس">✔️ Lesson Done</button>
         </div>
       </div>
       <div class="card">
-        <h3 data-en="🧠 Vocabulary Quiz — Beginner" data-ar="🧠 اختبار الكلمات — مبتدئ">🧠 اختبار الكلمات — مبتدئ</h3>
-        <p data-en="10 questions: choose the correct meaning of the word. Words from the Beginner level." data-ar="10 أسئلة: اختر المعنى الصح للكلمة. كلمات من مستوى المبتدئ.">10 أسئلة: اختر المعنى الصح للكلمة. كلمات من مستوى المبتدئ.</p>
+        <h3 data-en="🧠 Vocabulary Quiz — Beginner" data-ar="🧠 اختبار الكلمات — مبتدئ">🧠 Vocabulary Quiz — Beginner</h3>
+        <p data-en="10 questions: choose the correct meaning of the word. Words from the Beginner level." data-ar="10 أسئلة: اختر المعنى الصح للكلمة. كلمات من مستوى المبتدئ.">10 questions: choose the correct meaning of the word. Words from the Beginner level.</p>
         <div class="progress"><i id="vqBar"></i></div>
         <div id="vqBox"></div>
         <div id="vqScore" style="margin-top:12px;font-weight:700"></div>
-        <div style="margin-top:12px"><button class="btn gold" type="button" onclick="startVocabQuiz()" data-en="Start the Quiz" data-ar="ابدأ الاختبار">ابدأ الاختبار</button></div>
+        <div style="margin-top:12px"><button class="btn gold" type="button" onclick="startVocabQuiz()" data-en="Start the Quiz" data-ar="ابدأ الاختبار">Start the Quiz</button></div>
       </div>
       <div class="card">
-        <h3 data-en="🔤 Sentence Quiz — Intermediate" data-ar="🔤 اختبار الجمل — متوسط">🔤 اختبار الجمل — متوسط</h3>
-        <p data-en="10 questions: choose the correct translation of the sentence. Sentences from the Intermediate level." data-ar="10 أسئلة: اختر الترجمة الصح للجملة. جمل من مستوى المتوسط.">10 أسئلة: اختر الترجمة الصح للجملة. جمل من مستوى المتوسط.</p>
+        <h3 data-en="🔤 Sentence Quiz — Intermediate" data-ar="🔤 اختبار الجمل — متوسط">🔤 Sentence Quiz — Intermediate</h3>
+        <p data-en="10 questions: choose the correct translation of the sentence. Sentences from the Intermediate level." data-ar="10 أسئلة: اختر الترجمة الصح للجملة. جمل من مستوى المتوسط.">10 questions: choose the correct translation of the sentence. Sentences from the Intermediate level.</p>
         <div class="progress"><i id="sqBar"></i></div>
         <div id="sqBox"></div>
         <div id="sqScore" style="margin-top:12px;font-weight:700"></div>
-        <div style="margin-top:12px"><button class="btn gold" type="button" onclick="startSentQuiz()" data-en="Start the Quiz" data-ar="ابدأ الاختبار">ابدأ الاختبار</button></div>
+        <div style="margin-top:12px"><button class="btn gold" type="button" onclick="startSentQuiz()" data-en="Start the Quiz" data-ar="ابدأ الاختبار">Start the Quiz</button></div>
       </div>
       <div class="card">
-        <h3 data-en="🔊 Listen and Repeat" data-ar="🔊 اسمع وكرر">🔊 اسمع وكرر</h3>
-        <p data-en="Press the speaker, listen to the sentence, then say it out loud 3 times." data-ar="دوس على السماعة واسمع الجملة، وبعدها قولها بصوت عالي 3 مرات.">دوس على السماعة واسمع الجملة، وبعدها قولها بصوت عالي 3 مرات.</p>
+        <h3 data-en="🔊 Listen and Repeat" data-ar="🔊 اسمع وكرر">🔊 Listen and Repeat</h3>
+        <p data-en="Press the speaker, listen to the sentence, then say it out loud 3 times." data-ar="دوس على السماعة واسمع الجملة، وبعدها قولها بصوت عالي 3 مرات.">Press the speaker, listen to the sentence, then say it out loud 3 times.</p>
         <div id="speakBox"></div>
-        <div style="margin-top:12px"><button class="btn gold" type="button" onclick="nextSpeak()" data-en="New Sentence" data-ar="جملة جديدة">جملة جديدة</button></div>
-        <div class="note" data-en="Note: speech uses your browser's built-in speech feature. If your device or browser does not support it, the button will tell you — in that case, read the Arabic-letter pronunciation and repeat it." data-ar="ملحوظة: النطق بيشتغل بخاصية النطق المدمجة في المتصفح. لو جهازك أو متصفحك مش بيدعمها، الزرار هيقولك كده — وفي الحالة دي اقرأ النطق المكتوب بحروف عربية وكرره.">ملحوظة: النطق بيشتغل بخاصية النطق المدمجة في المتصفح. لو جهازك أو متصفحك مش بيدعمها، الزرار هيقولك كده — وفي الحالة دي اقرأ النطق المكتوب بحروف عربية وكرره.</div>
+        <div style="margin-top:12px"><button class="btn gold" type="button" onclick="nextSpeak()" data-en="New Sentence" data-ar="جملة جديدة">New Sentence</button></div>
+        <div class="note" data-en="Note: speech uses your browser's built-in speech feature. If your device or browser does not support it, the button will tell you — in that case, read the Arabic-letter pronunciation and repeat it." data-ar="ملحوظة: النطق بيشتغل بخاصية النطق المدمجة في المتصفح. لو جهازك أو متصفحك مش بيدعمها، الزرار هيقولك كده — وفي الحالة دي اقرأ النطق المكتوب بحروف عربية وكرره.">Note: speech uses your browser's built-in speech feature. If your device or browser does not support it, the button will tell you — in that case, read the Arabic-letter pronunciation and repeat it.</div>
       </div>
     </div>
     <div class="card" id="reviewCard" style="margin-top:14px;display:none">
-      <h3 data-en="📋 Review Screen — Last Quiz" data-ar="📋 شاشة المراجعة — آخر اختبار">📋 شاشة المراجعة — آخر اختبار</h3>
+      <h3 data-en="📋 Review Screen — Last Quiz" data-ar="📋 شاشة المراجعة — آخر اختبار">📋 Review Screen — Last Quiz</h3>
       <div id="reviewBox"></div>
     </div>
   </section>
 
   <section class="card" id="refSec">
-    <h2 data-en="🔍 My Reference — Search Everything" data-ar="🔍 مرجعي — ابحث في كل حاجة">🔍 مرجعي — ابحث في كل حاجة</h2>
-    <p class="lead" data-en="Type any Arabic or English word, and every sentence and word containing it will appear — your personal reference to return to anytime." data-ar="اكتب أي كلمة عربي أو إنجليزي، وهيظهر لك كل الجمل والكلمات اللي فيها — مرجعك الشخصي اللي ترجع له في أي وقت.">اكتب أي كلمة عربي أو إنجليزي، وهيظهر لك كل الجمل والكلمات اللي فيها — مرجعك الشخصي اللي ترجع له في أي وقت.</p>
-    <label for="refSearch" data-en="Search (Arabic or English)" data-ar="ابحث (عربي أو إنجليزي)">ابحث (عربي أو إنجليزي)</label>
+    <h2 data-en="🔍 My Reference — Search Everything" data-ar="🔍 مرجعي — ابحث في كل حاجة">🔍 My Reference — Search Everything</h2>
+    <p class="lead" data-en="Type any Arabic or English word, and every sentence and word containing it will appear — your personal reference to return to anytime." data-ar="اكتب أي كلمة عربي أو إنجليزي، وهيظهر لك كل الجمل والكلمات اللي فيها — مرجعك الشخصي اللي ترجع له في أي وقت.">Type any Arabic or English word, and every sentence and word containing it will appear — your personal reference to return to anytime.</p>
+    <label for="refSearch" data-en="Search (Arabic or English)" data-ar="ابحث (عربي أو إنجليزي)">Search (Arabic or English)</label>
     <input id="refSearch" type="text" oninput="doSearch()" autocomplete="off">
     <div id="refBox" style="margin-top:14px"></div>
   </section>
 
   <section class="card" id="linksSec">
-    <h2 data-en="🔗 Continue From Here" data-ar="🔗 كمّل من هنا">🔗 كمّل من هنا</h2>
+    <h2 data-en="🔗 Continue From Here" data-ar="🔗 كمّل من هنا">🔗 Continue From Here</h2>
     <div class="grid cols-3">
-      <div class="card"><h3 data-en="Learn CCNA" data-ar="تعلّم CCNA">تعلّم CCNA</h3><p data-en="After English, continue learning networks in Arabic." data-ar="بعد الإنجليزي، كمّل تعلم الشبكات بالعربي.">بعد الإنجليزي، كمّل تعلم الشبكات بالعربي.</p><p><a href="https://amrmahdey3-dotcom.github.io/ccna-learn/" data-en="Open the CCNA Site →" data-ar="افتح موقع CCNA ←">افتح موقع CCNA ←</a></p></div>
-      <div class="card"><h3 data-en="CV Builder" data-ar="باني السيرة الذاتية">باني السيرة الذاتية</h3><p data-en="Build a correct English CV after you learn." data-ar="اعمل CV بالإنجليزي صح بعد ما تتعلم.">اعمل CV بالإنجليزي صح بعد ما تتعلم.</p><p><a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/" data-en="Open the CV Builder →" data-ar="افتح باني الـ CV ←">افتح باني الـ CV ←</a></p></div>
-      <div class="card"><h3 data-en="Main Portal" data-ar="البوابة الرئيسية">البوابة الرئيسية</h3><p data-en="All apps and sites in one place." data-ar="كل التطبيقات والمواقع في مكان واحد.">كل التطبيقات والمواقع في مكان واحد.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/" data-en="Open the Portal →" data-ar="افتح البوابة ←">افتح البوابة ←</a></p></div>
+      <div class="card"><h3 data-en="Learn CCNA" data-ar="تعلّم CCNA">Learn CCNA</h3><p data-en="After English, continue learning networks in Arabic." data-ar="بعد الإنجليزي، كمّل تعلم الشبكات بالعربي.">After English, continue learning networks in Arabic.</p><p><a href="https://amrmahdey3-dotcom.github.io/ccna-learn/" data-en="Open the CCNA Site →" data-ar="افتح موقع CCNA ←">Open the CCNA Site →</a></p></div>
+      <div class="card"><h3 data-en="CV Builder" data-ar="باني السيرة الذاتية">CV Builder</h3><p data-en="Build a correct English CV after you learn." data-ar="اعمل CV بالإنجليزي صح بعد ما تتعلم.">Build a correct English CV after you learn.</p><p><a href="https://amrmahdey3-dotcom.github.io/cv-builder-site/" data-en="Open the CV Builder →" data-ar="افتح باني الـ CV ←">Open the CV Builder →</a></p></div>
+      <div class="card"><h3 data-en="Main Portal" data-ar="البوابة الرئيسية">Main Portal</h3><p data-en="All apps and sites in one place." data-ar="كل التطبيقات والمواقع في مكان واحد.">All apps and sites in one place.</p><p><a href="https://amrmahdey3-dotcom.github.io/apps/" data-en="Open the Portal →" data-ar="افتح البوابة ←">Open the Portal →</a></p></div>
     </div>
   </section>
 
   <section class="card" id="settingsSec">
-    <h2 data-en="⚙️ Security and Settings" data-ar="⚙️ الأمان والإعدادات">⚙️ الأمان والإعدادات</h2>
-    <h3 data-en="PIN lock (optional)" data-ar="قفل برقم سري (اختياري)">قفل برقم سري (اختياري)</h3>
-    <p class="hint" data-en="Set a 4-digit PIN to lock the app on this device. You set it yourself here; it is asked when the app opens." data-ar="عيّن رقمًا سريًا من 4 أرقام لقفل التطبيق على هذا الجهاز. أنت اللي بتعيّنه هنا بنفسك؛ وبيُطلب عند فتح التطبيق.">عيّن رقمًا سريًا من 4 أرقام لقفل التطبيق على هذا الجهاز. أنت اللي بتعيّنه هنا بنفسك؛ وبيُطلب عند فتح التطبيق.</p>
+    <h2 data-en="⚙️ Security and Settings" data-ar="⚙️ الأمان والإعدادات">⚙️ Security and Settings</h2>
+    <h3 data-en="PIN lock (optional)" data-ar="قفل برقم سري (اختياري)">PIN lock (optional)</h3>
+    <p class="hint" data-en="Set a 4-digit PIN to lock the app on this device. You set it yourself here; it is asked when the app opens." data-ar="عيّن رقمًا سريًا من 4 أرقام لقفل التطبيق على هذا الجهاز. أنت اللي بتعيّنه هنا بنفسك؛ وبيُطلب عند فتح التطبيق.">Set a 4-digit PIN to lock the app on this device. You set it yourself here; it is asked when the app opens.</p>
     <label for="elPinSet">PIN</label>
     <input id="elPinSet" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="direction:ltr;text-align:left;max-width:200px">
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-      <button class="btn secondary" type="button" onclick="elSetPin()" data-en="Set PIN" data-ar="تعيين الرقم السري">تعيين الرقم السري</button>
-      <button class="btn secondary" type="button" onclick="elRemovePin()" data-en="Remove PIN" data-ar="إزالة الرقم السري">إزالة الرقم السري</button>
+      <button class="btn secondary" type="button" onclick="elSetPin()" data-en="Set PIN" data-ar="تعيين الرقم السري">Set PIN</button>
+      <button class="btn secondary" type="button" onclick="elRemovePin()" data-en="Remove PIN" data-ar="إزالة الرقم السري">Remove PIN</button>
     </div>
     <p class="hint" id="elPinMsg"></p>
-    <h3 data-en="Cloud backup (optional)" data-ar="نسخة سحابية (اختياري)">نسخة سحابية (اختياري)</h3>
-    <p class="hint" data-en="Sign in to back up your progress to your cloud. Local data is always the source of truth — if the cloud is unavailable, everything still works on this device." data-ar="سجّل الدخول لنسخ تقدّمك احتياطياً على السحابة. بيانات جهازك هي الأساس دائماً — لو السحابة مش متاحة، كل حاجة بتشتغل على جهازك عادي.">سجّل الدخول لنسخ تقدّمك احتياطياً على السحابة. بيانات جهازك هي الأساس دائماً — لو السحابة مش متاحة، كل حاجة بتشتغل على جهازك عادي.</p>
+    <h3 data-en="Cloud backup (optional)" data-ar="نسخة سحابية (اختياري)">Cloud backup (optional)</h3>
+    <p class="hint" data-en="Sign in to back up your progress to your cloud. Local data is always the source of truth — if the cloud is unavailable, everything still works on this device." data-ar="سجّل الدخول لنسخ تقدّمك احتياطياً على السحابة. بيانات جهازك هي الأساس دائماً — لو السحابة مش متاحة، كل حاجة بتشتغل على جهازك عادي.">Sign in to back up your progress to your cloud. Local data is always the source of truth — if the cloud is unavailable, everything still works on this device.</p>
     <div id="fbSignedOut">
       <label for="fbEmail">Email</label>
       <input id="fbEmail" type="email" autocomplete="email" style="direction:ltr;text-align:left">
-      <label for="fbPass" data-en="Password" data-ar="كلمة المرور">كلمة المرور</label>
+      <label for="fbPass" data-en="Password" data-ar="كلمة المرور">Password</label>
       <input id="fbPass" type="password" autocomplete="current-password" style="direction:ltr;text-align:left">
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-        <button class="btn secondary" type="button" onclick="fbSignInEmail()" data-en="Sign in" data-ar="تسجيل الدخول">تسجيل الدخول</button>
-        <button class="btn secondary" type="button" onclick="fbSignUpEmail()" data-en="Create account" data-ar="إنشاء حساب">إنشاء حساب</button>
-        <button class="btn secondary" type="button" onclick="fbSignInGoogle()" data-en="Sign in with Google" data-ar="الدخول بجوجل">الدخول بجوجل</button>
+        <button class="btn secondary" type="button" onclick="fbSignInEmail()" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</button>
+        <button class="btn secondary" type="button" onclick="fbSignUpEmail()" data-en="Create account" data-ar="إنشاء حساب">Create account</button>
+        <button class="btn secondary" type="button" onclick="fbSignInGoogle()" data-en="Sign in with Google" data-ar="الدخول بجوجل">Sign in with Google</button>
       </div>
     </div>
     <div id="fbSignedIn" style="display:none">
-      <p><b data-en="Signed in as" data-ar="مسجّل الدخول باسم">مسجّل الدخول باسم</b> <span id="fbUserEmail"></span></p>
+      <p><b data-en="Signed in as" data-ar="مسجّل الدخول باسم">Signed in as</b> <span id="fbUserEmail"></span></p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-        <button class="btn secondary" type="button" onclick="fbSyncNow()" data-en="Sync now" data-ar="مزامنة الآن">مزامنة الآن</button>
-        <button class="btn secondary" type="button" onclick="fbRestore()" data-en="Restore from cloud" data-ar="استعادة من السحابة">استعادة من السحابة</button>
-        <button class="btn danger" type="button" onclick="fbSignOut()" data-en="Sign out" data-ar="تسجيل الخروج">تسجيل الخروج</button>
+        <button class="btn secondary" type="button" onclick="fbSyncNow()" data-en="Sync now" data-ar="مزامنة الآن">Sync now</button>
+        <button class="btn secondary" type="button" onclick="fbRestore()" data-en="Restore from cloud" data-ar="استعادة من السحابة">Restore from cloud</button>
+        <button class="btn danger" type="button" onclick="fbSignOut()" data-en="Sign out" data-ar="تسجيل الخروج">Sign out</button>
       </div>
     </div>
     <p class="hint" id="fbStatus" style="display:none"></p>
@@ -606,18 +608,21 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <footer>
   <p><b>Developed by Amr Mahdey</b></p>
-  <p data-en="Learn English from Zero — a free app that runs in the browser, no server, no subscription." data-ar="تعلّم الإنجليزية من الصفر — تطبيق مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.">تعلّم الإنجليزية من الصفر — تطبيق مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.</p>
+  <p data-i18n="footerTag">Learn English from Zero — a free app that runs in the browser, no server, no subscription.</p>
   <p><a href="https://amrmahdey3-dotcom.github.io/apps/">amrmahdey3-dotcom.github.io/apps</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a> · <a href="https://github.com/amrmahdey3-dotcom/it-support-portfolio">GitHub</a></p>
 </footer>
 <script>
 /* =====================================================================
    ENGLISH LEARN — Amr Mahdey apps, round 32 (local build).
-   Content source: the live English-Learn site (~/workspace/websites/
-   english-learn/index.html). ALL learning content below (letters,
-   numbers, days, months, greetings, 302 words, 210 everyday sentences,
-   8 grammar rules, 100 work/IT sentences) is copied VERBATIM from that
-   file — no word, sentence or rule was invented here. True counts
-   (measured from the file, not the site's rounded labels):
+   Content source: adapted from the live English-Learn site
+   (~/workspace/websites/english-learn/index.html). This app is its
+   own surface with its own content set — NOT a verbatim copy of the
+   site. The site holds more content (321 words, 110 work sentences,
+   20 grammar rules, 20 irregular verbs); this app holds its own set
+   below (letters, numbers, days, months, greetings, 302 words,
+   210 everyday sentences, 8 grammar rules, 100 work/IT sentences).
+   No word, sentence or rule below was invented here. True counts
+   (measured from this file's own data arrays, 2026-11-30):
    words 302 (groups 52/50/50/49/51/50), everyday sentences 210 (6x35),
    work sentences 100 (5x20), grammar rules 8, numbers 29 entries.
 
@@ -637,7 +642,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
      will, Pronouns, Prepositions) + the Sentence Quiz (draws only
      from Intermediate sentences) + daily training + listen & repeat.
    - ADVANCED: all 5 work/IT groups (100 sentences) + grammar
-     rule 8 (There is / There are). Daily training keeps the site's
+     rule 8 (There is / There are). Daily training keeps the app's
      own pool (all 310 sentences) so no day is ever empty.
    Nothing failed to fit cleanly, so no piece was forced into
    Intermediate by default.
@@ -1157,7 +1162,7 @@ Object.assign(SENTENCES,{
 ["He is not here now.","هي إز نوت هير ناو","هو ليس هنا الآن."],
 ["Can I take a message?","كان آي تيك أ ميسيج؟","هل يمكنني أخذ رسالة؟"],
 ["Please call me back.","بليز كول مي باك","اتصل بي لاحقاً من فضلك."],
-["My number is 01099163280.","ماي نمبر إز زيرو وَن زيرو ناين ناين وَن سيكس ثري تو إيت زيرو","رقمي هو 01099163280."],
+["My number is 01000000000.","ماي نمبر إز زيرو وَن زيرو زيرو زيرو زيرو زيرو زيرو زيرو زيرو زيرو","رقمي هو 01000000000."],
 ["Sorry, I cannot hear you.","سوري، آي كانونت هير يو","عذراً، لا أستطيع سماعك."],
 ["Can you speak louder, please?","كان يو سبيك لاودر، بليز؟","هل يمكنك التحدث بصوت أعلى من فضلك؟"],
 ["Can you speak slowly, please?","كان يو سبيك سلولي، بليز؟","هل يمكنك التحدث ببطء من فضلك؟"],
@@ -1462,27 +1467,32 @@ function cT(en,ar){if(LANG==='ar'){if(ar)return ar;if(typeof I18N_R!=='undefined
 /* ---------- app-chrome language (7 languages, AR/EN full, others fall back to EN) ---------- */
 var EL_LANG_NAMES={ar:'العربية',en:'English',fr:'Français',it:'Italiano',es:'Español',de:'Deutsch',tr:'Türkçe'};
 var EL_I18N={
-  ar:{brandA:'تعلّم الإنجليزية',brandB:'مع عمرو',navLevels:'المستويات',navWords:'الكلمات',navSentences:'الجمل',navGrammar:'القواعد',navWork:'إنجليزي الشغل',navPractice:'تدرّب',navRef:'مرجعي',navSettings:'الإعدادات',navStats:'الإحصائيات',themeDark:'🌙 ليلي',themeLight:'☀️ نهاري'},
-  en:{brandA:'Learn English',brandB:'with Amr',navLevels:'Levels',navWords:'Words',navSentences:'Sentences',navGrammar:'Grammar',navWork:'Work English',navPractice:'Practice',navRef:'Reference',navSettings:'Settings',navStats:'Statistics',themeDark:'🌙 Dark',themeLight:'☀️ Light'},
-  it:{brandA:"Impara l'inglese",brandB:'con Amr',navLevels:'Livelli',navWords:'Parole',navSentences:'Frasi',navGrammar:'Grammatica',navWork:'Inglese per il lavoro',navPractice:'Esercitati',navRef:'Riferimento',navSettings:'Impostazioni',navStats:'Statistiche',themeDark:'🌙 Scuro',themeLight:'☀️ Chiaro'},
-  fr:{brandA:"Apprendre l'anglais",brandB:'avec Amr',navLevels:'Niveaux',navWords:'Mots',navSentences:'Phrases',navGrammar:'Grammaire',navWork:'Anglais du travail',navPractice:"S'entraîner",navRef:'Référence',navSettings:'Paramètres',navStats:'Statistiques',themeDark:'🌙 Sombre',themeLight:'☀️ Clair'},
-  es:{brandA:'Aprende inglés',brandB:'con Amr',navLevels:'Niveles',navWords:'Palabras',navSentences:'Frases',navGrammar:'Gramática',navWork:'Inglés del trabajo',navPractice:'Practica',navRef:'Referencia',navSettings:'Ajustes',navStats:'Estadísticas',themeDark:'🌙 Oscuro',themeLight:'☀️ Claro'},
-  de:{brandA:'Englisch lernen',brandB:'mit Amr',navLevels:'Stufen',navWords:'Wörter',navSentences:'Sätze',navGrammar:'Grammatik',navWork:'Englisch für die Arbeit',navPractice:'Üben',navRef:'Nachschlagen',navSettings:'Einstellungen',navStats:'Statistiken',themeDark:'🌙 Dunkel',themeLight:'☀️ Hell'},
-  tr:{brandA:'İngilizce öğren',brandB:'Amr ile',navLevels:'Seviyeler',navWords:'Kelimeler',navSentences:'Cümleler',navGrammar:'Dil bilgisi',navWork:'İş İngilizcesi',navPractice:'Pratik yap',navRef:'Kaynak',navSettings:'Ayarlar',navStats:'İstatistikler',themeDark:'🌙 Koyu',themeLight:'☀️ Açık'}
+  ar:{brandA:'تعلّم الإنجليزية',brandB:'مع عمرو',navLevels:'المستويات',navWords:'الكلمات',navSentences:'الجمل',navGrammar:'القواعد',navWork:'إنجليزي الشغل',navPractice:'تدرّب',navRef:'مرجعي',navSettings:'الإعدادات',navStats:'الإحصائيات',themeDark:'🌙 ليلي',themeLight:'☀️ نهاري',topSub:'من الصفر لإنجليزي الشغل — خطوة خطوة',footerTag:'تعلّم الإنجليزية من الصفر — تطبيق مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.',docTitle:'تعلّم الإنجليزية | عمرو مهدي'},
+  en:{brandA:'Learn English',brandB:'with Amr',navLevels:'Levels',navWords:'Words',navSentences:'Sentences',navGrammar:'Grammar',navWork:'Work English',navPractice:'Practice',navRef:'Reference',navSettings:'Settings',navStats:'Statistics',themeDark:'🌙 Dark',themeLight:'☀️ Light',topSub:'From zero to work English — step by step',footerTag:'Learn English from Zero — a free app that runs in the browser, no server, no subscription.',docTitle:'Learn English | Amr Mahdey'},
+  it:{brandA:"Impara l'inglese",brandB:'con Amr',navLevels:'Livelli',navWords:'Parole',navSentences:'Frasi',navGrammar:'Grammatica',navWork:'Inglese per il lavoro',navPractice:'Esercitati',navRef:'Riferimento',navSettings:'Impostazioni',navStats:'Statistiche',themeDark:'🌙 Scuro',themeLight:'☀️ Chiaro',topSub:"Da zero all'inglese per il lavoro — passo dopo passo",footerTag:"Impara l'inglese da zero — un'app gratuita che funziona nel browser, senza server né abbonamento.",docTitle:"Impara l'inglese | Amr Mahdey"},
+  fr:{brandA:"Apprendre l'anglais",brandB:'avec Amr',navLevels:'Niveaux',navWords:'Mots',navSentences:'Phrases',navGrammar:'Grammaire',navWork:'Anglais du travail',navPractice:"S'entraîner",navRef:'Référence',navSettings:'Paramètres',navStats:'Statistiques',themeDark:'🌙 Sombre',themeLight:'☀️ Clair',topSub:"De zéro à l'anglais du travail — pas à pas",footerTag:"Apprendre l'anglais à partir de zéro — une application gratuite qui fonctionne dans le navigateur, sans serveur ni abonnement.",docTitle:"Apprendre l'anglais | Amr Mahdey"},
+  es:{brandA:'Aprende inglés',brandB:'con Amr',navLevels:'Niveles',navWords:'Palabras',navSentences:'Frases',navGrammar:'Gramática',navWork:'Inglés del trabajo',navPractice:'Practica',navRef:'Referencia',navSettings:'Ajustes',navStats:'Estadísticas',themeDark:'🌙 Oscuro',themeLight:'☀️ Claro',topSub:'Desde cero hasta el inglés del trabajo — paso a paso',footerTag:'Aprende inglés desde cero — una aplicación gratuita que funciona en el navegador, sin servidor ni suscripción.',docTitle:'Aprende inglés | Amr Mahdey'},
+  de:{brandA:'Englisch lernen',brandB:'mit Amr',navLevels:'Stufen',navWords:'Wörter',navSentences:'Sätze',navGrammar:'Grammatik',navWork:'Englisch für die Arbeit',navPractice:'Üben',navRef:'Nachschlagen',navSettings:'Einstellungen',navStats:'Statistiken',themeDark:'🌙 Dunkel',themeLight:'☀️ Hell',topSub:'Von null bis zum Englisch für die Arbeit — Schritt für Schritt',footerTag:'Englisch von null an lernen — eine kostenlose App, die im Browser läuft, ohne Server und ohne Abo.',docTitle:'Englisch lernen | Amr Mahdey'},
+  tr:{brandA:'İngilizce öğren',brandB:'Amr ile',navLevels:'Seviyeler',navWords:'Kelimeler',navSentences:'Cümleler',navGrammar:'Dil bilgisi',navWork:'İş İngilizcesi',navPractice:'Pratik yap',navRef:'Kaynak',navSettings:'Ayarlar',navStats:'İstatistikler',themeDark:'🌙 Koyu',themeLight:'☀️ Açık',topSub:'Sıfırdan iş İngilizcesine — adım adım',footerTag:'Sıfırdan İngilizce öğren — tarayıcıda çalışan ücretsiz bir uygulama, sunucu yok, abonelik yok.',docTitle:'İngilizce öğren | Amr Mahdey'}
 };
 function elThemeLabel(dark){
   var d=EL_I18N[chromeLang]||EL_I18N.en;
   return dark?d.themeLight:d.themeDark;
 }
 function elApplyChromeLang(){
+  /* Chrome owns the whole page's lang/dir (F-19); the content flip owns
+     only the <main> container (see elApplyContentLang). */
+  document.documentElement.lang=chromeLang;
+  document.documentElement.dir=chromeLang==='ar'?'rtl':'ltr';
   var d=EL_I18N[chromeLang];
   if(d){
     var els=document.querySelectorAll('[data-i18n]');
     for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i18n');if(d[k])els[i].textContent=d[k];}
+    if(d.docTitle)document.title=d.docTitle;
   }
   var b=$('elLangBtn');if(b)b.textContent=EL_LANG_NAMES[chromeLang]||'English';
   var m=$('elLangMenu');if(m)m.hidden=true;
-  var tb=$('themeBtn');if(tb)tb.textContent=elThemeLabel(document.documentElement.getAttribute('data-theme')==='dark');
+  var tb=$('themeBtn');if(tb)tb.textContent=elThemeLabel(document.body.classList.contains('dark'));
   try{if(typeof window.amrStatsRender==='function')window.amrStatsRender();}catch(e){}
 }
 function elSetLang(l){
@@ -1517,8 +1527,10 @@ function elApplyContentLang(){
   }
   var ws=$('wordSearch');if(ws)ws.placeholder=LANG==='en'?'Example: house — or: بيت':'مثال: بيت — أو: house';
   var rs=$('refSearch');if(rs)rs.placeholder=LANG==='en'?'Example: thank — or: شكراً':'مثال: شكراً — أو: thank';
-  document.documentElement.lang=LANG;
-  document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  /* Content flip owns ONLY the <main> container's lang/dir (F-19) — the
+     page chrome (topbar, footer) keeps the chrome language. */
+  var mc=$('top');
+  if(mc){mc.lang=LANG;mc.dir=LANG==='ar'?'rtl':'ltr';}
   var fb=$('flipBtn');if(fb)fb.textContent=LANG==='en'?'عربي':'English';
   renderLevelRule();renderZero();renderWords();renderSentences();renderGrammar();renderWork();showDaily();nextSpeak(true);
   try{if(typeof window.amrStatsRender==='function')window.amrStatsRender();}catch(e){}
@@ -1530,11 +1542,15 @@ function elToggleContentLang(){
 }
 
 /* ---------- dark mode ---------- */
+function elApplyTheme(t){
+  var dark=t==='dark';
+  document.body.classList.toggle('dark',dark);
+  var b=$('themeBtn');if(b)b.textContent=elThemeLabel(dark);
+}
 function elToggleTheme(){
-  var cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-  document.documentElement.setAttribute('data-theme',cur);
+  var cur=document.body.classList.contains('dark')?'light':'dark';
   try{localStorage.setItem(EL_THEME_KEY,cur);}catch(e){}
-  var b=$('themeBtn');if(b)b.textContent=elThemeLabel(cur==='dark');
+  elApplyTheme(cur);
 }
 
 /* ---------- progress + XP + learned words ---------- */
@@ -1855,44 +1871,100 @@ function doSearch(){
   }).join('');
 }
 
-/* ---------- PIN (optional device lock — same approach as CV Builder) ---------- */
-function elPinHash(pin){
-  try{
-    if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
-      return crypto.subtle.digest('SHA-256',new TextEncoder().encode('engl-pin:'+pin)).then(function(buf){
-        var a=new Uint8Array(buf),s='sha256:';
-        for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);
-        return s;
-      });
-    }
-  }catch(e){}
-  return Promise.resolve('plain:'+pin);
+/* ---------- PIN (optional device lock — salted hash, lockout, auto-lock;
+   same pattern as NetTools / Hub / HR: random salt stored alongside the
+   hash, 5 wrong tries -> 60 s lockout, 5 min inactivity -> auto-lock.
+   Old weak values (fixed-prefix hash or 'plain:' cleartext) are ignored:
+   a PIN set before this change must be set again. 4-digit PIN kept.) ---------- */
+var EL_PIN_IDLE_MS=5*60*1000,EL_PIN_LOCK_MS=60000,elPinIdleTimer=null,elPinLockTimer=null;
+function elPinLoad(){try{var v=JSON.parse(localStorage.getItem(EL_PIN_KEY)||'null');if(v&&v.v===1&&typeof v.salt==='string'&&typeof v.hash==='string')return v;}catch(e){}return null;}
+function elPinSave(rec){try{localStorage.setItem(EL_PIN_KEY,JSON.stringify(rec));}catch(e){}}
+function elPinHasPin(){return !!elPinLoad();}
+function elPinRandSalt(){var b=new Uint8Array(16);try{if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);else{for(var i=0;i<16;i++)b[i]=Math.floor(Math.random()*256);}}catch(e){for(var k=0;k<16;k++)b[k]=Math.floor(Math.random()*256);}var s='';for(var j=0;j<b.length;j++)s+=('0'+b[j].toString(16)).slice(-2);return s;}
+function elPinHash(pin,salt){
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(null);
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin)).then(function(buf){
+    var a=new Uint8Array(buf),s='sha256:';
+    for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);
+    return s;
+  });
+}
+function elPinLockoutLeft(){var r=elPinLoad();var t=r?((r.lockedUntil||0)-Date.now()):0;return t>0?Math.ceil(t/1000):0;}
+function elPinShowLockMsg(msg){var err=$('elPinErr');if(err){err.hidden=!msg;err.textContent=msg||'';}}
+function elPinUpdateLockout(){
+  var left=elPinLockoutLeft();
+  var inp=$('elPinInput'),btn=$('elUnlockBtn');
+  var dis=left>0;
+  if(inp)inp.disabled=dis;
+  if(btn)btn.disabled=dis;
+  if(elPinLockTimer){clearInterval(elPinLockTimer);elPinLockTimer=null;}
+  if(dis){
+    elPinShowLockMsg(L('محاولات خاطئة كثيرة. حاول مرة أخرى بعد ','Too many wrong attempts. Try again in ')+left+L(' ثانية.',' seconds.'));
+    elPinLockTimer=setInterval(function(){
+      var l=elPinLockoutLeft();
+      if(l<=0){clearInterval(elPinLockTimer);elPinLockTimer=null;elPinShowLockMsg('');elPinUpdateLockout();}
+      else elPinShowLockMsg(L('محاولات خاطئة كثيرة. حاول مرة أخرى بعد ','Too many wrong attempts. Try again in ')+l+L(' ثانية.',' seconds.'));
+    },1000);
+  }
+}
+function elPinLockNow(){
+  if(!elPinHasPin())return;
+  try{sessionStorage.removeItem('engl-unlocked');}catch(e){}
+  var ov=$('pinOverlay');
+  if(ov){ov.hidden=false;var i=$('elPinInput');if(i){i.value='';}elPinShowLockMsg('');elPinUpdateLockout();}
+}
+function elPinResetIdle(){
+  if(elPinIdleTimer){clearTimeout(elPinIdleTimer);elPinIdleTimer=null;}
+  if(!elPinHasPin())return;
+  try{if(sessionStorage.getItem('engl-unlocked')!=='1')return;}catch(e){return;}
+  elPinIdleTimer=setTimeout(elPinLockNow,EL_PIN_IDLE_MS);
+}
+function elPinArmIdle(){
+  ['pointerdown','keydown'].forEach(function(ev){
+    document.addEventListener(ev,function(){elPinResetIdle();},{passive:true});
+  });
 }
 function elSetPin(){
   var inp=$('elPinSet'),msg=$('elPinMsg');
   var pin=(inp.value||'').trim();
   if(!/^\d{4}$/.test(pin)){if(msg)msg.textContent=L('الرقم السري 4 أرقام بالضبط.','The PIN must be exactly 4 digits.');return;}
-  elPinHash(pin).then(function(h){
-    try{localStorage.setItem(EL_PIN_KEY,h);}catch(e){}
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest)){if(msg)msg.textContent=L('المتصفح ده مش بيدعم قفل آمن — حدّث المتصفح.','This browser cannot store a secure PIN — please update it.');return;}
+  var salt=elPinRandSalt();
+  elPinHash(pin,salt).then(function(h){
+    if(!h){if(msg)msg.textContent=L('تعذّر تعيين الرقم السري.','Could not set the PIN.');return;}
+    elPinSave({v:1,salt:salt,hash:h,fails:0,lockedUntil:0});
     inp.value='';
     if(msg)msg.textContent=L('تم تعيين الرقم السري — سيُطلب عند فتح التطبيق.','PIN set — it will be asked when the app opens.');
+    elPinResetIdle();
   });
 }
 function elRemovePin(){
   try{localStorage.removeItem(EL_PIN_KEY);}catch(e){}
+  if(elPinIdleTimer){clearTimeout(elPinIdleTimer);elPinIdleTimer=null;}
   var msg=$('elPinMsg');if(msg)msg.textContent=L('تمت إزالة الرقم السري.','PIN removed.');
 }
 function elUnlock(){
+  if(elPinLockoutLeft()>0){elPinUpdateLockout();return;}
+  var rec=elPinLoad();
+  if(!rec)return;
   var inp=$('elPinInput');
   var pin=(inp.value||'').trim();
-  elPinHash(pin).then(function(h){
-    var saved=null;
-    try{saved=localStorage.getItem(EL_PIN_KEY);}catch(e){}
-    if(h===saved){
+  elPinHash(pin,rec.salt).then(function(h){
+    if(h&&h===rec.hash){
+      rec.fails=0;rec.lockedUntil=0;elPinSave(rec);
       try{sessionStorage.setItem('engl-unlocked','1');}catch(e){}
       var ov=$('pinOverlay');if(ov)ov.hidden=true;
+      elPinResetIdle();
     }else{
-      var err=$('elPinErr');if(err){err.hidden=false;err.textContent=L('رقم سري خاطئ — حاول مرة أخرى.','Wrong PIN — try again.');}
+      rec.fails=(rec.fails||0)+1;
+      if(rec.fails>=5){
+        rec.lockedUntil=Date.now()+EL_PIN_LOCK_MS;rec.fails=0;elPinSave(rec);
+        elPinShowLockMsg(L('محاولات خاطئة كثيرة. التطبيق مقفل لمدة دقيقة.','Too many wrong attempts. Locked for 1 minute.'));
+      }else{
+        elPinSave(rec);
+        elPinShowLockMsg(L('رقم سري خاطئ — حاول مرة أخرى. المحاولات المتبقية: ','Wrong PIN — try again. Attempts left: ')+(5-rec.fails));
+      }
+      elPinUpdateLockout();
     }
   });
 }
@@ -2158,8 +2230,13 @@ function fbRestore(){
    tag is ever created. On success the 3 compat scripts load in order
    (app, auth, firestore), then the existing init + account render run
    unchanged. A boot-time probe CANNOT be silent — Chromium logs the
-   failed fetch itself — so there is deliberately no probe at load. ---------- */
+   failed fetch itself — so there is deliberately no probe at load.
+   A failed probe is cached for the session (see elFbProbeFailed), so a
+   blocked network logs at most one probe error per session. ---------- */
 var EL_FB_LOADED=false,EL_FB_LOADING=false,EL_FB_WAITERS=[];
+var EL_FB_PROBE_FAILED=false,EL_FB_PROBE_KEY='engl-fb-probe-v1';
+function elFbProbeFailed(){if(EL_FB_PROBE_FAILED)return true;try{return sessionStorage.getItem(EL_FB_PROBE_KEY)==='fail';}catch(e){return false;}}
+function elFbProbeMarkFailed(){EL_FB_PROBE_FAILED=true;try{sessionStorage.setItem(EL_FB_PROBE_KEY,'fail');}catch(e){}}
 function elFbLoadCloud(done){
   if(typeof done!=='function')done=function(){};
   if(EL_FB_LOADED){done(true);return;}
@@ -2180,6 +2257,9 @@ function elFbLoadCloud(done){
     s.onerror=function(){next(false);};
     document.head.appendChild(s);
   }
+  /* F-31: a failed probe is cached for the session — a blocked network
+     logs at most 1 probe error per session, never one per click. */
+  if(elFbProbeFailed()){elFbCloudDone(false);return;}
   var __sig=(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(5000):undefined;
   try{
     fetch('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',{method:'GET',mode:'no-cors',signal:__sig}).then(function(){
@@ -2190,7 +2270,7 @@ function elFbLoadCloud(done){
           elFbCloudScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js',function(ok3){elFbCloudDone(!!ok3);});
         });
       });
-    }).catch(function(){elFbCloudDone(false);});
+    }).catch(function(){elFbProbeMarkFailed();elFbCloudDone(false);});
   }catch(e){elFbCloudDone(false);}
 }
 function fbLoadCloud(done){try{elFbLoadCloud(done);}catch(e){if(typeof done==='function')done(false);}}
@@ -2208,7 +2288,7 @@ function elReloadState(){
 function elInit(){
   try{var l=localStorage.getItem(EL_LANG_KEY);if(l&&EL_LANG_NAMES[l])chromeLang=l;}catch(e){}
   try{var cl=localStorage.getItem(EL_CONTENT_KEY);if(cl==='ar'||cl==='en')LANG=cl;}catch(e){}
-  try{var th=localStorage.getItem(EL_THEME_KEY);if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);}catch(e){}
+  try{var th=localStorage.getItem(EL_THEME_KEY);if(th!=='dark'&&th!=='light'){th=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}elApplyTheme(th);}catch(e){try{elApplyTheme('light');}catch(e2){}}
   elApplyChromeLang();
   elApplyContentLang();
   elSetLevel(curLevel);
@@ -2216,9 +2296,12 @@ function elInit(){
   var pinInp=$('elPinInput');
   if(pinInp)pinInp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();elUnlock();}});
   var locked=false;
-  try{locked=!!localStorage.getItem(EL_PIN_KEY)&&sessionStorage.getItem('engl-unlocked')!=='1';}catch(e){}
+  try{locked=elPinHasPin()&&sessionStorage.getItem('engl-unlocked')!=='1';}catch(e){}
   var ov=$('pinOverlay');
   if(ov)ov.hidden=!locked;
+  if(locked)elPinUpdateLockout();
+  elPinArmIdle();
+  elPinResetIdle();
   fbRenderAccount();
 }
 elInit();
@@ -2368,7 +2451,7 @@ elInit();
     try {
       if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
     } catch (e) {}
-    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+    return { apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
   }
   function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
 
