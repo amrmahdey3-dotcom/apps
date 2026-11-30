@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>تطبيق الموارد البشرية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Fonts self-hosted (round 32): Cairo via @font-face in the AMUI template, fonts/cairo-*.woff2 — no Google Fonts fetch. -->
 <style>
   /* Design System v2 ("Pro") — tokens per design-system.md §1-§4 */
   :root{
@@ -547,6 +545,21 @@
    set that is provably shared today (the v5 extension tokens, byte-identical
    in all 5 files) + the icon registry as CSS variables. */
 
+/* ---- Self-hosted fonts (round 32, console fix) ----
+   Inter + Cairo are served from ../fonts/ (woff2, repo root) instead of
+   Google Fonts, so no external fetch happens at page load and the console
+   stays clean on blocked/offline networks. Verified with fontTools: all 12
+   files are VARIABLE fonts (fvar wght axis — Inter 100-900, Cairo 200-1000)
+   and the 4 weight files per family/subset are byte-identical, so ONE
+   @font-face per family+subset with font-weight: 400 800 covers every
+   weight the apps use. The -400 file is the representative copy; the
+   -600/-700/-800 files are kept in fonts/ for naming parity. The CSS is
+   injected inline into HTML files at repo root, so url("fonts/...") resolves
+   correctly. unicode-range matches the Google Fonts subsets. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/inter-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/cairo-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/cairo-arabic-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC,U+FE80-FEFC;}
+
 /* ---- A. Extended tokens (v5, byte-identical in all 5 files) ---- */
 :root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px;
   /* ---- B. Icon registry as CSS variables (from template/icons.json) ----
@@ -741,6 +754,39 @@ button:disabled{opacity:.55;cursor:not-allowed}
 [dir="rtl"] .lang-menu [role="menuitemradio"]{text-align:start}
 /* AMUI:END */
 
+/* Amr Mahdey Stats v2 — navy/gold dashboard; colours come from each file's theme vars, so light/dark follow the app. */
+.amr-stats{font-size:14px;line-height:1.6;max-width:100%}
+.amr-stats-title{margin:4px 0 2px;font-size:18px;font-weight:800;color:var(--brand)}
+.amr-stats-daysline{margin:0 0 4px;font-size:12px;color:var(--muted)}
+.amr-stats-daysline b{color:var(--ink,var(--text,#17202e))}
+.amr-stats-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.amr-stats-card{background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--gold-500,#e9b949);border-radius:12px;padding:12px 8px;text-align:center}
+.amr-stats-num{font-size:26px;font-weight:800;line-height:1.2;color:var(--brand)}
+.amr-stats-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.amr-stats-sub{font-size:11px;color:var(--muted)}
+.amr-stats h4{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--ink,var(--text,#17202e))}
+.amr-stats-chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
+.amr-stats-chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;min-width:0}
+.amr-stats-chart-val{font-size:11px;font-weight:700;color:var(--ink,var(--text,#17202e))}
+.amr-stats-chart-bar{width:70%;max-width:26px;min-height:2px;background:linear-gradient(180deg,var(--gold,#ffd666),var(--gold-500,#e9b949));border-radius:4px 4px 0 0}
+.amr-stats-chart-lbl{font-size:10px;color:var(--muted)}
+.amr-stats-bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.amr-stats-bars li{display:flex;align-items:center;gap:8px}
+.amr-stats-bar-lbl{flex:0 0 38%;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amr-stats-bar-track{flex:1;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--navy-700,var(--navy,#10233f)),var(--brand));border-radius:999px}
+.amr-stats-bars b{font-size:12px;white-space:nowrap;color:var(--ink,var(--text,#17202e))}
+.amr-stats-agebars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.amr-stats-agebars li{display:flex;align-items:center;gap:8px}
+.amr-stats-agebars b{font-size:12px;color:var(--muted)}
+.amr-stats-note{font-size:12px;color:var(--muted);line-height:1.6}
+.amr-stats-age{font-size:12px;color:var(--muted);line-height:1.6;background:var(--gold-soft,#fef3c7);border:1px solid var(--gold-500,#e9b949);border-radius:8px;padding:8px 10px}
+.amr-stats-empty{color:var(--muted);font-size:13px}
+.amr-stats-cloud{margin-top:14px}
+.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.amr-stats-refresh:hover{filter:brightness(1.15)}
+.amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
+@media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -786,6 +832,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <button data-t="laborfile" data-i18n="nav_laborfile" onclick="showTab('laborfile')">ملف مكتب العمل</button>
   <button data-t="roster" data-i18n="nav_roster" onclick="showTab('roster')">جدول الورديات</button>
   <button data-t="analytics" data-i18n="nav_analytics" onclick="showTab('analytics')">تحليلات الموارد البشرية</button>
+  <button data-t="stats" data-i18n="nav_stats" onclick="showTab('stats')">إحصائيات الزيارات</button>
   <button data-t="contracts" data-i18n="nav_contracts" onclick="showTab('contracts')">عقود العمل</button>
   <button data-t="training" data-i18n="nav_training" onclick="showTab('training')">التدريب والشهادات</button>
   <button data-t="ramadan" data-i18n="nav_ramadan" onclick="showTab('ramadan')">مخطط رمضان والمواسم</button>
@@ -2060,6 +2107,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
   </section>
 
+  <section class="tab" id="tab-stats">
+    <div class="card"><div data-amr-stats="hr"></div></div>
+  </section>
+
   <!-- Employee file modal -->
   <div id="empFileModal" class="modal-overlay noprint" style="display:none" onclick="if(event.target===this) closeEmpFile()">
     <div class="modal" role="dialog" aria-modal="true">
@@ -2094,12 +2145,52 @@ button:disabled{opacity:.55;cursor:not-allowed}
   </div>
 </div>
 
-<!-- Firebase (compat SDKs, CDN). If the CDN is unreachable the app keeps working
-     fully offline: the guard in the Firebase section below no-ops when the
-     global `firebase` object is missing. -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!-- Firebase (compat SDKs 10.12.2, CDN) -- lazy loader, round 32.
+     No external fetch happens at page load, so the console stays clean on
+     blocked/offline networks (Chromium logs ANY failed fetch/script load as
+     a console error, so nothing is attempted until the user needs the cloud).
+     The SDKs load only when the account panel opens or a cloud button is
+     pressed. Probe failure is silent: the rejected fetch promise is caught
+     with no logging, and no <script> tag is ever created. On success the 3
+     compat scripts load in order (app, auth, firestore), then the file's
+     existing init + account render run unchanged. -->
+<script>
+var HR_FB_CLOUD_LOADED = false, HR_FB_CLOUD_LOADING = false, HR_FB_CLOUD_WAITERS = [];
+function hrFbLoadCloud(done) {
+  if (typeof done !== 'function') done = function () {};
+  if (HR_FB_CLOUD_LOADED) { done(true); return; }
+  if (typeof firebase !== 'undefined' && firebase && firebase.apps) { try { hrFbInit(); } catch (e) {} HR_FB_CLOUD_LOADED = true; done(true); return; }
+  HR_FB_CLOUD_WAITERS.push(done);
+  if (HR_FB_CLOUD_LOADING) return;
+  HR_FB_CLOUD_LOADING = true;
+  function hrFbCloudDone(ok) {
+    HR_FB_CLOUD_LOADING = false;
+    if (ok) { HR_FB_CLOUD_LOADED = true; try { hrFbInit(); } catch (e) {} try { fbRenderAccount(); } catch (e) {} }
+    var w = HR_FB_CLOUD_WAITERS; HR_FB_CLOUD_WAITERS = [];
+    for (var i = 0; i < w.length; i++) { try { w[i](ok); } catch (e) {} }
+  }
+  function hrFbCloudScript(src, next) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = function () { next(true); };
+    s.onerror = function () { next(false); };
+    document.head.appendChild(s);
+  }
+  var __sig = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(5000) : undefined;
+  try {
+    fetch('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', {method: 'GET', mode: 'no-cors', signal: __sig}).then(function () {
+      hrFbCloudScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', function (ok1) {
+        if (!ok1) { hrFbCloudDone(false); return; }
+        hrFbCloudScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js', function (ok2) {
+          if (!ok2) { hrFbCloudDone(false); return; }
+          hrFbCloudScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js', function (ok3) { hrFbCloudDone(!!ok3); });
+        });
+      });
+    }).catch(function () { hrFbCloudDone(false); });
+  } catch (e) { hrFbCloudDone(false); }
+}
+function fbLoadCloud(done){ try { hrFbLoadCloud(done); } catch (e) { if (typeof done === 'function') done(false); } }
+</script>
 <script>
 var KEY = 'hr-app.v1';
 /* ROUND19-LANG-7 v1: 7-language UI (ar/en/fr/it/es/de/tr). Shared choice
@@ -2827,6 +2918,7 @@ function exportUnifiedAllJSON(){
   downloadFile('amr-apps-unified-backup-' + todayStr() + '.json', JSON.stringify({format:'amr-apps-unified-v1', version:1, exportedAt:new Date().toISOString(), keys:manifest, data:out}, null, 2), 'application/json');
 }
 function renderDatabase(){
+  try { if (typeof hrFbLoadCloud === 'function') hrFbLoadCloud(function () { try { fbRenderAccount(); } catch (e) {} }); } catch (e) {}
   renderDbEntities();
   renderDbCrossApp();
   renderDbSections();
@@ -3096,7 +3188,7 @@ function importFingerprintFile(ev){
    OFFLINE-FIRST: localStorage is always the source of truth. The PIN lock
    and the encryption passphrase are fully independent of the cloud account
    and are never synced. Signing out never deletes local data. */
-var HR_FB_CONFIG = {apiKey:'<redacted>', authDomain:'amr-mahdey-apps.firebaseapp.com', projectId:'amr-mahdey-apps', storageBucket:'amr-mahdey-apps.firebasestorage.app', messagingSenderId:'95599769424', appId:'1:95599769424:web:de0ec19dfe272e9e1bde55'};
+var HR_FB_CONFIG = {apiKey:'<redacted>', authDomain:'amr-mahdey-apps.firebaseapp.com', projectId:'amr-mahdey-apps', storageBucket:'amr-mahdey-apps.firebasestorage.app', messagingSenderId:'95599769424', appId:'1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId:'G-TYVZG08KG7'};
 var HR_FB_APP = null, HR_FB_AUTH = null, HR_FB_DB = null;
 var HR_FB_SYNC_KEY = 'hr-sync-v1';
 var HR_FB_CHUNK = 300000;
@@ -3192,12 +3284,12 @@ function hrFbInit(){
   } catch(e){ HR_FB_APP = null; HR_FB_AUTH = null; HR_FB_DB = null; return false; }
 }
 function fbSignInGoogle(){
-  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!hrFbAvailable()){ hrFbLoadCloud(function(ok){ if (ok){ try { fbSignInGoogle(); } catch(e){} } else { hrFbSetStatus('cloudOff'); } }); return; }
   hrFbSetStatus('syncing');
   try { var provider = new firebase.auth.GoogleAuthProvider(); HR_FB_AUTH.signInWithPopup(provider).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
 }
 function fbSignInEmail(){
-  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!hrFbAvailable()){ hrFbLoadCloud(function(ok){ if (ok){ try { fbSignInEmail(); } catch(e){} } else { hrFbSetStatus('cloudOff'); } }); return; }
   var em = document.getElementById('fbEmail'), pw = document.getElementById('fbPass');
   var email = em ? em.value.trim() : '', pass = pw ? pw.value : '';
   if (!email || !pass){ hrFbSetStatus('needEmailPass'); return; }
@@ -3205,7 +3297,7 @@ function fbSignInEmail(){
   try { HR_FB_AUTH.signInWithEmailAndPassword(email, pass).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
 }
 function fbSignUpEmail(){
-  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!hrFbAvailable()){ hrFbLoadCloud(function(ok){ if (ok){ try { fbSignUpEmail(); } catch(e){} } else { hrFbSetStatus('cloudOff'); } }); return; }
   var em = document.getElementById('fbEmail'), pw = document.getElementById('fbPass');
   var email = em ? em.value.trim() : '', pass = pw ? pw.value : '';
   if (!email || !pass){ hrFbSetStatus('needEmailPass'); return; }
@@ -3213,7 +3305,7 @@ function fbSignUpEmail(){
   try { HR_FB_AUTH.createUserWithEmailAndPassword(email, pass).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
 }
 function fbSignOut(){
-  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!hrFbAvailable()){ hrFbLoadCloud(function(ok){ if (ok){ try { fbSignOut(); } catch(e){} } else { hrFbSetStatus('cloudOff'); } }); return; }
   try { HR_FB_AUTH.signOut().catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
   /* Local data is never touched by sign-out. */
 }
@@ -3285,14 +3377,14 @@ function hrFbAutoSync(){
 }
 function fbSyncNow(){
   var user = hrFbCurrentUser();
-  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!hrFbAvailable()){ hrFbLoadCloud(function(ok){ if (ok){ try { fbSyncNow(); } catch(e){} } else { hrFbSetStatus('cloudOff'); } }); return; }
   if (!user){ hrFbSetStatus('signedOut'); return; }
   hrFbSetStatus('syncing');
   try { hrFbUpload(user).then(function(){ hrFbSetStatus('synced'); }).catch(function(e){ hrFbHandleError(e); }); } catch(e){ hrFbHandleError(e); }
 }
 function fbRestore(){
   var user = hrFbCurrentUser();
-  if (!hrFbAvailable()){ hrFbSetStatus('cloudOff'); return; }
+  if (!hrFbAvailable()){ hrFbLoadCloud(function(ok){ if (ok){ try { fbRestore(); } catch(e){} } else { hrFbSetStatus('cloudOff'); } }); return; }
   if (!user){ hrFbSetStatus('signedOut'); return; }
   try { if (!window.confirm(hrFbT('restoreConfirm'))) return; } catch(e){ return; }
   hrFbSetStatus('syncing');
@@ -3796,6 +3888,7 @@ function showTab(name){
   if (name==='laborfile') renderLaborFile();
   if (name==='roster') renderRoster();
   if (name==='analytics') renderAnalytics();
+  if (name==='stats' && typeof window.amrStatsRender==='function') { try { window.amrStatsRender(); } catch (e) {} }
   if (name==='contracts') renderContracts();
   if (name==='training') renderTraining();
   if (name==='ramadan') renderRamadan();
@@ -7358,6 +7451,7 @@ var I18N = {
   sec_wipe_c2:{ar:'تأكيد أخير: لا يمكن التراجع بعد المسح. متابعة؟', en:'Final confirmation: this cannot be undone. Continue?'},
   nav_roster:{ar:'جدول الورديات', en:'Roster', fr:'Planning des équipes', it:'Turni', es:'Horarios de turnos', de:'Dienstplan', tr:'Vardiya Çizelgesi'},
   nav_analytics:{ar:'تحليلات الموارد البشرية', en:'HR Analytics', fr:'Analyses RH', it:'Analisi HR', es:'Analíticas de RR. HH.', de:'HR-Analysen', tr:'İK Analizleri'},
+  nav_stats:{ar:'إحصائيات الزيارات',en:'Visit Statistics',fr:'Statistiques des visites',it:'Statistiche delle visite',es:'Estadísticas de visitas',de:'Besuchsstatistiken',tr:'Ziyaret İstatistikleri'},
   nav_contracts:{ar:'عقود العمل', en:'Contracts', fr:'Contrats de travail', it:'Contratti di lavoro', es:'Contratos de trabajo', de:'Arbeitsverträge', tr:'İş Sözleşmeleri'},
   nav_training:{ar:'التدريب والشهادات', en:'Training & Certificates', fr:'Formation et certificats', it:'Formazione e certificati', es:'Formación y certificados', de:'Schulung und Zertifikate', tr:'Eğitim ve Sertifikalar'},
   ro_title:{ar:'جدول الورديات الشهري', en:'Monthly shift roster'},
@@ -7850,6 +7944,7 @@ function applyLangText(){
   document.getElementById('langBtn').textContent = LANG_NAMES[lang] || 'English';
   updateLangMenu();
   updateDarkBtn();
+  try { if (typeof window.amrStatsRender === 'function') window.amrStatsRender(); } catch (e) {}
 }
 function applyLang(){
   applyLangText();
@@ -7931,6 +8026,438 @@ load();
 if (darkMode) document.body.classList.add('dark');
 if (needsUnlock()){ applyLangText(); showLock(); }
 else { applyLang(); updateRcDocStates(); resetIdleTimer(); }
+
+</script>
+<script>
+/* ============ Amr Mahdey Stats — anonymous visit counter + dashboard ============
+   CANONICAL SNIPPET v2 — inline this whole block into every app and site file.
+   Worker replaces hr and en only ('en' for apps, 'ar' for sites).
+   App IDs: nettools | hub | hr | cvbuilder | english | portal |
+            ccna | cvsite | jobsearch | hrpersonnel | freetools | portfolio |
+            appsstore | englishsite
+   LAYOUT (v2): matches the preview mockup "معاينة لوحة الإحصائيات"
+   (artifact m-yn-lwh-l-hsy-yt) — navy/gold, Arabic RTL: 4 cards
+   (total visits / today's visits / unique visitors / regions count),
+   bar chart (last 7 days), regions list with relative bars, regions-in-Egypt
+   block, per-app breakdown, age-brackets section in its natural empty state
+   with explanation. Mockup numbers were illustrative only; this dashboard
+   shows REAL data from the counter below — never invented numbers.
+   HONEST DEFINITIONS (do not change):
+   - Total / today's visits: cloud totals when readable, else local loads.
+   - Unique visitors: UNIQUE DEVICES TODAY from the cloud day document
+     (the counter dedupes one device once per day per app). Local-only the
+     card shows "–" + the uniqueNeedCloud note — a local count cannot know
+     other devices. Never show local loads as "unique visitors".
+   - Regions count: number of distinct timezones seen (approximate regions).
+     Region is an APPROXIMATION from device timezone + language — labelled
+     as such, never an exact country.
+   - Regions-in-Egypt: only the Cairo-timezone count can be shown; a
+     governorate breakdown is NOT available from timezone data (note says so).
+   - Age: NEVER collected, NEVER invented. The age section shows the 5
+     brackets with empty bars + the explanation note until Firebase Analytics
+     reports brackets (only once traffic is high enough).
+   RULES (do not break):
+   - ZERO network at page load. No fetch, no script injection, no console
+     output of any kind at load. Counting is local-only at load.
+   - Cloud (Firestore) + Firebase Analytics load ONLY on first user
+     interaction (pointerdown / keydown / scroll, once per load) or when the
+     Stats panel / Account panel opens. On a blocked network that attempt
+     costs 1 console error (Chromium logs any failed fetch — round-32
+     precedent, same as the Account panel); in production (online visitors)
+     it costs nothing. Never attempt twice in one load.
+   - Anonymous only: no IP, no identifiers, no personal data.
+   - All failures silent (try/catch everywhere, no console.* calls).
+   - localStorage key: amr-stats-v1 (shared per origin across all apps/sites).
+   - Firestore (only when reachable AND the stats rules are applied in the
+     console): stats-v1/{appId} {totalVisits, regions, updatedAt} and
+     stats-v1/{appId}/days/{YYYY-MM-DD} {visits, regions}. Cloud counts one
+     device once per day per app (local dedupe flag). If the rules are not
+     applied yet, writes are denied silently and the dashboard stays local.
+   - Firebase Analytics: only if FB_CONFIG.measurementId is set (Amr enables
+     Analytics in the console and gives the ID). Otherwise the dashboard
+     shows the analyticsOff note. No measurementId => no analytics fetch.
+   ========================================================================== */
+(function () {
+  var APP_ID = 'hr';
+  var DEFAULT_LANG = 'en';
+  var LS_KEY = 'amr-stats-v1';
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var cloudAttempted = false, cloudReady = false, analyticsDone = false;
+  var memFallback = null;
+  var cloudCache = null, cloudWeekCache = null;
+
+  var STRINGS = {
+    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', analyticsOff: 'تحليلات Firebase غير مفعّلة بعد — فعّل Analytics من الكونسول وأضف measurementId.', ageNote: 'الفئات العمرية (18-24، 25-34...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
+    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', analyticsOff: 'Firebase Analytics is not enabled yet — enable Analytics in the console and add the measurementId.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
+    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', analyticsOff: 'Firebase Analytics n\'est pas encore activé — activez Analytics dans la console et ajoutez le measurementId.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
+    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', analyticsOff: 'Firebase Analytics non è ancora attivo — attivalo dalla console e aggiungi il measurementId.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
+    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', analyticsOff: 'Firebase Analytics aún no está activado — actívalo en la consola y añade el measurementId.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
+    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', analyticsOff: 'Firebase Analytics ist noch nicht aktiviert — aktiviere Analytics in der Konsole und füge die measurementId hinzu.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
+    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', analyticsOff: 'Firebase Analytics henüz etkin değil — konsoldan Analytics\'i etkinleştirip measurementId ekleyin.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
+  };
+  var AGE_BRACKETS = ['18-24', '25-34', '35-44', '45-54', '55+'];
+  var APP_NAMES = { nettools: 'NetTools', hub: 'Job Hunt Hub', hr: 'HR', cvbuilder: 'CV Builder', english: 'English', portal: 'Portal', ccna: 'CCNA', cvsite: 'CV Builder site', jobsearch: 'Job Search', hrpersonnel: 'HR Personnel', freetools: 'Free Tools', portfolio: 'Portfolio', appsstore: 'Apps Store', englishsite: 'English Learn' };
+  var APP_IDS = ['nettools', 'hub', 'hr', 'cvbuilder', 'english', 'portal', 'ccna', 'cvsite', 'jobsearch', 'hrpersonnel', 'freetools', 'portfolio', 'appsstore', 'englishsite'];
+
+  function lang() {
+    try {
+      var l = localStorage.getItem('amr-lang-v1') || document.documentElement.lang || DEFAULT_LANG || 'ar';
+      l = String(l).toLowerCase().slice(0, 2);
+      return STRINGS[l] ? l : (DEFAULT_LANG === 'ar' ? 'ar' : 'en');
+    } catch (e) { return DEFAULT_LANG === 'ar' ? 'ar' : 'en'; }
+  }
+  function t(k) { var l = lang(); return (STRINGS[l] && STRINGS[l][k]) || STRINGS.en[k] || STRINGS.ar[k] || k; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } catch (e) { return 'unknown'; } }
+  function lastNDays(n) {
+    var out = [];
+    try {
+      var d = new Date();
+      for (var i = n - 1; i >= 0; i--) {
+        var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+        out.push(x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2));
+      }
+    } catch (e) {}
+    return out;
+  }
+  function regionInfo() {
+    var tz = 'unknown', lg = 'unknown';
+    try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'unknown'; } catch (e) {}
+    try { lg = navigator.language || 'unknown'; } catch (e) {}
+    return { tz: tz, lang: lg, key: String(tz).replace(/[^A-Za-z0-9]/g, '_') };
+  }
+
+  function loadStore() {
+    try { var raw = localStorage.getItem(LS_KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') return o; } } catch (e) {}
+    if (memFallback) return memFallback;
+    memFallback = { apps: {}, cloud: {} };
+    return memFallback;
+  }
+  function saveStore(o) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { memFallback = o; }
+  }
+  function appStore(o) {
+    if (!o.apps) o.apps = {};
+    if (!o.apps[APP_ID]) o.apps[APP_ID] = { total: 0, days: {}, regions: {} };
+    var a = o.apps[APP_ID];
+    if (typeof a.total !== 'number') a.total = 0;
+    if (!a.days) a.days = {};
+    if (!a.regions) a.regions = {};
+    return a;
+  }
+
+  /* Local counting — runs at load, no network. */
+  function recordLoad() {
+    try {
+      var o = loadStore(), a = appStore(o), r = regionInfo(), d = todayStr();
+      a.total += 1;
+      a.days[d] = (a.days[d] || 0) + 1;
+      a.regions[r.tz] = (a.regions[r.tz] || 0) + 1;
+      saveStore(o);
+    } catch (e) {}
+  }
+
+  function localStats() {
+    try {
+      var o = loadStore(), a = appStore(o), d = todayStr();
+      var days = Object.keys(a.days || {}).length;
+      var regions = [];
+      for (var k in a.regions) regions.push([k, a.regions[k]]);
+      regions.sort(function (x, y) { return y[1] - x[1]; });
+      return { total: a.total || 0, today: (a.days[d] || 0), days: days, regions: regions, daysMap: a.days || {} };
+    } catch (e) { return { total: 0, today: 0, days: 0, regions: [], daysMap: {} }; }
+  }
+
+  /* ---------- Cloud (on demand only) ---------- */
+  function fbConfig() {
+    try {
+      if (typeof FB_CONFIG !== 'undefined' && FB_CONFIG && FB_CONFIG.projectId) return FB_CONFIG;
+    } catch (e) {}
+    return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: 'G-TYVZG08KG7' };
+  }
+  function measurementId() { try { var c = fbConfig(); return c.measurementId || ''; } catch (e) { return ''; } }
+
+  function loadScript(src, next) {
+    try {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { next(true); };
+      s.onerror = function () { next(false); };
+      document.head.appendChild(s);
+    } catch (e) { next(false); }
+  }
+  function ensureFirebase(done) {
+    try {
+      if (typeof firebase !== 'undefined' && firebase && firebase.apps && firebase.apps.length) { done(true); return; }
+      if (typeof fbLoadCloud === 'function') { try { fbLoadCloud(function (ok) { done(!!ok); }); return; } catch (e) {} }
+      /* Own minimal loader (files without fbLoadCloud): probe first so a
+         blocked network fails silently without creating <script> tags. */
+      var sig = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(5000) : undefined;
+      var cfg = fbConfig();
+      fetch(SDK + 'firebase-app-compat.js', { method: 'GET', mode: 'no-cors', signal: sig }).then(function () {
+        loadScript(SDK + 'firebase-app-compat.js', function (ok1) {
+          if (!ok1) { done(false); return; }
+          loadScript(SDK + 'firebase-auth-compat.js', function (ok2) {
+            if (!ok2) { done(false); return; }
+            loadScript(SDK + 'firebase-firestore-compat.js', function (ok3) {
+              if (!ok3) { done(false); return; }
+              try {
+                if (!firebase.apps.length) firebase.initializeApp(cfg);
+                if (typeof fbInit === 'function') { try { fbInit(); } catch (e) {} }
+                done(true);
+              } catch (e) { done(false); }
+            });
+          });
+        });
+      }).catch(function () { done(false); });
+    } catch (e) { done(false); }
+  }
+  function ensureAnalytics() {
+    if (analyticsDone) return;
+    analyticsDone = true;
+    try {
+      if (!measurementId()) return;
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      if (typeof firebase.analytics === 'function') {
+        try { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } catch (e) {}
+        return;
+      }
+      loadScript(SDK + 'firebase-analytics-compat.js', function (ok) {
+        try { if (ok && typeof firebase.analytics === 'function') { firebase.analytics(); firebase.analytics().logEvent('page_view', { app: APP_ID }); } } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  function syncCloudVisit() {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+      var o = loadStore();
+      if (!o.cloud) o.cloud = {};
+      var d = todayStr();
+      if (o.cloud[APP_ID] === d) return; /* already counted this device today */
+      var db = firebase.firestore();
+      var inc = firebase.firestore.FieldValue.increment(1);
+      var ts = firebase.firestore.FieldValue.serverTimestamp();
+      var r = regionInfo();
+      var rollup = { totalVisits: inc, updatedAt: ts };
+      rollup['regions.' + r.key] = inc;
+      var day = { visits: inc };
+      day['regions.' + r.key] = inc;
+      var b = db.batch();
+      b.set(db.collection('stats-v1').doc(APP_ID), rollup, { merge: true });
+      b.set(db.collection('stats-v1').doc(APP_ID).collection('days').doc(d), day, { merge: true });
+      b.commit().then(function () {
+        try { o.cloud[APP_ID] = d; saveStore(o); } catch (e) {}
+        try { renderAll(); } catch (e) {}
+      }).catch(function () { /* rules not applied / offline: stay local-only, silent */ });
+    } catch (e) {}
+  }
+
+  function readCloud(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var d = todayStr();
+      db.collection('stats-v1').doc(APP_ID).get().then(function (snap) {
+        var roll = snap && snap.exists ? snap.data() : null;
+        db.collection('stats-v1').doc(APP_ID).collection('days').doc(d).get().then(function (dsnap) {
+          var day = dsnap && dsnap.exists ? dsnap.data() : null;
+          cb({ total: roll && typeof roll.totalVisits === 'number' ? roll.totalVisits : 0, today: day && typeof day.visits === 'number' ? day.visits : 0, regions: roll && roll.regions ? roll.regions : {}, hasData: !!(roll || day) });
+        }).catch(function () { cb(roll ? { total: roll.totalVisits || 0, today: 0, regions: roll.regions || {}, hasData: true } : null); });
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+  function readCloudWeek(cb) {
+    try {
+      if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) { cb(null); return; }
+      var db = firebase.firestore();
+      var days = lastNDays(7);
+      var col = db.collection('stats-v1').doc(APP_ID).collection('days');
+      var jobs = days.map(function (dd) { return col.doc(dd).get(); });
+      Promise.all(jobs).then(function (snaps) {
+        var vals = [], any = false;
+        for (var i = 0; i < snaps.length; i++) {
+          var v = 0;
+          try { if (snaps[i] && snaps[i].exists && typeof snaps[i].data().visits === 'number') { v = snaps[i].data().visits; any = true; } } catch (e) {}
+          vals.push(v);
+        }
+        cb(any ? { days: days, values: vals } : null);
+      }).catch(function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+
+  function cloudNow() {
+    if (cloudAttempted) { try { renderAll(); } catch (e) {} return; }
+    cloudAttempted = true;
+    try {
+      ensureFirebase(function (ok) {
+        try {
+          if (ok) {
+            cloudReady = true; ensureAnalytics(); syncCloudVisit();
+            readCloud(function (c) { try { cloudCache = c; renderAll(); } catch (e) {} });
+            readCloudWeek(function (w) { try { cloudWeekCache = w; renderAll(); } catch (e) {} });
+          } else { try { renderAll(); } catch (e) {} }
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- Dashboard rendering (mockup layout) ---------- */
+  function statCard(label, val, sub) {
+    return '<div class="amr-stats-card"><div class="amr-stats-num">' + esc(val) + '</div><div class="amr-stats-lbl">' + esc(label) + '</div>' + (sub ? '<div class="amr-stats-sub">' + esc(sub) + '</div>' : '') + '</div>';
+  }
+  function barRows(items, maxVal) {
+    /* items: [[label, value]] — relative bars, value labels. */
+    if (!items || !items.length) return '<p class="amr-stats-empty">' + esc(t('noVisitsYet')) + '</p>';
+    var max = maxVal || 0;
+    for (var i = 0; i < items.length; i++) if (items[i][1] > max) max = items[i][1];
+    if (max <= 0) max = 1;
+    var h = '<ul class="amr-stats-bars">';
+    for (var j = 0; j < items.length; j++) {
+      var w = Math.round((items[j][1] / max) * 100);
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(items[j][0]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:' + w + '%"></span></span><b>' + items[j][1] + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function chartHtml(L) {
+    var days = lastNDays(7);
+    var vals = [], srcLocal = true;
+    if (cloudWeekCache && cloudWeekCache.values) { vals = cloudWeekCache.values; srcLocal = false; }
+    else { for (var i = 0; i < days.length; i++) vals.push((L.daysMap[days[i]] || 0)); }
+    var max = 0;
+    for (var j = 0; j < vals.length; j++) if (vals[j] > max) max = vals[j];
+    if (max <= 0) max = 1;
+    var h = '<h4>' + esc(t('last7Days')) + ' <span class="amr-stats-sub">(' + esc(srcLocal ? t('thisDevice') : t('allDevices')) + ')</span></h4><div class="amr-stats-chart">';
+    for (var k = 0; k < days.length; k++) {
+      var pct = Math.round((vals[k] / max) * 100);
+      h += '<div class="amr-stats-chart-col"><span class="amr-stats-chart-val">' + vals[k] + '</span><span class="amr-stats-chart-bar" style="height:' + Math.max(pct, 2) + '%"></span><span class="amr-stats-chart-lbl">' + esc(days[k].slice(5)) + '</span></div>';
+    }
+    return h + '</div>';
+  }
+  function ageHtml() {
+    var h = '<h4>' + esc(t('ageTitle')) + '</h4><ul class="amr-stats-agebars">';
+    for (var i = 0; i < AGE_BRACKETS.length; i++) {
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(AGE_BRACKETS[i]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:0%"></span></span><b>–</b></li>';
+    }
+    return h + '</ul><p class="amr-stats-age">' + esc(t('ageNote')) + '</p>';
+  }
+  function egyptHtml(regions) {
+    var cairo = 0;
+    for (var i = 0; i < regions.length; i++) if (regions[i][0] === 'Africa/Cairo') cairo = regions[i][1];
+    if (!cairo) return '';
+    return '<h4>' + esc(t('egyptRegions')) + '</h4><ul class="amr-stats-bars"><li><span class="amr-stats-bar-lbl">' + esc(t('cairoLabel')) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:100%"></span></span><b>' + cairo + '</b></li></ul><p class="amr-stats-note">' + esc(t('egyptNote')) + '</p>';
+  }
+  function perAppHtml(store) {
+    var h = '<ul class="amr-stats-bars">';
+    for (var i = 0; i < APP_IDS.length; i++) {
+      var a = store.apps && store.apps[APP_IDS[i]];
+      h += '<li><span class="amr-stats-bar-lbl">' + esc(APP_NAMES[APP_IDS[i]] || APP_IDS[i]) + '</span><b>' + (a ? (a.total || 0) : 0) + ' ' + esc(t('visits')) + '</b></li>';
+    }
+    return h + '</ul>';
+  }
+  function cloudRegionsObj(obj) {
+    var out = [];
+    try { for (var k in obj) out.push([k.replace(/_/g, '/'), obj[k]]); } catch (e) {}
+    out.sort(function (x, y) { return y[1] - x[1]; });
+    return out.slice(0, 5);
+  }
+  function renderInto(el) {
+    try {
+      if (!el) return;
+      var L = localStats();
+      var store = loadStore();
+      var mid = measurementId();
+      var c = cloudCache;
+      var total = (c && c.hasData) ? c.total : L.total;
+      var today = (c && c.hasData) ? c.today : L.today;
+      var unique = (c && c.hasData) ? c.today : '–';
+      var regions = (c && c.hasData && c.regions) ? cloudRegionsObj(c.regions) : L.regions.slice(0, 5);
+      var regionCount = (c && c.hasData && c.regions) ? Object.keys(c.regions).length : L.regions.length;
+      var src = (c && c.hasData) ? t('allDevices') : t('thisDevice');
+
+      var h = '<div class="amr-stats" dir="auto">';
+      h += '<h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<p class="amr-stats-daysline">' + esc(t('daysVisited')) + ': <b>' + L.days + '</b> · ' + esc(src) + '</p>';
+      h += '<div class="amr-stats-cards">';
+      h += statCard(t('totalVisits'), total, src);
+      h += statCard(t('todayVisits'), today, src);
+      h += statCard(t('uniqueVisitors'), unique, (c && c.hasData) ? '' : t('uniqueNeedCloud'));
+      h += statCard(t('regionsCount'), regionCount, '');
+      h += '</div>';
+      h += chartHtml(L);
+      h += '<h4>' + esc(t('region')) + '</h4>' + barRows(regions);
+      h += egyptHtml(regions);
+      h += '<h4>' + esc(APP_NAMES[APP_ID] || APP_ID) + ' — ' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud>';
+      if (!cloudReady) h += '<p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>';
+      else h += '<p class="amr-stats-note">' + esc(t('cloudNote')) + '</p>';
+      h += '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+  }
+  function renderAggregate(el) {
+    try {
+      var store = loadStore();
+      var mid = measurementId();
+      var tot = 0, tod = 0, d = todayStr();
+      for (var k in (store.apps || {})) { tot += (store.apps[k].total || 0); tod += ((store.apps[k].days && store.apps[k].days[d]) || 0); }
+      var h = '<div class="amr-stats" dir="auto"><h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
+      h += '<div class="amr-stats-cards">'
+        + statCard(t('totalVisits'), tot, t('thisDevice'))
+        + statCard(t('todayVisits'), tod, t('thisDevice'))
+        + statCard(t('uniqueVisitors'), '–', t('uniqueNeedCloud'))
+        + statCard(t('regionsCount'), countRegions(store), '')
+        + '</div>';
+      h += '<h4>' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
+      h += ageHtml();
+      h += '<div class="amr-stats-cloud" data-amr-stats-cloud><p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>'
+        + '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
+      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
+      h += '</div>';
+      el.innerHTML = h;
+      var btn = el.querySelector('[data-amr-stats-refresh]');
+      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+    } catch (e) {}
+    function countRegions(s) { var seen = {}; try { for (var k in (s.apps || {})) { var r = s.apps[k].regions || {}; for (var z in r) seen[z] = 1; } } catch (e) {} var n = 0; for (var q in seen) n++; return n; }
+  }
+  function renderAll() {
+    try {
+      var els = document.querySelectorAll('[data-amr-stats]');
+      for (var i = 0; i < els.length; i++) renderInto(els[i]);
+      var aggs = document.querySelectorAll('[data-amr-stats-all]');
+      for (var j = 0; j < aggs.length; j++) renderAggregate(aggs[j]);
+    } catch (e) {}
+  }
+
+  /* Init: record the visit locally, render any stats containers, arm the
+     one-time first-interaction cloud trigger. No network here. */
+  try { recordLoad(); } catch (e) {}
+  try {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { try { renderAll(); } catch (e) {} });
+    } else { renderAll(); }
+  } catch (e) {}
+  try {
+    var armed = false;
+    var arm = function () {
+      if (armed) return; armed = true;
+      try { cloudNow(); } catch (e) {}
+    };
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('pointerdown', arm, { once: true, passive: true });
+      window.addEventListener('keydown', arm, { once: true });
+      window.addEventListener('scroll', arm, { once: true, passive: true });
+    }
+    window.amrStatsCloudNow = function () { try { cloudNow(); } catch (e) {} };
+    window.amrStatsRender = function () { try { renderAll(); } catch (e) {} };
+    window.amrStatsAppId = APP_ID;
+  } catch (e) {}
+})();
 
 </script>
 </body>
