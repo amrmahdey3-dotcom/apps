@@ -65,7 +65,7 @@ nav button.on{color:var(--brand);font-weight:700}
 nav button.on::after{content:"";position:absolute;bottom:0;inset-inline:12px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
 .ic{width:18px;height:18px;flex:none}
 nav button .ic{width:20px;height:20px}
-button.b .ic,button.g .ic,button.s .ic,button.x .ic,.btn .ic,.btn-primary .ic,.btn-ghost .ic,.btn-secondary .ic,.btn-danger .ic,.view-toggle button .ic{width:18px;height:18px}
+button.b .ic,button.g .ic,button.s .ic,button.x .ic,.btn .ic,.view-toggle button .ic{width:18px;height:18px}
 main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
 .tab{display:none}
 .tab.on{display:block}
@@ -83,23 +83,23 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 /* Canonical .btn variants (T7) — button.b/.g/.s/.x stay as working aliases */
-button.b,.btn,.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:var(--white);border:0;border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
-button.b:hover,.btn:hover,.btn-primary:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-button.b:active,.btn:active,.btn-primary:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
-button.s,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
-button.s:hover,.btn-secondary:hover{background:var(--surface);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-button.s:active,.btn-secondary:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
-button.g,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:background-color .15s ease,transform .15s ease,box-shadow .15s ease}
-button.g:hover,.btn-ghost:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-button.g:active,.btn-ghost:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
-button.x,.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
-button.x:hover,.btn-danger:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-button.x:active,.btn-danger:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
-button.b.sm,button.g.sm,button.s.sm,button.x.sm,.btn.sm,.btn-primary.sm,.btn-ghost.sm,.btn-secondary.sm,.btn-danger.sm{height:32px;padding:0 12px;font-size:13px}
-button.b:disabled,button.g:disabled,button.s:disabled,button.x:disabled,.btn:disabled,.btn-primary:disabled,.btn-ghost:disabled,.btn-secondary:disabled,.btn-danger:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
-button.b:disabled:hover,.btn:disabled:hover,.btn-primary:disabled:hover{background:var(--brand);transform:none;box-shadow:var(--shadow-sm)}
-button.g:disabled:hover,button.s:disabled:hover,.btn-ghost:disabled:hover,.btn-secondary:disabled:hover{background:var(--surface-2);transform:none;box-shadow:var(--shadow-sm)}
-button.x:disabled:hover,.btn-danger:disabled:hover{background:var(--surface);transform:none;box-shadow:var(--shadow-sm)}
+button.b,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:var(--white);border:0;border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+button.b:hover,.btn:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.b:active,.btn:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.s{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+button.s:hover{background:var(--surface);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.s:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.g{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:background-color .15s ease,transform .15s ease,box-shadow .15s ease}
+button.g:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.g:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.x{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+button.x:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+button.x:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+button.b.sm,button.g.sm,button.s.sm,button.x.sm,.btn.sm{height:32px;padding:0 12px;font-size:13px}
+button.b:disabled,button.g:disabled,button.s:disabled,button.x:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
+button.b:disabled:hover,.btn:disabled:hover{background:var(--brand);transform:none;box-shadow:var(--shadow-sm)}
+button.g:disabled:hover,button.s:disabled:hover{background:var(--surface-2);transform:none;box-shadow:var(--shadow-sm)}
+button.x:disabled:hover{background:var(--surface);transform:none;box-shadow:var(--shadow-sm)}
 .item{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-bottom:12px;background:var(--surface-2)}
 .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 14px;font-size:13px;margin-bottom:14px;color:var(--warn)}
 .gv-box{border-radius:var(--r-md);padding:14px 16px;font-size:15px;margin:12px 0}
@@ -160,7 +160,6 @@ tr.soon td{background:var(--soon-bg)}
 .check-list input{width:auto;height:auto;margin-top:3px}
 .qa textarea{min-height:56px}
 tr.flash td{outline:2px solid var(--brand);outline-offset:-2px}
-.app-note{text-align:center;font-size:12px;color:var(--muted);background:var(--surface);border-bottom:1px solid var(--line);margin:0;padding:8px 12px}
 #noapps{background:var(--surface-2);border:1.5px dashed var(--line-strong);border-radius:var(--r-lg);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}
 .page-head{margin:0 0 16px}
 .page-head h2{font-size:var(--fs-section);font-weight:700;margin:0 0 4px}
@@ -180,7 +179,6 @@ footer .foot-rights{display:block;margin-top:6px;font-size:12px;font-weight:400;
 #paperwrap{position:sticky;top:124px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
 /* CV paper */
-#paperwrap{position:sticky;top:124px}
 #cv{background:#fff;color:#1b2430;padding:34px 38px;box-shadow:0 2px 14px rgba(0,0,0,.12);font:12.5px/1.45 Calibri,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
 #cv h1{margin:0;font-size:26px;letter-spacing:.3px;color:#14365f}
 #cv .t{font-size:14px;color:#1f4e8c;font-weight:600;margin-bottom:4px}
@@ -213,14 +211,14 @@ footer .foot-rights{display:block;margin-top:6px;font-size:12px;font-weight:400;
   #paperwrap{top:56px}
 }
 @media (max-width:640px),(pointer:coarse){
-  button.b,button.g,button.s,button.x,.btn,.btn-primary,.btn-ghost,.btn-secondary,.btn-danger,.theme-btn,.fbtns button,.view-toggle button{min-height:44px}
+  button.b,button.g,button.s,button.x,.btn,.theme-btn,.fbtns button,.view-toggle button{min-height:44px}
   input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
 }
 @media print{
  @page{size:A4;margin:12mm}
  body{background:#fff}
  body.dark{--bg:#fff;--surface:#fff;--ink:#1b2430;--muted:#667085;--line:#e3e7ee}
- header,nav,footer,.app-note,.noprint,#tab-profile .edit{display:none!important}
+ header,nav,footer,.noprint,#tab-profile .edit{display:none!important}
  .tab{display:none!important}
  #tab-profile{display:block!important}
  .grid{display:block}
@@ -301,7 +299,7 @@ body.locked{overflow:hidden}
   /* Tablets (768px iPad portrait and similar) are touch devices even when
      the browser reports a fine pointer: 44px targets from 1024px down. */
   @media (max-width:1024px){
-    button.b,button.g,button.s,button.x,.btn,.btn-primary,.btn-ghost,.btn-secondary,.btn-danger,.theme-btn,.fbtns button,.view-toggle button{min-height:44px}
+    button.b,button.g,button.s,button.x,.btn,.theme-btn,.fbtns button,.view-toggle button{min-height:44px}
     input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
   }
   /* iOS zooms the page when an input's font is under 16px: keep form text
@@ -343,7 +341,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(min-width:1280px){main{max-width:var(--container-wide)}}
 @media(min-width:1920px){main{max-width:var(--container-xl)}}
 @media(max-width:640px){input,select,textarea{font-size:16px}}
-@media(max-width:768px){button.b,button.g,button.s,button.x,.btn,.btn-ghost,.btn-danger{min-height:44px}}
+@media(max-width:768px){button.b,button.g,button.s,button.x,.btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
 .tw thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
 .r28-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -359,11 +357,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .r28-progress{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
 .r28-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:var(--r-sm)}
 .r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin:12px 0;border:1px solid var(--line)}
-.r28-alert.is-good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
-.r28-alert.is-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
-.r28-alert.is-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
-.r28-alert.is-info{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
-.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
 .r28-modal-overlay{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;background:rgba(10,27,51,.6);padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
 .r28-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
 .r28-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -372,19 +365,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .r28-modal-foot{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
 .r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
 .r28-toast.show{opacity:1;transform:translate(-50%,0)}
-.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
-.r28-switch input{position:absolute;opacity:0;width:1px;height:1px}
-.r28-switch .track{width:48px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background var(--ease);flex:none}
-.r28-switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--ease)}
-.r28-switch input:checked+.track{background:var(--brand)}
-.r28-switch input:checked+.track::after{transform:translateX(20px)}
-[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
-.r28-switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
-.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font:600 12px/1.5 var(--font)}
-.r28-demo-preview{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface-2)}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview{background:#0b1424;color:#e6edf5}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-alert.is-info{background:#0c2f45;color:#e6edf5}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-model{background:#152238;color:#e6edf5;border-color:#27394f}
 
 </style></head><body>
 <div id="lockOverlay">
@@ -759,7 +739,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  <label style="margin-top:12px">Restore from backup file</label><input type="file" accept=".json" onchange="importJSON(this)">
  <p class="btn-row"><button class="x" onclick="clearAllData()">Clear all data</button></p></div>
 <div class="card"><h2 data-en="Entities" data-ar="الجهات">Entities</h2>
- <p style="font-size:13px;color:var(--muted);margin:0 0 12px" data-en="Entities (factories, companies and other places) share the same apps — each entity has its own job-hunt workspace. Your current data automatically became “Factory 1”. Empty entities never count in any report or export. The backup in the card above is always for the current entity." data-ar="الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — ولكل جهة مساحة بحث عن عمل خاصة بها. بياناتك الحالية أصبحت «المصنع 1» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير. النسخة الاحتياطية في البطاقة أعلاه دائماً للجهة الحالية.">Entities (factories, companies and other places) share the same apps — each entity has its own job-hunt workspace. Your current data automatically became “Factory 1”. Empty entities never count in any report or export. The backup in the card above is always for the current entity.</p>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 12px" data-en="Entities (factories, companies and other places) share the same apps — each entity has its own job-hunt workspace. Your current data automatically became “الهوائي”. Empty entities never count in any report or export. The backup in the card above is always for the current entity." data-ar="الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — ولكل جهة مساحة بحث عن عمل خاصة بها. بياناتك الحالية أصبحت «الهوائي» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير. النسخة الاحتياطية في البطاقة أعلاه دائماً للجهة الحالية.">Entities (factories, companies and other places) share the same apps — each entity has its own job-hunt workspace. Your current data automatically became “الهوائي”. Empty entities never count in any report or export. The backup in the card above is always for the current entity.</p>
  <p><strong id="hubEntCurrent"></strong></p>
  <div class="row"><div><label data-en="Entity name" data-ar="اسم الجهة">Entity name</label><input id="hubEntName" type="text"></div><div><label data-en="Entity type" data-ar="نوع الجهة">Entity type</label><select id="hubEntType"><option value="factory" data-en="Factory" data-ar="مصنع">Factory</option><option value="company" data-en="Company" data-ar="شركة">Company</option><option value="other" data-en="Other place" data-ar="مكان آخر">Other place</option></select></div></div>
  <p style="margin:10px 0 0"><button class="b" onclick="hubEntRename();hubEntChangeType()" data-en="Save name &amp; type" data-ar="حفظ الاسم والنوع">Save name &amp; type</button></p>
@@ -1054,89 +1034,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
    Hub had no i18n system, so this module adds one following the NetTools
    data-en/data-ar pattern: any element with data-en gets data-fr/it/es/de/tr
    attributes; applyLang7() picks the requested language with fallback
-   (requested -> EN -> AR). JS-rendered strings (theme button) and the
-   data-i18n keys use the HUB_I18N dictionary below. The choice is saved in
+   (requested -> EN -> AR). JS-rendered strings (theme button) use the
+   HUB_I18N dictionary below (theme labels only). The choice is saved in
    the shared key 'amr-lang-v1' (same key in all three apps). Default
-   language stays 'en' (Hub's original language) until the user picks one.
+   language is 'en' until the user picks one.
    Adding a language later: one new dict file in dicts/hub/<lang>.json +
    one entry in HUB_LANGS7 / HUB_LANG_NAMES (see TRANSLATION_COVERAGE.md). */
 var HUB_LANGS7 = ['ar', 'en', 'fr', 'it', 'es', 'de', 'tr'];
 var HUB_LANG_NAMES = {ar:'العربية', en:'English', fr:'Français', it:'Italiano', es:'Español', de:'Deutsch', tr:'Türkçe'};
 var HUB_LANG_KEY = 'amr-lang-v1';
 var HUB_I18N = {
-  'hub.header.sub': {ar:'أدخل معلوماتك مرة واحدة. سيرتك الذاتية وطلباتك وحساباتك تبقى مترابطة. كل شيء محفوظ في هذا المتصفح فقط.', en:'Enter your information once. Your CV, applications and accounts stay linked. Everything is saved only in this browser.', fr:'Saisissez vos informations une seule fois. Votre CV, vos candidatures et vos comptes restent liés. Tout est enregistré uniquement dans ce navigateur.', it:'Inserisci le tue informazioni una sola volta. Il tuo CV, le tue candidature e i tuoi account restano collegati. Tutto viene salvato solo in questo browser.', es:'Introduce tu información una sola vez. Tu CV, tus solicitudes y tus cuentas quedan vinculados. Todo se guarda solo en este navegador.', de:'Gib deine Daten einmal ein. Dein Lebenslauf, deine Bewerbungen und deine Konten bleiben verknüpft. Alles wird nur in diesem Browser gespeichert.', tr:'Bilgilerini bir kez gir. CV\'n, başvuruların ve hesapların bağlı kalır. Her şey yalnızca bu tarayıcıda saklanır.'},
-  'hub.nav.accts': {ar:'الحسابات', en:'Accounts', fr:'Comptes', it:'Account', es:'Cuentas', de:'Konten', tr:'Hesaplar'},
-  'hub.nav.analytics': {ar:'التحليلات', en:'Analytics', fr:'Statistiques', it:'Statistiche', es:'Estadísticas', de:'Statistiken', tr:'İstatistikler'},
-  'hub.nav.apps': {ar:'الطلبات', en:'Applications', fr:'Candidatures', it:'Candidature', es:'Solicitudes', de:'Bewerbungen', tr:'Başvurular'},
-  'hub.nav.ats': {ar:'فحص ATS', en:'ATS Check', fr:'Vérification ATS', it:'Verifica ATS', es:'Revisión ATS', de:'ATS-Prüfung', tr:'ATS Kontrolü'},
-  'hub.nav.biz': {ar:'الملف المهني', en:'Business Profile', fr:'Profil professionnel', it:'Profilo professionale', es:'Perfil profesional', de:'Berufliches Profil', tr:'İş Profili'},
-  'hub.nav.cal': {ar:'تقويم المقابلات', en:'Interview Calendar', fr:'Calendrier des entretiens', it:'Calendario dei colloqui', es:'Calendario de entrevistas', de:'Kalender für Vorstellungsgespräche', tr:'Mülakat Takvimi'},
-  'hub.nav.contacts': {ar:'جهات الاتصال', en:'Contacts', fr:'Contacts', it:'Contatti', es:'Contactos', de:'Kontakte', tr:'Kişiler'},
-  'hub.nav.data': {ar:'النسخ الاحتياطي', en:'Backup', fr:'Sauvegarde', it:'Backup', es:'Copia de seguridad', de:'Sicherung', tr:'Yedekleme'},
-  'hub.nav.followup': {ar:'رسائل المتابعة', en:'Follow-up Emails', fr:'E-mails de suivi', it:'E-mail di follow-up', es:'Correos de seguimiento', de:'Follow-up-E-Mails', tr:'Takip E-postaları'},
-  'hub.nav.guide': {ar:'كيف تستخدم التطبيق', en:'How to Use', fr:'Mode d\'emploi', it:'Come si usa', es:'Cómo usarla', de:'Anleitung', tr:'Nasıl Kullanılır'},
-  'hub.nav.home': {ar:'الرئيسية', en:'Home', fr:'Accueil', it:'Home', es:'Inicio', de:'Startseite', tr:'Ana Sayfa'},
-  'hub.nav.iv': {ar:'المقابلات', en:'Interviews', fr:'Entretiens', it:'Colloqui', es:'Entrevistas', de:'Vorstellungsgespräche', tr:'Mülakatlar'},
-  'hub.nav.li': {ar:'لينكدإن', en:'LinkedIn', fr:'LinkedIn', it:'LinkedIn', es:'LinkedIn', de:'LinkedIn', tr:'LinkedIn'},
-  'hub.nav.practice': {ar:'التدريب', en:'Practice', fr:'Entraînement', it:'Esercitazione', es:'Práctica', de:'Übung', tr:'Alıştırma'},
-  'hub.nav.prep': {ar:'التحضير للمقابلات', en:'Interview Prep', fr:'Préparation aux entretiens', it:'Preparazione ai colloqui', es:'Preparación de entrevistas', de:'Vorbereitung auf Vorstellungsgespräche', tr:'Mülakat Hazırlığı'},
-  'hub.nav.profile': {ar:'الملف الشخصي والسيرة الذاتية', en:'Profile & CV', fr:'Profil et CV', it:'Profilo e CV', es:'Perfil y CV', de:'Profil und Lebenslauf', tr:'Profil ve CV'},
-  'hub.nav.refs': {ar:'التوصيات', en:'References', fr:'Références', it:'Referenze', es:'Referencias', de:'Referenzen', tr:'Referanslar'},
-  'hub.nav.salary': {ar:'الراتب', en:'Salary', fr:'Salaire', it:'Stipendio', es:'Salario', de:'Gehalt', tr:'Maaş'},
-  'hub.nav.gulf': {ar:'جاهزية الخليج', en:'Gulf Readiness'},
-  'hub.nav.searches': {ar:'عمليات البحث المحفوظة', en:'Saved Searches', fr:'Recherches enregistrées', it:'Ricerche salvate', es:'Búsquedas guardadas', de:'Gespeicherte Suchen', tr:'Kayıtlı Aramalar'},
-  'hub.nav.star': {ar:'إجابات STAR', en:'STAR Answers', fr:'Réponses STAR', it:'Risposte STAR', es:'Respuestas STAR', de:'STAR-Antworten', tr:'STAR Cevapları'},
-  'hub.nav.tpls': {ar:'قوالب البريد', en:'Email Templates', fr:'Modèles d\'e-mails', it:'Modelli di e-mail', es:'Plantillas de correo', de:'E-Mail-Vorlagen', tr:'E-posta Şablonları'},
-  'hub.nav.weekly': {ar:'الخطة الأسبوعية', en:'Weekly Plan', fr:'Plan hebdomadaire', it:'Piano settimanale', es:'Plan semanal', de:'Wochenplan', tr:'Haftalık Plan'},
-  'hub.nav.whatsnew': {ar:'ما الجديد', en:'What\'s New', fr:'Nouveautés', it:'Novità', es:'Novedades', de:'Neuigkeiten', tr:'Yenilikler'},
-  'hub.tab.accts.sub': {ar:'مواقع التوظيف وبيانات الدخول — روابط وملاحظات فقط، وليست كلمات مرور أبداً.', en:'Job sites and logins — links and notes only, never passwords.', fr:'Sites d\'emploi et identifiants — liens et notes uniquement, jamais de mots de passe.', it:'Siti di lavoro e accessi — solo link e note, mai password.', es:'Sitios de empleo e inicios de sesión — solo enlaces y notas, nunca contraseñas.', de:'Jobseiten und Logins — nur Links und Notizen, niemals Passwörter.', tr:'İş siteleri ve girişler — yalnızca bağlantılar ve notlar, asla şifreler.'},
-  'hub.tab.accts.title': {ar:'الحسابات', en:'Accounts', fr:'Comptes', it:'Account', es:'Cuentas', de:'Konten', tr:'Hesaplar'},
-  'hub.tab.analytics.sub': {ar:'بحثك عن عمل في لمحة، يُحسب مباشرة من طلباتك.', en:'Your job search at a glance, computed live from your applications.', fr:'Votre recherche d\'emploi en un coup d\'œil, calculée en direct à partir de vos candidatures.', it:'La tua ricerca di lavoro a colpo d\'occhio, calcolata in tempo reale dalle tue candidature.', es:'Tu búsqueda de empleo de un vistazo, calculada en vivo a partir de tus solicitudes.', de:'Deine Jobsuche auf einen Blick, live aus deinen Bewerbungen berechnet.', tr:'İş araman bir bakışta, başvurularından canlı hesaplanır.'},
-  'hub.tab.analytics.title': {ar:'التحليلات', en:'Analytics', fr:'Statistiques', it:'Statistiche', es:'Estadísticas', de:'Statistiken', tr:'İstatistikler'},
-  'hub.tab.apps.sub': {ar:'تتبّع كل طلب ومتابعة وموعد نهائي في مكان واحد.', en:'Track every application, follow-up and deadline in one place.', fr:'Suivez chaque candidature, chaque suivi et chaque échéance au même endroit.', it:'Tieni traccia di ogni candidatura, follow-up e scadenza in un unico posto.', es:'Sigue cada solicitud, seguimiento y fecha límite en un solo lugar.', de:'Verfolge jede Bewerbung, jedes Follow-up und jede Frist an einem Ort.', tr:'Her başvuruyu, takibi ve son tarihi tek yerden izle.'},
-  'hub.tab.apps.title': {ar:'الطلبات', en:'Applications', fr:'Candidatures', it:'Candidature', es:'Solicitudes', de:'Bewerbungen', tr:'Başvurular'},
-  'hub.tab.ats.sub': {ar:'قارن سيرتك الذاتية بوصف وظيفي وشاهد ما ينقصها.', en:'Compare your CV with a job description and see what is missing.', fr:'Comparez votre CV avec une offre d\'emploi et voyez ce qui manque.', it:'Confronta il tuo CV con un annuncio di lavoro e vedi cosa manca.', es:'Compara tu CV con una descripción de puesto y ve qué falta.', de:'Vergleiche deinen Lebenslauf mit einer Stellenbeschreibung und sieh, was fehlt.', tr:'CV\'ni bir iş tanımıyla karşılaştır ve neyin eksik olduğunu gör.'},
-  'hub.tab.ats.title': {ar:'فحص ATS', en:'ATS Check', fr:'Vérification ATS', it:'Verifica ATS', es:'Revisión ATS', de:'ATS-Prüfung', tr:'ATS Kontrolü'},
-  'hub.tab.biz.sub': {ar:'ابنِ ملفك المهني — العنوان ونبذة عنك والمهارات والمشاريع والشهادات والتوصيات — جاهزاً للاستخدام على لينكدإن وسيرتك الذاتية.', en:'Build your professional profile — headline, About, skills, projects, certifications and recommendations — ready to use on LinkedIn and your CV.', fr:'Construisez votre profil professionnel — titre, À propos, compétences, projets, certifications et recommandations — prêt à utiliser sur LinkedIn et votre CV.', it:'Costruisci il tuo profilo professionale — titolo, Informazioni, competenze, progetti, certificazioni e referenze — pronto per LinkedIn e il tuo CV.', es:'Crea tu perfil profesional — titular, Sobre mí, habilidades, proyectos, certificados y recomendaciones — listo para usar en LinkedIn y tu CV.', de:'Baue dein berufliches Profil auf — Titel, Über mich, Fähigkeiten, Projekte, Zertifikate und Empfehlungen — bereit für LinkedIn und deinen Lebenslauf.', tr:'Profesyonel profilini oluştur — başlık, Hakkında, beceriler, projeler, sertifikalar ve tavsiyeler — LinkedIn ve CV\'n için hazır.'},
-  'hub.tab.biz.title': {ar:'الملف المهني', en:'Business Profile', fr:'Profil professionnel', it:'Profilo professionale', es:'Perfil profesional', de:'Berufliches Profil', tr:'İş Profili'},
-  'hub.tab.cal.sub': {ar:'المقابلات القادمة وروابط الاجتماعات والتذكيرات — في مكان واحد.', en:'Upcoming interviews, meeting links and reminders — in one place.', fr:'Entretiens à venir, liens de réunion et rappels — au même endroit.', it:'Colloqui in arrivo, link alle riunioni e promemoria — in un unico posto.', es:'Próximas entrevistas, enlaces de reunión y recordatorios — en un solo lugar.', de:'Anstehende Vorstellungsgespräche, Meeting-Links und Erinnerungen — an einem Ort.', tr:'Yaklaşan mülakatlar, toplantı bağlantıları ve hatırlatmalar — tek yerde.'},
-  'hub.tab.cal.title': {ar:'تقويم المقابلات', en:'Interview Calendar', fr:'Calendrier des entretiens', it:'Calendario dei colloqui', es:'Calendario de entrevistas', de:'Kalender für Vorstellungsgespräche', tr:'Mülakat Takvimi'},
-  'hub.tab.contacts.sub': {ar:'مسؤولو التوظيف ومديرو التوظيف وغيرهم من العاملين في الـ IT الذين تقابلهم.', en:'Recruiters, hiring managers and other IT people you meet.', fr:'Recruteurs, responsables d\'embauche et autres professionnels de l\'informatique que vous rencontrez.', it:'Recruiter, responsabili delle assunzioni e altre persone IT che incontri.', es:'Reclutadores, gerentes de contratación y otras personas de TI que conoces.', de:'Recruiter, Personalverantwortliche und andere IT-Leute, die du triffst.', tr:'Tanıştığın işe alımcılar, işe alım yöneticileri ve diğer BT çalışanları.'},
-  'hub.tab.contacts.title': {ar:'جهات الاتصال', en:'Contacts', fr:'Contacts', it:'Contatti', es:'Contactos', de:'Kontakte', tr:'Kişiler'},
-  'hub.tab.data.sub': {ar:'انسخ بياناتك احتياطياً، واقفل التطبيق برقم سري، وأدر التشفير.', en:'Back up your data, lock the app with a PIN, and manage encryption.', fr:'Sauvegardez vos données, verrouillez l\'application avec un PIN et gérez le chiffrement.', it:'Fai il backup dei tuoi dati, blocca l\'app con un PIN e gestisci la crittografia.', es:'Haz una copia de seguridad de tus datos, bloquea la app con un PIN y gestiona el cifrado.', de:'Sichere deine Daten, sperre die App mit einer PIN und verwalte die Verschlüsselung.', tr:'Verilerini yedekle, uygulamayı PIN ile kilitle ve şifrelemeyi yönet.'},
-  'hub.tab.data.title': {ar:'النسخ الاحتياطي والأمان', en:'Backup & Security', fr:'Sauvegarde et sécurité', it:'Backup e sicurezza', es:'Copia de seguridad y seguridad', de:'Sicherung und Sicherheit', tr:'Yedekleme ve Güvenlik'},
-  'hub.tab.followup.sub': {ar:'تابع بعد التقديم، أو قل شكراً بعد المقابلة — بالإنجليزية والعربية.', en:'Follow up after applying, or say thank you after an interview — in English and Arabic.', fr:'Faites un suivi après avoir postulé, ou dites merci après un entretien — en anglais et en arabe.', it:'Fai un follow-up dopo aver inviato la candidatura, o ringrazia dopo un colloquio — in inglese e in arabo.', es:'Haz seguimiento después de postular, o da las gracias después de una entrevista — en inglés y en árabe.', de:'Melde dich nach einer Bewerbung wieder, oder bedanke dich nach einem Gespräch — auf Englisch und Arabisch.', tr:'Başvurduktan sonra takip et ya da mülakattan sonra teşekkür et — İngilizce ve Arapça.'},
-  'hub.tab.followup.title': {ar:'رسائل المتابعة', en:'Follow-up Emails', fr:'E-mails de suivi', it:'E-mail di follow-up', es:'Correos de seguimiento', de:'Follow-up-E-Mails', tr:'Takip E-postaları'},
-  'hub.tab.guide.sub': {ar:'خمس خطوات بالترتيب. كل شيء محفوظ في هذا المتصفح فقط.', en:'Five steps, in order. Everything is saved only in this browser.', fr:'Cinq étapes, dans l’ordre. Tout est enregistré uniquement dans ce navigateur.', it:'Cinque passaggi, in ordine. Tutto viene salvato solo in questo browser.', es:'Cinco pasos, en orden. Todo se guarda solo en este navegador.', de:'Fünf Schritte, der Reihe nach. Alles wird nur in diesem Browser gespeichert.', tr:'Sırayla beş adım. Her şey yalnızca bu tarayıcıda saklanır.'},
-  'hub.tab.guide.title': {ar:'كيف تستخدم التطبيق', en:'How to Use This App', fr:'Mode d’emploi', it:'Come si usa l’app', es:'Cómo usar esta aplicación', de:'So benutzen Sie diese App', tr:'Bu Uygulama Nasıl Kullanılır'},
-  'hub.tab.home.sub': {ar:'مركز قيادة بحثك عن عمل — ابدأ من هنا.', en:'Your job-hunt command centre — start here.', fr:'Votre centre de commande de recherche d\'emploi — commencez ici.', it:'Il centro di comando della tua ricerca di lavoro — inizia da qui.', es:'Tu centro de mando para buscar empleo — empieza aquí.', de:'Deine Kommandozentrale für die Jobsuche — starte hier.', tr:'İş arama komuta merkezin — buradan başla.'},
-  'hub.tab.home.title': {ar:'الرئيسية', en:'Home', fr:'Accueil', it:'Home', es:'Inicio', de:'Startseite', tr:'Ana Sayfa'},
-  'hub.tab.iv.sub': {ar:'سجّل المقابلات وما سُئلت فيها، مرتبطة بطلباتك.', en:'Log interviews and what was asked, linked to your applications.', fr:'Notez les entretiens et ce qui vous a été demandé, liés à vos candidatures.', it:'Registra i colloqui e cosa ti hanno chiesto, collegati alle tue candidature.', es:'Registra las entrevistas y lo que te preguntaron, vinculadas a tus solicitudes.', de:'Protokolliere Vorstellungsgespräche und was gefragt wurde, verknüpft mit deinen Bewerbungen.', tr:'Mülakatları ve ne sorulduğunu kaydet, başvurularınla bağlantılı.'},
-  'hub.tab.iv.title': {ar:'المقابلات', en:'Interviews', fr:'Entretiens', it:'Colloqui', es:'Entrevistas', de:'Vorstellungsgespräche', tr:'Mülakatlar'},
-  'hub.tab.li.sub': {ar:'رسائل طلبات التواصل والمتابعة والشكر.', en:'Messages for connection requests, follow-ups and thank-yous.', fr:'Messages pour les demandes de connexion, les suivis et les remerciements.', it:'Messaggi per richieste di collegamento, follow-up e ringraziamenti.', es:'Mensajes para solicitudes de conexión, seguimientos y agradecimientos.', de:'Nachrichten für Kontaktanfragen, Follow-ups und Dankeschöns.', tr:'Bağlantı istekleri, takipler ve teşekkürler için mesajlar.'},
-  'hub.tab.li.title': {ar:'لينكدإن', en:'LinkedIn', fr:'LinkedIn', it:'LinkedIn', es:'LinkedIn', de:'LinkedIn', tr:'LinkedIn'},
-  'hub.tab.practice.sub': {ar:'مقابلات تجريبية موقوتة من أسئلة التحضير الخاصة بك.', en:'Timed mock interviews from your prep questions.', fr:'Entretiens simulés chronométrés à partir de vos questions de préparation.', it:'Colloqui simulati a tempo dalle tue domande di preparazione.', es:'Entrevistas simuladas con tiempo a partir de tus preguntas de preparación.', de:'Simulierte Vorstellungsgespräche mit Zeitlimit aus deinen Vorbereitungsfragen.', tr:'Hazırlık sorularından süreli deneme mülakatlar.'},
-  'hub.tab.practice.title': {ar:'التدريب', en:'Practice', fr:'Entraînement', it:'Esercitazione', es:'Práctica', de:'Übung', tr:'Alıştırma'},
-  'hub.tab.prep.sub': {ar:'قائمة تحقق وأسئلة شائعة — اكتب إجاباتك بنفسك. التوظيف في الـ BPO هو أسرع طريق (حوالي أسبوع إلى أسبوعين: تقديم أونلاين، مقابلة أو تقييم قصير أونلاين من هاتفك، ثم عرض)؛ أما التوظيف العام في مصر فأبطأ بكثير. قاعدة واحدة لكل سؤال تقني: لا تخمّن أبداً على جهاز المستخدم — إذا لم تعرف، قل ذلك، وراجع قاعدة المعرفة، ووثّق ما جربته، وصعّد بتفاصيل كافية. التصعيد بدون ملاحظات هو خطأ المبتدئين الكلاسيكي.', en:'A checklist and common questions — write your own answers. BPO hiring is the fastest route (about 1–2 weeks: online application, short online interview / assessment from your phone, then an offer); general Egyptian hiring is much slower. One rule for every technical question: never guess on a user’s machine — if you do not know, say so, check the knowledge base, document what you tried, and escalate with enough detail. Escalating WITHOUT notes is the classic beginner mistake.', fr:'Une liste de vérification et des questions courantes — écrivez vos propres réponses. Le recrutement BPO est la voie la plus rapide (environ 1 à 2 semaines : candidature en ligne, court entretien / évaluation en ligne depuis votre téléphone, puis une offre) ; le recrutement général en Égypte est beaucoup plus lent. Une règle pour chaque question technique : ne devinez jamais sur la machine d\'un utilisateur — si vous ne savez pas, dites-le, consultez la base de connaissances, documentez ce que vous avez essayé et escaladez avec suffisamment de détails. Escalader SANS notes est l\'erreur classique du débutant.', it:'Una checklist e domande comuni — scrivi le tue risposte. L\'assunzione BPO è la strada più veloce (circa 1-2 settimane: candidatura online, breve colloquio / valutazione online dal telefono, poi un\'offerta); l\'assunzione generale in Egitto è molto più lenta. Una regola per ogni domanda tecnica: non tirare mai a indovinare sul computer di un utente — se non sai, dillo, controlla la knowledge base, documenta cosa hai provato e segnala con abbastanza dettagli. Segnalare SENZA appunti è l\'errore classico del principiante.', es:'Una lista de verificación y preguntas comunes — escribe tus propias respuestas. La contratación BPO es la vía más rápida (alrededor de 1-2 semanas: solicitud en línea, entrevista corta / evaluación en línea desde tu teléfono, luego una oferta); la contratación general en Egipto es mucho más lenta. Una regla para cada pregunta técnica: nunca adivines en la computadora de un usuario — si no sabes, dilo, revisa la base de conocimientos, documenta lo que intentaste y escala con suficientes detalles. Escalar SIN notas es el error clásico de un principiante.', de:'Eine Checkliste und häufige Fragen — schreibe deine eigenen Antworten. BPO-Einstellungen sind der schnellste Weg (etwa 1–2 Wochen: Online-Bewerbung, kurzes Online-Gespräch / Online-Test vom Handy, dann ein Angebot); allgemeine Einstellungen in Ägypten sind viel langsamer. Eine Regel für jede technische Frage: rate niemals am Gerät eines Nutzers — wenn du es nicht weißt, sag es, prüfe die Wissensdatenbank, dokumentiere, was du versucht hast, und eskaliere mit genügend Details. Eskalieren OHNE Notizen ist der klassische Anfängerfehler.', tr:'Bir kontrol listesi ve sık sorulan sorular — kendi cevaplarını yaz. BPO işe alımı en hızlı yoldur (yaklaşık 1-2 hafta: çevrimiçi başvuru, telefonundan kısa çevrimiçi mülakat / değerlendirme, sonra teklif); Mısır\'da genel işe alım çok daha yavaştır. Her teknik soru için tek kural: bir kullanıcının makinesinde asla tahminde bulunma — bilmiyorsan söyle, bilgi tabanına bak, denediğin şeyleri belgele ve yeterli ayrıntıyla üst kademeye ilet. Not OLMADAN iletmek, acemi hatasının klasiğidir.'},
-  'hub.tab.prep.title': {ar:'التحضير للمقابلات', en:'Interview Prep', fr:'Préparation aux entretiens', it:'Preparazione ai colloqui', es:'Preparación de entrevistas', de:'Vorbereitung auf Vorstellungsgespräche', tr:'Mülakat Hazırlığı'},
-  'hub.tab.profile.sub': {ar:'عدّل ملفك على اليسار — ورقة السيرة الذاتية تتحدث وأنت تكتب.', en:'Edit your profile on the left — the CV paper updates as you type.', fr:'Modifiez votre profil à gauche — le CV se met à jour pendant que vous tapez.', it:'Modifica il tuo profilo a sinistra — il CV si aggiorna mentre scrivi.', es:'Edita tu perfil a la izquierda — el CV se actualiza mientras escribes.', de:'Bearbeite dein Profil links — der Lebenslauf aktualisiert sich beim Tippen.', tr:'Profilini soldan düzenle — CV yazarken güncellenir.'},
-  'hub.tab.profile.title': {ar:'الملف الشخصي والسيرة الذاتية', en:'Profile & CV', fr:'Profil et CV', it:'Profilo e CV', es:'Perfil y CV', de:'Profil und Lebenslauf', tr:'Profil ve CV'},
-  'hub.tab.refs.sub': {ar:'أشخاص يعرفون عملك ويمكنهم التوصية بك لأصحاب العمل.', en:'People who know your work and can recommend you to employers.', fr:'Des personnes qui connaissent votre travail et peuvent vous recommander auprès des employeurs.', it:'Persone che conoscono il tuo lavoro e possono raccomandarti ai datori di lavoro.', es:'Personas que conocen tu trabajo y pueden recomendarte a los empleadores.', de:'Menschen, die deine Arbeit kennen und dich bei Arbeitgebern empfehlen können.', tr:'İşini bilen ve seni işverenlere tavsiye edebilecek kişiler.'},
-  'hub.tab.refs.title': {ar:'التوصيات', en:'References', fr:'Références', it:'Referenze', es:'Referencias', de:'Referenzen', tr:'Referanslar'},
-  'hub.tab.salary.sub': {ar:'مسارا مصر، والحد الأدنى للأجور، وتكاليف الشهادات، وما تسأل عنه قبل القبول — بالإضافة إلى حاسبة عرض مضاد ونصوص تفاوض.', en:'The two Egypt tracks, the minimum wage, cert costs, and what to ask before you accept — plus a counter-offer calculator and negotiation scripts.', fr:'Les deux parcours en Égypte, le salaire minimum, le coût des certifications et ce qu\'il faut demander avant d\'accepter — plus une calculatrice de contre-offre et des scripts de négociation.', it:'I due percorsi in Egitto, il salario minimo, i costi delle certificazioni e cosa chiedere prima di accettare — più un calcolatore di controproposta e script di negoziazione.', es:'Las dos vías en Egipto, el salario mínimo, los costos de los certificados y qué pedir antes de aceptar — más una calculadora de contraoferta y guiones de negociación.', de:'Die zwei Wege in Ägypten, der Mindestlohn, Zertifikatskosten und was du vor der Zusage fragen solltest — plus Gegenangebots-Rechner und Verhandlungstexte.', tr:'Mısır\'daki iki yol, asgari ücret, sertifika maliyetleri ve kabul etmeden önce ne istemen gerektiği — ayrıca karşı teklif hesaplayıcı ve pazarlık metinleri.'},
-  'hub.tab.salary.title': {ar:'الراتب', en:'Salary', fr:'Salaire', it:'Stipendio', es:'Salario', de:'Gehalt', tr:'Maaş'},
-  'hub.tab.gulf.title': {ar:'جاهزية الخليج', en:'Gulf Readiness'},
-  'hub.tab.gulf.sub': {ar:'فاحص الجاهزية وحاسبة المعيشة بأرقام موثقة من بحث نوفمبر 2026 — لا رقم بلا مصدر.', en:'Readiness checker and cost-of-living calculator with figures documented from November 2026 research — no figure without a source.'},
-  'hub.tab.searches.sub': {ar:'احفظ عمليات البحث عن الوظائف التي تجريها، وشاهد أيها حان وقت إعادة فحصه.', en:'Save the job searches you run, and see which ones are due for another check.', fr:'Enregistrez les recherches d\'emploi que vous effectuez et voyez lesquelles doivent être vérifiées à nouveau.', it:'Salva le ricerche di lavoro che fai e vedi quali devono essere controllate di nuovo.', es:'Guarda las búsquedas de empleo que haces y ve cuáles necesitan otra revisión.', de:'Speichere die Jobsuchen, die du ausführst, und sieh, welche erneut geprüft werden sollten.', tr:'Yaptığın iş aramalarını kaydet ve hangilerinin yeniden kontrol edilmesi gerektiğini gör.'},
-  'hub.tab.searches.title': {ar:'عمليات البحث المحفوظة', en:'Saved Searches', fr:'Recherches enregistrées', it:'Ricerche salvate', es:'Búsquedas guardadas', de:'Gespeicherte Suchen', tr:'Kayıtlı Aramalar'},
-  'hub.tab.star.sub': {ar:'أسئلة سلوكية بإجابات نموذجية — اكتب نسختك بنفسك. أجب بـ STAR: الموقف — المهمة — الإجراء — النتيجة. ولسؤال «صف عميلاً صعباً»، استخدم STAR أيضاً. الإجابات النموذجية أمثلة من خبرة حقيقية: اقرأها، ثم اكتب نسختك من خبرتك الحقيقية.', en:'Behavioural questions with model answers — write your own version. Answer in STAR: Situation — Task — Action — Result. For "describe a difficult customer", use STAR too. The model answers are examples from real experience: read them, then write your own version from your real experience.', fr:'Questions comportementales avec des réponses modèles — écrivez votre propre version. Répondez en STAR : Situation — Tâche — Action — Résultat. Pour « décrivez un client difficile », utilisez aussi STAR. Les réponses modèles sont des exemples tirés d\'une expérience réelle : lisez-les, puis écrivez votre propre version à partir de votre expérience réelle.', it:'Domande comportamentali con risposte modello — scrivi la tua versione. Rispondi con STAR: Situazione — Compito — Azione — Risultato. Per «descrivi un cliente difficile», usa STAR anche lì. Le risposte modello sono esempi da esperienza reale: leggile, poi scrivi la tua versione dalla tua esperienza reale.', es:'Preguntas de comportamiento con respuestas modelo — escribe tu propia versión. Responde con STAR: Situación — Tarea — Acción — Resultado. Para «describe a un cliente difícil», usa STAR también. Las respuestas modelo son ejemplos de experiencia real: léelas y luego escribe tu propia versión a partir de tu experiencia real.', de:'Verhaltensfragen mit Musterantworten — schreibe deine eigene Version. Antworte mit STAR: Situation — Aufgabe — Aktion — Ergebnis. Für „beschreibe einen schwierigen Kunden“ nutze ebenfalls STAR. Die Musterantworten sind Beispiele aus echter Erfahrung: lies sie und schreibe dann deine eigene Version aus deiner echten Erfahrung.', tr:'Örnek cevaplı davranışsal sorular — kendi sürümünü yaz. STAR ile cevapla: Durum — Görev — Eylem — Sonuç. «Zor bir müşteriyi anlat» sorusu için de STAR kullan. Örnek cevaplar gerçek deneyimden örneklerdir: oku, sonra kendi gerçek deneyiminden kendi sürümünü yaz.'},
-  'hub.tab.star.title': {ar:'إجابات STAR', en:'STAR Answers', fr:'Réponses STAR', it:'Risposte STAR', es:'Respuestas STAR', de:'STAR-Antworten', tr:'STAR Cevapları'},
-  'hub.tab.tpls.sub': {ar:'رسائل بريد جاهزة للإرسال للطلبات والمتابعات والشكر.', en:'Ready-to-send emails for applications, follow-ups and thank-yous.', fr:'E-mails prêts à envoyer pour les candidatures, les suivis et les remerciements.', it:'E-mail pronte da inviare per candidature, follow-up e ringraziamenti.', es:'Correos listos para enviar para solicitudes, seguimientos y agradecimientos.', de:'Versandfertige E-Mails für Bewerbungen, Follow-ups und Dankeschöns.', tr:'Başvurular, takipler ve teşekkürler için göndermeye hazır e-postalar.'},
-  'hub.tab.tpls.title': {ar:'قوالب البريد', en:'Email Templates', fr:'Modèles d\'e-mails', it:'Modelli di e-mail', es:'Plantillas de correo', de:'E-Mail-Vorlagen', tr:'E-posta Şablonları'},
-  'hub.tab.weekly.sub': {ar:'حدد هدفاً أسبوعياً وشاهد كيف يسير هذا الأسبوع.', en:'Set a weekly target and see how this week is going.', fr:'Fixez un objectif hebdomadaire et voyez comment se passe cette semaine.', it:'Imposta un obiettivo settimanale e vedi come sta andando questa settimana.', es:'Fija un objetivo semanal y ve cómo va esta semana.', de:'Setze dir ein Wochenziel und sieh, wie diese Woche läuft.', tr:'Haftalık hedef belirle ve bu haftanın nasıl gittiğini gör.'},
-  'hub.tab.weekly.title': {ar:'الخطة الأسبوعية', en:'Weekly Plan', fr:'Plan hebdomadaire', it:'Piano settimanale', es:'Plan semanal', de:'Wochenplan', tr:'Haftalık Plan'},
-  'hub.tab.whatsnew.sub': {ar:'ما الذي تغيّر في آخر تحديثين — الجولتان 18 و19.', en:'What changed in the last two updates — Round 18 and Round 19.', fr:'Ce qui a changé dans les deux dernières mises à jour — rondes 18 et 19.', it:'Cosa è cambiato negli ultimi due aggiornamenti — round 18 e 19.', es:'Qué cambió en las dos últimas actualizaciones: rondas 18 y 19.', de:'Was sich in den letzten beiden Updates geändert hat — Runden 18 und 19.', tr:'Son iki güncellemede ne değişti — 18. ve 19. turlar.'},
-  'hub.tab.whatsnew.title': {ar:'ما الجديد', en:'What\'s New', fr:'Nouveautés', it:'Novità', es:'Novedades', de:'Neuigkeiten', tr:'Yenilikler'},
   'hub.theme.dark': {ar:'الوضع الليلي', en:'Dark mode', fr:'Mode sombre', it:'Modalità scura', es:'Modo oscuro', de:'Dunkelmodus', tr:'Koyu mod'},
   'hub.theme.light': {ar:'الوضع الفاتح', en:'Light mode', fr:'Mode clair', it:'Modalità chiara', es:'Modo claro', de:'Hellmodus', tr:'Açık mod'},
 };
@@ -1161,14 +1068,6 @@ function applyLang7(l) {
     var v = els[i].getAttribute('data-' + hubLang) || els[i].getAttribute('data-en') || els[i].getAttribute('data-ar');
     if (v === null || v === '') continue;
     hubSetText(els[i], v);
-  }
-  var ik = document.querySelectorAll('[data-i18n]');
-  for (var k = 0; k < ik.length; k++) {
-    if (ik[k].hasAttribute('data-en')) continue;
-    var d = HUB_I18N[ik[k].getAttribute('data-i18n')];
-    if (!d) continue;
-    var iv = d[hubLang] || d.en || d.ar;
-    if (iv) hubSetText(ik[k], iv);
   }
   var lb = document.getElementById('langBtn');
   if (lb) { var sp = lb.querySelector('span'); if (sp) sp.textContent = HUB_LANG_NAMES[hubLang] || 'English'; }
@@ -1217,7 +1116,6 @@ function closeLangMenu(refocus){
 }
 function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) openLangMenu(); else closeLangMenu(false); }
 function selectLangMenu(l){ setLang7(l); closeLangMenu(false); }
-function toggleLang7(){ toggleLangMenu(); }
 document.addEventListener('click', function(ev){ var w = (ev.target && ev.target.closest) ? ev.target.closest('.lang-wrap') : null; if (!w) closeLangMenu(false); });
 document.addEventListener('keydown', function(ev){
   var m = document.getElementById('langMenu'); if (!m || m.hidden) return;
@@ -1236,7 +1134,7 @@ applyLang7();
 /* ================= ROUND 26 — unified entities (shared store) =================
    Same shared store as the HR app: localStorage 'amr-entities-v1' (same
    origin, so the active entity and its name/type match everywhere).
-   The default entity is 'المصنع 1' (factory 1); its Hub keys are the
+   The default entity is 'الهوائي' (factory 1); its Hub keys are the
    legacy 'jobhunthub-*' keys, so existing data stays exactly where it is.
    Every other entity gets its own key set, e.g.
    'jobhunthub-ent-factory-2.v1'. Security (PIN + encryption) and the theme
@@ -1246,7 +1144,14 @@ var ENT_KEY = 'amr-entities-v1';
 var ENT_TYPES = ['factory', 'company', 'other'];
 function entDefaults(){
   var list = [], i;
-  for (i = 1; i <= 10; i++) list.push({id:'ent-factory-' + i, name:'المصنع ' + i, type:'factory'});
+  list.push({id:'ent-factory-1', name:'الهوائي', type:'factory'});
+  list.push({id:'ent-factory-2', name:'المصبغة', type:'factory'});
+  list.push({id:'ent-factory-3', name:'المبنط', type:'factory'});
+  list.push({id:'ent-factory-4', name:'المائي 1', type:'factory'});
+  list.push({id:'ent-factory-5', name:'المائي 2', type:'factory'});
+  list.push({id:'ent-factory-6', name:'المائي 3', type:'factory'});
+  list.push({id:'ent-factory-7', name:'الحلقي', type:'factory'});
+  for (i = 8; i <= 10; i++) list.push({id:'ent-factory-' + i, name:'المصنع ' + i, type:'factory'});
   list.push({id:'ent-company-1', name:'شركة 1', type:'company'});
   list.push({id:'ent-company-2', name:'شركة 2', type:'company'});
   list.push({id:'ent-other-1', name:'مكان آخر 1', type:'other'});
@@ -1268,10 +1173,19 @@ function entSanitize(o){
   if (!active || !seen[active]) active = out[0].id;
   return {activeId:active, entities:out};
 }
+var ENT_FACTORY_RENAMES = {'المصنع 1':'الهوائي', 'المصنع 2':'المصبغة', 'المصنع 3':'المبنط', 'المصنع 4':'المائي 1', 'المصنع 5':'المائي 2', 'المصنع 6':'المائي 3', 'المصنع 7':'الحلقي'};
 function entLoad(){
   try {
     var raw = localStorage.getItem(ENT_KEY);
-    if (raw) return entSanitize(JSON.parse(raw));
+    if (raw) {
+      var s = entSanitize(JSON.parse(raw)), changed = false;
+      for (var i = 0; i < s.entities.length; i++) {
+        var nn = ENT_FACTORY_RENAMES[s.entities[i].name];
+        if (nn) { s.entities[i].name = nn; changed = true; }
+      }
+      if (changed) entSave(s);
+      return s;
+    }
   } catch(e){}
   var d = entDefaults();
   try { localStorage.setItem(ENT_KEY, JSON.stringify(d)); } catch(e){}
@@ -2717,7 +2631,7 @@ function gulfRenderCalcMeta(){
     +gulfT(' — السكن المنفرد وحده يبتلع معظم مرتب مبتدئ؛ الغرفة المشتركة أو سكن صاحب العمل هو ما يجعل العرض قابلاً للادخار.',' — a flat on your own alone eats most of a beginner salary; a shared room or employer housing is what makes an offer saveable.');
   var vEl=$('gulf-vat');
   if(vEl)vEl.textContent=gulfT('لا ضريبة دخل شخصية. ضريبة القيمة المضافة: ','No personal income tax. VAT: ')
-    +(hubLang==='ar'?d.cityAr:d.cityEn)+' '+d.vat+'%.';
+    +(hubLang==='ar'?d.cityAr:d.cityEn)+' '+d.vat+'.';
   var pEl=$('gulf-presets');
   if(pEl)pEl.innerHTML=d.presets.map(function(p,i){return '<button type="button" class="g" onclick="gulfUsePreset('+i+')">'+esc(hubLang==='ar'?p.ar:p.en)+'</button>'}).join('');
 }
@@ -3013,15 +2927,6 @@ function simShowQ(){
   simRun.left=st.per;
   $('sim-score-out').innerHTML='<p style="font-size:13px;color:var(--muted);margin:0">Answers are scored at the end of the simulation — press “Save & next question” when you are done writing.</p>';
   simUpdateTimers();
-}
-function simScoreHtml(gi,sc){
-  const bar=(v)=>'<div class="r28-progress" style="margin:4px 0 10px"><i style="width:'+Math.round(v/25*100)+'%"></i></div>';
-  return '<div class="r28-alert is-info"><b>Score: '+sc.total+' / 100 — '+simGrade(sc.total)+'</b> ('+sc.words+' words)<br>'
-    +'STAR structure '+sc.star+'/25'+bar(sc.star)
-    +'Clarity '+sc.clarity+'/25'+bar(sc.clarity)
-    +'Problem-solving method '+sc.method+'/25'+bar(sc.method)
-    +'Practical English '+sc.english+'/25'+bar(sc.english)
-    +sc.tips.map(t=>'<div style="font-size:13px;margin-top:4px">▸ '+esc(t)+'</div>').join('')+'</div>';
 }
 function simSaveAnswer(){simEnsure();const gi=simCur();S.sim.answers[gi]=$('sim-ans').value;save()}
 function simNext(){
@@ -3405,7 +3310,6 @@ function addBizRec(){
   PROF.recs.push({name:n,role:$('biz-rec-role').value.trim(),text:$('biz-rec-text').value.trim(),date:$('biz-rec-date').value});
   ['biz-rec-name','biz-rec-role','biz-rec-text','biz-rec-date'].forEach(id=>$(id).value='');saveProf();renderBizLists();
 }
-function updBizRec(i,f,v){normalizeProf();const x=PROF.recs[i];if(!x)return;x[f]=v;saveProf()}
 function delBizRec(i){normalizeProf();if(confirm('Remove this recommendation?')){PROF.recs.splice(i,1);saveProf();renderBizLists()}}
 function toggleBizCheck(id,on){normalizeProf();PROF.checklist[id]=!!on;saveProf();renderBizCheck()}
 function renderBizCheck(){

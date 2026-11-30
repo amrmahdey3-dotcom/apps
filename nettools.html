@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -114,8 +114,6 @@
   .btn .ic{width:18px;height:18px}
   .btn.secondary{background:var(--surface-2);color:var(--ink);box-shadow:none;border:1px solid var(--line-strong);font-weight:600}
   .btn.secondary:hover{background:var(--surface-2);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
-  .btn.ghost{background:var(--surface);color:var(--brand);box-shadow:none;border:1px solid var(--brand);font-weight:600}
-  .btn.ghost:hover{background:var(--surface-2);box-shadow:none}
   .btn.sm{min-height:32px;padding:0 12px;font-size:13px}
   .btn.icon-only{width:36px;height:36px;min-height:36px;padding:0}
   .btn.icon-only .ic{width:18px;height:18px}
@@ -235,7 +233,7 @@
   .term .t-warn{color:var(--term-warn)}
   .chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;margin:0 6px 8px 0;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
   .chip.active{background:var(--brand);border-color:var(--brand);color:var(--white)}
-  .chip:disabled,.rate-row button:disabled,.tpl-btn:disabled,.seg-btn:disabled{opacity:.55;cursor:not-allowed}
+  .chip:disabled,.rate-row button:disabled{opacity:.55;cursor:not-allowed}
   .chip:hover{border-color:var(--accent)}
   .dept-row{display:flex;gap:8px;margin-bottom:8px}
   .dept-row input{flex:1}
@@ -273,8 +271,6 @@
     #designPrint, #designPrint *{visibility:visible}
     #designPrint{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
     #designPrint table{color:#000}
-    #cvPrintArea, #cvPrintArea *{visibility:visible}
-    #cvPrintArea{position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
     #wbPrint, #wbPrint *{visibility:visible}
     #wsPrint, #wsPrint *{visibility:visible}
     #costPrint, #costPrint *{visibility:visible}
@@ -376,39 +372,6 @@
   .cv-doc h3{color:#1f4e8c;border-bottom:2px solid #1f4e8c;padding-bottom:4px;margin:18px 0 8px;font-size:1rem}
   .cv-doc p,.cv-doc li{color:#222;font-size:.9rem;line-height:1.6}
   .cv-doc .cv-contact{color:#444;font-size:.85rem;margin-top:4px}
-  .cv-tpl-picker{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
-  .tpl-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
-  .tpl-btn:hover{border-color:var(--accent)}
-  .tpl-btn.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:var(--accent-soft)}
-  .cv-seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden}
-  .seg-btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:0;background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
-  .seg-btn.on{background:var(--brand);color:var(--white)}
-  .cv-chip{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--brand-deep);border-radius:999px;padding:4px 8px 4px 12px;font-size:13px;font-weight:600;margin:4px 4px 0 0}
-  .cv-chip button{border:0;background:none;color:inherit;font-size:14px;cursor:pointer;padding:0 4px;line-height:1}
-  .cv-exp-row,.cv-edu-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--surface-2)}
-  .cv-check{list-style:none;margin:12px 0 0}
-  .cv-check li{display:flex;gap:8px;align-items:flex-start;padding:8px;border-bottom:1px solid var(--line);font-size:14px}
-  .cv-check li:last-child{border-bottom:0}
-  .cv-check .ok{color:var(--good);flex:none}
-  .cv-check .no{color:var(--bad);flex:none}
-  .cv-check .pts{margin-inline-start:auto;color:var(--muted);font-size:13px;white-space:nowrap}
-  .cv-ats-top{display:flex;gap:8px;align-items:baseline;margin:8px 0}
-  .cv-ats-top b{font-size:28px;font-weight:800;color:var(--brand)}
-  .cv-saved-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:var(--surface-2)}
-  .cv-saved-row .cv-saved-actions{display:flex;gap:8px;flex:none;flex-wrap:wrap}
-  .mini-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--brand);background:var(--surface);color:var(--brand);font-size:13px;font-weight:700;cursor:pointer}
-  .mini-btn:hover{background:var(--surface-2)}
-  .mini-btn.danger{border-color:var(--bad);color:var(--bad)}
-  .mini-btn.danger:hover{background:var(--bad-bg)}
-  .mini-btn:disabled{opacity:.55;cursor:not-allowed}
-  .cv-doc.cv-tpl-classic{font-family:Georgia,'Times New Roman',serif}
-  .cv-doc.cv-tpl-classic h2{text-align:center}
-  .cv-doc.cv-tpl-classic h3{text-align:center;border-bottom:1px solid #1f4e8c}
-  .cv-doc.cv-tpl-classic .cv-contact{text-align:center}
-  .cv-doc.cv-tpl-modern h2{color:#1f4e8c}
-  .cv-doc.cv-tpl-modern h3{background:#eef2f7;color:#16365c;border-bottom:0;padding:6px 10px;border-radius:8px}
-  .cv-doc.cv-tpl-elegant h2{font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:1.2rem}
-  .cv-doc.cv-tpl-elegant h3{border-bottom:1px solid #999;color:#444;font-weight:600;text-transform:uppercase;font-size:.85rem;letter-spacing:1px}
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
   .contact-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
   .contact-card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -532,57 +495,14 @@ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.55;cursor:not-allowed}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
-.btn-ghost:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
-.btn-danger:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .card{transition:box-shadow var(--ease),transform var(--ease)}
 .card:hover{box-shadow:var(--shadow-md)}
 @media(min-width:1280px){main{max-width:var(--container-wide)}}
 @media(min-width:1920px){main{max-width:var(--container-xl)}}
 @media(max-width:640px){input,select,textarea{font-size:16px}}
-@media(max-width:768px){button.b,button.g,button.s,button.x,.btn,.btn-ghost,.btn-danger{min-height:44px}}
+@media(max-width:768px){button.b,button.g,button.s,button.x,.btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
 .tw thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
-.r28-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
-@media(max-width:1024px){.r28-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.r28-grid3{grid-template-columns:1fr}}
-.r28-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
-.r28-stage b{display:block;font-size:15px;margin-bottom:6px}
-.r28-stage p{margin:0;font-size:13px;color:var(--muted)}
-.r28-model{margin:0 0 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:13px}
-.r28-model summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.r28-model p{margin:8px 0 0}
-.r28-ar{color:var(--muted)}
-.r28-progress{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
-.r28-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:var(--r-sm)}
-.r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin:12px 0;border:1px solid var(--line)}
-.r28-alert.is-good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
-.r28-alert.is-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
-.r28-alert.is-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
-.r28-alert.is-info{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
-.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
-.r28-modal-overlay{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;background:rgba(10,27,51,.6);padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
-.r28-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
-.r28-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.r28-modal-head h3{margin:0;font-size:16px}
-.r28-modal-body{padding:20px;overflow-y:auto}
-.r28-modal-foot{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
-.r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
-.r28-toast.show{opacity:1;transform:translate(-50%,0)}
-.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
-.r28-switch input{position:absolute;opacity:0;width:1px;height:1px}
-.r28-switch .track{width:48px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background var(--ease);flex:none}
-.r28-switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--ease)}
-.r28-switch input:checked+.track{background:var(--brand)}
-.r28-switch input:checked+.track::after{transform:translateX(20px)}
-[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
-.r28-switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
-.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font:600 12px/1.5 var(--font)}
-.r28-demo-preview{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface-2)}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview{background:#0b1424;color:#e6edf5}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-alert.is-info{background:#0c2f45;color:#e6edf5}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-model{background:#152238;color:#e6edf5;border-color:#27394f}
 
 /* ROUND 29 — Weekly Challenge + streak + local leaderboard (Amr Mahdey UI). */
 .wk-topic{border:1px solid var(--gold-500);background:var(--gold-soft);border-radius:var(--r-md);padding:12px 14px;margin:12px 0;font-size:.95rem;line-height:1.7}
@@ -648,7 +568,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="h-controls">
       <span id="offlineBadge" class="offline-badge" data-en="Offline" data-fr="Hors ligne" data-it="Offline" data-es="Sin conexión" data-de="Offline" data-tr="Çevrimdışı" data-ar="Offline — أوفلاين">Offline — أوفلاين</span>
       <button id="themeBtn" class="theme-btn" type="button">Dark mode</button>
-      <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> عربي</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
+      <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
       <button id="lockBtn" class="theme-btn" type="button" onclick="secLockNow()" data-en="Lock" data-fr="Verrouiller" data-it="Blocca" data-es="Bloquear" data-de="Sperren" data-tr="Kilitle" data-ar="قفل"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lbl">قفل</span></button>
       <button id="acctBtn" class="lang-btn" type="button" onclick="showPanel('account')" data-en="Account" data-fr="Compte" data-it="Account" data-es="Cuenta" data-de="Konto" data-tr="Hesap" data-ar="حسابي"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="lbl">حسابي</span></button>
     </div>
@@ -732,7 +652,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <div class="ar home-hero" data-en="Your first job in IT — choose your own specialization. IT support is one door into IT, not the only door." data-fr="Votre premier emploi en informatique — choisissez votre propre spécialisation. Le support informatique est une porte d'entrée dans l'informatique, pas la seule." data-it="Il tuo primo lavoro nell'IT — scegli la tua specializzazione. Il supporto IT è una porta d'ingresso nell'IT, non l'unica." data-es="Tu primer trabajo en TI — elige tu propia especialización. El soporte técnico es una puerta de entrada a TI, no la única." data-de="Dein erster Job in der IT — wähle deine eigene Spezialisierung. IT-Support ist eine Tür in die IT, nicht die einzige." data-tr="BT'de ilk işin — kendi uzmanlığını seç. BT desteği, BT'ye açılan kapılardan biridir, tek kapı değil." data-ar="أول شغل لك في مجال الـ IT — اختر تخصصك بنفسك. الدعم الفني باب واحد من أبواب الـ IT، مش الباب الوحيد.">أول شغل لك في مجال الـ IT — اختر تخصصك بنفسك. الدعم الفني باب واحد من أبواب الـ IT، مش الباب الوحيد.</div>
       <div class="ar home-lead" data-en="This app gives you the tools to learn networking hands-on and to enter the IT field: calculators, labs, question banks, and a career simulator that starts by helping you choose your specialization — support, networking, system administration, cybersecurity, cloud, databases, or fast-entry BPO phone support — and then walks you through the IT-support path step by step." data-fr="Cette application vous donne les outils pour apprendre les réseaux en pratique et entrer dans le domaine informatique : calculatrices, laboratoires, banques de questions et un simulateur de carrière qui commence par vous aider à choisir votre spécialisation — support, réseaux, administration système, cybersécurité, cloud, bases de données ou support téléphonique BPO pour une entrée rapide — puis vous guide pas à pas sur la voie du support informatique." data-it="Questa app ti dà gli strumenti per imparare le reti in pratica ed entrare nel mondo IT: calcolatrici, laboratori, banche di domande e un simulatore di carriera che inizia aiutandoti a scegliere la tua specializzazione — supporto, reti, amministrazione di sistemi, cybersecurity, cloud, database o supporto telefonico BPO per un ingresso rapido — e poi ti accompagna passo dopo passo nel percorso del supporto IT." data-es="Esta aplicación te da las herramientas para aprender redes de forma práctica y entrar en el mundo de TI: calculadoras, laboratorios, bancos de preguntas y un simulador de carrera que empieza ayudándote a elegir tu especialización — soporte, redes, administración de sistemas, ciberseguridad, nube, bases de datos o soporte telefónico BPO como entrada rápida — y luego te guía paso a paso en el camino del soporte técnico." data-de="Diese App gibt dir die Werkzeuge, um Netzwerke praktisch zu lernen und in die IT einzusteigen: Rechner, Labore, Fragenbanken und ein Karriere-Simulator, der dir zuerst hilft, deine Spezialisierung zu wählen — Support, Netzwerke, Systemadministration, Cybersicherheit, Cloud, Datenbanken oder BPO-Telefonsupport als schneller Einstieg — und dich dann Schritt für Schritt auf dem Weg in den IT-Support begleitet." data-tr="Bu uygulama, ağları uygulamalı olarak öğrenmen ve BT alanına girmen için araçlar sunar: hesaplayıcılar, laboratuvarlar, soru bankaları ve uzmanlığını seçmene yardımcı olarak başlayan bir kariyer simülatörü — destek, ağlar, sistem yönetimi, siber güvenlik, bulut, veritabanları veya hızlı giriş için BPO telefon desteği — ardından BT destek yolunda adım adım sana rehberlik eder." data-ar="التطبيق ده بيديك أدوات تتعلم بيها الشبكات عمليًا وتدخل مجال الـ IT: حاسبات ومعامل وبنوك أسئلة، ومحاكي مسار وظيفي بيبدأ بمساعدتك تختار تخصصك — دعم فني، شبكات، إدارة أنظمة، أمن سيبراني، سحابة، قواعد بيانات، أو دعم هاتفي BPO كدخول سريع — وبعدين يمشي معاك في مسار الدعم الفني خطوة بخطوة.">التطبيق ده بيديك أدوات تتعلم بيها الشبكات عمليًا وتدخل مجال الـ IT: حاسبات ومعامل وبنوك أسئلة، ومحاكي مسار وظيفي بيبدأ بمساعدتك تختار تخصصك — دعم فني، شبكات، إدارة أنظمة، أمن سيبراني، سحابة، قواعد بيانات، أو دعم هاتفي BPO كدخول سريع — وبعدين يمشي معاك في مسار الدعم الفني خطوة بخطوة.</div>
       <div class="stat-grid home-stats">
-        <div class="stat"><div class="num">200</div><div class="lbl" data-en="CCNA bank questions" data-fr="questions de la banque CCNA" data-it="domande della banca CCNA" data-es="preguntas del banco CCNA" data-de="Fragen der CCNA-Fragenbank" data-tr="CCNA soru bankası sorusu" data-ar="سؤال في بنك CCNA">سؤال في بنك CCNA</div></div>
+        <div class="stat"><div class="num">2,070</div><div class="lbl" data-en="CCNA bank questions" data-fr="questions de la banque CCNA" data-it="domande della banca CCNA" data-es="preguntas del banco CCNA" data-de="Fragen der CCNA-Fragenbank" data-tr="CCNA soru bankası sorusu" data-ar="سؤال في بنك CCNA">سؤال في بنك CCNA</div></div>
         <div class="stat"><div class="num">60</div><div class="lbl" data-en="Full-exam questions" data-fr="questions de l'examen complet" data-it="domande dell'esame completo" data-es="preguntas del examen completo" data-de="Fragen der vollständigen Prüfung" data-tr="tam sınav sorusu" data-ar="سؤال في الامتحان الكامل">سؤال في الامتحان الكامل</div></div>
         <div class="stat"><div class="num">14</div><div class="lbl" data-en="Troubleshooting cases" data-fr="cas de dépannage" data-it="casi di risoluzione problemi" data-es="casos de solución de problemas" data-de="Fehlerfälle" data-tr="sorun giderme vakası" data-ar="حالة في محاكي الأعطال">حالة في محاكي الأعطال</div></div>
         <div class="stat"><div class="num">14</div><div class="lbl" data-en="Flashcards" data-fr="Cartes mémoire" data-it="Flashcard" data-es="Tarjetas de estudio" data-de="Lernkarten" data-tr="Bilgi Kartları" data-ar="بطاقة تعليمية">بطاقة تعليمية</div></div>
@@ -2920,12 +2840,11 @@ Branch South</textarea>
 
 <script>
 /* Round 19 — visible JS error handler: any runtime error on the phone is
-   shown in a red banner and saved to localStorage (nettools-last-error),
-   so a blank panel can be diagnosed from a screenshot instead of silently. */
+   shown in a red banner, so a blank panel can be diagnosed from a screenshot
+   instead of silently. */
 window.addEventListener('error', function (ev) {
   try {
     var m = 'خطأ: ' + (ev.message || 'unknown') + ' @' + (ev.filename || '') + ':' + (ev.lineno || '');
-    localStorage.setItem('nettools-last-error', JSON.stringify({ m: m, t: Date.now() }));
     var b = document.getElementById('jsErrorBanner');
     if (!b) { b = document.createElement('div'); b.id = 'jsErrorBanner'; b.style.cssText = 'background:#b91c1c;color:#fff;padding:10px 14px;font-size:13px;position:relative;z-index:9999'; document.body.prepend(b); }
     b.textContent = m; b.style.display = 'block';
@@ -3734,7 +3653,6 @@ function labDoPing() {
 
 var R22_KEY = 'nettools-simpro-v1';
 var R22_DNS_IP = '192.168.20.10';
-var R22_DNS_NAME = 'server.company.local';
 
 /* ---------- Healthy office topology (the single source of truth) ----------
    R1 (office router, router-on-a-stick) — R2 (branch / WAN router)
@@ -5275,22 +5193,6 @@ if (typeof module !== 'undefined' && module.exports) {
     r22TicketScore: r22TicketScore, r22TotalScore: r22TotalScore };
 }
 
-/* ================= ROUND 22 — Lab extensions (06) =================
-   INSERT this whole file into the <script> after `function labDoPing() {...}`
-   (anchor L5 in README.md). It adds:
-   1) A 'server' device type for the interactive lab (behaves like a PC:
-      an endpoint — it never forwards traffic).
-   2) One-click loader for the Sim Pro office topology into the lab canvas
-      (same device names/IPs as the Sim Pro state, so the cabling layer and
-      the config layer describe the same office).
-   NOTE: the lab model has no VLAN / trunk / OSPF / DHCP fields — the office
-   loader sets names, IPs and gateways only. VLANs, trunks, OSPF, DHCP pools
-   and DNS live in the Sim Pro state (05-simpro-core.js), not in labDevices.
-   That split is deliberate and documented in the README; it is not a bug.
-   The two one-line REPLACEs that complete the server type (LAB_NAMES line
-   and the labFindPath endpoint check) are separate patch ops L6/L8 in the
-   README — r22LabInit() below also applies them at runtime as a safety net
-   if the apply agent skips a REPLACE. */
 
 /* Server icon (LAB_ICONS is defined earlier in the file). */
 if (typeof LAB_ICONS !== 'undefined' && !LAB_ICONS.server) {
@@ -5335,10 +5237,6 @@ function r22LabInit() {
      one-line REPLACEs (L6/L8) were skipped. labAdd/labSelect/labSaveConfig
      already handle any non-router type generically (IP + prefix + gateway). */
   try {
-    if (typeof LAB_NAMES !== 'undefined') LAB_NAMES.server = 'SRV';
-    if (typeof LAB_ICONS !== 'undefined' && !LAB_ICONS.server) {
-      LAB_ICONS.server = '<svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="7" x="2" y="3" rx="2"/><rect width="20" height="7" x="2" y="14" rx="2"/><path d="M6 6.5h.01"/><path d="M6 17.5h.01"/></svg>';
-    }
   } catch (e) {}
 }
 function labBindDrag() {
@@ -5410,9 +5308,6 @@ function cliNormIf(name) {
   if (/^(g|gi|gig|gigabitethernet)0\/1$/.test(n)) return 'GigabitEthernet0/1';
   if (/^(s|se|ser|serial)0\/0\/0$/.test(n)) return 'Serial0/0/0';
   return null;
-}
-function cliIfShort(full) {
-  return full.replace('GigabitEthernet', 'Gi').replace('Serial', 'Se');
 }
 function cliShowBrief(st) {
   var out = ['Interface              IP-Address      OK? Method Status                Protocol'];
@@ -6614,7 +6509,7 @@ if (typeof document !== 'undefined') {
     newBinary();
   };
 
-/* ================= Batch 1: CCNA question bank (200 questions, Arabic explanations) ================= */
+/* ================= Batch 1: CCNA question bank (2,070 questions, Arabic explanations) ================= */
 var CCNA_BANK = [
 /* ---- Subnetting ---- */
 {t:'Subnetting',q:'What is the network address of 192.168.10.65/26?',o:['192.168.10.0','192.168.10.64','192.168.10.32','192.168.10.128'],a:1,e:'البادئة /26 تعني أن آخر 6 بتات للمضيفين، وحجم الشبكة الفرعية 64 عنوانًا. 65 يقع في النطاق 64-127، فعنوان الشبكة هو 192.168.10.64.',eEn:'The /26 prefix means the last 6 bits are for hosts, and the subnet size is 64 addresses. 65 falls in the range 64-127, so the network address is 192.168.10.64.',qIt:'Qual è l\'indirizzo di rete di 192.168.10.65/26?',oIt:null,eIt:'Il prefisso /26 significa che gli ultimi 6 bit sono per gli host e la dimensione della subnet è di 64 indirizzi. 65 cade nell\'intervallo 64-127, quindi l\'indirizzo di rete è 192.168.10.64.'},
@@ -8699,7 +8594,6 @@ var CCNA_BANK = [
 ];
 /* ================= ROUND 30 — Italian content fields + bank helpers ================= */
 var TOPIC_IT = {Subnetting:'Subnetting', VLANs:'VLAN', Routing:'Routing', OSPF:'OSPF', NAT:'NAT', ACLs:'ACL', IPv6:'IPv6', Security:'Sicurezza', Wireless:'Wireless', OSI:'OSI', 'IP Services':'Servizi IP', Automation:'Automazione'};
-function r30L(ar, en, it) { if (currentLang === 'ar') return ar; if (currentLang === 'it' && it) return it; return en; }
 function bankQText(q) { return (currentLang === 'it' && q.qIt) ? q.qIt : q.q; }
 function bankOpts(q) { return (currentLang === 'it' && q.oIt) ? q.oIt : q.o; }
 function bankExpl(q) { if (currentLang === 'ar') return q.e; if (currentLang === 'it' && q.eIt) return q.eIt; return q.eEn || q.e; }
@@ -9869,7 +9763,6 @@ function weeklyAnsweredOf(w) {
   if (w.legacyDays) n += w.legacyDays.length;
   return n;
 }
-function weeklyScoreOf(w) { return weeklyCorrectOf(w); }
 function weeklyQualifies(w) { return weeklyDaysDone(w) >= 5; }
 function weeklyIsLegacy(w) { return !!(w && w.legacyDays && w.legacyDays.length); }
 function weeklyRankForWeek(w) {
@@ -10209,7 +10102,7 @@ function initBatch1() {
   var LANG5_KEY = 'amr-lang-v1';
   var LANGS7 = ['ar', 'en', 'fr', 'it', 'es', 'de', 'tr'];
   var LANG_NAMES = {ar:'العربية', en:'English', fr:'Français', it:'Italiano', es:'Español', de:'Deutsch', tr:'Türkçe'};
-  var currentLang = 'ar';
+  var currentLang = 'en';
   try { var __sl = localStorage.getItem(LANG5_KEY); if (__sl && LANGS7.indexOf(__sl) >= 0) { currentLang = __sl; } else { var __sl0 = localStorage.getItem(LANG_KEY); if (__sl0 === 'en' || __sl0 === 'ar') currentLang = __sl0; } } catch (e) {}
   window.restartQuiz = startQuiz;
   /* Round 19 (C1): each init call guarded separately — one throwing init
@@ -11180,9 +11073,10 @@ function nocInit() { nocState = nocLoad(); nocRenderAll(); }
    app-level, never per entity. localStorage stays the source of truth. */
 var NT_ENT_KEY = 'amr-entities-v1';
 var NT_ENT_TYPES = ['factory', 'company', 'other'];
+var NT_FACTORY_NAMES = ['الهوائي', 'المصبغة', 'المبنط', 'المائي 1', 'المائي 2', 'المائي 3', 'الحلقي', 'المصنع 8', 'المصنع 9', 'المصنع 10'];
 function ntEntDefaults() {
   var list = [], i;
-  for (i = 1; i <= 10; i++) list.push({ id: 'ent-factory-' + i, name: 'المصنع ' + i, type: 'factory' });
+  for (i = 1; i <= 10; i++) list.push({ id: 'ent-factory-' + i, name: NT_FACTORY_NAMES[i - 1], type: 'factory' });
   list.push({ id: 'ent-company-1', name: 'شركة 1', type: 'company' });
   list.push({ id: 'ent-company-2', name: 'شركة 2', type: 'company' });
   list.push({ id: 'ent-other-1', name: 'مكان آخر 1', type: 'other' });
@@ -11205,7 +11099,22 @@ function ntEntSanitize(o) {
   return { activeId: active, entities: out };
 }
 function ntEntLoad() {
-  try { var raw = localStorage.getItem(NT_ENT_KEY); if (raw) return ntEntSanitize(JSON.parse(raw)); } catch (e) {}
+  try {
+    var raw = localStorage.getItem(NT_ENT_KEY);
+    if (raw) {
+      var s = ntEntSanitize(JSON.parse(raw));
+      /* One-time rename (2026-11-30, Amr approved): placeholder factory names
+         'المصنع 1'..'المصنع 7' -> real names; saves only if something changed. */
+      var renamed = false, i, j;
+      for (i = 0; i < s.entities.length; i++) {
+        for (j = 1; j <= 7; j++) {
+          if (s.entities[i].name === 'المصنع ' + j) { s.entities[i].name = NT_FACTORY_NAMES[j - 1]; renamed = true; break; }
+        }
+      }
+      if (renamed) ntEntSave(s);
+      return s;
+    }
+  } catch (e) {}
   var d = ntEntDefaults();
   try { localStorage.setItem(NT_ENT_KEY, JSON.stringify(d)); } catch (e) {}
   return d;
@@ -11505,7 +11414,7 @@ if (typeof document !== 'undefined') { initBatch4(); }
 var LANG_KEY = 'nettools-lang-v1';
 /* currentLang is initialised before the first render (see early init above) */
 function applyLang(lang) {
-  currentLang = (LANGS7.indexOf(lang) >= 0) ? lang : 'ar';
+  currentLang = (LANGS7.indexOf(lang) >= 0) ? lang : 'en';
   try { localStorage.setItem(LANG5_KEY, currentLang); localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
   if (typeof document !== 'undefined') {
     var els = document.querySelectorAll('[data-en]');
@@ -11630,7 +11539,6 @@ function closeLangMenu(refocus){
 }
 function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) openLangMenu(); else closeLangMenu(false); }
 function selectLangMenu(l){ setLang7(l); closeLangMenu(false); }
-function toggleLang(){ toggleLangMenu(); }
 document.addEventListener('click', function(ev){ var w = (ev.target && ev.target.closest) ? ev.target.closest('.lang-wrap') : null; if (!w) closeLangMenu(false); });
 document.addEventListener('keydown', function(ev){
   var m = document.getElementById('langMenu'); if (!m || m.hidden) return;
@@ -11830,7 +11738,7 @@ function pwaInstall() {
 
 /* ================= Batch 5 init ================= */
 function initBatch5() {
-  var savedLang = 'ar';
+  var savedLang = 'en';
   try { var __sl5 = localStorage.getItem(LANG5_KEY); if (__sl5 && LANGS7.indexOf(__sl5) >= 0) { savedLang = __sl5; } else { var __sl0 = localStorage.getItem(LANG_KEY); if (__sl0 === 'en' || __sl0 === 'ar') savedLang = __sl0; } } catch (e) {}
   applyLang(savedLang);
   wbRender();
@@ -17073,7 +16981,6 @@ try { fbRenderAccount(); } catch (e) {}
 /* ---------- 24-A. Service Desk simulator ---------- */
 var SD_KEY = 'nettools-servicedesk-v1';
 var SD_DAY_START = 540; /* 09:00 in minutes */
-var SD_DAY_END = 1020; /* 17:00 */
 var SD_SLA = { P1: 60, P2: 180, P3: 360, P4: 480 };
 function sdPri(impact, urgency) {
   if (impact === 3 && urgency === 3) return 'P1';

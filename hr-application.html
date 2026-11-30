@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -131,7 +131,6 @@
   .btn.small{height:32px;padding:0 12px;font-size:13px}
   .btn.secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);box-shadow:none;font-weight:600}
   .btn.secondary:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-  .btn.icon-only{width:36px;height:36px;padding:0}
   .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
   .btn:disabled:hover{transform:none;box-shadow:var(--shadow-sm);background:var(--brand)}
   .btn.ghost:disabled:hover,.btn.secondary:disabled:hover{background:var(--surface-2)}
@@ -372,7 +371,7 @@
   .btn[data-i18n="dash_clear"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18%22%2F%3E%3Cpath%20d%3D%22M19%206v14a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V6%22%2F%3E%3Cpath%20d%3D%22M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2%22%2F%3E%3Cline%20x1%3D%2210%22%20y1%3D%2211%22%20x2%3D%2210%22%20y2%3D%2217%22%2F%3E%3Cline%20x1%3D%2214%22%20y1%3D%2211%22%20x2%3D%2214%22%20y2%3D%2217%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="dash_backup"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%2220%22%20height%3D%225%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M4%208v11a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8%22%2F%3E%3Cpath%20d%3D%22M10%2012h4%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="dash_import"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%2F%3E%3Cpolyline%20points%3D%2217%208%2012%203%207%208%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%223%22%20x2%3D%2212%22%20y2%3D%2215%22%2F%3E%3C%2Fsvg%3E")}
-  .btn[data-i18n="an_print"],.btn[data-i18n="btn_cancel"],.btn[data-i18n="btn_close"],.btn[data-i18n="ct_generate"],.btn[data-i18n="ct_print"],.btn[data-i18n="lock_unlock"],.btn[data-i18n="ro_clear"],.btn[data-i18n="ro_export"],.btn[data-i18n="ro_fill"],.btn[data-i18n="ro_print"],.btn[data-i18n="sec_enc_backup_first"],.btn[data-i18n="sec_enc_disable"],.btn[data-i18n="sec_enc_enable"],.btn[data-i18n="sec_enc_export"],.btn[data-i18n="sec_enc_import"],.btn[data-i18n="sec_lock_now"],.btn[data-i18n="sec_pin_remove"],.btn[data-i18n="sec_pin_set"],.btn[data-i18n="sec_wipe_btn"],.btn[data-i18n="tr_export"],.btn[data-i18n="tr_save"],.btn[data-i18n="ra_save"],.btn[data-i18n="ra_apply"],.btn[data-i18n="me_save"],.btn[data-i18n="me_add"],.btn[data-i18n="me_export"],.btn[data-i18n="me_print_day"],.btn[data-i18n="me_print_month"],.btn[data-i18n="seas_add"],.btn[data-i18n="inv_save"],.btn[data-i18n="inv_export"],.btn[data-i18n="bus_add"],.btn[data-i18n="bus_export"],.btn[data-i18n="close_lock"],.btn[data-i18n="close_unlock"],.btn[data-i18n="close_print"]::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .btn[data-i18n="an_print"]::before,.btn[data-i18n="btn_cancel"]::before,.btn[data-i18n="btn_close"]::before,.btn[data-i18n="ct_generate"]::before,.btn[data-i18n="ct_print"]::before,.btn[data-i18n="lock_unlock"]::before,.btn[data-i18n="ro_clear"]::before,.btn[data-i18n="ro_export"]::before,.btn[data-i18n="ro_fill"]::before,.btn[data-i18n="ro_print"]::before,.btn[data-i18n="sec_enc_backup_first"]::before,.btn[data-i18n="sec_enc_disable"]::before,.btn[data-i18n="sec_enc_enable"]::before,.btn[data-i18n="sec_enc_export"]::before,.btn[data-i18n="sec_enc_import"]::before,.btn[data-i18n="sec_lock_now"]::before,.btn[data-i18n="sec_pin_remove"]::before,.btn[data-i18n="sec_pin_set"]::before,.btn[data-i18n="sec_wipe_btn"]::before,.btn[data-i18n="tr_export"]::before,.btn[data-i18n="tr_save"]::before,.btn[data-i18n="ra_save"]::before,.btn[data-i18n="ra_apply"]::before,.btn[data-i18n="me_save"]::before,.btn[data-i18n="me_add"]::before,.btn[data-i18n="me_export"]::before,.btn[data-i18n="me_print_day"]::before,.btn[data-i18n="me_print_month"]::before,.btn[data-i18n="seas_add"]::before,.btn[data-i18n="inv_save"]::before,.btn[data-i18n="inv_export"]::before,.btn[data-i18n="bus_add"]::before,.btn[data-i18n="bus_export"]::before,.btn[data-i18n="close_lock"]::before,.btn[data-i18n="close_unlock"]::before,.btn[data-i18n="close_print"]::before{content:"";flex:none;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center}
   .btn[data-i18n="an_print"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%206%202%2018%202%2018%209%22%2F%3E%3Cpath%20d%3D%22M6%2018H4a2%202%200%200%201-2-2v-5a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v5a2%202%200%200%201-2%202h-2%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2212%22%20height%3D%228%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_cancel"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E")}
   .btn[data-i18n="btn_close"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%2F%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%2F%3E%3C%2Fsvg%3E")}
@@ -513,9 +512,6 @@
   .db-preview{font-size:12px;margin-top:4px;overflow-wrap:anywhere}
   .badge-cur{display:inline-block;font-size:11px;font-weight:700;color:var(--good);background:var(--good-bg);border-radius:var(--r-pill);padding:2px 8px;margin-inline-start:6px}
   #entSel{max-width:220px}
-  .ent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-  .imp-report ul{margin:8px 0 0;padding-inline-start:16px;font-size:14px}
-  .imp-report li{margin-bottom:4px}
   .fb-panel input{margin-bottom:8px}
   .fb-status{margin-top:10px;font-size:13px;font-weight:600;color:var(--muted)}
   .fb-user{font-size:14px;font-weight:700;margin:0 0 10px}
@@ -530,57 +526,14 @@ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.55;cursor:not-allowed}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
-.btn-ghost:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
-.btn-danger:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .card{transition:box-shadow var(--ease),transform var(--ease)}
 .card:hover{box-shadow:var(--shadow-md)}
 @media(min-width:1280px){main{max-width:var(--container-wide)}}
 @media(min-width:1920px){main{max-width:var(--container-xl)}}
 @media(max-width:640px){input,select,textarea{font-size:16px}}
-@media(max-width:768px){button.b,button.g,button.s,button.x,.btn,.btn-ghost,.btn-danger{min-height:44px}}
+@media(max-width:768px){button.b,button.g,button.s,button.x,.btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
 .tw thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
-.r28-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
-@media(max-width:1024px){.r28-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.r28-grid3{grid-template-columns:1fr}}
-.r28-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
-.r28-stage b{display:block;font-size:15px;margin-bottom:6px}
-.r28-stage p{margin:0;font-size:13px;color:var(--muted)}
-.r28-model{margin:0 0 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:13px}
-.r28-model summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.r28-model p{margin:8px 0 0}
-.r28-ar{color:var(--muted)}
-.r28-progress{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
-.r28-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:var(--r-sm)}
-.r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin:12px 0;border:1px solid var(--line)}
-.r28-alert.is-good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
-.r28-alert.is-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
-.r28-alert.is-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
-.r28-alert.is-info{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
-.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
-.r28-modal-overlay{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:center;justify-content:center;background:rgba(10,27,51,.6);padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
-.r28-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
-.r28-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.r28-modal-head h3{margin:0;font-size:16px}
-.r28-modal-body{padding:20px;overflow-y:auto}
-.r28-modal-foot{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
-.r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
-.r28-toast.show{opacity:1;transform:translate(-50%,0)}
-.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
-.r28-switch input{position:absolute;opacity:0;width:1px;height:1px}
-.r28-switch .track{width:48px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background var(--ease);flex:none}
-.r28-switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--ease)}
-.r28-switch input:checked+.track{background:var(--brand)}
-.r28-switch input:checked+.track::after{transform:translateX(20px)}
-[dir="rtl"] .r28-switch input:checked+.track::after{transform:translateX(-20px)}
-.r28-switch input:focus-visible+.track{outline:2px solid var(--accent);outline-offset:2px}
-.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font:600 12px/1.5 var(--font)}
-.r28-demo-preview{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface-2)}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview{background:#0b1424;color:#e6edf5}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-alert.is-info{background:#0c2f45;color:#e6edf5}
-.r28-showcase:has(#tpl-demo-dark:checked) .r28-demo-preview .r28-model{background:#152238;color:#e6edf5;border-color:#27394f}
 
 </style>
 </head>
@@ -1738,7 +1691,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
     <div class="card">
       <h2 data-i18n="db_ent_title">الجهة الحالية</h2>
-      <p class="muted" data-i18n="db_ent_note">الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — وبيانات كل جهة منفصلة عن غيرها. البيانات الحالية أصبحت «المصنع 1» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير.</p>
+      <p class="muted" data-i18n="db_ent_note">الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — وبيانات كل جهة منفصلة عن غيرها. البيانات الحالية أصبحت «الهوائي» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير.</p>
       <p><strong id="dbEntCurrent"></strong></p>
       <div class="row">
         <div><label data-i18n="db_ent_name">اسم الجهة</label><input id="dbEntName" type="text"></div>
@@ -2201,7 +2154,7 @@ function save(){
 /* ================= ROUND 26 — unified entities + database + cloud sync =================
    Shared entity store (same origin as the other apps): localStorage key
    'amr-entities-v1'. One store for all three apps, so the active entity and
-   its name/type are the same everywhere. The default entity is 'المصنع 1'
+   its name/type are the same everywhere. The default entity is 'الهوائي'
    (factory 1) — the user's current factory; its stored data key is the
    legacy 'hr-app.v1', so existing data migrates to it automatically and
    nothing is lost. Every other entity keeps its own key
@@ -2213,7 +2166,8 @@ var ENT_KEY = 'amr-entities-v1';
 var ENT_TYPES = ['factory', 'company', 'other'];
 function entDefaults(){
   var list = [], i;
-  for (i = 1; i <= 10; i++) list.push({id:'ent-factory-' + i, name:'المصنع ' + i, type:'factory'});
+  var FACTORY_NAMES = ['الهوائي','المصبغة','المبنط','المائي 1','المائي 2','المائي 3','الحلقي','المصنع 8','المصنع 9','المصنع 10'];
+  for (i = 1; i <= 10; i++) list.push({id:'ent-factory-' + i, name:FACTORY_NAMES[i - 1], type:'factory'});
   list.push({id:'ent-company-1', name:'شركة 1', type:'company'});
   list.push({id:'ent-company-2', name:'شركة 2', type:'company'});
   list.push({id:'ent-other-1', name:'مكان آخر 1', type:'other'});
@@ -2238,7 +2192,12 @@ function entSanitize(o){
 function entLoad(){
   try {
     var raw = localStorage.getItem(ENT_KEY);
-    if (raw){ var o = entSanitize(JSON.parse(raw)); return o; }
+    if (raw){ var o = entSanitize(JSON.parse(raw));
+      var REN = {'المصنع 1':'الهوائي','المصنع 2':'المصبغة','المصنع 3':'المبنط','المصنع 4':'المائي 1','المصنع 5':'المائي 2','المصنع 6':'المائي 3','المصنع 7':'الحلقي'};
+      var changed = false;
+      for (var i = 0; i < o.entities.length; i++){ if (REN[o.entities[i].name]){ o.entities[i].name = REN[o.entities[i].name]; changed = true; } }
+      if (changed) entSave(o);
+      return o; }
   } catch(e){}
   var d = entDefaults();
   try { localStorage.setItem(ENT_KEY, JSON.stringify(d)); } catch(e){}
@@ -6510,8 +6469,8 @@ function applyRole(){
 }
 
 /* ---------- Language & dark mode ---------- */
-var lang = 'ar';
-try { var __hl5 = localStorage.getItem(LANG5_KEY); if (__hl5 && LANGS7.indexOf(__hl5) >= 0) { lang = __hl5; } else { lang = localStorage.getItem(KEY + '-lang') || 'ar'; } } catch(e){}
+var lang = 'en';
+try { var __hl5 = localStorage.getItem(LANG5_KEY); if (__hl5 && LANGS7.indexOf(__hl5) >= 0) { lang = __hl5; } else { lang = localStorage.getItem(KEY + '-lang') || 'en'; } } catch(e){}
 var darkMode = false;
 try { var _savedDark = localStorage.getItem(KEY + '-dark'); darkMode = _savedDark === null ? (window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false) : _savedDark === '1'; } catch(e){}
 var I18N = {
@@ -6544,7 +6503,6 @@ var I18N = {
   dash_adv:{ar:'إجمالي خصومات السلف هذا الشهر:', en:'Total advance deductions this month:', fr:'Total des retenues sur avances ce mois-ci :', it:'Totale trattenute per anticipi questo mese:', es:'Total de deducciones por anticipos este mes:', de:'Gesamte Vorschussabzüge in diesem Monat:', tr:'Bu ayki toplam avans kesintileri:'},
   dash_days:{ar:'أيام الحضور المسجلة هذا الشهر:', en:'Attendance days recorded this month:', fr:'Jours de présence enregistrés ce mois-ci :', it:'Giorni di presenza registrati questo mese:', es:'Días de asistencia registrados este mes:', de:'Anwesenheitstage in diesem Monat:', tr:'Bu ay kaydedilen devam günleri:'},
   dash_night:{ar:'موظفو الوردية الليلية:', en:'Night-shift employees:', fr:'Employés de nuit :', it:'Dipendenti del turno notturno:', es:'Empleados del turno nocturno:', de:'Mitarbeiter der Nachtschicht:', tr:'Gece vardiyası çalışanları:'},
-  dash_today:{ar:'التاريخ اليوم:', en:'Today:', fr:'Aujourd\'hui :', it:'Oggi:', es:'Hoy:', de:'Heute:', tr:'Bugün:'},
   dash_head_shift:{ar:'وردية اليوم', en:"Today's shift"},
   dash_today_title:{ar:'اليوم', en:'Today', fr:'Aujourd\'hui', it:'Oggi', es:'Hoy', de:'Heute', tr:'Bugün'},
   dash_today_att:{ar:'حاضرون اليوم', en:'Present today', fr:'Présents aujourd\'hui', it:'Presenti oggi', es:'Presentes hoy', de:'Heute anwesend', tr:'Bugün mevcut'},
@@ -6738,9 +6696,7 @@ var I18N = {
   pay_title_m:{ar:'كشف رواتب شهر', en:'Payroll for month'},
   pay_note:{ar:'أجر الساعة = الراتب ÷ 30 ÷ 8، وأجر الساعة الإضافية حسب نوعها: نهارية ×1.35 (+35%)، ليلية ×1.7 (+70%)، يوم الراحة الأسبوعية ×2 مع يوم راحة بديل في الأسبوع التالي (م121). التأمينات الاجتماعية: حصة الموظف 11% وحصة صاحب العمل 18.75% من الأجر التأميني حتى 31 ديسمبر 2026، ومن 1 يناير 2027: 11.5% و19.25% (بحد أدنى وأقصى من الإعدادات). ضريبة الدخل تُحسب سنوياً بعد خصم التأمينات والإعفاء الشخصي ثم تُقسَّم على 12 — وهذه هي الطريقة الشهرية البسيطة (الضريبة السنوية ÷ 12)، بينما نظام المنظومة الموحدة لمصلحة الضرائب يحسب الضريبة تراكمياً، فقد تختلف الأرقام إذا تغيّر الأجر خلال السنة. صافي الراتب = الراتب + البدلات + أجر الساعات الإضافية − التأمينات − ضريبة الدخل − صندوق الشهداء − الجزاءات + المكافآت − قسط السلفة المستحق في هذا الشهر. البدلات (ومنها بدل الخطر) تحددها اللائحة الداخلية للمنشأة والعقد، ولا يحدد قانون العمل 14 لسنة 2025 قيمتها؛ والقانون يعرّف البدلات فقط بأنها ما يُعطى لقاء ظروف أو مخاطر معينة (م1)، ويوجب ذكر جميع المزايا النقدية والعينية في العقد (م89)، ويلزم المنشأة التي تستخدم 10 عمال فأكثر بإعداد لائحة تنظيم عمل تشمل الأجور (م137).', en:'Hourly rate = salary ÷ 30 ÷ 8; overtime pay depends on type: day ×1.35 (+35%), night ×1.7 (+70%), weekly rest day ×2 with a substitute rest day the following week (Art. 121). Social insurance: employee 11% and employer 18.75% of the insurable wage until 31 December 2026, and from 1 January 2027: 11.5% and 19.25% (min/max from Settings). Income tax is calculated annually after insurance and the personal exemption, then divided by 12 — this is the simple monthly method (annual tax ÷ 12), while the Tax Authority unified payroll system computes tax cumulatively, so figures may differ if pay changes during the year. Net salary = salary + allowances + overtime pay − insurance − income tax − Martyrs Fund − penalties + bonuses − the advance installment due this month. Allowances (including any hazard allowance) are set by the establishment’s internal by-laws and the contract — Labour Law 14/2025 does not fix their amounts; the law only defines allowances as what is given for specific conditions or risks (Art. 1), requires all cash and in-kind benefits to be stated in the contract (Art. 89), and requires establishments with 10 or more workers to issue internal work regulations covering wages (Art. 137).'},
   pay_minwage_note:{ar:'الحد الأدنى للأجور في القطاع الخاص 8,500 جنيه شهريًا من 1 يناير 2027 (كان 7,000 جنيه حتى 31 ديسمبر 2026)؛ وأجر الساعة 34 جنيهًا صافيًا؛ والعلاوة الدورية السنوية 3% على الأقل من الأجر التأميني بحد أدنى 350 جنيهًا؛ وقرار المجلس القومي للأجور صدر في اجتماع 15 نوفمبر 2026، ورقم القرار الرسمي المنشور لم يصدر بعد ويُستكمل فور صدوره عبر المتابعة الأسبوعية.', en:'The private-sector minimum wage is EGP 8,500 per month from 1 January 2027 (EGP 7,000 until 31 December 2026); the hourly wage is EGP 34 net; the annual periodic increment is at least 3% of the insurable wage, minimum EGP 350; the National Wage Council decision was taken at its meeting on 15 November 2026, and its official published decision number has not been issued yet — it will be added as soon as it is published, via the weekly law watch.'},
-  th_basic:{ar:'الراتب', en:'Basic salary'},
   th_allow:{ar:'البدلات', en:'Allowances'},
-  th_ot_hours:{ar:'ساعات إضافية', en:'Overtime hours'},
   th_ot_pay:{ar:'أجر إضافي', en:'Overtime pay'},
   th_ins:{ar:'التأمينات', en:'Social insurance'},
   th_tax:{ar:'ضريبة الدخل', en:'Income tax'},
@@ -6801,7 +6757,6 @@ var I18N = {
   doc_contract:{ar:'عقد عمل', en:'Employment contract'},
   doc_id:{ar:'بطاقة رقم قومي', en:'National ID card'},
   doc_cert:{ar:'شهادة', en:'Certificate'},
-  doc_other:{ar:'أخرى', en:'Other'},
   lbl_issue:{ar:'تاريخ الإصدار', en:'Issue date'},
   lbl_expiry:{ar:'تاريخ الانتهاء', en:'Expiry date'},
   lbl_notes:{ar:'ملاحظات', en:'Notes'},
@@ -6966,7 +6921,6 @@ var I18N = {
   shift_legacy_16h:{ar:'16 ساعة (قديمة — تُعامل كليلية 12 ساعة)', en:'16h (legacy — treated as 12h night)'},
   ins_fixed:{ar:'مبلغ ثابت (جنيه)', en:'Fixed amount (EGP)'},
   ins_percent:{ar:'نسبة % من الراتب', en:'Percent % of salary'},
-  ins_wage_ph:{ar:'افتراضياً = الراتب الأساسي', en:'Default = basic salary'},
   demo_note:{ar:'هذه بيانات تجريبية للعرض التوضيحي فقط — يمكنك مسحها وإضافة بيانات شركتك من الأسفل.', en:'This is demo data for illustration only — you can clear it and add your company data below.'},
   lbl_emp:{ar:'الموظف', en:'Employee'},
   th_amount:{ar:'المبلغ', en:'Amount'},
@@ -7312,7 +7266,6 @@ var I18N = {
   ra_total_note:{ar:'إجمالي ساعات رمضان لكل موظف = أيام العمل × ساعات ورديته. ساعات رمضان المخفّضة لا تُحتسب ساعات إضافية ولا تُخصم من الأجر — الوردية نفسها أقصر في هذه الفترة.', en:'Each employee’s total Ramadan hours = working days × their shift hours. Reduced Ramadan hours are not counted as overtime and are not deducted from pay — the shift itself is shorter in this period.'},
   ra_dates_err:{ar:'أدخل تواريخ رمضان كاملة وصحيحة (البداية قبل النهاية) وساعات بداية ونهاية لكل وردية.', en:'Enter complete, valid Ramadan dates (start before end) and start/end times for both shifts.'},
   ra_open_meals:{ar:'وجبات رمضان', en:'Ramadan meals'},
-  me_title:{ar:'وجبات رمضان', en:'Ramadan Meals'},
   me_note:{ar:'في رمضان تصرف الشركة وجبة لكل عامل حاضر في الشيفت التاني + عصير واحد لكل عامل، طوال الشهر كامل. الوجبات ميزة تقدّمها الشركة وليست حقاً قانونياً. سجّل كل يوم عدد الحاضرين في الشيفت التاني، وتُحسب الوجبات والعصير تلقائياً (وجبة وعصير لكل حاضر).', en:'In Ramadan the company serves one meal to every worker attending the second shift, plus one juice per worker, for the whole month. Meals are a company benefit, not a legal entitlement. Record each day’s second-shift headcount; meals and juice are calculated automatically (one meal and one juice per attendee).'},
   me_setup:{ar:'إعداد شهر رمضان', en:'Ramadan month setup'},
   me_year:{ar:'سنة رمضان', en:'Ramadan year'},
@@ -7379,7 +7332,6 @@ var I18N = {
   inv_docref_ph:{ar:'مثال: محضر رقم 5/2026', en:'e.g. Minutes no. 5/2026'},
   inv_outcome:{ar:'النتيجة / القرار', en:'Outcome / decision'},
   inv_outcome_ph:{ar:'مثال: إنذار كتابي أول — يُحفظ في الملف', en:'e.g. First written warning — kept on file'},
-  inv_status:{ar:'الحالة', en:'Status'},
   inv_open:{ar:'مفتوحة', en:'Open'},
   inv_closed:{ar:'مغلقة', en:'Closed'},
   inv_save:{ar:'حفظ التحقيق', en:'Save case'},
@@ -7425,7 +7377,6 @@ var I18N = {
   bus_all_assigned:{ar:'كل الموظفين مسكّنون على هذا الخط.', en:'All employees are already assigned to this line.'},
   close_title:{ar:'إقفال نهاية الشهر', en:'Month-end closing'},
   close_note:{ar:'قائمة إقفال الشهر: أكمل كل البنود ثم اقفل الشهر. الشهر المقفل لا تُعدَّل فيه سجلات الحضور (تظهر ملاحظة في تبويب الحضور) — ويمكن فكّ القفل عند الحاجة للتصحيح.', en:'Month-end closing checklist: complete every item, then lock the month. Attendance records of a locked month cannot be edited (a note appears in the Attendance tab) — the lock can be removed if a correction is needed.'},
-  close_month:{ar:'اختر الشهر', en:'Choose month'},
   close_by:{ar:'أقفل بواسطة', en:'Closed by'},
   close_by_ph:{ar:'مثال: مسؤول الموارد البشرية', en:'e.g. HR officer'},
   close_progress:{ar:'نسبة الإنجاز', en:'Progress'},
@@ -7490,7 +7441,7 @@ var I18N = {
   db_th_search:{ar:'بحث', en:'Search'},
   db_th_export:{ar:'تصدير', en:'Export'},
   db_ent_title:{ar:'الجهة الحالية', en:'Current entity'},
-  db_ent_note:{ar:'الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — وبيانات كل جهة منفصلة عن غيرها. البيانات الحالية أصبحت «المصنع 1» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير.', en:'Entities (factories, companies and other places) share the same apps — each entity’s data is separate. Your current data automatically became “Factory 1”. Empty entities never count in any report or export.'},
+  db_ent_note:{ar:'الجهات (مصانع وشركات وأماكن أخرى) تشترك في نفس التطبيقات — وبيانات كل جهة منفصلة عن غيرها. البيانات الحالية أصبحت «الهوائي» تلقائياً. الجهات الفارغة لا تُحتسب في أي تقرير أو تصدير.', en:'Entities (factories, companies and other places) share the same apps — each entity’s data is separate. Your current data automatically became “الهوائي”. Empty entities never count in any report or export.'},
   db_ent_name:{ar:'اسم الجهة', en:'Entity name'},
   db_ent_type:{ar:'نوع الجهة', en:'Entity type'},
   db_ent_rename:{ar:'حفظ الاسم', en:'Save name'},
@@ -7498,7 +7449,7 @@ var I18N = {
   db_ent_add_title:{ar:'إضافة جهة جديدة', en:'Add a new entity'},
   db_ent_add_name:{ar:'اسم الجهة الجديدة', en:'New entity name'},
   db_ent_add:{ar:'إضافة الجهة', en:'Add entity'},
-  db_ent_current:{ar:'الحالية', en:'current'},
+  ent_current:{ar:'الحالية', en:'current'},
   db_ent_th_name:{ar:'الجهة', en:'Entity'},
   db_ent_th_type:{ar:'النوع', en:'Type'},
   db_ent_th_emp:{ar:'الموظفون', en:'Employees'},
@@ -7686,7 +7637,6 @@ function closeLangMenu(refocus){
 }
 function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) openLangMenu(); else closeLangMenu(false); }
 function selectLangMenu(l){ setLang7(l); closeLangMenu(false); }
-function toggleLang(){ toggleLangMenu(); }
 document.addEventListener('click', function(ev){ var w = (ev.target && ev.target.closest) ? ev.target.closest('.lang-wrap') : null; if (!w) closeLangMenu(false); });
 document.addEventListener('keydown', function(ev){
   var m = document.getElementById('langMenu'); if (!m || m.hidden) return;
