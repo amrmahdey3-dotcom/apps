@@ -8,7 +8,7 @@
    - If the network fails, the cached copy is served (offline still works).
    - skipWaiting + clients.claim make a new SW take over immediately.
    - The CACHE version is bumped by publish-prep.sh on EVERY publish. */
-var CACHE = 'nettools-v12'; /* Bump this version on EVERY publish (publish-prep.sh does it) — the SW only re-installs when this file's bytes change. */
+var CACHE = 'nettools-v13'; /* Bump this version on EVERY publish (publish-prep.sh does it) — the SW only re-installs when this file's bytes change. */
 var FILES = ['./', './nettools.html', './job-hunt-hub.html', './hr-application.html', './cv-builder.html', './english-learn.html',
   './fonts/inter-latin-400.woff2', './fonts/inter-latin-600.woff2', './fonts/inter-latin-700.woff2', './fonts/inter-latin-800.woff2',
   './fonts/cairo-latin-400.woff2', './fonts/cairo-latin-600.woff2', './fonts/cairo-latin-700.woff2', './fonts/cairo-latin-800.woff2',
@@ -35,11 +35,18 @@ self.addEventListener('fetch', function (e) {
     }));
     return;
   }
+  /* Non-page requests (scripts, styles, fonts, …): a cached copy or the
+     network — NEVER the HTML fallback. Returning nettools.html as a script
+     body made the browser throw "SyntaxError: Unexpected token '<'" for
+     every blocked/offline cross-origin script (e.g. the Firebase SDKs the
+     portal loads on first click). Response.error() fails the load cleanly
+     as a network error, exactly as if there were no service worker, and the
+     apps' own onerror handlers treat it as offline. */
   e.respondWith(caches.match(e.request).then(function (hit) {
     return hit || fetch(e.request).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return res;
-    }).catch(function () { return caches.match('./nettools.html'); });
+    }).catch(function () { return Response.error(); });
   }));
 });
