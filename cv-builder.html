@@ -430,6 +430,49 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<style>
+/* Amr Mahdey UI — custom dropdown.
+   Replaces the native OS picker sheet with an in-app list that follows the
+   app surface, theme and direction. The original <select> stays in the DOM,
+   visually hidden, as the value holder: every existing reader and change
+   handler keeps working unchanged. */
+.amr-dd-native{position:absolute!important;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
+.amr-dd{position:relative;margin-top:4px}
+.amr-dd-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;text-align:start;cursor:pointer}
+.amr-dd-btn:hover{border-color:var(--brand-2)}
+.amr-dd-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.amr-dd-btn[aria-expanded="true"]{border-color:var(--brand-2)}
+.amr-dd-btn:disabled{opacity:.55;cursor:not-allowed}
+.amr-dd-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.amr-dd-label.is-placeholder{color:var(--muted)}
+.amr-dd-chev{flex:none;display:grid;place-items:center;color:var(--muted);transition:transform .15s ease}
+.amr-dd-btn[aria-expanded="true"] .amr-dd-chev{transform:rotate(180deg)}
+.amr-dd-pop{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:60;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden}
+.amr-dd-pop.up{top:auto;bottom:calc(100% + 6px)}
+.amr-dd-pop[hidden]{display:none}
+.amr-dd-search-wrap{padding:8px;border-bottom:1px solid var(--line);background:var(--surface)}
+.amr-dd-search{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;margin:0}
+.amr-dd-search:focus{outline:2px solid var(--gold);outline-offset:1px}
+.amr-dd-list{list-style:none;margin:0;padding:6px;max-height:300px;overflow-y:auto;overscroll-behavior:contain}
+.amr-dd-list:focus{outline:none}
+.amr-dd-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.amr-dd-opt-txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.amr-dd-opt.is-active{background:var(--accent-soft)}
+.amr-dd-opt.is-selected{background:var(--gold-soft);font-weight:700}
+.amr-dd-opt.is-selected.is-active{background:var(--accent-soft)}
+.amr-dd-check{flex:none;width:20px;height:20px;display:grid;place-items:center;color:var(--gold-text)}
+body.dark .amr-dd-check{color:var(--gold)}
+.amr-dd-check svg{visibility:hidden}
+.amr-dd-opt.is-selected .amr-dd-check svg{visibility:visible}
+.amr-dd-opt[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.amr-dd-none{padding:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+.amr-dd-pop{animation:amrDdIn .13s ease-out}
+.amr-dd-pop.up{animation-name:amrDdInUp}
+@keyframes amrDdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes amrDdInUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
 </head>
 <body>
 <div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:9px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none">← البوابة · Portal</a></div>
@@ -3630,6 +3673,370 @@ try{
 }catch(e){}
 addEventListener('resize',function(){if(shown)measure();});
 render();
+})();
+</script>
+<script>
+/* Amr Mahdey UI — custom dropdown.
+   Replaces the native OS picker sheet with an in-app list that follows the
+   app surface, theme and direction. The original <select> stays in the DOM,
+   visually hidden, as the value holder: choosing an option sets its value
+   and dispatches bubbling input + change events, exactly like the native
+   control, so every existing reader and handler keeps working unchanged.
+   Programmatic value/disabled writes are mirrored to the trigger through
+   wrapped setters, and selects added later (experience rows re-render on
+   language switches) are enhanced automatically. */
+(function () {
+  'use strict';
+
+  var SEARCH_MIN = 9; /* show the search box from 9 options up (more than 8) */
+  var SEARCH_ALWAYS = { cbCountry: true }; /* the country list grows with the later-countries batch */
+  var CHEVRON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+  var instances = [];
+  var openInst = null;
+  var uid = 0;
+
+  function isAr() { return document.documentElement.lang === 'ar'; }
+  function t(ar, en) { return isAr() ? ar : en; }
+
+  /* ---------- option model: always read fresh from the native select ---------- */
+  function readItems(sel) {
+    var items = [];
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      items.push({
+        index: i,
+        value: o.value,
+        label: (o.textContent || '').trim(),
+        alt: (isAr() ? o.getAttribute('data-en') : o.getAttribute('data-ar')) || '',
+        disabled: !!o.disabled,
+        selected: o.selected
+      });
+    }
+    return items;
+  }
+  function selectedItem(inst) {
+    var items = readItems(inst.sel);
+    for (var i = 0; i < items.length; i++) if (items[i].selected) return items[i];
+    return items[0] || null;
+  }
+
+  /* ---------- trigger sync ---------- */
+  function syncTrigger(inst) {
+    var it = selectedItem(inst);
+    var text = it ? it.label : '';
+    if (inst.label.textContent !== text) inst.label.textContent = text;
+    inst.label.classList.toggle('is-placeholder', !it || it.value === '');
+    inst.btn.disabled = !!inst.sel.disabled;
+    if (inst.search) {
+      var ph = t('ابحث…', 'Search…');
+      if (inst.search.placeholder !== ph) inst.search.placeholder = ph;
+      inst.search.setAttribute('aria-label', t('ابحث في الخيارات', 'Search options'));
+    }
+    if (inst.open) renderList(inst);
+  }
+
+  /* Mirror programmatic writes (cvbSet, wizard, fill-form, present checkbox)
+     onto the trigger without touching any app code. */
+  function wrapSetter(inst, prop, after) {
+    var obj = inst.sel, desc = null;
+    while (obj && !desc) { desc = Object.getOwnPropertyDescriptor(obj, prop); obj = Object.getPrototypeOf(obj); }
+    if (!desc || !desc.set || !desc.configurable) return;
+    Object.defineProperty(inst.sel, prop, {
+      configurable: true,
+      enumerable: desc.enumerable,
+      get: function () { return desc.get.call(inst.sel); },
+      set: function (v) { desc.set.call(inst.sel, v); after(); }
+    });
+    if (prop === 'value') inst.nativeSetValue = function (v) { desc.set.call(inst.sel, v); };
+  }
+
+  /* ---------- popup rendering ---------- */
+  function visibleItems(inst) {
+    var items = readItems(inst.sel);
+    var q = inst.query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter(function (it) {
+      return it.label.toLowerCase().indexOf(q) >= 0 || (it.alt && it.alt.toLowerCase().indexOf(q) >= 0);
+    });
+  }
+  function renderList(inst) {
+    var items = visibleItems(inst);
+    inst.items = items;
+    inst.list.innerHTML = '';
+    if (!items.length) {
+      var none = document.createElement('li');
+      none.className = 'amr-dd-none';
+      none.textContent = t('لا توجد نتائج مطابقة', 'No matching options');
+      inst.list.appendChild(none);
+      inst.active = -1;
+      setActiveDescendant(inst);
+      return;
+    }
+    items.forEach(function (it, i) {
+      var li = document.createElement('li');
+      li.className = 'amr-dd-opt' + (it.selected ? ' is-selected' : '');
+      li.id = 'amr-dd-opt-' + inst.id + '-' + i;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', it.selected ? 'true' : 'false');
+      if (it.disabled) li.setAttribute('aria-disabled', 'true');
+      var check = document.createElement('span');
+      check.className = 'amr-dd-check';
+      check.innerHTML = CHECK;
+      var txt = document.createElement('span');
+      txt.className = 'amr-dd-opt-txt';
+      txt.setAttribute('dir', 'auto');
+      txt.textContent = it.label;
+      li.appendChild(check);
+      li.appendChild(txt);
+      li.addEventListener('pointerenter', function () { if (!it.disabled) setActive(inst, i, false); });
+      li.addEventListener('click', function () { if (!it.disabled) choose(inst, i); });
+      inst.list.appendChild(li);
+    });
+    /* keep the active row sensible after filtering or re-rendering */
+    var keep = inst.active >= 0 && inst.active < items.length && !items[inst.active].disabled;
+    if (!keep) {
+      inst.active = -1;
+      for (var i = 0; i < items.length; i++) if (items[i].selected && !items[i].disabled) { inst.active = i; break; }
+      if (inst.active < 0) for (var j = 0; j < items.length; j++) if (!items[j].disabled) { inst.active = j; break; }
+    }
+    paintActive(inst, true);
+  }
+  function setActiveDescendant(inst) {
+    var target = inst.search || inst.list;
+    if (inst.active >= 0 && inst.items[inst.active]) {
+      target.setAttribute('aria-activedescendant', 'amr-dd-opt-' + inst.id + '-' + inst.active);
+    } else {
+      target.removeAttribute('aria-activedescendant');
+    }
+  }
+  function paintActive(inst, scroll) {
+    var rows = inst.list.children;
+    for (var i = 0; i < rows.length; i++) rows[i].classList.toggle('is-active', i === inst.active);
+    setActiveDescendant(inst);
+    if (scroll && inst.active >= 0 && rows[inst.active]) {
+      /* reveal the active row inside the list only — never scroll the page */
+      var row = rows[inst.active];
+      var top = row.offsetTop, bottom = top + row.offsetHeight;
+      if (top < inst.list.scrollTop) inst.list.scrollTop = top;
+      else if (bottom > inst.list.scrollTop + inst.list.clientHeight) inst.list.scrollTop = bottom - inst.list.clientHeight;
+    }
+  }
+  function setActive(inst, idx, scroll) {
+    if (idx < 0 || idx >= inst.items.length) return;
+    inst.active = idx;
+    paintActive(inst, scroll);
+  }
+  function moveActive(inst, delta) {
+    var n = inst.items.length;
+    if (!n) return;
+    var i = inst.active;
+    for (var step = 0; step < n; step++) {
+      i = (i + delta + n) % n;
+      if (!inst.items[i].disabled) { setActive(inst, i, true); return; }
+    }
+  }
+
+  /* ---------- open / close / choose ---------- */
+  function position(inst, decideFlip) {
+    var r = inst.btn.getBoundingClientRect();
+    var below = window.innerHeight - r.bottom - 12;
+    var above = r.top - 12;
+    var want = 320;
+    var up = inst.pop.classList.contains('up');
+    if (decideFlip || (up ? above : below) < 132) {
+      up = below < Math.min(want, 240) && above > below;
+      inst.pop.classList.toggle('up', up);
+    }
+    var avail = Math.max(132, Math.min(want, up ? above : below));
+    inst.list.style.maxHeight = (avail - (inst.search ? 61 : 0)) + 'px';
+  }
+  function open(inst) {
+    if (inst.sel.disabled) return;
+    if (openInst && openInst !== inst) close(openInst, false);
+    inst.query = '';
+    if (inst.search) inst.search.value = '';
+    inst.active = -1;
+    renderList(inst);
+    inst.pop.hidden = false;
+    inst.open = true;
+    openInst = inst;
+    inst.btn.setAttribute('aria-expanded', 'true');
+    position(inst, true);
+    paintActive(inst, true);
+    (inst.search || inst.list).focus({ preventScroll: true });
+  }
+  function close(inst, refocus) {
+    if (!inst.open) return;
+    inst.open = false;
+    inst.pop.hidden = true;
+    inst.btn.setAttribute('aria-expanded', 'false');
+    if (openInst === inst) openInst = null;
+    if (refocus) inst.btn.focus();
+  }
+  function choose(inst, i) {
+    var it = inst.items[i];
+    if (!it || it.disabled) return;
+    if (inst.nativeSetValue) inst.nativeSetValue(it.value); else inst.sel.value = it.value;
+    syncTrigger(inst);
+    inst.sel.dispatchEvent(new Event('input', { bubbles: true }));
+    inst.sel.dispatchEvent(new Event('change', { bubbles: true }));
+    close(inst, true);
+  }
+
+  /* ---------- keyboard ---------- */
+  function onListKeydown(inst, ev) {
+    var k = ev.key;
+    if (k === 'ArrowDown') { ev.preventDefault(); moveActive(inst, 1); }
+    else if (k === 'ArrowUp') { ev.preventDefault(); moveActive(inst, -1); }
+    else if (k === 'Home') { ev.preventDefault(); setActive(inst, firstEnabled(inst), true); }
+    else if (k === 'End') { ev.preventDefault(); setActive(inst, lastEnabled(inst), true); }
+    else if (k === 'PageDown') { ev.preventDefault(); jumpActive(inst, 5); }
+    else if (k === 'PageUp') { ev.preventDefault(); jumpActive(inst, -5); }
+    else if (k === 'Enter' || (k === ' ' && !inst.search)) { ev.preventDefault(); if (inst.active >= 0) choose(inst, inst.active); }
+    else if (k === 'Escape') { ev.preventDefault(); close(inst, true); }
+    else if (k === 'Tab') { close(inst, false); }
+    else if (!inst.search && k.length === 1) { typeAhead(inst, k); }
+  }
+  function firstEnabled(inst) { for (var i = 0; i < inst.items.length; i++) if (!inst.items[i].disabled) return i; return -1; }
+  function lastEnabled(inst) { for (var i = inst.items.length - 1; i >= 0; i--) if (!inst.items[i].disabled) return i; return -1; }
+  function jumpActive(inst, delta) {
+    var i = Math.max(0, Math.min(inst.items.length - 1, inst.active + delta));
+    while (i >= 0 && i < inst.items.length && inst.items[i].disabled) i += delta > 0 ? 1 : -1;
+    if (i >= 0 && i < inst.items.length) setActive(inst, i, true);
+  }
+  function typeAhead(inst, ch) {
+    var now = Date.now();
+    inst.typeBuf = (now - inst.typeAt < 700 ? inst.typeBuf : '') + ch.toLowerCase();
+    inst.typeAt = now;
+    for (var i = 0; i < inst.items.length; i++) {
+      var it = inst.items[i];
+      if (!it.disabled && it.label.toLowerCase().indexOf(inst.typeBuf) === 0) { setActive(inst, i, true); return; }
+    }
+  }
+
+  /* ---------- enhancement ---------- */
+  function findLabel(sel) {
+    if (sel.id) {
+      var byFor = document.querySelector('label[for="' + sel.id + '"]');
+      if (byFor) return byFor;
+    }
+    var wrap = sel.closest('label');
+    if (wrap) return wrap;
+    var prev = sel.previousElementSibling;
+    if (prev && prev.tagName === 'LABEL') return prev;
+    return null;
+  }
+  function enhance(sel) {
+    if (sel.getAttribute('data-amr-dd')) return;
+    sel.setAttribute('data-amr-dd', '1');
+    var inst = { id: ++uid, sel: sel, open: false, active: -1, items: [], query: '', typeBuf: '', typeAt: 0, search: null, nativeSetValue: null };
+
+    var wrap = document.createElement('div');
+    wrap.className = 'amr-dd';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'amr-dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    var label = document.createElement('span');
+    label.className = 'amr-dd-label';
+    label.setAttribute('dir', 'auto');
+    var chev = document.createElement('span');
+    chev.className = 'amr-dd-chev';
+    chev.innerHTML = CHEVRON;
+    btn.appendChild(label);
+    btn.appendChild(chev);
+
+    var pop = document.createElement('div');
+    pop.className = 'amr-dd-pop';
+    pop.hidden = true;
+    var list = document.createElement('ul');
+    list.className = 'amr-dd-list';
+    list.setAttribute('role', 'listbox');
+    list.tabIndex = -1;
+    var showSearch = sel.options.length >= SEARCH_MIN || !!SEARCH_ALWAYS[sel.id];
+    if (showSearch) {
+      var sw = document.createElement('div');
+      sw.className = 'amr-dd-search-wrap';
+      var search = document.createElement('input');
+      search.type = 'search';
+      search.className = 'amr-dd-search';
+      search.setAttribute('aria-label', t('ابحث في الخيارات', 'Search options'));
+      search.placeholder = t('ابحث…', 'Search…');
+      search.addEventListener('input', function () { inst.query = search.value; inst.active = -1; renderList(inst); });
+      search.addEventListener('keydown', function (ev) { onListKeydown(inst, ev); });
+      sw.appendChild(search);
+      pop.appendChild(sw);
+      inst.search = search;
+    }
+    pop.appendChild(list);
+
+    sel.parentNode.insertBefore(wrap, sel.nextSibling);
+    wrap.appendChild(btn);
+    wrap.appendChild(pop);
+    sel.classList.add('amr-dd-native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+
+    inst.wrap = wrap; inst.btn = btn; inst.label = label; inst.pop = pop; inst.list = list;
+
+    var lbl = findLabel(sel);
+    if (lbl) {
+      if (!lbl.id) lbl.id = 'amr-dd-lbl-' + inst.id;
+      btn.setAttribute('aria-labelledby', lbl.id);
+      lbl.addEventListener('click', function (ev) { ev.preventDefault(); if (!inst.open) open(inst); else close(inst, true); });
+    } else if (sel.getAttribute('aria-label')) {
+      btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+    }
+
+    btn.addEventListener('click', function () { if (inst.open) close(inst, true); else open(inst); });
+    btn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); open(inst); }
+      else if (!inst.open && ev.key.length === 1 && ev.key !== ' ') { open(inst); if (!inst.search) typeAhead(inst, ev.key); }
+    });
+    list.addEventListener('keydown', function (ev) { onListKeydown(inst, ev); });
+    sel.addEventListener('change', function () { syncTrigger(inst); });
+
+    wrapSetter(inst, 'value', function () { syncTrigger(inst); });
+    wrapSetter(inst, 'disabled', function () { syncTrigger(inst); });
+    new MutationObserver(function () { syncTrigger(inst); }).observe(sel, { childList: true });
+
+    instances.push(inst);
+    syncTrigger(inst);
+  }
+
+  function enhanceAll(root) {
+    var sels = (root || document).querySelectorAll('select:not([data-amr-dd])');
+    for (var i = 0; i < sels.length; i++) enhance(sels[i]);
+  }
+  function pruneAndSync() {
+    instances = instances.filter(function (inst) { return document.contains(inst.sel); });
+    instances.forEach(syncTrigger);
+  }
+
+  /* ---------- global wiring ---------- */
+  document.addEventListener('pointerdown', function (ev) {
+    if (openInst && !openInst.wrap.contains(ev.target)) close(openInst, false);
+  });
+  window.addEventListener('resize', function () { if (openInst) close(openInst, false); });
+  window.addEventListener('scroll', function () { if (openInst) position(openInst, false); }, true);
+  new MutationObserver(function (muts) {
+    var relevant = false;
+    for (var i = 0; i < muts.length; i++) {
+      if (muts[i].target.closest && muts[i].target.closest('.amr-dd')) continue; /* our own DOM */
+      for (var j = 0; j < muts[i].addedNodes.length; j++) {
+        var n = muts[i].addedNodes[j];
+        if (n.nodeType === 1) { relevant = true; if (n.tagName === 'SELECT') enhance(n); else enhanceAll(n); }
+      }
+      if (muts[i].removedNodes.length) relevant = true;
+    }
+    if (relevant) pruneAndSync();
+  }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(pruneAndSync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  enhanceAll(document);
 })();
 </script>
 </body>
