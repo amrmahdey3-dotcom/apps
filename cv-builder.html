@@ -87,9 +87,19 @@ body.dark .alert.ok{background:#0a2e18;color:#bbf7d0}
 .chip button{border:0;background:none;font-size:1.1rem;line-height:1;padding:0 2px;min-height:24px;color:var(--bad)}
 .tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:768px){.tpl-grid{grid-template-columns:repeat(3,1fr)}}
-.tpl{border:2px solid var(--line);border-radius:10px;padding:12px;min-height:44px;background:var(--surface);text-align:start}
-.tpl.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.tpl b{display:block}.tpl span{color:var(--muted);font-size:.85rem}
+/* Template picker cards — raised surfaces so cards read clearly on the section card (v2 color polish). */
+.tpl{position:relative;border:2px solid #93a9c4;border-radius:10px;padding:12px;min-height:44px;background:#eef3fa;text-align:start;box-shadow:var(--shadow-sm);transition:background-color .15s,border-color .15s}
+.tpl:hover{background:#e6eef8;border-color:#7d97b8}
+.tpl.on{border-color:#b97e10;background:#fdf3d7;box-shadow:0 0 0 1px #b97e10,var(--shadow-sm)}
+.tpl.on::after{content:"✓";position:absolute;inset-block-start:8px;inset-inline-end:8px;width:22px;height:22px;border-radius:50%;background:#ffd666;color:#17202e;box-shadow:inset 0 0 0 1px #b97e10;display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1}
+.tpl:focus-visible{outline:2px solid #b97e10;outline-offset:2px}
+.tpl b{display:block;color:#17222e;padding-inline-end:28px}.tpl span{color:#43536a;font-size:.85rem}
+body.dark .tpl{background:#1e3355;border-color:#52749f}
+body.dark .tpl:hover{background:#223a61;border-color:#5b7fae}
+body.dark .tpl.on{background:#2e3d5c;border-color:#ffd666;box-shadow:0 0 0 1px #ffd666,var(--shadow-sm)}
+body.dark .tpl.on::after{box-shadow:none}
+body.dark .tpl:focus-visible{outline-color:#ffd666}
+body.dark .tpl b{color:#eef4fb}body.dark .tpl span{color:#b6c7db}
 .cv-doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:22px;margin-top:12px;font-size:15px;line-height:1.6}
 .cv-doc h2{font-size:22px;margin:0;color:#111}
 .cv-doc h3{font-size:14px;color:#1f4e8c;border-bottom:2px solid #1f4e8c;padding-bottom:4px;margin:16px 0 6px}
@@ -1145,9 +1155,10 @@ function cvbRenderExpRows(rows) {
     h += '<div class="exp-row"><div class="row"><div><label>' + cvbT('المسمى الوظيفي', 'Job title', 'Titolo di lavoro') + '</label><input class="cb-exp-title" type="text" list="cbTitleList" value="' + escA(e.title || '') + '" placeholder="e.g. IT Support Specialist"></div>'
       + '<div><label>' + cvbT('الشركة', 'Company', 'Azienda') + '</label><input class="cb-exp-co" type="text" value="' + escA(e.co || '') + '" placeholder="Company name"></div></div>'
       + '<div class="row"><div><label>' + cvbT('من شهر', 'From month', 'Dal mese') + '</label><select class="cb-exp-sm">' + cvbMonthOptions(st.sm) + '</select></div>'
-      + '<div><label>' + cvbT('من سنة', 'From year', 'Dall\'anno') + '</label><input class="cb-exp-sy" type="number" min="1980" max="2035" inputmode="numeric" value="' + escA(st.sy) + '" placeholder="2022"></div></div>'
+      + '<div><label>' + cvbT('من سنة', 'From year', 'Dall\'anno') + '</label><input class="cb-exp-sy" type="number" min="1925" max="2031" inputmode="numeric" value="' + escA(st.sy) + '" placeholder="2015"></div></div>'
       + '<div class="row"><div><label>' + cvbT('إلى شهر', 'To month', 'Al mese') + '</label><select class="cb-exp-em"' + (st.present ? ' disabled' : '') + '>' + cvbMonthOptions(st.em) + '</select></div>'
-      + '<div><label>' + cvbT('إلى سنة', 'To year', 'All\'anno') + '</label><input class="cb-exp-ey" type="number" min="1980" max="2035" inputmode="numeric" value="' + escA(st.ey) + '" placeholder="2024"' + (st.present ? ' disabled' : '') + '></div></div>'
+      + '<div><label>' + cvbT('إلى سنة', 'To year', 'All\'anno') + '</label><input class="cb-exp-ey" type="number" min="1925" max="2031" inputmode="numeric" value="' + escA(st.ey) + '" placeholder="2025"' + (st.present ? ' disabled' : '') + '></div></div>'
+      + '<p class="hint cb-exp-dur" style="margin:6px 0 0" aria-live="polite"></p>'
       + '<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:8px"><input class="cb-exp-present" type="checkbox" style="width:24px;height:24px;min-height:24px;margin-top:0"' + (st.present ? ' checked' : '') + ' onchange="var r=this.closest(\'.exp-row\');var em=r.querySelector(\'.cb-exp-em\');var ey=r.querySelector(\'.cb-exp-ey\');if(em)em.disabled=this.checked;if(ey)ey.disabled=this.checked;cvbLive();"> <span>' + cvbT('أعمل هنا حتى الآن', 'I still work here (Present)', 'Lavoro ancora qui (in corso)') + '</span></label>'
       + (st.assumed ? '<p class="hint">' + cvbT('التواريخ القديمة كانت بالسنوات فقط — تم افتراض يناير إلى ديسمبر؛ صحّح الشهور إن لزم.', 'Old dates were years only — January to December was assumed; correct the months if needed.', 'Le vecchie date erano solo anni — gennaio-dicembre presunto; correggi i mesi se serve.') + '</p>' : '')
       + (st.legacy ? '<p class="hint">' + cvbT('تاريخ قديم كما كُتب: ', 'Old date as written: ', 'Vecchia data così com\'era: ') + esc(st.legacy) + '</p><input class="cb-exp-legacy" type="hidden" value="' + escA(st.legacy) + '">' : '<input class="cb-exp-legacy" type="hidden" value="">')
@@ -1157,6 +1168,7 @@ function cvbRenderExpRows(rows) {
       + '<div class="cvb-bullet-opts" id="cvbBulletOpts' + i + '"></div></div>';
   });
   list.innerHTML = h;
+  cvbRenderDurations();
 }
 function cvbRenderEduRows(rows) {
   var list = $('cbEduList'); if (!list) return;
@@ -1581,7 +1593,7 @@ function cvbReview(d) {
   (d.exps || []).forEach(function (e) { if (e.title && !cvbExpDateStr(e, 'en')) warn('dates', 'خبرة «' + e.title + '» بلا تواريخ — التواريخ الغامضة أو المحذوفة تكلفك ثواني من فحص 7 ثوانٍ.', 'The job "' + e.title + '" has no dates — vague or missing dates cost you seconds of a 7-second scan.'); });
   /* F12: one honest line for a gap over 3 months — never delete the dates. */
   var gap = cvbDetectGap(d);
-  if (gap && !d.gapNote) warn('gap', 'فجوة ' + gap.months + ' أشهر بين «' + gap.after + '» و«' + gap.before + '» — اكتب سطرًا واحدًا صادقًا يفسرها (الخدمة العسكرية، الدراسة، عمل حر) في حقل تفسير الفجوة أدناه.', 'A ' + gap.months + '-month gap between "' + gap.after + '" and "' + gap.before + '" — write one honest line explaining it (military service, study, freelance) in the gap field below.');
+  if (gap && !d.gapNote) warn('gap', 'فجوة ' + gap.months + ' ' + cvbArMonths(gap.months) + ' بين «' + gap.after + '» و«' + gap.before + '» — اكتب سطرًا واحدًا صادقًا يفسرها (الخدمة العسكرية، الدراسة، عمل حر) في حقل تفسير الفجوة أدناه.', 'A ' + gap.months + '-month gap between "' + gap.after + '" and "' + gap.before + '" — write one honest line explaining it (military service, study, freelance) in the gap field below.');
   if (d.photo) warn('photo', 'الصورة مفعّلة — الصورة تكسر قراءة أنظمة التتبع في التقديم عبر الإنترنت. أبقها مغلقة إلا إذا طلبها صاحب العمل.', 'Photo is on — photos break tracking-system parsing for online applications. Keep it off unless the employer asks for one.');
   if (!d.title) warn('title', 'أضف المسمى الوظيفي بالضبط كما في الإعلان — مطابقة المسمى تجعلك أكثر احتمالًا للمقابلة بـ \u206610.6×\u2069 أضعاف (Jobscan، فبراير 2025).', 'Add the exact job title from the ad — a title match makes you 10.6× more likely to be interviewed (Jobscan, February 2025).');
   return alerts;
@@ -1691,8 +1703,8 @@ function cvbRenderReview() {
   cvbRenderGapHint();
   cvbRenderReadiness();
 }
-function cvbLive() { cvbDraftSave(); cvbRenderSkillChips(); cvbRender(); cvbRenderReview(); cvbRenderSkillGap(); if (cvbAtsRan) cvbRunAts(); }
-function cvbRenderAll() { cvbRenderSkillChips(); cvbRender(); cvbRenderReview(); cvbRenderSaved(); cvbRenderMistakes(); cvbRenderAlts(); cvbRenderLibrary(); cvbRenderSkillGap(); cvbRenderLinkedIn(); cvbSyncTemplateButtons(); cvbRenderCountryNote(); }
+function cvbLive() { cvbDraftSave(); cvbRenderSkillChips(); cvbRender(); cvbRenderReview(); cvbRenderSkillGap(); cvbRenderDurations(); if (cvbAtsRan) cvbRunAts(); }
+function cvbRenderAll() { cvbRenderSkillChips(); cvbRender(); cvbRenderReview(); cvbRenderSaved(); cvbRenderMistakes(); cvbRenderAlts(); cvbRenderLibrary(); cvbRenderSkillGap(); cvbRenderLinkedIn(); cvbSyncTemplateButtons(); cvbRenderCountryNote(); cvbRenderDurations(); }
 
 /* ---------- ATS checker ---------- */
 function cvbAtsCheck(d, jd) {
@@ -2580,6 +2592,46 @@ function cvbSetFreshGrad(on) {
   cvbLive();
 }
 /* F12: gap between two jobs, in whole months (end month excluded). */
+/* Arabic month-count plural: 1 شهر، 2 شهران، 3–10 أشهر، 11–99 شهرًا، 100+ شهر. */
+function cvbArMonths(n) {
+  var r = Math.abs(parseInt(n, 10) || 0) % 100;
+  if (r === 1) return 'شهر';
+  if (r === 2) return 'شهران';
+  if (r >= 3 && r <= 10) return 'أشهر';
+  if (r >= 11) return 'شهرًا';
+  return 'شهر';
+}
+/* Computed experience duration (LinkedIn-style, render-time only — never stored).
+   Inclusive month counting, like LinkedIn: Jan 2025 – Dec 2025 = 1 yr. */
+function cvbArYearsWord(n) {
+  var r = Math.abs(parseInt(n, 10) || 0) % 100;
+  if (r === 2) return 'سنتان';
+  if (r >= 3 && r <= 10) return 'سنوات';
+  return 'سنة';
+}
+function cvbDurText(months) {
+  months = parseInt(months, 10) || 0;
+  if (months <= 0) return '';
+  var y = Math.floor(months / 12), m = months % 12;
+  var en = [], ar = [], it = [];
+  if (y) { en.push(y + (y === 1 ? ' yr' : ' yrs')); it.push(y + (y === 1 ? ' anno' : ' anni')); ar.push(y === 1 ? 'سنة واحدة' : y === 2 ? 'سنتان' : y + ' ' + cvbArYearsWord(y)); }
+  if (m) { en.push(m + (m === 1 ? ' mo' : ' mos')); it.push(m + (m === 1 ? ' mese' : ' mesi')); ar.push(m === 1 ? 'شهر واحد' : m === 2 ? 'شهران' : m + ' ' + cvbArMonths(m)); }
+  return cvbT('المدة: ' + ar.join(' و'), 'Duration: ' + en.join(' '), 'Durata: ' + it.join(' '));
+}
+function cvbRenderDurations() {
+  var list = $('cbExpList'); if (!list) return;
+  var now = new Date();
+  list.querySelectorAll('.exp-row').forEach(function (r) {
+    var out = r.querySelector('.cb-exp-dur'); if (!out) return;
+    function v(c) { var e = r.querySelector('.' + c); return e ? e.value.trim() : ''; }
+    var sm = parseInt(v('cb-exp-sm'), 10), sy = parseInt(v('cb-exp-sy'), 10);
+    var present = !!(r.querySelector('.cb-exp-present') && r.querySelector('.cb-exp-present').checked);
+    var em = present ? now.getMonth() + 1 : parseInt(v('cb-exp-em'), 10);
+    var ey = present ? now.getFullYear() : parseInt(v('cb-exp-ey'), 10);
+    var months = (sm && sy && em && ey) ? (ey * 12 + em) - (sy * 12 + sm) + 1 : 0;
+    out.textContent = cvbDurText(months);
+  });
+}
 function cvbDetectGap(d) {
   function ym(m, y) { m = parseInt(m, 10); y = parseInt(y, 10); return (m && y) ? y * 12 + (m - 1) : null; }
   var jobs = (d.exps || []).map(function (e) {
@@ -2597,7 +2649,7 @@ function cvbDetectGap(d) {
 function cvbRenderGapHint() {
   var hint = $('cbGapHint'); if (!hint) return;
   var gap = cvbDetectGap(cvbData());
-  if (gap) hint.textContent = cvbT('فجوة مكتشفة: ' + gap.months + ' أشهر بين «' + gap.after + '» و«' + gap.before + '» — اكتب سطرًا واحدًا صادقًا يفسرها في الحقل أعلاه.', 'Gap detected: ' + gap.months + ' months between "' + gap.after + '" and "' + gap.before + '" — write one honest line explaining it in the field above.', 'Intervallo rilevato: ' + gap.months + ' mesi tra "' + gap.after + '" e "' + gap.before + '" — scrivi una riga onesta nel campo qui sopra.');
+  if (gap) hint.textContent = cvbT('فجوة مكتشفة: ' + gap.months + ' ' + cvbArMonths(gap.months) + ' بين «' + gap.after + '» و«' + gap.before + '» — اكتب سطرًا واحدًا صادقًا يفسرها في الحقل أعلاه.', 'Gap detected: ' + gap.months + ' months between "' + gap.after + '" and "' + gap.before + '" — write one honest line explaining it in the field above.', 'Intervallo rilevato: ' + gap.months + ' mesi tra "' + gap.after + '" e "' + gap.before + '" — scrivi una riga onesta nel campo qui sopra.');
   else hint.textContent = cvbT('لا توجد فجوة مكتشفة بين وظائفك الآن.', 'No gap detected between your jobs right now.', 'Nessun intervallo rilevato tra i tuoi lavori al momento.');
 }
 /* F4: readiness 0–100 — weighted sum over cvbAtsCheck + cvbReview outputs. */
