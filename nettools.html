@@ -22,7 +22,7 @@
     --gold:#ffd666; --gold-500:#e9b949; --gold-soft:#fef3c7; --gold-text:#92600a;
     --brand:#1f4e8c; --brand-2:#2e6db4; --brand-deep:#16365c; --accent:#0ea5e9; --accent-soft:#e0f2fe;
     --bg:#eef2f7; --surface:#ffffff; --surface-2:#f5f8fb; --ink:#17222e; --muted:#5b6b7c;
-    --line:#dbe2ea; --line-strong:#c3cedb; --input-bg:#ffffff;
+    --line:#b9c8dc; --line-strong:#93a5bd; --table-line:#7a8ca3; --sel-ring:#92600a; --input-bg:#ffffff;
     --good:#067647; --good-bg:#dcfae6; --warn:#b54708; --warn-bg:#fffaeb; --bad:#b42318; --bad-bg:#fef3f2;
     --warn-line:#f0d58a; --due-bg:#fff3cd; --soon-bg:#e6f4ea; --header-text:#cfe0f2; --white:#ffffff;
     --fs-display:22px; --fs-section:20px; --fs-card-title:16px; --fs-body:15px; --fs-label:12px; --fs-small:13px; --fs-stat-num:28px;
@@ -37,9 +37,9 @@
     --term-bg:#0a1220; --term-ink:#b7f7c8; --term-cmd:#7dd3fc; --term-ok:#4ade80; --term-bad:#f87171; --term-warn:#fbbf24; --term-dim:#7d8aa0;
   }
   body.dark{
-    --brand:#3b82f6; --brand-2:#60a5fa; --brand-deep:#93c5fd; --accent:#38bdf8; --accent-soft:#0c2f45;
-    --bg:#0b1424; --surface:#152238; --surface-2:#1b2c47; --ink:#e6edf5; --muted:#93a3b8;
-    --line:#27394f; --line-strong:#3a4f6a; --input-bg:#0e1a2e;
+    --brand:#60a5fa; --brand-2:#60a5fa; --brand-deep:#93c5fd; --accent:#38bdf8; --accent-soft:#0c2f45;
+    --bg:#0b1424; --surface:#182a47; --surface-2:#1e3357; --ink:#e6edf5; --muted:#93a3b8;
+    --line:#36506f; --line-strong:#52708f; --table-line:#6482a6; --sel-ring:#ffd666; --input-bg:#101f38; --gold-soft:#3a2c07;
     --good:#4ade80; --good-bg:#14532d; --warn:#fbbf24; --warn-bg:#451a03; --bad:#f87171; --bad-bg:#450a0a;
     --warn-line:#92400e; --due-bg:#422006; --soon-bg:#14532d; --header-text:#cfe0f2;
     --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);
@@ -47,15 +47,18 @@
     --shadow-lg:0 8px 28px rgba(0,0,0,.5);
     --shadow:0 4px 18px rgba(0,0,0,.35);
   }
-  body.dark header{background:linear-gradient(135deg,var(--navy-950),var(--navy-800) 60%,var(--navy-600))}
+  body.dark header{background:linear-gradient(135deg,var(--navy-950),var(--navy-800) 60%,var(--navy-700))}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font:15px/1.6 var(--font);background:var(--bg);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
   button{font-family:inherit}
   button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   h3{font-size:15px;font-weight:700;margin:16px 0 8px}
   /* ---- sticky app bar (header + tab nav in one sticky wrapper) ---- */
-  .topbar{position:sticky;top:0;z-index:20}
-  header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-600));color:var(--white);border-bottom:2px solid var(--accent)}
+  .topbar{position:sticky;top:44px;z-index:20}
+  .amui-portal-btn{position:sticky;top:0;z-index:50}
+  .amui-portal-btn a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+  .nav-portal{display:none}
+  header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:var(--white);border-bottom:2px solid var(--accent)}
   .h-inner{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
   .h-title{min-width:0}
   header h1{margin:0;font-size:var(--fs-display);font-weight:800;letter-spacing:.2px;color:var(--white)}
@@ -99,9 +102,10 @@
   .ic{width:18px;height:18px;flex:none;vertical-align:-3px}
   /* ---- layout ---- */
   main{width:100%;max-width:1100px;margin:0 auto;padding:20px 16px 40px;flex:1}
-  .panel{display:none;scroll-margin-top:140px}
+  .panel{display:none;scroll-margin-top:188px}
   .panel.active{display:block}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+  body:not(.dark) .card,body:not(.dark) .stat{box-shadow:0 1px 2px rgba(16,24,40,.08),0 6px 16px rgba(16,24,40,.07)}
   .card h2{font-size:var(--fs-card-title);margin:0 0 12px;font-weight:700;letter-spacing:.1px}
   .card>h2{display:flex;align-items:center;gap:10px}
   .card>h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
@@ -112,8 +116,9 @@
   /* SS11 toolbar: a lesson button at the top of a tab sits in a toolbar strip, never floating */
   .panel>.lesson-btn{display:flex;width:100%;justify-content:flex-start;height:44px;margin:0 0 16px;padding:0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm)}
   label{display:block;font-size:var(--fs-label);color:var(--muted);margin:8px 0 4px;font-weight:600}
-  input,select,textarea{width:100%;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--ink);font-size:1rem;font-family:inherit}
+  input,select,textarea{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--ink);font-size:1rem;font-family:inherit}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.25)}
+  ::placeholder{color:var(--muted);opacity:1}
   textarea{min-height:70px;padding:10px 12px;resize:vertical;line-height:1.5}
   .row{display:flex;gap:12px}
   .row>div{flex:1}
@@ -126,13 +131,16 @@
   .btn .ic{width:18px;height:18px}
   .btn.secondary{background:var(--surface-2);color:var(--ink);box-shadow:none;border:1px solid var(--line-strong);font-weight:600}
   .btn.secondary:hover{background:var(--surface-2);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
-  .btn.sm{min-height:32px;padding:0 12px;font-size:13px}
-  .btn.icon-only{width:36px;height:36px;min-height:36px;padding:0}
+  body.dark .btn:not(.secondary),body.dark .chip.active,body.dark .lab-toolbar .btn.on,body.dark .rate-row button.on{background:#2563eb;border-color:#2563eb}
+  body.dark .btn:not(.secondary):hover{background:#2e6db4}
+  body.dark .lab-toolbar .btn:not(.on){background:var(--surface-2);border-color:var(--line-strong)}
+  .btn.sm{min-height:44px;padding:0 14px;font-size:13px}
+  .btn.icon-only{width:44px;height:44px;min-height:44px;padding:0}
   .btn.icon-only .ic{width:18px;height:18px}
   .error{color:var(--bad);font-size:.85rem;margin-top:8px;display:none}
   .results{display:none;margin-top:16px}
   .results table{width:100%;border-collapse:collapse}
-  .results td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .results td{padding:12px 8px;border-bottom:1px solid var(--table-line);font-size:.92rem}
   /* Round 19 (I1): result tables must scroll instead of overflowing on 360px. */
   .card.results{overflow-x:auto}
   .results td{word-break:break-word;overflow-wrap:anywhere}
@@ -148,8 +156,15 @@
   .opt:disabled{cursor:default;opacity:.85}
   .opt.correct{border-color:var(--good);background:var(--good-bg)}
   .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-  .opt.picked{box-shadow:0 0 0 2px var(--accent) inset}
+  .opt.picked{box-shadow:0 0 0 2px var(--sel-ring) inset}
   .explain{display:none;background:var(--surface-2);border-inline-start:3px solid var(--accent);border-radius:var(--r-sm);padding:12px 14px;font-size:.88rem;color:var(--muted);line-height:1.55;margin:8px 0}
+  .opt.correct::after{content:" \2713";font-weight:800}
+  .opt.wrong::after{content:" \2717";font-weight:800}
+  .explain.ok{background:var(--good-bg);border-inline-start-color:var(--good);color:var(--ink)}
+  .explain.bad{background:var(--bad-bg);border-inline-start-color:var(--bad);color:var(--ink)}
+  .explain .fb-ok{color:var(--good);font-weight:800}
+  .explain .fb-bad{color:var(--bad);font-weight:800}
+  .explain .fb-why{display:block;margin-top:6px}
   .explain b{display:inline-flex;align-items:center;gap:6px}
   .explain b svg{width:18px;height:18px;flex:none}
   .score-box{text-align:center;padding:12px 0 8px}
@@ -195,14 +210,15 @@
   .stat::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--accent))}
   .stat .stat-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--brand);margin-bottom:8px}
   .stat .stat-ic svg{width:22px;height:22px}
-  .stat .num{font-size:var(--fs-stat-num);font-weight:800;color:var(--brand)}
+  .stat .num{font-size:var(--fs-stat-num);font-weight:800;color:var(--brand);overflow-wrap:anywhere;line-height:1.25}
   .num-ltr{direction:ltr;unicode-bidi:isolate}
   .stat .lbl{color:var(--muted);font-size:13px;margin-top:4px}
   /* ---- tables ---- */
   .vlsm-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);background:var(--surface)}
   .vlsm-table,.ref-table,.wb-table{width:100%;border-collapse:collapse;font-size:.86rem}
-  .vlsm-table th,.ref-table th,.wb-table th{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:var(--surface-2);padding:12px;border-bottom:2px solid var(--line-strong);text-align:left}
-  .vlsm-table td,.ref-table td,.wb-table td{font-size:14px;padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  .vlsm-table th,.ref-table th,.wb-table th{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:var(--surface-2);padding:12px;border-bottom:2px solid var(--table-line);text-align:left}
+  .vlsm-table td,.ref-table td,.wb-table td{font-size:14px;padding:12px;border-bottom:1px solid var(--table-line);text-align:left;vertical-align:middle}
+  main table th,main table td{border-bottom-color:var(--table-line)}
   .vlsm-table tbody tr:hover,.ref-table tbody tr:hover,.wb-table tbody tr:hover{background:var(--surface-2)}
   .vlsm-table tbody tr:last-child td,.ref-table tbody tr:last-child td,.wb-table tbody tr:last-child td{border-bottom:none}
   .vlsm-table th,.vlsm-table td{white-space:nowrap}
@@ -235,7 +251,7 @@
   h3.ref-h:first-child{margin-top:2px}
   .ref-note{color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:12px}
   /* ---- lesson buttons ---- */
-  .lesson-btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0 0 12px;padding:0 14px;border-radius:10px;border:1px solid var(--brand);background:var(--surface);color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+  .lesson-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:0 14px;border-radius:10px;border:1px solid var(--brand);background:var(--surface);color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
   .lesson-btn:hover{border-color:var(--brand);background:var(--surface-2)}
   .lesson-btn:disabled{opacity:.55;cursor:not-allowed}
   .lesson-btn .ic{width:18px;height:18px}
@@ -250,7 +266,7 @@
   .term .t-ok{color:var(--term-ok)}
   .term .t-bad{color:var(--term-bad)}
   .term .t-warn{color:var(--term-warn)}
-  .chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;margin:0 6px 8px 0;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+  .chip{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;margin:0 6px 8px 0;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
   .chip.active{background:var(--brand);border-color:var(--brand);color:var(--white)}
   .chip:disabled,.rate-row button:disabled{opacity:.55;cursor:not-allowed}
   .chip:hover{border-color:var(--accent)}
@@ -321,9 +337,9 @@
   .r22-chip{min-height:44px;padding:10px 14px;font-size:14px}
   .r22-btn{min-height:44px;padding:10px 16px}
   .r22-term{max-height:280px;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;word-break:break-word;font-size:.82rem;line-height:1.55}
-  .r22-map{position:relative;width:100%;aspect-ratio:640/340;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;margin:10px 0;touch-action:manipulation}
+  .r22-map{position:relative;width:100%;aspect-ratio:640/340;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;margin:10px 0;touch-action:manipulation;direction:ltr}
   .r22-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .r22-node{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;text-align:center;cursor:pointer;z-index:2;padding:6px 4px;border-radius:10px;border:2px solid transparent}
+  .r22-node{position:absolute;transform:translate(-50%,-50%);width:96px;min-width:44px;min-height:44px;text-align:center;cursor:pointer;z-index:2;padding:6px 4px;border-radius:10px;border:2px solid transparent}
   .r22-node.sel{border-color:var(--accent);background:var(--accent-soft)}
   .r22-node .nm{font-size:.78rem;font-weight:700}
   .r22-node .ip{font-size:.66rem;color:var(--muted);font-family:var(--mono);word-break:break-all}
@@ -359,7 +375,7 @@
   .sal-tips{margin-top:12px;font-size:.9rem;line-height:1.8}
   .sal-tips li{margin-inline-start:18px}
   .rate-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  .rate-row button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+  .rate-row button{min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
   .rate-row button.on{background:var(--brand);color:var(--white);border-color:var(--brand)}
   .scan-bar{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:16px}
   .scan-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .15s}
@@ -372,7 +388,7 @@
   .tick-row input{margin-top:0;min-height:auto}
   .syl-domain{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--surface-2)}
   .syl-domain h4{margin:0 0 8px;font-size:1rem}
-  .syl-topic{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line)}
+  .syl-topic{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 4px;border-bottom:1px solid var(--line)}
   .syl-topic:last-child{border-bottom:none}
   .syl-topic input{width:auto;margin:0;min-height:auto}
   .syl-topic label{flex:1;cursor:pointer;font-size:.92rem;margin:0}
@@ -402,6 +418,9 @@
   /* ---- template batch: table scroll wrapper + Home classes (T4/T5/T6) ---- */
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .tw table{min-width:560px}
+  #costPrint{overflow-x:auto}
+  #costPrint table{width:100%;border-collapse:collapse}
+  #costPrint td,#costPrint th{overflow-wrap:anywhere}
   .home-hero{font-size:var(--fs-card-title);font-weight:700;line-height:1.7}
   .ar.home-hero{direction:ltr}
   html[lang="ar"] .ar.home-hero{direction:rtl}
@@ -430,7 +449,12 @@
   .home-continue-sub{color:var(--muted);font-size:var(--fs-body);line-height:1.6}
   .home-strip-act{margin-top:var(--sp-3)}
   .home-xp-unit{font-size:.55em}
-  @media(max-width:520px){
+  /* Compact sticky header on phones: one 62px header row (icon controls,
+   44px targets) over one scrollable nav row. The portal bar scrolls away
+   here; its link moves into the sticky nav row (.nav-portal). */
+@media(max-width:640px){
+    .amui-portal-btn{position:static}
+    .nav-portal{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--brand);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
     header{padding:0;position:sticky;top:0;z-index:21}
     .h-inner{flex-wrap:nowrap;padding:0 12px;height:62px;min-height:62px;gap:8px}
     .h-title{flex:1 1 auto}
@@ -441,14 +465,16 @@
     .h-controls .lbl{display:none}
     .h-controls .theme-btn,.h-controls .lang-btn{width:44px;min-width:44px;height:44px;padding:0;gap:0;font-size:0}
     nav{padding:0 8px;gap:0}
-    /* R19: .topbar generates no box, so the nav's sticky range is the whole
-       page. A sticky child cannot leave its parent's box — with the old
-       position:static .topbar the nav only stuck for ~one header-height of
-       scrolling and then scrolled away with the header. */
+    /* .topbar generates no box, so the nav's sticky range is the whole
+       page. A sticky child cannot leave its parent's box — with a static
+       .topbar the nav would stick for ~one header-height of scrolling
+       and then scroll away with the header. */
     .topbar{display:contents}
     nav{position:sticky;top:64px;z-index:20}
-    .panel{scroll-margin-top:112px}
+    .panel{scroll-margin-top:116px}
     nav button{padding:0 10px;font-size:13px}
+  }
+@media(max-width:520px){
     main{padding:14px 12px 28px}
     .card{padding:16px}
     .row{flex-direction:column}
@@ -479,26 +505,31 @@
     *{transition:none!important;transform:none!important}
   }
 
-  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.sel{border-color:var(--sel-ring);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--sel-ring)}
   #advlabTerm{min-height:224px}
   .review-item code{font-family:var(--mono);font-size:.85rem}
   /* ---- security: lock screen & settings ---- */
   .lock-overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:var(--navy-950);padding:20px}
   .lock-box{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 24px;box-shadow:var(--shadow-lg);text-align:center}
   .lock-ic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;color:var(--gold-text)}
+  body.dark .lock-ic{color:#ffd666}
   .lock-ic svg{width:30px;height:30px}
   .lock-box h2{font-size:var(--fs-section);margin:0 0 8px}
   .lock-sub{color:var(--muted);font-size:var(--fs-small);margin-bottom:20px}
   .lock-box label{text-align:start}
   .lock-pin{text-align:center;font-size:24px;letter-spacing:8px;font-weight:700}
   .lock-msg{color:var(--bad);font-size:var(--fs-small);min-height:20px;margin:10px 0 4px}
-  .linklike{background:none;border:0;color:var(--brand);font-size:var(--fs-small);font-weight:600;cursor:pointer;margin-top:12px;text-decoration:underline}
+  .linklike{background:none;border:0;color:var(--brand);font-size:var(--fs-small);font-weight:600;cursor:pointer;margin-top:12px;text-decoration:underline;min-height:44px;padding:8px 4px}
   .btn.danger{background:var(--surface);color:var(--bad);border:1px solid var(--bad);box-shadow:none}
   .btn.danger:hover{background:var(--bad-bg);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
   .sec-note{font-size:var(--fs-small);color:var(--muted);margin-bottom:12px}
   .sec-warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:12px 14px;font-size:var(--fs-small);line-height:1.55;margin-bottom:12px}
-  .sec-check{display:flex;align-items:flex-start;gap:8px;font-size:var(--fs-small);color:var(--ink);margin:12px 0;font-weight:400;cursor:pointer}
-  .sec-check input{width:auto;min-height:0;margin-top:3px;flex:none}
+  .sec-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--fs-small);color:var(--ink);margin:12px 0;font-weight:400;cursor:pointer}
+  .sec-check input{margin:0;flex:none}
+  input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--brand)}
+  label:has(>input[type=checkbox]),label:has(>input[type=radio]){min-height:44px}
+  /* Inline text links: a taller tap area that keeps the text flow intact */
+  main a:not(.btn):not(.contact-card):not(.nav-portal),footer a{padding-block:8px}
 
 /* ================= ROUND 27 — NOC Day styles ================= */
 .noc-timeline{display:grid;gap:8px}
@@ -804,7 +835,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .amr-stats-age{font-size:12px;color:var(--muted);line-height:1.6;background:var(--gold-soft,#fef3c7);border:1px solid var(--gold-500,#e9b949);border-radius:8px;padding:8px 10px}
 .amr-stats-empty{color:var(--muted);font-size:13px}
 .amr-stats-cloud{margin-top:14px}
-.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.amr-stats-refresh{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .amr-stats-refresh:hover{filter:brightness(1.15)}
 .amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
 @media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
@@ -820,7 +851,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <meta name="theme-color" content="#122a47">
 </head>
 <body>
-<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:9px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none" data-en="← Portal" data-fr="← Portail" data-it="← Portale" data-es="← Portal" data-de="← Portal" data-tr="← Portal" data-ar="البوابة →">← Portal</a></div>
+<div class="amui-portal-btn" style="background:#0B1B30;color:#FFD666;text-align:center;padding:0 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none" data-en="← Portal" data-fr="← Portail" data-it="← Portale" data-es="← Portal" data-de="← Portal" data-tr="← Portal" data-ar="البوابة →">← Portal</a></div>
 <!-- ============ SECURITY LOCK SCREEN ============ -->
 <div id="lockOverlay" class="lock-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <div class="lock-box">
@@ -856,13 +887,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="h-controls">
       <span id="offlineBadge" class="offline-badge" data-en="Offline" data-fr="Hors ligne" data-it="Offline" data-es="Sin conexión" data-de="Offline" data-tr="Çevrimdışı" data-ar="دون اتصال">Offline</span>
       <button id="themeBtn" class="theme-btn" type="button">Dark mode</button>
-      <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
-      <button id="lockBtn" class="theme-btn" type="button" onclick="secLockNow()" data-en="Lock" data-fr="Verrouiller" data-it="Blocca" data-es="Bloquear" data-de="Sperren" data-tr="Kilitle" data-ar="قفل"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lbl">Lock</span></button>
-      <button id="acctBtn" class="lang-btn" type="button" onclick="showPanel('account')" data-en="Account" data-fr="Compte" data-it="Account" data-es="Cuenta" data-de="Konto" data-tr="Hesap" data-ar="حسابي"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="lbl">Account</span></button>
+      <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-label="Language: English" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
+      <button id="lockBtn" class="theme-btn" type="button" aria-label="Lock" onclick="secLockNow()" data-en="Lock" data-fr="Verrouiller" data-it="Blocca" data-es="Bloquear" data-de="Sperren" data-tr="Kilitle" data-ar="قفل"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lbl">Lock</span></button>
+      <button id="acctBtn" class="lang-btn" type="button" aria-label="Account" onclick="showPanel('account')" data-en="Account" data-fr="Compte" data-it="Account" data-es="Cuenta" data-de="Konto" data-tr="Hesap" data-ar="حسابي"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="lbl">Account</span></button>
     </div>
   </div>
 </header>
 <nav>
+    <a class="nav-portal" href="https://amrmahdey3-dotcom.github.io/apps/" data-en="\u2190 Portal" data-fr="\u2190 Portail" data-it="\u2190 Portale" data-es="\u2190 Portal" data-de="\u2190 Portal" data-tr="\u2190 Portal" data-ar="البوابة \u2192">\u2190 Portal</a>
     <button id="tabHome" class="active" onclick="showPanel('home')" data-en="Home" data-fr="Accueil" data-it="Home" data-es="Inicio" data-de="Startseite" data-tr="Ana Sayfa" data-ar="الرئيسية"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">Home</span></button>
     <button id="tabCalc" onclick="showPanel('calc')" data-en="Subnet Calculator" data-fr="Calculatrice de sous-réseau" data-it="Calcolatrice di subnet" data-es="Calculadora de subredes" data-de="Subnetz-Rechner" data-tr="Alt Ağ Hesaplayıcı" data-ar="حاسبة Subnet"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="9" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="15" y1="11" x2="15" y2="11.01"/><line x1="9" y1="15" x2="9" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="15" y1="15" x2="15" y2="15.01"/></svg><span class="lbl">Subnet Calculator</span></button>
     <button id="tabQuiz" onclick="showPanel('quiz')" data-en="CCNA Quiz" data-fr="Quiz CCNA" data-it="Quiz CCNA" data-es="Cuestionario CCNA" data-de="CCNA-Quiz" data-tr="CCNA Testi" data-ar="اختبار CCNA"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1 1-1.1 1.9"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg><span class="lbl">CCNA Quiz</span></button>
@@ -1172,6 +1204,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
         <span id="qScore">Score: 0</span>
       </div>
       <div class="progress"><div id="qProgress"></div></div>
+      <div class="ar lab-hint" data-en="Training mode: after you pick an answer you see the verdict, the correct answer and the explanation right away. Exam Mode hides all feedback until the final result." data-fr="Mode entraînement : après votre choix, le verdict, la bonne réponse et l\u2019explication s\u2019affichent aussitôt. Le mode examen masque tout retour jusqu\u2019au résultat final." data-it="Modalità allenamento: dopo la scelta vedi subito il verdetto, la risposta corretta e la spiegazione. La modalità esame nasconde ogni riscontro fino al risultato finale." data-es="Modo entrenamiento: tras elegir ves al instante el veredicto, la respuesta correcta y la explicación. El modo examen oculta todo hasta el resultado final." data-de="Trainingsmodus: Nach deiner Auswahl siehst du sofort das Urteil, die richtige Antwort und die Erklärung. Der Prüfungsmodus zeigt keine Rückmeldung bis zum Endergebnis." data-tr="Antrenman modu: seçimden sonra kararı, doğru cevabı ve açıklamayı hemen görürsün. Sınav modu, son sonuca kadar tüm geri bildirimi gizler." data-ar="وضع التدريب: بعد اختيار الإجابة ترى الحكم والإجابة الصحيحة والشرح فوراً. وضع الامتحان يخفي كل التغذية الراجعة حتى النتيجة النهائية.">Training mode: after you pick an answer you see the verdict, the correct answer and the explanation right away. Exam Mode hides all feedback until the final result.</div>
       <div class="q-text" dir="auto" id="qText"></div>
       <div id="qOptions"></div>
       <div class="explain" id="qExplain"></div>
@@ -1360,6 +1393,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <button class="lesson-btn" type="button" onclick="showLesson('exam')" data-en="Watch the lesson" data-tr="Dersi izle" data-de="Lektion ansehen" data-es="Ver la lección" data-it="Guarda la lezione" data-fr="Regarder la leçon" data-ar="شاهد الشرح"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="lbl">Watch the lesson</span></button>
     <div class="card" id="examIntro">
       <div class="q-text" data-en="Timed CCNA exam: 20 random questions from a pool of 30, 30 minutes on the clock. Answer one question at a time — you cannot go back." data-tr="Süreli CCNA sınavı: 30 soruluk havuzdan 20 rastgele soru, 30 dakika süre. Soruları tek tek cevaplayın — geri dönemezsiniz." data-de="CCNA-Prüfung mit Zeitlimit: 20 Zufallsfragen aus einem Pool von 30, 30 Minuten Zeit. Beantworte eine Frage nach der anderen — Zurückgehen ist nicht möglich." data-es="Examen CCNA cronometrado: 20 preguntas aleatorias de un total de 30, 30 minutos en el reloj. Responde una pregunta a la vez — no puedes volver atrás." data-it="Esame CCNA a tempo: 20 domande casuali da un pool di 30, 30 minuti a disposizione. Rispondi a una domanda alla volta — non puoi tornare indietro." data-fr="Examen CCNA chronométré : 20 questions aléatoires parmi 30, 30 minutes au compteur. Répondez une question à la fois — impossible de revenir en arrière." data-ar="امتحان CCNA مؤقت: 20 سؤالاً عشوائياً من مجموعة 30 سؤالاً، و30 دقيقة على المؤقت. أجب على سؤال واحد في كل مرة — لا يمكنك الرجوع.">Timed CCNA exam: 20 random questions from a pool of 30, 30 minutes on the clock. Answer one question at a time — you cannot go back.</div>
+      <div class="ar lab-hint" data-en="Exam mode: no correct/incorrect feedback while you answer \u2014 everything is revealed in the result review at the end." data-fr="Mode examen : aucun retour correct/incorrect pendant vos réponses \u2014 tout est révélé dans la révision finale." data-it="Modalità esame: nessun riscontro giusto/sbagliato mentre rispondi \u2014 tutto viene rivelato nella revisione finale." data-es="Modo examen: sin avisos de correcto/incorrecto mientras respondes \u2014 todo se revela en la revisión final." data-de="Prüfungsmodus: keine Richtig/Falsch-Rückmeldung während der Antworten \u2014 alles wird in der Ergebnisbesprechung am Ende gezeigt." data-tr="Sınav modu: cevaplarken doğru/yanlış geri bildirimi yok \u2014 her şey sondaki sonuç incelemesinde gösterilir." data-ar="وضع الامتحان: لا تغذية صح/خطأ أثناء الإجابة \u2014 كل شيء يظهر في مراجعة النتيجة في النهاية.">Exam mode: no correct/incorrect feedback while you answer \u2014 everything is revealed in the result review at the end.</div>
       <div class="quiz-meta"><span id="exBest">Best score: not attempted yet</span></div>
       <button class="btn" onclick="startExam()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg> Start exam</button>
     </div>
@@ -1920,7 +1954,7 @@ Finance:12</textarea>
         <div><label data-en="Servers" data-tr="Sunucular" data-de="Server" data-es="Servidores" data-it="Server" data-fr="Serveurs" data-ar="الخوادم">Servers</label><input id="entServers" type="number" min="0" max="200" value="4"></div>
         <div><label data-en="WAN links" data-tr="WAN bağlantıları" data-de="WAN-Verbindungen" data-es="Enlaces WAN" data-it="Collegamenti WAN" data-fr="Liens WAN" data-ar="روابط WAN">WAN links</label><select id="entWan"><option value="1">1</option><option value="2">2</option></select></div>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--ink)"><input id="entRedundant" type="checkbox" style="width:auto;min-height:0;margin:0"><span data-en="Redundant edge router + core switch" data-tr="Yedekli kenar yönlendirici + çekirdek anahtar" data-de="Redundanter Edge-Router + Core-Switch" data-es="Router perimetral redundante + switch central" data-it="Router edge ridondante + switch core" data-fr="Routeur de périphérie redondant + commutateur central" data-ar="راوتر حافة وسويتش أساسي احتياطي">Redundant edge router + core switch</span></label>
+      <label style="display:flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;font-size:14px;color:var(--ink)"><input id="entRedundant" type="checkbox" style="margin:0"><span data-en="Redundant edge router + core switch" data-tr="Yedekli kenar yönlendirici + çekirdek anahtar" data-de="Redundanter Edge-Router + Core-Switch" data-es="Router perimetral redundante + switch central" data-it="Router edge ridondante + switch core" data-fr="Routeur de périphérie redondant + commutateur central" data-ar="راوتر حافة وسويتش أساسي احتياطي">Redundant edge router + core switch</span></label>
       <div class="error" id="entdesignErr"></div>
       <button class="btn" type="button" onclick="entDesignGo()" data-en="Generate the plan" data-fr="Générer le plan" data-it="Genera il piano" data-es="Generar el plan" data-de="Plan erstellen" data-tr="Planı oluştur" data-ar="إنشاء الخطة"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span class="lbl">Generate the plan</span></button>
     </div>
@@ -2608,12 +2642,12 @@ Branch South</textarea>
       <h2 data-en="Backup & data" data-tr="Yedekleme ve veriler" data-de="Backup und Daten" data-es="Copia de seguridad y datos" data-it="Backup e dati" data-fr="Sauvegarde et données" data-ar="النسخ الاحتياطي والبيانات">Backup & data</h2>
       <button class="btn secondary" type="button" onclick="secDownloadPlainBackup()" data-en="Export unencrypted backup" data-tr="Şifresiz yedek dışa aktar" data-de="Unverschlüsseltes Backup exportieren" data-es="Exportar copia sin cifrar" data-it="Esporta backup non crittografato" data-fr="Exporter une sauvegarde non chiffrée" data-ar="تصدير نسخة احتياطية غير مشفرة">Export unencrypted backup</button>
       <button class="btn secondary" type="button" onclick="secImportPlainClick()" data-en="Import unencrypted backup" data-tr="Şifresiz yedek içe aktar" data-de="Unverschlüsseltes Backup importieren" data-es="Importar copia sin cifrar" data-it="Importa backup non crittografato" data-fr="Importer une sauvegarde non chiffrée" data-ar="استيراد نسخة احتياطية غير مشفرة">Import unencrypted backup</button>
-      <input id="secImportPlainFile" type="file" accept=".json,application/json" style="display:none" onchange="secImportPlainFile(this)">
+      <input id="secImportPlainFile" type="file" accept=".json,application/json" style="display:none" aria-label="Import plain backup file" onchange="secImportPlainFile(this)">
       <label for="secBackupPass" data-en="Passphrase for the encrypted file (export & import)" data-tr="Şifreli dosyanın parolası (dışa ve içe aktarma)" data-de="Passphrase für die verschlüsselte Datei (Export und Import)" data-es="Frase de contraseña del archivo cifrado (exportación e importación)" data-it="Passphrase per il file crittografato (esportazione e importazione)" data-fr="Phrase secrète du fichier chiffré (export et import)" data-ar="كلمة سر النسخة المشفرة (للتصدير والاستيراد)">Passphrase for the encrypted file (export & import)</label>
       <input id="secBackupPass" type="password" autocomplete="off" data-en-ph="At least 8 characters" data-tr-ph="En az 8 karakter" data-de-ph="Mindestens 8 Zeichen" data-es-ph="Al menos 8 caracteres" data-it-ph="Almeno 8 caratteri" data-fr-ph="Au moins 8 caractères" data-ar-ph="8 أحرف على الأقل" placeholder="At least 8 characters">
       <button class="btn secondary" type="button" onclick="secDownloadEncryptedBackup()" data-en="Export encrypted backup (.json.enc)" data-tr="Şifreli yedek dışa aktar (.json.enc)" data-de="Verschlüsseltes Backup exportieren (.json.enc)" data-es="Exportar copia cifrada (.json.enc)" data-it="Esporta backup crittografato (.json.enc)" data-fr="Exporter une sauvegarde chiffrée (.json.enc)" data-ar="تصدير نسخة احتياطية مشفرة (.json.enc)">Export encrypted backup (.json.enc)</button>
       <button class="btn secondary" type="button" onclick="secImportEncClick()" data-en="Import encrypted backup" data-tr="Şifreli yedeği içe aktar" data-de="Verschlüsseltes Backup importieren" data-es="Importar copia cifrada" data-it="Importa backup crittografato" data-fr="Importer une sauvegarde chiffrée" data-ar="استيراد نسخة احتياطية مشفرة">Import encrypted backup</button>
-      <input id="secImportEncFile" type="file" accept=".enc,.json" style="display:none" onchange="secImportEncFile(this)">
+      <input id="secImportEncFile" type="file" accept=".enc,.json" style="display:none" aria-label="Import encrypted backup file" onchange="secImportEncFile(this)">
       <div id="secEncImportPassWrap" style="display:none">
         <label for="secEncImportPass" data-en="Passphrase for the encrypted file" data-tr="Şifreli dosyanın parolası" data-de="Passphrase für die verschlüsselte Datei" data-es="Frase de contraseña del archivo cifrado" data-it="Passphrase per il file crittografato" data-fr="Phrase secrète du fichier chiffré" data-ar="كلمة سر الملف المشفر">Passphrase for the encrypted file</label>
         <input id="secEncImportPass" type="password" autocomplete="off" data-en-ph="Passphrase of the file" data-tr-ph="Dosyanın parolası" data-de-ph="Passphrase der Datei" data-es-ph="Frase de contraseña del archivo" data-it-ph="Frase segreta del file" data-fr-ph="Phrase secrète du fichier" data-ar-ph="كلمة سر الملف" placeholder="Passphrase of the file">
@@ -3082,7 +3116,7 @@ Branch South</textarea>
     <div class="card">
       <h2 data-ar="كيف تستخدم التطبيق" data-en="How to Use the App" data-fr="Comment utiliser l'application" data-it="Come usare l'app" data-es="Cómo usar la aplicación" data-de="So benutzt du die App" data-tr="Uygulama Nasıl Kullanılır">How to Use the App</h2>
       <div class="ar" data-ar="إذا كانت هذه أول مرة تفتح فيها التطبيق، فَسِر مع هذه الخطوات بالترتيب — كل قسم يستغرق دقيقة." data-en="If this is your first time opening the app, follow these steps in order — each section takes a minute." data-fr="Si c’est la première fois que vous ouvrez l’application, suivez ces étapes dans l’ordre — chaque section prend une minute." data-it="Se è la prima volta che apri l’app, segui questi passaggi in ordine — ogni sezione richiede un minuto." data-es="Si es la primera vez que abres la aplicación, sigue estos pasos en orden — cada sección toma un minuto." data-de="Wenn du die App zum ersten Mal öffnest, folge diesen Schritten der Reihe nach — jeder Abschnitt dauert eine Minute." data-tr="Uygulamayı ilk kez açıyorsan bu adımları sırayla izle — her bölüm bir dakika sürer.">If this is your first time opening the app, follow these steps in order — each section takes a minute.</div>
-      <div class="about-item"><b data-ar="لماذا يوجد هذا التطبيق" data-en="Why this app exists" data-fr="Pourquoi cette application existe" data-it="Perché esiste questa app" data-es="Por qué existe esta aplicación" data-de="Warum es diese App gibt" data-tr="Bu uygulama neden var">Why this app exists</b> — <span data-ar="تم بناء NetTools لكي يتمكن خريج الـ IT في مصر من أن يتعلم ويتدرب عمليًا من هاتفه المحمول — مجانًا وبالعربية — من التعلم حتى أول راتب." data-en="NetTools was built so a new IT graduate in Egypt can learn and practise hands-on from their phone — free and in Arabic — from learning to a first salary." data-fr="NetTools a été créé pour qu’un jeune diplômé en informatique en Égypte puisse apprendre et s’entraîner en pratique depuis son téléphone — gratuitement et en arabe — de l’apprentissage au premier salaire." data-it="NetTools è nato perché un neolaureato in IT in Egitto possa imparare e fare pratica dal telefono — gratis e in arabo — dall’apprendimento al primo stipendio." data-es="NetTools se creó para que un recién graduado en IT en Egipto pueda aprender y practicar desde su móvil — gratis y en árabe — del aprendizaje al primer sueldo." data-de="NetTools wurde gebaut, damit ein frischer IT-Absolvent in Ägypten vom Handy aus lernen und praktisch üben kann — kostenlos und auf Arabisch — vom Lernen bis zum ersten Gehalt." data-tr="NetTools, Mısır’da yeni bir BT mezununun telefonundan öğrenip uygulamalı pratik yapabilmesi için yapıldı — ücretsiz ve Arapça — öğrenmekten ilk maaşa kadar.">NetTools was built so a new IT graduate in Egypt can learn and practise hands-on from their phone — free and in Arabic — from learning to a first salary.</span> <a href="index.html#plan" data-ar="اقرأ خطتنا كاملة" data-en="Read our full plan" data-fr="Lire notre plan complet" data-it="Leggi il nostro piano completo" data-es="Lee nuestro plan completo" data-de="Unseren vollständigen Plan lesen" data-tr="Planımızın tamamını oku">Read our full plan</a></div>
+      <div class="about-item"><b data-ar="لماذا يوجد هذا التطبيق" data-en="Why this app exists" data-fr="Pourquoi cette application existe" data-it="Perché esiste questa app" data-es="Por qué existe esta aplicación" data-de="Warum es diese App gibt" data-tr="Bu uygulama neden var">Why this app exists</b> — <span data-ar="تم بناء NetTools لكي يتمكن خريج الـ IT في مصر من أن يتعلم ويتدرب عمليًا من هاتفه المحمول — مجانًا وبالعربية — من التعلم حتى أول راتب." data-en="NetTools was built so a new IT graduate in Egypt can learn and practise hands-on from their phone — free and in Arabic — from learning to a first salary." data-fr="NetTools a été créé pour qu’un jeune diplômé en informatique en Égypte puisse apprendre et s’entraîner en pratique depuis son téléphone — gratuitement et en arabe — de l’apprentissage au premier salaire." data-it="NetTools è nato perché un neolaureato in IT in Egitto possa imparare e fare pratica dal telefono — gratis e in arabo — dall’apprendimento al primo stipendio." data-es="NetTools se creó para que un recién graduado en IT en Egipto pueda aprender y practicar desde su móvil — gratis y en árabe — del aprendizaje al primer sueldo." data-de="NetTools wurde gebaut, damit ein frischer IT-Absolvent in Ägypten vom Handy aus lernen und praktisch üben kann — kostenlos und auf Arabisch — vom Lernen bis zum ersten Gehalt." data-tr="NetTools, Mısır’da yeni bir BT mezununun telefonundan öğrenip uygulamalı pratik yapabilmesi için yapıldı — ücretsiz ve Arapça — öğrenmekten ilk maaşa kadar.">NetTools was built so a new IT graduate in Egypt can learn and practise hands-on from their phone — free and in Arabic — from learning to a first salary.</span> <a href="index.html" data-ar="اقرأ خطتنا كاملة" data-en="Read our full plan" data-fr="Lire notre plan complet" data-it="Leggi il nostro piano completo" data-es="Lee nuestro plan completo" data-de="Unseren vollständigen Plan lesen" data-tr="Planımızın tamamını oku">Read our full plan</a></div>
       <h3 data-ar="1. الحاسبات" data-en="1. Calculators" data-fr="1. Calculatrices" data-it="1. Calcolatrici" data-es="1. Calculadoras" data-de="1. Rechner" data-tr="1. Hesaplayıcılar">1. Calculators</h3>
       <ol class="guide-list">
         <li data-ar="افتح «حاسبة Subnet» من التبويبات أو من الصفحة الرئيسية." data-en="Open the Subnet Calculator from the tabs or the home page." data-tr="Alt Ağ Hesaplayıcı&#x27;yı sekmelerden veya ana sayfadan açın." data-de="Öffne den Subnetz-Rechner über die Tabs oder die Startseite." data-es="Abre la calculadora de subredes desde las pestañas o la página principal." data-it="Apri il calcolatore di subnet dalle schede o dalla home page." data-fr="Ouvrez le calculateur de sous-réseau depuis les onglets ou la page d&#x27;accueil.">Open the Subnet Calculator from the tabs or the home page.</li>
@@ -6680,13 +6714,16 @@ function r22RenderMap() {
     if (a && b) html += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" style="stroke:var(--accent)" stroke-width="2"/>';
   });
   svg.innerHTML = html;
+  var mapW = (wrap.parentElement && wrap.parentElement.clientWidth) || 0;
+  var mapH = mapW * 340 / 640;
+  var mx = mapW ? Math.min(30, 5000 / mapW) : 20, my = mapH ? Math.min(32, 2900 / mapH) : 20;
   var names = ['R1', 'R2', 'SW1', 'SW2', 'PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6', 'SRV1'];
   var nodes = '';
   names.forEach(function (n) {
     var d = r22Dev(r22State, n);
     var ip = d.kind === 'router' ? d.ifaces['Gi0/0'].ip : d.kind === 'switch' ? d.mgmt : (d.ip || 'no IP');
-    nodes += '<div class="r22-node' + (r22Ctx.dev === n ? ' sel' : '') + '" style="left:' + (d.x / 640 * 100) +
-      '%;top:' + (d.y / 340 * 100) + '%" onclick="r22SelectDevice(\'' + n + '\')"><div class="nm">' + n +
+    nodes += '<div class="r22-node' + (r22Ctx.dev === n ? ' sel' : '') + '" style="left:' + Math.max(mx, Math.min(100 - mx, d.x / 640 * 100)) +
+      '%;top:' + Math.max(my, Math.min(100 - my, d.y / 340 * 100)) + '%" onclick="r22SelectDevice(\'' + n + '\')"><div class="nm">' + n +
       '</div><div class="ip">' + ip + '</div></div>';
   });
   wrap.innerHTML = nodes;
@@ -7546,7 +7583,10 @@ if (typeof document !== 'undefined') {
       try {
         var tb = document.querySelector('.topbar');
         var navEl = document.querySelector('nav');
-        var stickyH = (tb && tb.offsetHeight) || (navEl ? navEl.offsetHeight : 0);
+        var portalEl = document.querySelector('.amui-portal-btn');
+        var portalH = (portalEl && window.getComputedStyle(portalEl).position === 'sticky') ? portalEl.offsetHeight : 0;
+        var headerEl = document.querySelector('header');
+        var stickyH = portalH + ((tb && tb.offsetHeight) ? tb.offsetHeight : ((headerEl ? headerEl.offsetHeight : 0) + (navEl ? navEl.offsetHeight : 0)));
         var target = panel.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - stickyH - 8;
         if (target < 0) target = 0;
         window.scrollTo(0, target);
@@ -7557,7 +7597,10 @@ if (typeof document !== 'undefined') {
               if (top < stickyH - 2 || top > (window.innerHeight || 800)) {
                 var tb2 = document.querySelector('.topbar');
                 var nav2 = document.querySelector('nav');
-                var sh2 = (tb2 && tb2.offsetHeight) || (nav2 ? nav2.offsetHeight : 0);
+                var portal2 = document.querySelector('.amui-portal-btn');
+                var portalH2 = (portal2 && window.getComputedStyle(portal2).position === 'sticky') ? portal2.offsetHeight : 0;
+                var header2 = document.querySelector('header');
+                var sh2 = portalH2 + ((tb2 && tb2.offsetHeight) ? tb2.offsetHeight : ((header2 ? header2.offsetHeight : 0) + (nav2 ? nav2.offsetHeight : 0)));
                 var t2 = panel.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - sh2 - 8;
                 window.scrollTo(0, t2 < 0 ? 0 : t2);
               }
@@ -7582,6 +7625,7 @@ if (typeof document !== 'undefined') {
     if (name === 'passport' && typeof ppRender === 'function') { try { ppRender(); } catch (e) {} }
     if (name === 'pcguide' && typeof pcgRender === 'function') { try { pcgRender(); } catch (e) {} }
     if (name === 'sim' && typeof nocRenderAll === 'function') { try { nocRenderAll(); } catch (e) {} }
+    if (name === 'sim' && typeof r22RenderMap === 'function') { try { r22RenderMap(); } catch (e) {} }
     /* Round 19 (C1): defensively (re)generate JS-driven panels on open — an
        empty panel must never stay empty because its one-time init was skipped. */
     if (name === 'practice') { try { var __pr = document.getElementById('prNetwork'); if (!__pr || !__pr.textContent) newPractice(); } catch (e) {} }
@@ -7753,7 +7797,8 @@ if (typeof document !== 'undefined') {
     document.getElementById('qScore').textContent = (t7('Answered: ', 'أجبت على ')) + '\u2066' + quizAnswers.length + ' / ' + QUESTIONS.length + '\u2069';
     document.getElementById('qProgress').style.width = (qIndex / QUESTIONS.length * 100) + '%';
     document.getElementById('qText').textContent = currentLang === 'ar' ? (q.qAr || q.q) : q.q;
-    document.getElementById('qExplain').style.display = 'none';
+    var qExReset = document.getElementById('qExplain');
+    qExReset.style.display = 'none'; qExReset.className = 'explain'; qExReset.innerHTML = '';
     document.getElementById('qNext').style.display = 'none';
     var box = document.getElementById('qOptions');
     box.innerHTML = '';
@@ -7774,11 +7819,23 @@ if (typeof document !== 'undefined') {
     answered = true;
     var q = QUESTIONS[qOrder[qIndex]];
     var buttons = document.getElementById('qOptions').children;
+    var ok = (i === q.correct);
     for (var k = 0; k < buttons.length; k++) {
       buttons[k].disabled = true;
-      if (parseInt(buttons[k].dataset.orig, 10) === i) buttons[k].classList.add('picked');
+      var oi = parseInt(buttons[k].dataset.orig, 10);
+      if (oi === q.correct) buttons[k].classList.add('correct');
+      if (oi === i) { buttons[k].classList.add('picked'); if (!ok) buttons[k].classList.add('wrong'); }
     }
-    quizAnswers[qIndex] = { q: q, picked: i, ok: (i === q.correct) };
+    /* Training feedback: this quiz is practice, so the verdict, the
+       correct answer and the explanation appear at once. Exam Mode
+       (answerExam) deliberately shows none of this until the result. */
+    var qOptsNow = currentLang === 'ar' ? (q.optsAr || q.opts) : q.opts;
+    var qWhy = currentLang === 'ar' ? (q.whyAr || q.why) : q.why;
+    var qEx = document.getElementById('qExplain');
+    qEx.className = 'explain ' + (ok ? 'ok' : 'bad');
+    qEx.innerHTML = '<span class="' + (ok ? 'fb-ok' : 'fb-bad') + '">' + (ok ? t7('Correct!', 'إجابة صحيحة!') : t7('Not correct \u2014 the correct answer is: ', 'غير صحيحة \u2014 الإجابة الصحيحة: ') + escapeHtml(qOptsNow[q.correct])) + '</span>' + (qWhy ? '<span class="fb-why">' + escapeHtml(qWhy) + '</span>' : '');
+    qEx.style.display = 'block';
+    quizAnswers[qIndex] = { q: q, picked: i, ok: ok };
     document.getElementById('qScore').textContent = (t7('Answered: ', 'أجبت على ')) + '\u2066' + quizAnswers.filter(function (a) { return a; }).length + ' / ' + QUESTIONS.length + '\u2069';
     document.getElementById('qNext').style.display = 'block';
     document.getElementById('qProgress').style.width = ((qIndex + 1) / QUESTIONS.length * 100) + '%';
@@ -7920,18 +7977,18 @@ if (typeof document !== 'undefined') {
     document.getElementById('binCheck').disabled = false;
     binChecked = false;
     if (binMode === 'dec2bin') {
-      document.getElementById('binPrompt').textContent = 'Convert this decimal number to 8-bit binary:';
+      document.getElementById('binPrompt').textContent = t7('Convert this decimal number to 8-bit binary:', 'حوّل هذا العدد العشري إلى ثنائي من 8 بت:');
       document.getElementById('binValue').textContent = n;
       binAnswer = bin;
-      ans.placeholder = 'e.g. 10101101';
+      ans.placeholder = t7('e.g. 10101101', 'مثال: 10101101');
     } else {
-      document.getElementById('binPrompt').textContent = 'Convert this 8-bit binary number to decimal:';
+      document.getElementById('binPrompt').textContent = t7('Convert this 8-bit binary number to decimal:', 'حوّل هذا العدد الثنائي (8 بت) إلى عشري:');
       document.getElementById('binValue').textContent = bin;
       binAnswer = String(n);
-      ans.placeholder = 'e.g. 173';
+      ans.placeholder = t7('e.g. 173', 'مثال: 173');
     }
     var s = loadScores();
-    document.getElementById('binScore').textContent = 'Score: ' + s.binary.correct + ' / ' + s.binary.total + (s.binary.total ? ' (' + pctOf(s.binary.correct, s.binary.total) + '%)' : '');
+    document.getElementById('binScore').textContent = (t7('Score: ', 'النتيجة: ')) + '\u2066' + s.binary.correct + ' / ' + s.binary.total + (s.binary.total ? ' (' + pctOf(s.binary.correct, s.binary.total) + '%)' : '') + '\u2069';
   }
   window.checkBinary = function () {
     if (binChecked || binAnswer === null) return;
@@ -7953,7 +8010,7 @@ if (typeof document !== 'undefined') {
     var fb = document.getElementById('binFeedback');
     fb.innerHTML = ok ? '<strong class="ok">Correct!</strong>' : '<strong class="bad">Not quite.</strong> The correct answer is <code>' + binAnswer + '</code>.';
     fb.classList.add('show');
-    document.getElementById('binScore').textContent = 'Score: ' + s.binary.correct + ' / ' + s.binary.total + ' (' + pctOf(s.binary.correct, s.binary.total) + '%)';
+    document.getElementById('binScore').textContent = (t7('Score: ', 'النتيجة: ')) + '\u2066' + s.binary.correct + ' / ' + s.binary.total + ' (' + pctOf(s.binary.correct, s.binary.total) + '%)' + '\u2069';
   };
   window.newBinary = newBinary;
 
@@ -8121,7 +8178,7 @@ if (typeof document !== 'undefined') {
   function renderExamQuestion() {
     exAnswered = false;
     var q = QUESTIONS[exOrder[exIndex]];
-    document.getElementById('exCounter').textContent = 'Question ' + (exIndex + 1) + ' of ' + EXAM_QUESTIONS;
+    document.getElementById('exCounter').textContent = (t7('Question ', 'السؤال ')) + (exIndex + 1) + (t7(' of ', ' من ')) + EXAM_QUESTIONS;
     document.getElementById('exScore').textContent = (t7('Answered: ', 'أجبت على ')) + '\u2066' + exAnswers.filter(function (a) { return a; }).length + ' / ' + EXAM_QUESTIONS + '\u2069';
     document.getElementById('exProgress').style.width = (exIndex / EXAM_QUESTIONS * 100) + '%';
     document.getElementById('exText').textContent = q.q;
@@ -8685,7 +8742,7 @@ function saveSim(s) { try { localStorage.setItem(SIM_KEY, JSON.stringify(s)); } 
 var simIdx = 0, simDiagDone = false, simFixDone = false;
 function updateSimScore() {
   var s = loadSim();
-  document.getElementById('simScore').textContent = 'Score: ' + s.correct + ' / ' + s.total;
+  document.getElementById('simScore').textContent = (t7('Score: ', 'النتيجة: ')) + '\u2066' + s.correct + ' / ' + s.total + '\u2069';
 }
 function renderSimCases() {
   var wrap = document.getElementById('simCases');
@@ -8818,7 +8875,7 @@ function desRenderRows(list) {
   var wrap = document.getElementById('desDepts');
   var html = '';
   list.forEach(function (d, i) {
-    html += '<div class="dept-row"><input type="text" placeholder="' + (t7('Department name', 'اسم القسم')) + '" value="' + d.name.replace(/"/g, '&quot;') + '" data-des-name="' + i + '"><input type="number" min="1" max="10000" placeholder="' + (t7('Number of devices', 'عدد الأجهزة')) + '" value="' + d.hosts + '" data-des-hosts="' + i + '"><button class="btn danger icon-only" style="margin-top:0" type="button" aria-label="Remove" onclick="desRemoveDept(' + i + ')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
+    html += '<div class="dept-row"><input type="text" placeholder="' + (t7('Department name', 'اسم القسم')) + '" value="' + d.name.replace(/"/g, '&quot;') + '" data-des-name="' + i + '"><input type="number" min="1" max="10000" placeholder="' + (t7('Number of devices', 'عدد الأجهزة')) + '" value="' + d.hosts + '" data-des-hosts="' + i + '"><button class="btn danger icon-only" style="margin-top:0" type="button" aria-label="' + t7('Remove', 'حذف') + '" onclick="desRemoveDept(' + i + ')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
   });
   wrap.innerHTML = html;
 }
@@ -8972,7 +9029,7 @@ function bankRenderQ() {
   bankOpts(q).forEach(function (opt, i) { html += '<button class="opt" type="button" onclick="bankPick(' + i + ')">' + escapeHtml(opt) + '</button>'; });
   document.getElementById('bankOpts').innerHTML = html;
   var ex = document.getElementById('bankExplain');
-  ex.style.display = 'none'; ex.textContent = '';
+  ex.style.display = 'none'; ex.className = 'explain'; ex.textContent = '';
   document.getElementById('bankNext').style.display = 'none';
 }
 function bankPick(i) {
@@ -8980,13 +9037,19 @@ function bankPick(i) {
   bankAnswered = true;
   var q = bankPool[bankIdx];
   var btns = document.getElementById('bankOpts').querySelectorAll('.opt');
+  var okB = (i === q.a);
   btns.forEach(function (b, k) {
     b.disabled = true;
-    if (k === i) b.classList.add('picked');
+    if (k === q.a) b.classList.add('correct');
+    if (k === i) { b.classList.add('picked'); if (!okB) b.classList.add('wrong'); }
   });
-  bankAnswers.push({ q: q, picked: i, ok: (i === q.a) });
+  bankAnswers.push({ q: q, picked: i, ok: okB });
   var ex = document.getElementById('bankExplain');
-  if (ex) { ex.textContent = bankExpl(q); ex.style.display = 'block'; }
+  if (ex) {
+    ex.className = 'explain ' + (okB ? 'ok' : 'bad');
+    ex.innerHTML = '<span class="' + (okB ? 'fb-ok' : 'fb-bad') + '">' + (okB ? t7('Correct!', 'إجابة صحيحة!') : t7('Not correct \u2014 the correct answer is: ', 'غير صحيحة \u2014 الإجابة الصحيحة: ') + escapeHtml(bankOpts(q)[q.a])) + '</span><span class="fb-why">' + escapeHtml(bankExpl(q)) + '</span>';
+    ex.style.display = 'block';
+  }
   document.getElementById('bankScore').textContent = (t7('Answered: ', 'أجبت على ')) + '\u2066' + bankAnswers.length + ' / ' + bankPool.length + '\u2069';
   document.getElementById('bankProgress').style.width = ((bankIdx + 1) / bankPool.length * 100) + '%';
   document.getElementById('bankNext').style.display = 'block';
@@ -9064,7 +9127,7 @@ var trainerQ = null, trainerDiff = 'easy', trainerChecked = false;
 function trainerUpdateLabels() {
   var s = loadTrainer();
   var el;
-  el = document.getElementById('trScore'); if (el) el.textContent = 'Score: ' + s.correct + ' / ' + s.total;
+  el = document.getElementById('trScore'); if (el) el.textContent = (t7('Score: ', 'النتيجة: ')) + '\u2066' + s.correct + ' / ' + s.total + '\u2069';
   el = document.getElementById('trStreak'); if (el) el.textContent = s.streak;
   el = document.getElementById('trBest'); if (el) el.textContent = s.best;
   el = document.getElementById('trAcc'); if (el) el.textContent = s.total ? Math.round(s.correct / s.total * 100) + '%' : '—';
@@ -9127,7 +9190,7 @@ var BADGES = [
   { id: 'syllabus-50', icon: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>', name: 'نصف المنهج', nameEn: 'Half the Syllabus', desc: 'أكمل نصف مواضيع منهج CCNA', descEn: 'Complete half of the CCNA syllabus topics' },
   { id: 'trainer-25', icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', name: 'مدرب لا يتوقف', nameEn: 'Endless Trainer', desc: '25 إجابة صحيحة في المدرب اللامحدود', descEn: '25 correct answers in the Infinite Trainer' }
 ];
-var TOPIC_DOMAIN_DIST = {'ACLs': {4: 188}, 'AI in Networking': {5: 20}, 'Automation': {5: 108}, 'IP Services': {1: 55, 4: 34, 5: 32}, 'IPv6': {1: 270}, 'NAT': {4: 180}, 'OSPF': {3: 181}, 'Routing': {3: 184}, 'Security': {4: 143}, 'Subnetting': {1: 320}, 'Troubleshooting / Diagnostics': {1: 16, 2: 14}, 'VLANs': {2: 136}, 'Wireless': {1: 101}};
+var TOPIC_DOMAIN_DIST = {'ACLs': {4: 188}, 'AI in Networking': {5: 20}, 'Automation': {5: 108}, 'IP Services': {1: 55, 4: 34, 5: 32}, 'IPv6': {1: 270}, 'NAT': {4: 180}, 'OSI': {1: 164}, 'OSPF': {3: 181}, 'Routing': {3: 184}, 'Security': {4: 143}, 'Subnetting': {1: 320}, 'Troubleshooting / Diagnostics': {1: 16, 2: 14}, 'VLANs': {2: 136}, 'Wireless': {1: 101}};
 function bankDomainStats() {
   var stats = loadCcnaStats();
   var dom = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 }, 4: { c: 0, t: 0 }, 5: { c: 0, t: 0 } };
@@ -10274,6 +10337,7 @@ if (typeof document !== 'undefined') {
   function applyTheme(t) {
     document.body.classList.toggle('dark', t === 'dark');
     if (themeBtn) themeBtn.innerHTML = (t === 'light' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg> ' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg> ') + (t === 'light' ? (currentLang === 'ar' ? 'وضع داكن' : 'Dark mode') : (currentLang === 'ar' ? 'وضع فاتح' : 'Light mode'));
+    if (themeBtn && typeof t7 === 'function') themeBtn.setAttribute('aria-label', t === 'light' ? t7('Switch to dark mode', 'التبديل إلى الوضع الداكن') : t7('Switch to light mode', 'التبديل إلى الوضع الفاتح'));
     try { localStorage.setItem('nettools-theme', t); } catch (e) {}
   }
   var savedTheme = null;
@@ -11087,7 +11151,7 @@ function nocTotal() { var t = 0; NOC_TICKETS.forEach(function (tk) { t += nocSta
 function nocSolvedCount() { var n = 0; NOC_TICKETS.forEach(function (tk) { if (nocState.solved[tk.id]) n++; }); return n; }
 function nocEsc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 function nocRenderAll() {
-  var sc = document.getElementById('nocScore'); if (sc) sc.textContent = 'Score: ' + nocTotal() + ' / 500';
+  var sc = document.getElementById('nocScore'); if (sc) sc.textContent = (t7('Score: ', 'النتيجة: ')) + '\u2066' + nocTotal() + ' / 500' + '\u2069';
   var tl = document.getElementById('nocTimeline'); if (!tl) return;
   var h = '';
   NOC_TICKETS.forEach(function (tk) {
@@ -11569,16 +11633,16 @@ function champCert() {
       ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 110);
       ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 8; ctx.strokeRect(14, 14, 872, 572);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 44px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('Certificate of Achievement', 450, 72);
+      ctx.fillText(t7('Certificate of Achievement', 'شهادة إنجاز'), 450, 72);
       ctx.fillStyle = '#1f4e8c'; ctx.font = 'bold 30px sans-serif';
       ctx.fillText(t7('NetTools — Networking with Amr', 'NetTools — شبكات مع عمرو'), 450, 180);
       ctx.fillStyle = '#222222'; ctx.font = '26px sans-serif';
-      ctx.fillText('This certifies that', 450, 240);
+      ctx.fillText(t7('This certifies that', 'تشهد بأن'), 450, 240);
       ctx.font = 'bold 44px sans-serif'; ctx.fillText(name, 450, 310);
       ctx.font = '26px sans-serif';
-      ctx.fillText('completed the Monthly Subnetting Championship — ' + champMonthName(), 450, 370);
+      ctx.fillText(t7('completed the Monthly Subnetting Championship — ', 'أكمل بطولة الـ Subnetting الشهرية — ') + champMonthName(), 450, 370);
       ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('Score: ' + s.correct + ' / ' + s.qs.length + ' (' + pct + '%)', 450, 430);
+      ctx.fillText((t7('Score: ', 'النتيجة: ')) + s.correct + ' / ' + s.qs.length + ' (' + pct + '%)', 450, 430);
       ctx.font = '22px sans-serif'; ctx.fillStyle = '#555555';
       ctx.fillText(new Date().toISOString().slice(0, 10), 450, 500);
       var link = document.getElementById('champDownload');
@@ -11646,6 +11710,12 @@ function applyLang(lang) {
     }
     var b = document.getElementById('langBtn');
     if (b) b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.7 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg> ' + (LANG_NAMES[currentLang] || 'عربي');
+    if (b) b.setAttribute('aria-label', t7('Language', 'اللغة') + ': ' + (LANG_NAMES[currentLang] || ''));
+    var __lm = document.getElementById('langMenu'); if (__lm) __lm.setAttribute('aria-label', t7('Language', 'اللغة'));
+    var __ts = document.getElementById('toolsSelect'); if (__ts) __ts.setAttribute('aria-label', t7('All tools', 'كل الأدوات'));
+    ['lockBtn','acctBtn'].forEach(function(id){ var e = document.getElementById(id); if (e) { var v = e.getAttribute('data-' + currentLang) || e.getAttribute('data-en'); if (v) e.setAttribute('aria-label', v); } });
+    var __fp = document.getElementById('secImportPlainFile'); if (__fp) __fp.setAttribute('aria-label', t7('Import plain backup file', 'استيراد ملف نسخة احتياطية عادية'));
+    var __fe = document.getElementById('secImportEncFile'); if (__fe) __fe.setAttribute('aria-label', t7('Import encrypted backup file', 'استيراد ملف نسخة احتياطية مشفرة'));
     updateLangMenu();
     document.documentElement.setAttribute('lang', currentLang);
     document.documentElement.dir = t7('ltr', 'rtl');
@@ -11704,6 +11774,16 @@ function applyLang(lang) {
       });
       __sel.value = __v;
     }
+  } catch (e) {}
+  try {
+    var __bp = document.getElementById('binPrompt');
+    if (__bp && typeof binMode !== 'undefined') __bp.textContent = binMode === 'dec2bin' ? t7('Convert this decimal number to 8-bit binary:', 'حوّل هذا العدد العشري إلى ثنائي من 8 بت:') : t7('Convert this 8-bit binary number to decimal:', 'حوّل هذا العدد الثنائي (8 بت) إلى عشري:');
+    var __ba = document.getElementById('binAnswer');
+    if (__ba && typeof binMode !== 'undefined') __ba.placeholder = binMode === 'dec2bin' ? t7('e.g. 10101101', 'مثال: 10101101') : t7('e.g. 173', 'مثال: 173');
+    var __bs = document.getElementById('binScore');
+    if (__bs && typeof loadScores === 'function') { var __s = loadScores(); __bs.textContent = (t7('Score: ', 'النتيجة: ')) + '\u2066' + __s.binary.correct + ' / ' + __s.binary.total + (__s.binary.total ? ' (' + pctOf(__s.binary.correct, __s.binary.total) + '%)' : '') + '\u2069'; }
+    if (typeof trainerUpdateLabels === 'function') trainerUpdateLabels();
+    if (typeof nocRenderAll === 'function') nocRenderAll();
   } catch (e) {}
   try { if (typeof window.amrStatsRender === 'function') window.amrStatsRender(); } catch (e) {}
   try { if (typeof fbRenderAccount === 'function') fbRenderAccount(); } catch (e) {}
@@ -11871,7 +11951,7 @@ function repGenerate() {
   var msg = document.getElementById('repMsg');
   var plan = designPlan(document.getElementById('desBase').value, desReadRows());
   if (plan.error) {
-    if (msg) msg.textContent = 'Generate a network plan in the Network Designer tab first.';
+    if (msg) msg.textContent = t7('Generate a network plan in the Network Designer tab first.', 'أنشئ خطة شبكة في تبويب مصمم الشبكات أولًا.');
     return;
   }
   var dateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -12003,11 +12083,11 @@ var EXAM_SIM_QS = [
 {t:'Network Services and Security',d:4,q:'NAT overload (PAT) lets many private addresses share one public address. What does it use to tell the sessions apart?',ar:'NAT overload (PAT) يتيح لعناوين خاصة كثيرة مشاركة عنوان عام واحد. ماذا يستخدم لتمييز الجلسات عن بعضها؟',o:['Different public IP addresses','Source port numbers','Different MAC addresses','VLAN tags'],oAr:['عناوين IP عامة مختلفة','أرقام منافذ المصدر','عناوين MAC مختلفة','وسوم VLAN'],a:1,e:'PAT يغيّر رقم منفذ المصدر لكل جلسة، فيميّز الراوتر الردود ويعيدها إلى الجهاز الصحيح.',eEn:'PAT changes the source port number for each session, so the router can tell the replies apart and return each one to the right device.', qIt: 'NAT overload (PAT) permette a molti indirizzi privati di condividere un unico indirizzo pubblico. Che cosa usa per distinguere le sessioni?', oIt: ['Indirizzi IP pubblici diversi', 'Numeri di porta di origine', 'Indirizzi MAC diversi', 'Tag VLAN'], eIt: 'PAT cambia il numero di porta di origine per ogni sessione, così il router può distinguere le risposte e restituire ciascuna al dispositivo giusto.'},
 {t:'Network Services and Security',d:4,q:'A company hosts a web server at 192.168.5.10 that must always be reachable from the Internet at 203.0.113.10. Which NAT configuration guarantees this mapping never changes?',ar:'تستضيف شركة خادم ويب على ⁦192.168.5.10⁩ يجب أن يبقى متاحًا من الإنترنت على ⁦203.0.113.10⁩ دائمًا. أي إعداد NAT يضمن أن هذا الربط لا يتغير أبدًا؟',o:['Static NAT','Dynamic NAT','PAT (overload)','NAT with a pool of addresses'],oAr:['Static NAT','Dynamic NAT','PAT (overload)','NAT بمجمع عناوين'],a:0,e:'Static NAT يربط عنوانًا خاصًا واحدًا بعنوان عام واحد بشكل ثابت ودائم، وهو المطلوب للخوادم التي يجب الوصول إليها من الإنترنت.',eEn:'Static NAT maps one private address to one public address permanently — exactly what a server that must be reachable from the Internet needs.', qIt: 'Un\'azienda ospita un server web su 192.168.5.10 che deve essere sempre raggiungibile da Internet su 203.0.113.10. Quale configurazione NAT garantisce che questa mappatura non cambi mai?', oIt: ['Static NAT', 'Dynamic NAT', 'PAT (overload)', 'NAT con un pool di indirizzi'], eIt: 'Static NAT mappa un indirizzo privato a un indirizzo pubblico in modo permanente — esattamente ciò di cui ha bisogno un server che deve essere raggiungibile da Internet.'},
 {t:'Network Services and Security',d:4,q:'What is the well-known port number used by DNS?',ar:'ما رقم المنفذ المعروف المستخدم في DNS؟',o:['25','53','80','443'],oAr:['25','53','80','443'],a:1,e:'DNS يستخدم المنفذ 53، غالبًا UDP للاستعلامات العادية و TCP للاستعلامات الكبيرة ونقل المناطق.',eEn:'DNS uses port 53 — usually UDP for normal queries and TCP for large queries and zone transfers.', qIt: 'Qual è il numero di porta well-known usato da DNS?', oIt: null, eIt: 'DNS usa la porta 53 — di solito UDP per le query normali e TCP per le query grandi e i trasferimenti di zona.'},
-{t:'IP Services',d:0,q:'Which protocol synchronizes the clocks of network devices, and which UDP port does it use?',ar:'أي بروتوكول يزامن ساعات أجهزة الشبكة، وأي منفذ UDP يستخدم؟',o:['SNMP, port 161','NTP, port 123','Syslog, port 514','DNS, port 53'],oAr:['SNMP، منفذ 161','NTP، منفذ 123','Syslog، منفذ 514','DNS، منفذ 53'],a:1,e:'NTP يزامن الساعات عبر الشبكة باستخدام UDP منفذ 123، وهو أساسي لصحة السجلات والشهادات.',eEn:'NTP synchronizes clocks across the network using UDP port 123 — essential for accurate logs and certificates.', qIt: 'Quale protocollo sincronizza gli orologi dei dispositivi di rete e quale porta UDP usa?', oIt: ['SNMP, porta 161', 'NTP, porta 123', 'Syslog, porta 514', 'DNS, porta 53'], eIt: 'NTP sincronizza gli orologi in tutta la rete usando la porta UDP 123 — essenziale per log e certificati accurati.'},
+{t:'Network Services and Security',d:4,q:'Which protocol synchronizes the clocks of network devices, and which UDP port does it use?',ar:'أي بروتوكول يزامن ساعات أجهزة الشبكة، وأي منفذ UDP يستخدم؟',o:['SNMP, port 161','NTP, port 123','Syslog, port 514','DNS, port 53'],oAr:['SNMP، منفذ 161','NTP، منفذ 123','Syslog، منفذ 514','DNS، منفذ 53'],a:1,e:'NTP يزامن الساعات عبر الشبكة باستخدام UDP منفذ 123، وهو أساسي لصحة السجلات والشهادات.',eEn:'NTP synchronizes clocks across the network using UDP port 123 — essential for accurate logs and certificates.', qIt: 'Quale protocollo sincronizza gli orologi dei dispositivi di rete e quale porta UDP usa?', oIt: ['SNMP, porta 161', 'NTP, porta 123', 'Syslog, porta 514', 'DNS, porta 53'], eIt: 'NTP sincronizza gli orologi in tutta la rete usando la porta UDP 123 — essenziale per log e certificati accurati.'},
 {t:'AI, and Network Operations and Management',d:5,q:'What is the main job of SNMP in a network?',ar:'ما الوظيفة الرئيسية لـ SNMP في الشبكة؟',o:['Assign IP addresses','Monitor and manage network devices','Resolve hostnames','Encrypt management traffic'],oAr:['تعيين عناوين IP','مراقبة أجهزة الشبكة وإدارتها','تحويل أسماء الأجهزة','تشفير ترافيك الإدارة'],a:1,e:'SNMP يجمع معلومات الأداء والحالة من الأجهزة (مثل استهلاك المعالج والواجهات) ويرسل التنبيهات.',eEn:'SNMP collects performance and status information from devices (such as CPU use and interface state) and sends alerts.', qIt: 'Qual è il compito principale di SNMP in una rete?', oIt: ['Assegnare indirizzi IP', 'Monitorare e gestire i dispositivi di rete', 'Risolvere i nomi host', 'Crittografare il traffico di gestione'], eIt: 'SNMP raccoglie informazioni su prestazioni e stato dai dispositivi (come l\'uso della CPU e lo stato delle interfacce) e invia avvisi.'},
 {t:'Network Services and Security',d:4,q:'Which syslog severity level is the most severe?',ar:'أي مستوى خطورة syslog هو الأشد؟',o:['7 — Debugging','3 — Error','1 — Alert','0 — Emergency'],oAr:['7 — Debugging','3 — Error','1 — Alert','0 — Emergency'],a:3,e:'مستويات syslog من 0 إلى 7، والصفر Emergency هو الأشد (النظام غير قابل للاستخدام)، و 7 Debugging هو الأقل.',eEn:'Syslog levels run from 0 to 7: 0 (Emergency — system unusable) is the most severe, and 7 (Debugging) is the least.', qIt: 'Quale livello di gravità syslog è il più grave?', oIt: null, eIt: 'I livelli syslog vanno da 0 a 7: 0 (Emergency — sistema inutilizzabile) è il più grave e 7 (Debugging) è il meno grave.'},
 {t:'IP Routing',d:3,q:'What is the purpose of HSRP?',ar:'ما الغرض من HSRP؟',o:['To load-balance web traffic','To provide a redundant virtual default gateway','To encrypt router updates','To assign VLANs automatically'],oAr:['لتوزيع حمل ترافيك الويب','لتوفير بوابة افتراضية احتياطية','لتشفير تحديثات الراوتر','لتعيين VLANs تلقائيًا'],a:1,e:'HSRP يجمع راوترين أو أكثر في بوابة افتراضية واحدة بعنوان IP افتراضي، فإذا سقط الراوتر النشط تولى الاحتياطي فورًا.',eEn:'HSRP groups two or more routers into one virtual gateway with a virtual IP, so if the active router fails the standby takes over at once.', qIt: 'Qual è lo scopo di HSRP?', oIt: ['Bilanciare il traffico web', 'Fornire un gateway predefinito virtuale ridondante', 'Crittografare gli aggiornamenti del router', 'Assegnare automaticamente le VLAN'], eIt: 'HSRP raggruppa due o più router in un unico gateway virtuale con un IP virtuale, così se il router attivo fallisce, quello standby subentra subito.'},
-{t:'IP Services',d:0,q:'In QoS, which DSCP value marks voice traffic for the highest priority (Expedited Forwarding)?',ar:'في QoS، أي قيمة DSCP تميّز ترافيك الصوت بأعلى أولوية (Expedited Forwarding)؟',o:['AF11','CS1','EF (46)','BE (0)'],oAr:['AF11','CS1','EF (46)','BE (0)'],a:2,e:'EF قيمتها العشرية 46 وتُستخدم لترافيك الصوت الحساس للتأخير، فيحصل على أولوية المعالجة والإرسال.',eEn:'EF has the decimal value 46 and is used for delay-sensitive voice traffic, giving it the highest forwarding priority.', qIt: 'In QoS, quale valore DSCP contrassegna il traffico voce con la priorità più alta (Expedited Forwarding)?', oIt: null, eIt: 'EF ha il valore decimale 46 ed è usato per il traffico voce sensibile al ritardo, dandogli la massima priorità di inoltro.'},
+{t:'Network Services and Security',d:4,q:'In QoS, which DSCP value marks voice traffic for the highest priority (Expedited Forwarding)?',ar:'في QoS، أي قيمة DSCP تميّز ترافيك الصوت بأعلى أولوية (Expedited Forwarding)؟',o:['AF11','CS1','EF (46)','BE (0)'],oAr:['AF11','CS1','EF (46)','BE (0)'],a:2,e:'EF قيمتها العشرية 46 وتُستخدم لترافيك الصوت الحساس للتأخير، فيحصل على أولوية المعالجة والإرسال.',eEn:'EF has the decimal value 46 and is used for delay-sensitive voice traffic, giving it the highest forwarding priority.', qIt: 'In QoS, quale valore DSCP contrassegna il traffico voce con la priorità più alta (Expedited Forwarding)?', oIt: null, eIt: 'EF ha il valore decimale 46 ed è usato per il traffico voce sensibile al ritardo, dandogli la massima priorità di inoltro.'},
 /* ---- Network Services and Security ---- */
 {t:'Network Services and Security',d:4,q:'A company wants to block Telnet traffic from the guest network (192.168.99.0/24) to the server farm, but allow all other guest traffic. The administrator writes an extended ACL. Where should it be applied?',ar:'تريد شركة حجب ترافيك Telnet من شبكة الضيوف ⁦(192.168.99.0/24)⁩ إلى مزرعة الخوادم، مع السماح بباقي ترافيك الضيوف. كتب المسؤول ACL موسعة. أين يجب تطبيقها؟',o:['On the guest gateway interface, inbound — closest to the source','On the server farm interface, inbound — closest to the destination','On the Internet uplink, outbound','On every access switch port in the building'],oAr:['على واجهة بوابة الضيوف، inbound — الأقرب إلى المصدر','على واجهة مزرعة الخوادم، inbound — الأقرب إلى الوجهة','على وصلة الإنترنت، outbound','على كل منفذ access في المبنى'],a:0,e:'الـ ACL الموسعة تطابق المصدر والوجهة والمنفذ، فتوضع قرب المصدر لمنع الترافيك غير المرغوب من عبور الشبكة أصلًا.',eEn:'An extended ACL matches source, destination and port, so it goes near the source to stop unwanted traffic before it crosses the network.', qIt: 'Un\'azienda vuole bloccare il traffico Telnet dalla rete ospiti (192.168.99.0/24) verso la server farm, ma permettere tutto l\'altro traffico ospiti. L\'amministratore scrive una ACL estesa. Dove deve essere applicata?', oIt: ['Sull\'interfaccia del gateway ospiti, in ingresso (inbound) — il più vicino possibile alla sorgente', 'Sull\'interfaccia della server farm, in ingresso (inbound) — il più vicino possibile alla destinazione', 'Sull\'uplink Internet, in uscita (outbound)', 'Su ogni porta access dello switch in tutto l\'edificio'], eIt: 'Una ACL estesa confronta sorgente, destinazione e porta, quindi va vicino alla sorgente per fermare il traffico indesiderato prima che attraversi la rete.'},
 {t:'Network Services and Security',d:4,q:'A standard ACL (numbered 1–99) filters traffic based on what?',ar:'الـ ACL القياسية (مرقمة ⁦1–99⁩) تُرشّح الترافيك بناءً على ماذا؟',o:['Source IP address only','Destination IP address only','Source and destination ports','Protocol type only'],oAr:['عنوان IP المصدر فقط','عنوان IP الوجهة فقط','منافذ المصدر والوجهة','نوع البروتوكول فقط'],a:0,e:'الـ ACL القياسية تطابق عنوان IP المصدر فقط، لذلك توضع قرب الوجهة حتى لا تحجب ترافيكًا أكثر من اللازم.',eEn:'A standard ACL matches only the source IP address, so it is placed near the destination to avoid blocking more traffic than intended.', qIt: 'Una ACL standard (numerata 1–99) filtra il traffico in base a che cosa?', oIt: ['Solo l\'indirizzo IP di origine', 'Solo l\'indirizzo IP di destinazione', 'Porte di origine e di destinazione', 'Solo il tipo di protocollo'], eIt: 'Una ACL standard confronta solo l\'indirizzo IP di origine, quindi viene posizionata vicino alla destinazione per evitare di bloccare più traffico del necessario.'},
@@ -12293,10 +12373,11 @@ function simRenderQ(S) {
     S.optOrder[S.idx] = cfg.shuffleOpts ? shuffle(base) : base;
   }
   var disp = S.optOrder[S.idx];
+  var drillDone = (cfg.mode === 'drill' && S.answers[S.idx] !== null);
   var h = '';
   for (var j = 0; j < opts.length; j++) {
     var orig = disp[j];
-    h += '<button type="button" class="opt' + (S.answers[S.idx] === orig ? ' sel' : '') + '" onclick="' + cfg.fn + 'Answer(' + j + ')">' + opts[orig].replace(/</g, '&lt;') + '</button>';
+    h += '<button type="button" class="opt' + (S.answers[S.idx] === orig ? ' sel' : '') + (drillDone && orig === q.a ? ' correct' : '') + (drillDone && S.answers[S.idx] === orig && orig !== q.a ? ' wrong' : '') + '"' + (drillDone ? ' disabled' : '') + ' onclick="' + cfg.fn + 'Answer(' + j + ')">' + opts[orig].replace(/</g, '&lt;') + '</button>';
   }
   document.getElementById(cfg.p + 'Options').innerHTML = h;
   var pal = '';
@@ -12311,8 +12392,9 @@ function simRenderQ(S) {
     if (cfg.mode === 'drill' && S.answers[S.idx] !== null) {
       var ok = S.answers[S.idx] === q.a;
       ex.style.display = 'block';
-      ex.innerHTML = '<b>' + (ok ? (t7('Correct!', 'إجابة صحيحة!')) : (t7('Wrong — the correct answer is shown in the review below.', 'إجابة خاطئة — الإجابة الصحيحة موضحة في المراجعة أدناه.'))) + '</b> ' + (currentLang === 'it' ? (q.eIt || q.eEn) : currentLang === 'ar' ? q.e : q.eEn) + '<br><span style="color:var(--muted)">' + (currentLang === 'it' ? q.eEn : currentLang === 'ar' ? q.eEn : q.e) + '</span>';
-    } else { ex.style.display = 'none'; ex.innerHTML = ''; }
+      ex.className = 'explain ' + (ok ? 'ok' : 'bad');
+      ex.innerHTML = '<span class="' + (ok ? 'fb-ok' : 'fb-bad') + '">' + (ok ? t7('Correct!', 'إجابة صحيحة!') : t7('Not correct \u2014 the correct answer is: ', 'غير صحيحة \u2014 الإجابة الصحيحة: ') + escapeHtml(opts[q.a])) + '</span><span class="fb-why">' + escapeHtml(currentLang === 'it' ? (q.eIt || q.eEn) : currentLang === 'ar' ? q.e : q.eEn) + '</span><span class="fb-why">' + escapeHtml(currentLang === 'it' ? q.eEn : currentLang === 'ar' ? q.eEn : q.e) + '</span>';
+    } else { ex.style.display = 'none'; ex.className = 'explain'; ex.innerHTML = ''; }
   }
 }
 function simAnswer(S, j) {
@@ -14704,7 +14786,7 @@ function cfggenAddAcl() { var s = cfggenLoadState(); s.acls.push({ num: 101, act
 function cfggenAddRoute() { var s = cfggenLoadState(); s.routes.push({ net: '', prefix: 24, next: '' }); cfggenSaveState(); cfggenRenderAll(); }
 function cfggenRowHtml(list, i, inner) {
   return '<div class="cfg-row" data-list="' + list + '" data-i="' + i + '">' + inner +
-    '<button class="btn danger icon-only" type="button" onclick="cfggenDelRow(\'' + list + '\',' + i + ')" aria-label="Remove"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
+    '<button class="btn danger icon-only" type="button" onclick="cfggenDelRow(\'' + list + '\',' + i + ')" aria-label="' + r3L('Remove', 'حذف') + '"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
 }
 function cfggenRenderIfaces() {
   var s = cfggenLoadState();
@@ -14775,7 +14857,7 @@ function cfggenRenderAcls() {
       (ext && a.dstKind === 'network' ? '<span class="w-ip"><label>' + r3L('Dest network', 'شبكة الوجهة') + '</label><input value="' + r3esc(a.dst) + '" placeholder="10.0.0.0" oninput="cfggenSetRow(\'acls\',' + i + ',\'dst\',this.value)"></span><span class="w-num"><label>' + r3L('Prefix', 'البادئة') + '</label><input type="number" min="0" max="32" value="' + a.dstPrefix + '" oninput="cfggenSetRow(\'acls\',' + i + ',\'dstPrefix\',parseInt(this.value,10)||0)"></span>' : '') +
       (ext && a.dstKind === 'host' ? '<span class="w-ip"><label>' + r3L('Dest host', 'الوجهة (host)') + '</label><input value="' + r3esc(a.dst) + '" placeholder="10.0.0.5" oninput="cfggenSetRow(\'acls\',' + i + ',\'dst\',this.value)"></span>' : '') +
       (ext ? '<span class="w-num"><label>' + r3L('Port (eq)', 'المنفذ (eq)') + '</label><input value="' + r3esc(a.port) + '" placeholder="www" oninput="cfggenSetRow(\'acls\',' + i + ',\'port\',this.value)"></span>' : '') +
-      '<button class="btn danger icon-only" type="button" onclick="cfggenDelRow(\'acls\',' + i + ')" aria-label="Remove"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
+      '<button class="btn danger icon-only" type="button" onclick="cfggenDelRow(\'acls\',' + i + ')" aria-label="' + r3L('Remove', 'حذف') + '"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
   });
   document.getElementById('cfgAcls').innerHTML = h || '<p style="color:var(--muted)">' + r3L('No ACL rules.', 'لا توجد قواعد ACL.') + '</p>';
 }
@@ -15249,7 +15331,7 @@ function docgenRenderDevices() {
       '<span class="grow"><label>' + r3L('Model', 'الطراز') + '</label><input value="' + r3esc(dev.model) + '" placeholder="ISR 4321" oninput="docgenSetRow(\'devices\',' + i + ',\'model\',this.value)"></span>' +
       '<span class="w-ip"><label>IP</label><input value="' + r3esc(dev.ip) + '" placeholder="192.168.1.1" oninput="docgenSetRow(\'devices\',' + i + ',\'ip\',this.value)"></span>' +
       '<span class="grow"><label>' + r3L('Location', 'الموقع') + '</label><input value="' + r3esc(dev.loc) + '" placeholder="Main office" oninput="docgenSetRow(\'devices\',' + i + ',\'loc\',this.value)"></span>' +
-      '<button class="btn danger icon-only" type="button" onclick="docgenDelRow(\'devices\',' + i + ')" aria-label="Remove"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
+      '<button class="btn danger icon-only" type="button" onclick="docgenDelRow(\'devices\',' + i + ')" aria-label="' + r3L('Remove', 'حذف') + '"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
   });
   document.getElementById('docDevices').innerHTML = h || '<p style="color:var(--muted)">' + r3L('No devices.', 'لا توجد أجهزة.') + '</p>';
 }
@@ -15263,7 +15345,7 @@ function docgenRenderVlans() {
       '<span class="w-ip"><label>' + r3L('Network', 'الشبكة') + '</label><input value="' + r3esc(v.net) + '" placeholder="192.168.10.0" oninput="docgenSetRow(\'vlans\',' + i + ',\'net\',this.value)"></span>' +
       '<span class="w-num"><label>' + r3L('Prefix', 'البادئة') + '</label><input type="number" min="0" max="32" value="' + v.prefix + '" oninput="docgenSetRow(\'vlans\',' + i + ',\'prefix\',parseInt(this.value,10)||24)"></span>' +
       '<span class="w-ip"><label>' + r3L('Gateway', 'البوابة') + '</label><input value="' + r3esc(v.gw) + '" placeholder="192.168.10.1" oninput="docgenSetRow(\'vlans\',' + i + ',\'gw\',this.value)"></span>' +
-      '<button class="btn danger icon-only" type="button" onclick="docgenDelRow(\'vlans\',' + i + ')" aria-label="Remove"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
+      '<button class="btn danger icon-only" type="button" onclick="docgenDelRow(\'vlans\',' + i + ')" aria-label="' + r3L('Remove', 'حذف') + '"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
   });
   document.getElementById('docVlans').innerHTML = h || '<p style="color:var(--muted)">' + r3L('No VLANs.', 'لا توجد VLANs.') + '</p>';
 }
