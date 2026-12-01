@@ -464,6 +464,15 @@
     .chip{height:44px;font-size:14px}
     .dept-row{flex-wrap:wrap}
   }
+  /* Header cosmetics (Instinct spec, 2026-12-01): at <=390px the brand title
+     was squeezed against the theme button and the header edges. Shrink the
+     title + logo, widen side padding and the title/controls gap. */
+  @media(max-width:390px){
+    .h-inner{padding:0 14px;gap:10px}
+    header h1{font-size:15px}
+    header h1 .brand-mark{width:28px;height:28px;margin-inline-end:6px;vertical-align:-6px}
+    .h-controls{gap:4px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;transform:none!important}
   }
@@ -1380,8 +1389,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
           <tr><td>HTTP</td><td class="mono">80</td><td>TCP</td><td data-en="Unencrypted web traffic" data-ar="حركة ويب غير مشفرة">Unencrypted web traffic</td></tr>
           <tr><td>HTTPS</td><td class="mono">443</td><td>TCP</td><td data-en="Encrypted web traffic (TLS)" data-ar="حركة ويب مشفرة (TLS)">Encrypted web traffic (TLS)</td></tr>
           <tr><td>DNS</td><td class="mono">53</td><td>UDP / TCP</td><td data-en="Resolves hostnames to IP addresses" data-ar="يحوّل أسماء الأجهزة إلى عناوين IP">Resolves hostnames to IP addresses</td></tr>
-          <tr><td>DHCP server</td><td class="mono">67</td><td>UDP</td><td data-en="Server side of automatic IP assignment" data-ar="جانب الخادم في التعيين التلقائي لعناوين IP">Server side of automatic IP assignment</td></tr>
-          <tr><td>DHCP client</td><td class="mono">68</td><td>UDP</td><td data-en="Client side of automatic IP assignment" data-ar="جانب العميل في التعيين التلقائي لعناوين IP">Client side of automatic IP assignment</td></tr>
+          <tr><td data-en="DHCP server" data-ar="خادم DHCP">DHCP server</td><td class="mono">67</td><td>UDP</td><td data-en="Server side of automatic IP assignment" data-ar="جانب الخادم في التعيين التلقائي لعناوين IP">Server side of automatic IP assignment</td></tr>
+          <tr><td data-en="DHCP client" data-ar="عميل DHCP">DHCP client</td><td class="mono">68</td><td>UDP</td><td data-en="Client side of automatic IP assignment" data-ar="جانب العميل في التعيين التلقائي لعناوين IP">Client side of automatic IP assignment</td></tr>
           <tr><td>SSH</td><td class="mono">22</td><td>TCP</td><td data-en="Secure remote login and file transfer" data-ar="تسجيل دخول آمن عن بُعد ونقل ملفات">Secure remote login and file transfer</td></tr>
           <tr><td>Telnet</td><td class="mono">23</td><td>TCP</td><td data-en="Unencrypted remote login (avoid on production)" data-ar="تسجيل دخول عن بُعد غير مشفر (تجنّبه في بيئات الإنتاج)">Unencrypted remote login (avoid on production)</td></tr>
           <tr><td>FTP</td><td class="mono">21</td><td>TCP</td><td data-en="File transfer (control channel; data uses 20)" data-ar="نقل الملفات (قناة التحكم؛ والبيانات تستخدم المنفذ 20)">File transfer (control channel; data uses 20)</td></tr>
