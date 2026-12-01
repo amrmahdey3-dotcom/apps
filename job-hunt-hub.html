@@ -1853,6 +1853,7 @@ function applyLang7(l) {
     try { liveRun = (typeof prac !== 'undefined' && prac.active) || (typeof simRun !== 'undefined' && simRun.active); } catch (e2) { liveRun = false; }
     if (!liveRun && typeof renderAll === 'function') renderAll();
       try { if (typeof window.amrStatsRender === 'function') window.amrStatsRender(); } catch (e) {}
+      try { if (typeof hubFbRenderAccount === 'function') hubFbRenderAccount(); } catch (e) {}
   } catch (e) {}
 }
 /* ROUND22-LANG-MENU v1: the header language button opens a dropdown menu
@@ -4331,7 +4332,7 @@ function hubFbSetSyncInfo(){
   try {
     var el = document.getElementById('fbSyncInfo'); if (!el) return;
     var meta = hubFbLoadMeta();
-    el.textContent = meta.lastSyncAt ? (hubFbT('آخر مزامنة: ', 'Last sync: ') + new Date(meta.lastSyncAt).toLocaleString()) : hubFbT('لم تتم المزامنة من هذا الجهاز بعد.', 'Never synced from this device.');
+    el.innerHTML = meta.lastSyncAt ? (hubFbT('آخر مزامنة: ', 'Last sync: ') + '<bdi>' + new Date(meta.lastSyncAt).toLocaleString({ar:'ar-EG',en:'en-GB',fr:'fr-FR',it:'it-IT',es:'es-ES',de:'de-DE',tr:'tr-TR'}[(document.documentElement.lang||'en').slice(0,2)]||'en-GB') + '</bdi>') : hubFbT('لم تتم المزامنة من هذا الجهاز بعد.', 'Never synced from this device.');
   } catch(e){}
 }
 function hubFbRenderAccount(){

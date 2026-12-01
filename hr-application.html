@@ -3328,7 +3328,7 @@ function hrFbSetSyncInfo(){
   try {
     var el = document.getElementById('fbSyncInfo'); if (!el) return;
     var meta = hrFbLoadMeta();
-    el.textContent = meta.lastSyncAt ? (hrFbT('lastSync') + ' ' + new Date(meta.lastSyncAt).toLocaleString()) : hrFbT('neverSync');
+    el.innerHTML = meta.lastSyncAt ? (hrFbT('lastSync') + ' <bdi>' + new Date(meta.lastSyncAt).toLocaleString({ar:'ar-EG',en:'en-GB',fr:'fr-FR',it:'it-IT',es:'es-ES',de:'de-DE',tr:'tr-TR'}[(document.documentElement.lang||'en').slice(0,2)]||'en-GB') + '</bdi>') : hrFbT('neverSync');
   } catch(e){}
 }
 function fbRenderAccount(){
@@ -8126,6 +8126,7 @@ function applyLangText(){
   updateLangMenu();
   updateDarkBtn();
   try { if (typeof window.amrStatsRender === 'function') window.amrStatsRender(); } catch (e) {}
+  try { if (typeof fbRenderAccount === 'function') fbRenderAccount(); } catch (e) {}
 }
 function applyLang(){
   applyLangText();
