@@ -24,8 +24,8 @@
   --sky-500:#0ea5e9; --sky-100:#e0f2fe;
   --gold:#ffd666; --gold-500:#e9b949; --gold-soft:#fef3c7; --gold-text:#92600a;
   --brand:#1f4e8c; --brand-2:#2e6db4; --brand-deep:#16365c; --accent:#0ea5e9; --accent-soft:#e0f2fe;
-  --bg:#eef2f7; --surface:#ffffff; --surface-2:#f5f8fb; --ink:#17222e; --muted:#5b6b7c;
-  --line:#dbe2ea; --line-strong:#c3cedb; --input-bg:#ffffff;
+  --bg:#eef2f7; --surface:#ffffff; --surface-2:#f5f8fb; --ink:#17222e; --muted:#4d5f72;
+  --line:#bccadb; --line-strong:#7d90a8; --grid:#bccadb; --input-bg:#ffffff;
   --good:#067647; --good-bg:#dcfae6; --warn:#b54708; --warn-bg:#fffaeb; --bad:#b42318; --bad-bg:#fef3f2;
   --warn-line:#f0d58a; --due-bg:#fff3cd; --soon-bg:#e6f4ea; --header-text:#cfe0f2; --white:#ffffff;
   --fs-display:22px; --fs-section:20px; --fs-card-title:16px; --fs-body:15px; --fs-label:12px; --fs-small:13px; --fs-stat-num:28px;
@@ -37,11 +37,12 @@
   --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 body.dark{
-  /* PATH-V5: dark --brand #3b82f6 -> #60a5fa (was 4.33:1 on card surfaces, now 6.27:1; --brand-2 -> #93c5fd, 8.84:1). */
-  --brand:#60a5fa; --brand-2:#93c5fd; --brand-deep:#93c5fd; --accent:#38bdf8; --accent-soft:#0c2f45;
-  --bg:#0b1424; --surface:#152238; --surface-2:#1b2c47; --ink:#e6edf5; --muted:#93a3b8;
-  --line:#27394f; --line-strong:#3a4f6a; --input-bg:#0e1a2e;
-  --good:#4ade80; --good-bg:#14532d; --warn:#fbbf24; --warn-bg:#451a03; --bad:#f87171; --bad-bg:#450a0a;
+  /* Dark brand stops are lightened so brand text stays at or above 4.5:1 on card surfaces. */
+  --brand:#7fb3fa; --brand-2:#93c5fd; --brand-deep:#93c5fd; --accent:#38bdf8; --accent-soft:#0c2f45; --sky-100:#0c2f45;
+  --gold-soft:#3a2c07; --gold-text:#fde68a;
+  --bg:#0b1424; --surface:#1a2c47; --surface-2:#243a5e; --ink:#e6edf5; --muted:#a9bccd;
+  --line:#4a6488; --line-strong:#6b87ab; --grid:#7d97b8; --input-bg:#0f1e33;
+  --good:#4ade80; --good-bg:#14532d; --warn:#fbbf24; --warn-bg:#451a03; --bad:#fca5a5; --bad-bg:#450a0a;
   --warn-line:#92400e; --due-bg:#422006; --soon-bg:#14532d; --header-text:#cfe0f2;
   --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);
   --shadow-md:0 4px 18px rgba(0,0,0,.35);
@@ -50,17 +51,17 @@ body.dark{
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.6 var(--font);color:var(--ink);background:var(--bg)}
 button{font-family:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.topbar{position:sticky;top:0;z-index:20}
-header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-600));color:var(--white);border-bottom:2px solid var(--accent)}
-body.dark header{background:linear-gradient(135deg,var(--navy-950),var(--navy-800) 60%,var(--navy-600))}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.topbar{position:sticky;top:48px;z-index:20}
+header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-700));color:var(--white);border-bottom:2px solid var(--accent)}
+body.dark header{background:linear-gradient(135deg,var(--navy-950),var(--navy-800) 60%,var(--navy-700))}
 .h-inner{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .h-title{min-width:0}
 header h1{margin:0;font-size:var(--fs-display);font-weight:800;letter-spacing:.2px}
 header p{margin:4px 0 0;font-size:13px;color:var(--header-text)}
 header p.credit{color:var(--gold);font-weight:600}
 .h-controls{display:flex;align-items:center;gap:8px;flex:none}
-.theme-btn{display:inline-flex;align-items:center;gap:6px;height:36px;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s ease}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;height:36px;background:rgba(255,255,255,.18);color:var(--white);border:1px solid rgba(255,255,255,.5);border-radius:var(--r-pill);padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s ease}
 .theme-btn .ic{width:16px;height:16px}
 .theme-btn:hover{background:rgba(255,255,255,.22)}
 /* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button). */
@@ -77,8 +78,9 @@ nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 [dir="rtl"] nav{mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 nav button{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0 16px;height:44px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap;scroll-snap-align:start;transition:color .15s ease,background-color .15s ease}
 nav button:hover{color:var(--ink);background:var(--surface-2)}
-nav button.on{color:var(--brand);font-weight:700}
-nav button.on::after{content:"";position:absolute;bottom:0;inset-inline:12px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+nav button.on{color:var(--brand);font-weight:700;background-color:rgba(31,78,140,.10);background-image:linear-gradient(#92600a,#92600a);background-repeat:no-repeat;background-position:bottom center;background-size:calc(100% - 24px) 3px}
+nav button.on::after{content:"\2713";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-start:6px;border-radius:50%;background:#e9b949;color:#17222e;border:1px solid #92600a;font-size:12px;font-weight:800;line-height:1;flex:none}
+  body.dark nav button.on{color:#bcd8fe;background-color:rgba(147,197,253,.16);background-image:linear-gradient(#e9b949,#e9b949)}
 .ic{width:18px;height:18px;flex:none}
 .num-ltr{direction:ltr;unicode-bidi:isolate}
 /* PATH-V5 — My Path guided program */
@@ -88,8 +90,8 @@ nav button.on::after{content:"";position:absolute;bottom:0;inset-inline:12px;hei
 .path-stage h3 .st-num{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--brand);color:var(--white);font-size:13px;margin-inline-end:8px}
 .path-stage.done h3 .st-num{background:var(--good)}
 .path-stage .st-done-tag{font-size:12px;font-weight:700;color:var(--good)}
-.path-check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:14px;cursor:pointer}
-.path-check input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--brand)}
+.path-check{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 0;font-size:14px;cursor:pointer}
+.path-check input{flex:none;width:24px;height:24px;accent-color:var(--brand)}
 .path-check .auto-tag{font-size:11px;font-weight:700;color:var(--brand);border:1px solid var(--brand);border-radius:20px;padding:1px 8px;white-space:nowrap}
 .path-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .path-links .sm{height:36px;padding:0 14px;font-size:13px}
@@ -98,12 +100,12 @@ nav button.on::after{content:"";position:absolute;bottom:0;inset-inline:12px;hei
 nav button .ic{width:20px;height:20px}
 /* Jobzira (round 31): nav stays 25 tabs, grouped by a divider at each group start */
 nav button.nav-sep{border-inline-start:1px solid var(--line);margin-inline-start:8px;padding-inline-start:22px}
-nav button.nav-sep.on::after{inset-inline-start:22px}
+
 button.b .ic,button.g .ic,button.s .ic,button.x .ic,.btn .ic,.view-toggle button .ic{width:18px;height:18px}
 main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
 .tab{display:none}
 .tab.on{display:block}
-.card,.tab{scroll-margin-top:120px}
+.card,.tab{scroll-margin-top:232px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
@@ -113,11 +115,16 @@ main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
 label{display:block;font-size:var(--fs-label);color:var(--muted);margin:8px 0 4px;font-weight:600}
 input,textarea,select{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);font:inherit;background:var(--input-bg);color:var(--ink)}
 textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.25)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,78,140,.25)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 /* Canonical .btn variants (T7) — button.b/.g/.s/.x stay as working aliases */
 button.b,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:var(--white);border:0;border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+  body.dark button.b,body.dark .btn:not(.secondary):not(.ghost):not(.danger){background:#2563eb;border:1px solid #7fb3fa}
+  body.dark button.b:hover,body.dark .btn:not(.secondary):not(.ghost):not(.danger):hover{background:#1d4ed8}
+  body.dark button.b:disabled:hover,body.dark .btn:disabled:hover{background:#2563eb}
+  body.dark .path-stage h3 .st-num{background:#2563eb}
+  body.dark .path-stage.done h3 .st-num{background:#166534}
 button.b:hover,.btn:hover{background:var(--navy-600);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 button.b:active,.btn:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
 button.s{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
@@ -145,10 +152,17 @@ button.x:disabled:hover{background:var(--surface);transform:none;box-shadow:var(
 .gulf-presets button{min-height:44px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .tools input,.tools select{width:auto}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);background:var(--surface)}
+.tw{overflow-x:auto;border:1px solid var(--grid);border-radius:var(--r-md);box-shadow:var(--shadow-sm);background:var(--surface)}
 table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
-th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:start;vertical-align:middle}
-th{background:var(--surface-2);font-size:var(--fs-label);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line-strong)}
+th,td{border-bottom:1px solid var(--grid);padding:12px 10px;text-align:start;vertical-align:middle}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+  body.dark input:focus,body.dark select:focus,body.dark textarea:focus{box-shadow:0 0 0 3px rgba(127,179,250,.4)}
+  .amui-portal-btn a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
+  input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none}
+  label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;align-items:center;gap:8px;min-height:44px}
+  p a:not(.btn),li a:not(.btn),td a:not(.btn),.hint a,.note a{display:inline-block;padding:7px 3px;margin:-7px -3px}
+  #tab-apps td select{min-width:118px}
+th{background:var(--surface-2);font-size:var(--fs-label);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--grid)}
 tbody tr:hover{background:var(--surface-2)}
 tbody tr:last-child td{border-bottom:0}
 td input,td select{padding:0 8px;font-size:13px;min-width:90px;height:32px}
@@ -167,9 +181,9 @@ td textarea{min-height:44px;font-size:13px;padding:8px}
 .dash .d b{display:block;font-size:var(--fs-stat-num);line-height:1.15;color:var(--brand);font-weight:800}
 .dash .d span{font-size:13px;color:var(--muted)}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.fbtns button{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);height:32px;padding:0 14px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+.fbtns button{display:inline-flex;align-items:center;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);height:32px;padding:0 14px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
 .fbtns button:hover{border-color:var(--brand);color:var(--brand)}
-.fbtns button.on{background:var(--brand);color:var(--white);border-color:var(--brand)}
+.fbtns button.on{background:rgba(31,78,140,.08);color:var(--brand-deep);border-color:#92600a;box-shadow:inset 0 0 0 1px #e9b949}
 tr.due td{background:var(--due-bg)}
 tr.soon td{background:var(--soon-bg)}
 .due-list{list-style:none;margin:0;padding:0}
@@ -187,12 +201,14 @@ tr.soon td{background:var(--soon-bg)}
 .kcard:hover{border-color:var(--brand);border-inline-start-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .view-toggle{display:flex;gap:8px}
 .view-toggle button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);height:32px;padding:0 14px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
-.view-toggle button.on{background:var(--brand);color:var(--white);border-color:var(--brand)}
+.view-toggle button.on{background:rgba(31,78,140,.08);color:var(--brand-deep);border-color:#92600a;box-shadow:inset 0 0 0 1px #e9b949}
+  .fbtns button.on::after,.view-toggle button.on::after{content:"\2713";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-start:6px;border-radius:50%;background:#e9b949;color:#17222e;border:1px solid #92600a;font-size:12px;font-weight:800;line-height:1;flex:none}
+  body.dark .fbtns button.on,body.dark .view-toggle button.on{background:var(--surface-2);color:#fff;border-color:#e9b949;box-shadow:inset 0 0 0 1px #ffd666}
 .goalbar{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
 .goalbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent))}
 [dir="rtl"] .goalbar>i{background:linear-gradient(270deg,var(--brand),var(--accent))}
 .check-list label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);margin:0 0 8px}
-.check-list input{width:auto;height:auto;margin-top:3px}
+.check-list input{width:24px;height:24px;flex:none}
 .qa textarea{min-height:56px}
 tr.flash td{outline:2px solid var(--brand);outline-offset:-2px}
 #noapps{background:var(--surface-2);border:1.5px dashed var(--line-strong);border-radius:var(--r-lg);padding:24px 16px;text-align:center;font-size:14px;color:var(--muted)}
@@ -211,7 +227,7 @@ footer .foot-rights{display:block;margin-top:6px;font-size:12px;font-weight:400;
 .steps{margin:var(--sp-2) 0 var(--sp-3);padding-inline-start:var(--sp-5);font-size:var(--fs-body)}
 .steps li{margin-bottom:var(--sp-1)}
 .guide-lead{margin:0 0 var(--sp-2);font-size:var(--fs-body)}
-#paperwrap{position:sticky;top:124px}
+#paperwrap{position:sticky;top:232px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
 /* CV paper */
 #cv{background:#fff;color:#1b2430;padding:34px 38px;box-shadow:0 2px 14px rgba(0,0,0,.12);font:12.5px/1.45 Calibri,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
@@ -240,10 +256,8 @@ footer .foot-rights{display:block;margin-top:6px;font-size:12px;font-weight:400;
   .stat span{font-size:12px}
 }
 @media(max-width:640px){
-  .topbar{position:static}
-  nav{position:sticky;top:0;z-index:20}
-  .card,.tab{scroll-margin-top:120px}
-  #paperwrap{top:120px}
+  .card,.tab{scroll-margin-top:168px}
+  #paperwrap{top:168px}
 }
 @media (max-width:640px),(pointer:coarse){
   button.b,button.g,button.s,button.x,.btn,.theme-btn,.fbtns button,.view-toggle button{min-height:44px}
@@ -252,7 +266,7 @@ footer .foot-rights{display:block;margin-top:6px;font-size:12px;font-weight:400;
 @media print{
  @page{size:A4;margin:12mm}
  body{background:#fff}
- body.dark{--bg:#fff;--surface:#fff;--ink:#1b2430;--muted:#667085;--line:#e3e7ee}
+ body.dark{--bg:#fff;--surface:#fff;--ink:#1b2430;--muted:#667085;--line:#e3e7ee;--grid:#e3e7ee}
  header,nav,footer,.noprint,#tab-profile .edit{display:none!important}
  .tab{display:none!important}
  #tab-profile{display:block!important}
@@ -316,7 +330,7 @@ body.locked{overflow:hidden}
 .home-hero .home-steps li{margin-bottom:var(--sp-1)}
 .home-hero .home-steps li b{margin-inline-end:.35em}
 .home-hero .home-cta{margin:0}
-.home-hero .home-hero-hide{margin-inline-start:auto}
+.home-hero .home-hero-hide{white-space:nowrap;margin-inline-start:10px;vertical-align:middle}
 .home-note{font-size:var(--fs-small);color:var(--muted);margin:0}
 .home-item{display:flex;gap:var(--sp-3);align-items:flex-start}
 .home-item .home-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--brand)}
@@ -349,17 +363,18 @@ body.locked{overflow:hidden}
   }
   /* Safe-area: the sticky top bar and the sticky nav (mobile) sit below
      the notch / home indicator instead of under it. */
-  .topbar{top:env(safe-area-inset-top,0px)}
-  @media (max-width:640px){ nav{top:env(safe-area-inset-top,0px)} }
+  .topbar{top:calc(48px + env(safe-area-inset-top,0px))}
+  
   /* Let the header wrap on phones instead of overflowing. */
   @media (max-width:640px){
     .h-inner{flex-wrap:wrap}
     .h-controls{flex-wrap:wrap;justify-content:flex-end}
   }
 
-/* HUB-V4: one sticky 64px header row on phones (was 4 rows). Subtitle <p>
-   and header credit are hidden on phones; the credit stays in the footer.
-   .h-inner is 62px + the header 2px border = 64px total. */
+/* Phone header: one 64px row (brand + title + icon controls) pinned under
+   the 48px portal bar with the tab bar below it — 157px of pinned chrome.
+   Subtitle and header credit are hidden on phones; the credit stays in the
+   footer. Filter bars scroll sideways instead of wrapping. */
 @media(max-width:640px){
   .topbar{position:sticky}
   .h-inner{flex-direction:row;align-items:center;gap:10px;height:62px;min-height:62px;padding:0 12px}
@@ -371,7 +386,10 @@ body.locked{overflow:hidden}
   .h-controls .theme-btn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}
   .h-controls .theme-btn span{display:none}
   #langBtn::after{display:none}
-  nav{top:calc(64px + env(safe-area-inset-top,0px))}
+  .fbtns{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .fbtns button{flex:none}
+  .view-toggle{flex-wrap:nowrap;overflow-x:auto}
+  .view-toggle button{flex:none}
 }
   main{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
   .fb-status{margin-top:10px;font-size:13px;font-weight:600;color:var(--muted)}
@@ -607,6 +625,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
    Builder's right:0 menu is a per-file fix (see rtl-audit.md). */
 [dir="rtl"] .lang-menu [role="menuitemradio"]{text-align:start}
 /* AMUI:END */
+/* Focus ring and switch track: stronger visibility in both themes (audit-final). */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+body.dark .r28-switch input:checked+.track{background:#2563eb}
 
 /* Amr Mahdey Stats v2 — navy/gold dashboard; colours come from each file's theme vars, so light/dark follow the app. */
 .amr-stats{font-size:14px;line-height:1.6;max-width:100%}
@@ -634,15 +655,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .amr-stats-agebars li{display:flex;align-items:center;gap:8px}
 .amr-stats-agebars b{font-size:12px;color:var(--muted)}
 .amr-stats-note{font-size:12px;color:var(--muted);line-height:1.6}
-.amr-stats-age{font-size:12px;color:var(--muted);line-height:1.6;background:var(--gold-soft,#fef3c7);border:1px solid var(--gold-500,#e9b949);border-radius:8px;padding:8px 10px}
+.amr-stats-age{font-size:12px;color:#7c4d03;line-height:1.6;background:var(--gold-soft,#fef3c7);border:1px solid var(--gold-500,#e9b949);border-radius:8px;padding:8px 10px}
+body.dark .amr-stats-age{background:#3a2c07;color:#fde68a;border-color:#e9b949}
 .amr-stats-empty{color:var(--muted);font-size:13px}
 .amr-stats-cloud{margin-top:14px}
-.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;min-height:44px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .amr-stats-refresh:hover{filter:brightness(1.15)}
 .amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
 @media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
 </style></head><body>
-<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:9px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none">← البوابة · Portal</a></div>
+<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:calc(2px + env(safe-area-inset-top,0px)) 12px 2px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none">← البوابة · Portal</a></div>
 <div id="lockOverlay">
  <div class="lock-card">
   <span class="lock-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
@@ -1032,7 +1054,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  <h3 data-en="Entity export &amp; import" data-ar="تصدير واستيراد الجهة" data-fr="Export et import d'entité" data-it="Esportazione e importazione entità" data-es="Exportación e importación de entidad" data-de="Entitäts-Export &amp; -Import" data-tr="Kuruluş dışa ve içe aktarma">Entity export &amp; import</h3>
  <p style="font-size:13px;color:var(--muted);margin:0 0 12px" data-en="Export this entity alone. Import validates the file first: merge adds only new records, replace swaps the whole entity’s data." data-ar="صدّر هذه الجهة وحدها. الاستيراد يتحقق من الملف أولاً: الدمج يضيف السجلات الجديدة فقط، والاستبدال يبدّل بيانات الجهة كلها." data-fr="Exportez cette entité seule. L'import valide d'abord le fichier : la fusion n'ajoute que les nouveaux enregistrements, le remplacement échange toutes les données de l'entité." data-it="Esporta solo questa entità. L'importazione convalida prima il file: l'unione aggiunge solo nuovi record, la sostituzione scambia tutti i dati dell'entità." data-es="Exporta solo esta entidad. La importación valida primero el archivo: fusionar añade solo registros nuevos, reemplazar intercambia todos los datos de la entidad." data-de="Exportiere nur diese Entität. Der Import prüft zuerst die Datei: Zusammenführen fügt nur neue Einträge hinzu, Ersetzen tauscht alle Daten der Entität aus." data-tr="Yalnızca bu kuruluşu dışa aktar. İçe aktarma önce dosyayı doğrular: birleştirme yalnızca yeni kayıtları ekler, değiştirme kuruluşun tüm verilerini takas eder.">Export this entity alone. Import validates the file first: merge adds only new records, replace swaps the whole entity’s data.</p>
  <p class="btn-row"><button class="b" onclick="exportHubEntity()" data-en="Export current entity (JSON)" data-ar="تصدير الجهة الحالية (JSON)" data-fr="Exporter l'entité actuelle (JSON)" data-it="Esporta entità corrente (JSON)" data-es="Exportar entidad actual (JSON)" data-de="Aktuelle Entität exportieren (JSON)" data-tr="Geçerli kuruluşu dışa aktar (JSON)">Export current entity (JSON)</button></p>
- <div class="row" style="margin-top:12px"><div><label><input type="radio" name="hubImpMode" value="merge" checked style="width:auto;height:auto"> <span data-en="Merge (add new records only)" data-ar="دمج (إضافة الجديد فقط)" data-fr="Fusionner (nouveaux enregistrements seulement)" data-it="Unisci (solo nuovi record)" data-es="Fusionar (solo registros nuevos)" data-de="Zusammenführen (nur neue Einträge)" data-tr="Birleştir (yalnızca yeni kayıtlar)">Merge (add new records only)</span></label><label><input type="radio" name="hubImpMode" value="replace" style="width:auto;height:auto"> <span data-en="Replace entity data" data-ar="استبدال بيانات الجهة" data-fr="Remplacer les données de l'entité" data-it="Sostituisci dati entità" data-es="Reemplazar datos de la entidad" data-de="Entitätsdaten ersetzen" data-tr="Kuruluş verilerini değiştir">Replace entity data</span></label></div><div><button class="g" onclick="document.getElementById('hubEntImportFile').click()" data-en="Import entity JSON file" data-ar="استيراد ملف JSON للجهة" data-fr="Importer un fichier JSON d'entité" data-it="Importa file JSON entità" data-es="Importar archivo JSON de entidad" data-de="Entitäts-JSON-Datei importieren" data-tr="Kuruluş JSON dosyasını içe aktar">Import entity JSON file</button><input type="file" id="hubEntImportFile" accept=".json,application/json" style="display:none" onchange="importHubEntityFile(this)"></div></div>
+ <div class="row" style="margin-top:12px"><div><label><input type="radio" name="hubImpMode" value="merge" checked> <span data-en="Merge (add new records only)" data-ar="دمج (إضافة الجديد فقط)" data-fr="Fusionner (nouveaux enregistrements seulement)" data-it="Unisci (solo nuovi record)" data-es="Fusionar (solo registros nuevos)" data-de="Zusammenführen (nur neue Einträge)" data-tr="Birleştir (yalnızca yeni kayıtlar)">Merge (add new records only)</span></label><label><input type="radio" name="hubImpMode" value="replace"> <span data-en="Replace entity data" data-ar="استبدال بيانات الجهة" data-fr="Remplacer les données de l'entité" data-it="Sostituisci dati entità" data-es="Reemplazar datos de la entidad" data-de="Entitätsdaten ersetzen" data-tr="Kuruluş verilerini değiştir">Replace entity data</span></label></div><div><button class="g" onclick="document.getElementById('hubEntImportFile').click()" data-en="Import entity JSON file" data-ar="استيراد ملف JSON للجهة" data-fr="Importer un fichier JSON d'entité" data-it="Importa file JSON entità" data-es="Importar archivo JSON de entidad" data-de="Entitäts-JSON-Datei importieren" data-tr="Kuruluş JSON dosyasını içe aktar">Import entity JSON file</button><input type="file" id="hubEntImportFile" accept=".json,application/json" style="display:none" onchange="importHubEntityFile(this)"></div></div>
  <div id="hubEntImportReport" class="imp-report"></div>
 </div>
 <div class="card"><h2 data-en="Account &amp; cloud sync" data-ar="الحساب والمزامنة السحابية" data-fr="Compte et synchro cloud" data-it="Account e sincronizzazione cloud" data-es="Cuenta y sincronización en la nube" data-de="Konto &amp; Cloud-Sync" data-tr="Hesap ve bulut senkronizasyonu">Account &amp; cloud sync</h2>
@@ -2077,12 +2099,21 @@ function renderHubEntities(){
     var e = s.entities[i];
     var c = hubEntityCounts(e);
     var del = (!entIsDefault(e) && c.empty) ? ' <button class="x sm" onclick="hubEntDelete(\'' + esc(e.id) + '\')">' + gulfT('حذف', 'Delete') + '</button>' : '';
-    html += '<tr><td>' + esc(entDisplayName(e)) + (e.id === cur.id ? ' <span class="badge badge-good">' + gulfT('الحالية', 'current') + '</span>' : '') + '</td><td>' + esc(entTypeName(e.type)) + '</td><td>' + (c.locked ? '—' : c.apps) + '</td><td>' + (c.locked ? '—' : c.iv) + '</td><td>' + (c.locked ? '—' : c.total) + '</td><td>' + del + '</td></tr>';
+    /* Entity switch control: opens the chosen entity workspace. */
+    var use = (e.id !== cur.id) ? ' <button class="b sm" onclick="hubEntSwitch(\'' + esc(e.id) + '\')">' + gulfT('فتح', 'Open') + '</button>' : '';
+    html += '<tr><td>' + esc(entDisplayName(e)) + (e.id === cur.id ? ' <span class="badge badge-good">' + gulfT('الحالية', 'current') + '</span>' : '') + '</td><td>' + esc(entTypeName(e.type)) + '</td><td>' + (c.locked ? '—' : c.apps) + '</td><td>' + (c.locked ? '—' : c.iv) + '</td><td>' + (c.locked ? '—' : c.total) + '</td><td>' + use + del + '</td></tr>';
   }
   list.innerHTML = html;
   var nm = document.getElementById('hubEntName'); if (nm && document.activeElement !== nm) nm.value = cur.name;
   var ty = document.getElementById('hubEntType'); if (ty) ty.value = cur.type;
   var curEl = document.getElementById('hubEntCurrent'); if (curEl) curEl.textContent = entDisplayName(cur) + ' — ' + entTypeName(cur.type);
+}
+/* Switch the active entity: each entity keeps its own workspace data under its own keys. */
+function hubEntSwitch(id){
+  if (!entSetActive(id)) return;
+  hubReloadState();
+  renderAll();
+  renderHubEntities();
 }
 function hubEntRename(){
   var inp = document.getElementById('hubEntName'); if (!inp) return;
@@ -5071,4 +5102,5 @@ addEventListener('resize',function(){if(shown)measure();});
 render();
 })();
 </script>
+
 </body></html>
