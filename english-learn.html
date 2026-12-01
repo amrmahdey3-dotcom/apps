@@ -1641,15 +1641,91 @@ function elSetLevel(lv){
 }
 
 /* ---------- speech ---------- */
-function speak(text){
-  if(!('speechSynthesis' in window)){alert(L('متصفحك أو جهازك مش بيدعم النطق الصوتي — اقرأ النطق المكتوب بحروف عربية وكرره بصوت عالي.','Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.'));return;}
+/* Hardened speech (2026-12-01): voices may load late on Android/Chrome, a
+   cancel() immediately followed by speak() can swallow the utterance, the
+   engine can sit paused, transient errors need one retry, and long
+   utterances hit Chrome's ~15s cutoff without a keep-alive resume. */
+var spVoice=null,spKeepAlive=null,spSpeakSeq=0;
+function spAlertUnsupported(){alert(L('متصفحك أو جهازك مش بيدعم النطق الصوتي — اقرأ النطق المكتوب بحروف عربية وكرره بصوت عالي.','Your browser or device does not support speech — read the Arabic-letter pronunciation and repeat it out loud.'));}
+function spAlertFailed(){alert(L('النطق مش شغال على جهازك دلوقتي — استخدم النطق المكتوب بحروف عربية.','Speech is not working on your device right now — use the Arabic-letter pronunciation.'));}
+function spPickVoice(){
   try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang='en-US';u.rate=0.85;
-    window.speechSynthesis.speak(u);
-  }catch(e){alert(L('النطق مش شغال على جهازك دلوقتي — استخدم النطق المكتوب بحروف عربية.','Speech is not working on your device right now — use the Arabic-letter pronunciation.'));}
+    var vs=window.speechSynthesis.getVoices()||[];
+    if(!vs.length)return null;
+    var pick=function(pred){for(var i=0;i<vs.length;i++){if(pred(vs[i]))return vs[i];}return null;};
+    return pick(function(v){return /^en[-_]US/i.test(v.lang||'')&&v.localService;})
+      ||pick(function(v){return /^en[-_]US/i.test(v.lang||'');})
+      ||pick(function(v){return /^en[-_]GB/i.test(v.lang||'')&&v.localService;})
+      ||pick(function(v){return /^en[-_]GB/i.test(v.lang||'');})
+      ||pick(function(v){return /^en([-_]|$)/i.test(v.lang||'')&&v.localService;})
+      ||pick(function(v){return /^en([-_]|$)/i.test(v.lang||'');})
+      ||null;
+  }catch(e){return null;}
 }
+function spRefreshVoice(){var v=spPickVoice();if(v)spVoice=v;return spVoice;}
+function spStopKeepAlive(){if(spKeepAlive){clearInterval(spKeepAlive);spKeepAlive=null;}}
+function spStartKeepAlive(){
+  spStopKeepAlive();
+  spKeepAlive=setInterval(function(){
+    try{
+      var ss=window.speechSynthesis;
+      if(ss.speaking&&!ss.paused)ss.resume();
+      if(!ss.speaking&&!ss.pending)spStopKeepAlive();
+    }catch(e){spStopKeepAlive();}
+  },10000);
+}
+function spDoSpeak(text,seq,retried){
+  var ss=window.speechSynthesis;
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=0.85;
+  var v=spVoice||spRefreshVoice();
+  if(v)u.voice=v;
+  u.onstart=function(){if(seq===spSpeakSeq)spStartKeepAlive();};
+  u.onend=function(){if(seq===spSpeakSeq)spStopKeepAlive();};
+  u.onerror=function(e){
+    if(seq===spSpeakSeq)spStopKeepAlive();
+    var err=(e&&e.error)||'';
+    if(err==='interrupted'||err==='canceled'||err==='cancelled')return; /* our own cancel */
+    if(seq!==spSpeakSeq)return; /* superseded by a newer tap */
+    if(!retried){setTimeout(function(){if(seq===spSpeakSeq)spDoSpeak(text,seq,true);},150);return;}
+    spAlertFailed(); /* failed twice: tell the learner instead of staying silent */
+  };
+  ss.speak(u);
+}
+function speak(text){
+  if(!('speechSynthesis' in window)){spAlertUnsupported();return;}
+  try{
+    var ss=window.speechSynthesis;
+    var seq=++spSpeakSeq;
+    var begin=function(){
+      if(seq!==spSpeakSeq)return;
+      try{
+        if(ss.paused)ss.resume();
+        if(ss.speaking||ss.pending){
+          ss.cancel();
+          setTimeout(function(){if(seq===spSpeakSeq)spDoSpeak(text,seq,false);},80);
+        }else{
+          spDoSpeak(text,seq,false);
+        }
+      }catch(e){spAlertFailed();}
+    };
+    if(spRefreshVoice()){begin();}
+    else{
+      var done=false;
+      var onV=function(){if(done)return;done=true;try{ss.removeEventListener('voiceschanged',onV);}catch(e){}spRefreshVoice();begin();};
+      try{ss.addEventListener('voiceschanged',onV);}catch(e){}
+      setTimeout(function(){if(done)return;done=true;try{ss.removeEventListener('voiceschanged',onV);}catch(e){}begin();},1000);
+    }
+  }catch(e){spAlertFailed();}
+}
+function spInitVoices(){
+  try{
+    if(!('speechSynthesis' in window))return;
+    spRefreshVoice(); /* also nudges engines that load voices lazily */
+    window.speechSynthesis.addEventListener('voiceschanged',function(){spRefreshVoice();});
+  }catch(e){}
+}
+spInitVoices();
 function speakBtn(text){return ' <button class="speak" type="button" onclick="event.stopPropagation();speak('+jsStr(text)+')">'+L('🔊 اسمع','🔊 Listen')+'</button>';}
 
 /* ---------- level zero ---------- */
