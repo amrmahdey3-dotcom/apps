@@ -91,4 +91,124 @@ $('#q').oninput=draw;$('#L').onclick=()=>{lg=lg=='ar'?'en':'ar';S.lg=lg;draw()};
 $('#T').onclick=()=>{th=th=='dark'?'light':'dark';R.dataset.t=th;tlab()};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();$('#q').focus()}});draw();
 </script>
+<!-- Amr Mahdey UI · new-version banner (page-side service-worker update detection).
+     Shared snippet: identical in portal + all apps. Page-side only — nettools-sw.js is NOT changed.
+     Behaviour: registers nettools-sw.js, checks for an update on open and every 15 minutes,
+     shows the banner only when a NEW worker installs while this page already has a controller
+     (never on first install), remembers dismissal per SW cache version, Update reloads the page. -->
+<style>
+.amr-upd{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:90;max-width:560px;margin-inline:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#10233F,#0B1B30);color:#F4F7FF;border:1px solid #E9B949;box-shadow:0 10px 30px rgba(4,12,28,.45);font:600 15px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.amr-upd[hidden]{display:none!important}
+.amr-upd-txt{flex:1;min-width:0}
+.amr-upd-btn{flex:none;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:#FFD666;color:#0B1B30;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}
+.amr-upd-btn:focus-visible,.amr-upd-x:focus-visible{outline:3px solid #FFD666;outline-offset:2px}
+.amr-upd-x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#FFD666;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+body.dark .amr-upd,[data-t="dark"] .amr-upd{background:linear-gradient(135deg,#16294A,#0E1E3A)}
+@media (prefers-reduced-motion:no-preference){.amr-upd{animation:amrUpdIn .25s ease-out}@keyframes amrUpdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+<div class="amr-upd" id="amrUpd" role="status" aria-live="polite" hidden>
+<span class="amr-upd-txt" id="amrUpdTxt"></span>
+<button type="button" class="amr-upd-btn" id="amrUpdGo"></button>
+<button type="button" class="amr-upd-x" id="amrUpdX" aria-label="Close">&times;</button>
+</div>
+<script>
+(function(){
+'use strict';
+if(!('serviceWorker' in navigator))return;
+var controllerSeen=!!navigator.serviceWorker.controller;
+var L={
+ar:{m:'نسخة جديدة متاحة — اضغط للتحديث',b:'تحديث',x:'إغلاق'},
+en:{m:'A new version is available — tap to update',b:'Update',x:'Close'},
+fr:{m:'Une nouvelle version est disponible — touchez pour mettre à jour',b:'Mettre à jour',x:'Fermer'},
+it:{m:'È disponibile una nuova versione — tocca per aggiornare',b:'Aggiorna',x:'Chiudi'},
+es:{m:'Hay una nueva versión disponible — toca para actualizar',b:'Actualizar',x:'Cerrar'},
+de:{m:'Eine neue Version ist verfügbar — tippen, um zu aktualisieren',b:'Aktualisieren',x:'Schließen'},
+tr:{m:'Yeni bir sürüm var — güncellemek için dokunun',b:'Güncelle',x:'Kapat'}};
+var el=document.getElementById('amrUpd'),txt=document.getElementById('amrUpdTxt'),go=document.getElementById('amrUpdGo'),x=document.getElementById('amrUpdX');
+if(!el||!txt||!go||!x)return;
+var shown=false,curToken=null,reg=null,updateArmed=false,measureTimer=null;
+function lang(){var l=(document.documentElement.lang||'en').toLowerCase().slice(0,2);return L[l]?l:'en';}
+function render(){var t=L[lang()];txt.textContent=t.m;go.textContent=t.b;x.setAttribute('aria-label',t.x);}
+function measure(){
+  var off=0,pts=[[Math.floor(innerWidth/2),innerHeight-2],[8,innerHeight-2],[innerWidth-8,innerHeight-2]];
+  for(var i=0;i<pts.length;i++){
+    var stack=document.elementsFromPoint(pts[i][0],pts[i][1])||[];
+    for(var j=0;j<stack.length;j++){
+      var n=stack[j];
+      while(n&&n!==document.body){
+        if(n===el)break;
+        var cs=getComputedStyle(n);
+        if(cs.position==='fixed'&&cs.visibility!=='hidden'&&cs.display!=='none'){
+          var r=n.getBoundingClientRect();
+          if(r.bottom>=innerHeight-2&&r.height>0&&r.height<innerHeight*0.5)off=Math.max(off,Math.round(r.height));
+          break;
+        }
+        n=n.parentElement;
+      }
+    }
+  }
+  el.style.bottom=off>0?(off+10)+'px':'calc(10px + env(safe-area-inset-bottom, 0px))';
+}
+function token(){
+  if(!window.caches||!caches.keys)return Promise.resolve('sw');
+  return caches.keys().then(function(ks){
+    var v=ks.filter(function(k){return /^nettools-v\d+$/.test(k);}).sort(function(a,b){return parseInt(b.slice(10),10)-parseInt(a.slice(10),10);});
+    return v[0]||'sw';
+  }).catch(function(){return 'sw';});
+}
+function show(){
+  token().then(function(tk){
+    curToken=tk;
+    try{if(localStorage.getItem('amr-upd-dismissed')===tk)return;}catch(e){}
+    render();measure();
+    el.hidden=false;shown=true;
+    if(!measureTimer)measureTimer=setInterval(function(){if(shown)measure();},2000);
+  });
+}
+function watch(r){
+  reg=r;
+  if(r.waiting&&navigator.serviceWorker.controller)show();
+  r.addEventListener('updatefound',function(){
+    var nw=r.installing;if(!nw)return;
+    var wasControlled=!!navigator.serviceWorker.controller;
+    nw.addEventListener('statechange',function(){
+      if(nw.state==='installed'&&wasControlled)show();
+    });
+  });
+}
+navigator.serviceWorker.register('nettools-sw.js').then(function(r){
+  watch(r);
+  r.update().catch(function(){});
+  setInterval(function(){r.update().catch(function(){});},15*60*1000);
+}).catch(function(){});
+navigator.serviceWorker.addEventListener('controllerchange',function(){
+  if(updateArmed){location.reload();return;}
+  if(controllerSeen)show();
+  controllerSeen=true;
+});
+go.addEventListener('click',function(){
+  var w=reg&&reg.waiting;
+  if(w){
+    updateArmed=true;
+    try{w.postMessage({type:'SKIP_WAITING'});}catch(e){}
+    setTimeout(function(){location.reload();},1500);
+  }else{
+    location.reload();
+  }
+});
+x.addEventListener('click',function(){
+  el.hidden=true;shown=false;
+  token().then(function(t){
+    try{localStorage.setItem('amr-upd-dismissed',t||curToken||'sw');}catch(e){}
+  });
+});
+try{
+  var mo=new MutationObserver(function(){if(shown){render();measure();}});
+  mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-t']});
+  if(document.body)mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+}catch(e){}
+addEventListener('resize',function(){if(shown)measure();});
+render();
+})();
+</script>
 </html>
