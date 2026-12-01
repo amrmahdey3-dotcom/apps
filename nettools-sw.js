@@ -8,7 +8,7 @@
    - If the network fails, the cached copy is served (offline still works).
    - skipWaiting + clients.claim make a new SW take over immediately.
    - The CACHE version is bumped by publish-prep.sh on EVERY publish. */
-var CACHE = 'nettools-v17'; /* Bump this version on EVERY publish (publish-prep.sh does it) — the SW only re-installs when this file's bytes change. */
+var CACHE = 'nettools-v18'; /* Bump this version on EVERY publish (publish-prep.sh does it) — the SW only re-installs when this file's bytes change. */
 var FILES = ['./', './nettools.html', './job-hunt-hub.html', './hr-application.html', './cv-builder.html', './english-learn.html',
   './fonts/inter-latin-400.woff2', './fonts/inter-latin-600.woff2', './fonts/inter-latin-700.woff2', './fonts/inter-latin-800.woff2',
   './fonts/cairo-latin-400.woff2', './fonts/cairo-latin-600.woff2', './fonts/cairo-latin-700.woff2', './fonts/cairo-latin-800.woff2',
