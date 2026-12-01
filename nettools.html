@@ -239,7 +239,9 @@
   .lesson-btn:hover{border-color:var(--brand);background:var(--surface-2)}
   .lesson-btn:disabled{opacity:.55;cursor:not-allowed}
   .lesson-btn .ic{width:18px;height:18px}
-  .ar{direction:rtl;text-align:start}
+  .ar{text-align:start}
+  html[lang="ar"] .ar{direction:rtl}
+  .ar[dir="auto"]{unicode-bidi:plaintext}
   /* ---- terminal ---- */
   .term{background:var(--term-bg);color:var(--term-ink);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:16px;font-family:var(--mono);font-size:.83rem;line-height:1.55;min-height:176px;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow-y:auto}
   .term .cmd{color:var(--term-cmd)}
@@ -1990,7 +1992,7 @@ Branch South</textarea>
         <div class="mock-meta"><span id="mockCounter"></span><span id="mockTimerText"></span><span id="mockTopic"></span></div>
         <div class="timer-wrap"><div class="timer-bar" id="mockTimerBar" style="width:100%"></div></div>
         <div class="q-text" dir="auto" id="mockQ"></div>
-        <div class="ar" id="mockQAr" style="color:var(--muted);margin-bottom:12px"></div>
+        <div class="ar" dir="auto" id="mockQAr" style="color:var(--muted);margin-bottom:12px"></div>
         <textarea id="mockAns" placeholder="Type your answer here..." data-en-ph="Type your answer here..." data-tr-ph="Cevabınızı buraya yazın..." data-de-ph="Tippe deine Antwort hier ein..." data-es-ph="Escribe tu respuesta aquí..." data-it-ph="Scrivi qui la tua risposta..." data-fr-ph="Tapez votre réponse ici..." data-ar-ph="اكتب إجابتك هنا... / Type your answer here..."></textarea>
         <button class="btn" type="button" onclick="mockNext()" data-en="Submit answer &amp; next" data-tr="Cevabı gönder ve ilerle" data-de="Antwort senden &amp; weiter" data-es="Enviar respuesta y siguiente" data-it="Invia risposta e avanti" data-fr="Envoyer la réponse &amp; passer à la suivante" data-ar="إرسال الإجابة والتالي"><svg class="ic ic--dir" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="lbl">Submit answer &amp; next</span></button>
         <button class="btn secondary" type="button" onclick="mockQuit()" data-en="End interview" data-tr="Mülakatı bitir" data-de="Gespräch beenden" data-es="Terminar entrevista" data-it="Termina colloquio" data-fr="Terminer l&#x27;entretien" data-ar="إنهاء المقابلة">End interview</button>
@@ -2518,7 +2520,7 @@ Branch South</textarea>
       <div class="timer" id="oralTimer">--:--</div>
       <div class="quiz-meta"><span id="oralCounter"></span><span id="oralTopic"></span></div>
       <div class="q-text" dir="auto" id="oralQ"></div>
-      <div class="ar" id="oralQAr" style="color:var(--muted);font-size:.92rem;margin-bottom:12px"></div>
+      <div class="ar" dir="auto" id="oralQAr" style="color:var(--muted);font-size:.92rem;margin-bottom:12px"></div>
       <label data-en="Your answer (optional — you can answer out loud)" data-tr="Cevabınız (isteğe bağlı — yüksek sesle cevaplayabilirsiniz)" data-de="Deine Antwort (optional — du kannst laut antworten)" data-es="Tu respuesta (opcional — puedes responder en voz alta)" data-it="La tua risposta (facoltativa — puoi rispondere ad alta voce)" data-fr="Votre réponse (facultatif — vous pouvez répondre à voix haute)" data-ar="إجابتك (اختياري — يمكنك الإجابة بصوت عالٍ)">Your answer (optional — you can answer out loud)</label>
       <textarea id="oralAnswer" rows="3" dir="auto" data-en-ph="Type your answer here, or say it out loud…" data-tr-ph="Cevabınızı buraya yazın veya yüksek sesle söyleyin…" data-de-ph="Tippe deine Antwort hier ein oder sprich sie laut aus…" data-es-ph="Escribe tu respuesta aquí, o dila en voz alta…" data-it-ph="Scrivi qui la tua risposta, o dilla ad alta voce…" data-fr-ph="Tapez votre réponse ici, ou dites-la à voix haute…" data-ar-ph="اكتب إجابتك هنا، أو قلها بصوت عالٍ…" placeholder="Type your answer here, or say it out loud…"></textarea>
       <div style="margin-top:10px"><button class="btn secondary" type="button" onclick="oralReveal()" data-en="Show model answer" data-tr="Model cevabı göster" data-de="Musterantwort anzeigen" data-es="Mostrar respuesta modelo" data-it="Mostra risposta modello" data-fr="Afficher la réponse modèle" data-ar="أظهر الإجابة النموذجية">Show model answer</button></div>
@@ -11704,6 +11706,7 @@ function applyLang(lang) {
     }
   } catch (e) {}
   try { if (typeof window.amrStatsRender === 'function') window.amrStatsRender(); } catch (e) {}
+  try { if (typeof fbRenderAccount === 'function') fbRenderAccount(); } catch (e) {}
   try { if (typeof applyTheme === 'function') applyTheme(document.body.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
 }
 /* ROUND22-LANG-MENU v1: the header language button opens a dropdown menu
@@ -17274,7 +17277,7 @@ function fbSetSyncInfo() {
     var el = document.getElementById('fbSyncInfo');
     if (!el) return;
     var meta = fbLoadMeta();
-    el.textContent = meta.lastSyncAt ? (fbT('lastSync') + ' ' + new Date(meta.lastSyncAt).toLocaleString()) : fbT('neverSync');
+    el.innerHTML = meta.lastSyncAt ? (fbT('lastSync') + ' <bdi>' + new Date(meta.lastSyncAt).toLocaleString({ar:'ar-EG',en:'en-GB',fr:'fr-FR',it:'it-IT',es:'es-ES',de:'de-DE',tr:'tr-TR'}[(document.documentElement.lang||'en').slice(0,2)]||'en-GB') + '</bdi>') : fbT('neverSync');
   } catch (e) {}
 }
 function fbRenderAccount() {
