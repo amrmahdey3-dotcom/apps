@@ -45,6 +45,7 @@ body.dark .btn.active{background:var(--brand-deep);color:#fff;border-color:var(-
 .card h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
 section.card{scroll-margin-top:120px}
 @media(max-width:640px){section.card{scroll-margin-top:200px}}
+.v2-step,#v2StepBox,#v2PlaceBox{scroll-margin-top:200px}
 .hint{color:var(--muted);font-size:.92rem;line-height:1.7}
 .lead{color:var(--muted);margin-bottom:14px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -81,6 +82,43 @@ body.dark .en{color:#8db4f2}
 .explain{background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.95rem}
 .progress{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0}
+
+/* ---------- v2: My Path (placement, ladder, badges, review, dictation, pronunciation) ---------- */
+.v2-stage{font-weight:800;color:var(--brand-deep);margin:16px 0 8px;font-size:1rem}
+body.dark .v2-stage{color:var(--gold)}
+.v2-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.v2-step{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2);text-align:start;color:var(--ink)}
+.v2-step .v2-step-num{font-size:.8rem;font-weight:700;color:var(--muted)}
+.v2-step .v2-step-name{font-weight:700;margin:4px 0 6px;line-height:1.35}
+.v2-step .v2-step-state{font-size:.85rem;color:var(--muted)}
+.v2-step.done{border-color:var(--good);background:var(--good-bg)}
+.v2-step.done .v2-step-state{color:var(--good);font-weight:700}
+.v2-step.current{border-color:var(--brand);box-shadow:var(--shadow-md)}
+.v2-step.current .v2-step-state{color:var(--brand);font-weight:700}
+body.dark .v2-step.current .v2-step-state{color:var(--brand-2)}
+.v2-step.locked{opacity:.75}
+.v2-step button{margin-top:8px}
+.v2-badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.v2-badge{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--surface-2);color:var(--muted)}
+.v2-badge .v2-badge-icon{font-size:1.9rem;line-height:1.2}
+.v2-badge .v2-badge-name{font-weight:700;color:var(--ink);margin:4px 0}
+.v2-badge .v2-badge-how{font-size:.82rem;line-height:1.4}
+.v2-badge.earned{border-color:var(--gold-500);background:var(--gold-soft);color:var(--gold-text)}
+body.dark .v2-badge.earned{color:var(--gold)}
+.v2-badge.earned .v2-badge-name{color:var(--ink)}
+.v2-chip{display:inline-block;border-radius:8px;padding:2px 8px;margin:2px;font-weight:600}
+.v2-chip-ok{background:var(--good-bg);color:var(--good)}
+.v2-chip-miss{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.v2-chip-extra{background:var(--warn-bg);color:var(--warn)}
+.v2-score{font-size:1.15rem;font-weight:800}
+.v2-mic-listening{background:var(--bad-bg)!important;border-color:var(--bad)!important;color:var(--bad)!important}
+.v2-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.v2-target{font-size:1.25rem;font-weight:700;line-height:1.5}
+.v2-due{font-weight:800;color:var(--brand)}
+body.dark .v2-due{color:var(--brand-2)}
+.v2-step button,.v2-row button{min-height:44px}
+.v2-step button:focus-visible,.v2-row button:focus-visible,#pathSec input:focus-visible,#pathSec textarea:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
 .grid{display:grid;gap:14px}
 .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -381,6 +419,69 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
 </style>
 <style>@media(pointer:coarse){button,.btn{min-height:44px!important;min-width:44px!important}a.btn{display:inline-flex;align-items:center;justify-content:center}}@media(max-width:1100px){.topbar{padding-inline:16px}}</style>
+<style id="colors-audit-c">
+
+/* ===== COLORS-AUDIT-C preview overrides (CSS only, no layout/behaviour) =====
+   Navy/gold contrast polish. Tokens first, then targeted states.
+   Merge note: this single block is the whole fix; port it to the Amr Mahdey UI template at publish. */
+:root{--line:#9fb2c8;--line-strong:#647d9f;--muted:#4e5e73;--surface-2:#e8eef5;--input-bg:#ffffff}
+body.dark{--surface:#1a2c47;--surface-2:#24385a;--muted:#a9bccd;--line:#546e8f;--line-strong:#718db3;--input-bg:#0e1a2e;--gold-soft:#3a2c07;--accent-soft:#0c2f45;--good-bg:#14532d;--warn-bg:#451a03;--bad-bg:#450a0a}
+/* placeholders: explicit colour (UA default was ~3.46:1 in dark) */
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+/* inputs: distinct field surface + strong boundary */
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:var(--line-strong)}
+body.dark input:not([type=checkbox]):not([type=radio]),body.dark select,body.dark textarea{background:#0e1a2e}
+/* focus: >=3:1 against adjacent surfaces in both themes (selectors match the AMUI specificity) */
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #0369a1;outline-offset:2px}
+body.dark input:focus-visible,body.dark select:focus-visible,body.dark textarea:focus-visible,body.dark button:focus-visible,body.dark a:focus-visible,body.dark summary:focus-visible,body.dark [tabindex]:focus-visible{outline-color:#38bdf8}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:#0369a1}
+body.dark input:not([type=checkbox]):not([type=radio]):focus,body.dark select:focus,body.dark textarea:focus{border-color:#38bdf8}
+/* primary buttons in dark: white on #2563eb = 5.17:1 (was 3.68 / 2.54) + visible edge ring */
+body.dark .btn{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:inset 0 0 0 1px #7db4fb,var(--shadow-sm)}
+body.dark .btn:hover{background:#1d4ed8;border-color:#1d4ed8}
+.btn.gold{box-shadow:inset 0 0 0 1px #92600a,var(--shadow-sm)}
+body.dark .btn.gold{background:#ffd666;border-color:#ffd666;color:#17202e;box-shadow:inset 0 0 0 1px #92600a,var(--shadow-sm)}
+body.dark .btn.gold:hover{background:#ffd666;border-color:#ffd666}
+body.dark .btn.secondary{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong);box-shadow:none}
+body.dark .btn.secondary:hover{background:var(--surface-2)}
+body.dark .btn.danger{background:var(--surface);color:#fca5a5;border-color:#fca5a5;box-shadow:none}
+body.dark .btn.danger:hover{background:var(--bad-bg)}
+body.dark .btn-ghost{color:#93c5fd;border-color:#60a5fa;background:var(--surface)}
+body.dark .btn-danger{color:#fca5a5;border-color:#fca5a5;background:var(--surface)}
+/* selected states: gold fill in dark (11.74:1), gold ring in light; never white-on-pale-blue */
+.btn.active,.tabs .btn.active{box-shadow:inset 0 0 0 2px #ffd666,var(--shadow-sm)}
+body.dark .btn.active,body.dark .tabs .btn.active,body.dark .nav a.on{background:#ffd666;color:#17202e;border-color:#ffd666;box-shadow:inset 0 0 0 1px #92600a,var(--shadow-sm)}
+body.dark .btn.active:hover,body.dark .tabs .btn.active:hover{background:#ffd666}
+/* nav pills + menus: visible boundaries */
+.nav a{border-color:var(--line-strong)}
+.lang-menu .menu{border-color:var(--line-strong)}
+body.dark .lang-menu .menu button:hover{background:var(--surface-2)}
+/* links in dark: #93c5fd = 7.79:1 on the new surface (was #3b82f6 = 4.33:1) */
+body.dark a{color:#93c5fd}
+body.dark .nav a{color:var(--ink)}
+body.dark a.btn{color:#fff}
+body.dark a.btn.gold{color:#17202e}
+body.dark footer a,body.dark .amui-portal-btn a,body.dark a#backLink{color:#ffd666}
+/* cards + nested surfaces */
+.card{border-color:var(--line)}
+.progress{border-color:var(--line-strong)}
+.progress i,.progress>*{background:linear-gradient(90deg,#1f4e8c,#0284c7)}
+body.dark .progress i,body.dark .progress>*{background:linear-gradient(90deg,#60a5fa,#38bdf8)}
+
+/* English app */
+body.dark{--ok:#4ade80}
+.opt{border-color:var(--line-strong)}
+.opt.correct{box-shadow:inset 0 0 0 1px var(--good)}
+.opt.wrong{box-shadow:inset 0 0 0 1px var(--bad)}
+.flip-face{border-color:var(--line-strong)}
+.pill{border-color:var(--line-strong)}
+.tag{box-shadow:inset 0 0 0 1px #92600a}
+body.dark .tag{box-shadow:inset 0 0 0 1px #ffd666}
+.stat{border-color:rgba(255,255,255,.45)}
+body.dark .flip-face .w-en{color:#a5c8fd}
+body.dark .en{color:#a5c8fd}
+
+</style>
 </head>
 <body>
 <div id="pinOverlay" hidden>
@@ -415,6 +516,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <button class="btn secondary" type="button" id="themeBtn" onclick="elToggleTheme()">Dark mode</button>
 </header>
 
+<noscript><div class="wrap"><div class="note">التطبيق محتاج JavaScript عشان الدروس تظهر. فعّله من إعدادات المتصفح وحدّث الصفحة. — This app needs JavaScript to show the lessons. Enable it in your browser settings and refresh.</div></div></noscript>
 <main class="wrap" id="top">
   <div class="hero">
     <h2><span data-en="Learn English from Zero" data-ar="تعلّم الإنجليزية من الصفر">Learn English from Zero</span> — <span data-en="step by step" data-ar="بالعربي، خطوة خطوة">step by step</span></h2>
@@ -430,6 +532,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
   <nav class="nav" aria-label="Sections">
     <a href="#levelSec" data-i18n="navLevels">Levels</a>
+    <a href="#pathSec" data-i18n="navPath">My Path</a>
     <a href="#wordsSec" data-i18n="navWords">Words</a>
     <a href="#sentSec" data-i18n="navSentences">Sentences</a>
     <a href="#gramSec" data-i18n="navGrammar">Grammar</a>
@@ -470,7 +573,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <h2 data-en="🅰️ Level Zero — From Absolute Zero" data-ar="🅰️ المستوى صفر — من الصفر تماماً">🅰️ Level Zero — From Absolute Zero</h2>
     <p class="lead" data-en="If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences." data-ar="لو متعرفش أي حاجة، ابدأ من هنا. احفظ الحروف الأول، وبعدها الأرقام والأيام، وبعدها أول جمل ليك.">If you know nothing, start here. Learn the letters first, then numbers and days, then your first sentences.</p>
     <h3 data-en="The Alphabet — 26 Letters" data-ar="الحروف — 26 حرفاً">The Alphabet — 26 Letters</h3>
-    <div id="alphaBox"></div>
+    <div id="alphaBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
     <div class="note" data-en="💡 How to memorize: split the letters into small groups — 5 letters a day." data-ar="💡 طريقة الحفظ: قسّم الحروف لمجموعات صغيرة — 5 حروف كل يوم. النطق المكتوب بالعربي تقريبي ويساعدك في البداية، واسمع النطق بزر السماعة 🔊 جنب كل جملة.">💡 How to memorize: split the letters into small groups — 5 letters a day.</div>
     <h3 data-en="Numbers — From 0 to 100" data-ar="الأرقام — من 0 إلى 100">Numbers — From 0 to 100</h3>
     <div class="tabs" id="numTabs"></div>
@@ -492,20 +595,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <input id="wordSearch" type="text" oninput="renderWords()" autocomplete="off">
     <div class="tabs" id="wordTabs" style="margin-top:12px"></div>
     <p class="lead" id="wordCount"></p>
-    <div class="flip-grid" id="wordGrid"></div>
+    <div class="flip-grid" id="wordGrid"><p class="lead">جارٍ التحميل… Loading…</p></div>
   </section>
 
   <section class="card" id="sentSec">
     <h2 data-en="💬 Full Sentences" data-ar="💬 الجمل الكاملة">💬 Full Sentences</h2>
     <p class="lead" data-en="Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it." data-ar="مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.">Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it.</p>
     <div class="tabs" id="sentTabs"></div>
-    <div id="sentBox"></div>
+    <div id="sentBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
   </section>
 
   <section class="card" id="gramSec">
     <h2 data-en="📏 Grammar — From Zero, Simply" data-ar="📏 القواعد — من الصفر وببساطة">📏 Grammar — From Zero, Simply</h2>
     <p class="lead" data-en="Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud." data-ar="كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.">Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud.</p>
-    <div id="grammarBox"></div>
+    <div id="grammarBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
   </section>
 
   <section class="card" id="workSec">
@@ -513,7 +616,66 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <p class="lead" data-en="Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation." data-ar="جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.">Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation.</p>
     <div id="workNote" class="note" hidden></div>
     <div class="tabs" id="workTabs"></div>
-    <div id="workBox"></div>
+    <div id="workBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
+  </section>
+
+  <section class="card" id="pathSec">
+    <h2 data-en="🗺️ My Path — Step by Step" data-ar="🗺️ طريقي — خطوة خطوة">🗺️ My Path — Step by Step</h2>
+    <p class="lead" data-en="Find your level, then climb 12 steps in 4 stages. Pass each step's quiz with 70% or more to open the next step and earn its badge. Browsing all lessons stays free — the path only guides you." data-ar="اعرف مستواك، وبعدها اطلع 12 خطوة في 4 مراحل. انجح في اختبار كل خطوة بـ 70% أو أكتر عشان تفتح اللي بعدها وتاخد شارتها. تصفّح كل الدروس يفضل حر — الطريق بيرشدك بس.">Find your level, then climb 12 steps in 4 stages. Pass each step's quiz with 70% or more to open the next step and earn its badge. Browsing all lessons stays free — the path only guides you.</p>
+
+    <div class="card">
+      <h3 data-en="🧭 Placement Test — Where Do I Start?" data-ar="🧭 اختبار تحديد المستوى — أبدأ منين؟">🧭 Placement Test — Where Do I Start?</h3>
+      <p data-en="15 short questions: words, sentences, grammar, listening, and reading. At the end we suggest your starting step — you can accept it or choose any step yourself." data-ar="15 سؤال قصير: كلمات وجمل وقواعد واستماع وقراءة. في الآخر هنقترح عليك خطوة البداية — تقبلها أو تختار أي خطوة بنفسك.">15 short questions: words, sentences, grammar, listening, and reading. At the end we suggest your starting step — you can accept it or choose any step yourself.</p>
+      <div class="progress"><i id="v2PlaceBar"></i></div>
+      <div id="v2PlaceBox"></div>
+      <div class="v2-row"><button class="btn gold" type="button" id="v2PlaceStart" onclick="v2StartPlacement()" data-en="Start the Placement Test" data-ar="ابدأ اختبار تحديد المستوى">Start the Placement Test</button></div>
+    </div>
+
+    <div class="card">
+      <h3 data-en="🪜 The 12 Steps" data-ar="🪜 الخطوات الـ12">🪜 The 12 Steps</h3>
+      <p data-en="Each step uses lessons from this app and ends with a short quiz. Score 70% or more to pass, earn the step badge, and open the next step. Below 70%? Review your mistakes and try again." data-ar="كل خطوة بتستخدم دروس من التطبيق ده وبتخلص باختبار قصير. هات 70% أو أكتر عشان تنجح وتاخد شارة الخطوة وتفتح اللي بعدها. أقل من 70%؟ راجع غلطاتك وحاول تاني.">Each step uses lessons from this app and ends with a short quiz. Score 70% or more to pass, earn the step badge, and open the next step. Below 70%? Review your mistakes and try again.</p>
+      <div id="v2LadderBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
+      <div class="progress" style="margin-top:14px"><i id="v2StepBar"></i></div>
+      <div id="v2StepBox"></div>
+    </div>
+
+    <div class="card">
+      <h3 data-en="🏅 My Badges" data-ar="🏅 شاراتي">🏅 My Badges</h3>
+      <p data-en="A badge for every step you pass, plus special badges for streaks, dictation, reviews, and pronunciation. Badges are saved on this device only." data-ar="شارة لكل خطوة تنجح فيها، وشارات خاصة للأيام المتتالية والإملاء والمراجعة والنطق. الشارات بتتحفظ على جهازك بس.">A badge for every step you pass, plus special badges for streaks, dictation, reviews, and pronunciation. Badges are saved on this device only.</p>
+      <div id="v2BadgeBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
+    </div>
+
+    <div class="card">
+      <h3 data-en="🔁 Review — Words That Come Back" data-ar="🔁 المراجعة — كلمات بترجع لك">🔁 Review — Words That Come Back</h3>
+      <p data-en="Anything you answer wrong in quizzes or dictation comes back here: after 1 day, then 3, 7, 14, and 30 days. Answer it right and it waits longer; answer wrong and it returns tomorrow." data-ar="أي حاجة تجاوبها غلط في الاختبارات أو الإملاء بترجع لك هنا: بعد يوم، وبعدين 3 و7 و14 و30 يوم. جاوب صح وتستنى أكتر؛ جاوب غلط وترجع بكرة.">Anything you answer wrong in quizzes or dictation comes back here: after 1 day, then 3, 7, 14, and 30 days. Answer it right and it waits longer; answer wrong and it returns tomorrow.</p>
+      <p id="v2ReviewInfo"></p>
+      <div id="v2ReviewBox"></div>
+      <div class="v2-row"><button class="btn gold" type="button" id="v2ReviewStart" onclick="v2StartReview()" data-en="Start Today's Review" data-ar="ابدأ مراجعة اليوم">Start Today's Review</button></div>
+    </div>
+
+    <div class="card">
+      <h3 data-en="✍️ Dictation — Listen and Write" data-ar="✍️ الإملاء — اسمع واكتب">✍️ Dictation — Listen and Write</h3>
+      <p data-en="Listen to the sentence, then write what you hear. We check every word: green is right, red is missing, yellow is extra. Capital letters and punctuation do not matter." data-ar="اسمع الجملة، وبعدها اكتب اللي سمعته. هنصحح كل كلمة: الأخضر صح، والأحمر ناقص، والأصفر زيادة. الحروف الكبيرة وعلامات الترقيم مش مهمة.">Listen to the sentence, then write what you hear. We check every word: green is right, red is missing, yellow is extra. Capital letters and punctuation do not matter.</p>
+      <div class="v2-row">
+        <button class="btn gold" type="button" onclick="v2DictPlay()" data-en="🔊 Play the Sentence" data-ar="🔊 شغّل الجملة">🔊 Play the Sentence</button>
+        <button class="btn secondary" type="button" onclick="v2DictNew()" data-en="New Sentence" data-ar="جملة جديدة">New Sentence</button>
+      </div>
+      <label for="v2DictInput" data-en="Write what you hear" data-ar="اكتب اللي سمعته">Write what you hear</label>
+      <input id="v2DictInput" type="text" autocomplete="off" style="direction:ltr;text-align:left">
+      <div class="v2-row"><button class="btn gold" type="button" onclick="v2DictCheck()" data-en="Check My Answer" data-ar="صحّح إجابتي">Check My Answer</button></div>
+      <div id="v2DictBox"></div>
+    </div>
+
+    <div class="card">
+      <h3 data-en="🎤 Pronunciation — Say It With the Microphone" data-ar="🎤 النطق — قوله بالميكروفون">🎤 Pronunciation — Say It With the Microphone</h3>
+      <p data-en="Read the word or sentence out loud. The app listens and compares your words with the target. Works in Chrome and Edge; in other browsers, listen and repeat out loud instead." data-ar="اقرأ الكلمة أو الجملة بصوت عالي. التطبيق هيسمعك ويقارن كلماتك بالهدف. بيشتغل في Chrome وEdge؛ في متصفحات تانية، اسمع وكرر بصوت عالي بدل كده.">Read the word or sentence out loud. The app listens and compares your words with the target. Works in Chrome and Edge; in other browsers, listen and repeat out loud instead.</p>
+      <div class="v2-row">
+        <button class="btn secondary" type="button" id="v2PronModeWord" onclick="v2PronSetMode('word')" data-en="Words" data-ar="كلمات">Words</button>
+        <button class="btn secondary" type="button" id="v2PronModeSent" onclick="v2PronSetMode('sent')" data-en="Sentences" data-ar="جمل">Sentences</button>
+        <button class="btn secondary" type="button" onclick="v2PronNew()" data-en="New Target" data-ar="هدف جديد">New Target</button>
+      </div>
+      <div id="v2PronBox"></div>
+    </div>
   </section>
 
   <section class="card" id="practiceSec">
@@ -1478,13 +1640,13 @@ function cT(en,ar){if(LANG==='ar'){if(ar)return ar;if(typeof I18N_R!=='undefined
 /* ---------- app-chrome language (7 languages, AR/EN full, others fall back to EN) ---------- */
 var EL_LANG_NAMES={ar:'العربية',en:'English',fr:'Français',it:'Italiano',es:'Español',de:'Deutsch',tr:'Türkçe'};
 var EL_I18N={
-  ar:{brandA:'تعلّم الإنجليزية',brandB:'مع عمرو',navLevels:'المستويات',navWords:'الكلمات',navSentences:'الجمل',navGrammar:'القواعد',navWork:'إنجليزي الشغل',navPractice:'تدرّب',navRef:'مرجعي',navSettings:'الإعدادات',navStats:'الإحصائيات',themeDark:'وضع داكن',themeLight:'وضع فاتح',topSub:'من الصفر لإنجليزي الشغل — خطوة خطوة',footerTag:'تعلّم الإنجليزية من الصفر — تطبيق مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.',docTitle:'تعلّم الإنجليزية | عمرو مهدي'},
-  en:{brandA:'Learn English',brandB:'with Amr',navLevels:'Levels',navWords:'Words',navSentences:'Sentences',navGrammar:'Grammar',navWork:'Work English',navPractice:'Practice',navRef:'Reference',navSettings:'Settings',navStats:'Statistics',themeDark:'Dark mode',themeLight:'Light mode',topSub:'From zero to work English — step by step',footerTag:'Learn English from Zero — a free app that runs in the browser, no server, no subscription.',docTitle:'Learn English | Amr Mahdey'},
-  it:{brandA:"Impara l'inglese",brandB:'con Amr',navLevels:'Livelli',navWords:'Parole',navSentences:'Frasi',navGrammar:'Grammatica',navWork:'Inglese per il lavoro',navPractice:'Esercitati',navRef:'Riferimento',navSettings:'Impostazioni',navStats:'Statistiche',themeDark:'Scuro',themeLight:'Chiaro',topSub:"Da zero all'inglese per il lavoro — passo dopo passo",footerTag:"Impara l'inglese da zero — un'app gratuita che funziona nel browser, senza server né abbonamento.",docTitle:"Impara l'inglese | Amr Mahdey"},
-  fr:{brandA:"Apprendre l'anglais",brandB:'avec Amr',navLevels:'Niveaux',navWords:'Mots',navSentences:'Phrases',navGrammar:'Grammaire',navWork:'Anglais du travail',navPractice:"S'entraîner",navRef:'Référence',navSettings:'Paramètres',navStats:'Statistiques',themeDark:'Sombre',themeLight:'Clair',topSub:"De zéro à l'anglais du travail — pas à pas",footerTag:"Apprendre l'anglais à partir de zéro — une application gratuite qui fonctionne dans le navigateur, sans serveur ni abonnement.",docTitle:"Apprendre l'anglais | Amr Mahdey"},
-  es:{brandA:'Aprende inglés',brandB:'con Amr',navLevels:'Niveles',navWords:'Palabras',navSentences:'Frases',navGrammar:'Gramática',navWork:'Inglés del trabajo',navPractice:'Practica',navRef:'Referencia',navSettings:'Ajustes',navStats:'Estadísticas',themeDark:'Oscuro',themeLight:'Claro',topSub:'Desde cero hasta el inglés del trabajo — paso a paso',footerTag:'Aprende inglés desde cero — una aplicación gratuita que funciona en el navegador, sin servidor ni suscripción.',docTitle:'Aprende inglés | Amr Mahdey'},
-  de:{brandA:'Englisch lernen',brandB:'mit Amr',navLevels:'Stufen',navWords:'Wörter',navSentences:'Sätze',navGrammar:'Grammatik',navWork:'Englisch für die Arbeit',navPractice:'Üben',navRef:'Nachschlagen',navSettings:'Einstellungen',navStats:'Statistiken',themeDark:'Dunkel',themeLight:'Hell',topSub:'Von null bis zum Englisch für die Arbeit — Schritt für Schritt',footerTag:'Englisch von null an lernen — eine kostenlose App, die im Browser läuft, ohne Server und ohne Abo.',docTitle:'Englisch lernen | Amr Mahdey'},
-  tr:{brandA:'İngilizce öğren',brandB:'Amr ile',navLevels:'Seviyeler',navWords:'Kelimeler',navSentences:'Cümleler',navGrammar:'Dil bilgisi',navWork:'İş İngilizcesi',navPractice:'Pratik yap',navRef:'Kaynak',navSettings:'Ayarlar',navStats:'İstatistikler',themeDark:'Koyu',themeLight:'Açık',topSub:'Sıfırdan iş İngilizcesine — adım adım',footerTag:'Sıfırdan İngilizce öğren — tarayıcıda çalışan ücretsiz bir uygulama, sunucu yok, abonelik yok.',docTitle:'İngilizce öğren | Amr Mahdey'}
+  ar:{brandA:'تعلّم الإنجليزية',brandB:'مع عمرو',navLevels:'المستويات',navPath:'طريقي',navWords:'الكلمات',navSentences:'الجمل',navGrammar:'القواعد',navWork:'إنجليزي الشغل',navPractice:'تدرّب',navRef:'مرجعي',navSettings:'الإعدادات',navStats:'الإحصائيات',themeDark:'وضع داكن',themeLight:'وضع فاتح',topSub:'من الصفر لإنجليزي الشغل — خطوة خطوة',footerTag:'تعلّم الإنجليزية من الصفر — تطبيق مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.',docTitle:'تعلّم الإنجليزية | عمرو مهدي'},
+  en:{brandA:'Learn English',brandB:'with Amr',navLevels:'Levels',navPath:'My Path',navWords:'Words',navSentences:'Sentences',navGrammar:'Grammar',navWork:'Work English',navPractice:'Practice',navRef:'Reference',navSettings:'Settings',navStats:'Statistics',themeDark:'Dark mode',themeLight:'Light mode',topSub:'From zero to work English — step by step',footerTag:'Learn English from Zero — a free app that runs in the browser, no server, no subscription.',docTitle:'Learn English | Amr Mahdey'},
+  it:{brandA:"Impara l'inglese",brandB:'con Amr',navLevels:'Livelli',navPath:'Il mio percorso',navWords:'Parole',navSentences:'Frasi',navGrammar:'Grammatica',navWork:'Inglese per il lavoro',navPractice:'Esercitati',navRef:'Riferimento',navSettings:'Impostazioni',navStats:'Statistiche',themeDark:'Scuro',themeLight:'Chiaro',topSub:"Da zero all'inglese per il lavoro — passo dopo passo",footerTag:"Impara l'inglese da zero — un'app gratuita che funziona nel browser, senza server né abbonamento.",docTitle:"Impara l'inglese | Amr Mahdey"},
+  fr:{brandA:"Apprendre l'anglais",brandB:'avec Amr',navLevels:'Niveaux',navPath:'Mon parcours',navWords:'Mots',navSentences:'Phrases',navGrammar:'Grammaire',navWork:'Anglais du travail',navPractice:"S'entraîner",navRef:'Référence',navSettings:'Paramètres',navStats:'Statistiques',themeDark:'Sombre',themeLight:'Clair',topSub:"De zéro à l'anglais du travail — pas à pas",footerTag:"Apprendre l'anglais à partir de zéro — une application gratuite qui fonctionne dans le navigateur, sans serveur ni abonnement.",docTitle:"Apprendre l'anglais | Amr Mahdey"},
+  es:{brandA:'Aprende inglés',brandB:'con Amr',navLevels:'Niveles',navPath:'Mi camino',navWords:'Palabras',navSentences:'Frases',navGrammar:'Gramática',navWork:'Inglés del trabajo',navPractice:'Practica',navRef:'Referencia',navSettings:'Ajustes',navStats:'Estadísticas',themeDark:'Oscuro',themeLight:'Claro',topSub:'Desde cero hasta el inglés del trabajo — paso a paso',footerTag:'Aprende inglés desde cero — una aplicación gratuita que funciona en el navegador, sin servidor ni suscripción.',docTitle:'Aprende inglés | Amr Mahdey'},
+  de:{brandA:'Englisch lernen',brandB:'mit Amr',navLevels:'Stufen',navPath:'Mein Weg',navWords:'Wörter',navSentences:'Sätze',navGrammar:'Grammatik',navWork:'Englisch für die Arbeit',navPractice:'Üben',navRef:'Nachschlagen',navSettings:'Einstellungen',navStats:'Statistiken',themeDark:'Dunkel',themeLight:'Hell',topSub:'Von null bis zum Englisch für die Arbeit — Schritt für Schritt',footerTag:'Englisch von null an lernen — eine kostenlose App, die im Browser läuft, ohne Server und ohne Abo.',docTitle:'Englisch lernen | Amr Mahdey'},
+  tr:{brandA:'İngilizce öğren',brandB:'Amr ile',navLevels:'Seviyeler',navPath:'Yol Haritam',navWords:'Kelimeler',navSentences:'Cümleler',navGrammar:'Dil bilgisi',navWork:'İş İngilizcesi',navPractice:'Pratik yap',navRef:'Kaynak',navSettings:'Ayarlar',navStats:'İstatistikler',themeDark:'Koyu',themeLight:'Açık',topSub:'Sıfırdan iş İngilizcesine — adım adım',footerTag:'Sıfırdan İngilizce öğren — tarayıcıda çalışan ücretsiz bir uygulama, sunucu yok, abonelik yok.',docTitle:'İngilizce öğren | Amr Mahdey'}
 };
 function elThemeLabel(dark){
   var d=EL_I18N[chromeLang]||EL_I18N.en;
@@ -1530,6 +1692,18 @@ document.addEventListener('click',function(ev){
 });
 
 /* ---------- content language flip (عربي button): flips EVERYTHING ---------- */
+function safeRender(fn,boxId){try{fn();}catch(e){var b=boxId&&document.getElementById(boxId);if(b)b.innerHTML=boxFallback();}}
+function boxFallback(){
+  return '<div class="note">'+L('المحتوى ما ظهرش. دوس إعادة المحاولة، ولو المشكلة فضلت حدّث الصفحة.','This content did not appear. Tap retry, and if it stays, refresh the page.')+
+    ' <button class="btn secondary" type="button" onclick="elApplyContentLang()">'+L('إعادة المحاولة','Retry')+'</button></div>';
+}
+function ensureBoxes(){
+  ['alphaBox','wordGrid','sentBox','grammarBox','workBox','v2LadderBox','v2BadgeBox'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b&&!b.innerHTML.trim())b.innerHTML=boxFallback();
+  });
+}
+window.addEventListener('error',function(){setTimeout(ensureBoxes,50);});
 function elApplyContentLang(){
   var els=document.querySelectorAll('[data-en]');
   for(var i=0;i<els.length;i++){
@@ -1544,7 +1718,7 @@ function elApplyContentLang(){
   var mc=$('top');
   if(mc){mc.lang=LANG;mc.dir=LANG==='ar'?'rtl':'ltr';}
   var fb=$('flipBtn');if(fb)fb.textContent=LANG==='en'?'عربي':'English';
-  renderLevelRule();renderZero();renderWords();renderSentences();renderGrammar();renderWork();showDaily();nextSpeak(true);
+  safeRender(renderLevelRule);safeRender(renderZero,'alphaBox');safeRender(renderWords,'wordGrid');safeRender(renderSentences,'sentBox');safeRender(renderGrammar,'grammarBox');safeRender(renderWork,'workBox');safeRender(showDaily);safeRender(function(){nextSpeak(true);});if(typeof v2RenderAll==='function')safeRender(v2RenderAll,'v2LadderBox');ensureBoxes();
   try{if(typeof window.amrStatsRender==='function')window.amrStatsRender();}catch(e){}
 }
 function elToggleContentLang(){
@@ -1586,7 +1760,7 @@ function elResetProgress(){
   if(!confirm(L('متأكد إنك عايز تصفّر تقدّمك؟','Are you sure you want to reset your progress?')))return;
   PROG={lessons:0,streak:0,lastDay:'',best:0,bestVocab:0,bestSent:0,xp:0};
   LEARNED={};
-  saveProg();saveLearned();renderWords();
+  saveProg();saveLearned();renderWords();if(typeof v2ResetState==='function')v2ResetState();
 }
 function completeLesson(){
   var today=new Date().toDateString();
@@ -1636,7 +1810,7 @@ function elSetLevel(lv){
   var topics=levelTopics(WORD_LEVEL);if(topics.length)curWordTopic=topics[0];
   var st=levelTopics(SENT_LEVEL);if(st.length)curSentTopic=st[0];
   var wt=Object.keys(WORK);if(wt.length)curWorkTopic=wt[0];
-  renderProg();renderWords();renderSentences();renderGrammar();renderWork();
+  safeRender(renderProg);safeRender(renderWords,'wordGrid');safeRender(renderSentences,'sentBox');safeRender(renderGrammar,'grammarBox');safeRender(renderWork,'workBox');ensureBoxes();
   var zs=$('zeroSec');if(zs)zs.style.display=(lv==='beginner')?'':'none';
 }
 
@@ -1890,7 +2064,7 @@ function showVQ(){
 function answerVQ(picked,right,q,btn){
   var ok=picked===right;
   var bs=document.querySelectorAll('#vqBox .opt');for(var i=0;i<bs.length;i++)bs[i].disabled=true;
-  if(ok){vqScore++;btn.classList.add('correct');}else{btn.classList.add('wrong');}
+  if(ok){vqScore++;btn.classList.add('correct');}else{btn.classList.add('wrong');if(typeof v2QueueWord==='function')v2QueueWord(vqQs[vqIdx]);}
   vqRows.push({q:q,mine:picked,right:right,ok:ok});
   $('vqExplain').innerHTML='<div class="explain">'+(ok?'✅ '+L('صحيح!','Correct!'):'❌ '+L('الإجابة الصحيحة هي','The correct answer is')+': '+esc(right))+'</div>'+
     '<div style="margin-top:12px"><button class="btn gold" type="button" onclick="vqIdx++;showVQ()">'+L('التالي ←','Next →')+'</button></div>';
@@ -1924,7 +2098,7 @@ function showSQ(){
 function answerSQ(picked,right,q,btn){
   var ok=picked===right;
   var bs=document.querySelectorAll('#sqBox .opt');for(var i=0;i<bs.length;i++)bs[i].disabled=true;
-  if(ok){sqScore++;btn.classList.add('correct');}else{btn.classList.add('wrong');}
+  if(ok){sqScore++;btn.classList.add('correct');}else{btn.classList.add('wrong');if(typeof v2QueueSentence==='function')v2QueueSentence(sqQs[sqIdx]);}
   sqRows.push({q:q,mine:picked,right:right,ok:ok});
   $('sqExplain').innerHTML='<div class="explain">'+(ok?'✅ '+L('صحيح!','Correct!'):'❌ '+L('الإجابة الصحيحة هي','The correct answer is')+': '+esc(right))+'</div>'+
     '<div style="margin-top:12px"><button class="btn gold" type="button" onclick="sqIdx++;showSQ()">'+L('التالي ←','Next →')+'</button></div>';
@@ -2363,13 +2537,578 @@ function elFbLoadCloud(done){
 }
 function fbLoadCloud(done){try{elFbLoadCloud(done);}catch(e){if(typeof done==='function')done(false);}}
 
+
+/* ---------- v2: My Path — placement, 12-step ladder, badges, spaced
+   review, dictation, pronunciation. All learning content comes from the
+   existing banks (WORDS, SENTENCES, GRAMMAR, WORK); questions are derived
+   from those items at runtime. State lives in one localStorage key. */
+var EL_V2_KEY='english-learn-v2-v1';
+var V2_INTERVALS=[1,3,7,14,30];
+var V2_PASS_PCT=70;
+var v2State=null;
+var v2Quiz=null; /* active quiz: {mode, qs, idx, score, rows, stepN, answered, lastOk, lastRight} */
+var v2Dict={sent:null,checked:false};
+var v2Pron={mode:'word',target:null,rec:null,listening:false};
+
+var V2_STAGES=[
+  {n:1,en:'Stage 1 — Foundations',ar:'المرحلة 1 — الأساسيات'},
+  {n:2,en:'Stage 2 — Everyday Life',ar:'المرحلة 2 — الحياة اليومية'},
+  {n:3,en:'Stage 3 — Communication',ar:'المرحلة 3 — التواصل'},
+  {n:4,en:'Stage 4 — Work English',ar:'المرحلة 4 — إنجليزي الشغل'}
+];
+var V2_STEPS=[
+  {n:1,stage:1,en:'First Words — Home',ar:'أول كلمات — البيت',words:['🏠 البيت'],sents:[],work:[],gram:[],mix:[['w',8]]},
+  {n:2,stage:1,en:'Food & Home Life',ar:'الأكل وحياة البيت',words:['🍲 الأكل'],sents:['🏠 في البيت'],work:[],gram:[],mix:[['w',4],['s',4]]},
+  {n:3,stage:1,en:'Asking for Help + First Grammar',ar:'طلب المساعدة + أول قواعد',words:[],sents:['🙏 طلب المساعدة'],work:[],gram:[0,3,4],mix:[['s',4],['g',4]]},
+  {n:4,stage:2,en:'Work Words & At Work',ar:'كلمات الشغل وفي الشغل',words:['💼 الشغل'],sents:['💼 في الشغل'],work:[],gram:[],mix:[['w',4],['s',4]]},
+  {n:5,stage:2,en:'Travel & At the Shop',ar:'السفر وفي المحل',words:['✈️ السفر'],sents:['🛒 في المحل'],work:[],gram:[],mix:[['w',4],['s',4]]},
+  {n:6,stage:2,en:'Time + Past & Future',ar:'الوقت + الماضي والمستقبل',words:['⏰ الوقت'],sents:[],work:[],gram:[1,2],mix:[['w',4],['g',4]]},
+  {n:7,stage:3,en:'People & At the Hospital',ar:'الناس وفي المستشفى',words:['👨‍👩‍👧‍👦 الناس'],sents:['🏥 في المستشفى'],work:[],gram:[],mix:[['w',4],['s',4]]},
+  {n:8,stage:3,en:'On the Phone + Pronouns & Prepositions',ar:'على التليفون + الضمائر وحروف الجر',words:[],sents:['📞 على التليفون'],work:[],gram:[5,6],mix:[['s',4],['g',4]]},
+  {n:9,stage:3,en:'Everyday Review — Mixed',ar:'مراجعة الحياة اليومية — مختلط',words:['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس'],sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[],gram:[1,2,5,6],mix:[['w',4],['s',4],['g',2]]},
+  {n:10,stage:4,en:'Work English — Greeting & Problems',ar:'إنجليزي الشغل — الاستقبال والمشكلات',words:[],sents:[],work:['👋 استقبال المستخدم','🔍 السؤال عن المشكلة'],gram:[],mix:[['s',8]]},
+  {n:11,stage:4,en:'Work English — Fixes, Phone & Email',ar:'إنجليزي الشغل — الإصلاح والتليفون والإيميل',words:[],sents:[],work:['🔧 شرح الإصلاح','📞📧 تليفون وإيميل'],gram:[],mix:[['s',8]]},
+  {n:12,stage:4,en:'Job Interview + There is / There are',ar:'مقابلة الشغل + There is / There are',words:[],sents:[],work:['🎤 مقابلة الشغل'],gram:[7],mix:[['s',4],['g',4]]}
+];
+
+function v2DefaultState(){
+  return {placement:null,steps:{},placedUpTo:0,badges:{},review:[],
+    stats:{dictAce:0,dictTotal:0,voiceGood:0,voiceTotal:0,reviewMastered:0,reviewCorrect:0}};
+}
+function v2LoadState(){
+  v2State=v2DefaultState();
+  try{
+    var raw=JSON.parse(localStorage.getItem(EL_V2_KEY)||'null');
+    if(raw&&typeof raw==='object'){
+      if(raw.placement)v2State.placement=raw.placement;
+      if(raw.steps)v2State.steps=raw.steps;
+      if(typeof raw.placedUpTo==='number')v2State.placedUpTo=raw.placedUpTo;
+      if(raw.badges)v2State.badges=raw.badges;
+      if(Array.isArray(raw.review))v2State.review=raw.review;
+      if(raw.stats)Object.keys(v2State.stats).forEach(function(k){if(typeof raw.stats[k]==='number')v2State.stats[k]=raw.stats[k];});
+    }
+  }catch(e){}
+}
+function v2SaveState(){try{localStorage.setItem(EL_V2_KEY,JSON.stringify(v2State));}catch(e){}}
+function v2ResetState(){v2State=v2DefaultState();v2Quiz=null;v2SaveState();v2RenderAll();}
+v2LoadState();
+
+function v2DateStr(d){var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;}
+function v2Today(){return v2DateStr(new Date());}
+function v2AddDays(dateStr,n){var p=dateStr.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return v2DateStr(d);}
+function v2AddXP(n){PROG.xp=(PROG.xp||0)+n;saveProg();}
+
+/* ---------- content pools (existing banks only) ---------- */
+function v2WordsOf(topics){var out=[];topics.forEach(function(k){(WORDS[k]||[]).forEach(function(w){out.push(w);});});return out;}
+function v2SentsOf(step){var out=[];step.sents.forEach(function(k){(SENTENCES[k]||[]).forEach(function(s){out.push(s);});});step.work.forEach(function(k){(WORK[k]||[]).forEach(function(s){out.push(s);});});return out;}
+function v2GramExamples(idxs){var out=[];idxs.forEach(function(i){GRAMMAR[i].ex.forEach(function(ex){out.push({en:ex[0],ar:ex[1],rule:i});});});return out;}
+function v2AllWords(){return v2WordsOf(Object.keys(WORDS));}
+function v2AllSents(){var out=allSentences();Object.keys(WORK).forEach(function(k){WORK[k].forEach(function(s){out.push(s);});});return out;}
+function v2Step(n){for(var i=0;i<V2_STEPS.length;i++)if(V2_STEPS[i].n===n)return V2_STEPS[i];return V2_STEPS[0];}
+function v2StepPassed(n){var s=v2State.steps[n];return !!(s&&s.passed);}
+function v2StepUnlocked(n){return n===1||n<=v2State.placedUpTo||v2StepPassed(n-1);}
+function v2CurrentStep(){for(var n=1;n<=12;n++){if(v2StepUnlocked(n)&&!v2StepPassed(n))return n;}return 12;}
+
+/* ---------- question builders ---------- */
+function v2Opts(right,pool,field){
+  var seen={};seen[right]=1;var ds=[];
+  shuffle(pool).forEach(function(x){var v=x[field];if(v&&!seen[v]&&ds.length<3){seen[v]=1;ds.push(v);}});
+  return shuffle([right].concat(ds));
+}
+function v2WordQ(w,tier){
+  var askEn=LANG==='en';
+  var right=askEn?w[0]:w[1];
+  return {kind:'word',tier:tier||1,
+    prompt:L('ما معنى','What is the meaning of')+' <span class="en">'+esc(askEn?w[1]:w[0])+'</span>؟',
+    opts:v2Opts(right,v2AllWords(),askEn?0:1),right:right,
+    item:{type:'w',en:w[0],ar:w[1],pron:w[2]}};
+}
+function v2SentQ(s,tier){
+  var askEn=LANG==='en';
+  var right=askEn?s[0]:s[2];
+  return {kind:'sent',tier:tier||1,
+    prompt:L('اختر الترجمة الصح لـ','Choose the correct translation of')+' <span class="en">'+esc(askEn?s[2]:s[0])+'</span>',
+    opts:v2Opts(right,v2AllSents(),askEn?0:2),right:right,
+    item:{type:'s',en:s[0],ar:s[2],pron:s[1]}};
+}
+function v2GramQ(ex,tier){
+  var pool=v2GramExamples([0,1,2,3,4,5,6,7]);
+  return {kind:'gram',tier:tier||1,
+    prompt:L('اختر الجملة الإنجليزية الصح لمعنى:','Choose the correct English sentence for:')+' <span class="en">'+esc(ex.ar)+'</span>',
+    opts:v2Opts(ex.en,pool,'en'),right:ex.en,
+    item:{type:'s',en:ex.en,ar:ex.ar,pron:''}};
+}
+function v2ListenQ(s,tier){
+  return {kind:'listen',tier:tier||1,
+    prompt:L('اسمع الجملة، وبعدها اختر اللي سمعته:','Listen to the sentence, then choose what you heard:'),
+    play:s[0],opts:v2Opts(s[0],v2AllSents(),0),right:s[0],
+    item:{type:'s',en:s[0],ar:s[2],pron:s[1]}};
+}
+function v2ReadQ(s,tier){
+  return {kind:'read',tier:tier||1,
+    prompt:L('اقرأ الجملة واختر معناها الصح:','Read the sentence and choose its correct meaning:')+' <span class="en">'+esc(s[0])+'</span>',
+    opts:v2Opts(s[2],v2AllSents(),2),right:s[2],
+    item:{type:'s',en:s[0],ar:s[2],pron:s[1]}};
+}
+function v2BuildStepQuiz(step){
+  var qs=[];
+  step.mix.forEach(function(m){
+    var kind=m[0],count=m[1],i;
+    if(kind==='w'){var ws=shuffle(v2WordsOf(step.words));for(i=0;i<count&&i<ws.length;i++)qs.push(v2WordQ(ws[i]));}
+    if(kind==='s'){var ss=shuffle(v2SentsOf(step));for(i=0;i<count&&i<ss.length;i++)qs.push(v2SentQ(ss[i]));}
+    if(kind==='g'){var gs=shuffle(v2GramExamples(step.gram));for(i=0;i<count&&i<gs.length;i++)qs.push(v2GramQ(gs[i]));}
+  });
+  return shuffle(qs);
+}
+function v2BuildPlacement(){
+  var qs=[],i;
+  var begW=shuffle(v2WordsOf(['🏠 البيت','🍲 الأكل']));
+  var intW=shuffle(v2WordsOf(['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس']));
+  var begS=shuffle(v2SentsOf({sents:['🏠 في البيت','🙏 طلب المساعدة'],work:[]}));
+  var intS=shuffle(v2SentsOf({sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[]}));
+  var workS=shuffle(v2SentsOf({sents:[],work:Object.keys(WORK)}));
+  /* tier 1 (weight 1): 5 questions */
+  for(i=0;i<2;i++)qs.push(v2WordQ(begW[i],1));
+  qs.push(v2SentQ(begS[0],1));
+  qs.push(v2GramQ(shuffle(v2GramExamples([0,3,4]))[0],1));
+  qs.push(v2ListenQ(begS[1],1));
+  /* tier 2 (weight 2): 5 questions */
+  for(i=0;i<2;i++)qs.push(v2WordQ(intW[i],2));
+  qs.push(v2SentQ(intS[0],2));
+  qs.push(v2GramQ(shuffle(v2GramExamples([1,2]))[0],2));
+  qs.push(v2ReadQ(intS[1],2));
+  /* tier 3 (weight 3): 5 questions */
+  qs.push(v2WordQ(intW[2],3));
+  qs.push(v2SentQ(workS[0],3));
+  qs.push(v2GramQ(shuffle(v2GramExamples([5,6,7]))[0],3));
+  qs.push(v2ListenQ(workS[1],3));
+  qs.push(v2ReadQ(workS[2],3));
+  return qs;
+}
+function v2PlacementStep(pct){
+  if(pct<30)return 1;if(pct<50)return 3;if(pct<65)return 5;
+  if(pct<80)return 7;if(pct<90)return 9;return 10;
+}
+
+/* ---------- generic quiz runner ---------- */
+function v2QuizBoxes(mode){
+  if(mode==='placement')return{box:'v2PlaceBox',bar:'v2PlaceBar'};
+  if(mode==='review')return{box:'v2ReviewBox',bar:null};
+  return{box:'v2StepBox',bar:'v2StepBar'};
+}
+function v2StartQuiz(mode,qs,stepN){
+  v2Quiz={mode:mode,qs:qs,idx:0,score:0,weighted:0,rows:[],stepN:stepN||0,answered:false,lastOk:false,lastRight:''};
+  v2ShowQ();
+}
+function v2ShowQ(){
+  if(!v2Quiz)return;
+  var ids=v2QuizBoxes(v2Quiz.mode),box=$(ids.box);if(!box)return;
+  if(ids.bar)$(ids.bar).style.width=Math.round(v2Quiz.idx/v2Quiz.qs.length*100)+'%';
+  if(v2Quiz.idx>=v2Quiz.qs.length){v2FinishQuiz();return;}
+  var q=v2Quiz.qs[v2Quiz.idx];
+  v2Quiz.answered=false;
+  var html='<p class="quiz-q">'+L('سؤال','Question')+' '+(v2Quiz.idx+1)+' / '+v2Quiz.qs.length+': '+q.prompt+'</p>';
+  if(q.play)html+='<div class="v2-row"><button class="btn gold" type="button" onclick="speak('+jsStr(q.play)+')">'+L('🔊 اسمع الجملة','🔊 Hear the Sentence')+'</button></div>';
+  html+=q.opts.map(function(o){return '<button type="button" class="opt" onclick="v2Answer('+jsStr(o)+',this)">'+esc(o)+'</button>';}).join('');
+  html+='<div id="v2Explain"></div>';
+  box.innerHTML=html;
+}
+function v2Answer(picked,btn){
+  if(!v2Quiz||v2Quiz.answered)return;
+  var q=v2Quiz.qs[v2Quiz.idx];
+  var ok=picked===q.right;
+  v2Quiz.answered=true;v2Quiz.lastOk=ok;v2Quiz.lastRight=q.right;
+  if(ok){v2Quiz.score++;v2Quiz.weighted+=(q.tier||1);}
+  v2Quiz.rows.push({q:q,ok:ok});
+  var ids=v2QuizBoxes(v2Quiz.mode);
+  var bs=document.querySelectorAll('#'+ids.box+' .opt');
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===q.right)bs[i].classList.add('correct');}
+  if(!ok&&btn)btn.classList.add('wrong');
+  if(v2Quiz.mode==='review')v2ReviewAnswered(q,ok);
+  else if(!ok)v2QueueAdd(q.item);
+  var ex=$('v2Explain');
+  if(ex)ex.innerHTML='<div class="explain">'+(ok?'✅ '+L('صحيح!','Correct!'):'❌ '+L('الإجابة الصحيحة هي','The correct answer is')+': '+esc(q.right))+'</div>'+
+    '<div class="v2-row"><button class="btn gold" type="button" onclick="v2NextQ()">'+L('التالي ←','Next →')+'</button></div>';
+}
+function v2NextQ(){if(!v2Quiz)return;v2Quiz.idx++;v2ShowQ();}
+function v2FinishQuiz(){
+  var ids=v2QuizBoxes(v2Quiz.mode),box=$(ids.box);
+  if(ids.bar)$(ids.bar).style.width='100%';
+  if(v2Quiz.mode==='placement')v2FinishPlacement(box);
+  else if(v2Quiz.mode==='review')v2FinishReview(box);
+  else v2FinishStep(box);
+  v2Quiz=null;
+  v2RenderBadges();v2RenderReviewInfo();
+}
+
+/* ---------- placement ---------- */
+function v2StartPlacement(){v2StartQuiz('placement',v2BuildPlacement(),0);}
+function v2FinishPlacement(box){
+  var maxW=0;v2Quiz.qs.forEach(function(q){maxW+=(q.tier||1);});
+  var pct=Math.round(v2Quiz.weighted/maxW*100);
+  var rec=v2PlacementStep(pct);
+  v2State.placement={done:true,pct:pct,recommended:rec,chosenStep:rec,date:v2Today()};
+  v2State.placedUpTo=Math.max(v2State.placedUpTo,rec);
+  v2SaveState();
+  v2AwardBadge('placement');
+  var step=v2Step(rec);
+  var opts=V2_STEPS.map(function(s){return '<option value="'+s.n+'"'+(s.n===rec?' selected':'')+'>'+L('خطوة','Step')+' '+s.n+' — '+esc(L(s.ar,s.en))+'</option>';}).join('');
+  box.innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+pct+'%</p>'+
+    '<p>'+L('نقترح تبدأ من','We suggest you start at')+' <b>'+L('خطوة','Step')+' '+rec+' — '+esc(L(step.ar,step.en))+'</b>. '+
+    L('الخطوات اللي قبلها هتتفتح لك للتصفح والاختبار، وشاراتها بتتكسب لما تنجح في اختباراتها.','Earlier steps open for browsing and quizzes; their badges are earned by passing their quizzes.')+'</p>'+
+    '<div class="v2-row"><button class="btn gold" type="button" onclick="v2AcceptPlacement()">'+L('ابدأ من الخطوة المقترحة','Start at the Suggested Step')+'</button></div>'+
+    '<label for="v2PlacePick">'+L('أو اختر خطوة البداية بنفسك','Or choose your starting step yourself')+'</label>'+
+    '<select id="v2PlacePick">'+opts+'</select>'+
+    '<div class="v2-row"><button class="btn secondary" type="button" onclick="v2PickPlacement()">'+L('ابدأ من اختياري','Start at My Choice')+'</button></div>';
+  v2RenderLadder();
+  var b=$('v2PlaceStart');if(b)b.textContent=L('أعد اختبار تحديد المستوى','Retake the Placement Test');
+}
+function v2AcceptPlacement(){v2GoToStep(v2State.placement.recommended);}
+function v2PickPlacement(){
+  var sel=$('v2PlacePick');if(!sel)return;
+  var n=parseInt(sel.value,10)||1;
+  v2State.placement.chosenStep=n;
+  v2State.placedUpTo=Math.max(v2State.placedUpTo,n);
+  v2SaveState();v2RenderLadder();v2GoToStep(n);
+}
+function v2ScrollTo(el){
+  if(!el)return;
+  var dist=Math.abs(el.getBoundingClientRect().top-window.innerHeight/2);
+  var reduce=false;
+  try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  el.scrollIntoView({behavior:(reduce||dist>1200)?'auto':'smooth',block:'center'});
+}
+function v2GoToStep(n){
+  v2ScrollTo($('v2-step-'+n));
+}
+
+/* ---------- ladder + step quizzes ---------- */
+function v2StepState(n){
+  if(v2StepPassed(n))return 'done';
+  if(!v2StepUnlocked(n))return 'locked';
+  if(n===v2CurrentStep())return 'current';
+  return 'placed';
+}
+function v2RenderLadder(){
+  var box=$('v2LadderBox');if(!box)return;
+  var html='';
+  V2_STAGES.forEach(function(st){
+    html+='<div class="v2-stage">'+esc(L(st.ar,st.en))+'</div><div class="v2-steps">';
+    V2_STEPS.filter(function(s){return s.stage===st.n;}).forEach(function(s){
+      var state=v2StepState(s.n);
+      var rec=v2State.steps[s.n];
+      var stateTxt=state==='done'?'✅ '+L('ناجحة','Passed')+' — '+rec.best+'%'
+        :state==='locked'?'🔒 '+L('انجح في اللي قبلها الأول','Pass the previous step first')
+        :state==='current'?'▶️ '+L('خطوتك الحالية','Your current step')
+        :'◐ '+L('مفتوحة — لسه ما نجحتش فيها','Open — not passed yet');
+      html+='<div class="v2-step '+state+'" id="v2-step-'+s.n+'">'+
+        '<div class="v2-step-num">'+L('خطوة','Step')+' '+s.n+'</div>'+
+        '<div class="v2-step-name">'+esc(L(s.ar,s.en))+'</div>'+
+        '<div class="v2-step-state">'+stateTxt+'</div>'+
+        (state!=='locked'?'<button class="btn '+(state==='current'?'gold':'secondary')+'" type="button" onclick="v2StartStepQuiz('+s.n+')">'+(state==='done'?L('أعد الاختبار','Retake Quiz'):L('ابدأ اختبار الخطوة','Start Step Quiz'))+'</button>':'')+
+        '</div>';
+    });
+    html+='</div>';
+  });
+  box.innerHTML=html;
+}
+function v2StartStepQuiz(n){
+  if(!v2StepUnlocked(n))return;
+  v2StartQuiz('step',v2BuildStepQuiz(v2Step(n)),n);
+  v2ScrollTo($('v2StepBox'));
+}
+function v2FinishStep(box){
+  var n=v2Quiz.stepN,total=v2Quiz.qs.length;
+  var pct=Math.round(v2Quiz.score/total*100);
+  var passed=pct>=V2_PASS_PCT;
+  var rec=v2State.steps[n]||{best:0,passed:false,date:''};
+  var firstPass=passed&&!rec.passed;
+  rec.best=Math.max(rec.best,pct);
+  if(passed){rec.passed=true;rec.date=v2Today();}
+  v2State.steps[n]=rec;
+  v2SaveState();
+  if(firstPass){
+    v2AddXP(30);
+    v2AwardBadge('step-'+n);
+    v2AwardBadge('first-quiz');
+    if(pct===100)v2AwardBadge('perfect');
+  }
+  var wrongs=v2Quiz.rows.filter(function(r){return !r.ok;});
+  var html='<p class="v2-score">'+L('نتيجتك في خطوة','Your score in Step')+' '+n+': '+v2Quiz.score+' / '+total+' ('+pct+'%)</p>';
+  if(passed){
+    html+='<p>🎉 '+L('مبروك! نجحت وكسبت شارة الخطوة.','Congratulations! You passed and earned the step badge.')+
+      (n<12?' '+L('الخطوة اللي بعدها اتفتحت.','The next step is now open.'):L(' خلصت الطريق كله!',' You finished the whole path!'))+'</p>';
+  }else{
+    html+='<p>'+L('لسه ما وصلتش لـ 70%. غلطاتك دخلت قائمة المراجعة — راجعها وحاول تاني.','Not at 70% yet. Your mistakes entered the review list — review them and try again.')+'</p>';
+  }
+  if(wrongs.length){
+    html+='<p><b>'+L('راجع دول:','Review these:')+'</b></p>'+wrongs.map(function(r){
+      return '<div class="wordrow"><span><span class="en">'+esc(r.q.item.en)+'</span>'+speakBtn(r.q.item.en)+'</span><span>'+esc(r.q.item.ar)+'</span></div>';
+    }).join('');
+  }
+  html+='<div class="v2-row"><button class="btn gold" type="button" onclick="v2StartStepQuiz('+n+')">'+L('حاول تاني','Try Again')+'</button></div>';
+  box.innerHTML=html;
+  v2RenderLadder();
+}
+
+/* ---------- badges ---------- */
+var V2_BADGES=[
+  {id:'placement',icon:'🧭',en:'Placement Done',ar:'حددت مستواك',howEn:'Take the placement test.',howAr:'اعمل اختبار تحديد المستوى.'},
+  {id:'first-quiz',icon:'🌱',en:'First Quiz Passed',ar:'أول اختبار ناجح',howEn:'Pass any step quiz.',howAr:'انجح في أي اختبار خطوة.'},
+  {id:'perfect',icon:'💯',en:'Perfect Score',ar:'نتيجة كاملة',howEn:'Score 100% on a step quiz.',howAr:'هات 100% في اختبار خطوة.'},
+  {id:'streak-7',icon:'🔥',en:'7-Day Streak',ar:'7 أيام متتالية',howEn:'Learn 7 days in a row.',howAr:'اتعلم 7 أيام ورا بعض.'},
+  {id:'dictation-ace',icon:'✍️',en:'Dictation Ace',ar:'بطل الإملاء',howEn:'Score 90% or more in 5 dictations.',howAr:'هات 90% أو أكتر في 5 إملاءات.'},
+  {id:'review-master',icon:'🧠',en:'Review Master',ar:'سيد المراجعة',howEn:'Master 10 review items.',howAr:'أتقن 10 عناصر مراجعة.'},
+  {id:'voice-star',icon:'🎤',en:'Voice Star',ar:'نجم النطق',howEn:'Score 80% or more in 5 pronunciations.',howAr:'هات 80% أو أكتر في 5 محاولات نطق.'}
+];
+function v2BadgeName(id){
+  if(id.indexOf('step-')===0)return{icon:'🎓',name:L('شارة خطوة','Step Badge')+' '+id.slice(5),how:L('انجح في اختبار الخطوة دي.','Pass this step quiz.')};
+  for(var i=0;i<V2_BADGES.length;i++)if(V2_BADGES[i].id===id)return{icon:V2_BADGES[i].icon,name:L(V2_BADGES[i].ar,V2_BADGES[i].en),how:L(V2_BADGES[i].howAr,V2_BADGES[i].howEn)};
+  return{icon:'🏅',name:id,how:''};
+}
+function v2AwardBadge(id){
+  if(v2State.badges[id])return false;
+  v2State.badges[id]=v2Today();
+  v2SaveState();v2AddXP(20);
+  return true;
+}
+function v2CheckBadges(){
+  if((PROG.streak||0)>=7)v2AwardBadge('streak-7');
+  if(v2State.stats.dictAce>=5)v2AwardBadge('dictation-ace');
+  if(v2State.stats.reviewMastered>=10)v2AwardBadge('review-master');
+  if(v2State.stats.voiceGood>=5)v2AwardBadge('voice-star');
+}
+function v2RenderBadges(){
+  var box=$('v2BadgeBox');if(!box)return;
+  v2CheckBadges();
+  var ids=V2_BADGES.map(function(b){return b.id;});
+  for(var n=1;n<=12;n++)ids.push('step-'+n);
+  var earned=ids.filter(function(id){return v2State.badges[id];}).length;
+  box.innerHTML='<p><b>'+earned+' / '+ids.length+'</b> '+L('شارة مكسوبة','badges earned')+'</p><div class="v2-badge-grid">'+
+    ids.map(function(id){
+      var b=v2BadgeName(id),has=!!v2State.badges[id];
+      return '<div class="v2-badge'+(has?' earned':'')+'"><div class="v2-badge-icon">'+b.icon+'</div>'+
+        '<div class="v2-badge-name">'+esc(b.name)+'</div>'+
+        '<div class="v2-badge-how">'+(has?L('اتكسبت','Earned')+' '+v2State.badges[id]:esc(b.how))+'</div></div>';
+    }).join('')+'</div>';
+}
+
+/* ---------- spaced repetition review ---------- */
+function v2QueueAdd(item){
+  if(!item||!item.en)return;
+  var id=item.type+':'+item.en;
+  var tomorrow=v2AddDays(v2Today(),1);
+  for(var i=0;i<v2State.review.length;i++){
+    if(v2State.review[i].id===id){v2State.review[i].idx=0;v2State.review[i].due=tomorrow;v2State.review[i].lapses=(v2State.review[i].lapses||0)+1;v2SaveState();return;}
+  }
+  v2State.review.push({id:id,type:item.type,en:item.en,ar:item.ar,pron:item.pron||'',idx:0,due:tomorrow,lapses:0});
+  v2SaveState();
+}
+function v2QueueWord(w){if(w)v2QueueAdd({type:'w',en:w[0],ar:w[1],pron:w[2]});}
+function v2QueueSentence(s){if(s)v2QueueAdd({type:'s',en:s[0],ar:s[2],pron:s[1]});}
+function v2DueItems(){
+  var today=v2Today();
+  return v2State.review.filter(function(r){return r.due<=today;});
+}
+function v2RenderReviewInfo(){
+  var el=$('v2ReviewInfo');if(!el)return;
+  var due=v2DueItems().length,total=v2State.review.length;
+  var next='';
+  if(total&&!due){next=v2State.review.map(function(r){return r.due;}).sort()[0];}
+  el.innerHTML=total===0
+    ?L('قائمة المراجعة فاضية دلوقتي. أي غلطة في الاختبارات أو الإملاء هتظهر هنا.','Your review list is empty right now. Any mistake in quizzes or dictation will appear here.')
+    :'<span class="v2-due">'+due+'</span> '+L('عنصر مستحق اليوم','due today')+' · '+total+' '+L('في القائمة','in the list')+(next?' · '+L('الجاي يوم','next on')+' '+next:'');
+  var b=$('v2ReviewStart');if(b)b.disabled=due===0;
+}
+function v2StartReview(){
+  var due=v2DueItems();if(!due.length)return;
+  var qs=shuffle(due).slice(0,20).map(function(r){
+    var q=r.type==='w'?v2WordQ([r.en,r.ar,r.pron]):v2SentQ([r.en,r.pron,r.ar]);
+    q.reviewId=r.id;return q;
+  });
+  v2StartQuiz('review',qs,0);
+}
+function v2ReviewAnswered(q,ok){
+  var today=v2Today();
+  for(var i=0;i<v2State.review.length;i++){
+    var r=v2State.review[i];
+    if(r.id!==q.reviewId)continue;
+    if(ok){
+      v2State.stats.reviewCorrect++;
+      v2AddXP(5);
+      if(r.idx>=V2_INTERVALS.length-1){v2State.review.splice(i,1);v2State.stats.reviewMastered++;}
+      else{r.idx++;r.due=v2AddDays(today,V2_INTERVALS[r.idx]);}
+    }else{
+      r.idx=0;r.due=v2AddDays(today,1);r.lapses=(r.lapses||0)+1;
+    }
+    break;
+  }
+  v2SaveState();v2CheckBadges();
+}
+function v2FinishReview(box){
+  box.innerHTML='<p class="v2-score">'+L('خلصت مراجعة اليوم!','Today\'s review is done!')+'</p><p>'+
+    L('إجابات صح','Correct answers')+': '+v2Quiz.score+' / '+v2Quiz.qs.length+'</p>';
+  v2RenderReviewInfo();
+}
+
+/* ---------- dictation ---------- */
+function v2NormWords(text){
+  return String(text||'').toLowerCase().replace(/[’‘]/g,"'").replace(/'/g,'')
+    .replace(/[.,!?;:"«»()…\-—]/g,' ').split(/\s+/).filter(function(w){return w.length>0;});
+}
+function v2AlignWords(targetWords,userWords){
+  var n=targetWords.length,m=userWords.length;
+  var dp=[];for(var i=0;i<=n;i++){dp.push([]);for(var j=0;j<=m;j++)dp[i][j]=0;}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)dp[i][j]=targetWords[i]===userWords[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  var ops=[];i=0;j=0;
+  while(i<n&&j<m){
+    if(targetWords[i]===userWords[j]){ops.push({w:targetWords[i],st:'ok'});i++;j++;}
+    else if(dp[i+1][j]>=dp[i][j+1]){ops.push({w:targetWords[i],st:'miss'});i++;}
+    else{ops.push({w:userWords[j],st:'extra'});j++;}
+  }
+  while(i<n){ops.push({w:targetWords[i],st:'miss'});i++;}
+  while(j<m){ops.push({w:userWords[j],st:'extra'});j++;}
+  return ops;
+}
+function v2DictPool(){
+  var step=v2Step(v2CurrentStep());
+  var pool=v2SentsOf(step);
+  return pool.length?pool:allSentences();
+}
+function v2DictNew(){
+  var pool=v2DictPool();
+  v2Dict.sent=pool[Math.floor(Math.random()*pool.length)];
+  v2Dict.checked=false;
+  var inp=$('v2DictInput');if(inp)inp.value='';
+  var box=$('v2DictBox');if(box)box.innerHTML='<p class="hint">'+L('دوس «شغّل الجملة» واسمع، وبعدها اكتب.','Press "Play the Sentence", listen, then write.')+'</p>';
+}
+function v2DictPlay(){if(!v2Dict.sent)v2DictNew();speak(v2Dict.sent[0]);}
+function v2DictCheck(){
+  if(!v2Dict.sent)v2DictNew();
+  var inp=$('v2DictInput');
+  var user=v2NormWords(inp?inp.value:'');
+  var target=v2NormWords(v2Dict.sent[0]);
+  var ops=v2AlignWords(target,user);
+  var okCount=ops.filter(function(o){return o.st==='ok';}).length;
+  var pct=target.length?Math.round(okCount/target.length*100):0;
+  v2State.stats.dictTotal++;
+  if(pct>=90){v2State.stats.dictAce++;v2AddXP(10);}
+  if(pct<100)v2QueueSentence(v2Dict.sent);
+  v2SaveState();v2CheckBadges();
+  v2Dict.checked=true;
+  var chips=ops.map(function(o){return '<span class="v2-chip v2-chip-'+o.st+'">'+esc(o.w)+'</span>';}).join(' ');
+  $('v2DictBox').innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+pct+'% ('+okCount+' / '+target.length+')</p>'+
+    '<p dir="ltr" style="text-align:left">'+chips+'</p>'+
+    '<p>'+L('الجملة الصح:','The correct sentence:')+' <span class="en">'+esc(v2Dict.sent[0])+'</span>'+speakBtn(v2Dict.sent[0])+'</p>'+
+    (pct>=90?'<p>🎉 '+L('ممتاز! سمعك قوي.','Excellent! Your listening is strong.')+'</p>':'<p>'+L('الجملة دخلت قائمة المراجعة عشان ترجع لك.','This sentence entered your review list so it comes back.')+'</p>')+
+    '<p class="hint">'+L('إملاءات قوية (90%+):','Strong dictations (90%+):')+' '+v2State.stats.dictAce+' / 5 '+L('لشارة بطل الإملاء','for the Dictation Ace badge')+'</p>';
+  v2RenderBadges();v2RenderReviewInfo();
+}
+
+/* ---------- pronunciation ---------- */
+function v2PronSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+function v2PronSetMode(mode){v2Pron.mode=mode;v2PronNew();}
+function v2PronNew(){
+  var step=v2Step(v2CurrentStep());
+  if(v2Pron.mode==='word'){
+    var ws=v2WordsOf(step.words.length?step.words:['🏠 البيت','🍲 الأكل']);
+    var w=ws[Math.floor(Math.random()*ws.length)];
+    v2Pron.target={text:w[0],ar:w[1],pron:w[2]};
+  }else{
+    var pool=v2DictPool();
+    var s=pool[Math.floor(Math.random()*pool.length)];
+    v2Pron.target={text:s[0],ar:s[2],pron:s[1]};
+  }
+  v2RenderPron();
+}
+function v2RenderPron(){
+  var box=$('v2PronBox');if(!box)return;
+  if(!v2Pron.target)v2PronNew();
+  var tg=v2Pron.target;
+  var mw=$('v2PronModeWord'),ms=$('v2PronModeSent');
+  if(mw)mw.classList.toggle('gold',v2Pron.mode==='word');
+  if(ms)ms.classList.toggle('gold',v2Pron.mode==='sent');
+  var html='<p class="v2-target"><span class="en">'+esc(tg.text)+'</span>'+speakBtn(tg.text)+'</p>';
+  if(LANG==='ar')html+='<p><span class="pron">('+esc(tg.pron)+')</span> — '+esc(tg.ar)+'</p>';
+  if(v2PronSupported()){
+    html+='<div class="v2-row"><button class="btn gold" type="button" id="v2MicBtn" onclick="v2PronListen()">'+L('🎤 ابدأ الكلام','🎤 Start Speaking')+'</button></div>'+
+      '<p class="hint">'+L('المتصفح هيطلب إذن الميكروفون أول مرة. اتكلم بعد ما الزرار يقول «بيسمعك».','Your browser will ask for microphone permission the first time. Speak after the button says "Listening".')+'</p>';
+  }else{
+    html+='<div class="note">'+L('متصفحك مش بيدعم التعرف على الصوت (بيشتغل في Chrome وEdge). اسمع الجملة بالسماعة وكررها بصوت عالي 3 مرات — ده تدريب نطق كويس برضه.','Your browser does not support speech recognition (it works in Chrome and Edge). Listen with the speaker and repeat out loud 3 times — that is good pronunciation practice too.')+'</div>';
+  }
+  html+='<div id="v2PronResult"></div>';
+  box.innerHTML=html;
+}
+function v2PronListen(){
+  if(!v2PronSupported()||v2Pron.listening)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var rec=new SR();
+  rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;
+  v2Pron.rec=rec;v2Pron.listening=true;
+  var btn=$('v2MicBtn');
+  if(btn){btn.disabled=true;btn.classList.add('v2-mic-listening');btn.textContent=L('🔴 بيسمعك… اتكلم دلوقتي','🔴 Listening… speak now');}
+  rec.onresult=function(ev){
+    var transcript='';
+    try{transcript=ev.results[0][0].transcript;}catch(e){}
+    v2PronScore(transcript);
+  };
+  rec.onerror=function(ev){
+    var msg=(ev&&ev.error==='not-allowed'||ev&&ev.error==='service-not-allowed')
+      ?L('الميكروفون ممنوع. اسمح بيه من إعدادات المتصفح وحاول تاني، أو اسمع وكرر بصوت عالي.','Microphone is blocked. Allow it in your browser settings and try again, or listen and repeat out loud.')
+      :(ev&&ev.error==='no-speech')
+      ?L('ما سمعناش صوت. قرّب من الميكروفون وحاول تاني.','We heard no voice. Move closer to the microphone and try again.')
+      :L('حصلت مشكلة في التعرف على الصوت. حاول تاني.','Speech recognition hit a problem. Please try again.');
+    var r=$('v2PronResult');if(r)r.innerHTML='<div class="note">'+msg+'</div>';
+  };
+  rec.onend=function(){
+    v2Pron.listening=false;
+    var b=$('v2MicBtn');if(b){b.disabled=false;b.classList.remove('v2-mic-listening');b.textContent=L('🎤 ابدأ الكلام','🎤 Start Speaking');}
+  };
+  try{rec.start();}catch(e){v2Pron.listening=false;if(btn){btn.disabled=false;btn.classList.remove('v2-mic-listening');btn.textContent=L('🎤 ابدأ الكلام','🎤 Start Speaking');}}
+}
+function v2PronScore(transcript){
+  var target=v2NormWords(v2Pron.target.text);
+  var said=v2NormWords(transcript);
+  var ops=v2AlignWords(target,said);
+  var okCount=ops.filter(function(o){return o.st==='ok';}).length;
+  var pct=target.length?Math.round(okCount/target.length*100):0;
+  v2State.stats.voiceTotal++;
+  if(pct>=80){v2State.stats.voiceGood++;v2AddXP(10);}
+  if(pct<100)v2QueueAdd({type:'s',en:v2Pron.target.text,ar:v2Pron.target.ar,pron:v2Pron.target.pron});
+  v2SaveState();v2CheckBadges();
+  var chips=ops.map(function(o){return '<span class="v2-chip v2-chip-'+o.st+'">'+esc(o.w)+'</span>';}).join(' ');
+  var r=$('v2PronResult');
+  if(r)r.innerHTML='<p class="v2-score">'+L('نتيجة نطقك','Your pronunciation score')+': '+pct+'%</p>'+
+    '<p>'+L('اللي سمعناه:','What we heard:')+' <span class="en">'+esc(transcript||'—')+'</span></p>'+
+    '<p dir="ltr" style="text-align:left">'+chips+'</p>'+
+    (pct>=80?'<p>🎉 '+L('نطق واضح! كمّل كده.','Clear pronunciation! Keep going.')+'</p>':'<p>'+L('اسمع الهدف بالسماعة وكرره، وبعدها حاول تاني.','Listen to the target and repeat it, then try again.')+'</p>')+
+    '<p class="hint">'+L('محاولات قوية (80%+):','Strong attempts (80%+):')+' '+v2State.stats.voiceGood+' / 5 '+L('لشارة نجم النطق','for the Voice Star badge')+'</p>';
+  v2RenderBadges();v2RenderReviewInfo();
+}
+
+/* ---------- v2 render + init hooks ---------- */
+var v2Wired=false;
+function v2RenderAll(){
+  v2RenderLadder();v2RenderBadges();v2RenderReviewInfo();
+  if(!v2Dict.sent)v2DictNew();
+  v2RenderPron();
+  if(v2Quiz){if(v2Quiz.answered){var q=v2Quiz.qs[v2Quiz.idx];v2ShowQ();}else v2ShowQ();}
+  var pb=$('v2PlaceStart');
+  if(pb&&v2State.placement&&v2State.placement.done)pb.textContent=L('أعد اختبار تحديد المستوى','Retake the Placement Test');
+  if(!v2Wired){
+    v2Wired=true;
+    var inp=$('v2DictInput');
+    if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();v2DictCheck();}});
+  }
+}
+
 /* ---------- reload state after a cloud restore ---------- */
 function elReloadState(){
   try{var p=JSON.parse(localStorage.getItem(EL_PROG_KEY)||'null');if(p)PROG=p;}catch(e){}
   try{var l=JSON.parse(localStorage.getItem(EL_LEARNED_KEY)||'null');if(l)LEARNED=l;}catch(e){}
   try{var lv=localStorage.getItem(EL_LEVEL_KEY);if(lv==='beginner'||lv==='intermediate'||lv==='advanced')curLevel=lv;}catch(e){}
   try{var cl=localStorage.getItem(EL_CONTENT_KEY);if(cl==='ar'||cl==='en')LANG=cl;}catch(e){}
-  elApplyChromeLang();elApplyContentLang();elSetLevel(curLevel);renderProg();
+  if(typeof v2LoadState==='function')v2LoadState();elApplyChromeLang();elApplyContentLang();elSetLevel(curLevel);renderProg();
 }
 
 /* ---------- init ---------- */
@@ -2944,6 +3683,102 @@ try{
 }catch(e){}
 addEventListener('resize',function(){if(shown)measure();});
 render();
+})();
+</script>
+<style id="audit-fixes">
+/* ===== Audit fixes (Group C, 5-dimension) — fold into base styles at publish ===== */
+/* Touch targets: standalone link lists get a full 44px hit area. */
+#linksSec .card a,footer p a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px}
+footer p a{padding:8px 6px}
+</style>
+<script id="audit-fixes">
+/* ===== Audit fixes (Group C, 5-dimension) — fold into base script at publish ===== */
+(function(){
+  "use strict";
+  /* 1) Group tabs (words / sentences / work) use Arabic data keys, so they
+        stayed Arabic in English content mode. Show English labels then. */
+  var GROUP_LABELS_EN={
+    "🏠 البيت":"🏠 Home","🍲 الأكل":"🍲 Food","💼 الشغل":"💼 Work","✈️ السفر":"✈️ Travel",
+    "⏰ الوقت":"⏰ Time","👨‍👩‍👧‍👦 الناس":"👨‍👩‍👧‍👦 People",
+    "🏠 في البيت":"🏠 At Home","🙏 طلب المساعدة":"🙏 Asking for Help","💼 في الشغل":"💼 At Work",
+    "🛒 في المحل":"🛒 At the Shop","🏥 في المستشفى":"🏥 At the Hospital","📞 على التليفون":"📞 On the Phone",
+    "👋 استقبال المستخدم":"👋 Welcoming Users","🔍 السؤال عن المشكلة":"🔍 Asking About the Problem",
+    "🔧 شرح الإصلاح":"🔧 Explaining the Fix","📞📧 تليفون وإيميل":"📞📧 Phone & Email","🎤 مقابلة الشغل":"🎤 Job Interview"
+  };
+  function relabelGroups(){
+    if(typeof LANG==="undefined"||LANG!=="en")return;
+    document.querySelectorAll("#wordsSec .tabs .btn,#sentSec .tabs .btn,#workTabs .btn").forEach(function(b){
+      var en=GROUP_LABELS_EN[b.textContent.trim()];if(en)b.textContent=en;
+    });
+  }
+  ["renderWords","renderSentences","renderWork"].forEach(function(name){
+    var orig=window[name];if(typeof orig!=="function")return;
+    window[name]=function(){var r=orig.apply(this,arguments);relabelGroups();return r;};
+  });
+  /* 2) One language switch: العربية in the menu and the عربي flip now switch
+        chrome and content together (English likewise). Other chrome
+        languages keep the current content language.
+        DESIGN DECISION — flagged for Amr in the audit report. */
+  var setLangOrig=window.elSetLang,toggleOrig=window.elToggleContentLang;
+  function setContent(l){
+    if(LANG===l)return;
+    LANG=l;try{localStorage.setItem(EL_CONTENT_KEY,l);}catch(e){}
+    elApplyContentLang();
+  }
+  if(typeof setLangOrig==="function"){
+    window.elSetLang=function(l){setLangOrig(l);if(l==="ar"||l==="en")setContent(l);};
+  }
+  if(typeof toggleOrig==="function"){
+    window.elToggleContentLang=function(){toggleOrig();if(typeof setLangOrig==="function")setLangOrig(LANG);};
+  }
+  /* 3) "Show Today's Lesson" re-rendered the identical lesson with no visible
+        effect. Render it, then bring it into view. */
+  var dailyBtn=document.querySelector('#practiceSec button[onclick="showDaily()"]');
+  if(dailyBtn){
+    dailyBtn.onclick=function(){
+      showDaily();
+      var box=document.getElementById("dailyBox");
+      if(box)box.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+  }
+  /* 4) Remove PIN was a silent no-op when no PIN existed. Disable it then. */
+  function refreshPinButtons(){
+    var has=false;try{has=!!localStorage.getItem(EL_PIN_KEY);}catch(e){}
+    document.querySelectorAll('button[onclick="elRemovePin()"]').forEach(function(b){
+      b.disabled=!has;
+      b.title=has?"":(LANG==="ar"?"لا يوجد رقم سري محفوظ":"No PIN is saved");
+    });
+  }
+  ["elSetPin","elRemovePin"].forEach(function(name){
+    var orig=window[name];if(typeof orig!=="function")return;
+    /* PIN hashing is async (crypto.subtle), so refresh again after it lands. */
+    window[name]=function(){var r=orig.apply(this,arguments);refreshPinButtons();setTimeout(refreshPinButtons,600);return r;};
+  });
+  /* 5) Nav selected state: .nav a.on was styled but never applied (no
+        scrollspy). Highlight the section currently in view. */
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+    if(!links.length||!("IntersectionObserver" in window))return;
+    var byId={};links.forEach(function(a){byId[a.getAttribute("href").slice(1)]=a;});
+    function mark(id){links.forEach(function(a){a.classList.toggle("on",a===byId[id]);});}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting)mark(e.target.id);});
+    },{rootMargin:"-30% 0px -60% 0px"});
+    Object.keys(byId).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+    links.forEach(function(a){a.addEventListener("click",function(){mark(a.getAttribute("href").slice(1));});});
+  })();
+  /* 6) The Email field label had no i18n hook and stayed English in every
+        chrome language. Localize it with the chrome language. */
+  var EMAIL_LABELS={ar:"البريد الإلكتروني",en:"Email",fr:"E-mail",it:"Email",es:"Correo electrónico",de:"E-Mail",tr:"E-posta"};
+  function localizeEmailLabel(){
+    var lab=document.querySelector('label[for="fbEmail"]');
+    if(lab)lab.textContent=EMAIL_LABELS[chromeLang]||EMAIL_LABELS.en;
+  }
+  var applyChromeOrig=window.elApplyChromeLang;
+  if(typeof applyChromeOrig==="function"){
+    window.elApplyChromeLang=function(){var r=applyChromeOrig.apply(this,arguments);localizeEmailLabel();return r;};
+  }
+  relabelGroups();refreshPinButtons();localizeEmailLabel();
 })();
 </script>
 </body>
