@@ -2557,7 +2557,7 @@ function saveIv(){persist(IKEY,IV)}
 const STATUSES=['Applied','Viewed','Interview','Offer','Rejected','No reply','Withdrawn'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const DEF={p:{
-name:'Sam Example',title:'IT Support Specialist',location:'Cairo, Egypt',phone:'01000000000',email:'sam.example@example.com',linkedin:'https://www.linkedin.com/in/sam-example',github:'https://github.com/sam-example',
+name:'Sam Example',title:'IT Support Specialist',location:'Cairo, Egypt',phone:'01000000000',email:'amr@example.com',linkedin:'https://www.linkedin.com/in/sam-example',github:'https://github.com/sam-example',
 docCvEn:'',docCvAr:'',docCvIt:'',docLinkedIn:'https://www.linkedin.com/in/sam-example',docGitHub:'https://github.com/sam-example',docPortfolio:'',
 summary:'IT Support Specialist with hands-on experience in PC assembly and repair, Windows installation, hardware and software troubleshooting, and basic networking. Currently studying IT Support and Networking. (Example profile — replace it with your own information.)',
 skills:[
@@ -3937,7 +3937,7 @@ let FUKEY=hk('jobhunthub-followups-v1');
 let FU=parseStored(localStorage.getItem(FUKEY));
 if(!FU||(!isEnv(FU)&&!Array.isArray(FU)))FU=[];
 function saveFu(){persist(FUKEY,FU)}
-function fuDefaults(){return {name:S.p.name||'Sam Example',arName:'سامي مثال',title:S.p.title||'IT Support Specialist',arTitle:'أخصائي دعم تقنية المعلومات',phone:S.p.phone||'01000000000',email:S.p.email||'sam.example@example.com'}}
+function fuDefaults(){return {name:S.p.name||'Sam Example',arName:'سامي مثال',title:S.p.title||'IT Support Specialist',arTitle:'أخصائي دعم تقنية المعلومات',phone:S.p.phone||'01000000000',email:S.p.email||'amr@example.com'}}
 function makeFollowup(type,o){
   const d=fuDefaults();
   const company=o.company||'[Company]',title=o.title||'[Job Title]';
