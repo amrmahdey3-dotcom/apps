@@ -227,6 +227,10 @@
   .review-item b svg{width:18px;height:18px;vertical-align:-3px}
   .ref-table td.mono{font-family:var(--mono)}
   .ref-table td:first-child{font-weight:600;white-space:nowrap}
+  .ref-table td:last-child,.ref-table th:last-child{overflow-wrap:break-word}
+  html[dir="rtl"] .ref-table th,html[dir="rtl"] .ref-table td{text-align:right}
+  html[dir="rtl"] .ref-table td.mono,html[dir="rtl"] .ref-table td:first-child{direction:ltr;text-align:right}
+  @media (max-width:560px){.ref-table th,.ref-table td{padding:8px 6px;font-size:13px}.ref-table td:first-child{white-space:normal}.ref-table td:last-child{min-width:120px}}
   h3.ref-h{font-size:15px;margin:16px 0 8px;color:var(--ink)}
   h3.ref-h:first-child{margin-top:2px}
   .ref-note{color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:12px}
@@ -805,7 +809,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <meta name="theme-color" content="#122a47">
 </head>
 <body>
-<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:9px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none">← البوابة · Portal</a></div>
+<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:9px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none" data-en="← Portal" data-fr="← Portail" data-it="← Portale" data-es="← Portal" data-de="← Portal" data-tr="← Portal" data-ar="البوابة →">← Portal</a></div>
 <!-- ============ SECURITY LOCK SCREEN ============ -->
 <div id="lockOverlay" class="lock-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <div class="lock-box">
@@ -834,12 +838,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <header>
   <div class="h-inner">
     <div class="h-title">
-      <h1><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg>Net<span>Tools</span></h1>
+      <h1><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg><span data-en="Net" data-ar="أدوات ">Net</span><span data-en="Tools" data-ar="الشبكات">Tools</span></h1>
       <p data-en="Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice" data-fr="Calculateurs de sous-réseau, IPv6, VLSM, masques génériques et exercices CCNA" data-it="Calcolatrici di subnet, IPv6, VLSM, maschere wildcard ed esercizi CCNA" data-es="Calculadoras de subred, IPv6, VLSM, máscaras wildcard y práctica CCNA" data-de="Subnetz-Rechner, IPv6, VLSM, Wildcard-Masken und CCNA-Übung" data-tr="Alt ağ hesaplayıcıları, IPv6, VLSM, joker maskeler ve CCNA alıştırmaları" data-ar="حاسبات Subnet وIPv6 وVLSM والأقنعة العكسية وتدريب CCNA">Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice</p>
       <p class="credit">Developed by Amr Mahdey</p>
     </div>
     <div class="h-controls">
-      <span id="offlineBadge" class="offline-badge" data-en="Offline" data-fr="Hors ligne" data-it="Offline" data-es="Sin conexión" data-de="Offline" data-tr="Çevrimdışı" data-ar="Offline — دون اتصال">Offline</span>
+      <span id="offlineBadge" class="offline-badge" data-en="Offline" data-fr="Hors ligne" data-it="Offline" data-es="Sin conexión" data-de="Offline" data-tr="Çevrimdışı" data-ar="دون اتصال">Offline</span>
       <button id="themeBtn" class="theme-btn" type="button">Dark mode</button>
       <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
       <button id="lockBtn" class="theme-btn" type="button" onclick="secLockNow()" data-en="Lock" data-fr="Verrouiller" data-it="Blocca" data-es="Bloquear" data-de="Sperren" data-tr="Kilitle" data-ar="قفل"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lbl">Lock</span></button>
@@ -1369,66 +1373,66 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <section id="panel-ref" class="panel">
     <button class="lesson-btn" type="button" onclick="showLesson('ref')" data-en="Watch the lesson" data-tr="Dersi izle" data-de="Lektion ansehen" data-es="Ver la lección" data-it="Guarda la lezione" data-fr="Regarder la leçon" data-ar="شاهد الشرح"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="lbl">Watch the lesson</span></button>
     <div class="card">
-      <h3 class="ref-h">Common ports and protocols</h3>
+      <h3 class="ref-h" data-en="Common ports and protocols" data-fr="Ports et protocoles courants" data-it="Porte e protocolli comuni" data-es="Puertos y protocolos comunes" data-de="Gängige Ports und Protokolle" data-tr="Yaygın portlar ve protokoller" data-ar="المنافذ والبروتوكولات الشائعة">Common ports and protocols</h3>
       <div class="vlsm-wrap"><table class="ref-table">
-        <thead><tr><th>Service</th><th>Port</th><th>Protocol</th><th>What it does</th></tr></thead>
+        <thead><tr><th data-en="Service" data-ar="الخدمة">Service</th><th data-en="Port" data-ar="المنفذ">Port</th><th data-en="Protocol" data-ar="البروتوكول">Protocol</th><th data-en="What it does" data-ar="الوظيفة">What it does</th></tr></thead>
         <tbody>
-          <tr><td>HTTP</td><td class="mono">80</td><td>TCP</td><td>Unencrypted web traffic</td></tr>
-          <tr><td>HTTPS</td><td class="mono">443</td><td>TCP</td><td>Encrypted web traffic (TLS)</td></tr>
-          <tr><td>DNS</td><td class="mono">53</td><td>UDP / TCP</td><td>Resolves hostnames to IP addresses</td></tr>
-          <tr><td>DHCP server</td><td class="mono">67</td><td>UDP</td><td>Server side of automatic IP assignment</td></tr>
-          <tr><td>DHCP client</td><td class="mono">68</td><td>UDP</td><td>Client side of automatic IP assignment</td></tr>
-          <tr><td>SSH</td><td class="mono">22</td><td>TCP</td><td>Secure remote login and file transfer</td></tr>
-          <tr><td>Telnet</td><td class="mono">23</td><td>TCP</td><td>Unencrypted remote login (avoid on production)</td></tr>
-          <tr><td>FTP</td><td class="mono">21</td><td>TCP</td><td>File transfer (control channel; data uses 20)</td></tr>
-          <tr><td>SMTP</td><td class="mono">25</td><td>TCP</td><td>Sending email between mail servers</td></tr>
-          <tr><td>SNMP</td><td class="mono">161</td><td>UDP</td><td>Monitoring and managing network devices</td></tr>
-          <tr><td>POP3</td><td class="mono">110</td><td>TCP</td><td>Downloading email from a server</td></tr>
-          <tr><td>IMAP</td><td class="mono">143</td><td>TCP</td><td>Reading email kept on a server</td></tr>
-          <tr><td>RDP</td><td class="mono">3389</td><td>TCP</td><td>Remote Desktop to Windows machines</td></tr>
+          <tr><td>HTTP</td><td class="mono">80</td><td>TCP</td><td data-en="Unencrypted web traffic" data-ar="حركة ويب غير مشفرة">Unencrypted web traffic</td></tr>
+          <tr><td>HTTPS</td><td class="mono">443</td><td>TCP</td><td data-en="Encrypted web traffic (TLS)" data-ar="حركة ويب مشفرة (TLS)">Encrypted web traffic (TLS)</td></tr>
+          <tr><td>DNS</td><td class="mono">53</td><td>UDP / TCP</td><td data-en="Resolves hostnames to IP addresses" data-ar="يحوّل أسماء الأجهزة إلى عناوين IP">Resolves hostnames to IP addresses</td></tr>
+          <tr><td>DHCP server</td><td class="mono">67</td><td>UDP</td><td data-en="Server side of automatic IP assignment" data-ar="جانب الخادم في التعيين التلقائي لعناوين IP">Server side of automatic IP assignment</td></tr>
+          <tr><td>DHCP client</td><td class="mono">68</td><td>UDP</td><td data-en="Client side of automatic IP assignment" data-ar="جانب العميل في التعيين التلقائي لعناوين IP">Client side of automatic IP assignment</td></tr>
+          <tr><td>SSH</td><td class="mono">22</td><td>TCP</td><td data-en="Secure remote login and file transfer" data-ar="تسجيل دخول آمن عن بُعد ونقل ملفات">Secure remote login and file transfer</td></tr>
+          <tr><td>Telnet</td><td class="mono">23</td><td>TCP</td><td data-en="Unencrypted remote login (avoid on production)" data-ar="تسجيل دخول عن بُعد غير مشفر (تجنّبه في بيئات الإنتاج)">Unencrypted remote login (avoid on production)</td></tr>
+          <tr><td>FTP</td><td class="mono">21</td><td>TCP</td><td data-en="File transfer (control channel; data uses 20)" data-ar="نقل الملفات (قناة التحكم؛ والبيانات تستخدم المنفذ 20)">File transfer (control channel; data uses 20)</td></tr>
+          <tr><td>SMTP</td><td class="mono">25</td><td>TCP</td><td data-en="Sending email between mail servers" data-ar="إرسال البريد بين خوادم البريد">Sending email between mail servers</td></tr>
+          <tr><td>SNMP</td><td class="mono">161</td><td>UDP</td><td data-en="Monitoring and managing network devices" data-ar="مراقبة أجهزة الشبكة وإدارتها">Monitoring and managing network devices</td></tr>
+          <tr><td>POP3</td><td class="mono">110</td><td>TCP</td><td data-en="Downloading email from a server" data-ar="تنزيل البريد من الخادم">Downloading email from a server</td></tr>
+          <tr><td>IMAP</td><td class="mono">143</td><td>TCP</td><td data-en="Reading email kept on a server" data-ar="قراءة البريد المحفوظ على الخادم">Reading email kept on a server</td></tr>
+          <tr><td>RDP</td><td class="mono">3389</td><td>TCP</td><td data-en="Remote Desktop to Windows machines" data-ar="سطح المكتب البعيد لأجهزة Windows">Remote Desktop to Windows machines</td></tr>
         </tbody>
       </table></div>
 
-      <h3 class="ref-h">OSI model — 7 layers</h3>
+      <h3 class="ref-h" data-en="OSI model — 7 layers" data-fr="Modèle OSI — 7 couches" data-it="Modello OSI — 7 livelli" data-es="Modelo OSI — 7 capas" data-de="OSI-Modell — 7 Schichten" data-tr="OSI modeli — 7 katman" data-ar="نموذج OSI — 7 طبقات">OSI model — 7 layers</h3>
       <div class="vlsm-wrap"><table class="ref-table">
-        <thead><tr><th>Layer</th><th>Name</th><th>Function</th><th>Examples</th></tr></thead>
+        <thead><tr><th data-en="Layer" data-ar="الطبقة">Layer</th><th data-en="Name" data-ar="الاسم">Name</th><th data-en="Function" data-ar="الوظيفة">Function</th><th data-en="Examples" data-ar="أمثلة">Examples</th></tr></thead>
         <tbody>
-          <tr><td>7</td><td>Application</td><td>Services the user interacts with</td><td>HTTP, DNS, SMTP</td></tr>
-          <tr><td>6</td><td>Presentation</td><td>Data format, encryption, compression</td><td>TLS/SSL, JPEG</td></tr>
-          <tr><td>5</td><td>Session</td><td>Starts, keeps and ends sessions</td><td>NetBIOS, RPC</td></tr>
-          <tr><td>4</td><td>Transport</td><td>End-to-end delivery, ports, reliability</td><td>TCP, UDP</td></tr>
-          <tr><td>3</td><td>Network</td><td>Routing and logical (IP) addressing</td><td>IP, ICMP, OSPF</td></tr>
-          <tr><td>2</td><td>Data Link</td><td>Frames, MAC addressing, switching</td><td>Ethernet, switches, ARP</td></tr>
-          <tr><td>1</td><td>Physical</td><td>Bits on the wire: cables and signals</td><td>Cat6, fiber, hubs</td></tr>
+          <tr><td>7</td><td data-en="Application" data-ar="التطبيقات">Application</td><td data-en="Services the user interacts with" data-ar="الخدمات التي يتعامل معها المستخدم">Services the user interacts with</td><td>HTTP, DNS, SMTP</td></tr>
+          <tr><td>6</td><td data-en="Presentation" data-ar="العرض">Presentation</td><td data-en="Data format, encryption, compression" data-ar="تنسيق البيانات والتشفير والضغط">Data format, encryption, compression</td><td>TLS/SSL, JPEG</td></tr>
+          <tr><td>5</td><td data-en="Session" data-ar="الجلسة">Session</td><td data-en="Starts, keeps and ends sessions" data-ar="بدء الجلسات والحفاظ عليها وإنهاؤها">Starts, keeps and ends sessions</td><td>NetBIOS, RPC</td></tr>
+          <tr><td>4</td><td data-en="Transport" data-ar="النقل">Transport</td><td data-en="End-to-end delivery, ports, reliability" data-ar="التسليم من الطرف إلى الطرف، والمنافذ، والموثوقية">End-to-end delivery, ports, reliability</td><td>TCP, UDP</td></tr>
+          <tr><td>3</td><td data-en="Network" data-ar="الشبكة">Network</td><td data-en="Routing and logical (IP) addressing" data-ar="التوجيه والعنونة المنطقية (IP)">Routing and logical (IP) addressing</td><td>IP, ICMP, OSPF</td></tr>
+          <tr><td>2</td><td data-en="Data Link" data-ar="ربط البيانات">Data Link</td><td data-en="Frames, MAC addressing, switching" data-ar="الإطارات وعنونة MAC والتبديل">Frames, MAC addressing, switching</td><td>Ethernet, switches, ARP</td></tr>
+          <tr><td>1</td><td data-en="Physical" data-ar="المادية">Physical</td><td data-en="Bits on the wire: cables and signals" data-ar="البتات على السلك: الكابلات والإشارات">Bits on the wire: cables and signals</td><td>Cat6, fiber, hubs</td></tr>
         </tbody>
       </table></div>
 
-      <h3 class="ref-h">Cable types</h3>
+      <h3 class="ref-h" data-en="Cable types" data-fr="Types de câbles" data-it="Tipi di cavo" data-es="Tipos de cable" data-de="Kabeltypen" data-tr="Kablo türleri" data-ar="أنواع الكابلات">Cable types</h3>
       <div class="vlsm-wrap"><table class="ref-table">
-        <thead><tr><th>Type</th><th>Use</th><th>Notes</th></tr></thead>
+        <thead><tr><th data-en="Type" data-ar="النوع">Type</th><th data-en="Use" data-ar="الاستخدام">Use</th><th data-en="Notes" data-ar="ملاحظات">Notes</th></tr></thead>
         <tbody>
-          <tr><td>Straight-through</td><td>Unlike devices (PC to switch)</td><td>Same wiring standard (T568B) on both ends</td></tr>
-          <tr><td>Crossover</td><td>Like devices (PC to PC, switch to switch)</td><td>T568A on one end, T568B on the other</td></tr>
-          <tr><td>Cat5e</td><td>1 Gbps, up to 100 m</td><td>Common in older office cabling</td></tr>
-          <tr><td>Cat6</td><td>10 Gbps up to 55 m, 1 Gbps to 100 m</td><td>Current standard for new installs</td></tr>
-          <tr><td>Single-mode fiber</td><td>Long distance (kilometres)</td><td>Laser light, thin core, more expensive</td></tr>
-          <tr><td>Multi-mode fiber</td><td>Short distance (up to ~550 m)</td><td>LED light, wider core, cheaper</td></tr>
+          <tr><td data-en="Straight-through" data-ar="المستقيم">Straight-through</td><td data-en="Unlike devices (PC to switch)" data-ar="أجهزة مختلفة (كمبيوتر إلى Switch)">Unlike devices (PC to switch)</td><td data-en="Same wiring standard (T568B) on both ends" data-ar="معيار التوصيل نفسه (T568B) في الطرفين">Same wiring standard (T568B) on both ends</td></tr>
+          <tr><td data-en="Crossover" data-ar="المتقاطع">Crossover</td><td data-en="Like devices (PC to PC, switch to switch)" data-ar="أجهزة متماثلة (كمبيوتر إلى كمبيوتر، وSwitch إلى Switch)">Like devices (PC to PC, switch to switch)</td><td data-en="T568A on one end, T568B on the other" data-ar="T568A في طرف وT568B في الطرف الآخر">T568A on one end, T568B on the other</td></tr>
+          <tr><td data-en="Cat5e" data-ar="Cat5e">Cat5e</td><td data-en="1 Gbps, up to 100 m" data-ar="1 Gbps حتى 100 متر">1 Gbps, up to 100 m</td><td data-en="Common in older office cabling" data-ar="شائع في كابلات المكاتب القديمة">Common in older office cabling</td></tr>
+          <tr><td data-en="Cat6" data-ar="Cat6">Cat6</td><td data-en="10 Gbps up to 55 m, 1 Gbps to 100 m" data-ar="10 Gbps حتى 55 مترًا، و1 Gbps حتى 100 متر">10 Gbps up to 55 m, 1 Gbps to 100 m</td><td data-en="Current standard for new installs" data-ar="المعيار الحالي للتركيبات الجديدة">Current standard for new installs</td></tr>
+          <tr><td data-en="Single-mode fiber" data-ar="ألياف أحادية النمط">Single-mode fiber</td><td data-en="Long distance (kilometres)" data-ar="مسافات طويلة (كيلومترات)">Long distance (kilometres)</td><td data-en="Laser light, thin core, more expensive" data-ar="ضوء ليزر ونواة رفيعة وتكلفة أعلى">Laser light, thin core, more expensive</td></tr>
+          <tr><td data-en="Multi-mode fiber" data-ar="ألياف متعددة الأنماط">Multi-mode fiber</td><td data-en="Short distance (up to ~550 m)" data-ar="مسافات قصيرة (حتى نحو 550 مترًا)">Short distance (up to ~550 m)</td><td data-en="LED light, wider core, cheaper" data-ar="ضوء LED ونواة أوسع وتكلفة أقل">LED light, wider core, cheaper</td></tr>
         </tbody>
       </table></div>
-      <p class="ref-note">Modern switch and PC ports with Auto-MDIX detect the cable type and adjust automatically, so crossover cables are rarely needed on new equipment.</p>
+      <p class="ref-note" data-en="Modern switch and PC ports with Auto-MDIX detect the cable type and adjust automatically, so crossover cables are rarely needed on new equipment." data-ar="تكتشف منافذ الـ Switch والكمبيوتر الحديثة المزودة بـ Auto-MDIX نوع الكابل وتضبط نفسها تلقائيًا، لذلك نادرًا ما تكون الكابلات المتقاطعة مطلوبة في المعدات الجديدة.">Modern switch and PC ports with Auto-MDIX detect the cable type and adjust automatically, so crossover cables are rarely needed on new equipment.</p>
 
-      <h3 class="ref-h">Private vs public IPv4 ranges</h3>
+      <h3 class="ref-h" data-en="Private vs public IPv4 ranges" data-fr="Plages IPv4 privées et publiques" data-it="Intervalli IPv4 privati e pubblici" data-es="Rangos IPv4 privados y públicos" data-de="Private und öffentliche IPv4-Bereiche" data-tr="Özel ve genel IPv4 aralıkları" data-ar="نطاقات IPv4 الخاصة والعامة">Private vs public IPv4 ranges</h3>
       <div class="vlsm-wrap"><table class="ref-table">
-        <thead><tr><th>Range</th><th>Type</th><th>Notes</th></tr></thead>
+        <thead><tr><th data-en="Range" data-ar="النطاق">Range</th><th data-en="Type" data-ar="النوع">Type</th><th data-en="Notes" data-ar="ملاحظات">Notes</th></tr></thead>
         <tbody>
-          <tr><td class="mono">10.0.0.0/8</td><td>Private (RFC 1918)</td><td>Large private networks</td></tr>
-          <tr><td class="mono">172.16.0.0/12</td><td>Private (RFC 1918)</td><td>172.16.0.0 – 172.31.255.255</td></tr>
-          <tr><td class="mono">192.168.0.0/16</td><td>Private (RFC 1918)</td><td>Home and small office networks</td></tr>
-          <tr><td class="mono">100.64.0.0/10</td><td>Shared (CGNAT)</td><td>Used by ISPs, not for home LANs</td></tr>
-          <tr><td class="mono">127.0.0.0/8</td><td>Loopback</td><td>This host itself (127.0.0.1)</td></tr>
-          <tr><td class="mono">169.254.0.0/16</td><td>Link-local (APIPA)</td><td>Auto-assigned when no DHCP server answers</td></tr>
-          <tr><td class="mono">224.0.0.0/4</td><td>Multicast</td><td>One-to-many traffic (e.g. OSPF 224.0.0.5)</td></tr>
-          <tr><td>Everything else</td><td>Public</td><td>Routable on the internet</td></tr>
+          <tr><td class="mono">10.0.0.0/8</td><td data-en="Private (RFC 1918)" data-ar="خاص (RFC 1918)">Private (RFC 1918)</td><td data-en="Large private networks" data-ar="شبكات خاصة كبيرة">Large private networks</td></tr>
+          <tr><td class="mono">172.16.0.0/12</td><td data-en="Private (RFC 1918)" data-ar="خاص (RFC 1918)">Private (RFC 1918)</td><td data-en="172.16.0.0 – 172.31.255.255" data-ar="172.16.0.0 – 172.31.255.255">172.16.0.0 – 172.31.255.255</td></tr>
+          <tr><td class="mono">192.168.0.0/16</td><td data-en="Private (RFC 1918)" data-ar="خاص (RFC 1918)">Private (RFC 1918)</td><td data-en="Home and small office networks" data-ar="شبكات المنازل والمكاتب الصغيرة">Home and small office networks</td></tr>
+          <tr><td class="mono">100.64.0.0/10</td><td data-en="Shared (CGNAT)" data-ar="مشترك (CGNAT)">Shared (CGNAT)</td><td data-en="Used by ISPs, not for home LANs" data-ar="يستخدمه مزودو خدمة الإنترنت، وليس لشبكات المنازل">Used by ISPs, not for home LANs</td></tr>
+          <tr><td class="mono">127.0.0.0/8</td><td data-en="Loopback" data-ar="Loopback">Loopback</td><td data-en="This host itself (127.0.0.1)" data-ar="هذا الجهاز نفسه (127.0.0.1)">This host itself (127.0.0.1)</td></tr>
+          <tr><td class="mono">169.254.0.0/16</td><td data-en="Link-local (APIPA)" data-ar="محلي للرابط (APIPA)">Link-local (APIPA)</td><td data-en="Auto-assigned when no DHCP server answers" data-ar="يُعيَّن تلقائيًا عندما لا يرد خادم DHCP">Auto-assigned when no DHCP server answers</td></tr>
+          <tr><td class="mono">224.0.0.0/4</td><td data-en="Multicast" data-ar="Multicast">Multicast</td><td data-en="One-to-many traffic (e.g. OSPF 224.0.0.5)" data-ar="حركة من مصدر واحد إلى وجهات متعددة (مثل OSPF 224.0.0.5)">One-to-many traffic (e.g. OSPF 224.0.0.5)</td></tr>
+          <tr><td data-en="Everything else" data-ar="كل ما عدا ذلك">Everything else</td><td data-en="Public" data-ar="عام">Public</td><td data-en="Routable on the internet" data-ar="قابل للتوجيه على الإنترنت">Routable on the internet</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -1438,12 +1442,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <section id="panel-cheat" class="panel">
     <button class="lesson-btn" type="button" onclick="showLesson('cheat')" data-en="Watch the lesson" data-tr="Dersi izle" data-de="Lektion ansehen" data-es="Ver la lección" data-it="Guarda la lezione" data-fr="Regarder la leçon" data-ar="شاهد الشرح"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="lbl">Watch the lesson</span></button>
     <div class="card">
-      <h3 class="ref-h">Subnetting cheat sheet</h3>
+      <h3 class="ref-h" data-en="Subnetting cheat sheet" data-fr="Aide-mémoire Subnetting" data-it="Scheda riassuntiva Subnetting" data-es="Hoja de referencia de Subnetting" data-de="Subnetting-Spickzettel" data-tr="Subnetting hızlı referans kartı" data-ar="ورقة مرجعية سريعة للـ Subnetting">Subnetting cheat sheet</h3>
       <div class="vlsm-wrap"><table class="ref-table">
-        <thead><tr><th data-en="Prefix" data-tr="Önek" data-de="Präfix" data-es="Prefijo" data-it="Prefisso" data-fr="Préfixe" data-ar="الـ Prefix">Prefix</th><th data-en="Subnet mask" data-tr="Alt ağ maskesi" data-de="Subnetzmaske" data-es="Máscara de subred" data-it="Subnet mask" data-fr="Masque de sous-réseau" data-ar="قناع الـ Subnet">Subnet mask</th><th>Subnets from one /24</th><th data-en="Usable hosts" data-tr="Kullanılabilir host" data-de="Nutzbare Hosts" data-es="Hosts utilizables" data-it="Host utilizzabili" data-fr="Hôtes utilisables" data-ar="الـ Hosts القابلة للاستخدام">Usable hosts</th></tr></thead>
+        <thead><tr><th data-en="Prefix" data-tr="Önek" data-de="Präfix" data-es="Prefijo" data-it="Prefisso" data-fr="Préfixe" data-ar="الـ Prefix">Prefix</th><th data-en="Subnet mask" data-tr="Alt ağ maskesi" data-de="Subnetzmaske" data-es="Máscara de subred" data-it="Subnet mask" data-fr="Masque de sous-réseau" data-ar="قناع الـ Subnet">Subnet mask</th><th data-en="Subnets from one /24" data-ar="الشبكات الفرعية من شبكة /24 واحدة">Subnets from one /24</th><th data-en="Usable hosts" data-tr="Kullanılabilir host" data-de="Nutzbare Hosts" data-es="Hosts utilizables" data-it="Host utilizzabili" data-fr="Hôtes utilisables" data-ar="الـ Hosts القابلة للاستخدام">Usable hosts</th></tr></thead>
         <tbody>
-          <tr><td class="mono">/16</td><td class="mono">255.255.0.0</td><td>One block of 256 &times; /24</td><td class="mono">65,534</td></tr>
-          <tr><td class="mono">/20</td><td class="mono">255.255.240.0</td><td>One block of 16 &times; /24</td><td class="mono">4,094</td></tr>
+          <tr><td class="mono">/16</td><td class="mono">255.255.0.0</td><td data-en="One block of 256 × /24" data-ar="كتلة واحدة تساوي 256 شبكة /24">One block of 256 &times; /24</td><td class="mono">65,534</td></tr>
+          <tr><td class="mono">/20</td><td class="mono">255.255.240.0</td><td data-en="One block of 16 × /24" data-ar="كتلة واحدة تساوي 16 شبكة /24">One block of 16 &times; /24</td><td class="mono">4,094</td></tr>
           <tr><td class="mono">/24</td><td class="mono">255.255.255.0</td><td class="mono">1</td><td class="mono">254</td></tr>
           <tr><td class="mono">/25</td><td class="mono">255.255.255.128</td><td class="mono">2</td><td class="mono">126</td></tr>
           <tr><td class="mono">/26</td><td class="mono">255.255.255.192</td><td class="mono">4</td><td class="mono">62</td></tr>
@@ -1453,7 +1457,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
           <tr><td class="mono">/30</td><td class="mono">255.255.255.252</td><td class="mono">64</td><td class="mono">2</td></tr>
         </tbody>
       </table></div>
-      <p class="ref-note">Usable hosts = total addresses in the block minus the network and broadcast addresses. /31 is a special case for point-to-point links (RFC 3021): 2 usable addresses, no broadcast. /32 is a single host.</p>
+      <p class="ref-note" data-en="Usable hosts = total addresses in the block minus the network and broadcast addresses. /31 is a special case for point-to-point links (RFC 3021): 2 usable addresses, no broadcast. /32 is a single host." data-ar="العناوين القابلة للاستخدام = إجمالي العناوين في الكتلة مطروحًا منه عنوانا الشبكة والبث. أما /31 فحالة خاصة لروابط نقطة إلى نقطة (RFC 3021): عنوانان قابلان للاستخدام وبلا بث. وأما /32 فهو جهاز واحد.">Usable hosts = total addresses in the block minus the network and broadcast addresses. /31 is a special case for point-to-point links (RFC 3021): 2 usable addresses, no broadcast. /32 is a single host.</p>
     </div>
   </section>
 
@@ -2368,13 +2372,13 @@ Branch South</textarea>
         <div id="refPortTable"></div>
         <h3 data-en="OSI model — 7 layers" data-tr="OSI modeli — 7 katman" data-de="OSI-Modell — 7 Schichten" data-es="Modelo OSI — 7 capas" data-it="Modello OSI — 7 livelli" data-fr="Modèle OSI — 7 couches" data-ar="نموذج OSI — 7 طبقات">OSI model — 7 layers</h3>
         <div class="tw"><table class="wb-table"><thead><tr><th>#</th><th data-en="Layer" data-tr="Katman" data-de="Schicht" data-es="Capa" data-it="Livello" data-fr="Couche" data-ar="الطبقة">Layer</th><th data-en="Examples" data-tr="Örnekler" data-de="Beispiele" data-es="Ejemplos" data-it="Esempi" data-fr="Exemples" data-ar="أمثلة">Examples</th></tr></thead><tbody>
-        <tr><td>7</td><td>Application</td><td>HTTP, DNS, FTP, SMTP</td></tr>
-        <tr><td>6</td><td>Presentation</td><td>SSL/TLS, JPEG, encryption</td></tr>
-        <tr><td>5</td><td>Session</td><td>NetBIOS, sessions</td></tr>
-        <tr><td>4</td><td>Transport</td><td>TCP, UDP</td></tr>
-        <tr><td>3</td><td>Network</td><td>IP, ICMP, routers</td></tr>
-        <tr><td>2</td><td>Data Link</td><td>Ethernet, switches, MAC</td></tr>
-        <tr><td>1</td><td>Physical</td><td>Cables, hubs, signals</td></tr>
+        <tr><td>7</td><td data-en="Application" data-ar="التطبيقات">Application</td><td>HTTP, DNS, FTP, SMTP</td></tr>
+        <tr><td>6</td><td data-en="Presentation" data-ar="العرض">Presentation</td><td data-en="SSL/TLS, JPEG, encryption" data-ar="SSL/TLS وJPEG والتشفير">SSL/TLS, JPEG, encryption</td></tr>
+        <tr><td>5</td><td data-en="Session" data-ar="الجلسة">Session</td><td data-en="NetBIOS, sessions" data-ar="NetBIOS والجلسات">NetBIOS, sessions</td></tr>
+        <tr><td>4</td><td data-en="Transport" data-ar="النقل">Transport</td><td>TCP, UDP</td></tr>
+        <tr><td>3</td><td data-en="Network" data-ar="الشبكة">Network</td><td data-en="IP, ICMP, routers" data-ar="IP وICMP والموجهات">IP, ICMP, routers</td></tr>
+        <tr><td>2</td><td data-en="Data Link" data-ar="ربط البيانات">Data Link</td><td data-en="Ethernet, switches, MAC" data-ar="Ethernet والمبدلات وMAC">Ethernet, switches, MAC</td></tr>
+        <tr><td>1</td><td data-en="Physical" data-ar="المادية">Physical</td><td data-en="Cables, hubs, signals" data-ar="الكابلات والمجمعات والإشارات">Cables, hubs, signals</td></tr>
         </tbody></table></div>
       </div>
       <div class="no-print" style="margin-top:12px"><button class="btn" type="button" onclick="window.print()" data-en="Print / Save as PDF" data-tr="Yazdır / PDF olarak kaydet" data-de="Drucken / Als PDF speichern" data-es="Imprimir / Guardar como PDF" data-it="Stampa / Salva come PDF" data-fr="Imprimer / Enregistrer en PDF" data-ar="طباعة / حفظ PDF"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span class="lbl">Print / Save as PDF</span></button></div>
