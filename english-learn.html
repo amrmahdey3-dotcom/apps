@@ -602,6 +602,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
     <div id="fbSignedIn" style="display:none">
       <p><b data-en="Signed in as" data-ar="مسجّل الدخول باسم">Signed in as</b> <span id="fbUserEmail"></span></p>
+      <p class="hint" id="fbSyncInfo"></p>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <button class="btn secondary" type="button" onclick="fbSyncNow()" data-en="Sync now" data-ar="مزامنة الآن">Sync now</button>
         <button class="btn secondary" type="button" onclick="fbRestore()" data-en="Restore from cloud" data-ar="استعادة من السحابة">Restore from cloud</button>
@@ -609,7 +610,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
       </div>
     </div>
     <p class="hint" id="fbStatus" style="display:none"></p>
-    <p class="hint" id="fbSyncInfo"></p>
   </section>
 
   <section class="card" id="statsSec">
@@ -1505,6 +1505,7 @@ function elApplyChromeLang(){
   var m=$('elLangMenu');if(m)m.hidden=true;
   var tb=$('themeBtn');if(tb)tb.textContent=elThemeLabel(document.body.classList.contains('dark'));
   try{if(typeof window.amrStatsRender==='function')window.amrStatsRender();}catch(e){}
+  try{if(typeof fbRenderAccount==='function')fbRenderAccount();}catch(e){}
 }
 function elSetLang(l){
   chromeLang=EL_LANG_NAMES[l]?l:'en';
@@ -2057,7 +2058,7 @@ function fbSetSyncInfo(){
     var el=$('fbSyncInfo');
     if(!el)return;
     var meta=fbLoadMeta();
-    el.textContent=meta.lastSyncAt?(fbT('lastSync')+' '+new Date(meta.lastSyncAt).toLocaleString()):fbT('neverSync');
+    el.innerHTML=meta.lastSyncAt?(fbT('lastSync')+' <bdi>'+new Date(meta.lastSyncAt).toLocaleString({ar:'ar-EG',en:'en-GB',fr:'fr-FR',it:'it-IT',es:'es-ES',de:'de-DE',tr:'tr-TR'}[(document.documentElement.lang||'en').slice(0,2)]||'en-GB')+'</bdi>'):fbT('neverSync');
   }catch(e){}
 }
 function fbRenderAccount(){
