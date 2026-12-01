@@ -70,6 +70,12 @@ section.card{scroll-margin-top:120px}
 .nav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 body.dark .nav a.on{background:var(--brand);border-color:var(--brand);color:#fff}
 #reviewBar{position:static}
+/* One-click fixes (2026-12-01): sticky action bar + under-preview export. */
+#cvbStickyBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+#cvbStickyBar.on{display:flex}
+#cvbStickyBar .btn{min-height:44px}
+body.cvb-sticky-on{padding-bottom:84px}
+.cvb-under-export{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .alert{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.95rem;line-height:1.7}
 .alert.bad{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
 .alert.warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
@@ -136,7 +142,7 @@ body.dark .mistake .fix b{color:#4ade80}
 @media(max-width:360px){.tpl-grid{grid-template-columns:1fr 1fr}}
 @media print{
   body{background:#fff}
-  .topbar,.nav,#reviewBar,.no-print,.card.no-print{display:none!important}
+  .topbar,.nav,#reviewBar,#cvbStickyBar,.no-print,.card.no-print{display:none!important}
   .wrap{max-width:none;padding:0}
   .wrap>*:not(#sec-templates){display:none!important}
   .card{border:0;margin:0;padding:0}
@@ -451,6 +457,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <div class="wrap">
   <div id="reviewBar" aria-live="polite"></div>
+  <div id="cvbStickyBar" class="no-print" role="region" aria-label="Quick actions">
+    <button class="btn secondary" type="button" onclick="cvbGoPreview()" data-en="Preview" data-ar="المعاينة">Preview</button>
+    <button class="btn gold" type="button" onclick="cvbExportDocx()" data-en="Download Word" data-ar="تنزيل Word">Download Word</button>
+  </div>
   <nav class="nav" id="cvbNav">
     <a href="#sec-build" data-i18n="nav1" data-en="1. Build" data-ar="1. ابنِ سيرتك">1. Build</a>
     <a href="#sec-templates" data-i18n="nav2" data-en="2. Template &amp; preview" data-ar="2. القالب والمعاينة">2. Template &amp; preview</a>
@@ -636,6 +646,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div id="cbFitMeter" style="margin-top:8px"></div>
     <p class="hint"><span data-en="Suggested file name:" data-ar="اسم الملف المقترح:">Suggested file name:</span> <span class="kbd" id="cbFileName">FirstName_LastName_Role</span></p>
     <div id="cvPreview"></div>
+    <div class="cvb-under-export no-print">
+      <button class="btn gold" type="button" onclick="cvbExportDocx()" data-en="Export Word (.docx)" data-ar="تصدير Word (.docx)">Export Word (.docx)</button>
+      <button class="btn" type="button" onclick="cvbPrint()" data-en="Print / Save as PDF" data-ar="طباعة / حفظ PDF">Print / Save as PDF</button>
+    </div>
     <h3 style="margin-top:20px" data-i18n="plainTitle" data-en="Plain-text view — as a parser reads it" data-ar="عرض النص العادي — كما يقرؤه نظام الفرز">Plain-text view — as a parser reads it</h3>
     <p class="hint" data-i18n="plainHint" data-en="This is the text a tracking system extracts from your CV. If the order looks wrong or contact details are missing here, the system sees the same problem." data-ar="هذا هو النص الذي يستخرجه نظام التتبع من سيرتك. فإن بدا الترتيب خاطئًا أو غابت بيانات الاتصال هنا، فالنظام يرى المشكلة نفسها.">This is the text a tracking system extracts from your CV. If the order looks wrong or contact details are missing here, the system sees the same problem.</p>
     <pre id="cvbPlainPre" class="cvb-plain" dir="auto" aria-live="polite"></pre>
@@ -1509,7 +1523,7 @@ function cvbRenderExportChecks() {
   var fails = 0, h = '';
   checks.forEach(function (c) {
     if (!c.pass) fails++;
-    h += '<li><span class="' + (c.pass ? 'ok' : 'bad') + '">' + (c.pass ? '✓ ' + cvbT('ناجح', 'Pass', 'Superato') : '✕ ' + cvbT('غير ناجح', 'Fail', 'Non superato')) + '</span><span>' + esc(cvbT(c.ar, c.en, c.it)) + '</span></li>';
+    h += '<li><span class="' + (c.pass ? 'ok' : 'bad') + '">' + (c.pass ? '✓ ' + cvbT('ناجح', 'Pass', 'Superato') : '✕ ' + cvbT('غير ناجح', 'Fail', 'Non superato')) + '</span> <span>' + esc(cvbT(c.ar, c.en, c.it)) + '</span></li>';
   });
   box.innerHTML = h;
   var w = $('cvbExpWarn');
@@ -1646,8 +1660,22 @@ function cvbApplyCountry(forcePhoto) {
   cvbRenderCountryNote();
   cvbLive();
 }
+function cvbStarted(d) {
+  d = d || cvbData();
+  return !!((d.name && d.name.trim()) || (d.title && d.title.trim()) || (d.phone && d.phone.trim()) || (d.email && d.email.trim()) || (d.summary && d.summary.trim()));
+}
+function cvbSyncStickyBar() {
+  var bar = $('cvbStickyBar'); if (!bar) return;
+  var d = cvbData();
+  var show = !!((d.name && d.name.trim()) && (d.title && d.title.trim()));
+  bar.classList.toggle('on', show);
+  document.body.classList.toggle('cvb-sticky-on', show);
+}
+function cvbGoPreview() { var el = $('sec-templates'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
 function cvbRenderReview() {
   var bar = $('reviewBar'); if (!bar) return;
+  cvbSyncStickyBar();
+  if (!cvbStarted()) { bar.innerHTML = ''; cvbRenderGapHint(); cvbRenderReadiness(); return; }
   var alerts = cvbReview();
   if (!alerts.length) {
     bar.innerHTML = '<div class="alert ok">✓ ' + cvbT('لا أخطاء مكتشفة في سيرتك الآن — شغّل فحص ATS أيضًا قبل الإرسال.', 'No mistakes detected in your CV right now — run the ATS check too before sending.', 'Nessun errore rilevato nel tuo CV in questo momento — esegui anche il controllo ATS prima di inviare.') + '</div>';
@@ -1762,7 +1790,7 @@ var CVB_MISTAKES = [
 { n: 4, t: 'Duties instead of achievements', tAr: 'واجبات بدل إنجازات', fig: '43% of employers cite failure to show impact; CVs with quantified achievements are 40% more likely to make the shortlist (OfficeNeedle; TalentWorks 2023).', figAr: '\u206643%\u2069 من أصحاب العمل يذكرون عدم إظهار الأثر كسبب رفض؛ والسير ذات الإنجازات المُقاسة أكثر احتمالًا للقائمة المختصرة بـ \u206640%\u2069 (OfficeNeedle؛ TalentWorks 2023).', fix: 'Action verb + what you did + result/scope with a number. If figures are confidential, describe scope and the before/after change.', fixAr: 'فعل إنجاز + ماذا فعلت + نتيجة/نطاق برقم. وإن كانت الأرقام سرية، فصف النطاق والتغيير قبل/بعد.', before: 'Handled customer calls.', after: 'Resolved [number] customer inquiries daily with a [number]% satisfaction score.' },
 { n: 5, t: 'ATS-unfriendly format', tAr: 'تنسيق لا يناسب أنظمة التتبع', fig: '34% of rejected CVs had a critical format failure (ResumeAdapter Q1 2026, n=10,000 — vendor study, own scoring). Plain .docx parse failure: 4%.', figAr: '\u206634%\u2069 من السير المرفوضة فيها فشل تنسيق حرج (ResumeAdapter الربع الأول 2026، 10,000 — دراسة بائع بتقييمه الخاص). ونسبة فشل قراءة .docx العادي: \u20664%\u2069.', fix: 'Single column, standard font (Arial/Calibri/Times New Roman), standard headings, contact details in the body — never in header/footer. Plain .docx is safest; text-based PDF is fine; never a scanned/image PDF.', fixAr: 'عمود واحد، وخط قياسي (Arial/Calibri/Times New Roman)، وعناوين قياسية، وبيانات اتصال في نص السيرة — وليس في الترويسة أو التذييل. و.docx العادي هو الأأمن؛ وPDF النصي مقبول؛ ولا ترسل أبدًا PDF ممسوحًا أو مصورًا.', before: 'Two-column Canva design with skill bars and icons', after: 'Single-column .docx, standard headings, contact details in the body' },
 { n: 6, t: 'Lying or exaggerating', tAr: 'الكذب أو المبالغة', fig: '70% of workers admit lying on CVs; 41% of caught liars had their offer rescinded (ResumeLab 2023; Resume Builder).', figAr: '\u206670%\u2069 من العاملين يعترفون بالكذب في السير؛ و\u206641%\u2069 ممن كُشف كذبهم سُحب عرضهم (ResumeLab 2023؛ Resume Builder).', fix: 'Claim only what you can prove in an interview or a test. For a skill you are learning, say "currently learning". Honest wording for training: "completed practical training" — never "certified" unless it is a real certificate.', fixAr: 'ادّعِ فقط ما تستطيع إثباته في مقابلة أو اختبار. ولمهارة تتعلمها قل «أتعلمها حاليًا». والصياغة الصادقة للتدريب: «أكملت تدريبًا عمليًا» — ولا تقل «معتمد» أبدًا إلا بشهادة حقيقية.', before: 'Certified Network Engineer — Linux expert', after: 'Completed practical training in networking; CCNA in progress; Linux CLI: currently learning' },
-{ n: 7, t: 'Unprofessional email', tAr: 'بريد إلكتروني غير احترافي', fig: '76% of recruiters instantly ignore applications with unprofessional email addresses (Interview Guys compilation).', figAr: '\u206676%\u2069 من مسؤولي التوظيف يتجاهلون فورًا الطلبات ببريد إلكتروني غير احترافي (تجميع Interview Guys).', fix: 'A plain professional email (firstname.lastname@…). Phone with country code (+20 for Egypt). LinkedIn URL.', fixAr: 'بريد احترافي بسيط (firstname.lastname@…). وهاتف برمز الدولة (+20 لمصر). ورابط LinkedIn.', before: 'coolking12345@example.com', after: 'sam.example@example.com' },
+{ n: 7, t: 'Unprofessional email', tAr: 'بريد إلكتروني غير احترافي', fig: '76% of recruiters instantly ignore applications with unprofessional email addresses (Interview Guys compilation).', figAr: '\u206676%\u2069 من مسؤولي التوظيف يتجاهلون فورًا الطلبات ببريد إلكتروني غير احترافي (تجميع Interview Guys).', fix: 'A plain professional email (firstname.lastname@…). Phone with country code (+20 for Egypt). LinkedIn URL.', fixAr: 'بريد احترافي بسيط (firstname.lastname@…). وهاتف برمز الدولة (+20 لمصر). ورابط LinkedIn.', before: 'coolking12345@example.com', after: 'amr@example.com' },
 { n: 8, t: 'Wrong length / wrong format', tAr: 'طول أو صيغة خاطئة', fig: '57% of employers would likely reject a CV longer than two pages (OfficeNeedle). Gulf: file under 1 MB, Word or PDF only.', figAr: '\u206657%\u2069 من أصحاب العمل قد يرفضون سيرة أطول من صفحتين (OfficeNeedle). وفي الخليج: الملف أقل من 1 ميجابايت، Word أو PDF فقط.', fix: 'Fresh graduates: 1 page. Experienced (10+ years): 2 pages. Cut old/irrelevant jobs and hobbies that do not help.', fixAr: 'حديثو التخرج: صفحة واحدة. وأصحاب الخبرة (10+ سنوات): صفحتان. واحذف الوظائف القديمة غير ذات الصلة والهوايات التي لا تفيد.', before: '5-page CV for a fresh graduate', after: '1-page CV: newest experience first, projects with links' },
 { n: 9, t: 'Unexplained gaps / vague dates', tAr: 'فجوات بلا تفسير أو تواريخ غامضة', fig: 'Only 18% of employers want gaps explained — but deleting dates is worse; vague dates cost 3–5 seconds of a 7-second scan (OfficeNeedle; ResuAI).', figAr: '\u206618%\u2069 فقط من أصحاب العمل يريدون تفسير الفجوات — لكن حذف التواريخ أسوأ؛ والتواريخ الغامضة تكلف \u20663–5\u2069 ثوانٍ من فحص 7 ثوانٍ (OfficeNeedle؛ ResuAI).', fix: 'Keep real dates in one format throughout (e.g. March 2022 – June 2024), reverse-chronological, most recent first. Explain gaps briefly and honestly. Never delete dates.', fixAr: 'احتفظ بتواريخ حقيقية بصيغة واحدة طوال السيرة (مثال: مارس 2022 – يونيو 2024)، وبترتيب زمني عكسي، الأحدث أولًا. وفسّر الفجوات باختصار وصدق. ولا تحذف التواريخ أبدًا.', before: '2022–2023 (job, no months, no explanation)', after: 'March 2022 – June 2024 — IT Support, Example Company (gap: military service, completed)' },
 { n: 10, t: 'Wrong company name / bad file name / missing LinkedIn', tAr: 'اسم شركة خاطئ / اسم ملف سيئ / بلا LinkedIn', fig: 'Clear file names received 40% more views and were 2.3× more likely to progress (TalentWall 2023 — secondary report, no published methodology; treat as weak evidence).', figAr: 'أسماء الملفات الواضحة حصلت على مشاهدات أكثر بـ \u206640%\u2069 وكانت أكثر احتمالًا للتقدم بـ 2.3 ضعف (TalentWall 2023 — تقرير ثانوي بلا منهجية منشورة؛ دليل ضعيف).', fix: 'Search the document for every proper noun and the target company before each send. Name the file FirstName-LastName-Role.pdf. Keep LinkedIn updated and consistent with the CV.', fixAr: 'ابحث في المستند عن كل اسم علم وعن الشركة المستهدفة قبل كل إرسال. وسمِّ الملف FirstName-LastName-Role.pdf. وحافظ على تحديث LinkedIn واتساقه مع السيرة.', before: 'resume_final_v3 (2).pdf — addressed to the wrong company', after: 'Sam-Example-IT-Support-Specialist.pdf' },
@@ -2443,10 +2471,18 @@ function cvbLockNow() {
 /* ================= ROUND 31 — F1 wizard, F9 fresh-grad, F7 fit meter,
    F4 readiness, F12 gap detection, F11 skills-gap ================= */
 var CVB_EXAMPLE = {
-  name: 'Sam Example', title: 'IT Support Specialist', phone: '+20 100 000 0000', email: 'sam.example@example.com',
+  name: 'Sam Example', title: 'IT Support Specialist', phone: '+20 100 000 0000', email: 'amr@example.com',
   city: 'Cairo, Egypt', nationality: 'Egyptian', military: 'completed', visa: 'Work visa sponsorship required',
   linkedin: 'linkedin.com/in/sam-example', github: 'github.com/sam-example', portfolio: '', notice: 'Immediate',
   summary: 'IT Support Specialist with hands-on experience in Windows, Active Directory and network troubleshooting. I document every fix so the same fault does not come back, and I explain each step to the user in plain words.',
+  summaryL10n: {
+    ar: 'أخصائي دعم تقنية معلومات بخبرة عملية في Windows وActive Directory واستكشاف أعطال الشبكات. أوثّق كل إصلاح حتى لا يتكرر العطل نفسه، وأشرح كل خطوة للمستخدم بكلمات بسيطة.',
+    it: 'Tecnico di supporto IT con esperienza pratica in Windows, Active Directory e risoluzione dei problemi di rete. Documento ogni intervento in modo che lo stesso guasto non si ripeta e spiego ogni passaggio all’utente con parole semplici.',
+    fr: 'Spécialiste du support informatique avec une expérience pratique de Windows, Active Directory et du dépannage réseau. Je documente chaque correctif pour que la même panne ne revienne pas, et j’explique chaque étape à l’utilisateur en termes simples.',
+    es: 'Especialista en soporte de TI con experiencia práctica en Windows, Active Directory y solución de problemas de red. Documento cada arreglo para que la misma falla no vuelva, y explico cada paso al usuario en palabras sencillas.',
+    de: 'IT-Support-Spezialist mit praktischer Erfahrung in Windows, Active Directory und Netzwerk-Fehlerbehebung. Ich dokumentiere jede Lösung, damit derselbe Fehler nicht wiederkommt, und erkläre jeden Schritt dem Benutzer in einfachen Worten.',
+    tr: 'Windows, Active Directory ve ağ sorun giderme konularında pratik deneyimli BT Destek Uzmanı. Aynı arızanın tekrarlanmaması için her çözümü belgeler, her adımı kullanıcıya sade bir dille açıklarım.'
+  },
   skills: ['Windows 11', 'Active Directory', 'TCP/IP', 'DNS', 'DHCP', 'CCNA'],
   languages: ['Arabic (native)', 'English (intermediate)'],
   exps: [
@@ -2533,6 +2569,7 @@ function cvbFillExample() {
   cvbFillForm(JSON.parse(JSON.stringify(CVB_EXAMPLE)));
   cvbLive(); cvbRenderWizard();
   var m = $('cbMsg'); if (m) m.textContent = cvbT('تم ملء مثال (بيانات تجريبية وهمية — استبدلها ببياناتك أنت قبل الإرسال).', 'Example filled (fictitious sample data — replace it with your own facts before sending).', 'Esempio compilato (dati fittizi di esempio — sostituiscili con i tuoi prima di inviare).');
+  var el = $('sec-templates'); if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
 /* F9: one toggle — reorder + fresh-graduate summary template + 1-page target. */
 function cvbSetFreshGrad(on) {
