@@ -481,6 +481,13 @@ body.dark .tag{box-shadow:inset 0 0 0 1px #ffd666}
 body.dark .flip-face .w-en{color:#a5c8fd}
 body.dark .en{color:#a5c8fd}
 
+
+/* Table gridlines, statistics title contrast, inline-link tap area */
+:root{--line-grid:#6B82A1}
+body.dark{--line-grid:#6B8DB5}
+th,td{border-color:var(--line-grid)}
+body.dark .amr-stats-title,body.dark .amr-stats-num,body.dark .amr-stats b{color:#8FBBFF}
+p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
 </style>
 </head>
 <body>
