@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10233f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%2310233F'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='800' fill='%23FFD666'%3EAM%3C/text%3E%3C/svg%3E">
 <title>Learn English | Amr Mahdey</title>
 <meta name="description" content="Learn English from zero in Arabic: 302 words, 210 everyday sentences, 8 grammar rules, 100 work and IT support sentences, daily training and 2 tests. Free, works in the browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn English | Amr Mahdey">
+<meta property="og:description" content="Learn English from zero in Arabic: 302 words, 210 everyday sentences, 8 grammar rules, 100 work and IT support sentences, daily training and 2 tests. Free, works in the browser, no sign-up.">
+<meta property="og:image" content="https://amrmahdey3-dotcom.github.io/apps/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amrmahdey3-dotcom.github.io/apps/og-image.png">
 <style>
 :root{--navy:#10233f;--navy-2:#16305a;--navy-800:#16365c;--navy-700:#1f4e8c;--gold:#ffd666;--gold-500:#e9b949;--gold-soft:#fef3c7;--gold-text:#92600a;--brand:#1f4e8c;--brand-2:#2e6db4;--brand-deep:#16365c;--accent:#0ea5e9;--accent-soft:#e0f2fe;--bg:#eef2f7;--surface:#ffffff;--surface-2:#f5f8fb;--ink:#17222e;--muted:#5b6b82;--line:#dbe2ea;--line-strong:#c3cedb;--input-bg:#ffffff;--ok:#16a34a;--good:#067647;--good-bg:#dcfae6;--warn:#b45309;--warn-bg:#fffaeb;--bad:#b42318;--bad-bg:#fef3f2;--fs-display:22px;--fs-section:20px;--fs-card-title:16px;--fs-body:15px;--fs-label:12px;--fs-small:13px;--fs-stat-num:28px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);--shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);--shadow-lg:0 8px 28px rgba(16,24,40,.14);--font:"Inter","Cairo",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 body.dark{--brand:#3b82f6;--brand-2:#60a5fa;--brand-deep:#93c5fd;--accent:#38bdf8;--accent-soft:#0c2f45;--bg:#0b1424;--surface:#152238;--surface-2:#1b2c47;--ink:#e6edf5;--muted:#93a3b8;--line:#27394f;--line-strong:#3a4f6a;--input-bg:#0e1a2e;--good:#4ade80;--good-bg:#14532d;--warn:#fbbf24;--warn-bg:#451a03;--bad:#f87171;--bad-bg:#450a0a;--gold-soft:#3a2f10;--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);--shadow-md:0 4px 18px rgba(0,0,0,.35);--shadow-lg:0 8px 28px rgba(0,0,0,.5)}
@@ -45,6 +54,7 @@ body.dark .nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)
 .hero{background:linear-gradient(135deg,var(--navy),var(--navy-800));color:#fff;border-radius:var(--radius);padding:28px 20px;text-align:center;margin-top:14px}
 .hero h1{font-size:clamp(1.4rem,5vw,2rem);line-height:1.4}
 .hero h1 span{color:var(--gold)}
+.hero h2{font-size:clamp(1.4rem,5vw,2rem);line-height:1.4}.hero h2 span{color:var(--gold)}
 .hero p{color:#cfe0f2;max-width:720px;margin:12px auto 0}
 .hero .credit{color:var(--gold);font-weight:700;margin-top:14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
@@ -370,6 +380,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
 @media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
 </style>
+<style>@media(pointer:coarse){button,.btn{min-height:44px!important;min-width:44px!important}a.btn{display:inline-flex;align-items:center;justify-content:center}}@media(max-width:1100px){.topbar{padding-inline:16px}}</style>
 </head>
 <body>
 <div id="pinOverlay" hidden>
@@ -401,12 +412,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </span>
   </span>
   <button class="btn secondary" type="button" id="flipBtn" onclick="elToggleContentLang()">عربي</button>
-  <button class="btn secondary" type="button" id="themeBtn" onclick="elToggleTheme()">🌙 Dark</button>
+  <button class="btn secondary" type="button" id="themeBtn" onclick="elToggleTheme()">Dark mode</button>
 </header>
 
 <main class="wrap" id="top">
   <div class="hero">
-    <h1><span data-en="Learn English from Zero" data-ar="تعلّم الإنجليزية من الصفر">Learn English from Zero</span> — <span data-en="step by step" data-ar="بالعربي، خطوة خطوة">step by step</span></h1>
+    <h2><span data-en="Learn English from Zero" data-ar="تعلّم الإنجليزية من الصفر">Learn English from Zero</span> — <span data-en="step by step" data-ar="بالعربي، خطوة خطوة">step by step</span></h2>
     <p data-en="A completely free app, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The app is in English by default, and the «عربي» button above switches everything to Arabic." data-ar="تطبيق مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. التطبيق بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.">A completely free app, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The app is in English by default, and the «عربي» button above switches everything to Arabic.</p>
     <div class="stats">
       <div class="stat"><b>302</b><span data-en="important words with meaning and example" data-ar="كلمة مهمة بمعناها وجملة عليها">important words with meaning and example</span></div>
@@ -1385,7 +1396,7 @@ const WORK={
 const I18N={
 "الإنجليزية مع عمرو":"English with Amr",
 "من الصفر":"From Zero","الكلمات":"Words","الجمل":"Sentences","القواعد":"Grammar","إنجليزي الشغل":"Work English","تدرّب":"Practice","مرجعي":"My Reference",
-"🌙 ليلي":"🌙 Dark",
+"وضع داكن":"Dark mode",
 "تعلّم":"Learn","الإنجليزية من الصفر":"English from Zero","— بالعربي، خطوة خطوة":"— step by step",
 "موقع مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. الموقع بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.":"A completely free website, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The site is in English by default, and the «عربي» button above switches everything to Arabic.",
 "ابدأ من الصفر ←":"Start from Zero →","تدرّب اليوم":"Practice Today",
@@ -1467,13 +1478,13 @@ function cT(en,ar){if(LANG==='ar'){if(ar)return ar;if(typeof I18N_R!=='undefined
 /* ---------- app-chrome language (7 languages, AR/EN full, others fall back to EN) ---------- */
 var EL_LANG_NAMES={ar:'العربية',en:'English',fr:'Français',it:'Italiano',es:'Español',de:'Deutsch',tr:'Türkçe'};
 var EL_I18N={
-  ar:{brandA:'تعلّم الإنجليزية',brandB:'مع عمرو',navLevels:'المستويات',navWords:'الكلمات',navSentences:'الجمل',navGrammar:'القواعد',navWork:'إنجليزي الشغل',navPractice:'تدرّب',navRef:'مرجعي',navSettings:'الإعدادات',navStats:'الإحصائيات',themeDark:'🌙 ليلي',themeLight:'☀️ نهاري',topSub:'من الصفر لإنجليزي الشغل — خطوة خطوة',footerTag:'تعلّم الإنجليزية من الصفر — تطبيق مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.',docTitle:'تعلّم الإنجليزية | عمرو مهدي'},
-  en:{brandA:'Learn English',brandB:'with Amr',navLevels:'Levels',navWords:'Words',navSentences:'Sentences',navGrammar:'Grammar',navWork:'Work English',navPractice:'Practice',navRef:'Reference',navSettings:'Settings',navStats:'Statistics',themeDark:'🌙 Dark',themeLight:'☀️ Light',topSub:'From zero to work English — step by step',footerTag:'Learn English from Zero — a free app that runs in the browser, no server, no subscription.',docTitle:'Learn English | Amr Mahdey'},
-  it:{brandA:"Impara l'inglese",brandB:'con Amr',navLevels:'Livelli',navWords:'Parole',navSentences:'Frasi',navGrammar:'Grammatica',navWork:'Inglese per il lavoro',navPractice:'Esercitati',navRef:'Riferimento',navSettings:'Impostazioni',navStats:'Statistiche',themeDark:'🌙 Scuro',themeLight:'☀️ Chiaro',topSub:"Da zero all'inglese per il lavoro — passo dopo passo",footerTag:"Impara l'inglese da zero — un'app gratuita che funziona nel browser, senza server né abbonamento.",docTitle:"Impara l'inglese | Amr Mahdey"},
-  fr:{brandA:"Apprendre l'anglais",brandB:'avec Amr',navLevels:'Niveaux',navWords:'Mots',navSentences:'Phrases',navGrammar:'Grammaire',navWork:'Anglais du travail',navPractice:"S'entraîner",navRef:'Référence',navSettings:'Paramètres',navStats:'Statistiques',themeDark:'🌙 Sombre',themeLight:'☀️ Clair',topSub:"De zéro à l'anglais du travail — pas à pas",footerTag:"Apprendre l'anglais à partir de zéro — une application gratuite qui fonctionne dans le navigateur, sans serveur ni abonnement.",docTitle:"Apprendre l'anglais | Amr Mahdey"},
-  es:{brandA:'Aprende inglés',brandB:'con Amr',navLevels:'Niveles',navWords:'Palabras',navSentences:'Frases',navGrammar:'Gramática',navWork:'Inglés del trabajo',navPractice:'Practica',navRef:'Referencia',navSettings:'Ajustes',navStats:'Estadísticas',themeDark:'🌙 Oscuro',themeLight:'☀️ Claro',topSub:'Desde cero hasta el inglés del trabajo — paso a paso',footerTag:'Aprende inglés desde cero — una aplicación gratuita que funciona en el navegador, sin servidor ni suscripción.',docTitle:'Aprende inglés | Amr Mahdey'},
-  de:{brandA:'Englisch lernen',brandB:'mit Amr',navLevels:'Stufen',navWords:'Wörter',navSentences:'Sätze',navGrammar:'Grammatik',navWork:'Englisch für die Arbeit',navPractice:'Üben',navRef:'Nachschlagen',navSettings:'Einstellungen',navStats:'Statistiken',themeDark:'🌙 Dunkel',themeLight:'☀️ Hell',topSub:'Von null bis zum Englisch für die Arbeit — Schritt für Schritt',footerTag:'Englisch von null an lernen — eine kostenlose App, die im Browser läuft, ohne Server und ohne Abo.',docTitle:'Englisch lernen | Amr Mahdey'},
-  tr:{brandA:'İngilizce öğren',brandB:'Amr ile',navLevels:'Seviyeler',navWords:'Kelimeler',navSentences:'Cümleler',navGrammar:'Dil bilgisi',navWork:'İş İngilizcesi',navPractice:'Pratik yap',navRef:'Kaynak',navSettings:'Ayarlar',navStats:'İstatistikler',themeDark:'🌙 Koyu',themeLight:'☀️ Açık',topSub:'Sıfırdan iş İngilizcesine — adım adım',footerTag:'Sıfırdan İngilizce öğren — tarayıcıda çalışan ücretsiz bir uygulama, sunucu yok, abonelik yok.',docTitle:'İngilizce öğren | Amr Mahdey'}
+  ar:{brandA:'تعلّم الإنجليزية',brandB:'مع عمرو',navLevels:'المستويات',navWords:'الكلمات',navSentences:'الجمل',navGrammar:'القواعد',navWork:'إنجليزي الشغل',navPractice:'تدرّب',navRef:'مرجعي',navSettings:'الإعدادات',navStats:'الإحصائيات',themeDark:'وضع داكن',themeLight:'وضع فاتح',topSub:'من الصفر لإنجليزي الشغل — خطوة خطوة',footerTag:'تعلّم الإنجليزية من الصفر — تطبيق مجاني، يعمل من المتصفح، من غير سيرفر ولا اشتراك.',docTitle:'تعلّم الإنجليزية | عمرو مهدي'},
+  en:{brandA:'Learn English',brandB:'with Amr',navLevels:'Levels',navWords:'Words',navSentences:'Sentences',navGrammar:'Grammar',navWork:'Work English',navPractice:'Practice',navRef:'Reference',navSettings:'Settings',navStats:'Statistics',themeDark:'Dark mode',themeLight:'Light mode',topSub:'From zero to work English — step by step',footerTag:'Learn English from Zero — a free app that runs in the browser, no server, no subscription.',docTitle:'Learn English | Amr Mahdey'},
+  it:{brandA:"Impara l'inglese",brandB:'con Amr',navLevels:'Livelli',navWords:'Parole',navSentences:'Frasi',navGrammar:'Grammatica',navWork:'Inglese per il lavoro',navPractice:'Esercitati',navRef:'Riferimento',navSettings:'Impostazioni',navStats:'Statistiche',themeDark:'Scuro',themeLight:'Chiaro',topSub:"Da zero all'inglese per il lavoro — passo dopo passo",footerTag:"Impara l'inglese da zero — un'app gratuita che funziona nel browser, senza server né abbonamento.",docTitle:"Impara l'inglese | Amr Mahdey"},
+  fr:{brandA:"Apprendre l'anglais",brandB:'avec Amr',navLevels:'Niveaux',navWords:'Mots',navSentences:'Phrases',navGrammar:'Grammaire',navWork:'Anglais du travail',navPractice:"S'entraîner",navRef:'Référence',navSettings:'Paramètres',navStats:'Statistiques',themeDark:'Sombre',themeLight:'Clair',topSub:"De zéro à l'anglais du travail — pas à pas",footerTag:"Apprendre l'anglais à partir de zéro — une application gratuite qui fonctionne dans le navigateur, sans serveur ni abonnement.",docTitle:"Apprendre l'anglais | Amr Mahdey"},
+  es:{brandA:'Aprende inglés',brandB:'con Amr',navLevels:'Niveles',navWords:'Palabras',navSentences:'Frases',navGrammar:'Gramática',navWork:'Inglés del trabajo',navPractice:'Practica',navRef:'Referencia',navSettings:'Ajustes',navStats:'Estadísticas',themeDark:'Oscuro',themeLight:'Claro',topSub:'Desde cero hasta el inglés del trabajo — paso a paso',footerTag:'Aprende inglés desde cero — una aplicación gratuita que funciona en el navegador, sin servidor ni suscripción.',docTitle:'Aprende inglés | Amr Mahdey'},
+  de:{brandA:'Englisch lernen',brandB:'mit Amr',navLevels:'Stufen',navWords:'Wörter',navSentences:'Sätze',navGrammar:'Grammatik',navWork:'Englisch für die Arbeit',navPractice:'Üben',navRef:'Nachschlagen',navSettings:'Einstellungen',navStats:'Statistiken',themeDark:'Dunkel',themeLight:'Hell',topSub:'Von null bis zum Englisch für die Arbeit — Schritt für Schritt',footerTag:'Englisch von null an lernen — eine kostenlose App, die im Browser läuft, ohne Server und ohne Abo.',docTitle:'Englisch lernen | Amr Mahdey'},
+  tr:{brandA:'İngilizce öğren',brandB:'Amr ile',navLevels:'Seviyeler',navWords:'Kelimeler',navSentences:'Cümleler',navGrammar:'Dil bilgisi',navWork:'İş İngilizcesi',navPractice:'Pratik yap',navRef:'Kaynak',navSettings:'Ayarlar',navStats:'İstatistikler',themeDark:'Koyu',themeLight:'Açık',topSub:'Sıfırdan iş İngilizcesine — adım adım',footerTag:'Sıfırdan İngilizce öğren — tarayıcıda çalışan ücretsiz bir uygulama, sunucu yok, abonelik yok.',docTitle:'İngilizce öğren | Amr Mahdey'}
 };
 function elThemeLabel(dark){
   var d=EL_I18N[chromeLang]||EL_I18N.en;
