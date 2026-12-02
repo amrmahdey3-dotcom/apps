@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#10233f">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%2310233F'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='800' fill='%23FFD666'%3EAM%3C/text%3E%3C/svg%3E">
 <title>Learn English | Amr Mahdey</title>
-<meta name="description" content="Learn English from zero in Arabic: 302 words, 210 everyday sentences, 8 grammar rules, 100 work and IT support sentences, daily training and 2 tests. Free, works in the browser, no sign-up.">
+<meta name="description" content="Learn English from zero in Arabic: 321 words, 210 everyday sentences, 20 grammar rules, 110 work and IT support sentences, CEFR levels A1–C2, daily training and 2 tests. Free, works in the browser, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Learn English | Amr Mahdey">
-<meta property="og:description" content="Learn English from zero in Arabic: 302 words, 210 everyday sentences, 8 grammar rules, 100 work and IT support sentences, daily training and 2 tests. Free, works in the browser, no sign-up.">
+<meta property="og:description" content="Learn English from zero in Arabic: 321 words, 210 everyday sentences, 20 grammar rules, 110 work and IT support sentences, CEFR levels A1–C2, daily training and 2 tests. Free, works in the browser, no sign-up.">
 <meta property="og:image" content="https://amrmahdey3-dotcom.github.io/apps/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -106,12 +106,54 @@ body.dark .v2-step.current .v2-step-state{color:var(--brand-2)}
 .v2-badge.earned{border-color:var(--gold-500);background:var(--gold-soft);color:var(--gold-text)}
 body.dark .v2-badge.earned{color:var(--gold)}
 .v2-badge.earned .v2-badge-name{color:var(--ink)}
+/* ---------- CEFR Phase 0: level chips + tracks ---------- */
+.cefr-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.5;vertical-align:middle;margin-inline-start:6px;border:1px solid #9DB9E4;background:#E3ECFA;color:#173F7A}
+.cefr-chip[data-cefr^="B"]{border-color:#93C79B;background:#E2F2E4;color:#14532D}
+.cefr-chip[data-cefr^="C"]{border-color:#C4AEE8;background:#EFE7FA;color:#4C1D95}
+body.dark .cefr-chip,html[data-theme="dark"] .cefr-chip{border-color:#3E5C8F;background:#1E3355;color:#CFE0FA}
+body.dark .cefr-chip[data-cefr^="B"],html[data-theme="dark"] .cefr-chip[data-cefr^="B"]{border-color:#356B44;background:#17351F;color:#C9EBCF}
+body.dark .cefr-chip[data-cefr^="C"],html[data-theme="dark"] .cefr-chip[data-cefr^="C"]{border-color:#5B4396;background:#2C1E4A;color:#E2D5FB}
+.v2-cefr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.v2-cefr-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2)}
+.v2-cefr-card.current{border-color:var(--gold-500)}
+.v2-cefr-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.v2-cefr-head .cefr-chip{margin-inline-start:0}
+.v2-cefr-here{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.72rem;font-weight:800;border:1px solid var(--gold-500);background:var(--gold-soft);color:var(--ink)}
+.v2-cefr-can{margin:4px 0;color:var(--ink)}
+.v2-cefr-counts{margin:4px 0;font-size:.85rem;color:var(--muted)}
+.v2-cefr-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.v2-cefr-bar i{display:block;height:100%;background:var(--gold-500)}
+.v2-cefr-prog{margin:2px 0;font-size:.85rem;color:var(--muted)}
+.v2-cefr-note{margin-top:10px;font-size:.85rem;color:var(--muted)}
+.v2-cefr-result{font-size:1.05rem}
+
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+th{background:var(--surface-2)}
 .v2-chip{display:inline-block;border-radius:8px;padding:2px 8px;margin:2px;font-weight:600}
 .v2-chip-ok{background:var(--good-bg);color:var(--good)}
 .v2-chip-miss{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
 .v2-chip-extra{background:var(--warn-bg);color:var(--warn)}
 .v2-score{font-size:1.15rem;font-weight:800}
 .v2-mic-listening{background:var(--bad-bg)!important;border-color:var(--bad)!important;color:var(--bad)!important}
+/* ---------- microphone privacy: consent notice + saved off-switch ---------- */
+.v2-mic-settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.v2-mic-settings-label{font-weight:700;color:var(--ink)}
+.v2-switch{direction:ltr;position:relative;flex:none;width:60px;height:44px;min-height:44px;border-radius:999px;border:2px solid var(--line-strong);background:var(--surface);cursor:pointer;padding:0}
+.v2-switch-knob{position:absolute;top:50%;left:4px;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .15s ease,background .15s ease}
+.v2-switch[aria-checked="true"]{background:var(--brand);border-color:var(--brand)}
+.v2-switch[aria-checked="true"] .v2-switch-knob{transform:translate(30px,-50%);background:#fff}
+.v2-switch:focus-visible{outline:3px solid var(--gold-500);outline-offset:2px}
+.v2-mic-state{font-weight:700;color:var(--ink)}
+.v2-mic-privacy-btn{height:auto;min-height:44px;padding:10px 16px;line-height:1.4;white-space:normal}
+.v2-mic-notice{border:2px solid var(--gold-500);background:var(--gold-soft);border-radius:12px;padding:14px;margin:12px 0;color:var(--ink)}
+.v2-mic-notice-title{font-weight:800;margin:0 0 8px;color:var(--ink)}
+.v2-mic-notice p{margin:0 0 10px;line-height:1.7}
+.v2-mic-notice .btn{height:auto;min-height:44px;padding:10px 16px;line-height:1.4;white-space:normal}
+.v2-mic-off{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:12px;padding:12px 14px;margin:12px 0;color:var(--ink);line-height:1.7}
+.v2-mic-privacy-line{margin-top:8px}
+@media (prefers-reduced-motion: reduce){.v2-switch-knob{transition:none}}
+
 .v2-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .v2-target{font-size:1.25rem;font-weight:700;line-height:1.5}
 .v2-due{font-weight:800;color:var(--brand)}
@@ -529,7 +571,7 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
     <h2><span data-en="Learn English from Zero" data-ar="تعلّم الإنجليزية من الصفر">Learn English from Zero</span> — <span data-en="step by step" data-ar="بالعربي، خطوة خطوة">step by step</span></h2>
     <p data-en="A completely free app, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The app is in English by default, and the «عربي» button above switches everything to Arabic." data-ar="تطبيق مجاني بالكامل، من غير تسجيل ومن غير فلوس. معمول للي ميعرفش أي حاجة في الإنجليزي خالص: هتبدأ من الحروف، وتوصل إنك تتكلم جمل كاملة في الشغل والحياة — وكل حاجة هنا مرجع ترجع له في أي وقت. التطبيق بالإنجليزي افتراضياً، وزر «عربي» فوق بيقلب كل حاجة للعربي.">A completely free app, no sign-up, no fees. Made for people who know nothing about English: you start from the alphabet and reach full sentences for work and life — and everything here is a reference you can return to anytime. The app is in English by default, and the «عربي» button above switches everything to Arabic.</p>
     <div class="stats">
-      <div class="stat"><b>302</b><span data-en="important words with meaning and example" data-ar="كلمة مهمة بمعناها وجملة عليها">important words with meaning and example</span></div>
+      <div class="stat"><b>321</b><span data-en="important words with meaning and example" data-ar="كلمة مهمة بمعناها وجملة عليها">important words with meaning and example</span></div>
       <div class="stat"><b>210</b><span data-en="full everyday sentences" data-ar="جملة كاملة من الحياة اليومية">full everyday sentences</span></div>
       <div class="stat"><b>100</b><span data-en="IT support and job interview sentences" data-ar="جملة دعم فني ومقابلات شغل">IT support and job interview sentences</span></div>
       <div class="stat"><b>8</b><span data-en="grammar rules, explained simply" data-ar="قواعد مشروحة ببساطة">grammar rules, explained simply</span></div>
@@ -557,7 +599,7 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
       <div><b><span data-en="Lessons completed:" data-ar="دروس مكتملة:">Lessons completed:</span> <span id="statLessons">0</span></b></div>
       <div><b><span data-en="Day streak:" data-ar="أيام متتالية:">Day streak:</span> <span id="statStreak">0</span></b></div>
       <div><b><span data-en="Best quiz score:" data-ar="أحسن نتيجة اختبار:">Best quiz score:</span> <span id="statBest">—</span></b></div>
-      <div><b><span data-en="Words learned:" data-ar="كلمات متعلمة:">Words learned:</span> <span id="statLearned">0 / 302</span></b></div>
+      <div><b><span data-en="Words learned:" data-ar="كلمات متعلمة:">Words learned:</span> <span id="statLearned">0 / 321</span></b></div>
       <div><b><span data-en="XP:" data-ar="النقاط:">XP:</span> <span id="statXP">0</span></b></div>
       <div><b><span data-en="Level:" data-ar="المستوى:">Level:</span> <span id="statLevel">Beginner</span></b></div>
     </div>
@@ -616,6 +658,7 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
     <h2 data-en="📏 Grammar — From Zero, Simply" data-ar="📏 القواعد — من الصفر وببساطة">📏 Grammar — From Zero, Simply</h2>
     <p class="lead" data-en="Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud." data-ar="كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.">Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud.</p>
     <div id="grammarBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
+    <div id="irregBox" style="margin-top:14px"></div>
   </section>
 
   <section class="card" id="workSec">
@@ -632,10 +675,16 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
 
     <div class="card">
       <h3 data-en="🧭 Placement Test — Where Do I Start?" data-ar="🧭 اختبار تحديد المستوى — أبدأ منين؟">🧭 Placement Test — Where Do I Start?</h3>
-      <p data-en="15 short questions: words, sentences, grammar, listening, and reading. At the end we suggest your starting step — you can accept it or choose any step yourself." data-ar="15 سؤال قصير: كلمات وجمل وقواعد واستماع وقراءة. في الآخر هنقترح عليك خطوة البداية — تقبلها أو تختار أي خطوة بنفسك.">15 short questions: words, sentences, grammar, listening, and reading. At the end we suggest your starting step — you can accept it or choose any step yourself.</p>
+      <p data-en="15 short questions: words, sentences, grammar, listening, and reading. At the end we give you your CEFR level (A1–C2) and suggest your starting step — you can accept it or choose any step yourself." data-ar="15 سؤال قصير: كلمات وجمل وقواعد واستماع وقراءة. في الآخر هنقولك مستواك حسب CEFR (من A1 إلى C2) ونقترح عليك خطوة البداية — تقبلها أو تختار أي خطوة بنفسك.">15 short questions: words, sentences, grammar, listening, and reading. At the end we give you your CEFR level (A1–C2) and suggest your starting step — you can accept it or choose any step yourself.</p>
       <div class="progress"><i id="v2PlaceBar"></i></div>
       <div id="v2PlaceBox"></div>
       <div class="v2-row"><button class="btn gold" type="button" id="v2PlaceStart" onclick="v2StartPlacement()" data-en="Start the Placement Test" data-ar="ابدأ اختبار تحديد المستوى">Start the Placement Test</button></div>
+    </div>
+
+    <div class="card">
+      <h3 data-en="🎯 CEFR Levels — A1 to C2" data-ar="🎯 مستويات CEFR — من A1 إلى C2">🎯 CEFR Levels — A1 to C2</h3>
+      <p data-en="Every word, sentence and grammar rule here carries its CEFR level (the world standard: A1, A2, B1, B2, C1, C2). Your placement result names your level, and each level you complete earns its CEFR badge. B2–C2 content is coming in the next phases — their cards show the honest target." data-ar="كل كلمة وجملة وقاعدة هنا شايلة مستواها حسب CEFR (المعيار العالمي: A1 وA2 وB1 وB2 وC1 وC2). نتيجة اختبار تحديد المستوى بتسمي مستواك، وكل مستوى تخلصه بتاخد شارته. محتوى B2–C2 جاي في المراحل اللي جاية — وكروته بتعرض الهدف بصراحة.">Every word, sentence and grammar rule here carries its CEFR level (the world standard: A1, A2, B1, B2, C1, C2). Your placement result names your level, and each level you complete earns its CEFR badge. B2–C2 content is coming in the next phases — their cards show the honest target.</p>
+      <div id="v2CefrBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
     </div>
 
     <div class="card">
@@ -648,7 +697,7 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
 
     <div class="card">
       <h3 data-en="🏅 My Badges" data-ar="🏅 شاراتي">🏅 My Badges</h3>
-      <p data-en="A badge for every step you pass, plus special badges for streaks, dictation, reviews, and pronunciation. Badges are saved on this device only." data-ar="شارة لكل خطوة تنجح فيها، وشارات خاصة للأيام المتتالية والإملاء والمراجعة والنطق. الشارات بتتحفظ على جهازك بس.">A badge for every step you pass, plus special badges for streaks, dictation, reviews, and pronunciation. Badges are saved on this device only.</p>
+      <p data-en="A badge for every step you pass, a CEFR badge for every level you complete (A1–C2), plus special badges for streaks, dictation, reviews, and pronunciation. Badges are saved on this device only." data-ar="شارة لكل خطوة تنجح فيها، وشارة CEFR لكل مستوى تخلصه (من A1 إلى C2)، وشارات خاصة للأيام المتتالية والإملاء والمراجعة والنطق. الشارات بتتحفظ على جهازك بس.">A badge for every step you pass, a CEFR badge for every level you complete (A1–C2), plus special badges for streaks, dictation, reviews, and pronunciation. Badges are saved on this device only.</p>
       <div id="v2BadgeBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
     </div>
 
@@ -963,7 +1012,8 @@ const WORDS={
 ["price","سعر","برايس","What is the price?","ما السعر؟"],
 ["free","مجاني","فري","This is free.","هذا مجاني."],
 ["busy","مشغول","بيزي","I am busy today.","أنا مشغول اليوم."],
-["ready","جاهز","رِدي","Are you ready?","هل أنت جاهز؟"]
+["ready","جاهز","رِدي","Are you ready?","هل أنت جاهز؟"],
+["break","استراحة / يكسر","بريك","I need a break.","أحتاج استراحة."]
 ]
 };
 
@@ -976,7 +1026,6 @@ Object.assign(WORDS,{
 ["drink","يشرب","درينك","I drink water every day.","أشرب الماء كل يوم."],
 ["cook","يطبخ","كوك","My mother cooks well.","أمي تطبخ جيداً."],
 ["hungry","جائع","هنجري","I am hungry.","أنا جائع."],
-["honest","صادق","أونست","She is honest.","هي صادقة."],
 ["delicious","لذيذ","ديليشس","This food is delicious.","هذا الطعام لذيذ."],
 ["sweet","حلو","سويت","This cake is sweet.","هذه الكعكة حلوة."],
 ["salty","مالح","سولتي","The soup is salty.","الشوربة مالحة."],
@@ -1013,7 +1062,6 @@ Object.assign(WORDS,{
 ["fork","شوكة","فورك","Use a fork.","استخدم شوكة."],
 ["knife","سكين","نايف","The knife is sharp.","السكين حاد."],
 ["napkin","منديل","نابكن","I need a napkin.","أحتاج منديلاً."],
-["break","استراحة / يكسر","بريك","I need a break.","أحتاج استراحة."],
 ["taste","مذاق / يتذوق","تيست","Taste this food.","تذوق هذا الطعام."],
 ["smell","رائحة / يشم","سمِل","The food smells good.","رائحة الطعام جيدة."],
 ["full","شبعان / ممتلئ","فُل","I am full.","أنا شبعان."],
@@ -1177,7 +1225,31 @@ Object.assign(WORDS,{
 ["sick","مريض","سيك","He is sick today.","هو مريض اليوم."],
 ["healthy","صحي / بصحة جيدة","هيلثي","I am healthy.","أنا بصحة جيدة."],
 ["excited","متحمس","إكسايتد","I am excited.","أنا متحمس."],
-["worried","قلق","ووريد","Do not be worried.","لا تقلق."]
+["worried","قلق","ووريد","Do not be worried.","لا تقلق."],
+["honest","صادق","أونست","She is honest.","هي صادقة."]
+]
+});
+Object.assign(WORDS,{
+"💻 الكمبيوتر والشغل":[
+["restart","يعيد التشغيل","ريستارت","Please restart your computer.","أعد تشغيل جهازك من فضلك."],
+["update","يحدّث","أبدايت","I need to update the program.","أحتاج إلى تحديث البرنامج."],
+["install","يثبّت","إنستول","Please install this program.","ثبّت هذا البرنامج من فضلك."],
+["download","ينزّل","داونلود","I will download the file.","سأنزّل الملف."],
+["upload","يرفع","أبلود","Upload the photo, please.","ارفع الصورة من فضلك."],
+["software","برنامج / برمجيات","سوفتوير","This software is free.","هذا البرنامج مجاني."],
+["hardware","عتاد / أجهزة","هاردوير","The hardware is new.","الأجهزة جديدة."],
+["account","حساب","أكاونت","I forgot my account password.","نسيت كلمة مرور حسابي."],
+["login","تسجيل الدخول","لوج إن","Please log in with your username.","سجّل الدخول باسم المستخدم الخاص بك من فضلك."],
+["settings","الإعدادات","سِتينجز","Open Settings, please.","افتح الإعدادات من فضلك."],
+["browser","المتصفح","براوزر","Open the browser.","افتح المتصفح."],
+["folder","مجلد","فولدر","Put the files in this folder.","ضع الملفات في هذا المجلد."],
+["keyboard","لوحة مفاتيح","كيبورد","The keyboard is not working.","لوحة المفاتيح لا تعمل."],
+["mouse","فأرة","ماوس","Click with the mouse.","اضغط بالفأرة."],
+["screen","شاشة","سكرين","The screen is black.","الشاشة سوداء."],
+["cable","كابل","كيبل","Check the cable, please.","افحص الكابل من فضلك."],
+["router","موجّه / راوتر","راوتر","Restart the router.","أعد تشغيل الراوتر."],
+["backup","نسخة احتياطية","باك أب","I made a backup of my files.","عملت نسخة احتياطية من ملفاتي."],
+["virus","فيروس","ڤايرس","The computer has a virus.","الجهاز به فيروس."]
 ]
 });
 
@@ -1420,7 +1492,7 @@ rule_ar:"نستخدمه للعادات والحقائق. التكوين: الف�
 ex:[["I work every day.","أعمل كل يوم."],["She reads a book.","هي تقرأ كتاباً."],["He works in a company.","هو يعمل في شركة."],["They play football on Friday.","هم يلعبون كرة القدم يوم الجمعة."],["The sun rises in the morning.","الشمس تشرق في الصباح."]]},
 {t_en:"2. Past Simple — the past tense",t_ar:"2. الماضي البسيط — زمن الماضي",
 rule_en:"Use it for finished actions. Regular verbs add -ed: worked, watched. Irregular verbs change: go → went, eat → ate, see → saw.",
-rule_ar:"نستخدمه لأفعال انتهت. الأفعال المنتظمة نضيف لها ed-: worked (عمل)، watched (شاهد). الأفعال غير المنتظمة تتغير: go ← went (ذهب)، eat ← ate (أكل)، see ← saw (رأى).",
+rule_ar:"نستخدمه لأفعال انتهت. الأفعال المنتظمة نضيف لها ed-: worked (عمل)، watched (شاهد). الأفعال غير المنتظمة تتغير: go → went (ذهب)، eat → ate (أكل)، see → saw (رأى).",
 ex:[["I worked yesterday.","عملت أمس."],["She watched TV last night.","شاهدت التلفاز الليلة الماضية."],["He went to Cairo.","ذهب إلى القاهرة."],["We ate lunch together.","أكلنا الغداء معاً."],["I saw a good film.","شاهدت فيلماً جيداً."]]},
 {t_en:"3. Future — will",t_ar:"3. المستقبل — will",
 rule_en:"Use will + verb for future plans and promises. It never changes: I will, he will, they will.",
@@ -1436,7 +1508,7 @@ rule_ar:"نضيف not بعد الفعل المساعد: I do not work (أنا ل
 ex:[["I do not eat meat.","أنا لا آكل اللحم."],["She does not like coffee.","هي لا تحب القهوة."],["I cannot swim.","لا أستطيع السباحة."],["He will not come tomorrow.","لن يأتي غداً."],["We did not go yesterday.","لم نذهب أمس."]]},
 {t_en:"6. Pronouns",t_ar:"6. الضمائر",
 rule_en:"Subject pronouns: I, you, he, she, it, we, they. Object pronouns: me, you, him, her, it, us, them. Possessive: my, your, his, her, its, our, their.",
-rule_ar:"ضمائر الفاعل: I (أنا)، you (أنت)، he (هو)، she (هي)، it (هو/هي لغير العاقل)، we (نحن)، they (هم). وضمائر المفعول: me (لي/ني)، him (له)، her (لها)، us (لنا)، them (لهم). وضمائر الملكية: my (لي)، your (لك)، his (له)، her (لها)، our (لنا)، their (لهم).",
+rule_ar:"ضمائر الفاعل: I (أنا)، you (أنت)، he (هو)، she (هي)، it (هو/هي لغير العاقل)، we (نحن)، they (هم). وضمائر المفعول: me (لي/ني)، you (أنت/لك)، him (له)، her (لها)، it (هو/هي لغير العاقل)، us (لنا)، them (لهم). وضمائر الملكية: my (لي)، your (لك)، his (له)، her (لها)، its (له/لها لغير العاقل)، our (لنا)، their (لهم).",
 ex:[["I love my family.","أحب عائلتي."],["She helps me.","هي تساعدني."],["This is his book.","هذا كتابه."],["They are our friends.","هم أصدقاؤنا."],["I gave it to her.","أعطيته لها."]]},
 {t_en:"7. Prepositions — in, on, at",t_ar:"7. حروف الجر — in, on, at",
 rule_en:"in = inside a place or a month/year: in Cairo, in May, in 2026. on = on a surface or a day: on the table, on Monday. at = a point in time or a place: at five, at home, at work.",
@@ -1446,6 +1518,79 @@ ex:[["I live in Egypt.","أسكن في مصر."],["I was born in 2000.","ولد�
 rule_en:"There is + one thing: There is a book on the table. There are + many things: There are three books. Question: Is there a bank near here?",
 rule_ar:"There is + شيء واحد: There is a book on the table (يوجد كتاب على الطاولة). There are + أشياء كثيرة: There are three books (يوجد ثلاثة كتب). والسؤال: Is there a bank near here? (هل يوجد بنك قريب من هنا؟).",
 ex:[["There is a hotel near here.","يوجد فندق قريب من هنا."],["There are many people here.","يوجد ناس كثيرون هنا."],["Is there a pharmacy near here?","هل توجد صيدلية قريب من هنا؟"],["There is no problem.","لا توجد مشكلة."],["There are two computers in the office.","يوجد جهازا كمبيوتر في المكتب."]]}
+,{t_en:"9. Present Continuous — actions happening now",t_ar:"9. المضارع المستمر — Present Continuous (أنا أفعل الآن)",
+rule_en:"Use it for something happening now or in this period. Form: am / is / are + verb + ing. Example: I am working (I am working now), She is reading (she is reading now). The Present Simple is for habits and facts; the Present Continuous is for what is happening now.",
+rule_ar:"نستخدمه لشيء يحدث الآن أو في هذه الفترة. التكوين: am / is / are + الفعل + ing. مثال: I am working (أنا أعمل الآن)، She is reading (هي تقرأ الآن). الفرق عن المضارع البسيط: البسيط للعادات والحقائق، والمستمر لما يحدث الآن.",
+ex:[["I am studying English now.","أذاكر الإنجليزية الآن."],["She is working at the moment.","هي تعمل في هذه اللحظة."],["They are playing football now.","هم يلعبون كرة القدم الآن."],["He is fixing my computer.","هو يصلّح جهاز الكمبيوتر الخاص بي."],["We are learning new words today.","نتعلم كلمات جديدة اليوم."]]},
+{t_en:"10. Articles — a / an / the",t_ar:"10. أدوات التعريف والتنكير — a / an / the",
+rule_en:"Use a before a singular noun that starts with a consonant sound (a book, a computer), and an before a singular noun that starts with a vowel sound (an apple, an hour). Use the when talking about something specific the listener knows (the book on the table). With general plurals, use no article (Books are useful).",
+rule_ar:"نستخدم a قبل اسم مفرد يبدأ بصوت ساكن (a book, a computer)، وan قبل اسم مفرد يبدأ بصوت متحرك (an apple, an hour). ونستخدم the عندما نتكلم عن شيء محدد يعرفه السامع (the book on the table = الكتاب الذي على الطاولة). وبدون أداة مع الجمع العام (Books are useful = الكتب مفيدة).",
+ex:[["I need a pen.","أحتاج قلماً."],["She eats an egg every day.","هي تأكل بيضة كل يوم."],["The computer is new.","الكمبيوتر جديد. (جهاز محدد نعرفه)"],["I work in the office.","أعمل في المكتب."],["Cats are animals.","القطط حيوانات. (عام، بلا أداة)"]]},
+{t_en:"11. Some / Any — countable and uncountable nouns",t_ar:"11. بعض وأي — some / any + المعدود وغير المعدود",
+rule_en:"Some nouns can be counted (book, computer, egg) and some cannot (water, money, information). Use some in positive sentences (I have some money), and any in negatives and questions (I do not have any money / Do you have any water?). With uncountable nouns use much (negatives and questions) and a lot of (positives): I have a lot of work / I do not have much time.",
+rule_ar:"بعض الأسماء تُعدّ (book, computer, egg) وبعضها لا يُعدّ (water, money, information). نستخدم some في الجمل المثبتة (I have some money)، وany في النفي والسؤال (I do not have any money / Do you have any water?). ومع غير المعدود نستخدم much (للنفي والسؤال) وa lot of (للإثبات): I have a lot of work / I do not have much time.",
+ex:[["I have some books.","عندي بعض الكتب."],["Do you have any questions?","هل عندك أي أسئلة؟"],["I do not have any money.","ليس معي أي مال."],["She has a lot of experience.","عندها خبرة كبيرة."],["We do not have much time.","ليس لدينا وقت كثير."]]},
+{t_en:"12. Can / Can't / Could — ability and requests",t_ar:"12. الاستطاعة والطلب — can / can't / could",
+rule_en:"can + verb (without to) means 'I am able to' or 'it is possible'. It never changes with any subject: I can, he can, they can. Negative: can't or cannot. could is for polite requests or the past: Could you help me, please?",
+rule_ar:"can + الفعل بدون to تعني «أستطيع» أو «يمكن». وهي لا تتغير مع أي فاعل: I can, he can, they can. النفي: can't أو cannot. وcould للطلب المهذب أو للماضي: Could you help me, please? (هل يمكنك مساعدتي من فضلك؟).",
+ex:[["I can speak English.","أستطيع التحدث بالإنجليزية."],["He can fix computers.","هو يستطيع إصلاح أجهزة الكمبيوتر."],["I cannot swim.","لا أستطيع السباحة."],["Can you help me, please?","هل يمكنك مساعدتي من فضلك؟"],["Could you repeat that, please?","هل يمكنك تكرار ذلك من فضلك؟"]]},
+{t_en:"13. Present Perfect — have / has + past participle",t_ar:"13. المضارع التام — Present Perfect (have / has + التصريف الثالث)",
+rule_en:"Use it for an action that happened in the past and has a result in the present, or for an experience in your life. Form: have / has + past participle (worked, gone, seen). Words that go with it: just, already, yet, ever, never. for means 'for a period' and since means 'from a point in time': I have worked here for two years / I have lived here since 2020.",
+rule_ar:"نستخدمه لفعل حدث في الماضي وله أثر في الحاضر، أو لتجربة في حياتك. التكوين: have / has + التصريف الثالث للفعل (worked, gone, seen). كلمات تدل عليه: just (للتو)، already (بالفعل)، yet (بعد)، ever (أبداً/في حياتك)، never (أبداً). وfor تعني «لمدة» وsince تعني «منذ»: I have worked here for two years / I have lived here since 2020.",
+ex:[["I have just finished my work.","أنهيت عملي للتو."],["She has already sent the email.","هي أرسلت الإيميل بالفعل."],["Have you ever visited Cairo?","هل زرت القاهرة في حياتك؟"],["I have worked here for two years.","أعمل هنا منذ سنتين."],["He has lived in Egypt since 2020.","هو يعيش في مصر منذ 2020."]]},
+{t_en:"14. Past Continuous — was / were + verb-ing",t_ar:"14. الماضي المستمر — Past Continuous (was / were + ing)",
+rule_en:"Use it for an action that was in progress at a moment in the past. Form: was / were + verb + ing. It often comes with the Past Simple: the long action in the continuous, and the short action that interrupted it in the Past Simple. Example: I was working when he called.",
+rule_ar:"نستخدمه لفعل كان مستمراً في وقت معين في الماضي. التكوين: was / were + الفعل + ing. وغالباً يأتي مع الماضي البسيط: الفعل الطويل بالمستمر، والفعل القصير الذي قطعه بالماضي البسيط. مثال: I was working when he called (كنت أعمل عندما اتصل هو).",
+ex:[["I was studying at eight o'clock.","كنت أذاكر في الثامنة."],["She was cooking when I arrived.","هي كانت تطبخ عندما وصلت."],["They were playing football yesterday.","هم كانوا يلعبون كرة القدم أمس."],["He was fixing the computer when the power went off.","هو كان يصلّح الكمبيوتر عندما انقطع التيار."],["We were waiting for the bus.","كنا ننتظر الأتوبيس."]]},
+{t_en:"15. Going to vs Will — the future",t_ar:"15. المستقبل بـ going to — والفرق عن will",
+rule_en:"Use going to + verb for a plan decided before, or for something you can see will happen soon: I am going to study tonight (a decision already made). Use will for a decision made at the moment, a promise, or an offer: I will help you (a decision now). Form: am / is / are + going to + verb.",
+rule_ar:"نستخدم going to + الفعل لخطة قررناها من قبل أو لشيء نراه سيحدث قريباً: I am going to study tonight (سأذاكر الليلة — قرار سابق). ونستخدم will لقرار لحظي أو وعد أو عرض: I will help you (سأساعدك — قرار الآن). التكوين: am / is / are + going to + الفعل.",
+ex:[["I am going to learn English this year.","سأتعلم الإنجليزية هذه السنة."],["She is going to travel tomorrow.","هي ستسافر غداً."],["We are going to fix the printer.","سنصلّح الطابعة."],["I will help you now.","سأساعدك الآن."],["It is going to rain.","ستمطر. (نرى الغيوم الآن)"]]},
+{t_en:"16. Comparatives and Superlatives — bigger / the biggest",t_ar:"16. المقارنة — Comparatives and Superlatives (أكبر / الأكبر)",
+rule_en:"For short adjectives add -er to compare two things and -est for the best of all: big → bigger → the biggest; fast → faster → the fastest. For long adjectives use more and most: more important → the most important. than means 'than' after a comparative: This computer is faster than that one. Some adjectives are irregular: good → better → the best; bad → worse → the worst.",
+rule_ar:"للصفات القصيرة نضيف er- للمقارنة بين اثنين وest- للأفضل بين الكل: big → bigger → the biggest؛ fast → faster → the fastest. وللصفات الطويلة نستخدم more وmost: more important → the most important. وكلمة than تعني «من» بعد المقارنة: This computer is faster than that one. وبعض الصفات شاذة: good → better → the best؛ bad → worse → the worst.",
+ex:[["This computer is faster than that one.","هذا الكمبيوتر أسرع من ذاك."],["English is more important than French for my job.","الإنجليزية أهم من الفرنسية لعملي."],["She is the best teacher in the school.","هي أفضل معلمة في المدرسة."],["My new phone is bigger than my old phone.","هاتفي الجديد أكبر من هاتفي القديم."],["Today is worse than yesterday.","اليوم أسوأ من أمس."]]},
+{t_en:"17. Present Perfect Continuous — have / has been + verb-ing",t_ar:"17. المضارع التام المستمر — Present Perfect Continuous",
+rule_en:"Use it for an action that started in the past and is still going on now, with the focus on how long the action itself has lasted. Form: have / has + been + verb + ing. Example: I have been studying for two hours (I started two hours ago and I am still studying). Difference from the Present Perfect Simple: the simple focuses on the result (I have written the report = I wrote it and finished), the continuous focuses on the activity and the duration.",
+rule_ar:"نستخدمه لفعل بدأ في الماضي وما زال مستمراً حتى الآن، مع التركيز على مدة الفعل نفسه. التكوين: have / has + been + الفعل + ing. مثال: I have been studying for two hours (أذاكر منذ ساعتين — وما زلت أذاكر). الفرق عن المضارع التام البسيط: البسيط يركّز على النتيجة (I have written the report = كتبت التقرير وانتهيت)، والمستمر يركّز على النشاط والمدة.",
+ex:[["I have been studying English for two hours.","أذاكر الإنجليزية منذ ساعتين."],["She has been working here since 2023.","هي تعمل هنا منذ 2023."],["They have been waiting for a long time.","هم ينتظرون منذ وقت طويل."],["He has been fixing computers all day.","هو يصلّح أجهزة الكمبيوتر طوال اليوم."],["We have been learning new words every day.","نتعلم كلمات جديدة كل يوم."]]},
+{t_en:"18. Passive Voice — is / are + past participle",t_ar:"18. المبني للمجهول — Passive Voice (is / are + التصريف الثالث)",
+rule_en:"Use it when the doer is not important or not known, and the focus is on the object. Form: am / is / are + past participle. Example: The computer is fixed every week (it does not matter who fixes it). In the past: was / were + past participle: The email was sent yesterday.",
+rule_ar:"نستخدمه عندما يكون الفاعل غير مهم أو غير معروف، ونركّز على المفعول. التكوين: am / is / are + التصريف الثالث للفعل. مثال: The computer is fixed every week (يُصلَّح الكمبيوتر كل أسبوع — لا يهم من يصلّحه). وفي الماضي: was / were + التصريف الثالث: The email was sent yesterday.",
+ex:[["The computer is repaired every month.","يُصلَّح الكمبيوتر كل شهر."],["English is spoken in many countries.","تُتحدَّث الإنجليزية في بلاد كثيرة."],["The email was sent yesterday.","أُرسل الإيميل أمس."],["The printer was fixed this morning.","أُصلحت الطابعة هذا الصباح."],["New computers are installed every year.","تُثبَّت أجهزة كمبيوتر جديدة كل سنة."]]},
+{t_en:"19. First Conditional — If + Present Simple, will",t_ar:"19. الشرط الأول — First Conditional (If + مضارع بسيط، will)",
+rule_en:"Use it for a real, possible situation in the future: if the condition happens, the result will happen. Form: If + Present Simple, will + verb. Example: If you study, you will pass. You can also reverse the two parts: You will pass if you study.",
+rule_ar:"نستخدمه لموقف حقيقي ممكن في المستقبل: إذا حدث الشرط، ستحدث النتيجة. التكوين: If + المضارع البسيط، will + الفعل. مثال: If you study, you will pass (إذا ذاكرت، ستنجح). ويمكن عكس الجملتين: You will pass if you study.",
+ex:[["If you study every day, you will learn fast.","إذا ذاكرت كل يوم، ستتعلم بسرعة."],["If I have time, I will help you.","إذا كان عندي وقت، سأساعدك."],["If the computer does not work, call IT support.","إذا لم يعمل الكمبيوتر، اتصل بالدعم الفني."],["If you save your work, you will not lose it.","إذا حفظت عملك، لن تفقده."],["If it rains, we will stay at home.","إذا أمطرت، سنبقى في البيت."]]},
+{t_en:"20. Used to — a habit in the past",t_ar:"20. العادة في الماضي — used to + الفعل",
+rule_en:"Use used to + verb for a habit or a fact that was true in the past and is not true now. Example: I used to play football (I played football before — I do not play now). Negative: did not use to. Question: Did you use to...? Note: after did the verb goes back to use without d.",
+rule_ar:"نستخدم used to + الفعل لعادة أو حقيقة كانت في الماضي ولم تعد موجودة الآن. مثال: I used to play football (كنت ألعب كرة القدم — ولم أعد ألعب). النفي: did not use to. والسؤال: Did you use to...? — انتبه: بعد did يعود الفعل إلى use بدون d.",
+ex:[["I used to live in a small village.","كنت أسكن في قرية صغيرة."],["She used to work at night.","هي كانت تعمل ليلاً."],["We used to play football every Friday.","كنا نلعب كرة القدم كل جمعة."],["I did not use to speak English.","لم أكن أتحدث الإنجليزية من قبل."],["Did you use to study at this school?","هل كنت تدرس في هذه المدرسة؟"]]}
+];
+
+/* ---------- irregular verbs: 20 common verbs (unified with the site) ---------- */
+/* format: [base, past simple, past participle, Arabic meaning] */
+const IRREGULAR=[
+["go","went","gone","يذهب"],
+["eat","ate","eaten","يأكل"],
+["see","saw","seen","يرى"],
+["come","came","come","يأتي"],
+["take","took","taken","يأخذ"],
+["give","gave","given","يعطي"],
+["write","wrote","written","يكتب"],
+["speak","spoke","spoken","يتحدث"],
+["read","read","read","يقرأ"],
+["buy","bought","bought","يشتري"],
+["bring","brought","brought","يُحضر"],
+["think","thought","thought","يفكر"],
+["find","found","found","يجد"],
+["make","made","made","يصنع"],
+["do","did","done","يفعل"],
+["have","had","had","يملك / لديه"],
+["say","said","said","يقول"],
+["get","got","got","يحصل على"],
+["leave","left","left","يغادر / يترك"],
+["send","sent","sent","يرسل"]
 ];
 
 /* ---------- IT & work English: 100+ sentences, 5 groups ---------- */
@@ -1496,17 +1641,17 @@ const WORK={
 ],
 "🔧 شرح الإصلاح":[
 ["I restarted the computer.","آي ريستارتد ذا كمبيوتر","أعدت تشغيل الكمبيوتر."],
-["I updated the driver.","آي أبديتد ذا درايڤر","حدّثت التعريف."],
+["I updated the driver.","آي أبدايتد ذا درايڤر","حدّثت التعريف."],
 ["I fixed the network cable.","آي فيكسد ذا نتورك كيبل","أصلحت كابل الشبكة."],
 ["The problem is fixed now.","ذا برابلم إز فيكسد ناو","تم إصلاح المشكلة الآن."],
 ["Please try it now.","بليز تراي إت ناو","جرّب الآن من فضلك."],
 ["It should work now.","إت شود وورك ناو","يجب أن يعمل الآن."],
 ["I changed your password.","آي تشينجد يور باسوورد","غيّرت كلمة المرور الخاصة بك."],
-["Your new password is 1234.","يور نيو باسوورد إز وَن تو ثري فور","كلمة المرور الجديدة هي 1234."],
+["Your new password is 1234.","يور نيو باسوورد إز وَن تو ثري فور","كلمة المرور الجديدة هي 1234.",["⚠️ Training example only — never say a real password aloud or write it in a message.","⚠️ هذا مثال للتدريب فقط — كلمة المرور الحقيقية لا تُقال بصوت عالٍ ولا تُكتب في رسالة أبداً."]],
 ["Please change your password later.","بليز تشينج يور باسوورد ليتر","غيّر كلمة المرور لاحقاً من فضلك."],
 ["I installed the new program.","آي إنستولد ذا نيو بروجرام","ثبّت البرنامج الجديد."],
 ["I removed the virus.","آي ريموڤد ذا ڤايرس","أزلت الفيروس."],
-["Your computer needs an update.","يور كمبيوتر نيدز آن أبديت","جهازك يحتاج تحديثاً."],
+["Your computer needs an update.","يور كمبيوتر نيدز آن أبدايت","جهازك يحتاج تحديثاً."],
 ["I backed up your files.","آي باكت أب يور فايلز","نسخت ملفاتك احتياطياً."],
 ["The printer is working now.","ذا برينتر إز ووركينج ناو","الطابعة تعمل الآن."],
 ["The internet is back.","ذا إنترنت إز باك","عاد الإنترنت."],
@@ -1557,10 +1702,43 @@ const WORK={
 ["Why do you want this job?","واي دو يو وونت ذِس جوب؟","لماذا تريد هذه الوظيفة؟"],
 ["I want to learn and grow.","آي وونت تو ليرن أند جرو","أريد أن أتعلم وأنمو."],
 ["What is your expected salary?","وَت إز يور إكسبيكتد سالاري؟","ما الراتب المتوقع لك؟"],
-["I expect fifteen thousand pounds.","آي إكسبيكت فيفتين ثاوزند باوندز","أتوقع خمسة عشر ألف جنيه."],
+["I expect fifteen thousand Egyptian pounds.","آي إكسبيكت فيفتين ثاوزند إيجيبشن باوندز","أتوقع خمسة عشر ألف جنيه مصري."],
 ["Thank you for this opportunity.","ثانك يو فور ذِس أبورتشونيتي","شكراً على هذه الفرصة."],
+["I am looking for a job in IT support.","آي آم لوكينج فور أ جوب إن آي تي سبورت","أبحث عن وظيفة في الدعم الفني."],
+["I have a bachelor's degree in Business Information Systems.","آي هاڤ أ باتشلرز ديجري إن بيزنس إنفورميشن سيستمز","لديّ بكالوريوس نظم معلومات الأعمال."],
+["I completed courses in networking.","آي كومبليتد كورسِز إن نتوركينج","أكملت دورات في الشبكات."],
+["I can work under pressure.","آي كان وورك أندر برِشر","أستطيع العمل تحت الضغط."],
+["I am ready for an interview.","آي آم رِدي فور آن إنترڤيو","أنا جاهز للمقابلة."],
+["What are the working hours?","وَت آر ذا ووركينج أورز؟","ما ساعات العمل؟"],
+["When can I start?","وِن كان آي ستارت؟","متى يمكنني البدء؟"],
+["Thank you for your time.","ثانك يو فور يور تايم","شكراً على وقتك."],
+["I look forward to hearing from you.","آي لوك فورورد تو هيرينج فروم يو","أتطلع لسماع ردك."],
+["I am available to work shifts, including nights.","آي آم أڤيلابل تو وورك شيفتس، إنكلودينج نايتس","أنا متاح للعمل في الشيفتات، بما فيها الليلية."],
 ],
 };
+
+/* ---------- CEFR Phase 0: tag every content item with its CEFR level ----------
+   Mapping basis: Oxford 3000/5000 level bands + English Grammar Profile structures.
+   A1: foundations + home/food basics. A2: everyday independence + past/future.
+   B1: work-English pocket + B1 grammar (perfect, passive, conditional).
+   B2/C1/C2 have no content yet — their tracks say so honestly. */
+var CEFR_WORD_GROUP={'🏠 البيت':'A1','🍲 الأكل':'A1','💼 الشغل':'A2','✈️ السفر':'A2','⏰ الوقت':'A1','👨‍👩‍👧‍👦 الناس':'A1','💻 الكمبيوتر والشغل':'A2'};
+var CEFR_SENT_GROUP={'🏠 في البيت':'A1','🙏 طلب المساعدة':'A1','💼 في الشغل':'A2','🛒 في المحل':'A1','🏥 في المستشفى':'A2','📞 على التليفون':'A2'};
+var CEFR_WORK_GROUP={'👋 استقبال المستخدم':'A1','🔍 السؤال عن المشكلة':'A2','🔧 شرح الإصلاح':'B1','📞📧 تليفون وإيميل':'B1','🎤 مقابلة الشغل':'B1'};
+var CEFR_GRAM=['A1','A2','A2','A1','A1','A1','A2','A1','A1','A1','A2','A2','B1','A2','A2','A2','B1','B1','B1','B1'];
+function cefrTagAll(){
+  [ALPHA,NUMBERS,DAYS,MONTHS,GREET].forEach(function(bank){bank.forEach(function(it){it.cefr='A1';});});
+  Object.keys(WORDS).forEach(function(k){WORDS[k].forEach(function(w){w.cefr=CEFR_WORD_GROUP[k]||'A1';});});
+  Object.keys(SENTENCES).forEach(function(k){SENTENCES[k].forEach(function(s){s.cefr=CEFR_SENT_GROUP[k]||'A1';});});
+  Object.keys(WORK).forEach(function(k){WORK[k].forEach(function(s){s.cefr=CEFR_WORK_GROUP[k]||'B1';});});
+  GRAMMAR.forEach(function(g,i){g.cefr=CEFR_GRAM[i]||'A1';g.ex.forEach(function(e){e.cefr=g.cefr;});});
+  if(typeof IRREGULAR!=='undefined')IRREGULAR.forEach(function(v){v.cefr='A2';});
+}
+cefrTagAll();
+function cefrTotalWords(){var n=0;Object.keys(WORDS).forEach(function(k){n+=WORDS[k].length;});return n;}
+function cefrAllGramIdx(){var a=[];for(var i=0;i<GRAMMAR.length;i++)a.push(i);return a;}
+function cefrChip(level){if(!level)return '';return '<span class="cefr-chip" data-cefr="'+level+'" title="CEFR '+level+'">'+level+'</span>';}
+
 
 const I18N={
 "الإنجليزية مع عمرو":"English with Amr",
@@ -1621,10 +1799,10 @@ var EL_CONTENT_KEY='english-learn-content-lang-v1';
 var EL_SYNC_KEY='english-learn-sync-v1';
 
 /* ---------- level maps ---------- */
-var WORD_LEVEL={'🏠 البيت':'beginner','🍲 الأكل':'beginner','💼 الشغل':'intermediate','✈️ السفر':'intermediate','⏰ الوقت':'intermediate','👨‍👩‍👧‍👦 الناس':'intermediate'};
+var WORD_LEVEL={'🏠 البيت':'beginner','🍲 الأكل':'beginner','💼 الشغل':'intermediate','✈️ السفر':'intermediate','⏰ الوقت':'intermediate','👨‍👩‍👧‍👦 الناس':'intermediate','💻 الكمبيوتر والشغل':'intermediate'};
 var SENT_LEVEL={'🏠 في البيت':'beginner','🙏 طلب المساعدة':'beginner','💼 في الشغل':'intermediate','🛒 في المحل':'intermediate','🏥 في المستشفى':'intermediate','📞 على التليفون':'intermediate'};
 /* GRAMMAR index -> 0 beginner, 1 intermediate, 2 advanced */
-var GRAMMAR_LEVEL=[0,1,1,0,0,1,1,2];
+var GRAMMAR_LEVEL=[0,1,1,0,0,0,1,0,0,0,1,1,2,1,1,1,2,2,2,2]; /* by CEFR: A1->0, A2->1, B1->2 */
 var LEVEL_NAMES={beginner:['Beginner','مبتدئ'],intermediate:['Intermediate','متوسط'],advanced:['Advanced','متقدم']};
 
 /* ---------- helpers ---------- */
@@ -1705,7 +1883,7 @@ function boxFallback(){
     ' <button class="btn secondary" type="button" onclick="elApplyContentLang()">'+L('إعادة المحاولة','Retry')+'</button></div>';
 }
 function ensureBoxes(){
-  ['alphaBox','wordGrid','sentBox','grammarBox','workBox','v2LadderBox','v2BadgeBox'].forEach(function(id){
+  ['alphaBox','wordGrid','sentBox','grammarBox','irregBox','workBox','v2LadderBox','v2BadgeBox','v2CefrBox'].forEach(function(id){
     var b=document.getElementById(id);
     if(b&&!b.innerHTML.trim())b.innerHTML=boxFallback();
   });
@@ -1725,7 +1903,7 @@ function elApplyContentLang(){
   var mc=$('top');
   if(mc){mc.lang=LANG;mc.dir=LANG==='ar'?'rtl':'ltr';}
   var fb=$('flipBtn');if(fb)fb.textContent=LANG==='en'?'عربي':'English';
-  safeRender(renderLevelRule);safeRender(renderZero,'alphaBox');safeRender(renderWords,'wordGrid');safeRender(renderSentences,'sentBox');safeRender(renderGrammar,'grammarBox');safeRender(renderWork,'workBox');safeRender(showDaily);safeRender(function(){nextSpeak(true);});if(typeof v2RenderAll==='function')safeRender(v2RenderAll,'v2LadderBox');ensureBoxes();
+  safeRender(renderLevelRule);safeRender(renderZero,'alphaBox');safeRender(renderWords,'wordGrid');safeRender(renderSentences,'sentBox');safeRender(renderGrammar,'grammarBox');safeRender(renderIrregular,'irregBox');safeRender(renderWork,'workBox');safeRender(showDaily);safeRender(function(){nextSpeak(true);});if(typeof v2RenderAll==='function')safeRender(v2RenderAll,'v2LadderBox');ensureBoxes();
   try{if(typeof window.amrStatsRender==='function')window.amrStatsRender();}catch(e){}
 }
 function elToggleContentLang(){
@@ -1758,10 +1936,10 @@ function renderProg(){
   $('statLessons').textContent=PROG.lessons;
   $('statStreak').textContent=PROG.streak;
   $('statBest').textContent=PROG.best?PROG.best+'/10':'—';
-  $('statLearned').textContent=learnedCount()+' / 302';
+  $('statLearned').textContent=learnedCount()+' / '+cefrTotalWords();
   $('statXP').textContent=PROG.xp||0;
   $('statLevel').textContent=LEVEL_NAMES[curLevel][LANG==='ar'?1:0];
-  var bar=$('progBar');if(bar)bar.style.width=Math.round(learnedCount()/302*100)+'%';
+  var bar=$('progBar');if(bar)bar.style.width=Math.round(learnedCount()/cefrTotalWords()*100)+'%';
 }
 function elResetProgress(){
   if(!confirm(L('متأكد إنك عايز تصفّر تقدّمك؟','Are you sure you want to reset your progress?')))return;
@@ -1817,7 +1995,7 @@ function elSetLevel(lv){
   var topics=levelTopics(WORD_LEVEL);if(topics.length)curWordTopic=topics[0];
   var st=levelTopics(SENT_LEVEL);if(st.length)curSentTopic=st[0];
   var wt=Object.keys(WORK);if(wt.length)curWorkTopic=wt[0];
-  safeRender(renderProg);safeRender(renderWords,'wordGrid');safeRender(renderSentences,'sentBox');safeRender(renderGrammar,'grammarBox');safeRender(renderWork,'workBox');ensureBoxes();
+  safeRender(renderProg);safeRender(renderWords,'wordGrid');safeRender(renderSentences,'sentBox');safeRender(renderGrammar,'grammarBox');safeRender(renderIrregular,'irregBox');safeRender(renderWork,'workBox');ensureBoxes();
   var zs=$('zeroSec');if(zs)zs.style.display=(lv==='beginner')?'':'none';
 }
 
@@ -1944,7 +2122,7 @@ function renderWords(){
   }
   if(topics.indexOf(curWordTopic)<0)curWordTopic=topics[0];
   $('wordTabs').innerHTML=topics.map(function(tp){
-    return '<button class="btn'+(tp===curWordTopic?' active':'')+'" type="button" onclick="curWordTopic='+jsStr(tp)+';renderWords()">'+tp+'</button>';
+    return '<button class="btn'+(tp===curWordTopic?' active':'')+'" type="button" onclick="curWordTopic='+jsStr(tp)+';renderWords()">'+tp+cefrChip(CEFR_WORD_GROUP[tp])+'</button>';
   }).join('');
   var q=($('wordSearch')?$('wordSearch').value:'').trim().toLowerCase();
   var list=[];
@@ -1958,7 +2136,7 @@ function renderWords(){
   $('wordGrid').innerHTML=list.map(function(w){
     var learned=!!LEARNED[w[0]];
     var h='<div class="flip-card'+(learned?' learned':'')+'" onclick="this.classList.toggle(\'flipped\')"><div class="flip-inner">';
-    h+='<div class="flip-face flip-front"><span class="w-en">'+esc(w[0])+'</span>'+speakBtn(w[0])+'<span class="flip-hint">'+L('دوس عشان تقلب الكارت','Tap to flip')+'</span>'+(learned?'<span class="tag">✓ '+L('اتعلمتها','Learned')+'</span>':'')+'</div>';
+    h+='<div class="flip-face flip-front"><span class="w-en">'+esc(w[0])+'</span>'+speakBtn(w[0])+cefrChip(w.cefr)+'<span class="flip-hint">'+L('دوس عشان تقلب الكارت','Tap to flip')+'</span>'+(learned?'<span class="tag">✓ '+L('اتعلمتها','Learned')+'</span>':'')+'</div>';
     h+='<div class="flip-face flip-back"><span class="w-ar">'+esc(w[1])+'</span><span class="pron">('+esc(w[2])+')</span><span class="w-ex"><span class="en">'+esc(w[3])+'</span> — '+esc(w[4])+'</span><button class="btn secondary learn-btn" type="button" onclick="toggleLearned('+jsStr(w[0])+',event)">'+(learned?'✓ '+L('اتعلمتها','Learned'):L('علّمها كمُتعلَّمة','Mark as learned'))+'</button></div>';
     return h+'</div></div>';
   }).join('');
@@ -1970,21 +2148,21 @@ function sentRows(list){
   return list.map(function(s){
     var h='<div class="wordrow"><span><span class="en">'+esc(s[0])+'</span>'+speakBtn(s[0]);
     if(LANG==='ar')h+=' <span class="pron">('+esc(s[1])+')</span>';
-    h+='</span>';
+    h+=cefrChip(s.cefr)+'</span>';
     if(LANG==='ar')h+='<span>'+esc(s[2])+'</span>';
-    return h+'</div>';
+    h+='</div>';if(s[3])h+='<div class="note">'+esc(LANG==='ar'?s[3][1]:s[3][0])+'</div>';return h;
   }).join('');
 }
 function renderSentences(){
   var topics=levelTopics(SENT_LEVEL);
   if(!topics.length){
     $('sentTabs').innerHTML='';
-    $('sentBox').innerHTML='<p class="lead">'+L('الجمل اليومية في مستويي المبتدئ والمتوسط — بدّل المستوى من فوق، أو شوف الـ 100 جملة بتاعة الشغل في المستوى المتقدم تحت.','Everyday sentences live in the Beginner and Intermediate levels — switch levels above, or see the 100 work sentences in the Advanced level below.')+'</p>';
+    $('sentBox').innerHTML='<p class="lead">'+L('الجمل اليومية في مستويي المبتدئ والمتوسط — بدّل المستوى من فوق، أو شوف الـ 110 جملة بتاعة الشغل في المستوى المتقدم تحت.','Everyday sentences live in the Beginner and Intermediate levels — switch levels above, or see the 110 work sentences in the Advanced level below.')+'</p>';
     return;
   }
   if(topics.indexOf(curSentTopic)<0)curSentTopic=topics[0];
   $('sentTabs').innerHTML=topics.map(function(tp){
-    return '<button class="btn'+(tp===curSentTopic?' active':'')+'" type="button" onclick="curSentTopic='+jsStr(tp)+';renderSentences()">'+tp+'</button>';
+    return '<button class="btn'+(tp===curSentTopic?' active':'')+'" type="button" onclick="curSentTopic='+jsStr(tp)+';renderSentences()">'+tp+cefrChip(CEFR_SENT_GROUP[tp])+'</button>';
   }).join('');
   var list=SENTENCES[curSentTopic]||[];
   $('sentBox').innerHTML='<p class="lead">'+list.length+' '+L('جملة','sentences')+'</p>'+sentRows(list);
@@ -1996,9 +2174,18 @@ function renderGrammar(){
   var rules=GRAMMAR.filter(function(g,i){return GRAMMAR_LEVEL[i]===idx;});
   $('grammarBox').innerHTML=rules.map(function(g){
     var title=LANG==='en'?g.t_en:g.t_ar, rule=LANG==='en'?g.rule_en:g.rule_ar;
-    return '<div class="card" style="margin-bottom:12px"><h3>'+esc(title)+'</h3><p>'+esc(rule)+'</p>'+
+    return '<div class="card" style="margin-bottom:12px"><h3>'+esc(title)+' '+cefrChip(g.cefr)+'</h3><p>'+esc(rule)+'</p>'+
       g.ex.map(function(e){return '<div class="wordrow"><span><span class="en">'+esc(e[0])+'</span>'+speakBtn(e[0])+'</span>'+(LANG==='ar'?'<span>'+esc(e[1])+'</span>':'')+'</div>';}).join('')+'</div>';
   }).join('');
+}
+
+function renderIrregular(){
+  var box=$('irregBox');if(!box)return;
+  box.innerHTML='<div class="card"><h3>'+L('📋 الأفعال غير المنتظمة الشائعة — احفظها كما هي','📋 Common Irregular Verbs — Memorize Them As They Are')+' '+cefrChip('A2')+'</h3>'+
+    '<p class="lead">'+L('هذه الأفعال لا تضيف ed- في الماضي؛ لها شكل خاص يجب حفظه.','These verbs do not add -ed in the past; each has its own form to memorize.')+'</p>'+
+    '<table><thead><tr><th>'+L('الفعل','Verb')+'</th><th>'+L('الماضي','Past Simple')+'</th><th>'+L('التصريف الثالث','Past Participle')+'</th><th>'+L('المعنى','Meaning')+'</th></tr></thead><tbody>'+
+    IRREGULAR.map(function(v){return '<tr><td><span class="en">'+esc(v[0])+'</span></td><td><span class="en">'+esc(v[1])+'</span></td><td><span class="en">'+esc(v[2])+'</span></td><td>'+esc(v[3])+'</td></tr>';}).join('')+
+    '</tbody></table></div>';
 }
 
 /* ---------- work English (Advanced level) ---------- */
@@ -2007,14 +2194,14 @@ function renderWork(){
   var note=$('workNote'), tabs=$('workTabs'), box=$('workBox');
   if(curLevel!=='advanced'){
     note.hidden=false;
-    note.textContent=L('إنجليزي الشغل والدعم الفني موجود في المستوى المتقدم — اختر «متقدم» من فوق عشان تشوف الـ 100 جملة.','Work and IT support English lives in the Advanced level — pick “Advanced” above to see the 100 sentences.');
+    note.textContent=L('إنجليزي الشغل والدعم الفني موجود في المستوى المتقدم — اختر «متقدم» من فوق عشان تشوف الـ 110 جملة.','Work and IT support English lives in the Advanced level — pick “Advanced” above to see the 110 sentences.');
     tabs.innerHTML='';box.innerHTML='';
     return;
   }
   note.hidden=true;
   var tps=Object.keys(WORK);
   tabs.innerHTML=tps.map(function(tp){
-    return '<button class="btn'+(tp===curWorkTopic?' active':'')+'" type="button" onclick="curWorkTopic='+jsStr(tp)+';renderWork()">'+tp+'</button>';
+    return '<button class="btn'+(tp===curWorkTopic?' active':'')+'" type="button" onclick="curWorkTopic='+jsStr(tp)+';renderWork()">'+tp+cefrChip(CEFR_WORK_GROUP[tp])+'</button>';
   }).join('');
   var list=WORK[curWorkTopic]||[];
   box.innerHTML='<p class="lead">'+list.length+' '+L('جملة','sentences')+'</p>'+sentRows(list);
@@ -2555,7 +2742,7 @@ var V2_PASS_PCT=70;
 var v2State=null;
 var v2Quiz=null; /* active quiz: {mode, qs, idx, score, rows, stepN, answered, lastOk, lastRight} */
 var v2Dict={sent:null,checked:false};
-var v2Pron={mode:'word',target:null,rec:null,listening:false};
+var v2Pron={mode:'word',target:null,rec:null,listening:false,noticeOpen:false};
 
 var V2_STAGES=[
   {n:1,en:'Stage 1 — Foundations',ar:'المرحلة 1 — الأساسيات'},
@@ -2566,17 +2753,105 @@ var V2_STAGES=[
 var V2_STEPS=[
   {n:1,stage:1,en:'First Words — Home',ar:'أول كلمات — البيت',words:['🏠 البيت'],sents:[],work:[],gram:[],mix:[['w',8]]},
   {n:2,stage:1,en:'Food & Home Life',ar:'الأكل وحياة البيت',words:['🍲 الأكل'],sents:['🏠 في البيت'],work:[],gram:[],mix:[['w',4],['s',4]]},
-  {n:3,stage:1,en:'Asking for Help + First Grammar',ar:'طلب المساعدة + أول قواعد',words:[],sents:['🙏 طلب المساعدة'],work:[],gram:[0,3,4],mix:[['s',4],['g',4]]},
+  {n:3,stage:1,en:'Asking for Help + First Grammar',ar:'طلب المساعدة + أول قواعد',words:[],sents:['🙏 طلب المساعدة'],work:[],gram:[0,3,4,8,9],mix:[['s',4],['g',4]]},
   {n:4,stage:2,en:'Work Words & At Work',ar:'كلمات الشغل وفي الشغل',words:['💼 الشغل'],sents:['💼 في الشغل'],work:[],gram:[],mix:[['w',4],['s',4]]},
   {n:5,stage:2,en:'Travel & At the Shop',ar:'السفر وفي المحل',words:['✈️ السفر'],sents:['🛒 في المحل'],work:[],gram:[],mix:[['w',4],['s',4]]},
-  {n:6,stage:2,en:'Time + Past & Future',ar:'الوقت + الماضي والمستقبل',words:['⏰ الوقت'],sents:[],work:[],gram:[1,2],mix:[['w',4],['g',4]]},
+  {n:6,stage:2,en:'Time + Past & Future',ar:'الوقت + الماضي والمستقبل',words:['⏰ الوقت'],sents:[],work:[],gram:[1,2,14],mix:[['w',3],['g',3],['v',2]]},
   {n:7,stage:3,en:'People & At the Hospital',ar:'الناس وفي المستشفى',words:['👨‍👩‍👧‍👦 الناس'],sents:['🏥 في المستشفى'],work:[],gram:[],mix:[['w',4],['s',4]]},
-  {n:8,stage:3,en:'On the Phone + Pronouns & Prepositions',ar:'على التليفون + الضمائر وحروف الجر',words:[],sents:['📞 على التليفون'],work:[],gram:[5,6],mix:[['s',4],['g',4]]},
-  {n:9,stage:3,en:'Everyday Review — Mixed',ar:'مراجعة الحياة اليومية — مختلط',words:['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس'],sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[],gram:[1,2,5,6],mix:[['w',4],['s',4],['g',2]]},
-  {n:10,stage:4,en:'Work English — Greeting & Problems',ar:'إنجليزي الشغل — الاستقبال والمشكلات',words:[],sents:[],work:['👋 استقبال المستخدم','🔍 السؤال عن المشكلة'],gram:[],mix:[['s',8]]},
-  {n:11,stage:4,en:'Work English — Fixes, Phone & Email',ar:'إنجليزي الشغل — الإصلاح والتليفون والإيميل',words:[],sents:[],work:['🔧 شرح الإصلاح','📞📧 تليفون وإيميل'],gram:[],mix:[['s',8]]},
-  {n:12,stage:4,en:'Job Interview + There is / There are',ar:'مقابلة الشغل + There is / There are',words:[],sents:[],work:['🎤 مقابلة الشغل'],gram:[7],mix:[['s',4],['g',4]]}
+  {n:8,stage:3,en:'On the Phone + Pronouns & Prepositions',ar:'على التليفون + الضمائر وحروف الجر',words:[],sents:['📞 على التليفون'],work:[],gram:[5,6,10,11],mix:[['s',4],['g',4]]},
+  {n:9,stage:3,en:'Everyday Review — Mixed',ar:'مراجعة الحياة اليومية — مختلط',words:['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس'],sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[],gram:[1,2,5,6,13,15],mix:[['w',3],['s',3],['g',2],['v',2]]},
+  {n:10,stage:4,en:'Work English — Greeting & Problems',ar:'إنجليزي الشغل — الاستقبال والمشكلات',words:['💻 الكمبيوتر والشغل'],sents:[],work:['👋 استقبال المستخدم','🔍 السؤال عن المشكلة'],gram:[],mix:[['w',3],['s',5]]},
+  {n:11,stage:4,en:'Work English — Fixes, Phone & Email',ar:'إنجليزي الشغل — الإصلاح والتليفون والإيميل',words:[],sents:[],work:['🔧 شرح الإصلاح','📞📧 تليفون وإيميل'],gram:[12],mix:[['s',5],['g',3]]},
+  {n:12,stage:4,en:'Job Interview + B1 Grammar',ar:'مقابلة الشغل + قواعد B1',words:[],sents:[],work:['🎤 مقابلة الشغل'],gram:[7,16,17,18,19],mix:[['s',4],['g',4]]}
 ];
+
+
+/* ---------- CEFR Phase 0: tracks A1-C2, placement output, level badges ---------- */
+var CEFR_LEVELS=[
+ {id:'A1',en:'A1 — Beginner',ar:'A1 — مبتدئ',target:500,canEn:'Introduce yourself and handle simple questions about home, family and food.',canAr:'عرّف بنفسك واتعامل مع أسئلة بسيطة عن البيت والعيلة والأكل.'},
+ {id:'A2',en:'A2 — Elementary',ar:'A2 — أساسي',target:1000,canEn:'Handle everyday tasks: shopping, travel, work basics and past events.',canAr:'اتعامل في مهام يومية: شراء وسفر وأساسيات الشغل وأحداث الماضي.'},
+ {id:'B1',en:'B1 — Intermediate',ar:'B1 — متوسط',target:2000,canEn:'Deal with work situations, explain problems and fixes, and handle a job interview.',canAr:'اتعامل في مواقف الشغل، اشرح المشكلات والحلول، وعدّي مقابلة شغل.'},
+ {id:'B2',en:'B2 — Upper-Intermediate',ar:'B2 — فوق المتوسط',target:3500,phase:2,canEn:'Work confidently in English: meetings, reports and detailed explanations.',canAr:'اشتغل بالإنجليزي بثقة: اجتماعات وتقارير وشرح مفصل.'},
+ {id:'C1',en:'C1 — Advanced',ar:'C1 — متقدم',target:5000,phase:3,canEn:'Professional precision: documentation, escalation and presentations.',canAr:'دقة احترافية: توثيق وتصعيد وعروض تقديمية.'},
+ {id:'C2',en:'C2 — Mastery',ar:'C2 — إتقان',target:7000,phase:3,canEn:'Near-native precision, nuance and register control.',canAr:'دقة قريبة من الناطق الأصلي وفروق دقيقة في المعنى والأسلوب.'}
+];
+var CEFR_STEP=['A1','A1','A1','A2','A2','A2','A2','A2','A2','B1','B1','B1'];
+function cefrStepLevel(n){return CEFR_STEP[n-1]||'A1';}
+function cefrStepsOf(level){var out=[];CEFR_STEP.forEach(function(l,i){if(l===level)out.push(i+1);});return out;}
+function cefrCounts(){
+  var c={};CEFR_LEVELS.forEach(function(l){c[l.id]={words:0,sents:0,work:0,gram:0,verbs:0,zero:0,learned:0,total:0};});
+  [ALPHA,NUMBERS,DAYS,MONTHS,GREET].forEach(function(b){c.A1.zero+=b.length;});
+  Object.keys(WORDS).forEach(function(k){var lv=CEFR_WORD_GROUP[k]||'A1';c[lv].words+=WORDS[k].length;
+    if(typeof LEARNED!=='undefined')WORDS[k].forEach(function(w){if(LEARNED[w[0]])c[lv].learned++;});});
+  Object.keys(SENTENCES).forEach(function(k){c[CEFR_SENT_GROUP[k]||'A1'].sents+=SENTENCES[k].length;});
+  Object.keys(WORK).forEach(function(k){c[CEFR_WORK_GROUP[k]||'B1'].work+=WORK[k].length;});
+  GRAMMAR.forEach(function(g){c[g.cefr].gram++;});
+  if(typeof IRREGULAR!=='undefined')c.A2.verbs+=IRREGULAR.length;
+  CEFR_LEVELS.forEach(function(l){var x=c[l.id];x.total=x.words+x.sents+x.work+x.gram+x.verbs+x.zero;});
+  return c;
+}
+function cefrCurrentLevel(){
+  if(v2State.placement&&v2State.placement.cefr)return v2State.placement.cefr;
+  var cur='A1';
+  CEFR_LEVELS.forEach(function(l){cefrStepsOf(l.id).forEach(function(n){if(v2StepPassed(n))cur=l.id;});});
+  return cur;
+}
+function v2PlacementCEFR(pct){
+  /* Bands mirror v2PlacementStep: <50% A1, <80% A2, >=80% B1 (highest available today). */
+  if(pct<50)return 'A1';
+  if(pct<80)return 'A2';
+  return 'B1';
+}
+function cefrPlacementNote(level){
+  if(level==='B1')return '<p>'+L('ده أعلى مستوى متاح دلوقتي — مسار B1 بتاع الشغل هو خطوتك الجاية، ومحتوى B2 جاي في المرحلة 2.','This is the highest level available today — the B1 work track is your next step, and B2 content arrives in Phase 2.')+'</p>';
+  return '';
+}
+function v2RenderCefr(){
+  var box=$('v2CefrBox');if(!box)return;
+  var counts=cefrCounts(),cur=cefrCurrentLevel();
+  var html='<div class="v2-cefr-grid">';
+  CEFR_LEVELS.forEach(function(l){
+    var steps=cefrStepsOf(l.id);
+    var passed=steps.filter(function(n){return v2StepPassed(n);}).length;
+    var pct=steps.length?Math.round(passed/steps.length*100):0;
+    var c=counts[l.id];
+    html+='<div class="v2-cefr-card'+(l.id===cur?' current':'')+'">'+
+      '<div class="v2-cefr-head">'+cefrChip(l.id)+'<b>'+esc(L(l.ar,l.en))+'</b>'+
+      (l.id===cur?'<span class="v2-cefr-here">'+L('انت هنا','You are here')+'</span>':'')+'</div>'+
+      '<p class="v2-cefr-can">'+esc(L(l.canAr,l.canEn))+'</p>'+
+      '<p class="v2-cefr-counts">'+c.words+' '+L('كلمة','words')+' · '+c.sents+' '+L('جملة','sentences')+' · '+c.work+' '+L('جملة شغل','work sentences')+' · '+c.gram+' '+L('قاعدة','grammar rules')+
+      (c.verbs?' · '+c.verbs+' '+L('فعل شاذ','irregular verbs'):'')+
+      (c.zero?' · '+c.zero+' '+L('عنصر تأسيسي','foundation items'):'')+
+      (c.learned?' · '+c.learned+' '+L('كلمة متعلمة','words learned'):'')+'</p>'+
+      (steps.length
+        ?'<div class="v2-cefr-bar"><i style="width:'+pct+'%"></i></div><p class="v2-cefr-prog">'+passed+' / '+steps.length+' '+L('خطوات ناجحة','steps passed')+' ('+L('خطوات','Steps')+' '+steps[0]+'–'+steps[steps.length-1]+')</p>'
+        :'<p class="v2-cefr-prog">'+L('المحتوى جاي في المرحلة','Content coming in Phase')+' '+l.phase+' — '+L('الهدف','target')+': '+l.target.toLocaleString()+' '+L('كلمة تراكمية','cumulative words')+'</p>')+
+      '</div>';
+  });
+  html+='</div><p class="v2-cefr-note">'+L('شارات CEFR بتثبت إتقانك لمحتوى المستوى هنا، مش نتيجة امتحان رسمي.','CEFR badges certify mastery of the level content here, not an official exam result.')+'</p>';
+  box.innerHTML=html;
+}
+
+function v2RenderPlacementResult(){
+  var box=$('v2PlaceBox');if(!box||!v2State.placement||!v2State.placement.done)return;
+  var pl=v2State.placement,rec=pl.recommended,step=v2Step(rec);
+  var opts=V2_STEPS.map(function(s){return '<option value="'+s.n+'"'+(s.n===rec?' selected':'')+'>'+L('خطوة','Step')+' '+s.n+' — '+esc(L(s.ar,s.en))+'</option>';}).join('');
+  box.innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+pl.pct+'%</p>'+
+    '<p class="v2-cefr-result">'+L('مستواك حسب CEFR','Your CEFR level')+': <b>'+pl.cefr+'</b> '+cefrChip(pl.cefr)+'</p>'+cefrPlacementNote(pl.cefr)+
+    '<p>'+L('نقترح تبدأ من','We suggest you start at')+' <b>'+L('خطوة','Step')+' '+rec+' — '+esc(L(step.ar,step.en))+'</b>. '+
+    L('الخطوات اللي قبلها هتتفتح لك للتصفح والاختبار، وشاراتها بتتكسب لما تنجح في اختباراتها.','Earlier steps open for browsing and quizzes; their badges are earned by passing their quizzes.')+'</p>'+
+    '<div class="v2-row"><button class="btn gold" type="button" onclick="v2AcceptPlacement()">'+L('ابدأ من الخطوة المقترحة','Start at the Suggested Step')+'</button></div>'+
+    '<label for="v2PlacePick">'+L('أو اختر خطوة البداية بنفسك','Or choose your starting step yourself')+'</label>'+
+    '<select id="v2PlacePick">'+opts+'</select>'+
+    '<div class="v2-row"><button class="btn secondary" type="button" onclick="v2PickPlacement()">'+L('ابدأ من اختياري','Start at My Choice')+'</button></div>';
+}
+function v2IrregQ(v,tier){
+  var pool=shuffle(IRREGULAR.filter(function(x){return x[1]!==v[1];})).slice(0,3).map(function(x){return x[1];});
+  return {kind:'verb',tier:tier||1,
+    prompt:L('ما ماضي الفعل','What is the past of')+' <span class="en">'+esc(v[0])+'</span>؟',
+    opts:shuffle(pool.concat([v[1]])),right:v[1],
+    item:{type:'w',en:v[0],ar:v[3],pron:''}};
+}
 
 function v2DefaultState(){
   return {placement:null,steps:{},placedUpTo:0,badges:{},review:[],
@@ -2639,7 +2914,7 @@ function v2SentQ(s,tier){
     item:{type:'s',en:s[0],ar:s[2],pron:s[1]}};
 }
 function v2GramQ(ex,tier){
-  var pool=v2GramExamples([0,1,2,3,4,5,6,7]);
+  var pool=v2GramExamples(cefrAllGramIdx());
   return {kind:'gram',tier:tier||1,
     prompt:L('اختر الجملة الإنجليزية الصح لمعنى:','Choose the correct English sentence for:')+' <span class="en">'+esc(ex.ar)+'</span>',
     opts:v2Opts(ex.en,pool,'en'),right:ex.en,
@@ -2664,30 +2939,32 @@ function v2BuildStepQuiz(step){
     if(kind==='w'){var ws=shuffle(v2WordsOf(step.words));for(i=0;i<count&&i<ws.length;i++)qs.push(v2WordQ(ws[i]));}
     if(kind==='s'){var ss=shuffle(v2SentsOf(step));for(i=0;i<count&&i<ss.length;i++)qs.push(v2SentQ(ss[i]));}
     if(kind==='g'){var gs=shuffle(v2GramExamples(step.gram));for(i=0;i<count&&i<gs.length;i++)qs.push(v2GramQ(gs[i]));}
+    if(kind==='v'){var vs=shuffle(IRREGULAR.slice());for(i=0;i<count&&i<vs.length;i++)qs.push(v2IrregQ(vs[i]));}
   });
   return shuffle(qs);
 }
 function v2BuildPlacement(){
   var qs=[],i;
   var begW=shuffle(v2WordsOf(['🏠 البيت','🍲 الأكل']));
-  var intW=shuffle(v2WordsOf(['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس']));
+  var intW=shuffle(v2WordsOf(['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس','💻 الكمبيوتر والشغل']));
   var begS=shuffle(v2SentsOf({sents:['🏠 في البيت','🙏 طلب المساعدة'],work:[]}));
   var intS=shuffle(v2SentsOf({sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[]}));
   var workS=shuffle(v2SentsOf({sents:[],work:Object.keys(WORK)}));
-  /* tier 1 (weight 1): 5 questions */
+  /* tier 1 = CEFR A1 (weight 1): 5 questions */
   for(i=0;i<2;i++)qs.push(v2WordQ(begW[i],1));
   qs.push(v2SentQ(begS[0],1));
-  qs.push(v2GramQ(shuffle(v2GramExamples([0,3,4]))[0],1));
+  qs.push(v2GramQ(shuffle(v2GramExamples([0,3,4,7,8,9]))[0],1));
   qs.push(v2ListenQ(begS[1],1));
-  /* tier 2 (weight 2): 5 questions */
-  for(i=0;i<2;i++)qs.push(v2WordQ(intW[i],2));
+  /* tier 2 = CEFR A2 (weight 2): 5 questions */
+  qs.push(v2WordQ(intW[0],2));
   qs.push(v2SentQ(intS[0],2));
-  qs.push(v2GramQ(shuffle(v2GramExamples([1,2]))[0],2));
+  qs.push(v2GramQ(shuffle(v2GramExamples([1,2,6,10,11,13,14,15]))[0],2));
+  qs.push(v2IrregQ(shuffle(IRREGULAR.slice())[0],2));
   qs.push(v2ReadQ(intS[1],2));
-  /* tier 3 (weight 3): 5 questions */
-  qs.push(v2WordQ(intW[2],3));
+  /* tier 3 = CEFR B1 (weight 3): 5 questions */
+  qs.push(v2WordQ(intW[1],3));
   qs.push(v2SentQ(workS[0],3));
-  qs.push(v2GramQ(shuffle(v2GramExamples([5,6,7]))[0],3));
+  qs.push(v2GramQ(shuffle(v2GramExamples([12,16,17,18,19]))[0],3));
   qs.push(v2ListenQ(workS[1],3));
   qs.push(v2ReadQ(workS[2],3));
   return qs;
@@ -2754,20 +3031,12 @@ function v2FinishPlacement(box){
   var maxW=0;v2Quiz.qs.forEach(function(q){maxW+=(q.tier||1);});
   var pct=Math.round(v2Quiz.weighted/maxW*100);
   var rec=v2PlacementStep(pct);
-  v2State.placement={done:true,pct:pct,recommended:rec,chosenStep:rec,date:v2Today()};
+  v2State.placement={done:true,pct:pct,cefr:v2PlacementCEFR(pct),recommended:rec,chosenStep:rec,date:v2Today()};
   v2State.placedUpTo=Math.max(v2State.placedUpTo,rec);
   v2SaveState();
   v2AwardBadge('placement');
-  var step=v2Step(rec);
-  var opts=V2_STEPS.map(function(s){return '<option value="'+s.n+'"'+(s.n===rec?' selected':'')+'>'+L('خطوة','Step')+' '+s.n+' — '+esc(L(s.ar,s.en))+'</option>';}).join('');
-  box.innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+pct+'%</p>'+
-    '<p>'+L('نقترح تبدأ من','We suggest you start at')+' <b>'+L('خطوة','Step')+' '+rec+' — '+esc(L(step.ar,step.en))+'</b>. '+
-    L('الخطوات اللي قبلها هتتفتح لك للتصفح والاختبار، وشاراتها بتتكسب لما تنجح في اختباراتها.','Earlier steps open for browsing and quizzes; their badges are earned by passing their quizzes.')+'</p>'+
-    '<div class="v2-row"><button class="btn gold" type="button" onclick="v2AcceptPlacement()">'+L('ابدأ من الخطوة المقترحة','Start at the Suggested Step')+'</button></div>'+
-    '<label for="v2PlacePick">'+L('أو اختر خطوة البداية بنفسك','Or choose your starting step yourself')+'</label>'+
-    '<select id="v2PlacePick">'+opts+'</select>'+
-    '<div class="v2-row"><button class="btn secondary" type="button" onclick="v2PickPlacement()">'+L('ابدأ من اختياري','Start at My Choice')+'</button></div>';
-  v2RenderLadder();
+  v2RenderPlacementResult();
+  v2RenderLadder();v2RenderCefr();
   var b=$('v2PlaceStart');if(b)b.textContent=L('أعد اختبار تحديد المستوى','Retake the Placement Test');
 }
 function v2AcceptPlacement(){v2GoToStep(v2State.placement.recommended);}
@@ -2809,7 +3078,7 @@ function v2RenderLadder(){
         :state==='current'?'▶️ '+L('خطوتك الحالية','Your current step')
         :'◐ '+L('مفتوحة — لسه ما نجحتش فيها','Open — not passed yet');
       html+='<div class="v2-step '+state+'" id="v2-step-'+s.n+'">'+
-        '<div class="v2-step-num">'+L('خطوة','Step')+' '+s.n+'</div>'+
+        '<div class="v2-step-num">'+L('خطوة','Step')+' '+s.n+' '+cefrChip(cefrStepLevel(s.n))+'</div>'+
         '<div class="v2-step-name">'+esc(L(s.ar,s.en))+'</div>'+
         '<div class="v2-step-state">'+stateTxt+'</div>'+
         (state!=='locked'?'<button class="btn '+(state==='current'?'gold':'secondary')+'" type="button" onclick="v2StartStepQuiz('+s.n+')">'+(state==='done'?L('أعد الاختبار','Retake Quiz'):L('ابدأ اختبار الخطوة','Start Step Quiz'))+'</button>':'')+
@@ -2855,7 +3124,7 @@ function v2FinishStep(box){
   }
   html+='<div class="v2-row"><button class="btn gold" type="button" onclick="v2StartStepQuiz('+n+')">'+L('حاول تاني','Try Again')+'</button></div>';
   box.innerHTML=html;
-  v2RenderLadder();
+  v2CheckBadges();v2RenderLadder();v2RenderCefr();v2RenderBadges();
 }
 
 /* ---------- badges ---------- */
@@ -2866,7 +3135,13 @@ var V2_BADGES=[
   {id:'streak-7',icon:'🔥',en:'7-Day Streak',ar:'7 أيام متتالية',howEn:'Learn 7 days in a row.',howAr:'اتعلم 7 أيام ورا بعض.'},
   {id:'dictation-ace',icon:'✍️',en:'Dictation Ace',ar:'بطل الإملاء',howEn:'Score 90% or more in 5 dictations.',howAr:'هات 90% أو أكتر في 5 إملاءات.'},
   {id:'review-master',icon:'🧠',en:'Review Master',ar:'سيد المراجعة',howEn:'Master 10 review items.',howAr:'أتقن 10 عناصر مراجعة.'},
-  {id:'voice-star',icon:'🎤',en:'Voice Star',ar:'نجم النطق',howEn:'Score 80% or more in 5 pronunciations.',howAr:'هات 80% أو أكتر في 5 محاولات نطق.'}
+  {id:'voice-star',icon:'🎤',en:'Voice Star',ar:'نجم النطق',howEn:'Score 80% or more in 5 pronunciations.',howAr:'هات 80% أو أكتر في 5 محاولات نطق.'},
+  {id:'cefr-a1',icon:'🔰',en:'CEFR A1 — Beginner',ar:'CEFR A1 — مبتدئ',howEn:'Pass Steps 1–3.',howAr:'انجح في الخطوات 1–3.'},
+  {id:'cefr-a2',icon:'⭐',en:'CEFR A2 — Elementary',ar:'CEFR A2 — أساسي',howEn:'Pass Steps 4–9.',howAr:'انجح في الخطوات 4–9.'},
+  {id:'cefr-b1',icon:'💼',en:'CEFR B1 — Work Ready',ar:'CEFR B1 — جاهز للشغل',howEn:'Pass Steps 10–12.',howAr:'انجح في الخطوات 10–12.'},
+  {id:'cefr-b2',icon:'🚀',en:'CEFR B2 — Upper-Intermediate',ar:'CEFR B2 — فوق المتوسط',howEn:'Coming with the B2 track (Phase 2).',howAr:'جاي مع مسار B2 (المرحلة 2).'},
+  {id:'cefr-c1',icon:'🏆',en:'CEFR C1 — Advanced',ar:'CEFR C1 — متقدم',howEn:'Coming with the C1 track (Phase 3).',howAr:'جاي مع مسار C1 (المرحلة 3).'},
+  {id:'cefr-c2',icon:'👑',en:'CEFR C2 — Mastery',ar:'CEFR C2 — إتقان',howEn:'Coming with the C2 track (Phase 3).',howAr:'جاي مع مسار C2 (المرحلة 3).'}
 ];
 function v2BadgeName(id){
   if(id.indexOf('step-')===0)return{icon:'🎓',name:L('شارة خطوة','Step Badge')+' '+id.slice(5),how:L('انجح في اختبار الخطوة دي.','Pass this step quiz.')};
@@ -2880,6 +3155,9 @@ function v2AwardBadge(id){
   return true;
 }
 function v2CheckBadges(){
+  if([1,2,3].every(function(n){return v2StepPassed(n);}))v2AwardBadge('cefr-a1');
+  if([4,5,6,7,8,9].every(function(n){return v2StepPassed(n);}))v2AwardBadge('cefr-a2');
+  if([10,11,12].every(function(n){return v2StepPassed(n);}))v2AwardBadge('cefr-b1');
   if((PROG.streak||0)>=7)v2AwardBadge('streak-7');
   if(v2State.stats.dictAce>=5)v2AwardBadge('dictation-ace');
   if(v2State.stats.reviewMastered>=10)v2AwardBadge('review-master');
@@ -3012,10 +3290,67 @@ function v2DictCheck(){
   v2RenderBadges();v2RenderReviewInfo();
 }
 
-/* ---------- pronunciation ---------- */
+/* ---------- pronunciation (microphone privacy) ----------
+   Privacy model (Amr's approved conditions):
+   1) The microphone starts ONLY from the user's own tap on
+      "Start Speaking" (or the explicit consent-confirmation tap).
+      Nothing here auto-starts recognition.
+   2) Before first use, a privacy notice is shown and the user must
+      explicitly confirm; declining turns the feature off. In Chrome,
+      speech recognition sends the voice to Google's servers to
+      produce text.
+   3) A saved on/off switch (localStorage) disables the feature
+      entirely across sessions; while off, no recognition can start.
+   4) No audio is recorded or stored by this app: only the transient
+      recognition transcript is scored in memory, and saved state
+      holds aggregate counters only (attempt counts, badges). */
+var EL_MIC_ENABLED_KEY='english-learn-mic-enabled-v1';
+var EL_MIC_CONSENT_KEY='english-learn-mic-consent-v1';
+var v2MicMem={enabled:null,consent:null};
+function v2MicGet(key,memKey,def){
+  if(v2MicMem[memKey]!==null)return v2MicMem[memKey];
+  try{var v=localStorage.getItem(key);if(v==='1')return true;if(v==='0')return false;}catch(e){}
+  return def;
+}
+function v2MicSet(key,memKey,val){v2MicMem[memKey]=val;try{localStorage.setItem(key,val?'1':'0');}catch(e){}}
+function v2MicEnabled(){return v2MicGet(EL_MIC_ENABLED_KEY,'enabled',true);}
+function v2MicConsented(){return v2MicGet(EL_MIC_CONSENT_KEY,'consent',false);}
+function v2MicSetEnabled(on){
+  v2MicSet(EL_MIC_ENABLED_KEY,'enabled',!!on);
+  if(!on){v2PronStop();v2Pron.noticeOpen=false;}
+  v2RenderPron();
+}
+function v2MicToggle(){v2MicSetEnabled(!v2MicEnabled());}
+function v2MicShowNotice(){
+  v2Pron.noticeOpen=true;v2RenderPron();
+  var b=$('v2MicConfirmBtn');if(b)b.focus();
+}
+function v2MicConfirm(){
+  v2MicSet(EL_MIC_CONSENT_KEY,'consent',true);
+  v2MicSet(EL_MIC_ENABLED_KEY,'enabled',true);
+  v2Pron.noticeOpen=false;v2RenderPron();v2PronStart();
+}
+function v2MicDecline(){
+  v2MicSet(EL_MIC_CONSENT_KEY,'consent',false);
+  v2Pron.noticeOpen=false;v2MicSetEnabled(false);
+}
+function v2PronStop(){
+  if(v2Pron.rec){try{v2Pron.rec.stop();}catch(e){}}
+  v2Pron.listening=false;
+}
+function v2PronResetBtn(){
+  var b=$('v2MicBtn');
+  if(b){b.disabled=false;b.classList.remove('v2-mic-listening');b.textContent=L('🎤 ابدأ الكلام','🎤 Start Speaking');b.setAttribute('onclick','v2PronListen()');}
+}
+function v2PronStopBtn(){
+  v2PronStop();v2PronResetBtn();
+  var r=$('v2PronResult');
+  if(r&&!r.innerHTML)r.innerHTML='<div class="note">'+L('وقفت الاستماع. دوس «ابدأ الكلام» لما تكون جاهز.','Listening stopped. Tap "Start Speaking" when you are ready.')+'</div>';
+}
 function v2PronSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
 function v2PronSetMode(mode){v2Pron.mode=mode;v2PronNew();}
 function v2PronNew(){
+  v2PronStop();
   var step=v2Step(v2CurrentStep());
   if(v2Pron.mode==='word'){
     var ws=v2WordsOf(step.words.length?step.words:['🏠 البيت','🍲 الأكل']);
@@ -3028,18 +3363,44 @@ function v2PronNew(){
   }
   v2RenderPron();
 }
+function v2MicSwitchHtml(){
+  var on=v2MicEnabled();
+  return '<div class="v2-mic-settings"><span class="v2-mic-settings-label" id="v2MicSwitchLabel">'+L('تفعيل الميكروفون','Enable microphone')+'</span>'+
+    '<button class="v2-switch" type="button" role="switch" aria-checked="'+(on?'true':'false')+'" aria-labelledby="v2MicSwitchLabel" id="v2MicSwitch" onclick="v2MicToggle()"><span class="v2-switch-knob"></span></button>'+
+    '<span class="v2-mic-state">'+(on?L('مفعّل','On'):L('مقفول','Off'))+'</span>'+
+    '<button class="btn secondary v2-mic-privacy-btn" type="button" onclick="v2MicShowNotice()">'+L('إشعار الخصوصية','Privacy notice')+'</button></div>';
+}
+function v2MicNoticeHtml(){
+  return '<div class="v2-mic-notice" role="alertdialog" aria-labelledby="v2MicNoticeTitle" aria-describedby="v2MicNoticeText">'+
+    '<p class="v2-mic-notice-title" id="v2MicNoticeTitle">'+L('🔒 خصوصية الميكروفون — قبل أول استخدام','🔒 Microphone privacy — before first use')+'</p>'+
+    '<p id="v2MicNoticeText">'+L('في متصفح Chrome، التعرف على الصوت بيبعت صوتك لخوادم Google عشان يحوّله لنص. التطبيق ده مش بيحفظ أي تسجيل صوتي — بيستخدم النص الناتج لحظياً لحساب نتيجتك بس. الميكروفون بيشتغل بس لما تدوس زرار البدء بنفسك، وتقدر تقفله نهائياً في أي وقت من مفتاح «تفعيل الميكروفون».','In Chrome, speech recognition sends your voice to Google\'s servers to turn it into text. This app does not store any audio recording — it uses the resulting text only momentarily to score your attempt. The microphone starts only when you tap Start yourself, and you can turn it off completely at any time with the "Enable microphone" switch.')+'</p>'+
+    '<div class="v2-row"><button class="btn gold" type="button" id="v2MicConfirmBtn" onclick="v2MicConfirm()">'+L('موافق — شغّل الميكروفون','I agree — turn on the microphone')+'</button>'+
+    '<button class="btn secondary" type="button" id="v2MicDeclineBtn" onclick="v2MicDecline()">'+L('لأ — خلي الميكروفون مقفول','No — keep the microphone off')+'</button></div></div>';
+}
 function v2RenderPron(){
   var box=$('v2PronBox');if(!box)return;
   if(!v2Pron.target)v2PronNew();
   var tg=v2Pron.target;
   var mw=$('v2PronModeWord'),ms=$('v2PronModeSent');
-  if(mw)mw.classList.toggle('gold',v2Pron.mode==='word');
-  if(ms)ms.classList.toggle('gold',v2Pron.mode==='sent');
+  if(mw){mw.classList.toggle('gold',v2Pron.mode==='word');if(typeof t==='function')mw.textContent=t('Words','كلمات');}
+  if(ms){ms.classList.toggle('gold',v2Pron.mode==='sent');if(typeof t==='function')ms.textContent=t('Sentences','جمل');}
   var html='<p class="v2-target"><span class="en">'+esc(tg.text)+'</span>'+speakBtn(tg.text)+'</p>';
   if(LANG==='ar')html+='<p><span class="pron">('+esc(tg.pron)+')</span> — '+esc(tg.ar)+'</p>';
   if(v2PronSupported()){
-    html+='<div class="v2-row"><button class="btn gold" type="button" id="v2MicBtn" onclick="v2PronListen()">'+L('🎤 ابدأ الكلام','🎤 Start Speaking')+'</button></div>'+
-      '<p class="hint">'+L('المتصفح هيطلب إذن الميكروفون أول مرة. اتكلم بعد ما الزرار يقول «بيسمعك».','Your browser will ask for microphone permission the first time. Speak after the button says "Listening".')+'</p>';
+    html+=v2MicSwitchHtml();
+    if(v2Pron.noticeOpen){
+      html+=v2MicNoticeHtml();
+    }else if(!v2MicEnabled()){
+      html+='<div class="v2-mic-off" role="status">'+L('🔇 الميكروفون مقفول من الإعدادات. شغّله من مفتاح «تفعيل الميكروفون» لو عايز تتدرب بالنطق الصوتي، أو اسمع الهدف بالسماعة وكرره بصوت عالي.','🔇 The microphone is off in settings. Turn it on with the "Enable microphone" switch to practice speaking, or listen to the target and repeat it out loud.')+'</div>';
+    }else if(v2Pron.listening){
+      html+='<div class="v2-row"><button class="btn gold v2-mic-listening" type="button" id="v2MicBtn" onclick="v2PronStopBtn()">'+L('🔴 بيسمعك… دوس للإيقاف','🔴 Listening… tap to stop')+'</button></div>';
+    }else{
+      html+='<div class="v2-row"><button class="btn gold" type="button" id="v2MicBtn" onclick="v2PronListen()">'+L('🎤 ابدأ الكلام','🎤 Start Speaking')+'</button></div>'+
+        '<p class="hint">'+(v2MicConsented()
+          ?L('المتصفح هيطلب إذن الميكروفون أول مرة. اتكلم بعد ما الزرار يقول «بيسمعك».','Your browser will ask for microphone permission the first time. Speak after the button says "Listening".')
+          :L('أول مرة: هنعرض إشعار خصوصية واضح قبل ما الميكروفون يشتغل.','First time: we will show a clear privacy notice before the microphone turns on.'))+'</p>'+
+        '<p class="hint v2-mic-privacy-line">'+L('خصوصية: في Chrome صوتك بيتبعت لـGoogle للتعرف عليه؛ التطبيق مش بيحفظ أي تسجيلات صوتية.','Privacy: in Chrome your voice is sent to Google for recognition; this app stores no audio recordings.')+'</p>';
+    }
   }else{
     html+='<div class="note">'+L('متصفحك مش بيدعم التعرف على الصوت (بيشتغل في Chrome وEdge). اسمع الجملة بالسماعة وكررها بصوت عالي 3 مرات — ده تدريب نطق كويس برضه.','Your browser does not support speech recognition (it works in Chrome and Edge). Listen with the speaker and repeat out loud 3 times — that is good pronunciation practice too.')+'</div>';
   }
@@ -3048,12 +3409,18 @@ function v2RenderPron(){
 }
 function v2PronListen(){
   if(!v2PronSupported()||v2Pron.listening)return;
+  if(!v2MicEnabled()){v2RenderPron();return;}
+  if(!v2MicConsented()){v2MicShowNotice();return;}
+  v2PronStart();
+}
+function v2PronStart(){
+  if(!v2PronSupported()||v2Pron.listening||!v2MicEnabled()||!v2MicConsented())return;
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   var rec=new SR();
   rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;
   v2Pron.rec=rec;v2Pron.listening=true;
   var btn=$('v2MicBtn');
-  if(btn){btn.disabled=true;btn.classList.add('v2-mic-listening');btn.textContent=L('🔴 بيسمعك… اتكلم دلوقتي','🔴 Listening… speak now');}
+  if(btn){btn.disabled=false;btn.classList.add('v2-mic-listening');btn.textContent=L('🔴 بيسمعك… دوس للإيقاف','🔴 Listening… tap to stop');btn.setAttribute('onclick','v2PronStopBtn()');}
   rec.onresult=function(ev){
     var transcript='';
     try{transcript=ev.results[0][0].transcript;}catch(e){}
@@ -3069,9 +3436,9 @@ function v2PronListen(){
   };
   rec.onend=function(){
     v2Pron.listening=false;
-    var b=$('v2MicBtn');if(b){b.disabled=false;b.classList.remove('v2-mic-listening');b.textContent=L('🎤 ابدأ الكلام','🎤 Start Speaking');}
+    v2PronResetBtn();
   };
-  try{rec.start();}catch(e){v2Pron.listening=false;if(btn){btn.disabled=false;btn.classList.remove('v2-mic-listening');btn.textContent=L('🎤 ابدأ الكلام','🎤 Start Speaking');}}
+  try{rec.start();}catch(e){v2Pron.listening=false;v2PronResetBtn();}
 }
 function v2PronScore(transcript){
   var target=v2NormWords(v2Pron.target.text);
@@ -3096,7 +3463,8 @@ function v2PronScore(transcript){
 /* ---------- v2 render + init hooks ---------- */
 var v2Wired=false;
 function v2RenderAll(){
-  v2RenderLadder();v2RenderBadges();v2RenderReviewInfo();
+  v2RenderLadder();v2RenderCefr();v2RenderBadges();v2RenderReviewInfo();
+  if(!v2Quiz&&v2State.placement&&v2State.placement.done)v2RenderPlacementResult();
   if(!v2Dict.sent)v2DictNew();
   v2RenderPron();
   if(v2Quiz){if(v2Quiz.answered){var q=v2Quiz.qs[v2Quiz.idx];v2ShowQ();}else v2ShowQ();}
