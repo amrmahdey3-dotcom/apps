@@ -8,6 +8,24 @@
 <p id="status">starting…</p>
 <p id="badge">badge check pending</p>
 <p id="token">token pending</p>
+<p id="exchange">exchange pending</p>
+<script>
+// diagnostic hook: capture App Check exchange responses
+(function(){
+  var of=window.fetch;
+  window.fetch=function(u,o){
+    var url=(typeof u==='string')?u:(u&&u.url)||'';
+    var p=of.apply(this,arguments);
+    if(url.indexOf('exchangeRecaptcha')>-1||url.indexOf('firebaseappcheck')>-1){
+      p.then(function(r){ r.clone().text().then(function(t){
+        var el=document.getElementById('exchange');
+        if(el) el.textContent='exchange HTTP '+r.status+': '+t.slice(0,600);
+      });});
+    }
+    return p;
+  };
+})();
+</script>
 <script>
 
 function fbConfig(){ return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: '' }; }
