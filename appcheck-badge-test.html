@@ -18,11 +18,20 @@ try{
   var ac=firebase.appCheck();
   ac.activate(new firebase.appCheck.ReCaptchaEnterpriseProvider('6LdhkDwuAAAAAAIvqWB0iUUgs8DT6rijF-_IOeUp'), true);
   st.textContent='app check activated';
-  ac.getToken(false).then(function(r){
-    document.getElementById('token').textContent='token: '+(r&&r.token?('received, length '+r.token.length):'empty');
-  }).catch(function(e){
-    document.getElementById('token').textContent='token error: '+(e&&e.message?e.message:e);
-  });
+  var tok=document.getElementById('token');
+  function tryToken(n){
+    ac.getToken(false).then(function(r){
+      tok.textContent='token attempt '+n+': '+(r&&r.token?('received, length '+r.token.length):'empty');
+    }).catch(function(e){
+      tok.textContent='token attempt '+n+' error: '+(e&&e.message?e.message:e);
+      if(n<3) setTimeout(function(){tryToken(n+1);},6000);
+    });
+  }
+  tryToken(1);
+  setTimeout(function(){
+    var g=(typeof grecaptcha!=='undefined');
+    tok.textContent+=' | grecaptcha: '+(g?('present, enterprise='+(!!grecaptcha.enterprise)):'absent');
+  },4000);
 }catch(e){ st.textContent='error: '+(e&&e.message?e.message:e); }
 function badgeCheck(){
   var b=document.querySelector('.grecaptcha-badge');
