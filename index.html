@@ -98,6 +98,14 @@ main p a{padding-block:8px}
 .amr-stats-refresh{min-height:44px;display:inline-flex;align-items:center}
 /* Compact sticky header on phones: one row, tighter gaps, brand never wraps. */
 @media(max-width:640px){header .w{gap:8px;min-block-size:56px;flex-wrap:nowrap}header button{padding-inline:10px}.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+footer .credit{margin:0 0 6px;font-size:13px;text-align:center}
+/* Footer line wraps as whole items (credit + copyright + links) so no link is ever clipped at phone widths. */
+footer .footline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:8px;row-gap:2px;text-align:center}
+footer .footline>*{min-inline-size:0}
+footer .footlink{display:inline-flex;align-items:center;column-gap:8px}
+/* Measured wrap: LinkedIn wraps alone at <=450px and WhatsApp also wraps at <=360px, leaving a separator dot at a line start. Hide only the wrapped item's dot (460/380 breakpoints add font-rendering margin); spacing carries the grouping there. */
+@media (max-width:460px){footer .footlink:last-child>span[aria-hidden]{display:none}}
+@media (max-width:380px){footer .footline{column-gap:16px}footer .footlink>span[aria-hidden]{display:none}}
 </style>
 <header><div class="w"><span class="logo">AM</span><div class="nm">Amr Mahdey <span>Apps</span><small data-i="sub"></small></div>
 <nav id="nav" aria-label="Main"></nav><button id="L" aria-label="Language">EN / ع</button><button id="T" aria-label="Theme">◐<span id="Tt"></span></button></div></header>
@@ -107,7 +115,7 @@ main p a{padding-block:8px}
 <section id="portalStats" aria-label="Statistics"><div data-amr-stats></div></section>
 <div class="bar" id="apps"><input id="q" type="search" aria-label="Search"><a class="btn" id="last" hidden></a></div>
 <div id="out" aria-live="polite"></div>
-<footer><span dir="ltr">© 2026 Amr Mahdey. All rights reserved.</span> · <a href="https://wa.me/201099163280">WhatsApp</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a></footer>
+<footer><p class="credit" dir="ltr">Developed by Amr Mahdey</p><p class="footline" dir="ltr"><span>© 2026 Amr Mahdey. All rights reserved.</span><span class="footlink"><span aria-hidden="true">·</span><a href="https://wa.me/201099163280">WhatsApp</a></span><span class="footlink"><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a></span></p></footer>
 </main>
 <script>
 const U='https://amrmahdey3-dotcom.github.io/',$=s=>document.querySelector(s),R=document.documentElement,S=localStorage;
