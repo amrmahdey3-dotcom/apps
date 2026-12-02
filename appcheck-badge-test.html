@@ -10,20 +10,42 @@
 <p id="token">token pending</p>
 <p id="exchange">exchange pending</p>
 <script>
-// diagnostic hook: capture App Check exchange responses
+// diagnostic hook v5: capture fetch + XHR to googleapis, and direct grecaptcha test
 (function(){
+  function log(t){ var el=document.getElementById('exchange'); if(el) el.textContent=t; }
   var of=window.fetch;
   window.fetch=function(u,o){
     var url=(typeof u==='string')?u:(u&&u.url)||'';
     var p=of.apply(this,arguments);
-    if(url.indexOf('exchangeRecaptcha')>-1||url.indexOf('firebaseappcheck')>-1){
-      p.then(function(r){ r.clone().text().then(function(t){
-        var el=document.getElementById('exchange');
-        if(el) el.textContent='exchange HTTP '+r.status+': '+t.slice(0,600);
-      });});
+    if(url.indexOf('googleapis')>-1||url.indexOf('appcheck')>-1){
+      p.then(function(r){ r.clone().text().then(function(t){ log('fetch '+url.slice(0,90)+' -> HTTP '+r.status+': '+t.slice(0,500)); });}).catch(function(e){ log('fetch error '+url.slice(0,90)+': '+e); });
     }
     return p;
   };
+  var xo=XMLHttpRequest.prototype.open, xs=XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open=function(m,u){ this._u=u; return xo.apply(this,arguments); };
+  XMLHttpRequest.prototype.send=function(){
+    var x=this;
+    if(x._u&&(x._u.indexOf('googleapis')>-1||x._u.indexOf('appcheck')>-1)){
+      x.addEventListener('load',function(){ log('xhr '+x._u.slice(0,90)+' -> HTTP '+x.status+': '+String(x.responseText||'').slice(0,500)); });
+      x.addEventListener('error',function(){ log('xhr error '+x._u.slice(0,90)); });
+    }
+    return xs.apply(this,arguments);
+  };
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      var el=document.getElementById('exchange');
+      try{
+        if(typeof grecaptcha!=='undefined'&&grecaptcha.enterprise){
+          grecaptcha.enterprise.ready(function(){
+            grecaptcha.enterprise.execute('6LdhkDwuAAAAAAIvqWB0iUUgs8DT6rijF-_IOeUp',{action:'badge_test'}).then(function(tok){
+              el.textContent='direct grecaptcha token: received, length '+tok.length;
+            }).catch(function(e){ el.textContent='direct grecaptcha error: '+(e&&e.message?e.message:e); });
+          });
+        } else { el.textContent='grecaptcha.enterprise absent'; }
+      }catch(e){ el.textContent='direct test exception: '+(e&&e.message?e.message:e); }
+    },5000);
+  });
 })();
 </script>
 <script>
