@@ -9,6 +9,11 @@
 <p id="badge">badge check pending</p>
 <p id="token">token pending</p>
 <p id="exchange">exchange pending</p>
+<p id="keyinfo">keyinfo pending</p>
+<script>
+try{ var k=fbConfig().apiKey; document.getElementById('keyinfo').textContent='config apiKey: starts '+k.slice(0,8)+', ends '+k.slice(-4)+', length '+k.length; }catch(e){ document.getElementById('keyinfo').textContent='keyinfo error'; }
+</script>
+
 <script>
 // diagnostic hook v5: capture fetch + XHR to googleapis, and direct grecaptcha test
 (function(){
