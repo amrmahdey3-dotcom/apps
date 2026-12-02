@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Check badge experiment</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+</head><body>
+<h1>App Check badge experiment</h1>
+<p id="status">starting…</p>
+<p id="badge">badge check pending</p>
+<p id="token">token pending</p>
+<script>
+
+function fbConfig(){ return { apiKey: '<redacted>', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: '' }; }
+var st=document.getElementById('status');
+try{
+  firebase.initializeApp(fbConfig());
+  st.textContent='firebase initialized';
+  var ac=firebase.appCheck();
+  ac.activate(new firebase.appCheck.ReCaptchaEnterpriseProvider('6LdhkDwuAAAAAAIvqWB0iUUgs8DT6rijF-_IOeUp'), true);
+  st.textContent='app check activated';
+  ac.getToken(false).then(function(r){
+    document.getElementById('token').textContent='token: '+(r&&r.token?('received, length '+r.token.length):'empty');
+  }).catch(function(e){
+    document.getElementById('token').textContent='token error: '+(e&&e.message?e.message:e);
+  });
+}catch(e){ st.textContent='error: '+(e&&e.message?e.message:e); }
+function badgeCheck(){
+  var b=document.querySelector('.grecaptcha-badge');
+  var ifr=document.querySelector('iframe[src*="recaptcha"]');
+  document.getElementById('badge').textContent='badge element: '+(b?('FOUND, visible='+(b.offsetParent!==null)+', rect='+b.getBoundingClientRect().width+'x'+b.getBoundingClientRect().height):'NOT FOUND')+' | recaptcha iframe: '+(ifr?'present':'absent');
+}
+setTimeout(badgeCheck,3000); setTimeout(badgeCheck,8000);
+</script>
+</body></html>
