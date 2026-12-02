@@ -573,8 +573,8 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
     <div class="stats">
       <div class="stat"><b>321</b><span data-en="important words with meaning and example" data-ar="كلمة مهمة بمعناها وجملة عليها">important words with meaning and example</span></div>
       <div class="stat"><b>210</b><span data-en="full everyday sentences" data-ar="جملة كاملة من الحياة اليومية">full everyday sentences</span></div>
-      <div class="stat"><b>100</b><span data-en="IT support and job interview sentences" data-ar="جملة دعم فني ومقابلات شغل">IT support and job interview sentences</span></div>
-      <div class="stat"><b>8</b><span data-en="grammar rules, explained simply" data-ar="قواعد مشروحة ببساطة">grammar rules, explained simply</span></div>
+      <div class="stat"><b>110</b><span data-en="IT support and job interview sentences" data-ar="جملة دعم فني ومقابلات شغل">IT support and job interview sentences</span></div>
+      <div class="stat"><b>20</b><span data-en="grammar rules, explained simply" data-ar="قواعد مشروحة ببساطة">grammar rules, explained simply</span></div>
     </div>
     <p class="credit">Developed by Amr Mahdey</p>
   </div>
@@ -845,15 +845,15 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
    ENGLISH LEARN — Amr Mahdey apps, round 32 (local build).
    Content source: adapted from the live English-Learn site
    (~/workspace/websites/english-learn/index.html). This app is its
-   own surface with its own content set — NOT a verbatim copy of the
-   site. The site holds more content (321 words, 110 work sentences,
-   20 grammar rules, 20 irregular verbs); this app holds its own set
-   below (letters, numbers, days, months, greetings, 302 words,
-   210 everyday sentences, 8 grammar rules, 100 work/IT sentences).
+   own surface — NOT a verbatim copy of the site — and both surfaces
+   share the same unified banks below (letters, numbers, days,
+   months, greetings, 321 words, 210 everyday sentences, 110 work/IT
+   sentences, 20 grammar rules, 20 irregular verbs).
    No word, sentence or rule below was invented here. True counts
-   (measured from this file's own data arrays, 2026-11-30):
-   words 302 (groups 52/50/50/49/51/50), everyday sentences 210 (6x35),
-   work sentences 100 (5x20), grammar rules 8, numbers 29 entries.
+   (measured from this file's own data arrays, 2026-12-02):
+   words 321 (groups 52/51/48/49/51/51/19), everyday sentences 210
+   (6x35), work sentences 110 (20/20/20/20/30), grammar rules 20,
+   numbers 29 entries.
 
    LEVEL-ASSIGNMENT RULE (Amr: ALL levels — beginner, intermediate,
    advanced). The site's content is split by this rule, never by
@@ -1877,7 +1877,7 @@ document.addEventListener('click',function(ev){
 });
 
 /* ---------- content language flip (عربي button): flips EVERYTHING ---------- */
-function safeRender(fn,boxId){try{fn();}catch(e){var b=boxId&&document.getElementById(boxId);if(b)b.innerHTML=boxFallback();}}
+function safeRender(fn,boxId){try{fn();var b=boxId&&document.getElementById(boxId);if(b)b.dataset.rendered='1';}catch(e){var b=boxId&&document.getElementById(boxId);if(b)b.innerHTML=boxFallback();}}
 function boxFallback(){
   return '<div class="note">'+L('المحتوى ما ظهرش. دوس إعادة المحاولة، ولو المشكلة فضلت حدّث الصفحة.','This content did not appear. Tap retry, and if it stays, refresh the page.')+
     ' <button class="btn secondary" type="button" onclick="elApplyContentLang()">'+L('إعادة المحاولة','Retry')+'</button></div>';
@@ -1885,7 +1885,9 @@ function boxFallback(){
 function ensureBoxes(){
   ['alphaBox','wordGrid','sentBox','grammarBox','irregBox','workBox','v2LadderBox','v2BadgeBox','v2CefrBox'].forEach(function(id){
     var b=document.getElementById(id);
-    if(b&&!b.innerHTML.trim())b.innerHTML=boxFallback();
+    if(!b||b.dataset.rendered)return; /* rendered boxes may be empty by design (level-gated) */
+    var t=b.textContent.trim();
+    if(!t||t.indexOf('جارٍ التحميل')===0)b.innerHTML=boxFallback();
   });
 }
 window.addEventListener('error',function(){setTimeout(ensureBoxes,50);});
@@ -1981,8 +1983,8 @@ function levelGrammarCount(){
 function renderLevelRule(){
   var el=$('levelRule');if(!el)return;
   var rule=L(
-    'مبتدئ: المستوى صفر (الحروف والأرقام والأيام والشهور والتحية) + مجموعتا الكلمات الأكثر يومية (البيت 52، الأكل 50 = 102 كلمة) + مجموعتا الجمل الأساسية (في البيت 35، طلب المساعدة 35 = 70 جملة) + القواعد 1 و4 و5 + اختبار الكلمات. متوسط: باقي مجموعات الكلمات الأربع (الشغل 50، السفر 49، الوقت 51، الناس 50 = 200 كلمة) + باقي جمل الحياة الأربع (في الشغل، في المحل، في المستشفى، على التليفون = 140 جملة) + القواعد 2 و3 و6 و7 + اختبار الجمل + التدريب اليومي. متقدم: كل جمل الشغل والدعم الفني (100 جملة) + القاعدة 8.',
-    'Beginner: Level Zero (letters, numbers, days, months, greetings) + the 2 most everyday word groups (Home 52, Food 50 = 102 words) + the 2 most basic sentence groups (At Home 35, Asking for Help 35 = 70 sentences) + grammar rules 1, 4, 5 + the Vocabulary Quiz. Intermediate: the other 4 word groups (Work 50, Travel 49, Time 51, People 50 = 200 words) + the other 4 everyday sentence groups (At Work, At the Shop, At the Hospital, On the Phone = 140 sentences) + grammar rules 2, 3, 6, 7 + the Sentence Quiz + daily training. Advanced: all 100 work & IT support sentences + grammar rule 8.'
+    'مبتدئ: المستوى صفر (الحروف والأرقام والأيام والشهور والتحية) + مجموعتا الكلمات الأكثر يومية (البيت 52، الأكل 48 = 100 كلمة) + مجموعتا الجمل الأساسية (في البيت 35، طلب المساعدة 35 = 70 جملة) + القواعد 1 و4 و5 و6 و8 و9 و10 + اختبار الكلمات. متوسط: باقي مجموعات الكلمات الخمس (الشغل 51، السفر 49، الوقت 51، الناس 51، الكمبيوتر والشغل 19 = 221 كلمة) + باقي جمل الحياة الأربع (في الشغل، في المحل، في المستشفى، على التليفون = 140 جملة) + القواعد 2 و3 و7 و11 و12 و14 و15 و16 + اختبار الجمل + التدريب اليومي. متقدم: كل جمل الشغل والدعم الفني (110 جملة) + القواعد 13 و17 و18 و19 و20.',
+    'Beginner: Level Zero (letters, numbers, days, months, greetings) + the 2 most everyday word groups (Home 52, Food 48 = 100 words) + the 2 most basic sentence groups (At Home 35, Asking for Help 35 = 70 sentences) + grammar rules 1, 4, 5, 6, 8, 9, 10 + the Vocabulary Quiz. Intermediate: the other 5 word groups (Work 51, Travel 49, Time 51, People 51, Computer & Work 19 = 221 words) + the other 4 everyday sentence groups (At Work, At the Shop, At the Hospital, On the Phone = 140 sentences) + grammar rules 2, 3, 7, 11, 12, 14, 15, 16 + the Sentence Quiz + daily training. Advanced: all 110 work & IT support sentences + grammar rules 13, 17, 18, 19, 20.'
   );
   el.textContent=rule;
 }
@@ -2117,7 +2119,7 @@ function renderWords(){
   if(!topics.length){
     $('wordTabs').innerHTML='';
     $('wordCount').textContent=L('لا توجد مجموعات كلمات في هذا المستوى — الكلمات في مستويي المبتدئ والمتوسط.','No word groups at this level — words live in the Beginner and Intermediate levels.');
-    $('wordGrid').innerHTML='';
+    $('wordGrid').innerHTML='<p class="lead">'+L('لا توجد مجموعات كلمات في هذا المستوى — الكلمات في مستويي المبتدئ والمتوسط.','No word groups at this level — words live in the Beginner and Intermediate levels.')+'</p>';
     return;
   }
   if(topics.indexOf(curWordTopic)<0)curWordTopic=topics[0];
@@ -2195,7 +2197,7 @@ function renderWork(){
   if(curLevel!=='advanced'){
     note.hidden=false;
     note.textContent=L('إنجليزي الشغل والدعم الفني موجود في المستوى المتقدم — اختر «متقدم» من فوق عشان تشوف الـ 110 جملة.','Work and IT support English lives in the Advanced level — pick “Advanced” above to see the 110 sentences.');
-    tabs.innerHTML='';box.innerHTML='';
+    tabs.innerHTML='';box.innerHTML='<p class="lead">'+L('جمل الشغل والدعم الفني (110 جملة) موجودة في المستوى المتقدم — بدّل المستوى من فوق عشان تشوفها.','Work & IT support sentences (110) live in the Advanced level — switch levels above to see them.')+'</p>';
     return;
   }
   note.hidden=true;
@@ -2835,6 +2837,7 @@ function v2RenderCefr(){
 function v2RenderPlacementResult(){
   var box=$('v2PlaceBox');if(!box||!v2State.placement||!v2State.placement.done)return;
   var pl=v2State.placement,rec=pl.recommended,step=v2Step(rec);
+  if(!pl.cefr){pl.cefr=v2PlacementCEFR(pl.pct||0);v2SaveState();} /* backfill CEFR for placements saved before CEFR output existed */
   var opts=V2_STEPS.map(function(s){return '<option value="'+s.n+'"'+(s.n===rec?' selected':'')+'>'+L('خطوة','Step')+' '+s.n+' — '+esc(L(s.ar,s.en))+'</option>';}).join('');
   box.innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+pl.pct+'%</p>'+
     '<p class="v2-cefr-result">'+L('مستواك حسب CEFR','Your CEFR level')+': <b>'+pl.cefr+'</b> '+cefrChip(pl.cefr)+'</p>'+cefrPlacementNote(pl.cefr)+
