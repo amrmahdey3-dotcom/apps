@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Check SDK 10.12.2 token test</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+</head><body>
+<h1>App Check 10.12.2 token test</h1>
+<p id="status">starting</p>
+<p id="token">token pending</p>
+<p id="badge">badge pending</p>
+<script>
+function fbConfig(){ return { apiKey: 'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain: 'amr-mahdey-apps.firebaseapp.com', projectId: 'amr-mahdey-apps', storageBucket: 'amr-mahdey-apps.firebasestorage.app', messagingSenderId: '95599769424', appId: '1:95599769424:web:de0ec19dfe272e9e1bde55', measurementId: '' }; }
+try{
+  firebase.initializeApp(fbConfig());
+  var ac=firebase.appCheck();
+  ac.activate(new firebase.appCheck.ReCaptchaEnterpriseProvider('6LdhkDwuAAAAAAIvqWB0iUUgs8DT6rijF-_IOeUp'), true);
+  document.getElementById('status').textContent='app check activated (SDK 10.12.2)';
+  function tryToken(n){
+    ac.getToken(false).then(function(r){
+      document.getElementById('token').textContent='token attempt '+n+': '+(r&&r.token?('received, length '+r.token.length):'empty');
+    }).catch(function(e){
+      document.getElementById('token').textContent='token attempt '+n+' error: '+(e&&e.message?e.message:e);
+      if(n<3) setTimeout(function(){tryToken(n+1);},6000);
+    });
+  }
+  tryToken(1);
+}catch(e){ document.getElementById('status').textContent='error: '+(e&&e.message?e.message:e); }
+function badgeCheck(){
+  var b=document.querySelector('.grecaptcha-badge');
+  var ifr=document.querySelector('iframe[src*="recaptcha"]');
+  document.getElementById('badge').textContent='badge element: '+(b?('FOUND, visible='+(b.offsetParent!==null)+', rect='+b.getBoundingClientRect().width+'x'+b.getBoundingClientRect().height):'NOT FOUND')+' | recaptcha iframe: '+(ifr?'present':'absent');
+}
+setTimeout(badgeCheck,3000); setTimeout(badgeCheck,9000);
+</script>
+</body></html>
