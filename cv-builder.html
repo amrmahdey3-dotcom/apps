@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#10233f">
 <title>CV Builder | Amr Mahdey</title>
 <style>
-:root{--navy:#10233f;--navy-2:#16305a;--navy-700:#1f4e8c;--gold:#ffd666;--gold-500:#e9b949;--gold-soft:#fef3c7;--gold-text:#92600a;--bg:#eef2f7;--surface:#ffffff;--surface-2:#f5f8fb;--ink:#17222e;--muted:#5b6b82;--line:#dbe2ea;--brand:#1f4e8c;--brand-2:#2e6db4;--brand-deep:#16365c;--accent:#0ea5e9;--accent-soft:#e0f2fe;--ok:#16a34a;--warn:#b45309;--bad:#dc2626;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--fs-display:22px;--fs-section:20px;--fs-card-title:16px;--fs-body:15px;--fs-label:12px;--fs-small:13px;--fs-stat-num:28px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);--shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);--shadow-lg:0 8px 28px rgba(16,24,40,.14);--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-body.dark{--brand:#60a5fa;--brand-2:#60a5fa;--brand-deep:#93c5fd;--accent:#38bdf8;--accent-soft:#0c2f45;--bg:#0b1424;--surface:#152238;--surface-2:#1b2c47;--ink:#e6edf5;--muted:#93a3b8;--line:#27394f;--gold-soft:#3a2f10;--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);--shadow-md:0 4px 18px rgba(0,0,0,.35);--shadow-lg:0 8px 28px rgba(0,0,0,.5)}
+:root{--navy:#10233f;--navy-2:#16305a;--navy-700:#1f4e8c;--gold:#ffd666;--gold-500:#e9b949;--gold-soft:#fef3c7;--gold-text:#92600a;--bg:#eef2f7;--surface:#ffffff;--surface-2:#e8eef5;--ink:#17222e;--muted:#4e5e73;--line:#9fb2c8;--line-strong:#647d9f;--input-bg:#ffffff;--brand:#1f4e8c;--brand-2:#2e6db4;--brand-deep:#16365c;--accent:#0ea5e9;--accent-soft:#e0f2fe;--ok:#067647;--good:#067647;--good-bg:#dcfae6;--warn:#b45309;--warn-bg:#fffaeb;--bad:#dc2626;--bad-bg:#fef3f2;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--fs-display:22px;--fs-section:20px;--fs-card-title:16px;--fs-body:15px;--fs-label:12px;--fs-small:13px;--fs-stat-num:28px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);--shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);--shadow-lg:0 8px 28px rgba(16,24,40,.14);--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body.dark{--brand:#60a5fa;--brand-2:#60a5fa;--brand-deep:#93c5fd;--accent:#38bdf8;--accent-soft:#0c2f45;--bg:#0b1424;--surface:#1a2c47;--surface-2:#24385a;--ink:#e6edf5;--muted:#a9bccd;--line:#718db3;--line-strong:#8fa9c9;--input-bg:#0e1a2e;--gold-soft:#3a2c07;--good-bg:#14532d;--warn-bg:#451a03;--bad-bg:#450a0a;--bad:#fca5a5;--warn:#fbbf24;--ok:#4ade80;--good:#4ade80;--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);--shadow-md:0 4px 18px rgba(0,0,0,.35);--shadow-lg:0 8px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
@@ -30,7 +30,7 @@ textarea{min-height:88px;resize:vertical}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 label{display:block;font-weight:600;margin-top:12px}
 button{cursor:pointer}
-.topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topbar{position:sticky;top:52px;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .topbar h1{color:#fff}.topbar .sub{color:#cdd8ea;font-size:.85rem}
 .num-ltr{direction:ltr;unicode-bidi:isolate}
 .cvb-plain{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:.88rem;line-height:1.7;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;max-height:320px;overflow:auto}
@@ -59,9 +59,9 @@ body.dark .btn:not(.gold):not(.secondary):not(.danger),body.dark .nav a.on{backg
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-top:14px;box-shadow:var(--shadow-sm)}
 .card>h2{display:flex;align-items:center;gap:10px;font-size:var(--fs-card-title);margin:0 0 12px;font-weight:700;letter-spacing:.1px}
 .card>h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
-section.card{scroll-margin-top:120px}
-@media(max-width:640px){section.card{scroll-margin-top:200px}}
-@media(max-width:480px){.topbar{flex-wrap:nowrap;height:64px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}.topbar>div:first-child{min-width:0!important}.topbar .sub{display:none}.topbar h1{white-space:nowrap;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis}.topbar .brand-mark{flex:none}#cvbThemeBtn,#cvbLangBtn{min-width:44px;min-height:44px;padding:0 10px;font-size:0}#cvbThemeBtn::after{content:"☾";font-size:20px;line-height:1}body.dark #cvbThemeBtn::after{content:"☀"}#cvbLangBtn::after{content:"🌐";font-size:20px;line-height:1}}
+section.card{scroll-margin-top:162px}
+@media(max-width:640px){section.card{scroll-margin-top:124px}}
+@media(max-width:640px){.topbar{flex-wrap:nowrap;height:64px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}.topbar>div:first-child{min-width:0!important}.topbar .sub{display:none}.topbar h1{white-space:nowrap;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis}.topbar .brand-mark{flex:none}#cvbThemeBtn,#cvbLangBtn{min-width:44px;min-height:44px;padding:0 10px;font-size:0}#cvbThemeBtn::after{content:"☾";font-size:20px;line-height:1}body.dark #cvbThemeBtn::after{content:"☀"}#cvbLangBtn::after{content:"🌐";font-size:20px;line-height:1}}
 .hint{color:var(--muted);font-size:.92rem;line-height:1.7}
 .row{display:grid;grid-template-columns:1fr;gap:0 12px}
 @media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
@@ -472,10 +472,68 @@ body.dark .amr-dd-check{color:var(--gold)}
 @keyframes amrDdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes amrDdInUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
+
+/* Contrast, selected-state and touch-target rules (audit-final).
+   Selected controls use a gold ring plus a check badge in both themes;
+   text stays on a navy surface in dark mode and a pale gold surface in
+   light mode, so labels keep a contrast ratio above 4.5:1. */
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:var(--line-strong)}
+body.dark input:not([type=checkbox]):not([type=radio]),body.dark select,body.dark textarea{background:#0e1a2e}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #0369a1;outline-offset:2px}
+body.dark input:focus-visible,body.dark select:focus-visible,body.dark textarea:focus-visible,body.dark button:focus-visible,body.dark a:focus-visible,body.dark summary:focus-visible,body.dark [tabindex]:focus-visible{outline-color:#38bdf8}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:#0369a1}
+body.dark input:not([type=checkbox]):not([type=radio]):focus,body.dark select:focus,body.dark textarea:focus{border-color:#38bdf8}
+body.dark .btn:not(.gold):not(.secondary):not(.danger):not(.active){box-shadow:inset 0 0 0 1px #7db4fb,var(--shadow-sm)}
+.btn.gold{box-shadow:inset 0 0 0 1px #92600a,var(--shadow-sm)}
+body.dark .btn.gold{background:#ffd666;border-color:#ffd666;color:#17202e;box-shadow:inset 0 0 0 1px #92600a,var(--shadow-sm)}
+body.dark .btn.gold:hover{background:#ffd666;border-color:#ffd666}
+body.dark .btn.secondary{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong);box-shadow:none}
+body.dark .btn.secondary:hover{background:var(--surface-2)}
+body.dark .btn.danger{background:var(--surface);color:#fca5a5;border-color:#fca5a5;box-shadow:none}
+body.dark .btn.danger:hover{background:var(--bad-bg)}
+body.dark .btn-ghost{color:#93c5fd;border-color:#60a5fa;background:var(--surface)}
+body.dark .btn-danger{color:#fca5a5;border-color:#fca5a5;background:var(--surface)}
+/* Selected: gold ring + check badge (never a full gold fill). */
+.btn.active,.tabs .btn.active,.nav a.on{background:#fdf3d7;color:#17202e;border-color:#b97e10;box-shadow:inset 0 0 0 2px #b97e10,var(--shadow-sm)}
+.btn.active::after,.tabs .btn.active::after,.nav a.on::after{content:"\2713";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ffd666;color:#17202e;font-size:12px;font-weight:800;line-height:1;box-shadow:inset 0 0 0 1px #b97e10;flex:none}
+body.dark .btn.active,body.dark .tabs .btn.active,body.dark .nav a.on{background:#2e3d5c;color:#eef4fb;border-color:#ffd666;box-shadow:inset 0 0 0 2px #ffd666,var(--shadow-sm)}
+body.dark .btn.active:not(.gold):not(.secondary):not(.danger){background:#2e3d5c;border-color:#ffd666}
+body.dark .btn.active:hover,body.dark .tabs .btn.active:hover,body.dark .nav a.on:hover{background:#2e3d5c}
+.nav a{border-color:var(--line-strong)}
+.lang-menu .menu{border-color:var(--line-strong)}
+body.dark .lang-menu .menu button:hover{background:var(--surface-2)}
+body.dark a{color:#93c5fd}
+body.dark .nav a{color:var(--ink)}
+body.dark a.btn{color:#fff}
+body.dark a.btn.gold{color:#17202e}
+body.dark footer a,body.dark .amui-portal-btn a,body.dark a#backLink{color:#ffd666}
+.card{border-color:var(--line)}
+.progress{border-color:var(--line-strong)}
+.progress i,.progress>*{background:linear-gradient(90deg,#1f4e8c,#0284c7)}
+body.dark .progress i,body.dark .progress>*{background:linear-gradient(90deg,#60a5fa,#38bdf8)}
+.chip{border-color:var(--line-strong)}
+.cvb-plain{border-color:var(--line-strong)}
+.cv-doc{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+#cvbStickyBar{border-top-color:var(--line-strong);box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+.amr-dd-btn,.amr-dd-pop,.amr-dd-search{border-color:var(--line-strong)}
+/* Table gridlines follow the line token (dark value keeps >=3:1 on card surfaces). */
+table th,table td{border-color:var(--line)}
+/* Touch targets: chips, portal link and inline links reach a comfortable tap area. */
+.chip{min-height:44px}
+.chip button{min-width:44px;min-height:44px;padding:10px 12px}
+.amr-stats-refresh{min-height:44px}
+.amui-portal-btn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px}
+p.hint a,.cvb-country-note a,footer a,.credit a{padding-block:10px;padding-inline:4px}
+input[type="checkbox"]{width:24px;height:24px;flex:none}
+label:has(input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-height:44px}
+/* Compact section nav on phones: one horizontally scrollable row. */
+@media(max-width:640px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}}
 </style>
+
 </head>
 <body>
-<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:9px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none">← البوابة · Portal</a></div>
+<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:4px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none">← البوابة · Portal</a></div>
 <header class="topbar">
   <div style="flex:1;min-width:200px">
     <div style="display:flex;align-items:center;gap:12px"><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg><h1 data-i18n="appTitle" data-en="CV Builder" data-ar="باني السيرة الذاتية">CV Builder</h1></div>
@@ -2474,6 +2532,13 @@ function cvbRemovePin() {
 }
 function cvbUnlock() {
   var inp = $('cvbPinInput'); if (!inp) return;
+  /* No PIN set (e.g. a stale fail-only state): nothing to unlock. Never
+     persist fail-state without a hash, or the app could lock permanently. */
+  if (!cvbPinHas()) {
+    try { sessionStorage.setItem('cvb-unlocked', '1'); } catch (e) {}
+    var ov0 = $('pinOverlay'); if (ov0) ov0.hidden = true;
+    return;
+  }
   if (cvbPinLockedLeft() > 0) { cvbPinShowLockout(); return; }
   var pin = (inp.value || '').trim();
   var st = cvbPinState();
@@ -3090,7 +3155,7 @@ function cvbInit() {
   var pinInp = $('cvbPinInput');
   if (pinInp) pinInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cvbUnlock(); } });
   var locked = false;
-  try { locked = !!localStorage.getItem(CVB_PIN_KEY) && sessionStorage.getItem('cvb-unlocked') !== '1'; } catch (e) {}
+  try { locked = cvbPinHas() && sessionStorage.getItem('cvb-unlocked') !== '1'; } catch (e) {}
   var ov = $('pinOverlay');
   if (ov) ov.hidden = !locked;
   ['click', 'keydown', 'touchstart', 'input'].forEach(function (ev) { document.addEventListener(ev, function () { cvbResetIdleTimer(); }, true); });
@@ -4038,6 +4103,48 @@ render();
 
   enhanceAll(document);
 })();
+/* PIN button state, file-input label and nav scrollspy. */
+(function(){
+  "use strict";
+  /* 1) Remove PIN was a silent no-op when no PIN existed. Disable it then. */
+  function refreshPinButtons(){
+    var has=false;try{has=!!localStorage.getItem(CVB_PIN_KEY);}catch(e){}
+    document.querySelectorAll('button[onclick="cvbRemovePin()"]').forEach(function(b){
+      b.disabled=!has;
+      b.title=has?"":(document.documentElement.lang==="ar"?"لا يوجد رقم سري محفوظ":"No PIN is saved");
+    });
+  }
+  ["cvbSetPin","cvbRemovePin"].forEach(function(name){
+    var orig=window[name];if(typeof orig!=="function")return;
+    /* PIN hashing is async (crypto.subtle), so refresh again after it lands. */
+    window[name]=function(){var r=orig.apply(this,arguments);refreshPinButtons();setTimeout(refreshPinButtons,600);return r;};
+  });
+  /* 2) The hidden JSON file input had no accessible name. */
+  function labelFileInput(){
+    var f=document.getElementById("cbJsonFile");
+    if(f)f.setAttribute("aria-label",document.documentElement.lang==="ar"?"استيراد السير من ملف JSON":"Import CVs from a JSON file");
+  }
+  var setLangOrig=window.cvbSetLang;
+  if(typeof setLangOrig==="function"){
+    window.cvbSetLang=function(l){var r=setLangOrig.apply(this,arguments);refreshPinButtons();labelFileInput();return r;};
+  }
+  /* 3) Nav selected state: #cvbNav a.on was styled but never applied (no
+        scrollspy). Highlight the section currently in view. */
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('#cvbNav a[href^="#"]'));
+    if(!links.length||!("IntersectionObserver" in window))return;
+    var byId={};links.forEach(function(a){byId[a.getAttribute("href").slice(1)]=a;});
+    function mark(id){links.forEach(function(a){a.classList.toggle("on",a===byId[id]);});}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting)mark(e.target.id);});
+    },{rootMargin:"-30% 0px -60% 0px"});
+    Object.keys(byId).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+    links.forEach(function(a){a.addEventListener("click",function(){mark(a.getAttribute("href").slice(1));});});
+  })();
+  refreshPinButtons();labelFileInput();
+})();
 </script>
+
+
 </body>
 </html>

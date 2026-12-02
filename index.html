@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://amrmahdey3-dotcom.github.io/apps/og-image.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#fff,#131c31);--ink:light-dark(#14213d,#eaf0ff);--mut:light-dark(#5b6785,#9aa8c7);--line:light-dark(#e3e8f2,#223051);--acc:light-dark(#2563eb,#60a5fa);--acc2:light-dark(#7c3aed,#a78bfa);--g:clamp(12px,2vw,20px)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#ffffff,#1a2745);--ink:light-dark(#14213d,#eaf0ff);--mut:light-dark(#5b6785,#9aa8c7);--line:light-dark(#b9c8dc,#55779f);--acc:light-dark(#2563eb,#60a5fa);--acc2:light-dark(#7c3aed,#a78bfa);--g:clamp(12px,2vw,20px)}
 [data-t=dark]{color-scheme:dark}[data-t=light]{color-scheme:light}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 body{font:16px/1.6 system-ui,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
@@ -22,14 +22,14 @@ a{color:inherit;text-decoration:none;overflow-wrap:break-word}:focus-visible{out
 .w{max-inline-size:1200px;margin-inline:auto;padding-inline:var(--g)}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-block-end:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:12px;min-block-size:64px}
-.logo{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800}
+.logo{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800}
 .nm{font-weight:700;line-height:1.2}.nm small{display:block;color:var(--mut);font-weight:400;font-size:12px}
 button,.btn{font:inherit;white-space:nowrap;min-block-size:44px;padding-inline:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;font-weight:600}
+.btn.p{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;font-weight:600}
 nav{display:flex;gap:4px;margin-inline:16px auto}
 nav a{display:flex;align-items:center;gap:8px;min-block-size:44px;padding-inline:10px;border-radius:999px;color:var(--mut);font:600 14px system-ui;transition:.2s}
-nav a:hover{background:var(--line);color:var(--ink)}
-nav a[aria-current]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+nav a:hover{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink)}
+nav a[aria-current]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:light-dark(#1d4ed8,#93c5fd)}
 nav svg{inline-size:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--g);align-items:center;padding-block:clamp(28px,6vw,64px)}
 h1{font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.15;margin-block-end:12px}
@@ -50,6 +50,15 @@ nav a{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;border
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* --- ERRORS-FIX item 23 (2026-11-30): the 2 footer links measured under 44px at 390px --- */
 footer a{display:inline-flex;align-items:center;min-height:44px}
+/* Card separation, search placeholder, current-nav ring, anchor offset, empty-search note. */
+.st div,.c{box-shadow:0 1px 3px rgba(11,18,32,.12),0 6px 18px rgba(11,18,32,.07)}
+#q::placeholder{color:var(--mut);opacity:1}
+nav a[aria-current]{box-shadow:inset 0 0 0 2px var(--acc)}
+.c i{font-weight:700}
+#apps,#statsAll,#portalStats{scroll-margin-top:76px}
+.none{color:var(--mut);padding:24px 4px;font-size:15px}
+/* Inline text links get a taller tap area without changing line flow. */
+main p a{padding-block:8px}
 /* Portal stats dashboard: snippet CSS mapped to portal theme vars. */
 .amr-stats{--brand:var(--acc);--muted:var(--mut);--surface-2:var(--card);--gold-500:#e9b949;--gold:#ffd666;--navy-700:#10233f;--navy-900:#10233f;--accent:var(--acc);--gold-soft:light-dark(#fef3c7,#2a2110)}
 /* Amr Mahdey Stats v2 — navy/gold dashboard; colours come from each file's theme vars, so light/dark follow the app. */
@@ -86,6 +95,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
 @media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
 #portalStats{margin-block:8px 4px}
+.amr-stats-refresh{min-height:44px;display:inline-flex;align-items:center}
+/* Compact sticky header on phones: one row, tighter gaps, brand never wraps. */
+@media(max-width:640px){header .w{gap:8px;min-block-size:56px;flex-wrap:nowrap}header button{padding-inline:10px}.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <header><div class="w"><span class="logo">AM</span><div class="nm">Amr Mahdey <span>Apps</span><small data-i="sub"></small></div>
 <nav id="nav" aria-label="Main"></nav><button id="L" aria-label="Language">EN / ع</button><button id="T" aria-label="Theme">◐<span id="Tt"></span></button></div></header>
@@ -94,7 +106,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <div class="st" id="statsAll"><div><b>2,198</b><span data-i="s1"></span></div><div><b>32</b><span data-i="s2"></span></div><div><b>14</b><span data-i="s3"></span></div><div><b>0 $</b><span data-i="s4"></span></div></div></section>
 <section id="portalStats" aria-label="Statistics"><div data-amr-stats></div></section>
 <div class="bar" id="apps"><input id="q" type="search" aria-label="Search"><a class="btn" id="last" hidden></a></div>
-<div id="out"></div>
+<div id="out" aria-live="polite"></div>
 <footer><span dir="ltr">© 2026 Amr Mahdey. All rights reserved.</span> · <a href="https://wa.me/201099163280">WhatsApp</a> · <a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a></footer>
 </main>
 <script>
@@ -113,18 +125,18 @@ about|Portfolio|personal-portfolio/|شاهد أعمالي ومشاريعي|See m
 const G={learn:['تعلّم','Learn'],hire:['التوظيف','Get hired'],work:['العمل','Work'],about:['عني','About me']};
 // icon path|href|arabic|english
 const N=[['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','#apps','التطبيقات','Apps'],['M4 20V10M10 20V4M16 20v-7M22 20H2','#portalStats','الإحصائيات','Statistics']];
-const D={ar:{sub:'أدوات عملية من دون خادم أو حساب',h:'من التعلّم إلى أول راتب',p:'تطبيقات ومواقع تعمل في المتصفح. بياناتك على جهازك. ابدأ من الأسفل: NetTools أولاً، ثم Job Hunt Hub.',cta:'شاهد الأدوات',s1:'سؤال CCNA',s2:'تبويب في تطبيق الموارد',s3:'موضوع',s4:'مجاني',ph:'ابحث عن أداة…',last:'تابع: '},
-en:{sub:'Practical tools, no server, no account',h:'From learning to your first salary',p:'Apps and sites that run in your browser. Your data stays on your device. Start below: NetTools first, then the Job Hunt Hub.',cta:'See the tools',s1:'CCNA questions',s2:'tabs in the HR app',s3:'topics',s4:'free to use',ph:'Search tools…',last:'Continue: '}};
+const D={ar:{sub:'أدوات عملية من دون خادم أو حساب',h:'من التعلّم إلى أول راتب',p:'تطبيقات ومواقع تعمل في المتصفح. بياناتك على جهازك. ابدأ من الأسفل: NetTools أولاً، ثم Job Hunt Hub.',cta:'شاهد الأدوات',s1:'سؤال CCNA',s2:'تبويب في تطبيق الموارد',s3:'موضوع',s4:'مجاني',ph:'ابحث عن أداة…',last:'تابع: ',qa:'ابحث',na:'الرئيسية',la:'اللغة',none:'لا توجد أدوات مطابقة لبحثك.'},
+en:{sub:'Practical tools, no server, no account',h:'From learning to your first salary',p:'Apps and sites that run in your browser. Your data stays on your device. Start below: NetTools first, then the Job Hunt Hub.',cta:'See the tools',s1:'CCNA questions',s2:'tabs in the HR app',s3:'topics',s4:'free to use',ph:'Search tools…',last:'Continue: ',qa:'Search',na:'Main',la:'Language',none:'No tools match your search.'}};
 let lg=S.lg||(navigator.language.startsWith('ar')?'ar':'en'),th=R.dataset.t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 function tlab(){const to=th=='dark'?'light':'dark',t=lg=='ar'?(to=='dark'?'وضع داكن':'وضع فاتح'):(to=='dark'?'Dark mode':'Light mode');$('#Tt').textContent=t;$('#T').setAttribute('aria-label',t)}
 function draw(){const i=lg=='ar'?0:1,q=$('#q').value.toLowerCase(),d=D[lg];R.lang=lg;R.dir=i?'ltr':'rtl';
-document.querySelectorAll('[data-i]').forEach(e=>e.textContent=d[e.dataset.i]);$('#q').placeholder=d.ph;
-$('#nav').innerHTML=N.map((n,k)=>`<a href="${k?U+'apps/'+n[1]:n[1]}"${k?'':' aria-current=page'}><svg viewBox="0 0 24 24"><path d="${n[0]}"/></svg><span>${n[2+i]}</span></a>`).join('');
-$('#out').innerHTML=Object.keys(G).map(g=>{const l=A.filter(a=>a[0]==g&&a.join().toLowerCase().includes(q));
-return l.length?`<h2>${G[g][i]}</h2><div class=g>${l.map(a=>`<a class=c href="${U+a[2]}" data-n="${a[1]}"><h3>${a[1]}</h3><p>${a[3+i]}</p><i>↗</i></a>`).join('')}</div>`:''}).join('');
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=d[e.dataset.i]);$('#q').placeholder=d.ph;$('#q').setAttribute('aria-label',d.qa);$('#nav').setAttribute('aria-label',d.na);$('#L').setAttribute('aria-label',d.la);
+$('#nav').innerHTML=N.map((n,k)=>`<a href="${n[1]}"${k?'':' aria-current=page'}><svg viewBox="0 0 24 24"><path d="${n[0]}"/></svg><span>${n[2+i]}</span></a>`).join('');
+const _h=Object.keys(G).map(g=>{const l=A.filter(a=>a[0]==g&&a.join().toLowerCase().includes(q));
+return l.length?`<h2>${G[g][i]}</h2><div class=g>${l.map(a=>`<a class=c href="${U+a[2]}" data-n="${a[1]}"><h3>${a[1]}</h3><p>${a[3+i]}</p><i aria-hidden="true">↗</i></a>`).join('')}</div>`:''}).join('');$('#out').innerHTML=_h||'<p class=none role=status>'+d.none+'</p>';
 const s=A.find(a=>a[1]==S.last),b=$('#last');b.hidden=!s;if(s){b.textContent=d.last+s[1];b.href=U+s[2]}tlab();try{window.amrStatsRender&&amrStatsRender()}catch(e){}}
-$('#out').onclick=e=>{const c=e.target.closest('.c');if(c)S.last=c.dataset.n};
-$('#q').oninput=draw;$('#L').onclick=()=>{lg=lg=='ar'?'en':'ar';S.lg=lg;draw()};
+$('#out').onclick=e=>{const c=e.target.closest('.c');if(c){S.last=c.dataset.n;draw()}};
+$('#nav').onclick=e=>{const a=e.target.closest('a');if(!a)return;document.querySelectorAll('#nav a').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page')};$('#q').oninput=draw;$('#L').onclick=()=>{lg=lg=='ar'?'en':'ar';S.lg=lg;draw()};
 $('#T').onclick=()=>{th=th=='dark'?'light':'dark';R.dataset.t=th;tlab()};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();$('#q').focus()}});draw();
 </script>
