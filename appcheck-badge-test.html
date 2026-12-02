@@ -11,7 +11,9 @@
 <p id="exchange">exchange pending</p>
 <p id="keyinfo">keyinfo pending</p>
 <script>
-try{ var k=fbConfig().apiKey; document.getElementById('keyinfo').textContent='config apiKey: starts '+k.slice(0,8)+', ends '+k.slice(-4)+', length '+k.length; }catch(e){ document.getElementById('keyinfo').textContent='keyinfo error'; }
+window.addEventListener('load',function(){ setTimeout(function(){
+  try{ var k=fbConfig().apiKey; document.getElementById('keyinfo').textContent='config apiKey: starts '+k.slice(0,8)+', ends '+k.slice(-4)+', length '+k.length; }catch(e){ document.getElementById('keyinfo').textContent='keyinfo error: '+(e&&e.message?e.message:e); }
+},1500); });
 </script>
 
 <script>
@@ -23,7 +25,7 @@ try{ var k=fbConfig().apiKey; document.getElementById('keyinfo').textContent='co
     var url=(typeof u==='string')?u:(u&&u.url)||'';
     var p=of.apply(this,arguments);
     if(url.indexOf('googleapis')>-1||url.indexOf('appcheck')>-1){
-      p.then(function(r){ r.clone().text().then(function(t){ log('fetch '+url.slice(0,90)+' -> HTTP '+r.status+': '+t.slice(0,500)); });}).catch(function(e){ log('fetch error '+url.slice(0,90)+': '+e); });
+      p.then(function(r){ r.clone().text().then(function(t){ var km=url.match(/[?&]key=([^&]+)/); var kf=km?(' keyparam starts '+km[1].slice(0,8)+' ends '+km[1].slice(-4)+' len '+km[1].length):' no keyparam'; log('fetch '+url.slice(0,90)+kf+' -> HTTP '+r.status+': '+t.slice(0,400)); });}).catch(function(e){ log('fetch error '+url.slice(0,90)+': '+e); });
     }
     return p;
   };
