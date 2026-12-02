@@ -71,7 +71,7 @@ body.dark .en{color:#8db4f2}
 .pron{color:var(--muted);font-size:.9rem}
 .wordrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap;align-items:baseline}
 .wordrow:last-child{border-bottom:0}
-.speak{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:8px;padding:2px 10px;cursor:pointer;font-family:inherit;font-size:.85rem;min-height:32px}
+.speak{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:8px;padding:2px 10px;cursor:pointer;font-family:inherit;font-size:.85rem;min-height:44px}
 .note{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
 .quiz-q{font-weight:700;font-size:1.05rem;margin-bottom:12px}
 .opt{display:block;width:100%;text-align:start;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--ink);min-height:44px}
@@ -2118,7 +2118,7 @@ function renderWords(){
   var topics=levelTopics(WORD_LEVEL);
   if(!topics.length){
     $('wordTabs').innerHTML='';
-    $('wordCount').textContent=L('لا توجد مجموعات كلمات في هذا المستوى — الكلمات في مستويي المبتدئ والمتوسط.','No word groups at this level — words live in the Beginner and Intermediate levels.');
+    $('wordCount').textContent='0 '+L('كلمة','words')+' — 0 '+L('متعلمة','learned')+' · '+L('المستوى','Level')+': '+LEVEL_NAMES[curLevel][LANG==='ar'?1:0];
     $('wordGrid').innerHTML='<p class="lead">'+L('لا توجد مجموعات كلمات في هذا المستوى — الكلمات في مستويي المبتدئ والمتوسط.','No word groups at this level — words live in the Beginner and Intermediate levels.')+'</p>';
     return;
   }
@@ -2810,6 +2810,7 @@ function cefrPlacementNote(level){
 }
 function v2RenderCefr(){
   var box=$('v2CefrBox');if(!box)return;
+  box.dataset.rendered='1'; /* self-mark: direct callers bypass safeRender */
   var counts=cefrCounts(),cur=cefrCurrentLevel();
   var html='<div class="v2-cefr-grid">';
   CEFR_LEVELS.forEach(function(l){
@@ -3070,6 +3071,7 @@ function v2StepState(n){
 }
 function v2RenderLadder(){
   var box=$('v2LadderBox');if(!box)return;
+  box.dataset.rendered='1'; /* self-mark: direct callers bypass safeRender */
   var html='';
   V2_STAGES.forEach(function(st){
     html+='<div class="v2-stage">'+esc(L(st.ar,st.en))+'</div><div class="v2-steps">';
@@ -3168,6 +3170,7 @@ function v2CheckBadges(){
 }
 function v2RenderBadges(){
   var box=$('v2BadgeBox');if(!box)return;
+  box.dataset.rendered='1'; /* self-mark: direct callers bypass safeRender */
   v2CheckBadges();
   var ids=V2_BADGES.map(function(b){return b.id;});
   for(var n=1;n<=12;n++)ids.push('step-'+n);
@@ -3268,7 +3271,20 @@ function v2DictNew(){
   v2Dict.sent=pool[Math.floor(Math.random()*pool.length)];
   v2Dict.checked=false;
   var inp=$('v2DictInput');if(inp)inp.value='';
-  var box=$('v2DictBox');if(box)box.innerHTML='<p class="hint">'+L('دوس «شغّل الجملة» واسمع، وبعدها اكتب.','Press "Play the Sentence", listen, then write.')+'</p>';
+  v2RenderDictHint();
+}
+function v2RenderDictHint(){
+  var box=$('v2DictBox');if(!box)return;
+  box.innerHTML='<p class="hint">'+L('دوس «شغّل الجملة» واسمع، وبعدها اكتب.','Press "Play the Sentence", listen, then write.')+'</p>';
+}
+function v2RenderDictResult(){
+  var d=v2Dict;if(!d.sent||!d.ops)return;
+  var chips=d.ops.map(function(o){return '<span class="v2-chip v2-chip-'+o.st+'">'+esc(o.w)+'</span>';}).join(' ');
+  $('v2DictBox').innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+d.pct+'% ('+d.okCount+' / '+d.targetLen+')</p>'+
+    '<p dir="ltr" style="text-align:left">'+chips+'</p>'+
+    '<p>'+L('الجملة الصح:','The correct sentence:')+' <span class="en">'+esc(d.sent[0])+'</span>'+speakBtn(d.sent[0])+'</p>'+
+    (d.pct>=90?'<p>🎉 '+L('ممتاز! سمعك قوي.','Excellent! Your listening is strong.')+'</p>':'<p>'+L('الجملة دخلت قائمة المراجعة عشان ترجع لك.','This sentence entered your review list so it comes back.')+'</p>')+
+    '<p class="hint">'+L('إملاءات قوية (90%+):','Strong dictations (90%+):')+' '+v2State.stats.dictAce+' / 5 '+L('لشارة بطل الإملاء','for the Dictation Ace badge')+'</p>';
 }
 function v2DictPlay(){if(!v2Dict.sent)v2DictNew();speak(v2Dict.sent[0]);}
 function v2DictCheck(){
@@ -3283,13 +3299,8 @@ function v2DictCheck(){
   if(pct>=90){v2State.stats.dictAce++;v2AddXP(10);}
   if(pct<100)v2QueueSentence(v2Dict.sent);
   v2SaveState();v2CheckBadges();
-  v2Dict.checked=true;
-  var chips=ops.map(function(o){return '<span class="v2-chip v2-chip-'+o.st+'">'+esc(o.w)+'</span>';}).join(' ');
-  $('v2DictBox').innerHTML='<p class="v2-score">'+L('نتيجتك','Your score')+': '+pct+'% ('+okCount+' / '+target.length+')</p>'+
-    '<p dir="ltr" style="text-align:left">'+chips+'</p>'+
-    '<p>'+L('الجملة الصح:','The correct sentence:')+' <span class="en">'+esc(v2Dict.sent[0])+'</span>'+speakBtn(v2Dict.sent[0])+'</p>'+
-    (pct>=90?'<p>🎉 '+L('ممتاز! سمعك قوي.','Excellent! Your listening is strong.')+'</p>':'<p>'+L('الجملة دخلت قائمة المراجعة عشان ترجع لك.','This sentence entered your review list so it comes back.')+'</p>')+
-    '<p class="hint">'+L('إملاءات قوية (90%+):','Strong dictations (90%+):')+' '+v2State.stats.dictAce+' / 5 '+L('لشارة بطل الإملاء','for the Dictation Ace badge')+'</p>';
+  v2Dict.checked=true;v2Dict.ops=ops;v2Dict.pct=pct;v2Dict.okCount=okCount;v2Dict.targetLen=target.length;
+  v2RenderDictResult();
   v2RenderBadges();v2RenderReviewInfo();
 }
 
@@ -3468,7 +3479,7 @@ var v2Wired=false;
 function v2RenderAll(){
   v2RenderLadder();v2RenderCefr();v2RenderBadges();v2RenderReviewInfo();
   if(!v2Quiz&&v2State.placement&&v2State.placement.done)v2RenderPlacementResult();
-  if(!v2Dict.sent)v2DictNew();
+  if(!v2Dict.sent)v2DictNew();else if(v2Dict.checked)v2RenderDictResult();else v2RenderDictHint(); /* dict box follows language flips */
   v2RenderPron();
   if(v2Quiz){if(v2Quiz.answered){var q=v2Quiz.qs[v2Quiz.idx];v2ShowQ();}else v2ShowQ();}
   var pb=$('v2PlaceStart');
