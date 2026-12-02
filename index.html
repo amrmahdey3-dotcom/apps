@@ -205,6 +205,29 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventD
   var DEFAULT_LANG = 'en';
   var LS_KEY = 'amr-stats-v1';
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+/* App Check (Phase 2): attests Firestore requests come from this real web
+   app. Console enforcement is Monitor - nothing is blocked yet. Any failure
+   here is silent: stats/sync continue exactly as before. */
+var AMR_APPCHECK_KEY = '6LdhkDwuAAAAAAIvqWB0iUUgs8DT6rijF-_IOeUp';
+var __amrAppCheckState = 0; /* 0 idle, 1 loading, 2 done */
+function amrActivateAppCheck() {
+  try {
+    if (__amrAppCheckState === 2) return;
+    if (typeof firebase === 'undefined' || !firebase || !firebase.apps || !firebase.apps.length) return;
+    if (typeof firebase.appCheck === 'function' && firebase.appCheck.ReCaptchaEnterpriseProvider) {
+      __amrAppCheckState = 2;
+      firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(AMR_APPCHECK_KEY), true);
+      return;
+    }
+    if (__amrAppCheckState === 1) return;
+    __amrAppCheckState = 1;
+    var s = document.createElement('script');
+    s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js';
+    s.onload = function () { __amrAppCheckState = 0; amrActivateAppCheck(); };
+    s.onerror = function () { __amrAppCheckState = 2; };
+    document.head.appendChild(s);
+  } catch (e) { __amrAppCheckState = 2; }
+}
   var cloudAttempted = false, cloudReady = false, analyticsDone = false;
   var memFallback = null;
   var cloudCache = null, cloudWeekCache = null;
@@ -311,7 +334,7 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventD
   }
   function ensureFirebase(done) {
     try {
-      if (typeof firebase !== 'undefined' && firebase && firebase.apps && firebase.apps.length) { done(true); return; }
+      if (typeof firebase !== 'undefined' && firebase && firebase.apps && firebase.apps.length) { amrActivateAppCheck(); done(true); return; }
       if (typeof fbLoadCloud === 'function') { try { fbLoadCloud(function (ok) { done(!!ok); }); return; } catch (e) {} }
       /* Own minimal loader (files without fbLoadCloud): probe first so a
          blocked network fails silently without creating <script> tags. */
@@ -320,16 +343,19 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventD
       fetch(SDK + 'firebase-app-compat.js', { method: 'GET', mode: 'no-cors', signal: sig }).then(function () {
         loadScript(SDK + 'firebase-app-compat.js', function (ok1) {
           if (!ok1) { done(false); return; }
+          loadScript(SDK + 'firebase-app-check-compat.js', function (okAC) {
           loadScript(SDK + 'firebase-auth-compat.js', function (ok2) {
             if (!ok2) { done(false); return; }
             loadScript(SDK + 'firebase-firestore-compat.js', function (ok3) {
               if (!ok3) { done(false); return; }
               try {
                 if (!firebase.apps.length) firebase.initializeApp(cfg);
+                amrActivateAppCheck();
                 if (typeof fbInit === 'function') { try { fbInit(); } catch (e) {} }
                 done(true);
               } catch (e) { done(false); }
             });
+          });
           });
         });
       }).catch(function () { done(false); });
