@@ -228,7 +228,7 @@ function amrActivateAppCheck() {
     document.head.appendChild(s);
   } catch (e) { __amrAppCheckState = 2; }
 }
-  var cloudAttempted = false, cloudReady = false, analyticsDone = false;
+  var cloudReady = false, analyticsDone = false;
   var memFallback = null;
   var cloudCache = null, cloudWeekCache = null;
 
@@ -436,8 +436,7 @@ function amrActivateAppCheck() {
   }
 
   function cloudNow() {
-    if (cloudAttempted) { try { renderAll(); } catch (e) {} return; }
-    cloudAttempted = true;
+    if (cloudReady) { try { renderAll(); } catch (e) {} return; }
     try {
       ensureFirebase(function (ok) {
         try {
@@ -620,6 +619,7 @@ function amrActivateAppCheck() {
       window.addEventListener('pointerdown', arm, { once: true, passive: true });
       window.addEventListener('keydown', arm, { once: true });
       window.addEventListener('scroll', arm, { once: true, passive: true });
+      window.addEventListener('online', function () { try { if (!cloudReady) cloudNow(); } catch (e) {} });
     }
     window.amrStatsCloudNow = function () { try { cloudNow(); } catch (e) {} };
     window.amrStatsRender = function () { try { renderAll(); } catch (e) {} };
