@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>شرح علمي للشبكات — خريطة تعلّم من الأساسيات إلى CCNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f7;--surface:#ffffff;--surface2:#eef4f3;--ink:#13202a;--muted:#4b5d6b;--line:#d3dee2;--teal:#0f766e;--teal-d:#0b5e57;--amber:#b45309;--amber-bg:#fef3c7;--ok:#15803d;--bad:#b91c1c;--code:#0f2a2e;--radius:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1417;--surface:#142125;--surface2:#1a2b30;--ink:#e6f0f2;--muted:#a7bcc2;--line:#2a3f45;--teal:#2dd4bf;--teal-d:#5eead4;--amber:#fbbf24;--amber-bg:#3a2f10;--ok:#4ade80;--bad:#f87171;--code:#08181b}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.85;font-size:17px}
+.mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed;font-size:.92em}
+a{color:var(--teal-d)}button,select,input{font:inherit;min-height:48px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.hero{background:var(--code);color:#e8f6f3;padding:34px 0 26px;margin-bottom:22px}
+.hero h1{font-size:32px;line-height:1.35;margin:0 0 10px}
+.hero p{color:#bfe3dd;margin:0;max-width:720px}
+.badge{display:inline-block;border:1px solid #2dd4bf;color:#5eead4;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 0}
+nav.toc .wrap{padding-bottom:8px;display:flex;gap:8px;flex-wrap:wrap}
+nav.toc a{color:var(--ink);text-decoration:none;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+@media(max-width:640px){nav.toc{position:static}.hero h1{font-size:27px}}
+section.track{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:18px 0}
+section.track h2{margin:0 0 4px;font-size:24px;line-height:1.5}
+.kicker{color:var(--teal);font-weight:700;font-size:14px}
+h3{font-size:19px;margin:20px 0 6px}
+.diagram{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:hidden}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram text{font-family:"IBM Plex Sans Arabic",sans-serif}
+.story{border-inline-start:4px solid var(--amber);background:var(--amber-bg);border-radius:8px;padding:12px 16px;margin:14px 0}
+.story b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}th{color:var(--teal-d)}
+.check,.lab,.quizbox{border:1.5px dashed var(--teal);border-radius:10px;padding:14px 16px;margin-top:16px;background:var(--surface2)}
+.opt{display:block;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--teal)} .opt.right{border-color:var(--ok);background:#dcfce7;color:#14532d}.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+@media(prefers-color-scheme:dark){.opt.right{background:#123324;color:#bbf7d0}.opt.wrong{background:#3b1515;color:#fecaca}}
+.fb{font-weight:600;margin-top:8px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:700;min-height:48px}
+.btn.alt{background:var(--surface);color:var(--teal-d);border:1.5px solid var(--teal)}
+select,input[type=text],input[type=number]{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+label{display:block;margin:8px 0 4px;font-weight:600}
+.score{font-weight:700;color:var(--teal-d)}
+footer{color:var(--muted);font-size:15px;margin-top:30px}
+.next{margin-top:14px;color:var(--muted)}
+ul{margin:6px 0;padding-inline-start:22px}
+code{background:var(--surface2);padding:1px 6px;border-radius:5px;font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed;font-size:.9em}
+pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="badge">خريطة تعلّم • 14 مسارًا • 8 معامل عملية</span>
+<h1>شرح علمي للشبكات</h1>
+<p>من أول كابل لحد جدول التوجيه والأتمتة: افهم إزاي البيانات بتمشي فعلًا، بحسابات متحقَّق منها، وقصص حقيقية موثّقة، ومعامل بتصحّح لك فورًا. المصطلحات التقنية بالإنجليزية زي ما هتقابلك في الشغل وامتحان CCNA 200-301.</p>
+<p style="margin-top:10px">دي خريطة تعلّم: بتغطي المفاهيم والحسابات والتشخيص اللي أي إعداد بيتبني عليها، وبتربط كل موضوع بمكانه في امتحان CCNA. طبقة أوامر الإعداد العملية (Configuration Commands) هي الخطوة التالية اللي هتتضاف على نفس الخريطة.</p>
+<p style="margin-top:10px;font-size:15px">Developed by Amr Mahdey</p>
+</div></header>
+<nav class="toc"><div class="wrap">
+<a href="#t1">الأساسيات</a><a href="#t2">النماذج</a><a href="#t3">الفيزيائية</a><a href="#t4">IPv4 وSubnetting</a><a href="#t5">IPv6</a><a href="#t6">VLAN وSTP</a><a href="#t7">التوجيه</a><a href="#t8">الخدمات</a><a href="#t9">اللاسلكي</a><a href="#t10">WAN وVPN</a><a href="#t11">أمن الشبكات</a><a href="#t12">حل الأعطال</a><a href="#t13">الأتمتة</a><a href="#t14">CCNA والمهنة</a><a href="#atlas">أطلس المنافذ</a><a href="#labs">المعامل</a><a href="#quiz">الاختبار الشامل</a><a href="#sources">المصادر</a>
+</div></nav>
+<main class="wrap">
+
+<!-- T1 -->
+<section class="track" id="t1"><span class="kicker">المسار 1 من 14</span><h2>أساسيات الشبكات</h2>
+<p>الشبكة (Network) هي ربط جهازين أو أكتر عشان يتبادلوا بيانات وموارد. كل فهمك بعد كده بيتبني على سؤال واحد: مين بيبعت، ومين بيستقبل، والطريق بينهم شكله إيه؟</p>
+<div class="diagram"><svg viewBox="0 0 640 170" role="img" aria-label="مخطط شبكة محلية"><rect x="250" y="55" width="140" height="56" rx="8" fill="#0f766e"/><text x="320" y="80" text-anchor="middle" fill="#fff" font-size="15">Switch</text><text x="320" y="100" text-anchor="middle" fill="#d7f5ef" font-size="12">القلب المحلي</text><line x1="90" y1="83" x2="250" y2="83" stroke="#0f766e" stroke-width="2"/><line x1="390" y1="83" x2="470" y2="83" stroke="#0f766e" stroke-width="2"/><line x1="470" y1="83" x2="560" y2="83" stroke="#b45309" stroke-width="2"/><rect x="10" y="58" width="80" height="50" rx="8" fill="#fff" stroke="#0f766e"/><text x="50" y="88" text-anchor="middle" font-size="13">حاسوب</text><rect x="470" y="58" width="80" height="50" rx="8" fill="#fff" stroke="#0f766e"/><text x="510" y="88" text-anchor="middle" font-size="13">Router</text><rect x="560" y="58" width="70" height="50" rx="8" fill="#fff" stroke="#b45309"/><text x="595" y="88" text-anchor="middle" font-size="13">إنترنت</text><text x="320" y="150" text-anchor="middle" font-size="13" fill="#4b5d6b">LAN داخل المبنى — وWAN بين المدن والدول</text></svg></div>
+<h3>المفاهيم الأساسية</h3>
+<ul>
+<li><b>LAN</b> شبكة محلية في مكان واحد (مكتب، بيت)، و<b>WAN</b> شبكة واسعة بتربط LANs عبر مدن ودول — الإنترنت أكبر WAN.</li>
+<li><b>الأجهزة:</b> الـ Hub (قديم، بيبعت لكل الناس)، الـ Switch (بيوجّه للهدف بس داخل الـ LAN)، الـ Router (بيربط شبكات مختلفة وبيختار الطريق)، الـ Access Point (بيوصّل اللاسلكي بالسلكي).</li>
+<li><b>Client–Server:</b> جهاز بيطلب (Client) وجهاز بيقدّم خدمة (Server) زي سيرفر الملفات. <b>Peer-to-Peer:</b> كل جهاز بيطلب وبيقدّم في نفس الوقت.</li>
+<li><b>الطوبولوجيا (Topology):</b> Star (الكل موصّل بنقطة مركزية — الأشهر حاليًا)، Bus وRing (تاريخية غالبًا)، Mesh (روابط متعددة بين العقد — للتحمّل العالي).</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> أول رسالة على ARPANET — جدّ الإنترنت — اتبعتت يوم 29 أكتوبر 1969 من UCLA إلى Stanford Research Institute. الطالب Charley Kline حاول يكتب <span class="mono">LOGIN</span> فالنظام وقع بعد حرفين <span class="mono">LO</span> — فأول رسالة في تاريخ الشبكات كانت حرفين ونظام واقع، وده درس مبكر: الشبكات بتتبني بالتجربة والتصليح. (المصدر: UCLA Samueli — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3>
+<ul><li>ارسم شبكة أي مكان تشتغل فيه قبل ما تلمس أي جهاز.</li><li>سمِّ الأجهزة والكابلات (Labeling) — نص شغل الصيانة توثيق.</li><li>اعرف دايمًا فين الـ Gateway بتاعك؛ هو باب الخروج من الـ LAN.</li></ul>
+<div class="check" data-answer="1"><p><b>تحقق سريع:</b> جهاز عاوز يوصل لموقع على الإنترنت. أول جهاز شبكي هيعدّي عليه خارج الـ LAN هو؟</p>
+<button class="opt">الـ Hub</button><button class="opt">الـ Router (الـ Gateway)</button><button class="opt">الطابعة الشبكية</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t2">نماذج الشبكات OSI وTCP/IP</a></p></section>
+
+<!-- T2 -->
+<section class="track" id="t2"><span class="kicker">المسار 2 من 14</span><h2>نماذج الشبكات: OSI وTCP/IP ورحلة الحزمة</h2>
+<p>النماذج دي خرائط ذهنية: بتقسّم رحلة البيانات لطبقات، كل طبقة ليها وظيفة وبروتوكولات. لما حاجة تعطل، النموذج بيقولك تدوّر فين.</p>
+<div class="grid"><div class="box"><b>OSI — 7 طبقات</b><table>
+<tr><td>7 Application</td><td>HTTP, DNS, SMTP</td></tr><tr><td>6 Presentation</td><td>التشفير والضغط والترميز</td></tr><tr><td>5 Session</td><td>إدارة الجلسات</td></tr><tr><td>4 Transport</td><td>TCP / UDP + المنافذ</td></tr><tr><td>3 Network</td><td>IP والتوجيه</td></tr><tr><td>2 Data Link</td><td>Ethernet وMAC</td></tr><tr><td>1 Physical</td><td>كابلات وإشارات</td></tr></table></div>
+<div class="box"><b>TCP/IP — 4 طبقات</b><table>
+<tr><td>Application</td><td>بتجمع طبقات OSI 5–7</td></tr><tr><td>Transport</td><td>TCP / UDP</td></tr><tr><td>Internet</td><td>IP, ICMP</td></tr><tr><td>Network Access</td><td>بتجمع OSI 1–2</td></tr></table>
+<p>أسماء وحدات البيانات: الطبقة 4 = Segment، الطبقة 3 = Packet، الطبقة 2 = Frame، الطبقة 1 = Bits.</p></div></div>
+<h3>التغليف (Encapsulation) خطوة بخطوة</h3>
+<div class="diagram"><svg viewBox="0 0 640 120" role="img" aria-label="خطوات التغليف"><rect x="5" y="35" width="110" height="48" rx="8" fill="#0f766e"/><text x="60" y="64" text-anchor="middle" fill="#fff" font-size="13">1) Data</text><rect x="135" y="35" width="110" height="48" rx="8" fill="#0f766e"/><text x="190" y="64" text-anchor="middle" fill="#fff" font-size="13">2) Segment</text><rect x="265" y="35" width="110" height="48" rx="8" fill="#0f766e"/><text x="320" y="64" text-anchor="middle" fill="#fff" font-size="13">3) Packet</text><rect x="395" y="35" width="110" height="48" rx="8" fill="#0f766e"/><text x="450" y="64" text-anchor="middle" fill="#fff" font-size="13">4) Frame</text><rect x="525" y="35" width="110" height="48" rx="8" fill="#b45309"/><text x="580" y="64" text-anchor="middle" fill="#fff" font-size="13">5) Bits</text><text x="320" y="108" text-anchor="middle" font-size="13" fill="#4b5d6b">كل طبقة تضيف ترويسة (Header) — والاستقبال بيفكّ بالعكس</text></svg></div>
+<p>عند كل Router في الطريق: الـ Frame بيتفك ويتعاد بناؤه (MAC بيتغيّر)، لكن عناوين IP المصدر والهدف بتفضل ثابتة من أول الرحلة لآخرها (إلا مع NAT — مسار 8). دي أهم جملة في الشبكات كلها، وهتتمرّن عليها في معمل رحلة الحزمة.</p>
+<div class="story"><b>قصة موثّقة:</b> نموذج OSI نُشر كمعيار ISO 7498 سنة 1984، لكن اللي كسب في الواقع هو TCP/IP بتاع وزارة الدفاع الأمريكية — اتفرض بروتوكولًا رسميًا لشبكة ARPANET في «يوم العلم» 1 يناير 1983 لما الشبكة هاجرت من NCP إلى TCP/IP. الدرس: المعيار اللي بيشتغل وينتشر بيكسب، حتى لو التاني أجمل نظريًا. (المصدر: Internet Society — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>لما تقابل بروتوكول جديد اسأل: طبقة كام؟ وبيشتغل بـ TCP ولا UDP؟</li><li>في الأعطال فكّر بالطبقات من تحت لفوق (مسار 12).</li></ul>
+<div class="check" data-answer="2"><p><b>تحقق سريع:</b> الـ Packet اسم وحدة البيانات في أي طبقة؟</p>
+<button class="opt">الطبقة 2 Data Link</button><button class="opt">الطبقة 4 Transport</button><button class="opt">الطبقة 3 Network</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t3">الطبقة الفيزيائية وطبقة البيانات</a></p></section>
+
+<!-- T3 -->
+<section class="track" id="t3"><span class="kicker">المسار 3 من 14</span><h2>الطبقة الفيزيائية وطبقة البيانات: الكابلات وEthernet وعناوين MAC</h2>
+<div class="grid"><div class="box"><b>كابلات نحاسية UTP</b><table>
+<tr><th>الفئة</th><th>أقصى سرعة شائعة</th><th>أقصى مسافة</th></tr>
+<tr><td>Cat5e</td><td>1 Gbps</td><td>100 m</td></tr><tr><td>Cat6</td><td>1 Gbps — و10 Gbps لمسافات قصيرة فقط</td><td>100 m عند 1 Gbps — و55 m كحد أقصى عند 10 Gbps</td></tr><tr><td>Cat6a</td><td>10 Gbps</td><td>100 m</td></tr></table>
+<p>حدّ الوصلة النحاسية 100 متر عند 1 Gbps — لكن 10 Gbps على Cat6 بيقف عند 55 مترًا كحد أقصى؛ اللي بيوصّل 10 Gbps لحد 100 متر كاملة هو Cat6a.</p></div>
+<div class="box"><b>الألياف الضوئية Fiber</b><ul><li><b>Multimode:</b> مسافات أقصر داخل المباني ومراكز البيانات.</li><li><b>Single-mode:</b> مسافات طويلة (كيلومترات) بين المباني والمدن.</li><li>محصّنة ضد التداخل الكهرومغناطيسي لأنها نور مش كهربا.</li></ul></div></div>
+<h3>عناوين MAC والإطارات</h3>
+<ul>
+<li>الـ MAC عنوان فيزيائي 48-bit مكتوب Hex زي <span class="mono">AA:BB:CC:11:22:33</span> — أول 24-bit بتعّرف الشركة المصنّعة (OUI).</li>
+<li>إطار Ethernet فيه: MAC المصدر والهدف، حقل النوع (EtherType)، البيانات، وFCS للكشف عن تلف الإطار.</li>
+<li>الـ Switch بيبني جدول MAC (CAM Table) من عناوين المصدر، وبيبعت كل Frame للمنفذ الصح بس. العنوان <span class="mono">FF:FF:FF:FF:FF:FF</span> هو Broadcast — بيروح لكل منافذ الـ VLAN.</li>
+<li><b>نطاق البث (Broadcast Domain):</b> كل الأجهزة اللي بتسمع Broadcast بعض — الـ Router هو اللي بيكسره، والـ VLAN بتقسّمه (مسار 6).</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> Ethernet اتولد في Xerox PARC سنة 1973 على يد Robert Metcalfe وفريقه بسرعة 2.94 Mbps تجريبية، واتوحّد كمعيار IEEE 802.3 سنة 1983. من كابل سميك مشترك لسرعات 400G في مراكز البيانات — نفس فكرة الإطارات والعناوين لسه شغالة بعد 50 سنة. (المصدر: IEEE — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>مشكلة «الشبكة بطيئة»؟ ابدأ بالكابل والمنفذ قبل أي إعدادات.</li><li>استخدم <span class="mono">show mac address-table</span> على السويتش عشان تعرف أي جهاز على أي منفذ.</li></ul>
+<div class="check" data-answer="0"><p><b>تحقق سريع:</b> عنوان البث (Broadcast) على طبقة البيانات هو؟</p>
+<button class="opt"><span class="mono">FF:FF:FF:FF:FF:FF</span></button><button class="opt"><span class="mono">00:00:00:00:00:00</span></button><button class="opt"><span class="mono">AA:BB:CC:DD:EE:FF</span></button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t4">عناوين IPv4 وإتقان الـ Subnetting</a></p></section>
+
+<!-- T4 -->
+<section class="track" id="t4"><span class="kicker">المسار 4 من 14</span><h2>عناوين IPv4 وإتقان الـ Subnetting</h2>
+<p>عنوان IPv4 مكوّن من 32-bit في 4 أرقام عشرية. الـ CIDR notation زي <span class="mono">/24</span> بيقولك أول 24-bit للشبكة والباقي للأجهزة. الفئات القديمة (Classes A/B/C) تاريخ للفهم بس — الشغل الحقيقي كله CIDR من ساعة RFC 1519 سنة 1993.</p>
+<h3>حساب أي شبكة في 4 خطوات — مثال محسوب ومتحقَّق منه</h3>
+<p>العنوان: <span class="mono">192.168.10.77/26</span></p>
+<ul>
+<li><b>الخطوة 1 — حجم الكتلة:</b> <span class="mono">32 − 26 = 6</span> بت للأجهزة، فحجم الكتلة <span class="mono">2⁶ = 64</span> عنوان. القناع: <span class="mono">255.255.255.192</span>.</li>
+<li><b>الخطوة 2 — عنوان الشبكة:</b> مضاعفات 64 في الخانة الأخيرة: 0، 64، 128… الرقم 77 واقع بين 64 و128، فالشبكة هي <span class="mono">192.168.10.64</span>.</li>
+<li><b>الخطوة 3 — البث والأجهزة:</b> البث = الشبكة + 63 = <span class="mono">192.168.10.127</span>. الأجهزة القابلة للاستخدام: من <span class="mono">.65</span> إلى <span class="mono">.126</span> — وعددها <span class="mono">64 − 2 = 62</span> جهازًا.</li>
+<li><b>الخطوة 4 — الشبكة التالية:</b> <span class="mono">192.168.10.128/26</span>.</li>
+</ul>
+<p><b>VLSM:</b> تقسيم الشبكة الواحدة لأحجام مختلفة حسب الحاجة — الأكبر أولًا دايمًا عشان المحاذاة (Alignment) ما تضيّعش عناوين. <b>Summarization:</b> تلخيص شبكات متجاورة في إعلان واحد (مثال: أربع شبكات /24 متتالية من <span class="mono">10.1.0.0</span> إلى <span class="mono">10.1.3.0</span> بتتلخص في <span class="mono">10.1.0.0/22</span>).</p>
+<p>عناوين خاصة (RFC 1918) لا تُوجَّه على الإنترنت: <span class="mono">10.0.0.0/8</span> و<span class="mono">172.16.0.0/12</span> و<span class="mono">192.168.0.0/16</span>. وعنوان <span class="mono">127.0.0.1</span> هو Loopback — جهازك بيكلّم نفسه.</p>
+<div class="story"><b>قصة موثّقة:</b> يوم 3 فبراير 2011 وزّعت IANA آخر خمس كتل /8 على السجلات الإقليمية الخمسة، وانتهى مخزون IPv4 المركزي رسميًا — حدث اتعمل له احتفال رسمي في ميامي. ده السبب المباشر في انتشار NAT وضرورة IPv6. (المصدر: IANA / NRO — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>احفظ قوى 2 لحد 2¹⁰ وجدول الأقنعة — السرعة في الحساب مهارة امتحان وشغل.</li><li>وثّق كل شبكة فرعية: الغرض، النطاق، الـ Gateway.</li><li>سيب دايمًا فراغ للنمو — شبكة على القد بالضبط هتوجعك بعد شهر.</li></ul>
+<div class="check" data-answer="0"><p><b>تحقق سريع:</b> شبكة <span class="mono">/27</span> فيها كام عنوان قابل للاستخدام للأجهزة؟ (احسب: 2⁵ = 32 عنوانًا كليًا، ناقص عنوان الشبكة والبث)</p>
+<button class="opt">30 عنوانًا</button><button class="opt">32 عنوانًا</button><button class="opt">62 عنوانًا</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t5">IPv6</a> — وهتتمرّن على الحساب ده نفسه في <a href="#lab-subnet">معمل الـ Subnetting</a></p></section>
+
+<!-- T5 -->
+<section class="track" id="t5"><span class="kicker">المسار 5 من 14</span><h2>IPv6: عناوين أكبر وطريقة تفكير مختلفة</h2>
+<p>IPv6 بيستخدم 128-bit مكتوبة 8 مجموعات Hex مفصولة بـ <span class="mono">:</span> زي <span class="mono">2001:db8:85a3::8a2e:370:7334</span> — الـ <span class="mono">::</span> بتختصر أصفار متتالية مرة واحدة بس في العنوان. عدد العناوين ضخم لدرجة إن «النفاد» مش مشكلته أصلًا.</p>
+<table><tr><th>النوع</th><th>البادئة</th><th>الاستخدام</th></tr>
+<tr><td>Link-Local</td><td class="mono">fe80::/10</td><td>على الرابط المحلي بس، كل جهاز بيولّده تلقائيًا — لا يُوجَّه</td></tr>
+<tr><td>Global Unicast</td><td class="mono">2000::/3</td><td>عناوين عامة قابلة للتوجيه على الإنترنت</td></tr>
+<tr><td>Unique Local</td><td class="mono">fc00::/7</td><td>مقابل العناوين الخاصة في IPv4</td></tr>
+<tr><td>Loopback</td><td class="mono">::1</td><td>الجهاز نفسه</td></tr>
+<tr><td>Multicast</td><td class="mono">ff00::/8</td><td>مجموعات — IPv6 مفيهوش Broadcast أصلًا</td></tr></table>
+<ul><li><b>SLAAC:</b> الجهاز بيبني عنوانه بنفسه من إعلان الراوتر (Router Advertisement) + معرف الواجهة — من غير سيرفر.</li><li><b>DHCPv6:</b> توزيع مُدار من سيرفر (Stateful) أو توزيع إعدادات إضافية زي DNS بس (Stateless).</li><li><b>Dual Stack:</b> تشغيل IPv4 وIPv6 مع بعض — طريقة الهجرة الواقعية من سنين.</li><li><b>NDP</b> بيحل محل ARP: اكتشاف الجيران بـ Neighbor Solicitation/Advertisement على Multicast بدل Broadcast.</li></ul>
+<div class="story"><b>قصة موثّقة:</b> نفاد IPv4 كان بجدول زمني واضح: IANA خلّصت 3 فبراير 2011، وبعدها APNIC (آسيا) أبريل 2011، RIPE (أوروبا) سبتمبر 2012، LACNIC يونيو 2014، ARIN (أمريكا الشمالية) سبتمبر 2015. ويوم 6 يونيو 2012 كان World IPv6 Launch — أكبر الشركات فعّلت IPv6 نهائيًا. (المصادر: IANA وInternet Society — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>ما تعطّلش IPv6 «عشان المشاكل» — افهمه ووثّقه، تعطيله بيخلق أعطال أصعب.</li><li>في الفحص ابدأ بالـ Link-Local: لو مش موجود، الواجهة عندها مشكلة أساسية.</li></ul>
+<div class="check" data-answer="2"><p><b>تحقق سريع:</b> أي عنوان IPv6 هو الـ Loopback؟</p>
+<button class="opt"><span class="mono">fe80::1</span></button><button class="opt"><span class="mono">ff02::1</span></button><button class="opt"><span class="mono">::1</span></button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t6">التبديل المتقدم VLAN وSTP</a></p></section>
+
+<!-- T6 -->
+<section class="track" id="t6"><span class="kicker">المسار 6 من 14</span><h2>التبديل المتقدم: VLANs والـ Trunking ومنع الحلقات بـ STP</h2>
+<div class="diagram"><svg viewBox="0 0 640 150" role="img" aria-label="مخطط VLAN"><rect x="20" y="40" width="180" height="64" rx="8" fill="#0f766e"/><text x="110" y="66" text-anchor="middle" fill="#fff" font-size="14">VLAN 10 — الإدارة</text><text x="110" y="88" text-anchor="middle" fill="#d7f5ef" font-size="12">أجهزة قسم الإدارة</text><rect x="230" y="40" width="180" height="64" rx="8" fill="#0f766e"/><text x="320" y="66" text-anchor="middle" fill="#fff" font-size="14">VLAN 20 — المبيعات</text><text x="320" y="88" text-anchor="middle" fill="#d7f5ef" font-size="12">أجهزة قسم المبيعات</text><rect x="440" y="40" width="180" height="64" rx="8" fill="#b45309"/><text x="530" y="66" text-anchor="middle" fill="#fff" font-size="14">VLAN 99 — الضيوف</text><text x="530" y="88" text-anchor="middle" fill="#fff" font-size="12">معزولة عن الشبكة الداخلية</text><text x="320" y="132" text-anchor="middle" font-size="13" fill="#4b5d6b">سويتش واحد فيزيائي — ثلاث شبكات منطقية منفصلة</text></svg></div>
+<ul>
+<li><b>VLAN</b> بتقسّم السويتش الواحد لشبكات منطقية منفصلة: كل VLAN نطاق بث مستقل وشبكة IP مستقلة. جهازين على نفس السويتش بس VLANs مختلفة مش هيشوفوا بعض إلا عبر Router أو Layer-3 Switch.</li>
+<li><b>Access Port</b> بيحمل VLAN واحدة لجهاز نهائي. <b>Trunk Port</b> بيحمل VLANs كتير بين السويتشات بوسم 802.1Q (Tag من 12-bit = لحد 4094 VLAN).</li>
+<li><b>Inter-VLAN Routing:</b> إما Router-on-a-Stick (واجهات فرعية على راوتر) أو SVIs على Layer-3 Switch — التانية أسرع وأشيع في الشركات.</li>
+<li><b>STP (IEEE 802.1D)</b> بيمنع حلقات الطبقة الثانية: بيختار Root Bridge وبيقفل المنافذ الزايدة منطقيًا. <b>RSTP (802.1w)</b> أسرع بكتير في التقارب (Convergence) وهو الافتراضي العملي حاليًا.</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> حلقة طبقة ثانية واحدة من غير STP ممكن تسقّط شبكة كاملة في دقائق: الـ Broadcast بيتلف حوالين الحلقة ويتضاعف لحد ما كل الروابط تتخنق — Broadcast Storm. عشان كده Radia Perlman اخترعت خوارزمية Spanning Tree سنة 1985 وهي في Digital Equipment، وكتبت عنها قصيدة «Algorhyme» الشهيرة. لحد النهاردة أي كابل زيادة بيتوصل غلط بيختبر أهمية شغلها. (المصدر: IEEE / ACM — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>متسيبش أي جهاز على VLAN 1 الافتراضية في بيئة إنتاج.</li><li>فعّل PortFast على منافذ الأجهزة النهائية وBPDU Guard عليها — حماية من سويتش دخيل يعمل حلقة.</li><li>وثّق خريطة الـ VLANs والـ Trunks — أول وثيقة هتحتاجها في أي عطل.</li></ul>
+<div class="check" data-answer="0"><p><b>تحقق سريع:</b> منفذ Trunk بيتميّز بإنه…</p>
+<button class="opt">بيحمل أكثر من VLAN بوسم 802.1Q</button><button class="opt">أسرع فيزيائيًا من أي منفذ تاني</button><button class="opt">بيوصّل الطابعات بس</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t7">التوجيه Routing</a></p></section>
+
+<!-- T7 -->
+<section class="track" id="t7"><span class="kicker">المسار 7 من 14</span><h2>التوجيه: جداول التوجيه وStatic وRIP وOSPF</h2>
+<p>الراوتر بياخد قراره بثلاث قواعد بالترتيب: <b>أطول بادئة مطابقة (Longest Prefix Match)</b> الأول، وبعدها أقل Administrative Distance، وبعدها أقل Metric.</p>
+<table><tr><th>مصدر المسار</th><th>AD</th></tr><tr><td>Connected</td><td>0</td></tr><tr><td>Static</td><td>1</td></tr><tr><td>eBGP</td><td>20</td></tr><tr><td>EIGRP الداخلي</td><td>90</td></tr><tr><td>OSPF</td><td>110</td></tr><tr><td>RIP</td><td>120</td></tr><tr><td>iBGP</td><td>200</td></tr></table>
+<p><b>مثال أطول بادئة محسوب:</b> عندك مساران: <span class="mono">10.1.0.0/16</span> عبر Gi0/0 و<span class="mono">10.1.5.0/24</span> عبر Gi0/1. حزمة رايحة لـ <span class="mono">10.1.5.9</span> بتطابق الاتنين — لكن /24 أطول، فتخرج من Gi0/1. وحزمة لـ <span class="mono">10.1.9.9</span> بتطابق /16 بس فتخرج Gi0/0. هتتمرّن على ده في معمل قراءة جدول التوجيه.</p>
+<ul>
+<li><b>Static Routing:</b> يدوي، ممتاز للشبكات الصغيرة ومسار احتياطي (Floating Static بـ AD أعلى). <b>Default Route</b> <span class="mono">0.0.0.0/0</span> هو «أي حاجة مش عارفها ابعتها هنا».</li>
+<li><b>RIP:</b> Distance-Vector، الـ Metric هو عدد القفزات (Hop Count) بحد أقصى 15 — بسيط وقديم وبطيء التقارب.</li>
+<li><b>OSPF:</b> Link-State، كل راوتر عنده خريطة المنطقة (Area) كاملة في LSDB، بيحسب الأقصر بـ Dijkstra، والـ Cost مبني على الـ Bandwidth. Area 0 هي العمود الفقري وكل المناطق بتتصل بيها.</li>
+<li><b>EIGRP (مفهومًا):</b> بروتوكول Cisco المتقدم (بقى مفتوحًا جزئيًا بـ RFC 7868)، بيستخدم DUAL وMetric مركّب من Bandwidth وDelay.</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> يوم 24 فبراير 2008، شركة Pakistan Telecom — أثناء تنفيذ حظر محلي على YouTube — أعلنت عبر BGP بادئة أكثر تحديدًا لمسار يوتيوب، فانتشر الإعلان عالميًا وحركة يوتيوب من أجزاء كبيرة من العالم راحت لباكستان والخدمة وقعت حوالي ساعتين. درس خالد في قوة «أطول بادئة» وخطر إعلانات BGP الغلط. (المصدر: RIPE NCC / Renesys — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>اقرأ الجدول بـ <span class="mono">show ip route</span> من الشمال لليمين: الكود، الشبكة، AD/Metric، الـ Next Hop.</li><li>أي تغيير توجيه في إنتاج = خطة رجوع مكتوبة قبل التنفيذ.</li></ul>
+<div class="check" data-answer="1"><p><b>تحقق سريع:</b> مساران لنفس الشبكة: OSPF وStatic. مين يكسب؟</p>
+<button class="opt">OSPF لأن AD بتاعه أكبر</button><button class="opt">Static لأن AD = 1 أقل من 110</button><button class="opt">اللي اتعلّم أخيرًا زمنيًا</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t8">خدمات الشبكة DHCP وDNS وNAT</a></p></section>
+
+<!-- T8 -->
+<section class="track" id="t8"><span class="kicker">المسار 8 من 14</span><h2>خدمات الشبكة: DHCP وDNS وNAT وNTP وSNMP</h2>
+<h3>DHCP — رقصة DORA</h3>
+<div class="diagram"><svg viewBox="0 0 640 110" role="img" aria-label="خطوات DORA"><rect x="5" y="30" width="145" height="46" rx="8" fill="#0f766e"/><text x="77" y="58" text-anchor="middle" fill="#fff" font-size="13">D — Discover</text><rect x="165" y="30" width="145" height="46" rx="8" fill="#0f766e"/><text x="237" y="58" text-anchor="middle" fill="#fff" font-size="13">O — Offer</text><rect x="325" y="30" width="145" height="46" rx="8" fill="#0f766e"/><text x="397" y="58" text-anchor="middle" fill="#fff" font-size="13">R — Request</text><rect x="485" y="30" width="145" height="46" rx="8" fill="#b45309"/><text x="557" y="58" text-anchor="middle" fill="#fff" font-size="13">A — Acknowledge</text><text x="320" y="100" text-anchor="middle" font-size="13" fill="#4b5d6b">الجهاز بيبث «حد عنده عنوان؟» — والسيرفر بيأجّر له عنوانًا لمدة Lease</text></svg></div>
+<h3>DNS — رحلة تحليل الاسم</h3>
+<p>متصفحك بيسأل عن <span class="mono">example.com</span>: الكاش المحلي أولًا، ثم الـ Recursive Resolver، ثم Root، ثم TLD (<span class="mono">.com</span>)، ثم الـ Authoritative Server بتاع الدومين — والرد بيترجع ويتخزّن حسب TTL. لو DNS وقع، «الإنترنت واقع» في إحساس المستخدم حتى لو كل حاجة تانية سليمة.</p>
+<h3>NAT/PAT — جدول ترجمة حي</h3>
+<pre>Inside Local        Inside Global       الوجهة
+192.168.1.10:51000  203.0.113.5:61001   8.8.8.8:53
+192.168.1.11:51000  203.0.113.5:61002   8.8.8.8:53</pre>
+<p>جهازان بنفس المنفذ الداخلي بيخرجوا بمنافذ عامة مختلفة — الـ PAT (الشهير بـ NAT Overload) هو اللي مخلّي بيوت وشركات كاملة تخرج بعنوان عام واحد. العناوين هنا من نطاقات توثيقية (RFC 5737) للتعليم فقط.</p>
+<ul><li><b>NTP:</b> مزامنة الوقت — من غير وقت مظبوط الشهادات والسجلات والتحقيقات كلها بتتلخبط.</li><li><b>SNMP:</b> مراقبة الأجهزة واستطلاع حالتها (v3 هو الآمن — v2c بيبعت Community كنص صريح).</li></ul>
+<div class="story"><b>قصة موثّقة:</b> يوم 21 أكتوبر 2016 هجوم Mirai botnet ضرب شركة Dyn — مزوّد DNS كبير — بموجات DDoS من أجهزة IoT مخترقة، فأسماء مواقع عملاقة توقفت عن التحليل لساعات في أمريكا وأوروبا رغم إن سيرفرات المواقع نفسها كانت سليمة. الدرس: DNS بنية تحتية حرجة، ونقطة فشل واحدة بتوجع الكل. (المصدر: Dyn / Oracle — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>عنوان APIPA <span class="mono">169.254.x.x</span> على جهاز = DHCP ما وصّلهوش — دي أول معلومة تشخيصية.</li><li>جرّب دايمًا بـ IP وباسم مع بعض عشان تفصل مشكلة DNS عن مشكلة اتصال.</li></ul>
+<div class="check" data-answer="2"><p><b>تحقق سريع:</b> ترتيب DORA الصحيح يبدأ وينتهي بـ؟</p>
+<button class="opt">Offer ثم Request</button><button class="opt">Request ثم Discover</button><button class="opt">Discover ثم Acknowledge</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t9">اللاسلكي Wi-Fi</a></p></section>
+
+<!-- T9 -->
+<section class="track" id="t9"><span class="kicker">المسار 9 من 14</span><h2>اللاسلكي: Wi-Fi والقنوات والتداخل والأمان</h2>
+<table><tr><th>المعيار</th><th>اسم Wi-Fi</th><th>السنة</th><th>أقصى سرعة نظرية</th><th>النطاق</th></tr>
+<tr><td>802.11b</td><td>—</td><td>1999</td><td>11 Mbps</td><td>2.4 GHz</td></tr>
+<tr><td>802.11a</td><td>—</td><td>1999</td><td>54 Mbps</td><td>5 GHz</td></tr>
+<tr><td>802.11g</td><td>—</td><td>2003</td><td>54 Mbps</td><td>2.4 GHz</td></tr>
+<tr><td>802.11n</td><td>Wi-Fi 4</td><td>2009</td><td>600 Mbps</td><td>2.4 + 5 GHz</td></tr>
+<tr><td>802.11ac</td><td>Wi-Fi 5</td><td>2013</td><td>حتى 6.9 Gbps</td><td>5 GHz</td></tr>
+<tr><td>802.11ax</td><td>Wi-Fi 6</td><td>2019</td><td>حتى 9.6 Gbps</td><td>2.4 + 5 GHz</td></tr>
+<tr><td>802.11be</td><td>Wi-Fi 7</td><td>2024</td><td>حتى 46 Gbps</td><td>+ 6 GHz</td></tr></table>
+<p style="font-size:14px;color:var(--muted)">السرعات دي سقوف نظرية للمعيار (بأقصى إعدادات) — السرعة الواقعية أقل دايمًا. المصدر: IEEE وWi-Fi Alliance — انظر المصادر.</p>
+<ul>
+<li>نطاق 2.4 GHz فيه 3 قنوات غير متداخلة عمليًا: <b>1 و6 و11</b>. أي قناة بينهم بتتداخل مع جيرانها وتبطّأ الكل (Adjacent-Channel Interference).</li>
+<li>نطاق 5 GHz أوسع وقنواته أكتر ومداه أقصر — و6 GHz (مع Wi-Fi 6E/7) أضاف مساحة ضخمة نظيفة.</li>
+<li><b>RSSI:</b> قوة الإشارة بـ dBm — حوالي <span class="mono">−50</span> ممتاز، <span class="mono">−65</span> كويس للشغل والصوت، <span class="mono">−75</span> ضعيف ومتقطع.</li>
+<li><b>WPA3</b> (من 2018) بيستخدم SAE بدل PSK القديم — مقاوم لتخمين كلمة السر Offline. WPA2-AES لسه مقبول؛ WEP وTKIP ميتين أمنيًا.</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> بروتوكول WEP — أول «أمان» للواي فاي — اتكسر أكاديميًا سنة 2001 بورقة Fluhrer وMantin وShamir اللي بيّنت ضعف جدولة مفاتيح RC4 فيه، وبعدها بقت أدوات كسره مسألة دقائق. عشان كده أي شبكة لسه شغالة WEP النهاردة تعتبر مفتوحة عمليًا. (المصدر: ورقة FMS 2001 — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>مسح موقع (Site Survey) قبل تركيب APs: خريطة حرارة، مصادر تداخل (ميكروويف، بلوتوث، شبكات الجيران).</li><li>قلّل قدرة الإرسال بدل ما تزودها أحيانًا — APs صوتها عالي على بعض بتعمل تداخل ذاتي.</li></ul>
+<div class="check" data-answer="1"><p><b>تحقق سريع:</b> ثلاث نقاط وصول على 2.4 GHz في طابق واحد — أفضل توزيع قنوات؟</p>
+<button class="opt">1 و2 و3 (متجاورة ومنظمة)</button><button class="opt">1 و6 و11 (غير متداخلة)</button><button class="opt">الكل على قناة 6 (توحيد)</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t10">الشبكات الواسعة وVPN</a></p></section>
+
+<!-- T10 -->
+<section class="track" id="t10"><span class="kicker">المسار 10 من 14</span><h2>الشبكات الواسعة والاتصال: WAN وVPN وMPLS وSD-WAN</h2>
+<ul>
+<li><b>WAN Technologies:</b> خطوط مؤجرة (Leased Lines)، MPLS من مقدم الخدمة، إنترنت عريض (Broadband)، وروابط خلوية 4G/5G كاحتياطي.</li>
+<li><b>VPN موقع-لموقع (Site-to-Site):</b> نفق IPsec مشفّر بين راوتري فرعين — الأجهزة جوه مش حاسة بحاجة. مراحل IPsec: IKE Phase 1 (قناة إدارة آمنة) وPhase 2 (نفق البيانات ESP).</li>
+<li><b>VPN وصول عن بُعد (Remote Access):</b> موظف من البيت بيتصل بالشركة (IPsec أو TLS-based) وبيبقى «جوه» الشبكة منطقيًا.</li>
+<li><b>MPLS:</b> المزوّد بيوجّه بحسب Labels قصيرة بدل بحث IP كامل — بيدي فصلًا منطقيًا وQoS للفروع.</li>
+<li><b>SD-WAN:</b> إدارة مركزية برمجية لروابط متعددة (MPLS + إنترنت + 4G) مع اختيار الطريق حسب جودة الرابط لحظيًا — الاتجاه الحديث لربط الفروع.</li>
+<li><b>ISP Handoff:</b> نقطة التسليم بين شبكتك والمزوّد (Demarcation) — حدّدها بوضوح لأنها حدود المسؤولية في الأعطال.</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> IPsec اتوحّد أصلًا في RFC 2401 سنة 1998 واتحدّث بـ RFC 4301 سنة 2005 — وبعد ربع قرن لسه هو العمود الفقري لأنفاق الفروع، بينما SD-WAN غيّر «إدارة» الـ WAN مش فكرة النفق نفسها. الدرس: الأساسيات المتينة بتعيش، والأدوات اللي فوقها بتتبدل. (المصدر: IETF — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>أي فرع مهم = رابطان من مزوّدين أو وسيطين مختلفين، مع اختبار فشل فعلي مش نظري.</li><li>وثّق إعدادات النفق في الطرفين — عدم تطابق Phase 2 هو أشهر سبب «النفق مش بيقوم».</li></ul>
+<div class="check" data-answer="0"><p><b>تحقق سريع:</b> نفق IPsec بين مقر وفرع — ده نوعه؟</p>
+<button class="opt">Site-to-Site VPN</button><button class="opt">Remote Access VPN</button><button class="opt">VLAN Trunk</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t11">أمن الشبكات</a></p></section>
+
+<!-- T11 -->
+<section class="track" id="t11"><span class="kicker">المسار 11 من 14</span><h2>أمن الشبكات: ACLs وأمان المنافذ والجدران النارية والتقسيم</h2>
+<p>القسم ده دفاعي بالكامل: إزاي تقفل صح، مش إزاي تخترق. قاعدة الشغل: اسمح بالأقل اللازم (Least Privilege) ووثّق كل استثناء.</p>
+<h3>قوائم التحكم ACL</h3>
+<ul>
+<li><b>Standard ACL:</b> بيفلتر على IP المصدر بس، وبتتحط قريب من الوجهة. <b>Extended ACL:</b> مصدر ووجهة وبروتوكول ومنافذ، وبتتحط قريب من المصدر.</li>
+<li>القواعد بتتقيّم من فوق لتحت و<b>أول تطابق بيحسم</b> — وفي الآخر دايمًا <span class="mono">Implicit Deny</span> خفي: اللي مش مسموح له صراحة مرفوض.</li>
+<li><b>Wildcard Mask</b> عكس الـ Subnet Mask: شبكة <span class="mono">192.168.1.0/24</span> قناعها <span class="mono">255.255.255.0</span> وWildcard بتاعها <span class="mono">0.0.0.255</span>. وكلمة <span class="mono">host</span> = wildcard <span class="mono">0.0.0.0</span>، وكلمة <span class="mono">any</span> = <span class="mono">0.0.0.0 255.255.255.255</span>.</li>
+</ul>
+<pre>access-list 100 permit tcp 192.168.10.0 0.0.0.255 any eq 443
+access-list 100 deny   ip any any log</pre>
+<p style="font-size:14px;color:var(--muted)">مثال تعليمي بأسماء خيالية: السماح لقسم واحد بخدمة HTTPS فقط، ورفض وتسجيل الباقي.</p>
+<ul>
+<li><b>Port Security:</b> تقييد عناوين MAC المسموحة على منفذ السويتش — جهاز غريب يتقفل المنفذ أو يتسجّل تنبيه.</li>
+<li><b>Firewall:</b> Stateful — بيتتبع حالة الجلسات ويسمح بالردود تلقائيًا، على عكس ACL عديم الحالة.</li>
+<li><b>Segmentation:</b> تقسيم الشبكة لمناطق (مستخدمين / سيرفرات / ضيوف / IoT) بجدران بينها — الاختراق في منطقة ما يبقاش مفتاح الكل.</li>
+<li><b>802.1X:</b> مصادقة قبل فتح المنفذ: الجهاز بيقدّم هويته لـ Authenticator (السويتش) اللي بيكلّم RADIUS — مفيش هوية، مفيش شبكة.</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> اختراق Target سنة 2013 دخل من بيانات اعتماد مسروقة لمورّد تكييف (طرف ثالث)، واتحرك جانبيًا لحد أنظمة نقاط البيع — وتأثر حوالي 40 مليون بطاقة دفع حسب إفصاحات الشركة وتقارير الكونجرس. غياب التقسيم الصارم بين شبكة المورّدين وشبكة الدفع كان قلب المشكلة. الدرس: Segmentation مش رفاهية. (المصدر: U.S. Senate Committee report 2014 — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>كل قاعدة ACL بتعليق وتاريخ وسبب — قاعدة من غير سبب هتخاف تشيلها للأبد.</li><li>اختبر القواعد بحزم تجريبية قبل الإنتاج، وراجع سجل الرفض (Log) دوريًا.</li></ul>
+<div class="check" data-answer="2"><p><b>تحقق سريع:</b> حزمة لا تطابق أي قاعدة في ACL — مصيرها؟</p>
+<button class="opt">بتعدّي افتراضيًا</button><button class="opt">بتروح للـ Gateway</button><button class="opt">بتترفض بـ Implicit Deny</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t12">حل الأعطال</a> — وهتتمرّن على الـ ACL في <a href="#lab-acl">معمل منطق ACL</a></p></section>
+
+<!-- T12 -->
+<section class="track" id="t12"><span class="kicker">المسار 12 من 14</span><h2>حل الأعطال: منهجية منظمة بدل التخمين</h2>
+<p>منهجية Cisco للامتحان والشغل: حدّد المشكلة واجمع معلومات → ارسم أسبابًا محتملة → اختبر فرضية واحدة في المرة → خطّط ونفّذ الحل → تحقق ووثّق. واتجاهان للفحص: <b>Bottom-Up</b> (من الكابل لفوق — الأفضل لما الشك فيزيائي) و<b>Top-Down</b> (من التطبيق لتحت — لما الشك برمجي)، و<b>Divide &amp; Conquer</b> من النص لما الوقت ضاغط.</p>
+<pre>$ ping 127.0.0.1      ← كومة TCP/IP المحلية سليمة؟
+$ ping [gateway]      ← وصلت لباب الشبكة؟
+$ ping 8.8.8.8        ← خرجت للإنترنت؟ (اختبار اتصال)
+$ ping example.com    ← الاسم اتحلل؟ يبقى DNS سليم</pre>
+<ul>
+<li><span class="mono">traceroute / tracert</span> بيوريك القفزات واحدة واحدة — وقفت فين يعني العطل فين تقريبًا.</li>
+<li><b>سيناريوهات كلاسيكية:</b> Gateway غلط (محلي شغال وبره لأ)، IP مكرر (اتصال بييجي ويروح + تحذيرات)، VLAN غلط على المنفذ (جهاز في شبكة تانية منطقيًا)، DNS واقع (الأسماء لأ والأرقام آه)، Duplex Mismatch (رابط شغال بس بطيء ومليان أخطاء متأخرة).</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> يوم 2 يوليو 2019 قاعدة WAF واحدة غلط عند Cloudflare استهلكت معالجات شبكتها العالمية ووقّعت خدمات كتير حوالي 30 دقيقة — والشركة نشرت تحليلًا فنيًا كاملًا بأسباب وخطوات منع التكرار. الدرس المزدوج: تغيير «صغير» في الإنتاج ممكن يكون عالمي الأثر، والتوثيق الشفاف بعد العطل علامة نضج مش ضعف. (المصدر: Cloudflare Blog — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>غيّر حاجة واحدة واختبر — تغييرين مع بعض بيضيّعوا السبب.</li><li>وثّق كل عطل: الأعراض، السبب الجذري، الحل، والوقت. ذاكرة الفريق دي أغلى من أي أداة.</li></ul>
+<div class="check" data-answer="1"><p><b>تحقق سريع:</b> جهاز بيفتح المواقع بالـ IP لكن مش بالاسم. العطل غالبًا في؟</p>
+<button class="opt">الكابل</button><button class="opt">DNS</button><button class="opt">الـ VLAN</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t13">مقدمة الأتمتة</a></p></section>
+
+<!-- T13 -->
+<section class="track" id="t13"><span class="kicker">المسار 13 من 14</span><h2>مقدمة الأتمتة: من CLI إلى APIs وJSON</h2>
+<p>لما الشبكة تكبر، كتابة نفس الأوامر على 200 جهاز يدويًا = أخطاء مضمونة. الأتمتة بتحوّل الإعدادات لملفات قابلة للمراجعة والتكرار.</p>
+<pre>{
+  "hostname": "SW-Floor2",
+  "vlans": [10, 20, 99],
+  "uplink": "Gi1/0/1"
+}</pre>
+<p style="font-size:14px;color:var(--muted)">مثال JSON خيالي بالكامل لأغراض تعليمية — مفيش أي بيانات اعتماد حقيقية في الصفحة دي كلها، ولا ينبغي أن توضع بيانات اعتماد في ملفات نصية أصلًا.</p>
+<ul>
+<li><b>CLI</b> ممتاز للفحص السريع وجهاز واحد. <b>APIs</b> (زي RESTCONF/NETCONF على أجهزة حديثة) بتخلي البرامج تكلّم الأجهزة ببيانات منظمة (JSON/XML).</li>
+<li><b>JSON</b> صيغة تبادل البيانات الأشهر: مفاتيح وقيم وقوائم — اقرأها واكتبها صح وهتقدر تتعامل مع أي API.</li>
+<li><b>نسخ احتياطي للإعدادات + Versioning:</b> كل تغيير محفوظ بتاريخ وسبب، وتقدر ترجع لنسخة سابقة — Git للأفكار نفسها ينفع للنصوص والإعدادات.</li>
+<li>ابدأ صغير: سكربت بيجمع <span class="mono">show</span> outputs من أجهزتك (قراءة بس) قبل ما تفكر في سكربتات بتغيّر.</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> يوم 4 أكتوبر 2021 وقعت خدمات Meta (فيسبوك وإنستجرام وواتساب) عالميًا حوالي 6 ساعات بعد تغيير إعدادات قطع إعلانات BGP لمسارات مراكز بياناتها — والشركة أوضحت في بيانها الهندسي إن أدوات الإدارة نفسها تأثرت فالإصلاح بطُؤ. الدرس: الأتمتة بتضخّم أثر الصواب والخطأ معًا — اختبار وتدرّج وخط رجوع، دايمًا. (المصدر: Meta Engineering — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>أي سكربت بيغيّر إعدادات يبدأ بـ Dry-Run يعرض هيعمل إيه من غير تنفيذ.</li><li>احتفظ بنسخة إعدادات قبل كل تغيير — يدويًا أو آليًا، بس احتفظ.</li></ul>
+<div class="check" data-answer="0"><p><b>تحقق سريع:</b> صيغة البيانات اللي في المثال اللي فوق اسمها؟</p>
+<button class="opt">JSON</button><button class="opt">BGP</button><button class="opt">SNMP</button>
+<p class="fb" hidden></p></div>
+<p class="next">التالي: <a href="#t14">مسار CCNA والمهنة</a></p></section>
+
+<!-- T14 -->
+<section class="track" id="t14"><span class="kicker">المسار 14 من 14</span><h2>مسار CCNA والمهنة: خريطة الامتحان وخطة المذاكرة</h2>
+<p>امتحان Cisco 200-301 CCNA الحالي (الإصدار 1.1) بيتوزع رسميًا كده — الأوزان من مخطط Cisco المنشور:</p>
+<table><tr><th>المجال</th><th>الوزن</th><th>مساراتنا</th></tr>
+<tr><td>Network Fundamentals</td><td>20%</td><td>1–5</td></tr>
+<tr><td>Network Access</td><td>20%</td><td>3، 6، 9</td></tr>
+<tr><td>IP Connectivity</td><td>25%</td><td>4، 7</td></tr>
+<tr><td>IP Services</td><td>10%</td><td>8</td></tr>
+<tr><td>Security Fundamentals</td><td>15%</td><td>11</td></tr>
+<tr><td>Automation &amp; Programmability</td><td>10%</td><td>13</td></tr></table>
+<div class="box" style="margin-top:14px"><b>جسر إلى CCNA Learn — من غير تكرار:</b> الخريطة دي مكان الفهم: مفاهيم وحسابات ومعامل بتتبني خطوة بخطوة. التدريب على الامتحان نفسه — بنك الأسئلة الموثّق (2,198 سؤالًا) والاختبارات المحاكية — موجود في <a href="https://amrmahdey3-dotcom.github.io/ccna-learn/">CCNA Learn</a> المنشور لوحده، فمش مكرَّر هنا. والأسئلة الـ14 في الاختبار النهائي تحت مكتوبة خصيصًا للخريطة كتحقق سريع من الفهم بعد كل مسار، مش منقولة من البنك. القاعدة العملية: افهم هنا، واتدرّب على الامتحان هناك.</div>
+<h3>خطة عملية</h3>
+<ul>
+<li><b>نظري + معمل مع بعض دايمًا:</b> كل مفهوم تذاكره نفّذه في Cisco Packet Tracer (مجاني بحساب Cisco NetAcad) في نفس اليوم.</li>
+<li><b>Subnetting يوميًا</b> 10 دقائق لحد ما يبقى تلقائي — ده شرط سرعة في الامتحان والشغل.</li>
+<li><b>جسر مهارات IT Support:</b> شغلك اليومي (أعطال مستخدمين، كابلات، طابعات شبكية، حسابات) هو تطبيق حي لمسارات 1 و3 و8 و12 — اربط كل تذكرة عطل بمفهوم منهج.</li>
+<li>راجع بأسئلة تطبيقية، ودوّن أخطاءك في سجل — الغلطة المتكررة هي منهجك الشخصي الحقيقي.</li>
+</ul>
+<div class="story"><b>قصة موثّقة:</b> Cisco وحّدت شهادات CCNA المتفرعة في امتحان واحد 200-301 اتطلق 24 فبراير 2020، واتحدّث للإصدار 1.1 في 2024 بإضافات زي السحابة والتعلم الآلي التمهيدي. وفي 1 يوليو 2026 أعلنت Cisco الجدول الجديد: آخر يوم لاختبار إصدار 1.1 هو 2 فبراير 2027، وإصدار 2.0 بيبدأ 3 فبراير 2027. الدرس المهني: الشهادة بتتطور مع السوق — خطّط لتجديد علمك مش لورقة بتتعلق. (المصدر: Cisco — انظر المصادر.)</div>
+<h3>ممارسات عملية</h3><ul><li>ابنِ معمل Packet Tracer ثابت: شركة صغيرة بفرعين — VLANs وOSPF وDHCP وACL — واكسره واصلحه بنفسك.</li><li>اشرح كل مفهوم بصوت عالي كأنك بتدرّسه؛ اللي ما تعرفش تشرحه ما فهمتهوش.</li></ul>
+<div class="check" data-answer="1"><p><b>تحقق سريع:</b> أكبر مجال وزنًا في 200-301 هو؟</p>
+<button class="opt">الأتمتة 10%</button><button class="opt">IP Connectivity بـ 25%</button><button class="opt">الأمان 15%</button>
+<p class="fb" hidden></p></div>
+<p class="next">دلوقتي: <a href="#atlas">أطلس البروتوكولات والمنافذ</a> ثم <a href="#labs">المعامل الثمانية</a></p></section>
+
+<!-- ATLAS -->
+<section class="track" id="atlas"><span class="kicker">مرجع سريع</span><h2>أطلس البروتوكولات والمنافذ المعروفة</h2>
+<table><tr><th>الخدمة</th><th>المنفذ</th><th>النقل</th><th>ملحوظة</th></tr>
+<tr><td>FTP (تحكم / بيانات)</td><td class="mono">21 / 20</td><td>TCP</td><td>قديم وغير مشفّر — البديل SFTP</td></tr>
+<tr><td>SSH</td><td class="mono">22</td><td>TCP</td><td>إدارة عن بُعد مشفّرة</td></tr>
+<tr><td>Telnet</td><td class="mono">23</td><td>TCP</td><td>نص صريح — تجنّبه</td></tr>
+<tr><td>SMTP</td><td class="mono">25</td><td>TCP</td><td>إرسال البريد بين السيرفرات</td></tr>
+<tr><td>DNS</td><td class="mono">53</td><td>UDP/TCP</td><td>UDP للاستعلامات وTCP للكبيرة ونقل المناطق</td></tr>
+<tr><td>DHCP</td><td class="mono">67 / 68</td><td>UDP</td><td>سيرفر 67 وعميل 68</td></tr>
+<tr><td>TFTP</td><td class="mono">69</td><td>UDP</td><td>نقل ملفات بسيط — لنسخ الإعدادات بحذر</td></tr>
+<tr><td>HTTP</td><td class="mono">80</td><td>TCP</td><td>ويب غير مشفّر</td></tr>
+<tr><td>POP3</td><td class="mono">110</td><td>TCP</td><td>استلام بريد (تنزيل)</td></tr>
+<tr><td>NTP</td><td class="mono">123</td><td>UDP</td><td>مزامنة الوقت</td></tr>
+<tr><td>IMAP</td><td class="mono">143</td><td>TCP</td><td>بريد متزامن على السيرفر</td></tr>
+<tr><td>SNMP</td><td class="mono">161 / 162</td><td>UDP</td><td>استطلاع 161 وتنبيهات Traps على 162</td></tr>
+<tr><td>HTTPS</td><td class="mono">443</td><td>TCP</td><td>ويب مشفّر بـ TLS</td></tr>
+<tr><td>SMB</td><td class="mono">445</td><td>TCP</td><td>مشاركة ملفات ويندوز</td></tr>
+<tr><td>RDP</td><td class="mono">3389</td><td>TCP/UDP</td><td>سطح مكتب عن بُعد</td></tr></table>
+<p style="font-size:14px;color:var(--muted)">الأرقام دي معيّنة ومسجّلة عند IANA في سجل أسماء الخدمات وأرقام المنافذ — انظر المصادر.</p></section>
+
+<!-- LABS -->
+<section class="track" id="labs"><span class="kicker">تدريب عملي</span><h2>المعامل الثمانية — بيانات خيالية بالكامل وتغذية راجعة فورية</h2>
+<p>كل معمل بيحسب نتيجته من حالته لحظة بلحظة — مفيش نتائج محفوظة. كل معمل ليه زر إعادة أو جولة جديدة، فجرّب اختيارات مختلفة وكرّر التمرين زي ما تحب.</p>
+
+<div class="lab" id="lab-subnet"><h3>معمل 1: تدريب Subnetting</h3>
+<p id="sn-q"></p>
+<label>عنوان الشبكة <input type="text" id="sn-net" dir="ltr" placeholder="x.x.x.x"></label>
+<label>عنوان البث <input type="text" id="sn-bc" dir="ltr" placeholder="x.x.x.x"></label>
+<label>أول عنوان قابل للاستخدام <input type="text" id="sn-first" dir="ltr"></label>
+<label>آخر عنوان قابل للاستخدام <input type="text" id="sn-last" dir="ltr"></label>
+<label>عدد العناوين القابلة للاستخدام <input type="number" id="sn-hosts"></label>
+<label>عنوان الشبكة التالية <input type="text" id="sn-next" dir="ltr"></label>
+<p><button class="btn" id="sn-check">صحّح</button> <button class="btn alt" id="sn-new">جولة جديدة</button> <button class="btn alt" id="sn-show">اعرض الحل خطوة بخطوة</button></p>
+<p class="score" id="sn-score">النقاط: 0 / 0</p><p class="fb" id="sn-fb"></p><div id="sn-sol"></div>
+<p><b>اللي اتعلمته:</b> حجم الكتلة من بتات الأجهزة، والشبكة أقرب مضاعف تحت عنوانك، والبث آخر عنوان في الكتلة.</p></div>
+
+<div class="lab" id="lab-vlsm"><h3>معمل 2: تصميم VLSM</h3>
+<p>شبكتك <span class="mono">192.168.20.0/24</span>. اختر البادئة المناسبة لكل قسم — الأصغر اللي يكفي احتياجه (قابل للاستخدام = حجم الكتلة − 2):</p>
+<div id="vlsm-rows"></div>
+<p><button class="btn" id="vlsm-check">تحقق من التصميم</button> <button class="btn alt" id="vlsm-reset">إعادة</button></p>
+<p class="fb" id="vlsm-fb"></p><div id="vlsm-out"></div>
+<p><b>اللي اتعلمته:</b> VLSM الكفء بيبدأ بالأكبر وبيحاذي الكتل على حدودها — أي اختيار أكبر من اللازم بيهدر عناوين، وأي اختيار أصغر بيخنق القسم.</p></div>
+
+<div class="lab" id="lab-packet"><h3>معمل 3: رحلة الحزمة — إيه بيتغيّر وإيه بيفضل؟</h3>
+<p>حزمة من <span class="mono">PC-A ‏(10.0.10.11, MAC: A1)</span> إلى سيرفر <span class="mono">(10.0.30.21, MAC: S1)</span> عبر راوترين: واجهات الراوتر الأول R1: ‏<span class="mono">MAC: R1a</span> (ناحية PC) و<span class="mono">R1b</span> (ناحية R2)، والثاني R2: ‏<span class="mono">R2a</span> و<span class="mono">R2b</span> (ناحية السيرفر). عند كل قفزة اختر عناوين الـ Frame الصادر:</p>
+<div id="pkt-rows"></div>
+<p><button class="btn" id="pkt-check">صحّح الرحلة</button> <button class="btn alt" id="pkt-reset">إعادة</button></p>
+<p class="fb" id="pkt-fb"></p>
+<p><b>اللي اتعلمته:</b> عناوين MAC بتتولد من جديد عند كل قفزة (مصدر = واجهة الخروج، هدف = الجهاز التالي)، وعناوين IP ثابتة من الطرف للطرف.</p></div>
+
+<div class="lab" id="lab-route"><h3>معمل 4: قراءة جدول التوجيه — أطول بادئة</h3>
+<pre id="rt-table"></pre>
+<div id="rt-rows"></div>
+<p><button class="btn" id="rt-check">صحّح</button> <button class="btn alt" id="rt-new">جدول جديد</button></p>
+<p class="score" id="rt-score">النقاط: 0 / 0</p><p class="fb" id="rt-fb"></p>
+<p><b>اللي اتعلمته:</b> الراوتر مش بيختار «أشهر» مسار — بيختار أطول بادئة مطابقة، وبعدها أقل AD. المحرك هنا بيحسب التطابق بتًا ببت لكل وجهة.</p></div>
+
+<div class="lab" id="lab-acl"><h3>معمل 5: منطق ACL — أول تطابق يحسم</h3>
+<p>ابنِ قاعدتين للمطلوب: «المبيعات (<span class="mono">192.168.20.0/24</span>) توصل لخادم الويب الداخلي HTTPS بس، وكل حاجة تانية ممنوعة»:</p>
+<label>القاعدة 1 — الإجراء <select id="acl-a1"><option value="permit">permit (سماح)</option><option value="deny">deny (رفض)</option></select></label>
+<label>المصدر <select id="acl-s1"><option value="sales">شبكة المبيعات</option><option value="any">any (الكل)</option></select></label>
+<label>الخدمة <select id="acl-p1"><option value="443">HTTPS ‏(443)</option><option value="80">HTTP ‏(80)</option><option value="any">أي خدمة</option></select></label>
+<label>القاعدة 2 — الإجراء <select id="acl-a2"><option value="deny">deny (رفض)</option><option value="permit">permit (سماح)</option></select></label>
+<label>المصدر <select id="acl-s2"><option value="any">any (الكل)</option><option value="sales">شبكة المبيعات</option></select></label>
+<label>الخدمة <select id="acl-p2"><option value="any">أي خدمة</option><option value="443">HTTPS ‏(443)</option></select></label>
+<p><button class="btn" id="acl-test">اختبر بحزم تجريبية</button> <button class="btn alt" id="acl-reset">إعادة</button></p>
+<div id="acl-out"></div><p class="fb" id="acl-fb"></p>
+<p><b>اللي اتعلمته:</b> ترتيب القواعد هو السياسة نفسها — قاعدة واسعة فوق بتخفي اللي تحتها، والرفض الضمني بيقفل الباب في الآخر دايمًا.</p></div>
+
+<div class="lab" id="lab-dora"><h3>معمل 6: ترتيب رحلتي DHCP وDNS</h3>
+<p>رتّب خطوات DHCP (اختر رقم الترتيب لكل خطوة):</p><div id="dora-rows"></div>
+<p>رتّب خطوات تحليل DNS لاسم جديد تمامًا:</p><div id="dns-rows"></div>
+<p><button class="btn" id="dora-check">صحّح الرحلتين</button> <button class="btn alt" id="dora-reset">إعادة</button></p>
+<p class="fb" id="dora-fb"></p>
+<p><b>اللي اتعلمته:</b> DHCP بيبدأ ببث من جهاز «أعمى» بلا عنوان، وDNS بيصعد من الكاش المحلي لقمة الهرم ويرجع — الترتيب هو آلية الشغل نفسها.</p></div>
+
+<div class="lab" id="lab-trouble"><h3>معمل 7: سيناريوهات أعطال — اختر الاختبار، اقرأ الناتج، اختر الإصلاح</h3>
+<div id="ts-list"></div>
+<p><button class="btn alt" id="ts-reset">إعادة المعمل</button></p>
+<p class="score" id="ts-score">اتحل صح من أول محاولة: 0 / 5</p>
+<p><b>اللي اتعلمته:</b> التشخيص الجيّد سؤال واحد دقيق في المرة — الاختبار الصح بيقسّم مساحة الاحتمالات لنصين.</p></div>
+
+<div class="lab" id="lab-wifi"><h3>معمل 8: مخطط لاسلكي — قنوات وقوة إشارة</h3>
+<p>ثلاث نقاط وصول في طابق واحد على 2.4 GHz. اختر قناة لكل واحدة (القنوات المتاحة 1–11، وغير المتداخلة عمليًا 1 و6 و11):</p>
+<label>AP-1 (الاستقبال) <select id="wf-1"></select></label>
+<label>AP-2 (المكاتب) <select id="wf-2"></select></label>
+<label>AP-3 (قاعة الاجتماعات) <select id="wf-3"></select></label>
+<p>قراءات RSSI عند مكتب في النص: AP-1 عند <span class="mono">−52 dBm</span>، AP-2 عند <span class="mono">−71 dBm</span>، AP-3 عند <span class="mono">−83 dBm</span>.</p>
+<label>أقوى إشارة للمكتب ده تيجي من <select id="wf-best"><option value="">اختر…</option><option value="1">AP-1</option><option value="2">AP-2</option><option value="3">AP-3</option></select></label>
+<p><button class="btn" id="wf-check">قيّم المخطط</button> <button class="btn alt" id="wf-reset">إعادة</button></p>
+<p class="fb" id="wf-fb"></p>
+<p><b>اللي اتعلمته:</b> في الـ dBm الرقم الأقرب للصفر أقوى (−52 أقوى من −71)، والقنوات لازم تتباعد 5 على الأقل وإلا تداخلت.</p></div>
+</section>
+
+<!-- QUIZ -->
+<section class="track" id="quiz"><span class="kicker">قياس شامل</span><h2>الاختبار النهائي — سؤال من كل مسار (14 سؤالًا)</h2>
+<div id="quiz-list"></div>
+<p><button class="btn" id="quiz-grade">اعرض النتيجة</button> <button class="btn alt" id="quiz-reset">إعادة الاختبار</button></p>
+<p class="score" id="quiz-score"></p>
+</section>
+
+<!-- SOURCES -->
+<section class="track" id="sources"><span class="kicker">التوثيق</span><h2>المصادر — كل ادعاء واقعي في الصفحة راجع لواحد من دول</h2>
+<ul>
+<li>UCLA Samueli School of Engineering — «The First Message on the ARPANET» (سجل تاريخي، 2019) — <a href="https://samueli.ucla.edu">samueli.ucla.edu</a></li>
+<li>Internet Society — «Brief History of the Internet» (تاريخ محدّث، 1997–2024) — <a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/">internetsociety.org</a></li>
+<li>ISO/IEC 7498-1:1994 — نموذج OSI المرجعي — <a href="https://www.iso.org">iso.org</a></li>
+<li>IEEE 802.3 — معيار Ethernet (تأسس 1983، نسخ محدثة) — <a href="https://standards.ieee.org">standards.ieee.org</a></li>
+<li>IETF RFC 1918 (1996) العناوين الخاصة — وRFC 1519 (1993) CIDR — وRFC 2131 (1997) DHCP — وRFC 1034/1035 (1987) DNS — وRFC 3022 (2001) NAT — وRFC 5737 (2010) نطاقات التوثيق — وRFC 4301 (2005) IPsec — وRFC 7868 (2016) EIGRP — <a href="https://www.rfc-editor.org">rfc-editor.org</a></li>
+<li>IANA — «IANA IPv4 Address Space Registry» وإعلان توزيع آخر كتل /8 (3 فبراير 2011) — <a href="https://www.iana.org/numbers">iana.org/numbers</a></li>
+<li>Number Resource Organization (NRO) — بيانات نفاد السجلات الإقليمية (2011–2015) — <a href="https://www.nro.net">nro.net</a></li>
+<li>Internet Society — World IPv6 Launch (6 يونيو 2012) — <a href="https://www.worldipv6launch.org">worldipv6launch.org</a></li>
+<li>IANA — Service Name and Transport Protocol Port Number Registry (سجل محدّث باستمرار) — <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml">iana.org — Port Registry</a></li>
+<li>RIPE NCC / Renesys — تحليلات حادثة إعلان BGP لباكستان وYouTube (24 فبراير 2008) — <a href="https://www.ripe.net">ripe.net</a></li>
+<li>Oracle / Dyn — بيان هجوم 21 أكتوبر 2016 على Dyn DNS — <a href="https://www.oracle.com">oracle.com</a></li>
+<li>IEEE 802.11 — معايير الشبكات اللاسلكية وWi-Fi Alliance أجيال Wi-Fi (1999–2024) — <a href="https://www.wi-fi.org">wi-fi.org</a></li>
+<li>Fluhrer, Mantin, Shamir — «Weaknesses in the Key Scheduling Algorithm of RC4» (2001) — Springer LNCS</li>
+<li>U.S. Senate Committee on Commerce — «A Kill Chain Analysis of the 2013 Target Data Breach» (مارس 2014) — <a href="https://www.commerce.senate.gov">commerce.senate.gov</a></li>
+<li>Cloudflare Blog — «Details of the Cloudflare outage on July 2, 2019» — <a href="https://blog.cloudflare.com/cloudflare-outage/">blog.cloudflare.com</a></li>
+<li>Meta Engineering — «More details about the October 4 outage» (5 أكتوبر 2021) — <a href="https://engineering.fb.com">engineering.fb.com</a></li>
+<li>Cisco — «CCNA Exam Topics 200-301 v1.1» (مخطط رسمي، 2024) وإعلان إعادة هيكلة الشهادات (فبراير 2020) — <a href="https://www.cisco.com">cisco.com</a></li>
+<li>Radia Perlman — «An Algorithm for Distributed Computation of a Spanning Tree» (ACM SIGCOMM, 1985)</li>
+</ul>
+<p style="font-size:14px;color:var(--muted)">الأرقام الحسابية في الصفحة (Subnetting، أحجام الكتل، أطول بادئة، Wildcard) محسوبة ومتحقَّق منها حسابيًا داخل المعامل نفسها بمحركات JavaScript تعمل على الحالة — مش منقولة من مصدر. السرعات اللاسلكية سقوف نظرية للمعايير كما تنشرها IEEE وWi-Fi Alliance.</p>
+</section>
+<footer><p>شرح علمي للشبكات — صفحة تعليمية خاصة، كل أمثلتها وبيانات معاملها خيالية لأغراض التدريب. Developed by Amr Mahdey.</p></footer>
+</main>
+<script>
+// ===== helpers =====
+function ipToInt(s){var p=s.trim().split('.');if(p.length!==4)return null;var n=0;for(var i=0;i<4;i++){var v=Number(p[i]);if(!Number.isInteger(v)||v<0||v>255||p[i]==='')return null;n=n*256+v;}return n>>>0;}
+function intToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function maskInt(p){return p===0?0:(0xFFFFFFFF<<(32-p))>>>0;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function el(id){return document.getElementById(id);}
+// ===== mini checks =====
+document.querySelectorAll('.check').forEach(function(box){
+  var ans=Number(box.getAttribute('data-answer'));var fb=box.querySelector('.fb');var done=false;
+  box.querySelectorAll('.opt').forEach(function(btn,idx){btn.addEventListener('click',function(){
+    if(done)return;done=true;
+    btn.classList.add(idx===ans?'right':'wrong');
+    box.querySelectorAll('.opt')[ans].classList.add('right');
+    fb.hidden=false;fb.textContent=idx===ans?'صح — أحسنت.':'مش دي — الإجابة الصحيحة مظللة بالأخضر.';
+    fb.className='fb '+(idx===ans?'ok':'no');
+  });});
+});
+// ===== Lab 1: Subnetting (computed) =====
+var sn={},snScore=0,snTotal=0;
+function snNew(){
+  var prefixes=[24,25,26,27,28,29,30];var p=prefixes[Math.floor(Math.random()*prefixes.length)];
+  var base=[192,168,Math.floor(Math.random()*50),0];var hostBits=32-p;var block=Math.pow(2,hostBits);
+  var netLast=Math.floor(Math.random()*(256/block))*block;var ipLast=netLast+1+Math.floor(Math.random()*(block-2));
+  var netInt=ipToInt(base[0]+'.'+base[1]+'.'+base[2]+'.'+netLast);
+  sn={p:p,ip:base[0]+'.'+base[1]+'.'+base[2]+'.'+ipLast,net:netInt,bc:netInt+block-1,first:netInt+1,last:netInt+block-2,hosts:block-2,next:(netInt+block)>>>0,block:block};
+  el('sn-q').innerHTML='احسب للعنوان <span class="mono">'+sn.ip+'/'+p+'</span> (القناع <span class="mono">'+intToIp(maskInt(p))+'</span>):';
+  ['sn-net','sn-bc','sn-first','sn-last','sn-hosts','sn-next'].forEach(function(i){el(i).value='';});
+  el('sn-fb').textContent='';el('sn-sol').innerHTML='';
+}
+function snField(id,expected,isNum){var v=el(id).value.trim();if(isNum)return Number(v)===expected;var n=ipToInt(v);return n!==null&&n===expected;}
+el('sn-check').addEventListener('click',function(){
+  var res=[['عنوان الشبكة',snField('sn-net',sn.net)],['عنوان البث',snField('sn-bc',sn.bc)],['أول عنوان',snField('sn-first',sn.first)],['آخر عنوان',snField('sn-last',sn.last)],['عدد العناوين',snField('sn-hosts',sn.hosts,true)],['الشبكة التالية',snField('sn-next',sn.next)]];
+  var ok=res.filter(function(r){return r[1];}).length;snTotal++;if(ok===6)snScore++;
+  el('sn-score').textContent='النقاط: '+snScore+' / '+snTotal+' (جولات كاملة صحيحة)';
+  el('sn-fb').className='fb '+(ok===6?'ok':'no');
+  el('sn-fb').textContent=res.map(function(r){return (r[1]?'✓ ':'✗ ')+r[0];}).join(' — ')+(ok===6?' — جولة كاملة صحيحة!':'');
+});
+el('sn-show').addEventListener('click',function(){
+  el('sn-sol').innerHTML='<p>بتات الأجهزة = 32 − '+sn.p+' = '+(32-sn.p)+'، حجم الكتلة = '+sn.block+'. الشبكة = <span class="mono">'+intToIp(sn.net)+'</span>، البث = الشبكة + '+(sn.block-1)+' = <span class="mono">'+intToIp(sn.bc)+'</span>، القابلة للاستخدام من <span class="mono">'+intToIp(sn.first)+'</span> إلى <span class="mono">'+intToIp(sn.last)+'</span> وعددها '+sn.hosts+'، والتالية <span class="mono">'+intToIp(sn.next)+'/'+sn.p+'</span>.</p>';
+});
+el('sn-new').addEventListener('click',snNew);snNew();
+// ===== Lab 2: VLSM (computed allocation) =====
+var vlsmDepts=[{name:'الإدارة',need:50},{name:'المبيعات',need:25},{name:'المخزن',need:12},{name:'ضيوف',need:5}];
+var vlsmRows=el('vlsm-rows');
+vlsmDepts.forEach(function(d,i){
+  var opts='';for(var p=24;p<=30;p++){var u=Math.pow(2,32-p)-2;opts+='<option value="'+p+'">/'+p+' — '+Math.pow(2,32-p)+' عنوانًا ('+u+' قابلًا)</option>';}
+  var div=document.createElement('div');div.innerHTML='<label>'+d.name+' — يحتاج '+d.need+' جهازًا <select id="vlsm-'+i+'">'+opts+'</select></label>';vlsmRows.appendChild(div);
+});
+el('vlsm-check').addEventListener('click',function(){
+  var items=vlsmDepts.map(function(d,i){var p=Number(el('vlsm-'+i).value);var size=Math.pow(2,32-p);return{name:d.name,need:d.need,p:p,size:size,usable:size-2};});
+  var sorted=items.slice().sort(function(a,b){return b.size-a.size;});
+  var cursor=ipToInt('192.168.20.0');var limit=cursor+256;var lines=[];var allOk=true;
+  sorted.forEach(function(it){
+    if(cursor%it.size!==0)cursor=cursor+(it.size-(cursor%it.size));
+    var start=cursor,end=cursor+it.size-1;var fits=it.usable>=it.need&&end<limit;
+    if(!fits)allOk=false;
+    lines.push('<tr><td>'+it.name+' /'+it.p+'</td><td class="mono">'+intToIp(start)+' – '+intToIp(end)+'</td><td>'+it.usable+' قابلًا (محتاج '+it.need+')</td><td>'+(it.usable>=it.need?'✓ الحجم يكفي':'✗ الحجم لا يكفي')+'</td></tr>');
+    cursor=end+1;
+  });
+  var totalUsed=sorted.reduce(function(s,x){return s+x.size;},0);
+  var efficient=items.every(function(it){return it.size===Math.pow(2,Math.ceil(Math.log2(it.need+2)));});
+  el('vlsm-out').innerHTML='<table><tr><th>القسم</th><th>النطاق المخصص (محسوب)</th><th>السعة</th><th>الحالة</th></tr>'+lines.join('')+'</table><p>إجمالي المحجوز: '+totalUsed+' من 256 عنوانًا.</p>';
+  el('vlsm-fb').className='fb '+(allOk&&efficient?'ok':'no');
+  el('vlsm-fb').textContent=!allOk?'في قسم حجمه لا يكفي أو التخصيص تجاوز /24 — راجع الاختيارات.':(efficient?'تصميم صحيح وبأعلى كفاءة — كل قسم أخذ أصغر كتلة تكفيه.':'تصميم شغال وكل الاحتياجات متغطية، لكن في هدر: قسم أو أكثر أخذ كتلة أكبر من أصغر كتلة تكفيه.');
+});
+el('vlsm-reset').addEventListener('click',function(){vlsmDepts.forEach(function(d,i){el('vlsm-'+i).selectedIndex=0;});el('vlsm-fb').textContent='';el('vlsm-out').innerHTML='';});
+// ===== Lab 3: Packet journey (computed from topology) =====
+var pktHops=[
+ {label:'القفزة 1: PC-A ← السويتش الأول (داخل VLAN 10)',src:['A1','R1a','S1'],dst:['R1a','S1','FF'],cs:0,cd:0},
+ {label:'القفزة 2: R1 يخرج ناحية R2',src:['R1b','A1','R1a'],dst:['R2a','S1','R1a'],cs:0,cd:0},
+ {label:'القفزة 3: R2 يخرج ناحية السيرفر',src:['R2b','R1b','A1'],dst:['S1','R2a','A1'],cs:0,cd:0}];
+var pktDiv=el('pkt-rows');
+pktHops.forEach(function(h,i){
+  var d=document.createElement('div');
+  d.innerHTML='<label>'+h.label+' — MAC المصدر <select id="pk-s'+i+'">'+shuffle(h.src).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select></label><label>MAC الهدف <select id="pk-d'+i+'">'+shuffle(h.dst).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select></label><label>IP المصدر والهدف يفضلوا <select id="pk-ip'+i+'"><option value="">اختر…</option><option value="same">10.0.10.11 ← 10.0.30.21 (ثابتين)</option><option value="chg">بيتغيروا مع كل قفزة زي MAC</option></select></label>';
+  pktDiv.appendChild(d);
+});
+el('pkt-check').addEventListener('click',function(){
+  var msgs=[];
+  var expSrc=['A1','R1b','R2b'],expDst=['R1a','R2a','S1'];
+  pktHops.forEach(function(h,i){
+    var sOk=el('pk-s'+i).value===expSrc[i],dOk=el('pk-d'+i).value===expDst[i],ipOk=el('pk-ip'+i).value==='same';
+    msgs.push('القفزة '+(i+1)+': '+(sOk&&dOk&&ipOk?'✓ كاملة':(!sOk?'✗ MAC المصدر الصح '+expSrc[i]+' ':'')+(!dOk?'✗ MAC الهدف الصح '+expDst[i]+' ':'')+(!ipOk?'✗ الـ IP ثابت لا يتغير':'')));
+  });
+  el('pkt-fb').className='fb '+(msgs.join('').indexOf('✗')===-1?'ok':'no');
+  el('pkt-fb').textContent=msgs.join(' — ')+(msgs.join('').indexOf('✗')===-1?' — رحلة صحيحة بالكامل!':'');
+});
+el('pkt-reset').addEventListener('click',function(){pktHops.forEach(function(h,i){el('pk-s'+i).selectedIndex=0;el('pk-d'+i).selectedIndex=0;el('pk-ip'+i).selectedIndex=0;});el('pkt-fb').textContent='';});
+// ===== Lab 4: Routing table (longest-prefix computed) =====
+var rtRoutes=[],rtDests=[],rtScore=0,rtTotal=0,rtLast=-1;
+var rtScenarios=[
+ {routes:[{net:'10.0.0.0',p:8,iface:'Gi0/0',ad:110,code:'O'},{net:'10.1.0.0',p:16,iface:'Gi0/1',ad:110,code:'O'},{net:'10.1.5.0',p:24,iface:'Gi0/2',ad:110,code:'O'},{net:'10.1.5.128',p:25,iface:'Gi0/3',ad:1,code:'S'},{net:'0.0.0.0',p:0,iface:'Gi0/1',ad:1,code:'S*'}],dests:['10.1.5.10','10.1.5.200','10.1.9.9','172.16.0.5']},
+ {routes:[{net:'192.168.0.0',p:16,iface:'Gi0/1',ad:110,code:'O'},{net:'192.168.10.0',p:24,iface:'Gi0/2',ad:110,code:'O'},{net:'192.168.10.64',p:26,iface:'Gi0/3',ad:1,code:'S'},{net:'192.168.10.0',p:23,iface:'Gi0/0',ad:110,code:'O'},{net:'0.0.0.0',p:0,iface:'Gi0/0',ad:1,code:'S*'}],dests:['192.168.10.70','192.168.10.20','192.168.20.5','8.8.8.8']},
+ {routes:[{net:'10.0.0.0',p:8,iface:'Gi0/3',ad:110,code:'O'},{net:'10.20.0.0',p:16,iface:'Gi0/2',ad:110,code:'O'},{net:'10.20.30.0',p:24,iface:'Gi0/0',ad:110,code:'O'},{net:'10.20.30.128',p:25,iface:'Gi0/1',ad:1,code:'S'},{net:'0.0.0.0',p:0,iface:'Gi0/2',ad:1,code:'S*'}],dests:['10.20.30.200','10.20.30.10','10.20.40.9','203.0.113.9']}
+];
+function rtNew(){
+  var idx=Math.floor(Math.random()*rtScenarios.length);
+  if(idx===rtLast)idx=(idx+1)%rtScenarios.length;
+  rtLast=idx;
+  rtRoutes=rtScenarios[idx].routes;rtDests=rtScenarios[idx].dests;
+  el('rt-table').textContent=rtRoutes.map(function(r){return r.code+'  '+r.net+'/'+r.p+'  via '+r.iface+'  [AD '+r.ad+']';}).join('\n');
+  var rd=el('rt-rows');rd.innerHTML='';
+  rtDests.forEach(function(d,i){
+    var div=document.createElement('div');
+    div.innerHTML='<label>وجهة <span class="mono">'+d+'</span> تخرج من <select id="rt-'+i+'"><option value="">اختر…</option><option>Gi0/0</option><option>Gi0/1</option><option>Gi0/2</option><option>Gi0/3</option></select></label>';
+    rd.appendChild(div);
+  });
+  el('rt-fb').textContent='';
+}
+function longestIface(dest){
+  var d=ipToInt(dest);var best=null;
+  rtRoutes.forEach(function(r){var m=maskInt(r.p);if(((d&m)>>>0)===(ipToInt(r.net)>>>0)){if(!best||r.p>best.p||(r.p===best.p&&r.ad<best.ad))best=r;}});
+  return best?best.iface:null;
+}
+el('rt-check').addEventListener('click',function(){
+  var ok=0;var msgs=rtDests.map(function(d,i){var exp=longestIface(d);var got=el('rt-'+i).value;var good=got===exp;if(good)ok++;return d+' ← '+(good?'✓ '+exp:'✗ الصح '+exp);});
+  rtTotal++;if(ok===rtDests.length)rtScore++;
+  el('rt-score').textContent='النقاط: '+rtScore+' / '+rtTotal+' (جداول كاملة صحيحة)';
+  el('rt-fb').className='fb '+(ok===rtDests.length?'ok':'no');el('rt-fb').textContent=msgs.join(' — ');
+});
+el('rt-new').addEventListener('click',rtNew);rtNew();
+// ACL starts from a deliberately wrong draft so the learner must actually build the policy
+el('acl-a1').value='deny';el('acl-s1').value='any';el('acl-p1').value='80';el('acl-a2').value='permit';
+// ===== Lab 5: ACL engine (first-match computed) =====
+function aclRule(action,srcNet,port){return{action:action,src:srcNet,port:port};}
+function aclEval(rules,pkt){
+  for(var i=0;i<rules.length;i++){var r=rules[i];
+    var srcOk=r.src==='any'||r.src===pkt.src;var pOk=r.port==='any'||Number(r.port)===pkt.port;
+    if(srcOk&&pOk)return{decision:r.action,rule:i+1};}
+  return{decision:'deny',rule:'implicit'};
+}
+el('acl-test').addEventListener('click',function(){
+  var rules=[aclRule(el('acl-a1').value,el('acl-s1').value,el('acl-p1').value),aclRule(el('acl-a2').value,el('acl-s2').value,el('acl-p2').value)];
+  var pkts=[{src:'sales',port:443,label:'مبيعات ← خادم ويب HTTPS'},{src:'sales',port:80,label:'مبيعات ← خادم ويب HTTP'},{src:'sales',port:25,label:'مبيعات ← خادم بريد SMTP'},{src:'other',port:443,label:'قسم تاني ← خادم ويب HTTPS'}];
+  var rows=pkts.map(function(pk){var r=aclEval(rules,pk);return '<tr><td>'+pk.label+'</td><td>'+(r.decision==='permit'?'مسموح':'مرفوض')+'</td><td>'+(r.rule==='implicit'?'الرفض الضمني':'القاعدة '+r.rule)+'</td></tr>';}).join('');
+  el('acl-out').innerHTML='<table><tr><th>الحزمة التجريبية</th><th>القرار (محسوب)</th><th>بسبب</th></tr>'+rows+'</table>';
+  var goal=rules[0].action==='permit'&&rules[0].src==='sales'&&rules[0].port==='443'&&rules[1].action==='deny'&&rules[1].src==='any';
+  el('acl-fb').className='fb '+(goal?'ok':'no');
+  el('acl-fb').textContent=goal?'القواعد بتحقق المطلوب بالضبط: مبيعات HTTPS بس، والباقي مرفوض.':'لسه القواعد مش بتحقق المطلوب — راجع قرارات الحزم التجريبية فوق وعدّل (الهدف: الأولى بس تعدّي).';
+});
+el('acl-reset').addEventListener('click',function(){
+  el('acl-a1').value='deny';el('acl-s1').value='any';el('acl-p1').value='80';
+  el('acl-a2').value='permit';el('acl-s2').value='any';el('acl-p2').value='any';
+  el('acl-out').innerHTML='';el('acl-fb').textContent='';el('acl-fb').className='fb';
+});
+// ===== Lab 6: DORA + DNS ordering =====
+var doraSteps=['Discover: الجهاز يبث طلب عنوان','Offer: السيرفر يعرض عنوانًا','Request: الجهاز يطلب العنوان المعروض رسميًا','Acknowledge: السيرفر يؤكد الإيجار'];
+var dnsSteps=['فحص الكاش المحلي والمتصفح','سؤال الـ Recursive Resolver','الـ Resolver يسأل Root ثم TLD','الـ Resolver يسأل الـ Authoritative ويخزّن الرد حسب TTL','المتصفح يستلم الـ IP ويتصل'];
+function orderRows(container,steps,prefix){
+  var c=el(container);c.innerHTML='';var shuffled=shuffle(steps);
+  shuffled.forEach(function(s){
+    var idx=steps.indexOf(s);var d=document.createElement('div');
+    var opts='<option value="">؟</option>';for(var n=1;n<=steps.length;n++)opts+='<option value="'+n+'">'+n+'</option>';
+    d.innerHTML='<label>'+s+' <select data-'+prefix+'="'+idx+'">'+opts+'</select></label>';c.appendChild(d);
+  });
+}
+orderRows('dora-rows',doraSteps,'dora');orderRows('dns-rows',dnsSteps,'dns');
+function checkOrder(prefix,count){
+  var sels=document.querySelectorAll('[data-'+prefix+']');var ok=true;
+  sels.forEach(function(s){if(Number(s.value)!==Number(s.getAttribute('data-'+prefix))+1)ok=false;});
+  return ok;
+}
+el('dora-check').addEventListener('click',function(){
+  var a=checkOrder('dora',4),b=checkOrder('dns',5);
+  el('dora-fb').className='fb '+(a&&b?'ok':'no');
+  el('dora-fb').textContent='DHCP: '+(a?'✓ الترتيب كامل صح':'✗ راجع الترتيب (D ثم O ثم R ثم A)')+' — DNS: '+(b?'✓ الترتيب كامل صح':'✗ راجع الترتيب (كاش ← Resolver ← Root/TLD ← Authoritative ← اتصال)');
+});
+el('dora-reset').addEventListener('click',function(){orderRows('dora-rows',doraSteps,'dora');orderRows('dns-rows',dnsSteps,'dns');el('dora-fb').textContent='';});
+// ===== Lab 7: Troubleshooting scenarios =====
+var tsScenarios=[
+ {t:'جهاز جديد: الشبكة المحلية شغالة والإنترنت لأ، وIP بتاعه 192.168.1.50/24 وGateway مكتوب 192.168.2.1',tests:['فحص الـ Gateway بـ ipconfig','تجربة كابل تاني','إعادة تشغيل السيرفر'],good:0,out:'الـ Gateway ‏192.168.2.1 في شبكة مختلفة عن شبكة الجهاز — مستحيل يوصل له أصلًا.',fixes:['تصحيح الـ Gateway إلى 192.168.1.1','تغيير كابل الجهاز','تعطيل IPv6'],goodFix:0},
+ {t:'جهاز بيشتكي «في تعارض عنوان IP» واتصاله بييجي ويروح',tests:['تجربة ping لاسم الموقع','فحص جدول ARP ومقارنة MAC لنفس الـ IP','قياس سرعة الكابل'],good:1,out:'نفس الـ IP بيرد بعنواني MAC مختلفين بالتناوب — جهازان واخدين نفس العنوان.',fixes:['تغيير DNS','إصلاح العنوان المكرر: عنوان ثابت فريد أو DHCP للجهاز المخالف','تغيير قناة الواي فاي'],goodFix:1},
+ {t:'جهاز اتنقل لقسم تاني: واخد IP من شبكة القسم القديم ومش شايف سيرفرات قسمه',tests:['فحص VLAN المنفذ على السويتش','تجربة موقع بالاسم','فحص الـ Gateway'],good:0,out:'منفذ السويتش لسه على VLAN القسم القديم، فالجهاز بياخد عناوين الشبكة الغلط.',fixes:['نقل المنفذ لـ VLAN القسم الجديد وتجديد العنوان','زيادة قوة إشارة الواي فاي','تغيير كابل الألياف'],goodFix:0},
+ {t:'كل المواقع بتفتح بالـ IP ومفيش اسم بيتحلل على أي جهاز',tests:['فحص الكابلات واحد واحد','تجربة nslookup على سيرفر DNS','إعادة تشغيل كل السويتشات'],good:1,out:'الاستعلامات لسيرفر DNS الداخلي بتوقّت — السيرفر نفسه لا يرد.',fixes:['تغيير الـ Gateway','رفع سرعة المنفذ','إصلاح/إعادة تشغيل خدمة DNS أو توجيه العملاء لResolver سليم'],goodFix:2},
+ {t:'رابط بين سويتشين «شغال» بس بطيء جدًا وسجل الأخطاء مليان Late Collisions',tests:['فحص إعدادات Duplex/Speed على الطرفين','تجربة ping للإنترنت','فحص جدول التوجيه'],good:0,out:'طرف Full-Duplex وطرف Half-Duplex — عدم تطابق كلاسيكي.',fixes:['توحيد الطرفين على Auto أو Full-Duplex متطابق','حذف الـ VLAN','تغيير عنوان IP'],goodFix:0}];
+var tsState={solved:0,stage:{}};
+var tsList=el('ts-list');
+tsScenarios.forEach(function(sc,i){
+  var d=document.createElement('div');d.style.marginBottom='14px';
+  d.innerHTML='<p><b>سيناريو '+(i+1)+':</b> '+sc.t+'</p><label>الخطوة 1 — الاختبار الأنسب أولًا <select id="ts-t'+i+'"><option value="">اختر…</option>'+sc.tests.map(function(t,j){return '<option value="'+j+'">'+t+'</option>';}).join('')+'</select></label> <button class="btn" data-tst="'+i+'">نفّذ الاختبار</button><p class="fb" id="ts-o'+i+'"></p><label>الخطوة 2 — الإصلاح <select id="ts-f'+i+'"><option value="">اختر…</option>'+sc.fixes.map(function(f,j){return '<option value="'+j+'">'+f+'</option>';}).join('')+'</select></label> <button class="btn" data-tsf="'+i+'">قيّم الإصلاح</button><p class="fb" id="ts-fb'+i+'"></p>';
+  tsList.appendChild(d);tsState.stage[i]={attempts:0,done:false,testOk:false};
+});
+tsList.addEventListener('click',function(e){
+  var bt=e.target.closest('[data-tst]');
+  if(bt){
+    var i=Number(bt.getAttribute('data-tst'));var sc=tsScenarios[i];var st=tsState.stage[i];
+    if(st.done)return;
+    var v=el('ts-t'+i).value;
+    if(v===''){el('ts-o'+i).textContent='اختر اختبارًا الأول.';el('ts-o'+i).className='fb no';return;}
+    if(Number(v)===sc.good){
+      st.testOk=true;
+      el('ts-o'+i).textContent='ناتج الاختبار: '+sc.out+' — اقرأ الناتج على مهلك: قراءته مش بتتحسب محاولة، وبعدين اختر الإصلاح.';
+      el('ts-o'+i).className='fb ok';
+    }else{
+      st.attempts++;
+      el('ts-o'+i).textContent='الاختبار ده مش هيحسم السبب هنا — جرّب اختبارًا أدق.';
+      el('ts-o'+i).className='fb no';
+    }
+    return;
+  }
+  var bf=e.target.closest('[data-tsf]');
+  if(bf){
+    var j=Number(bf.getAttribute('data-tsf'));var sc2=tsScenarios[j];var st2=tsState.stage[j];
+    if(st2.done)return;
+    if(!st2.testOk){el('ts-fb'+j).textContent='نفّذ الاختبار الصح في الخطوة 1 الأول واقرأ ناتجه — قراءة الناتج وحدها مش بتتحسب محاولة فاشلة.';el('ts-fb'+j).className='fb no';return;}
+    var fv=el('ts-f'+j).value;
+    if(fv===''){el('ts-fb'+j).textContent='اختر إصلاحًا الأول.';el('ts-fb'+j).className='fb no';return;}
+    if(Number(fv)===sc2.goodFix){
+      st2.done=true;if(st2.attempts===0)tsState.solved++;
+      el('ts-score').textContent='اتحل صح من أول محاولة: '+tsState.solved+' / 5';
+      el('ts-fb'+j).textContent='انحل صح — السبب والإصلاح متطابقين مع ناتج الاختبار.';
+      el('ts-fb'+j).className='fb ok';
+    }else{
+      st2.attempts++;
+      el('ts-fb'+j).textContent='الإصلاح مش بيعالج السبب اللي الاختبار أظهره — راجع الناتج.';
+      el('ts-fb'+j).className='fb no';
+    }
+  }
+});
+el('ts-reset').addEventListener('click',function(){
+  tsState={solved:0,stage:{}};
+  tsScenarios.forEach(function(sc,i){
+    tsState.stage[i]={attempts:0,done:false,testOk:false};
+    el('ts-t'+i).value='';el('ts-f'+i).value='';
+    el('ts-o'+i).textContent='';el('ts-o'+i).className='fb';
+    el('ts-fb'+i).textContent='';el('ts-fb'+i).className='fb';
+  });
+  el('ts-score').textContent='اتحل صح من أول محاولة: 0 / 5';
+});
+// ===== Lab 8: Wireless planner (computed overlap) =====
+[1,2,3].forEach(function(n){var s=el('wf-'+n);s.innerHTML='<option value="">اختر قناة…</option>';for(var c=1;c<=11;c++)s.innerHTML+='<option value="'+c+'">قناة '+c+'</option>';});
+el('wf-check').addEventListener('click',function(){
+  var ch=[Number(el('wf-1').value),Number(el('wf-2').value),Number(el('wf-3').value)];
+  if(ch.some(function(c){return !c;})){el('wf-fb').className='fb no';el('wf-fb').textContent='اختر قناة لكل نقطة وصول الأول.';return;}
+  var pairs=[[0,1],[0,2],[1,2]];var bad=pairs.filter(function(p){return Math.abs(ch[p[0]]-ch[p[1]])<5;});
+  var bestOk=el('wf-best').value==='1';
+  el('wf-fb').className='fb '+(bad.length===0&&bestOk?'ok':'no');
+  el('wf-fb').textContent=(bad.length===0?'القنوات متباعدة ≥5 — لا تداخل بين أي زوج. ':'في تداخل: '+bad.map(function(p){return 'AP-'+(p[0]+1)+' وAP-'+(p[1]+1)+' (فرق '+Math.abs(ch[p[0]]-ch[p[1]])+')';}).join('، ')+' — لازم الفرق 5 على الأقل. ')+(bestOk?'وأقوى إشارة هي AP-1 عند −52 dBm ✓.':'أقوى إشارة: الرقم الأقرب للصفر — AP-1 عند −52 dBm.');
+});
+el('wf-reset').addEventListener('click',function(){[1,2,3].forEach(function(n){el('wf-'+n).value='';});el('wf-best').value='';el('wf-fb').textContent='';});
+// ===== Final quiz: 14 questions, one per track =====
+var quizData=[
+ {t:1,q:'أي جهاز يربط شبكات مختلفة ويختار الطريق بينها؟',o:['Switch','Router','Hub'],a:1,e:'الـ Router هو جهاز الطبقة الثالثة الوحيد هنا: بيقرأ عنوان IP الهدف وبيختار الطريق من جدول التوجيه، بينما الـ Switch بيوجّه جوه الـ LAN بالـ MAC والـ Hub بيبث للكل.'},
+ {t:2,q:'وحدة بيانات الطبقة الرابعة Transport اسمها؟',o:['Frame','Packet','Segment'],a:2,e:'من فوق لتحت: Segment في الطبقة 4، Packet في الطبقة 3، Frame في الطبقة 2، Bits في الطبقة 1.'},
+ {t:3,q:'أقصى مسافة معيارية لكابل Ethernet نحاسي في الوصلة الواحدة؟',o:['50 مترًا','100 متر','500 متر'],a:1,e:'حد الوصلة النحاسية الواحدة 100 متر عند 1 Gbps (وCat6 عند 10 Gbps بيقف عند 55 مترًا — اللي بيكمل 10 Gbps لحد 100 متر هو Cat6a).'},
+ {t:4,q:'شبكة /28 — عدد العناوين القابلة للاستخدام؟',o:['14','16','30'],a:0,e:'بتات الأجهزة = 32 − 28 = 4، فالكتلة 2⁴ = 16 عنوانًا، ناقص عنوان الشبكة والبث = 14 قابلة للاستخدام.'},
+ {t:5,q:'بادئة عناوين Link-Local في IPv6؟',o:['2000::/3','fe80::/10','ff00::/8'],a:1,e:'الـ Link-Local هو fe80::/10 وبيتولّد تلقائيًا على كل واجهة ولا يُوجَّه. ‏2000::/3 للعناوين العامة وff00::/8 للـ Multicast.'},
+ {t:6,q:'بروتوكول وسم الـ VLAN على الـ Trunk؟',o:['802.1Q','802.1X','802.11'],a:0,e:'‏802.1Q بيضيف وسم 12-bit لرقم الـ VLAN جوه الإطار على الـ Trunk. ‏802.1X للمصادقة على المنفذ و802.11 للاسلكي.'},
+ {t:7,q:'قيمة AD لبروتوكول OSPF؟',o:['90','110','120'],a:1,e:'‏OSPF ‏AD = 110. قارن: EIGRP الداخلي 90 وRIP ‏120 — والأقل AD هو اللي بيكسب عند تساوي البادئة.'},
+ {t:8,q:'آخر خطوة في DORA؟',o:['Offer','Request','Acknowledge'],a:2,e:'الترتيب: Discover ثم Offer ثم Request ثم Acknowledge — التأكيد الأخير هو اللي بيبدأ مدة الإيجار (Lease) رسميًا.'},
+ {t:9,q:'أي مجموعة قنوات غير متداخلة في 2.4 GHz؟',o:['1، 6، 11','2، 5، 8','الكل على 6'],a:0,e:'قنوات 2.4 GHz متداخلة بطبيعتها، والثلاثي الوحيد المتباعد 5 قنوات على الأقل هو 1 و6 و11 — أي تجاور أقل من كده بيعمل تداخل.'},
+ {t:10,q:'في IPsec، أي مرحلة بتنشئ نفق البيانات الفعلي بـ ESP؟',o:['Phase 1','Phase 2','Phase 0'],a:1,e:'‏Phase 1 بتنشئ قناة الإدارة الآمنة (IKE SA)، وPhase 2 هي اللي بتتفاوض على نفق البيانات بـ ESP — ومفيش Phase 0 أصلًا.'},
+ {t:11,q:'Wildcard Mask لشبكة /24 هو؟',o:['255.255.255.0','0.0.0.255','0.0.0.0'],a:1,e:'الـ Wildcard عكس القناع بتًا ببت: ‏255.255.255.0 قناعها المعكوس 0.0.0.255 — الصفر يعني «طابِق» والواحد يعني «تجاهل».'},
+ {t:12,q:'جهاز يفتح بالـ IP ولا يفتح بالاسم — أول شك؟',o:['الكابل','الـ Duplex','DNS'],a:2,e:'الاتصال نفسه شغال بدليل إن الـ IP بيفتح؛ اللي واقع هو تحليل الاسم لعنوان — ودي وظيفة DNS. جرّب nslookup للتأكيد.'},
+ {t:13,q:'أي صيغة بيانات منظمة تشتهر بها واجهات REST؟',o:['JSON','BGP','STP'],a:0,e:'‏JSON صيغة مفاتيح وقيم خفيفة بتتكلم بيها الـ APIs. ‏BGP بروتوكول توجيه وSTP بروتوكول منع حلقات — مش صيغ بيانات.'},
+ {t:14,q:'أعلى مجال وزنًا في CCNA 200-301 إصدار 1.1؟',o:['IP Services','IP Connectivity','Automation'],a:1,e:'حسب مخطط Cisco الرسمي لإصدار 1.1: IP Connectivity ‏25% هو الأعلى، بعده Network Fundamentals وNetwork Access ‏20% لكل منهما. أما إصدار 2.0 فبيغيّر المجالات وأوزانها من 3 فبراير 2027.'}];
+var quizList=el('quiz-list');
+quizData.forEach(function(item,i){
+  var d=document.createElement('div');d.style.marginBottom='12px';
+  d.innerHTML='<p><b>سؤال المسار '+item.t+':</b> '+item.q+'</p>'+item.o.map(function(o,j){return '<button class="opt" data-q="'+i+'" data-o="'+j+'">'+o+'</button>';}).join('')+'<p class="fb" id="qz-e'+i+'" hidden></p>';
+  quizList.appendChild(d);
+});
+var quizSel={},quizLocked=false;
+quizList.addEventListener('click',function(e){
+  if(quizLocked)return;
+  var b=e.target.closest('[data-q]');if(!b)return;var qi=b.getAttribute('data-q');
+  quizList.querySelectorAll('[data-q="'+qi+'"]').forEach(function(x){x.style.outline='';});
+  b.style.outline='3px solid var(--teal)';quizSel[qi]=Number(b.getAttribute('data-o'));
+});
+el('quiz-grade').addEventListener('click',function(){
+  var score=0;quizData.forEach(function(item,i){
+    var sel=quizSel[i];
+    quizList.querySelectorAll('[data-q="'+i+'"]').forEach(function(x){
+      var o=Number(x.getAttribute('data-o'));x.classList.remove('right','wrong');
+      if(o===item.a)x.classList.add('right');else if(o===sel)x.classList.add('wrong');
+    });
+    if(sel===item.a)score++;
+    var ex=el('qz-e'+i);ex.hidden=false;ex.className='fb '+(sel===item.a?'ok':'no');
+    ex.textContent=(sel===item.a?'صح. ':'الإجابة الصحيحة: '+item.o[item.a]+'. ')+item.e;
+  });
+  el('quiz-score').textContent='نتيجتك: '+score+' من 14 — '+(score===14?'كاملة! راجع أي مسار تحب تعمّقه.':score>=10?'قوية — راجع المسارات اللي أخطأت فيها من الروابط أعلى.':'أساس موجود — ارجع للمسارات خطوة بخطوة وأعد الاختبار.')+' الاختبار اتقفل دلوقتي عشان درجتك تبقى على إجاباتك الأولى — «إعادة الاختبار» بتفتحه من جديد.';
+  quizLocked=true;el('quiz-grade').disabled=true;
+});
+el('quiz-reset').addEventListener('click',function(){quizSel={};quizLocked=false;el('quiz-grade').disabled=false;quizList.querySelectorAll('.opt').forEach(function(x){x.classList.remove('right','wrong');x.style.outline='';});quizData.forEach(function(item,i){var ex=el('qz-e'+i);ex.hidden=true;ex.textContent='';});el('quiz-score').textContent='';});
+</script>
+</body>
+</html>
