@@ -10716,8 +10716,19 @@ function ticketStats(tickets) {
   return {open: open, resolvedMonth: resolvedMonth, total: tickets.length};
 }
 function tickAdd() {
-  var title = document.getElementById('tickTitle').value.trim();
-  if (!title) { document.getElementById('tickTitle').focus(); return; }
+  var titleEl = document.getElementById('tickTitle');
+  var title = titleEl.value.trim();
+  if (!title) {
+    titleEl.setAttribute('aria-invalid', 'true');
+    var m = document.createElement('div');
+    m.className = 'ferr'; m.setAttribute('role', 'alert');
+    m.style.cssText = 'color:var(--bad,#c0392b);font-size:.85rem;margin-top:4px';
+    m.textContent = (typeof currentLang !== 'undefined' && currentLang === 'ar') ? 'اكتب عنوان العطل أولًا ثم اضغط «إضافة عطل».' : 'Write the ticket title first, then press Add ticket.';
+    titleEl.insertAdjacentElement('afterend', m);
+    titleEl.scrollIntoView({behavior: 'smooth', block: 'center'});
+    titleEl.focus({preventScroll: true});
+    return;
+  }
   var t = loadTickets();
   t.unshift({id: Date.now(), title: title, cat: document.getElementById('tickCat').value, pri: document.getElementById('tickPri').value, status: 'open', date: new Date().toISOString().slice(0, 10), notes: document.getElementById('tickNotes').value.trim(), solution: ''});
   saveTickets(t);
@@ -15098,6 +15109,7 @@ function cfggenGenerate() {
     cfggenLastConfig = '';
     if (errEl) { errEl.style.display = 'block'; errEl.innerHTML = r3esc(r3L('Please fix these errors:', 'صحّح هذه الأخطاء:')) + '<ul style="margin:6px 0 0;padding-inline-start:18px">' + res.errors.map(function (e) { return '<li>' + r3esc(e) + '</li>'; }).join('') + '</ul>'; }
     if (outEl) outEl.style.display = 'none';
+    cfggenMarkErrors(res.errors);
     return;
   }
   if (errEl) errEl.style.display = 'none';
@@ -15114,6 +15126,34 @@ function cfggenGenerate() {
     sec.innerHTML = h;
   }
   if (outEl) outEl.style.display = 'block';
+}
+function cfggenMarkErrors(errors) {
+  var ipInputs = Array.prototype.slice.call(document.querySelectorAll('#cfgIfaces input')).filter(function (i) { return /^\d+\.\d+\.\d+\.\d+$/.test(i.value) || i.value === ''; });
+  var fixed = [['cfgHostname', /Hostname|اسم الجهاز/], ['cfgDomain', /Domain name|اسم النطاق/], ['cfgUser', /Username|اسم المستخدم/], ['cfgEnable', /Enable secret|كلمة سر Enable/], ['cfgConsole', /Console password|كلمة سر وحدة التحكم/], ['cfgVty', /VTY password|كلمة سر VTY/], ['cfgBanner', /Banner|نص الترحيب/], ['cfgOspfPid', /OSPF process ID|رقم عملية OSPF/]];
+  var first = null;
+  errors.forEach(function (e) {
+    var el = null;
+    var m = e.match(/(?:Interface|الواجهة) (\d+)/);
+    if (m) {
+      var val = (e.match(/: ([^:]+)$/) || [])[1];
+      el = ipInputs.filter(function (i) { return i.value === val; })[0] || ipInputs[parseInt(m[1], 10) - 1] || null;
+    }
+    if (!el) {
+      for (var j = 0; j < fixed.length; j++) {
+        if (fixed[j][1].test(e)) { el = document.getElementById(fixed[j][0]); break; }
+      }
+    }
+    if (el && !el.getAttribute('aria-invalid')) {
+      el.setAttribute('aria-invalid', 'true');
+      var d = document.createElement('div');
+      d.className = 'ferr'; d.setAttribute('role', 'alert');
+      d.style.cssText = 'color:var(--bad,#c0392b);font-size:.85rem;margin-top:4px';
+      d.textContent = e;
+      el.insertAdjacentElement('afterend', d);
+      if (!first) first = el;
+    }
+  });
+  if (first) { first.scrollIntoView({behavior: 'smooth', block: 'center'}); first.focus({preventScroll: true}); }
 }
 function cfggenCopySection(k, btn) {
   var s = cfggenCollectForm();
@@ -19042,6 +19082,70 @@ render();
 (function(){function arrow(w,s){var a=w.querySelector('.amr-xarrow');if(!a){a=document.createElement('span');a.className='amr-xarrow';a.setAttribute('aria-hidden','true');w.appendChild(a);}var rtl=document.documentElement.dir==='rtl',max=s.scrollWidth-s.clientWidth,atEnd=rtl?s.scrollLeft<=-max+2:s.scrollLeft>=max-2;a.textContent=rtl?'‹':'›';a.style.display=(max>4&&!atEnd)?'grid':'none';}
 function scan(){document.querySelectorAll('*').forEach(function(el){if(el.dataset.amrX||/^(TEXTAREA|PRE|INPUT|SELECT|HTML|BODY)$/.test(el.tagName))return;var cs=getComputedStyle(el);if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+4&&cs.position!=='fixed'){el.dataset.amrX='1';var w=document.createElement('span');w.className='amr-xwrap';var p=el.parentNode;if(p&&getComputedStyle(p).display.indexOf('flex')>-1)w.style.flex='1 1 auto';p.insertBefore(w,el);w.appendChild(el);el.classList.add('amr-xfade');arrow(w,el);el.addEventListener('scroll',function(){arrow(w,el)},{passive:true});}});}
 scan();addEventListener('resize',scan);setTimeout(scan,600);setTimeout(scan,1800);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,400)}).observe(document.body,{childList:true,subtree:true});})();
+</script>
+<script>
+(function(){var D=document,mo,seen,T,last,lt,arm,until,W=window,nc=W.confirm;
+function ar(){return [W.currentLang,W.cvbLang,W.LANG].indexOf('ar')>-1}
+function vis(e){return e.offsetParent&&e.getClientRects().length}
+function ok(e){var r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}
+function off(){var y=0,e,n=0;while(n++<5&&(e=D.elementFromPoint(innerWidth/2,y+1))){for(;e&&e!=D.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p=='fixed'||p=='sticky')break}if(!e||e==D.body)break;y=e.getBoundingClientRect().bottom}return y+12}
+function go(e,b){e.style.scrollMarginTop=off()+'px';e.scrollIntoView({behavior:'smooth',block:b||'start'})}
+function msg(f,t,c,pos){var d=D.createElement('div');d.className=c||'ferr';d.setAttribute('role','alert');
+d.style.cssText='color:var(--bad,#c0392b);font-size:.85rem;margin-top:4px';d.textContent=t;f.insertAdjacentElement(pos||'afterend',d);return d}
+function toast(t){var m=D.createElement('div');m.className='fmsg';m.setAttribute('role','status');
+m.style.cssText='position:fixed;left:12px;right:12px;bottom:70px;z-index:9999;background:#10233F;color:#fff;padding:12px;border-radius:10px;text-align:center';
+m.textContent=t;D.body.appendChild(m);setTimeout(function(){m.remove()},3000)}
+W.alert=function(t){var b=last&&D.contains(last)?last:0,p=b&&b.closest('.wordrow,.card,section'),r=p&&p.querySelector('.pron'),
+m=b?msg(b,String(t)+(r?' '+r.textContent:''),'fmsg'):0;m?(ok(m)||go(m,'center'),setTimeout(function(){m.remove()},8000)):toast(t)};
+W.confirm=function(t){var b=last;if(!b||Date.now()-lt>1000)return nc(t);
+if(b.dataset&&b.dataset.fok){delete b.dataset.fok;return true}
+if(/مسح|تصفير|حذف|clear|reset|delete/i.test(t)){if(arm===b&&Date.now()<until){arm=0;return true}
+arm=b;until=Date.now()+8000;W.alert(t+(ar()?' — اضغط مرة أخرى للتأكيد.':' Press again to confirm.'));return false}
+var d=D.createElement('div');d.className='fmsg';d.setAttribute('role','alertdialog');
+d.style.cssText='margin-top:8px;padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--card,#fff)';
+var s=D.createElement('div');s.textContent=t;d.appendChild(s);
+var row=D.createElement('div');row.style.cssText='display:flex;gap:8px;margin-top:8px';
+var ok=D.createElement('button');ok.type='button';ok.className='btn';ok.style.flex='1';ok.textContent=ar()?'تأكيد':'Confirm';
+var no=D.createElement('button');no.type='button';no.className='btn secondary';no.style.flex='1';no.textContent=ar()?'إلغاء':'Cancel';
+ok.onclick=function(){b.dataset.fok='1';d.remove();b.click()};
+no.onclick=function(){d.remove()};
+row.appendChild(ok);row.appendChild(no);d.appendChild(row);
+b.insertAdjacentElement('afterend',d);
+var r=d.getBoundingClientRect();
+if(r.bottom>innerHeight||r.top<off()){W.scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}
+setTimeout(function(){var r2=d.getBoundingClientRect();if(r2.bottom>innerHeight)W.scrollBy(0,r2.bottom-innerHeight+16);ok.focus({preventScroll:true})},450);
+return false};
+if(W.cvbExportDocx&&innerWidth<=641&&D.getElementById('cvPreview')){var x=D.createElement('div');x.className='fmsg';
+x.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;gap:8px;padding:8px 10px;background:#10233F';
+[['cvbExportDocx','Word (.docx)','Word (.docx)'],['cvbPrint','PDF / طباعة','Print / PDF']].forEach(function(a){var k=D.createElement('button');
+k.type='button';k.className='btn gold';k.style.flex='1';k.textContent=ar()?a[1]:a[2];k.onclick=function(){W[a[0]]()};x.appendChild(k)});
+D.body.appendChild(x);D.body.style.paddingBottom='64px'}
+D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;last=b;lt=Date.now();
+seen=[];mo&&mo.disconnect();clearTimeout(T);
+D.querySelectorAll('.ferr,.fmsg:not([style*=fixed])').forEach(function(x){x.remove()});
+D.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
+var rw=(b.getAttribute('onclick')||'').indexOf('cvbRewriteBullet')>-1&&b.closest('.exp-row').querySelector('.cb-exp-desc');
+if(rw&&!rw.value.trim()){ev.stopPropagation();rw.setAttribute('aria-invalid','true');msg(rw,ar()?'اكتب وصف الخبرة أولًا ثم اضغط الزر.':'Write the job description first, then press the button.');go(rw,'center');rw.focus({preventScroll:true});return}
+mo=new MutationObserver(function(m){m.forEach(function(r){var e=r.target.nodeType==1?r.target:r.target.parentElement;e&&!b.contains(e)&&seen.indexOf(e)<0&&seen.push(e)})});
+mo.observe(D.body,{subtree:1,childList:1,characterData:1,attributes:1,attributeFilter:['style','class','hidden']});
+T=setTimeout(function(){mo.disconnect();
+var pd=D.querySelector('[role=alertdialog]');if(pd){var pr=pd.getBoundingClientRect();if(pr.bottom>innerHeight||pr.top<off())W.scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});return}
+if(b.dataset.tpl){var pv=D.getElementById('cvPreview');return pv&&go(pv)}
+var v=seen.filter(function(e){return vis(e)&&e.textContent.trim()&&!e.closest('.fmsg')}).sort(function(a,b){return a.compareDocumentPosition(b)&2?1:-1}),
+er=v.filter(function(e){return e.matches('.error,[id$=Err],[id$=Error],[role=alert]')})[0];
+if(er){var p=b.closest('.panel,section,form')||D.body,
+fs=[].filter.call(p.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea'),vis),
+et=er.textContent,
+f=fs.filter(function(i){return i.getAttribute('aria-invalid')=='true'})[0]||fs.filter(function(i){return i.value&&et.indexOf(i.value)>-1})[0]||fs.filter(function(i){return !i.checkValidity()})[0]||fs.filter(function(i){return !i.value})[0];
+if(f){var li=er.querySelector('li'),nx=f.nextElementSibling;
+if(!(nx&&nx.classList&&nx.classList.contains('ferr')))msg(f,(li||er).textContent.trim().slice(0,160));
+f.setAttribute('aria-invalid','true');go(f,'center');f.focus({preventScroll:true});return}
+return go(er,'center')}
+var t=v.filter(function(e){return !ok(e)})[0];
+if(t)return go(t);
+if(!v.length&&!D.querySelector('.fmsg:not([style*=fixed])')&&b.closest('.panel,section,form'))toast(ar()?'لم يتغير شيء. راجع الحقول.':'Nothing changed. Check the fields.')
+},350)},true)})();
+
 </script>
 </body>
 </html>
