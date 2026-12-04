@@ -55,7 +55,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 #q::placeholder{color:var(--mut);opacity:1}
 nav a[aria-current]{box-shadow:inset 0 0 0 2px var(--acc)}
 .c i{font-weight:700}
-#apps,#statsAll,#portalStats{scroll-margin-top:76px}
+#apps,#statsAll,#portalStats{scroll-margin-top:130px}
 .none{color:var(--mut);padding:24px 4px;font-size:15px}
 /* Inline text links get a taller tap area without changing line flow. */
 main p a{padding-block:8px}
@@ -67,27 +67,23 @@ main p a{padding-block:8px}
 .amr-stats-daysline{margin:0 0 4px;font-size:12px;color:var(--muted)}
 .amr-stats-daysline b{color:var(--ink,var(--text,#17202e))}
 .amr-stats-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.amr-stats-card{background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--gold-500,#e9b949);border-radius:12px;padding:12px 8px;text-align:center}
-.amr-stats-num{font-size:26px;font-weight:800;line-height:1.2;color:var(--brand)}
+.amr-stats-card{background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--gold-500,#e9b949);border-radius:12px;padding:12px 8px;text-align:center;min-width:0}
+.amr-stats-num{font-size:26px;font-weight:800;line-height:1.2;color:var(--brand);overflow-wrap:anywhere}
 .amr-stats-lbl{font-size:12px;color:var(--muted);margin-top:2px}
 .amr-stats-sub{font-size:11px;color:var(--muted)}
 .amr-stats h4{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--ink,var(--text,#17202e))}
 .amr-stats-chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
 .amr-stats-chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;min-width:0}
-.amr-stats-chart-val{font-size:11px;font-weight:700;color:var(--ink,var(--text,#17202e))}
+.amr-stats-chart-val{font-size:11px;font-weight:700;color:var(--ink,var(--text,#17202e));max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .amr-stats-chart-bar{width:70%;max-width:26px;min-height:2px;background:linear-gradient(180deg,var(--gold,#ffd666),var(--gold-500,#e9b949));border-radius:4px 4px 0 0}
-.amr-stats-chart-lbl{font-size:10px;color:var(--muted)}
+.amr-stats-chart-lbl{font-size:10px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .amr-stats-bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .amr-stats-bars li{display:flex;align-items:center;gap:8px}
 .amr-stats-bar-lbl{flex:0 0 38%;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.amr-stats-bar-track{flex:1;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.amr-stats-bar-track{flex:1;min-width:0;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--navy-700,var(--navy,#10233f)),var(--brand));border-radius:999px}
-.amr-stats-bars b{font-size:12px;white-space:nowrap;color:var(--ink,var(--text,#17202e))}
-.amr-stats-agebars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.amr-stats-agebars li{display:flex;align-items:center;gap:8px}
-.amr-stats-agebars b{font-size:12px;color:var(--muted)}
+.amr-stats-bars b{font-size:12px;color:var(--ink,var(--text,#17202e));overflow-wrap:anywhere}
 .amr-stats-note{font-size:12px;color:var(--muted);line-height:1.6}
-.amr-stats-age{font-size:12px;color:var(--muted);line-height:1.6;background:var(--gold-soft,#fef3c7);border:1px solid var(--gold-500,#e9b949);border-radius:8px;padding:8px 10px}
 .amr-stats-empty{color:var(--muted);font-size:13px}
 .amr-stats-cloud{margin-top:14px}
 .amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
@@ -223,9 +219,9 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventD
      stats-v1/{appId}/days/{YYYY-MM-DD} {visits, regions}. Cloud counts one
      device once per day per app (local dedupe flag). If the rules are not
      applied yet, writes are denied silently and the dashboard stays local.
-   - Firebase Analytics: only if FB_CONFIG.measurementId is set (Amr enables
-     Analytics in the console and gives the ID). Otherwise the dashboard
-     shows the analyticsOff note. No measurementId => no analytics fetch.
+   - Firebase Analytics: only if FB_CONFIG.measurementId is set. It is
+     empty (Analytics off), so no analytics fetch and no age data is
+     collected; the dashboard states that in one line.
    ========================================================================== */
 (function () {
   var APP_ID = 'portal';
@@ -260,21 +256,20 @@ function amrActivateAppCheck() {
   var cloudCache = null, cloudWeekCache = null;
 
   var STRINGS = {
-    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', analyticsOff: 'تحليلات Firebase غير مفعّلة بعد — فعّل Analytics من الكونسول وأضف measurementId.', ageNote: 'الفئات العمرية (18-24، 25-34...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
-    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', analyticsOff: 'Firebase Analytics is not enabled yet — enable Analytics in the console and add the measurementId.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
-    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', analyticsOff: 'Firebase Analytics n\'est pas encore activé — activez Analytics dans la console et ajoutez le measurementId.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
-    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', analyticsOff: 'Firebase Analytics non è ancora attivo — attivalo dalla console e aggiungi il measurementId.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
-    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', analyticsOff: 'Firebase Analytics aún no está activado — actívalo en la consola y añade el measurementId.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
-    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', analyticsOff: 'Firebase Analytics ist noch nicht aktiviert — aktiviere Analytics in der Konsole und füge die measurementId hinzu.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
-    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', analyticsOff: 'Firebase Analytics henüz etkin değil — konsoldan Analytics\'i etkinleştirip measurementId ekleyin.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
+    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', ageNote: 'لا نجمع أي بيانات عمرية عن الزوار.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
+    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', ageNote: 'We do not collect age data about visitors.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
+    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', ageNote: 'Nous ne collectons aucune donnée d\'âge sur les visiteurs.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
+    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', ageNote: 'Non raccogliamo dati sull\'età dei visitatori.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
+    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', ageNote: 'No recopilamos datos de edad de los visitantes.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
+    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', ageNote: 'Wir sammeln keine Altersdaten über Besucher.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
+    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', ageNote: 'Ziyaretçiler hakkında yaş verisi toplamıyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
   };
-  var AGE_BRACKETS = ['18-24', '25-34', '35-44', '45-54', '55+'];
   var APP_NAMES = { nettools: 'NetTools', hub: 'Job Hunt Hub', hr: 'HR', cvbuilder: 'CV Builder', english: 'English', portal: 'Portal', ccna: 'CCNA', cvsite: 'CV Builder site', jobsearch: 'Job Search', hrpersonnel: 'HR Personnel', freetools: 'Free Tools', portfolio: 'Portfolio', appsstore: 'Apps Store', englishsite: 'English Learn' };
   var APP_IDS = ['nettools', 'hub', 'hr', 'cvbuilder', 'english', 'portal', 'ccna', 'cvsite', 'jobsearch', 'hrpersonnel', 'freetools', 'portfolio', 'appsstore', 'englishsite'];
 
   function lang() {
     try {
-      var l = localStorage.getItem('amr-lang-v1') || document.documentElement.lang || DEFAULT_LANG || 'ar';
+      var l = document.documentElement.lang || localStorage.getItem('amr-lang-v1') || DEFAULT_LANG || 'ar';
       l = String(l).toLowerCase().slice(0, 2);
       return STRINGS[l] ? l : (DEFAULT_LANG === 'ar' ? 'ar' : 'en');
     } catch (e) { return DEFAULT_LANG === 'ar' ? 'ar' : 'en'; }
@@ -509,13 +504,6 @@ function amrActivateAppCheck() {
     }
     return h + '</div>';
   }
-  function ageHtml() {
-    var h = '<h4>' + esc(t('ageTitle')) + '</h4><ul class="amr-stats-agebars">';
-    for (var i = 0; i < AGE_BRACKETS.length; i++) {
-      h += '<li><span class="amr-stats-bar-lbl">' + esc(AGE_BRACKETS[i]) + '</span><span class="amr-stats-bar-track"><span class="amr-stats-bar-fill" style="width:0%"></span></span><b>–</b></li>';
-    }
-    return h + '</ul><p class="amr-stats-age">' + esc(t('ageNote')) + '</p>';
-  }
   function egyptHtml(regions) {
     var cairo = 0;
     for (var i = 0; i < regions.length; i++) if (regions[i][0] === 'Africa/Cairo') cairo = regions[i][1];
@@ -541,7 +529,6 @@ function amrActivateAppCheck() {
       if (!el) return;
       var L = localStats();
       var store = loadStore();
-      var mid = measurementId();
       var c = cloudCache;
       var total = (c && c.hasData) ? c.total : L.total;
       var today = (c && c.hasData) ? c.today : L.today;
@@ -563,12 +550,11 @@ function amrActivateAppCheck() {
       h += '<h4>' + esc(t('region')) + '</h4>' + barRows(regions);
       h += egyptHtml(regions);
       h += '<h4>' + esc(APP_NAMES[APP_ID] || APP_ID) + ' — ' + esc(t('statsTitle')) + '</h4>' + perAppHtml(store);
-      h += ageHtml();
+      h += '<p class="amr-stats-note">' + esc(t('ageNote')) + '</p>';
       h += '<div class="amr-stats-cloud" data-amr-stats-cloud>';
       if (!cloudReady) h += '<p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>';
       else h += '<p class="amr-stats-note">' + esc(t('cloudNote')) + '</p>';
       h += '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
-      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
       h += '</div>';
       el.innerHTML = h;
       var btn = el.querySelector('[data-amr-stats-refresh]');
@@ -596,7 +582,6 @@ function amrActivateAppCheck() {
   function renderAggregate(el) {
     try {
       var A = aggregateLocal();
-      var mid = measurementId();
       var h = '<div class="amr-stats" dir="auto"><h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
       h += '<p class="amr-stats-daysline">' + esc(t('daysVisited')) + ': <b>' + A.days + '</b> · ' + esc(t('thisDevice')) + '</p>';
       h += '<div class="amr-stats-cards">'
@@ -609,10 +594,9 @@ function amrActivateAppCheck() {
       h += '<h4>' + esc(t('region')) + '</h4>' + barRows(A.regions);
       h += egyptHtml(A.regions);
       h += '<h4>' + esc(t('statsTitle')) + '</h4>' + perAppHtml(A.store);
-      h += ageHtml();
+      h += '<p class="amr-stats-note">' + esc(t('ageNote')) + '</p>';
       h += '<div class="amr-stats-cloud" data-amr-stats-cloud><p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>'
         + '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
-      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
       h += '</div>';
       el.innerHTML = h;
       var btn = el.querySelector('[data-amr-stats-refresh]');
