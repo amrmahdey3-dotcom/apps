@@ -126,9 +126,23 @@ footer .footlink{display:inline-flex;align-items:center;column-gap:8px}
 .amr-theme-switch:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 header .w{flex-wrap:wrap}
 [data-t="dark"] .amr-ts-knob{background:#2563eb}
+/* Unified header (2026-12-04): #nav + search + stats grid shrink at 200% zoom. */
+#nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+#nav a{min-width:0}
+#nav a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:901px){#nav a{flex:none}}
+#q{min-width:0}
+.st{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.st>*{min-width:0;overflow-wrap:anywhere}
 </style>
 <header><div class="w"><span class="logo">AM</span><div class="nm">Amr Mahdey <span>Apps</span><small data-i="sub"></small></div>
-<nav id="nav" aria-label="Main"></nav><div class="amr-legal-nav" id="legal-nav"><a href="portal-about.html">عن الموقع / About</a><a href="portal-privacy.html">الخصوصية / Privacy</a><span class="amr-legal-sep" aria-hidden="true">·</span><span class="amr-legal-date">آخر تحديث: 4 ديسمبر 2026</span></div><button id="L" aria-label="Language">EN / ع</button><button id="T" class="amr-theme-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="amr-ts-track" aria-hidden="true"><svg class="amr-ts-ic amr-ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-ic amr-ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg><span class="amr-ts-knob"><svg class="amr-ts-k-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-k-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg></span></span></button></div></header>
+<nav id="nav" aria-label="Main"></nav><div class="amr-legal-nav" id="legal-nav"><a href="portal-about.html">About</a><a href="portal-privacy.html">Privacy</a><span class="amr-legal-sep" aria-hidden="true">·</span><span class="amr-legal-date">Last updated: 4 December 2026</span></div>
+<script>/* Unified header: legal strip follows page language (2026-12-04). */
+(function(){var T={ar:['عن الموقع','الخصوصية','آخر تحديث: 4 ديسمبر 2026'],en:['About','Privacy','Last updated: 4 December 2026'],fr:['À propos','Confidentialité','Dernière mise à jour : 4 décembre 2026'],it:['Informazioni','Privacy','Ultimo aggiornamento: 4 dicembre 2026'],es:['Acerca de','Privacidad','Última actualización: 4 de diciembre de 2026'],de:['Über','Datenschutz','Zuletzt aktualisiert: 4. Dezember 2026'],tr:['Hakkında','Gizlilik','Son güncelleme: 4 Aralık 2026']};
+function f(){var t=T[(document.documentElement.lang||'en').slice(0,2)]||T.en,a=document.querySelectorAll('#legal-nav a'),d=document.querySelector('.amr-legal-date');if(a[0])a[0].textContent=t[0];if(a[1])a[1].textContent=t[1];if(d)d.textContent=t[2];}
+new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});f();})();
+</script><button id="L" aria-label="Language">EN / ع</button><button id="T" class="amr-theme-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="amr-ts-track" aria-hidden="true"><svg class="amr-ts-ic amr-ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-ic amr-ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg><span class="amr-ts-knob"><svg class="amr-ts-k-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-k-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg></span></span></button></div></header>
 <main class="w">
 <section class="hero"><div><h1 data-i="h"></h1><p data-i="p"></p><a class="btn p" href="#apps" data-i="cta"></a></div>
 <div class="st" id="statsAll"><div><b>2,198</b><span data-i="s1"></span></div><div><b>32</b><span data-i="s2"></span></div><div><b>14</b><span data-i="s3"></span></div><div><b>0 $</b><span data-i="s4"></span></div></div></section>
@@ -758,5 +772,15 @@ try{
 addEventListener('resize',function(){if(shown)measure();});
 render();
 })();
+</script>
+<style>/* Unified header: scroll-row edge fade + arrow (2026-12-04). */
+.amr-xwrap{position:relative;display:block;min-width:0}
+.amr-xfade{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
+</style>
+<script>/* Unified header: mark scrollable rows with fade + arrow (2026-12-04). */
+(function(){function arrow(w,s){var a=w.querySelector('.amr-xarrow');if(!a){a=document.createElement('span');a.className='amr-xarrow';a.setAttribute('aria-hidden','true');w.appendChild(a);}var rtl=document.documentElement.dir==='rtl',max=s.scrollWidth-s.clientWidth,atEnd=rtl?s.scrollLeft<=-max+2:s.scrollLeft>=max-2;a.textContent=rtl?'‹':'›';a.style.display=(max>4&&!atEnd)?'grid':'none';}
+function scan(){document.querySelectorAll('*').forEach(function(el){if(el.dataset.amrX||/^(TEXTAREA|PRE|INPUT|SELECT|HTML|BODY)$/.test(el.tagName))return;var cs=getComputedStyle(el);if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+4&&cs.position!=='fixed'){el.dataset.amrX='1';var w=document.createElement('span');w.className='amr-xwrap';var p=el.parentNode;if(p&&getComputedStyle(p).display.indexOf('flex')>-1)w.style.flex='1 1 auto';p.insertBefore(w,el);w.appendChild(el);el.classList.add('amr-xfade');arrow(w,el);el.addEventListener('scroll',function(){arrow(w,el)},{passive:true});}});}
+scan();addEventListener('resize',scan);setTimeout(scan,600);setTimeout(scan,1800);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,400)}).observe(document.body,{childList:true,subtree:true});})();
 </script>
 </html>
