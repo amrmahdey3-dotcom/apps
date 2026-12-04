@@ -1,0 +1,84 @@
+/* ==========================================================================
+   print.css — one shared print stylesheet for every page in the portal.
+   Linked LAST in each page's <head> so its rules land after the page's own
+   CSS. Nothing here changes how a page looks on screen; everything is inside
+   @media print. 2026-12-04.
+
+   Rule: this file fixes the PAPER, it does not re-show content. Each page
+   already owns its own print isolation (cv-builder keeps only #cvPreview,
+   NetTools hides everything and re-shows one sheet). A blanket
+   "visibility:visible !important" here defeats that pattern and prints the
+   whole app, so there is none. If a page prints blank, the fix belongs in
+   that page's own @media print block, not here.
+   ========================================================================== */
+@media print {
+
+  /* 1. Light palette on paper, whatever theme is saved on the device. */
+  :root, html, body {
+    color-scheme: light !important;
+    --bg: #ffffff !important;
+    --bg2: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-2: #f5f8fb !important;
+    --ink: #111111 !important;
+    --muted: #333333 !important;
+    --line: #bbbbbb !important;
+    --line-strong: #888888 !important;
+    --gold: #8a5a00 !important;
+    --gold-text: #6b4500 !important;
+    --gold-soft: #fff4d6 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  body, body * {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #111111 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+  a, a:visited { color: #0b4f9c !important; text-decoration: underline !important; }
+
+  /* 2. Hide only chrome, by name. Never hide or show whole panels by wildcard:
+        the pages own that decision. */
+  header, header.site, .topbar, .amui-xnav, .amui-portal-btn, nav, footer,
+  .amui-xfoot, .amr-legal-nav, #legal-nav, .amr-legal-date, .no-print,
+  .card.no-print, #reviewBar, #cvbStickyBar, .lock-overlay, #lockOverlay,
+  button, .btn, input[type="button"], input[type="submit"] {
+    display: none !important;
+  }
+
+  /* 3. Unclip the paper: no fixed heights, no inner scrolling, no sticky. */
+  html, body {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  * { position: static !important; overflow: visible !important; max-height: none !important; }
+  .wrap, main, .builder, .preview-box, .card, section { height: auto !important; }
+
+  /* 4. A single document should own the sheet: the CV Builder site prints
+        only its preview, so give that preview the whole page width and let it
+        sit centred on the paper instead of in a column with white beside it. */
+  .preview-box, #cvPreview { width: 100% !important; max-width: 190mm !important; margin: 0 auto !important; }
+  #cvPreview .cv-doc, #cvPreview > * { width: 100% !important; }
+
+  /* 7. A card that holds a table gets the sheet's full width, so a wide
+        table prints complete instead of being cut at the page edge. */
+  .card:has(table), .grid > *:has(table), section:has(> table) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  table { max-width: 100% !important; }
+
+  /* 5. Page-break hygiene. */
+  .card, section, table, tr, .cv-doc, #cvPreview { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  img, svg { max-width: 100% !important; }
+
+  /* 6. Colour only where meaning depends on it. */
+  .badge, .tag, .chip, .pill, .status, .dot, .legend-swatch {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}
