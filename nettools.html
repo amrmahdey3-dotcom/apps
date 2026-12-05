@@ -85,21 +85,20 @@
 .lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
   .theme-btn svg,.lang-btn svg{width:18px;height:18px;flex:none}
   /* Unified dark/light switch (replaces the text theme button) */
-  .theme-switch{display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:var(--r-pill);cursor:pointer}
-  .ts-track{position:relative;display:block;width:56px;height:32px;border-radius:var(--r-pill);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);transition:background .2s ease}
-  .theme-switch:hover .ts-track{background:rgba(255,255,255,.22)}
-  .ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);color:rgba(255,255,255,.75);pointer-events:none}
-  .ts-ic.ts-sun{inset-inline-start:7px}
-  .ts-ic.ts-moon{inset-inline-end:7px}
-  .ts-knob{position:absolute;top:2px;inset-inline-start:2px;width:26px;height:26px;border-radius:50%;background:var(--white);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;transition:inset-inline-start .22s ease,background .22s ease;pointer-events:none}
-  body.dark .ts-knob{inset-inline-start:calc(100% - 28px);background:var(--gold)}
-  .ts-knob svg{width:15px;height:15px}
-  .ts-knob .ts-k-sun{color:var(--gold-text)}
-  .ts-knob .ts-k-moon{display:none;color:var(--navy-900)}
-  body.dark .ts-knob .ts-k-sun{display:none}
-  body.dark .ts-knob .ts-k-moon{display:block}
-  .theme-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (prefers-reduced-motion: reduce){.ts-knob,.ts-track{transition:none}}
+  /* Unified dark/light switch - same sun/moon pill as the CV Builder */
+  .amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:inherit}
+  .amr-ts-track{position:relative;display:block;box-sizing:border-box;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--muted);transition:background .2s ease}
+  .amr-ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);opacity:.75;pointer-events:none}
+  .amr-ts-sun{inset-inline-start:7px}
+  .amr-ts-moon{inset-inline-end:7px}
+  .amr-ts-knob{position:absolute;top:2px;inset-inline-start:2px;box-sizing:border-box;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .22s ease,background .22s ease;pointer-events:none}
+  .amr-theme-switch[aria-checked="true"] .amr-ts-knob{inset-inline-start:calc(100% - 28px)}
+  .amr-ts-knob svg{width:15px;height:15px}
+  .amr-ts-k-moon{display:none}
+  .amr-theme-switch[aria-checked="true"] .amr-ts-k-sun{display:none}
+  .amr-theme-switch[aria-checked="true"] .amr-ts-k-moon{display:block}
+  .amr-theme-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){.amr-ts-knob,.amr-ts-track{transition:none}}
   .offline-badge{background:var(--bad);color:var(--white);border-radius:var(--r-pill);padding:3px 10px;font-size:11px;font-weight:700;display:none}
   .offline-badge.show{display:inline-block}
   /* ---- tab navigation ---- */
@@ -866,6 +865,18 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <meta name="apple-mobile-web-app-title" content="NetTools">
 <meta name="theme-color" content="#122a47">
 <link rel="stylesheet" href="https://amrmahdey3-dotcom.github.io/apps/print.css" media="all">
+<style id="amr-nt-snap">
+/* the tab strip snaps every tab to its start edge, so a centred tab cannot exist;
+   with the rail owning the strip the chevrons and the centring do that job */
+.amr-rail-wrap>nav{scroll-snap-type:none}
+.amr-rail-wrap>nav>button{scroll-snap-align:none}
+</style>
+<style id="amr-cfggen-ferr">
+/* an inline validation message inside a config-generator row: give it the whole row
+   so it reads as a sentence instead of a squeezed column next to its field */
+.cfg-row:has(.ferr){flex-wrap:wrap}
+.cfg-row>span:has(>.ferr){flex:1 0 100%}
+</style>
 </head>
 <body>
 <div class="amui-portal-btn" style="background:#0B1B30;color:#FFD666;text-align:center;padding:0 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none" data-en="← Portal" data-fr="← Portail" data-it="← Portale" data-es="← Portal" data-de="← Portal" data-tr="← Portal" data-ar="البوابة →">← Portal</a></div>
@@ -899,11 +910,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="h-title">
       <h1><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg><span data-en="Net" data-fr="Net" data-it="Net" data-es="Net" data-de="Net" data-tr="Net" data-ar="أدوات ">Net</span><span data-en="Tools" data-fr="Tools" data-it="Tools" data-es="Tools" data-de="Tools" data-tr="Tools" data-ar="الشبكات">Tools</span></h1>
       <p data-en="Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice" data-fr="Calculateurs de sous-réseau, IPv6, VLSM, masques génériques et exercices CCNA" data-it="Calcolatrici di subnet, IPv6, VLSM, maschere wildcard ed esercizi CCNA" data-es="Calculadoras de subred, IPv6, VLSM, máscaras wildcard y práctica CCNA" data-de="Subnetz-Rechner, IPv6, VLSM, Wildcard-Masken und CCNA-Übung" data-tr="Alt ağ hesaplayıcıları, IPv6, VLSM, joker maskeler ve CCNA alıştırmaları" data-ar="حاسبات Subnet وIPv6 وVLSM والأقنعة العكسية وتدريب CCNA">Subnet calculators, IPv6, VLSM, wildcard masks &amp; CCNA practice</p>
-      <p class="credit">Developed by Amr Mahdey</p>
+      <p class="credit" data-en="Developed by Amr Mahdey" data-ar="تطوير عمرو مهدي">Developed by Amr Mahdey</p>
     </div>
     <div class="h-controls">
       <span id="offlineBadge" class="offline-badge" data-en="Offline" data-fr="Hors ligne" data-it="Offline" data-es="Sin conexión" data-de="Offline" data-tr="Çevrimdışı" data-ar="دون اتصال">Offline</span>
-      <button id="themeBtn" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="ts-track" aria-hidden="true"><svg class="ts-ic ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg><span class="ts-knob"><svg class="ts-k-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg><svg class="ts-k-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg></span></span></button>
+      <button type="button" id="themeBtn" class="amr-theme-switch" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="amr-ts-track" aria-hidden="true"><svg class="amr-ts-ic amr-ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-ic amr-ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="amr-ts-knob"><svg class="amr-ts-k-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-k-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></span></button>
       <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" aria-label="Language: English" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> English</button><div id="langMenu" class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" onclick="selectLangMenu('ar')">العربية<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="en" onclick="selectLangMenu('en')">English<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" onclick="selectLangMenu('fr')">Français<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="it" onclick="selectLangMenu('it')">Italiano<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" onclick="selectLangMenu('es')">Español<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" onclick="selectLangMenu('de')">Deutsch<span class="lang-check" aria-hidden="true">✓</span></button><button type="button" role="menuitemradio" aria-checked="false" data-lang="tr" onclick="selectLangMenu('tr')">Türkçe<span class="lang-check" aria-hidden="true">✓</span></button></div></div>
       <button id="lockBtn" class="theme-btn" type="button" aria-label="Lock" onclick="secLockNow()" data-en="Lock" data-fr="Verrouiller" data-it="Blocca" data-es="Bloquear" data-de="Sperren" data-tr="Kilitle" data-ar="قفل"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lbl">Lock</span></button>
       <button id="acctBtn" class="lang-btn" type="button" aria-label="Account" onclick="showPanel('account')" data-en="Account" data-fr="Compte" data-it="Account" data-es="Cuenta" data-de="Konto" data-tr="Hesap" data-ar="حسابي"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="lbl">Account</span></button>
@@ -981,7 +992,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <button id="tabStats" onclick="showPanel('stats')" data-ar="الإحصائيات" data-en="Statistics" data-fr="Statistiques" data-it="Statistiche" data-es="Estadísticas" data-de="Statistiken" data-tr="İstatistikler"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span class="lbl">Statistics</span></button>
     <button id="tabAccount" onclick="showPanel('account')" data-en="My Account" data-fr="Mon compte" data-it="Il mio account" data-es="Mi cuenta" data-de="Mein Konto" data-tr="Hesabım" data-ar="حسابي"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="lbl">My Account</span></button>
   </nav>
-<div id="legal-nav" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px 12px;font-size:14px;border-bottom:1px solid rgba(127,127,127,.25)"><a href="nettools-about.html" style="text-decoration:none;font-weight:600">About</a><a href="nettools-privacy.html" style="text-decoration:none;font-weight:600">Privacy</a><span style="opacity:.6">·</span><span class="amr-legal-date" style="opacity:.75">Last updated: 4 December 2026</span></div>
+
 <script>/* Unified header: legal strip follows page language (2026-12-04). */
 (function(){var T={ar:['عن الموقع','الخصوصية','آخر تحديث: 4 ديسمبر 2026'],en:['About','Privacy','Last updated: 4 December 2026'],fr:['À propos','Confidentialité','Dernière mise à jour : 4 décembre 2026'],it:['Informazioni','Privacy','Ultimo aggiornamento: 4 dicembre 2026'],es:['Acerca de','Privacidad','Última actualización: 4 de diciembre de 2026'],de:['Über','Datenschutz','Zuletzt aktualisiert: 4. Dezember 2026'],tr:['Hakkında','Gizlilik','Son güncelleme: 4 Aralık 2026']};
 function f(){var t=T[(document.documentElement.lang||'en').slice(0,2)]||T.en,a=document.querySelectorAll('#legal-nav a'),d=document.querySelector('.amr-legal-date');if(a[0])a[0].textContent=t[0];if(a[1])a[1].textContent=t[1];if(d)d.textContent=t[2];}
@@ -1417,23 +1428,23 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     <div class="card" id="examIntro">
       <div class="q-text" data-en="Timed CCNA exam: 20 random questions from a pool of 30, 30 minutes on the clock. Answer one question at a time — you cannot go back." data-tr="Süreli CCNA sınavı: 30 soruluk havuzdan 20 rastgele soru, 30 dakika süre. Soruları tek tek cevaplayın — geri dönemezsiniz." data-de="CCNA-Prüfung mit Zeitlimit: 20 Zufallsfragen aus einem Pool von 30, 30 Minuten Zeit. Beantworte eine Frage nach der anderen — Zurückgehen ist nicht möglich." data-es="Examen CCNA cronometrado: 20 preguntas aleatorias de un total de 30, 30 minutos en el reloj. Responde una pregunta a la vez — no puedes volver atrás." data-it="Esame CCNA a tempo: 20 domande casuali da un pool di 30, 30 minuti a disposizione. Rispondi a una domanda alla volta — non puoi tornare indietro." data-fr="Examen CCNA chronométré : 20 questions aléatoires parmi 30, 30 minutes au compteur. Répondez une question à la fois — impossible de revenir en arrière." data-ar="امتحان CCNA مؤقت: 20 سؤالاً عشوائياً من مجموعة 30 سؤالاً، و30 دقيقة على المؤقت. أجب على سؤال واحد في كل مرة — لا يمكنك الرجوع.">Timed CCNA exam: 20 random questions from a pool of 30, 30 minutes on the clock. Answer one question at a time — you cannot go back.</div>
       <div class="ar lab-hint" data-en="Exam mode: no correct/incorrect feedback while you answer \u2014 everything is revealed in the result review at the end." data-fr="Mode examen : aucun retour correct/incorrect pendant vos réponses \u2014 tout est révélé dans la révision finale." data-it="Modalità esame: nessun riscontro giusto/sbagliato mentre rispondi \u2014 tutto viene rivelato nella revisione finale." data-es="Modo examen: sin avisos de correcto/incorrecto mientras respondes \u2014 todo se revela en la revisión final." data-de="Prüfungsmodus: keine Richtig/Falsch-Rückmeldung während der Antworten \u2014 alles wird in der Ergebnisbesprechung am Ende gezeigt." data-tr="Sınav modu: cevaplarken doğru/yanlış geri bildirimi yok \u2014 her şey sondaki sonuç incelemesinde gösterilir." data-ar="وضع الامتحان: لا تغذية صح/خطأ أثناء الإجابة \u2014 كل شيء يظهر في مراجعة النتيجة في النهاية.">Exam mode: no correct/incorrect feedback while you answer \u2014 everything is revealed in the result review at the end.</div>
-      <div class="quiz-meta"><span id="exBest">Best score: not attempted yet</span></div>
-      <button class="btn" onclick="startExam()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg> Start exam</button>
+      <div class="quiz-meta"><span id="exBest" data-en="Best score: not attempted yet" data-ar="أفضل نتيجة: لم تتم المحاولة بعد">Best score: not attempted yet</span></div>
+      <button class="btn" onclick="startExam()" data-en="Start exam" data-ar="ابدأ الامتحان"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg><span class="lbl">Start exam</span></button>
     </div>
     <div class="card" id="examCard" style="display:none">
       <div class="timer" id="exTimer">30:00</div>
-      <div class="quiz-meta"><span id="exCounter">Question 1 of 20</span><span id="exScore">Score: 0</span></div>
+      <div class="quiz-meta"><span id="exCounter" data-en="Question 1 of 20" data-ar="السؤال 1 من 20">Question 1 of 20</span><span id="exScore" data-en="Score: 0" data-ar="النتيجة: 0">Score: 0</span></div>
       <div class="progress"><div id="exProgress"></div></div>
       <div class="q-text" dir="auto" id="exText"></div>
       <div id="exOptions"></div>
       <div class="explain" id="exExplain"></div>
-      <button class="btn" id="exNext" style="display:none" onclick="nextExam()"><svg class="ic ic--dir" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> Next question</button>
+      <button class="btn" id="exNext" style="display:none" onclick="nextExam()" data-en="Next question" data-ar="السؤال التالي"><svg class="ic ic--dir" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="lbl">Next question</span></button>
     </div>
     <div class="card score-box" id="examEnd" style="display:none">
       <div class="big num-ltr" id="exFinalScore"></div>
       <div class="msg" id="exFinalMsg"></div>
       <div id="exReview" style="text-align:start"></div>
-      <button class="btn" onclick="startExam()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Retake exam</button>
+      <button class="btn" onclick="startExam()" data-en="Retake exam" data-ar="أعد الامتحان"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span class="lbl">Retake exam</span></button>
     </div>
   </section>
 
@@ -1534,16 +1545,16 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
   <section id="panel-progress" class="panel">
     <button class="lesson-btn" type="button" onclick="showLesson('progress')" data-en="Watch the lesson" data-tr="Dersi izle" data-de="Lektion ansehen" data-es="Ver la lección" data-it="Guarda la lezione" data-fr="Regarder la leçon" data-ar="شاهد الشرح"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span class="lbl">Watch the lesson</span></button>
     <div class="card">
-      <div class="q-text">Your practice scores are saved in this browser (localStorage).</div>
+      <div class="q-text" data-en="Your practice scores are saved in this browser (localStorage)." data-ar="نتائج تدريبك محفوظة في هذا المتصفح (localStorage).">Your practice scores are saved in this browser (localStorage).</div>
       <div class="stat-grid">
-        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div><div class="num num-ltr" id="stPractice">0 / 0</div><div class="lbl">Subnet Practice (questions fully correct)</div></div>
-        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="4" height="6" rx="1"/><rect x="6" y="4" width="4" height="6" rx="1"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/></svg></div><div class="num num-ltr" id="stBinary">0 / 0</div><div class="lbl">Binary Trainer (correct answers)</div></div>
-        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><div class="num num-ltr" id="stCcna">-</div><div class="lbl">CCNA Quiz - best score</div></div>
-        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div><div class="num num-ltr" id="stCcnaLast">-</div><div class="lbl">CCNA Quiz - last score</div></div>
-        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div class="num num-ltr" id="stExamBest">-</div><div class="lbl">CCNA Exam - best score (20 questions)</div></div>
-        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div><div class="num num-ltr" id="stExamLast">-</div><div class="lbl">CCNA Exam - last score</div></div>
+        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div><div class="num num-ltr" id="stPractice">0 / 0</div><div class="lbl" data-en="Subnet Practice (questions fully correct)" data-ar="تدريب Subnetting (أسئلة صحيحة بالكامل)">Subnet Practice (questions fully correct)</div></div>
+        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="4" height="6" rx="1"/><rect x="6" y="4" width="4" height="6" rx="1"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/></svg></div><div class="num num-ltr" id="stBinary">0 / 0</div><div class="lbl" data-en="Binary Trainer (correct answers)" data-ar="تدريب النظام الثنائي (إجابات صحيحة)">Binary Trainer (correct answers)</div></div>
+        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div><div class="num num-ltr" id="stCcna">-</div><div class="lbl" data-en="CCNA Quiz - best score" data-ar="اختبار CCNA — أفضل نتيجة">CCNA Quiz - best score</div></div>
+        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div><div class="num num-ltr" id="stCcnaLast">-</div><div class="lbl" data-en="CCNA Quiz - last score" data-ar="اختبار CCNA — آخر نتيجة">CCNA Quiz - last score</div></div>
+        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div class="num num-ltr" id="stExamBest">-</div><div class="lbl" data-en="CCNA Exam - best score (20 questions)" data-ar="امتحان CCNA — أفضل نتيجة (20 سؤالًا)">CCNA Exam - best score (20 questions)</div></div>
+        <div class="stat"><div class="stat-ic"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div><div class="num num-ltr" id="stExamLast">-</div><div class="lbl" data-en="CCNA Exam - last score" data-ar="امتحان CCNA — آخر نتيجة">CCNA Exam - last score</div></div>
       </div>
-      <button class="btn secondary" onclick="resetScores()">Reset all scores</button>
+      <button class="btn secondary" onclick="resetScores()" data-en="Reset all scores" data-ar="تصفير كل النتائج">Reset all scores</button>
     </div>
     <div class="card">
       <h2 data-en="Progress by section" data-tr="Bölüme göre ilerleme" data-de="Fortschritt nach Bereich" data-es="Progreso por sección" data-it="Progressi per sezione" data-fr="Progression par section" data-ar="التقدم حسب القسم">Progress by section</h2>
@@ -3291,7 +3302,7 @@ Branch South</textarea>
 
 <footer>
   <svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg>
-  <div class="credit-name">Developed by Amr Mahdey</div>
+  <div class="credit-name" data-en="Developed by Amr Mahdey" data-ar="تطوير عمرو مهدي">Developed by Amr Mahdey</div>
   <div class="foot-rights" data-en="© 2026 Amr Mahdey — All rights reserved" data-tr="© 2026 Amr Mahdey — Tüm hakları saklıdır" data-de="© 2026 Amr Mahdey — Alle Rechte vorbehalten" data-es="© 2026 Amr Mahdey — Todos los derechos reservados" data-it="© 2026 Amr Mahdey — Tutti i diritti riservati" data-fr="© 2026 Amr Mahdey — Tous droits réservés" data-ar="© 2026 Amr Mahdey — جميع الحقوق محفوظة">© 2026 Amr Mahdey — All rights reserved</div>
 </footer>
 
@@ -14626,12 +14637,15 @@ function secImportEncConfirm() {
 }
 
 /* ---------- wipe all data ---------- */
+/* amr-nt-fix: one definition of what this app stores, so wipe and cloud sync agree. Per-entity data lives under nettools-* (including nettools-ent-*-*); the entity list and the anonymous visit counters are shared keys on the same origin and belong to the same data. */
+/* amr-nt-fix3: nettools_scores_v1 uses an underscore, so the nettools- prefix test misses it. */
+function amrIsAppKey(k){return !!k&&(k.indexOf('nettools-')===0||k==='nettools_scores_v1'||k==='amr-entities-v1'||k==='amr-stats-v1');}
 function secWipeAll() {
   try {
     var keys = [];
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
-      if (k && k.indexOf('nettools-') === 0) keys.push(k);
+      if (amrIsAppKey(k)) keys.push(k);
     }
     keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
   } catch (e) {}
@@ -15128,21 +15142,46 @@ function cfggenGenerate() {
   if (outEl) outEl.style.display = 'block';
 }
 function cfggenMarkErrors(errors) {
-  var ipInputs = Array.prototype.slice.call(document.querySelectorAll('#cfgIfaces input')).filter(function (i) { return /^\d+\.\d+\.\d+\.\d+$/.test(i.value) || i.value === ''; });
-  var fixed = [['cfgHostname', /Hostname|اسم الجهاز/], ['cfgDomain', /Domain name|اسم النطاق/], ['cfgUser', /Username|اسم المستخدم/], ['cfgEnable', /Enable secret|كلمة سر Enable/], ['cfgConsole', /Console password|كلمة سر وحدة التحكم/], ['cfgVty', /VTY password|كلمة سر VTY/], ['cfgBanner', /Banner|نص الترحيب/], ['cfgOspfPid', /OSPF process ID|رقم عملية OSPF/]];
+  var fixed = [['cfgHostname', /Hostname|اسم الجهاز/], ['cfgDomain', /Domain name|اسم النطاق/], ['cfgUser', /Username|اسم المستخدم/], ['cfgEnable', /Enable secret|كلمة سر Enable/], ['cfgConsole', /Console password|كلمة سر وحدة التحكم/], ['cfgVty', /VTY password|كلمة سر VTY/], ['cfgBanner', /Banner|نص الترحيب/], ['cfgOspfPid', /OSPF process ID|رقم عملية OSPF/], ['cfgOspfRid', /Router ID/]];
+  function rowEl(list, i, key) {
+    var row = document.querySelector('[data-list="' + list + '"][data-i="' + i + '"]');
+    if (!row) return null;
+    var els = row.querySelectorAll('input,select');
+    for (var k = 0; k < els.length; k++) {
+      var h = (els[k].getAttribute('oninput') || '') + (els[k].getAttribute('onchange') || '');
+      if (h.indexOf(",'" + key + "',") > -1) return els[k];
+    }
+    return null;
+  }
+  function dupEl(list, key, val) {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('[data-list="' + list + '"]')), found = null;
+    rows.forEach(function (r) { var el = rowEl(list, r.getAttribute('data-i'), key); if (el && el.value === val) found = el; });
+    return found;
+  }
+  function aclKey(e) {
+    if (/port|المنفذ/.test(e)) return 'port';
+    if (/protocol|بروتوكول/.test(e)) return 'proto';
+    if (/action|إجراء/.test(e)) return 'action';
+    if (/destination|الوجهة/.test(e)) return /prefix|بادئة/.test(e) ? 'dstPrefix' : /must be any|يجب أن يكون any/.test(e) ? 'dstKind' : 'dst';
+    if (/source|المصدر/.test(e)) return /prefix|بادئة/.test(e) ? 'srcPrefix' : /must be any|يجب أن يكون any/.test(e) ? 'srcKind' : 'src';
+    return 'num';
+  }
+  function fieldFor(e) {
+    var m;
+    if ((m = e.match(/(?:ACL rule|قاعدة ACL) (\d+)/))) return rowEl('acls', +m[1] - 1, aclKey(e));
+    if ((m = e.match(/(?:OSPF network|شبكة OSPF) (\d+)/))) return rowEl('ospfNets', +m[1] - 1, /prefix|بادئة/.test(e) ? 'prefix' : /area|منطقة/.test(e) ? 'area' : 'net');
+    if ((m = e.match(/SVI (\d+)/))) return rowEl('svis', +m[1] - 1, /prefix|بادئة/.test(e) ? 'prefix' : /VLAN ID|رقم VLAN/.test(e) ? 'id' : 'ip');
+    if ((m = e.match(/(?:Duplicate VLAN ID|رقم VLAN مكرر): (\d+)/))) return dupEl('vlans', 'id', m[1]);
+    if ((m = e.match(/VLAN (\d+)/))) return rowEl('vlans', +m[1] - 1, /name|اسم/.test(e) ? 'name' : 'id');
+    if ((m = e.match(/(?:Static route|المسار الثابت) (\d+)/))) return rowEl('routes', +m[1] - 1, /next-hop|القفزة/.test(e) ? 'next' : /prefix|بادئة/.test(e) ? 'prefix' : 'net');
+    if ((m = e.match(/(?:Duplicate interface|واجهة مكررة): (.+)$/))) return dupEl('ifaces', 'name', m[1]);
+    if ((m = e.match(/(?:Interface|الواجهة) (\d+)/))) return rowEl('ifaces', +m[1] - 1, /name is invalid|اسمها/.test(e) ? 'name' : /prefix|بادئة/.test(e) ? 'prefix' : 'ip');
+    for (var j = 0; j < fixed.length; j++) if (fixed[j][1].test(e)) return document.getElementById(fixed[j][0]);
+    return null;
+  }
   var first = null;
   errors.forEach(function (e) {
-    var el = null;
-    var m = e.match(/(?:Interface|الواجهة) (\d+)/);
-    if (m) {
-      var val = (e.match(/: ([^:]+)$/) || [])[1];
-      el = ipInputs.filter(function (i) { return i.value === val; })[0] || ipInputs[parseInt(m[1], 10) - 1] || null;
-    }
-    if (!el) {
-      for (var j = 0; j < fixed.length; j++) {
-        if (fixed[j][1].test(e)) { el = document.getElementById(fixed[j][0]); break; }
-      }
-    }
+    var el = fieldFor(e);
     if (el && !el.getAttribute('aria-invalid')) {
       el.setAttribute('aria-invalid', 'true');
       var d = document.createElement('div');
@@ -15153,7 +15192,11 @@ function cfggenMarkErrors(errors) {
       if (!first) first = el;
     }
   });
-  if (first) { first.scrollIntoView({behavior: 'smooth', block: 'center'}); first.focus({preventScroll: true}); }
+  if (first) {
+    var r = first.getBoundingClientRect();
+    window.scrollTo({ top: Math.max(0, r.top + window.scrollY - (innerHeight - r.height) / 2), behavior: 'smooth' });
+    first.focus({ preventScroll: true });
+  }
 }
 function cfggenCopySection(k, btn) {
   var s = cfggenCollectForm();
@@ -17575,7 +17618,7 @@ function fbCollectLocal() {
       var k = localStorage.key(i);
       if (!k) continue;
       if (k === FB_SYNC_KEY) continue;
-      if (k.indexOf('nettools-') === 0 || k === 'amr-lang-v1') {
+      if (amrIsAppKey(k) || k === 'amr-lang-v1') {
         try { out[k] = localStorage.getItem(k); } catch (e) {}
       }
     }
@@ -17709,7 +17752,7 @@ function fbApplyCloud(data, prune) {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (!k || k === FB_SYNC_KEY) continue;
-        if ((k.indexOf('nettools-') === 0 || k === 'amr-lang-v1') && !seen[k]) rm.push(k);
+        if (amrIsAppKey(k) && !seen[k]) rm.push(k);   /* amr-lang-v1 is never pruned: a partial payload must not reset his language */
       }
       rm.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     }
@@ -19073,23 +19116,15 @@ render();
 </script>
 <div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز. كل الأدوات تعمل وتحسب في متصفحك من دون حساب ومن دون نماذج، وتبقى بياناتك على جهازك. الدخول اختياري تمامًا: إن سجّلت الدخول (Google أو بريد وكلمة مرور) تُزامَن بيانات أدواتك وإعداداتك المحفوظة على جهازك (بما فيها بيانات الخزنة والأمان كما هي مخزنة محليًا) إلى حسابك في Firebase (Firestore: users/chunks) لتصل إليها من أجهزتك؛ وإن لم تسجّل، لا يُرسل شيء من بياناتك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 4 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies. Every tool works and calculates in your browser without an account and without forms, and your data stays on your device. Signing in is entirely optional: if you sign in (Google or email and password), your saved tool data and settings (including vault and security data as stored on your device) is synced to your Firebase account (Firestore: users/chunks) so you can reach it from your devices; if you never sign in, none of your data is sent.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 4 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie. Chaque outil fonctionne et calcule dans votre navigateur sans compte et sans formulaire, et vos données restent sur votre appareil. La connexion est entièrement facultative : si vous vous connectez (Google ou e-mail et mot de passe), vos données d'outils et réglages enregistrés (y compris les données du coffre et de sécurité telles qu'elles sont stockées sur votre appareil) sont synchronisées vers votre compte Firebase (Firestore : users/chunks) pour y accéder depuis vos appareils ; si vous ne vous connectez jamais, aucune de vos données n'est envoyée.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 4 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie. Ogni strumento funziona e calcola nel tuo browser senza account e senza moduli, e i tuoi dati restano sul tuo dispositivo. L'accesso è del tutto facoltativo: se accedi (Google o e-mail e password), i dati e le impostazioni salvati dei tuoi strumenti (inclusi i dati della cassaforte e di sicurezza come sono memorizzati sul tuo dispositivo) vengono sincronizzati sul tuo account Firebase (Firestore: users/chunks) per raggiungerli dai tuoi dispositivi; se non accedi mai, nessuno dei tuoi dati viene inviato.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 4 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies. Cada herramienta funciona y calcula en tu navegador sin cuenta y sin formularios, y tus datos permanecen en tu dispositivo. Iniciar sesión es totalmente opcional: si inicias sesión (Google o correo y contraseña), tus datos y ajustes guardados de las herramientas (incluidos los datos de la bóveda y de seguridad tal como están guardados en tu dispositivo) se sincronizan con tu cuenta de Firebase (Firestore: users/chunks) para acceder a ellos desde tus dispositivos; si nunca inicias sesión, no se envía ninguno de tus datos.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 4 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Cookies. Jedes Tool funktioniert und rechnet in Ihrem Browser ohne Konto und ohne Formulare, und Ihre Daten bleiben auf Ihrem Gerät. Die Anmeldung ist völlig optional: Wenn Sie sich anmelden (Google oder E-Mail und Passwort), werden Ihre gespeicherten Tool-Daten und Einstellungen (einschließlich Tresor- und Sicherheitsdaten, wie sie auf Ihrem Gerät gespeichert sind) mit Ihrem Firebase-Konto synchronisiert (Firestore: users/chunks), damit Sie von Ihren Geräten darauf zugreifen können; wenn Sie sich nie anmelden, wird nichts von Ihren Daten gesendet.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 4. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Çerez yok. Her araç, hesap olmadan ve form olmadan tarayıcınızda çalışır ve hesaplar; verileriniz cihazınızda kalır. Giriş tamamen isteğe bağlıdır: giriş yaparsanız (Google veya e-posta ve parola), kaydedilmiş araç verileriniz ve ayarlarınız (kasa ve güvenlik verileri, cihazınızda saklandıkları hâliyle dahil) cihazlarınızdan erişebilmeniz için Firebase hesabınıza eşitlenir (Firestore: users/chunks); hiç giriş yapmazsanız verilerinizin hiçbiri gönderilmez.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 4 Aralık 2026</p></div></div>
 <script>(function(){function tn(){var l=(document.documentElement.lang||'en').slice(0,2);var ok=false;document.querySelectorAll('[data-tn]').forEach(function(e){var m=e.getAttribute('data-tn')===l;e.hidden=!m;if(m)ok=true;});if(!ok)document.querySelectorAll('[data-tn]').forEach(function(e){e.hidden=e.getAttribute('data-tn')!=='en';});}tn();new MutationObserver(tn).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
-<style>/* Unified header: scroll-row edge fade + arrow (2026-12-04). */
-.amr-xwrap{position:relative;display:block;min-width:0}
-.amr-xfade{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
-.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
-</style>
-<script>/* Unified header: mark scrollable rows with fade + arrow (2026-12-04). */
-(function(){function arrow(w,s){var a=w.querySelector('.amr-xarrow');if(!a){a=document.createElement('span');a.className='amr-xarrow';a.setAttribute('aria-hidden','true');w.appendChild(a);}var rtl=document.documentElement.dir==='rtl',max=s.scrollWidth-s.clientWidth,atEnd=rtl?s.scrollLeft<=-max+2:s.scrollLeft>=max-2;a.textContent=rtl?'‹':'›';a.style.display=(max>4&&!atEnd)?'grid':'none';}
-function scan(){document.querySelectorAll('*').forEach(function(el){if(el.dataset.amrX||/^(TEXTAREA|PRE|INPUT|SELECT|HTML|BODY)$/.test(el.tagName))return;var cs=getComputedStyle(el);if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+4&&cs.position!=='fixed'){el.dataset.amrX='1';var w=document.createElement('span');w.className='amr-xwrap';var p=el.parentNode;if(p&&getComputedStyle(p).display.indexOf('flex')>-1)w.style.flex='1 1 auto';p.insertBefore(w,el);w.appendChild(el);el.classList.add('amr-xfade');arrow(w,el);el.addEventListener('scroll',function(){arrow(w,el)},{passive:true});}});}
-scan();addEventListener('resize',scan);setTimeout(scan,600);setTimeout(scan,1800);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,400)}).observe(document.body,{childList:true,subtree:true});})();
-</script>
+
+
 <script>
 (function(){var D=document,mo,seen,T,last,lt,arm,until,W=window,nc=W.confirm;
 function ar(){return [W.currentLang,W.cvbLang,W.LANG].indexOf('ar')>-1}
 function vis(e){return e.offsetParent&&e.getClientRects().length}
 function ok(e){var r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}
 function off(){var y=0,e,n=0;while(n++<5&&(e=D.elementFromPoint(innerWidth/2,y+1))){for(;e&&e!=D.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p=='fixed'||p=='sticky')break}if(!e||e==D.body)break;y=e.getBoundingClientRect().bottom}return y+12}
-function go(e,b){e.style.scrollMarginTop=off()+'px';e.scrollIntoView({behavior:'smooth',block:b||'start'})}
+function go(e,b){var r=e.getBoundingClientRect(),o=off(),t=r.top+W.scrollY-o;if(b=='center')t-=(innerHeight-o-r.height)/2;W.scrollTo({top:Math.max(0,t),behavior:'smooth'})}
 function msg(f,t,c,pos){var d=D.createElement('div');d.className=c||'ferr';d.setAttribute('role','alert');
 d.style.cssText='color:var(--bad,#c0392b);font-size:.85rem;margin-top:4px';d.textContent=t;f.insertAdjacentElement(pos||'afterend',d);return d}
 function toast(t){var m=D.createElement('div');m.className='fmsg';m.setAttribute('role','status');
@@ -19135,8 +19170,7 @@ var v=seen.filter(function(e){return vis(e)&&e.textContent.trim()&&!e.closest('.
 er=v.filter(function(e){return e.matches('.error,[id$=Err],[id$=Error],[role=alert]')})[0];
 if(er){var p=b.closest('.panel,section,form')||D.body,
 fs=[].filter.call(p.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea'),vis),
-et=er.textContent,
-f=fs.filter(function(i){return i.getAttribute('aria-invalid')=='true'})[0]||fs.filter(function(i){return i.value&&et.indexOf(i.value)>-1})[0]||fs.filter(function(i){return !i.checkValidity()})[0]||fs.filter(function(i){return !i.value})[0];
+f=fs.filter(function(i){return i.getAttribute('aria-invalid')=='true'})[0];
 if(f){var li=er.querySelector('li'),nx=f.nextElementSibling;
 if(!(nx&&nx.classList&&nx.classList.contains('ferr')))msg(f,(li||er).textContent.trim().slice(0,160));
 f.setAttribute('aria-invalid','true');go(f,'center');f.focus({preventScroll:true});return}
@@ -19145,7 +19179,253 @@ var t=v.filter(function(e){return !ok(e)})[0];
 if(t)return go(t);
 if(!v.length&&!D.querySelector('.fmsg:not([style*=fixed])')&&b.closest('.panel,section,form'))toast(ar()?'لم يتغير شيء. راجع الحقول.':'Nothing changed. Check the fields.')
 },350)},true)})();
+</script>
+<div class="amr-legal-nav" id="legal-nav">
+  <div class="amr-legal-in">
+    <div class="amr-legal-links" role="navigation" aria-label="Legal">
+      <a href="nettools-about.html">About</a>
+      <span class="amr-legal-sep" aria-hidden="true"></span>
+      <a href="nettools-privacy.html">Privacy</a>
+    </div>
+    <span class="amr-legal-date">Last updated: 4 December 2026</span>
+  </div>
+</div>
+<style id="amr-legal-css">
+.amr-legal-nav{display:block;width:100%;box-sizing:border-box;border-top:1px solid var(--line);background:transparent;font-size:13.5px;line-height:1.5;color:var(--muted);text-align:start}
+.amr-legal-nav .amr-legal-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;max-width:1080px;margin:0 auto;padding:14px 16px}
+.amr-legal-nav .amr-legal-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.amr-legal-nav a{position:relative;display:inline-block;min-width:0;min-height:0;line-height:1.4;color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;padding:3px 2px;border-radius:6px}
+.amr-legal-nav a::after{content:"";position:absolute;inset:-11px -5px;min-height:44px;border-radius:8px}
+.amr-legal-nav a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.amr-legal-nav a:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
+.amr-legal-nav .amr-legal-sep{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--line-strong,var(--line));opacity:.9}
+.amr-legal-nav .amr-legal-date{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:600px){.amr-legal-nav .amr-legal-in{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px 14px}}
+@media print{.amr-legal-nav{display:none!important}}
+</style>
+<script id="amr-legal-i18n">(function(){
+ var T={ar:["عن الموقع","الخصوصية","آخر تحديث: 4 ديسمبر 2026"],en:["About","Privacy","Last updated: 4 December 2026"]};
+ function upd(){var l=(document.documentElement.lang||"en").slice(0,2);if(l!=="ar"&&l!=="en")return;
+  var t=T[l],a=document.querySelectorAll("#legal-nav a"),d=document.querySelector("#legal-nav .amr-legal-date");
+  if(a[0])a[0].textContent=t[0];if(a[1])a[1].textContent=t[1];if(d)d.textContent=t[2];}
+ upd();
+ try{new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});}catch(e){}
+ document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-lang],#langBtn"))setTimeout(upd,90);},true);
+})();</script>
+<style id="amr-rail-css">
+.amr-rail-wrap{position:relative;display:flex;align-items:center;min-width:0;max-width:100%}
+.amr-rail-wrap>nav,.amr-rail-wrap>.amui-xnav-row{flex:1 1 auto;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+.amr-rail-wrap>nav::-webkit-scrollbar,.amr-rail-wrap>.amui-xnav-row::-webkit-scrollbar{display:none}
+.amr-rail-wrap.has-overflow>nav,.amr-rail-wrap.has-overflow>.amui-xnav-row{margin-inline:38px;scroll-padding-inline:8px}
+.amr-rail-wrap>.amui-xnav-row{display:flex;flex-wrap:nowrap;grid-template-columns:none;white-space:nowrap}
+.amr-rail-wrap>.amui-xnav-row>*{flex:0 0 auto;min-width:auto}
+.amr-rail-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;display:none;align-items:center;justify-content:center;width:34px;height:44px;padding:0;border:0;border-radius:12px;cursor:pointer;color:inherit;background:rgba(127,127,127,.20);border:1px solid rgba(127,127,127,.38)}
+.amr-rail-btn svg{width:18px;height:18px;display:block}
+.amr-rail-prev{inset-inline-start:0}
+.amr-rail-next{inset-inline-end:0}
+.amr-rail-btn:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
+.amr-rail-wrap.at-start .amr-rail-prev,.amr-rail-wrap.at-end .amr-rail-next{display:none!important}
+.amr-rail-wrap>nav>button,.amr-rail-wrap>.amui-xnav-row>*{min-height:44px}
+.amr-rail-wrap>nav>button.active,.amr-rail-wrap>nav>button[aria-current="page"],.amr-rail-wrap>nav>button[aria-selected="true"],.amr-rail-wrap>nav>a.active,.amr-rail-wrap>nav>a[aria-current="page"],.amr-rail-wrap>nav>a[aria-selected="true"],.amr-rail-wrap>.amui-xnav-row>a.active,.amr-rail-wrap>.amui-xnav-row>a[aria-current="page"],.amr-rail-wrap>.amui-xnav-row>a[aria-selected="true"]{background:rgba(127,127,127,.16);color:inherit;border-color:rgba(127,127,127,.30);box-shadow:inset 0 -2px 0 0 var(--gold,#FFD666)}
 
+</style>
+<script id="amr-rail">
+(function(){
+ var L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+ var R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+ var ACT='.active,[aria-current="page"],[aria-current="true"],[aria-selected="true"],.on,.is-active';
+ var rails=[];
+ function isRTL(){return getComputedStyle(document.documentElement).direction==='rtl';}
+ function labels(){return document.documentElement.lang==='ar'?['تمرير للخلف','تمرير للأمام']:['Scroll back','Scroll forward'];}
+ function activeOf(nav){
+  var list=nav.querySelectorAll(ACT), best=null;
+  for(var i=0;i<list.length;i++){
+   var e=list[i], r=e.getBoundingClientRect();
+   if(r.width<1||r.height<1)continue;
+   if(e.offsetParent===null&&getComputedStyle(e).position!=='fixed')continue;
+   return e;
+  }
+  return best;
+ }
+ function hashMap(nav){
+  var out=[];
+  nav.querySelectorAll('a[href^="#"]').forEach(function(a){
+   var h=a.getAttribute('href');
+   if(!h||h.length<2)return;
+   var el=null; try{el=document.querySelector(h);}catch(e){}
+   if(el)out.push({a:a,el:el});
+  });
+  return out;
+ }
+ function spyPick(rail,set){
+  if(!rail.map||rail.map.length<3)return null;
+  var mid=window.innerHeight*0.35,best=null,bd=1e9;
+  rail.map.forEach(function(o){var r=o.el.getBoundingClientRect();if(r.bottom<=0)return;var d=Math.abs(r.top-mid);if(d<bd){bd=d;best=o;}});
+  if(!best)return null;
+  if(set&&best.a.getAttribute('aria-current')!=='page'){
+   rail.map.forEach(function(o){if(o!==best)o.a.removeAttribute('aria-current');});
+   best.a.setAttribute('aria-current','page');
+   rail.ensure(best.a);
+  }
+  return best.a;
+ }
+ function mk(rail,nav){
+  var wrap=document.createElement('div'); wrap.className='amr-rail-wrap';
+  nav.parentNode.insertBefore(wrap,nav); wrap.appendChild(nav);
+  var p=document.createElement('button'),n=document.createElement('button');
+  p.type=n.type='button'; p.className='amr-rail-btn amr-rail-prev'; n.className='amr-rail-btn amr-rail-next';
+  wrap.appendChild(p); wrap.appendChild(n);
+  rail.wrap=wrap; rail.p=p; rail.n=n; rail.nav=nav;
+  function upd(){
+   var max=nav.scrollWidth-nav.clientWidth-1, x=Math.abs(nav.scrollLeft);
+   var can=max>4;
+   wrap.classList.toggle('has-overflow',can);
+   p.style.display=(can&&x>4)?'flex':'none';
+   n.style.display=(can&&x<max-4)?'flex':'none';
+   wrap.classList.toggle('at-start',x<=4); wrap.classList.toggle('at-end',x>=max-4);
+  }
+  rail.upd=upd;
+  function skin(){
+   var ar=isRTL(), lb=labels();
+   p.innerHTML=ar?R:L; n.innerHTML=ar?L:R;
+   p.setAttribute('aria-label',lb[0]); n.setAttribute('aria-label',lb[1]);
+  }
+  rail.skin=skin; skin();
+  function step(d){var dx=Math.round(nav.clientWidth*0.7)*d;nav.style.scrollBehavior='smooth';moveVisual(nav,dx);setTimeout(function(){nav.style.scrollBehavior='';upd();},380);}
+  p.addEventListener('click',function(){step(-1);});
+  n.addEventListener('click',function(){step(1);});
+  nav.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  rail.center=function(){
+   var a=activeOf(nav)||spyPick(rail,false);
+   if(!a)return null;
+   var nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+   if(!nr.width||!ar.width)return null;
+   centerOn(nav,a); fit(nav,a);
+   var nr0=nav.getBoundingClientRect(), ar0=a.getBoundingClientRect();
+   if(ar0.left<nr0.left-1||ar0.right>nr0.right+1){
+    try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+    var nr9=nav.getBoundingClientRect(), ar9=a.getBoundingClientRect();
+    if(ar9.left<nr9.left-1||ar9.right>nr9.right+1){try{a.scrollIntoView({inline:'nearest',block:'nearest'});}catch(e){}}
+   }
+   upd();
+   var nr2=nav.getBoundingClientRect(), ar2=a.getBoundingClientRect();
+   return Math.round((ar2.left+ar2.width/2)-(nr2.left+nr2.width/2));
+  };
+  rail.ensure=function(a){
+   var nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+   if(ar.left>=nr.left+6&&ar.right<=nr.right-6)return;
+   centerOn(nav,a); fit(nav,a);
+   upd();
+  };
+  rail.map=(nav.querySelector(ACT)?[]:hashMap(nav));
+  if(rail.map.length>=3){
+   var t=false;
+   window.addEventListener('scroll',function(){if(t)return;t=true;setTimeout(function(){t=false;spyPick(rail,true);},140);},{passive:true});
+  }
+  upd(); center();
+ }
+ function moveVisual(nav,amount){
+  // move the content by `amount` px to the left (positive) or right (negative),
+  // whatever the scrollLeft sign convention of this engine is
+  var f=null;
+  for(var i=0;i<nav.children.length;i++){var c=nav.children[i];if(c.getBoundingClientRect().width>0){f=c;break;}}
+  if(!f)return;
+  var x0=f.getBoundingClientRect().left;
+  nav.scrollLeft+=amount;
+  var x1=f.getBoundingClientRect().left;
+  if(x1>x0+0.5)nav.scrollLeft-=2*amount;
+ }
+ function centerOn(nav,a){
+  var sb=nav.style.scrollBehavior; nav.style.scrollBehavior='auto';
+  for(var k=0;k<4;k++){
+   var nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+   var d=(ar.left+ar.width/2)-(nr.left+nr.width/2);
+   if(Math.abs(d)<2)break;
+   var before=Math.abs(d);
+   nav.scrollLeft+=d;
+   var nr2=nav.getBoundingClientRect(), ar2=a.getBoundingClientRect();
+   var d2=(ar2.left+ar2.width/2)-(nr2.left+nr2.width/2);
+   if(Math.abs(d2)>before-0.5){
+    nav.scrollLeft-=2*d;
+    var nr3=nav.getBoundingClientRect(), ar3=a.getBoundingClientRect();
+    var d3=(ar3.left+ar3.width/2)-(nr3.left+nr3.width/2);
+    if(Math.abs(d3)>before-0.5)break;
+   }
+  }
+  nav.style.scrollBehavior=sb;
+ }
+ function fit(nav,a){
+  var sb=nav.style.scrollBehavior; nav.style.scrollBehavior='auto';
+  for(var k=0;k<3;k++){
+   var nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+   var fix=0;
+   if(ar.left<nr.left+1) fix=ar.left-nr.left-1;
+   else if(ar.right>nr.right-1) fix=ar.right-nr.right+1;
+   if(Math.abs(fix)<1)break;
+   moveVisual(nav,fix);
+  }
+  nav.style.scrollBehavior=sb;
+ }
+ function center(){rails.forEach(function(r){r.center();});}
+ function run(){
+  ['nav.amr-xfade','.amui-xnav-row','nav.tabs','.tab-nav','.nav-scroll','nav.main','nav#cvbNav','nav','[role="tablist"]'].forEach(function(s){
+   document.querySelectorAll(s).forEach(function(el){
+    if(el.closest('.amr-rail-wrap'))return;
+    if(el.children.length<3)return;
+    if(el.scrollWidth<=el.clientWidth+4&&!el.querySelector('[aria-current],[aria-selected],.active,.on'))return;
+    var r={}; rails.push(r); mk(r,el);
+   });
+  });
+  [0,350,900,1600,2600].forEach(function(t){setTimeout(center,t);});
+  if(rails.length){
+   spyPick(rails[0],true);
+   rails.forEach(function(r){if(r.map&&r.map.length>=3)spyPick(r,true);});
+  }
+  try{
+   new MutationObserver(function(){
+    rails.forEach(function(r){r.skin();});
+    setTimeout(center,120); setTimeout(center,600);
+   }).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+  }catch(e){}
+  window.__amrRailCenter=center;
+ }
+ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
+})();
+</script>
+<script id="amr-nt-fix">
+(function(){
+ var D=document;
+ function rail(){return D.querySelector('.amr-rail-wrap');}
+ function centre(){
+  var w=rail(); if(!w)return;
+  var nav=w.querySelector('nav,.amui-xnav-row'); if(!nav)return;
+  var a=nav.querySelector('.active,[aria-current="page"],[aria-selected="true"]'); if(!a)return;
+  var nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+  if(!nr.width||!ar.width)return;
+  var off=Math.abs((ar.left+ar.width/2)-(nr.left+nr.width/2));
+  if(ar.left>=nr.left+1&&ar.right<=nr.right-1&&off<4)return;
+  try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+ }
+ D.addEventListener('click',function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  if(!t.closest('nav button,nav a'))return;
+  [60,220,520,900].forEach(function(ms){setTimeout(centre,ms);});
+ },true);
+ window.__amrRailCentre=centre;
+})();
+</script>
+<script id="amr-nt-fix3">
+(function(){
+ var D=document;
+ function refresh(){
+  try{ if(typeof updateExamBest==='function')updateExamBest(); }catch(e){}
+  try{ if(typeof renderProgress==='function')renderProgress(); }catch(e){}
+ }
+ try{ new MutationObserver(function(){ setTimeout(refresh,60); }).observe(D.documentElement,{attributes:true,attributeFilter:['lang','dir']}); }catch(e){}
+ setTimeout(refresh,900);
+})();
 </script>
 </body>
 </html>
