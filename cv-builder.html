@@ -426,7 +426,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
 @media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
 </style>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
@@ -652,7 +652,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     </div>
     <h3 data-en="Personal details" data-ar="البيانات الشخصية">Personal details</h3>
     <div class="row">
-      <div><label for="cbName" data-en="Full name" data-ar="الاسم الكامل">Full name</label><input id="cbName" type="text" placeholder="e.g. Sam Example"></div>
+      <div><label for="cbName" data-en="Full name" data-ar="الاسم الكامل">Full name</label><input id="cbName" type="text" placeholder="e.g. Amr Mahdey"></div>
       <div><label for="cbTitle" data-en="Job title — use the exact title from the job ad" data-ar="المسمى الوظيفي — استخدم المسمى نفسه من الإعلان">Job title — use the exact title from the job ad</label><input id="cbTitle" type="text" list="cbTitleList" placeholder="e.g. IT Support Specialist"><datalist id="cbTitleList"></datalist></div>
     </div>
     <div class="row">
@@ -776,7 +776,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       <option value="de">Deutsch</option>
       <option value="tr">Türkçe</option>
     </select>
-    <p class="hint" data-en="Switching the app language also switches the CV language. Pick a different CV language here if you want, for example, an English CV while using the Arabic interface. File names carry the language code, e.g. Sam_Example_IT_Support_Specialist_EN.pdf." data-ar="تبديل لغة التطبيق يبدّل لغة السيرة أيضًا. واختر لغة سيرة مختلفة هنا إن أردت، مثل سيرة إنجليزية أثناء استخدام الواجهة العربية. وأسماء الملفات تحمل رمز اللغة، مثال: Sam_Example_IT_Support_Specialist_EN.pdf.">Switching the app language also switches the CV language. Pick a different CV language here if you want, for example, an English CV while using the Arabic interface. File names carry the language code, e.g. Sam_Example_IT_Support_Specialist_EN.pdf.</p>
+    <p class="hint" data-en="Switching the app language also switches the CV language. Pick a different CV language here if you want, for example, an English CV while using the Arabic interface. File names carry the language code, e.g. Amr_Mahdey_IT_Support_Specialist_EN.pdf." data-ar="تبديل لغة التطبيق يبدّل لغة السيرة أيضًا. واختر لغة سيرة مختلفة هنا إن أردت، مثل سيرة إنجليزية أثناء استخدام الواجهة العربية. وأسماء الملفات تحمل رمز اللغة، مثال: Amr_Mahdey_IT_Support_Specialist_EN.pdf.">Switching the app language also switches the CV language. Pick a different CV language here if you want, for example, an English CV while using the Arabic interface. File names carry the language code, e.g. Amr_Mahdey_IT_Support_Specialist_EN.pdf.</p>
     <p id="cbWordCount" class="hint" style="margin-top:12px"></p>
     <div id="cvbReadiness" style="margin-top:10px"></div>
     <div id="cbFitMeter" style="margin-top:8px"></div>
@@ -1069,11 +1069,11 @@ var CVB_I18N = {
 };
 var CVB_PH = {
   ar: { cbName: 'مثال: سامي مثال', cbTitle: 'مثال: أخصائي دعم تقنية المعلومات', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'firstname.lastname@example.com', cbCity: 'مثال: القاهرة، مصر', cbSummary: 'أخصائي دعم فني بخبرة عملية في Windows والشبكات وتذاكر الدعم…', cbSkills: 'مثال: Windows 11، Active Directory، TCP/IP، DNS، DHCP، CCNA', cbLanguages: 'مثال: العربية (الأم)، الإنجليزية (متوسطة)', cbJd: 'الصق إعلان الوظيفة هنا…', cbClCompany: 'اسم الشركة', cbClRole: 'مثال: أخصائي دعم تقنية المعلومات', cbClProof: 'مثال: حللت تذاكر Windows والطابعات والشبكة ووثّقت كل إصلاح' },
-  it: { cbName: 'es. Sam Example', cbTitle: 'es. Tecnico di supporto IT', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'nome.cognome@example.com', cbCity: 'es. Il Cairo, Egitto', cbSummary: 'Tecnico di supporto IT con esperienza pratica in Windows, reti e ticketing…', cbSkills: 'es. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'es. Arabo (madrelingua), Inglese (intermedio)', cbJd: 'Incolla qui l\'annuncio di lavoro…', cbClCompany: 'Nome dell\'azienda', cbClRole: 'es. Tecnico di supporto IT', cbClProof: 'es. Risolti ticket Windows, stampanti e rete, documentando ogni intervento' },
-  fr: { cbName: 'ex. Sam Example', cbTitle: 'ex. Spécialiste du support informatique', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'prenom.nom@example.com', cbCity: 'ex. Le Caire, Égypte', cbSummary: 'Spécialiste du support informatique avec une expérience pratique de Windows, des réseaux et des tickets…', cbSkills: 'ex. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'ex. Arabe (langue maternelle), Anglais (intermédiaire)', cbJd: 'Collez l’offre d’emploi ici…', cbClCompany: 'Nom de l’entreprise', cbClRole: 'ex. Spécialiste du support informatique', cbClProof: 'ex. Tickets Windows, imprimantes et réseau résolus, chaque correctif documenté' },
-  es: { cbName: 'ej. Sam Example', cbTitle: 'ej. Especialista en soporte de TI', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'nombre.apellido@example.com', cbCity: 'ej. El Cairo, Egipto', cbSummary: 'Especialista en soporte de TI con experiencia práctica en Windows, redes y tickets…', cbSkills: 'ej. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'ej. Árabe (nativo), Inglés (intermedio)', cbJd: 'Pega aquí el anuncio de empleo…', cbClCompany: 'Nombre de la empresa', cbClRole: 'ej. Especialista en soporte de TI', cbClProof: 'ej. Resolví tickets de Windows, impresoras y red, documentando cada arreglo' },
-  de: { cbName: 'z. B. Sam Example', cbTitle: 'z. B. IT-Support-Spezialist', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'vorname.nachname@example.com', cbCity: 'z. B. Kairo, Ägypten', cbSummary: 'IT-Support-Spezialist mit praktischer Erfahrung in Windows, Netzwerken und Tickets…', cbSkills: 'z. B. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'z. B. Arabisch (Muttersprache), Englisch (Mittelstufe)', cbJd: 'Stellenanzeige hier einfügen…', cbClCompany: 'Name des Unternehmens', cbClRole: 'z. B. IT-Support-Spezialist', cbClProof: 'z. B. Windows-, Drucker- und Netzwerktickets gelöst und jede Lösung dokumentiert' },
-  tr: { cbName: 'örn. Sam Example', cbTitle: 'örn. BT Destek Uzmanı', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'ad.soyad@example.com', cbCity: 'örn. Kahire, Mısır', cbSummary: 'Windows, ağlar ve destek talepleri konusunda pratik deneyimli BT Destek Uzmanı…', cbSkills: 'örn. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'örn. Arapça (ana dil), İngilizce (orta seviye)', cbJd: 'İş ilanını buraya yapıştırın…', cbClCompany: 'Şirket adı', cbClRole: 'örn. BT Destek Uzmanı', cbClProof: 'örn. Windows, yazıcı ve ağ taleplerini çözdüm, her çözümü belgeledim' }
+  it: { cbName: 'es. Amr Mahdey', cbTitle: 'es. Tecnico di supporto IT', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'nome.cognome@example.com', cbCity: 'es. Il Cairo, Egitto', cbSummary: 'Tecnico di supporto IT con esperienza pratica in Windows, reti e ticketing…', cbSkills: 'es. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'es. Arabo (madrelingua), Inglese (intermedio)', cbJd: 'Incolla qui l\'annuncio di lavoro…', cbClCompany: 'Nome dell\'azienda', cbClRole: 'es. Tecnico di supporto IT', cbClProof: 'es. Risolti ticket Windows, stampanti e rete, documentando ogni intervento' },
+  fr: { cbName: 'ex. Amr Mahdey', cbTitle: 'ex. Spécialiste du support informatique', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'prenom.nom@example.com', cbCity: 'ex. Le Caire, Égypte', cbSummary: 'Spécialiste du support informatique avec une expérience pratique de Windows, des réseaux et des tickets…', cbSkills: 'ex. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'ex. Arabe (langue maternelle), Anglais (intermédiaire)', cbJd: 'Collez l’offre d’emploi ici…', cbClCompany: 'Nom de l’entreprise', cbClRole: 'ex. Spécialiste du support informatique', cbClProof: 'ex. Tickets Windows, imprimantes et réseau résolus, chaque correctif documenté' },
+  es: { cbName: 'ej. Amr Mahdey', cbTitle: 'ej. Especialista en soporte de TI', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'nombre.apellido@example.com', cbCity: 'ej. El Cairo, Egipto', cbSummary: 'Especialista en soporte de TI con experiencia práctica en Windows, redes y tickets…', cbSkills: 'ej. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'ej. Árabe (nativo), Inglés (intermedio)', cbJd: 'Pega aquí el anuncio de empleo…', cbClCompany: 'Nombre de la empresa', cbClRole: 'ej. Especialista en soporte de TI', cbClProof: 'ej. Resolví tickets de Windows, impresoras y red, documentando cada arreglo' },
+  de: { cbName: 'z. B. Amr Mahdey', cbTitle: 'z. B. IT-Support-Spezialist', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'vorname.nachname@example.com', cbCity: 'z. B. Kairo, Ägypten', cbSummary: 'IT-Support-Spezialist mit praktischer Erfahrung in Windows, Netzwerken und Tickets…', cbSkills: 'z. B. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'z. B. Arabisch (Muttersprache), Englisch (Mittelstufe)', cbJd: 'Stellenanzeige hier einfügen…', cbClCompany: 'Name des Unternehmens', cbClRole: 'z. B. IT-Support-Spezialist', cbClProof: 'z. B. Windows-, Drucker- und Netzwerktickets gelöst und jede Lösung dokumentiert' },
+  tr: { cbName: 'örn. Amr Mahdey', cbTitle: 'örn. BT Destek Uzmanı', cbPhone: '+20 1xxxxxxxxx', cbEmail: 'ad.soyad@example.com', cbCity: 'örn. Kahire, Mısır', cbSummary: 'Windows, ağlar ve destek talepleri konusunda pratik deneyimli BT Destek Uzmanı…', cbSkills: 'örn. Windows 11, Active Directory, TCP/IP, DNS, DHCP, CCNA', cbLanguages: 'örn. Arapça (ana dil), İngilizce (orta seviye)', cbJd: 'İş ilanını buraya yapıştırın…', cbClCompany: 'Şirket adı', cbClRole: 'örn. BT Destek Uzmanı', cbClProof: 'örn. Windows, yazıcı ve ağ taleplerini çözdüm, her çözümü belgeledim' }
 };
 /* P13: mistake TITLES in 5 languages (figures + fixes stay EN/AR — full
    translation of 16 × 2 long fields × 5 languages is a translation workstream,
@@ -1931,7 +1931,7 @@ var CVB_MISTAKES = [
 { n: 7, t: 'Unprofessional email', tAr: 'بريد إلكتروني غير احترافي', fig: '76% of recruiters instantly ignore applications with unprofessional email addresses (Interview Guys compilation).', figAr: '\u206676%\u2069 من مسؤولي التوظيف يتجاهلون فورًا الطلبات ببريد إلكتروني غير احترافي (تجميع Interview Guys).', fix: 'A plain professional email (firstname.lastname@…). Phone with country code (+20 for Egypt). LinkedIn URL.', fixAr: 'بريد احترافي بسيط (firstname.lastname@…). وهاتف برمز الدولة (+20 لمصر). ورابط LinkedIn.', before: 'coolking12345@example.com', after: 'amr@example.com' },
 { n: 8, t: 'Wrong length / wrong format', tAr: 'طول أو صيغة خاطئة', fig: '57% of employers would likely reject a CV longer than two pages (OfficeNeedle). Gulf: file under 1 MB, Word or PDF only.', figAr: '\u206657%\u2069 من أصحاب العمل قد يرفضون سيرة أطول من صفحتين (OfficeNeedle). وفي الخليج: الملف أقل من 1 ميجابايت، Word أو PDF فقط.', fix: 'Fresh graduates: 1 page. Experienced (10+ years): 2 pages. Cut old/irrelevant jobs and hobbies that do not help.', fixAr: 'حديثو التخرج: صفحة واحدة. وأصحاب الخبرة (10+ سنوات): صفحتان. واحذف الوظائف القديمة غير ذات الصلة والهوايات التي لا تفيد.', before: '5-page CV for a fresh graduate', after: '1-page CV: newest experience first, projects with links' },
 { n: 9, t: 'Unexplained gaps / vague dates', tAr: 'فجوات بلا تفسير أو تواريخ غامضة', fig: 'Only 18% of employers want gaps explained — but deleting dates is worse; vague dates cost 3–5 seconds of a 7-second scan (OfficeNeedle; ResuAI).', figAr: '\u206618%\u2069 فقط من أصحاب العمل يريدون تفسير الفجوات — لكن حذف التواريخ أسوأ؛ والتواريخ الغامضة تكلف \u20663–5\u2069 ثوانٍ من فحص 7 ثوانٍ (OfficeNeedle؛ ResuAI).', fix: 'Keep real dates in one format throughout (e.g. March 2022 – June 2024), reverse-chronological, most recent first. Explain gaps briefly and honestly. Never delete dates.', fixAr: 'احتفظ بتواريخ حقيقية بصيغة واحدة طوال السيرة (مثال: مارس 2022 – يونيو 2024)، وبترتيب زمني عكسي، الأحدث أولًا. وفسّر الفجوات باختصار وصدق. ولا تحذف التواريخ أبدًا.', before: '2022–2023 (job, no months, no explanation)', after: 'March 2022 – June 2024 — IT Support, Example Company (gap: military service, completed)' },
-{ n: 10, t: 'Wrong company name / bad file name / missing LinkedIn', tAr: 'اسم شركة خاطئ / اسم ملف سيئ / بلا LinkedIn', fig: 'Clear file names received 40% more views and were 2.3× more likely to progress (TalentWall 2023 — secondary report, no published methodology; treat as weak evidence).', figAr: 'أسماء الملفات الواضحة حصلت على مشاهدات أكثر بـ \u206640%\u2069 وكانت أكثر احتمالًا للتقدم بـ 2.3 ضعف (TalentWall 2023 — تقرير ثانوي بلا منهجية منشورة؛ دليل ضعيف).', fix: 'Search the document for every proper noun and the target company before each send. Name the file FirstName-LastName-Role.pdf. Keep LinkedIn updated and consistent with the CV.', fixAr: 'ابحث في المستند عن كل اسم علم وعن الشركة المستهدفة قبل كل إرسال. وسمِّ الملف FirstName-LastName-Role.pdf. وحافظ على تحديث LinkedIn واتساقه مع السيرة.', before: 'resume_final_v3 (2).pdf — addressed to the wrong company', after: 'Sam-Example-IT-Support-Specialist.pdf' },
+{ n: 10, t: 'Wrong company name / bad file name / missing LinkedIn', tAr: 'اسم شركة خاطئ / اسم ملف سيئ / بلا LinkedIn', fig: 'Clear file names received 40% more views and were 2.3× more likely to progress (TalentWall 2023 — secondary report, no published methodology; treat as weak evidence).', figAr: 'أسماء الملفات الواضحة حصلت على مشاهدات أكثر بـ \u206640%\u2069 وكانت أكثر احتمالًا للتقدم بـ 2.3 ضعف (TalentWall 2023 — تقرير ثانوي بلا منهجية منشورة؛ دليل ضعيف).', fix: 'Search the document for every proper noun and the target company before each send. Name the file FirstName-LastName-Role.pdf. Keep LinkedIn updated and consistent with the CV.', fixAr: 'ابحث في المستند عن كل اسم علم وعن الشركة المستهدفة قبل كل إرسال. وسمِّ الملف FirstName-LastName-Role.pdf. وحافظ على تحديث LinkedIn واتساقه مع السيرة.', before: 'resume_final_v3 (2).pdf — addressed to the wrong company', after: 'Amr-Mahdey-IT-Support-Specialist.pdf' },
 { n: 11, t: 'Clichés and generic objectives', tAr: 'كليشيهات وأهداف عامة', fig: 'Over 50% of recruiters will reject a CV full of clichés; 94% consider objective statements outdated (Zippia; TopResume 2023).', figAr: 'أكثر من \u206650%\u2069 من مسؤولي التوظيف يرفضون سيرة مليئة بالكليشيهات؛ و\u206694%\u2069 يرون عبارات الهدف قديمة (Zippia؛ TopResume 2023).', fix: 'Replace the objective with a 3–4 line professional summary (what you are, your strongest skills, one proof). List only skills you can demonstrate.', fixAr: 'استبدل الهدف بنبذة مهنية من \u20663–4\u2069 سطور (من أنت، وأقوى مهاراتك، ودليل واحد). واذكر فقط المهارات التي تستطيع إثباتها.', before: 'Hard-working team player seeking a challenging position in a reputable company.', after: 'IT Support Specialist with hands-on experience in Windows, Active Directory and network troubleshooting, supporting [number] users a day.' },
 { n: 12, t: 'Photo on the CV', tAr: 'صورة في السيرة', fig: 'US context: 88% of CVs rejected for including a photo (SHRM 2023, via DEV.to). Regional exception: photos are common in Egypt/Gulf CVs — but Egypt tech guidance says never include one.', figAr: 'في السياق الأمريكي: \u206688%\u2069 من السير تُرفض لإرفاق صورة (SHRM 2023، عبر DEV.to). واستثناء إقليمي: الصور شائعة في سير مصر والخليج — لكن إرشاد التقنية في مصر يقول لا صورة أبدًا.', fix: 'Photo OFF by default for online/ATS submissions; photo ON only as an explicit user choice for employers who ask for it.', fixAr: 'الصورة مغلقة افتراضيًا للتقديم عبر الإنترنت أو عبر أنظمة التتبع؛ وتُفعّل فقط باختيار صريح منك لأصحاب العمل الذين يطلبونها.', before: 'Selfie photo at the top of an online-application CV', after: 'No photo — photo added only when the employer asks for one' },
 { n: 13, t: 'Machine-generated CV without personalisation', tAr: 'سيرة مولّدة آليًا دون تخصيص', fig: '62% of employers say machine-generated CVs without customisation are more likely to be rejected; 53% of hiring managers flag it as the biggest CV red flag in 2026 (Clever.cv, 2026).', figAr: '\u206662%\u2069 من أصحاب العمل يقولون إن السير المولّدة آليًا دون تخصيص أكثر احتمالًا للرفض؛ و\u206653%\u2069 من مديري التوظيف يرونها أكبر علامة حمراء في 2026 (Clever.cv، 2026).', fix: 'Use templates for structure and wording help — then rewrite every bullet with your own real numbers, projects and wording.', fixAr: 'استخدم القوالب للمساعدة في البنية والصياغة — ثم أعد كتابة كل نقطة بأرقامك ومشاريعك وصياغتك الحقيقية.', before: 'Generic machine-written bullets, identical to thousands of others', after: 'Same structure, rewritten with my own projects, tools and results' },
@@ -2616,9 +2616,9 @@ function cvbLockNow() {
 /* ================= ROUND 31 — F1 wizard, F9 fresh-grad, F7 fit meter,
    F4 readiness, F12 gap detection, F11 skills-gap ================= */
 var CVB_EXAMPLE = {
-  name: 'Sam Example', title: 'IT Support Specialist', phone: '+20 100 000 0000', email: 'amr@example.com',
+  name: 'Amr Mahdey', title: 'IT Support Specialist', phone: '+20 100 000 0000', email: 'amr@example.com',
   city: 'Cairo, Egypt', nationality: 'Egyptian', military: 'completed', visa: 'Work visa sponsorship required',
-  linkedin: 'linkedin.com/in/sam-example', github: 'github.com/sam-example', portfolio: '', notice: 'Immediate',
+  linkedin: 'linkedin.com/in/amr-mahdey', github: 'github.com/amr-mahdey', portfolio: '', notice: 'Immediate',
   summary: 'IT Support Specialist with hands-on experience in Windows, Active Directory and network troubleshooting. I document every fix so the same fault does not come back, and I explain each step to the user in plain words.',
   summaryL10n: {
     ar: 'أخصائي دعم تقنية معلومات بخبرة عملية في Windows وActive Directory واستكشاف أعطال الشبكات. أوثّق كل إصلاح حتى لا يتكرر العطل نفسه، وأشرح كل خطوة للمستخدم بكلمات بسيطة.',
@@ -2667,7 +2667,7 @@ function cvbRenderWizard() {
   var h = '';
   if (cvbWizStep === 1) {
     if (label) label.textContent = cvbT('الخطوة 1 من 5 — من أنت؟', 'Step 1 of 5 — Who are you?', 'Passaggio 1 di 5 — Chi sei?');
-    h = '<div class="row"><div><label>' + cvbT('الاسم الكامل', 'Full name', 'Nome completo') + '</label><input type="text" value="' + escA(d.name) + '" oninput="cvbWizField(\'cbName\',this.value)" placeholder="e.g. Sam Example"></div>'
+    h = '<div class="row"><div><label>' + cvbT('الاسم الكامل', 'Full name', 'Nome completo') + '</label><input type="text" value="' + escA(d.name) + '" oninput="cvbWizField(\'cbName\',this.value)" placeholder="e.g. Amr Mahdey"></div>'
       + '<div><label>' + cvbT('الهاتف (+20 لمصر)', 'Phone (+20 for Egypt)', 'Telefono (+20 per l\'Egitto)') + '</label><input type="tel" value="' + escA(d.phone) + '" oninput="cvbWizField(\'cbPhone\',this.value)" placeholder="+20 1xxxxxxxxx"></div></div>'
       + '<div class="row"><div><label>' + cvbT('البريد الإلكتروني', 'Email', 'Email') + '</label><input type="email" value="' + escA(d.email) + '" oninput="cvbWizField(\'cbEmail\',this.value)" placeholder="firstname.lastname@example.com"></div>'
       + '<div><label>' + cvbT('المدينة / البلد', 'City / Country', 'Città / Paese') + '</label><input type="text" value="' + escA(d.city) + '" oninput="cvbWizField(\'cbCity\',this.value)" placeholder="e.g. Cairo, Egypt"></div></div>';
@@ -4181,6 +4181,67 @@ render();
 (function(){function arrow(w,s){var a=w.querySelector('.amr-xarrow');if(!a){a=document.createElement('span');a.className='amr-xarrow';a.setAttribute('aria-hidden','true');w.appendChild(a);}var rtl=document.documentElement.dir==='rtl',max=s.scrollWidth-s.clientWidth,atEnd=rtl?s.scrollLeft<=-max+2:s.scrollLeft>=max-2;a.textContent=rtl?'‹':'›';a.style.display=(max>4&&!atEnd)?'grid':'none';}
 function scan(){document.querySelectorAll('*').forEach(function(el){if(el.dataset.amrX||/^(TEXTAREA|PRE|INPUT|SELECT|HTML|BODY)$/.test(el.tagName))return;var cs=getComputedStyle(el);if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+4&&cs.position!=='fixed'){el.dataset.amrX='1';var w=document.createElement('span');w.className='amr-xwrap';var p=el.parentNode;if(p&&getComputedStyle(p).display.indexOf('flex')>-1)w.style.flex='1 1 auto';p.insertBefore(w,el);w.appendChild(el);el.classList.add('amr-xfade');arrow(w,el);el.addEventListener('scroll',function(){arrow(w,el)},{passive:true});}});}
 scan();addEventListener('resize',scan);setTimeout(scan,600);setTimeout(scan,1800);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,400)}).observe(document.body,{childList:true,subtree:true});})();
+</script>
+<script>(function(){var D=document,mo,seen,T,last,lt,arm,until,W=window,nc=W.confirm;
+function ar(){return [W.currentLang,W.cvbLang,W.LANG].indexOf('ar')>-1}
+function vis(e){return e.offsetParent&&e.getClientRects().length}
+function ok(e){var r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}
+function off(){var y=0,e,n=0;while(n++<5&&(e=D.elementFromPoint(innerWidth/2,y+1))){for(;e&&e!=D.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p=='fixed'||p=='sticky')break}if(!e||e==D.body)break;y=e.getBoundingClientRect().bottom}return y+12}
+function go(e,b){var r=e.getBoundingClientRect(),o=off(),t=r.top+W.scrollY-o;if(b=='center')t-=(innerHeight-o-r.height)/2;W.scrollTo({top:Math.max(0,t),behavior:'smooth'})}
+function msg(f,t,c,pos){var d=D.createElement('div');d.className=c||'ferr';d.setAttribute('role','alert');
+d.style.cssText='color:var(--bad,#c0392b);font-size:.85rem;margin-top:4px';d.textContent=t;f.insertAdjacentElement(pos||'afterend',d);return d}
+function toast(t){var m=D.createElement('div');m.className='fmsg';m.setAttribute('role','status');
+m.style.cssText='position:fixed;left:12px;right:12px;bottom:70px;z-index:9999;background:#10233F;color:#fff;padding:12px;border-radius:10px;text-align:center';
+m.textContent=t;D.body.appendChild(m);setTimeout(function(){m.remove()},3000)}
+W.alert=function(t){var b=last&&D.contains(last)?last:0,p=b&&b.closest('.wordrow,.card,section'),r=p&&p.querySelector('.pron'),
+m=b?msg(b,String(t)+(r?' '+r.textContent:''),'fmsg'):0;m?(ok(m)||go(m,'center'),setTimeout(function(){m.remove()},8000)):toast(t)};
+W.confirm=function(t){var b=last;if(!b||Date.now()-lt>1000)return nc(t);
+if(b.dataset&&b.dataset.fok){delete b.dataset.fok;return true}
+if(/مسح|تصفير|حذف|clear|reset|delete/i.test(t)){if(arm===b&&Date.now()<until){arm=0;return true}
+arm=b;until=Date.now()+8000;W.alert(t+(ar()?' — اضغط مرة أخرى للتأكيد.':' Press again to confirm.'));return false}
+var d=D.createElement('div');d.className='fmsg';d.setAttribute('role','alertdialog');
+d.style.cssText='margin-top:8px;padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--card,#fff)';
+var s=D.createElement('div');s.textContent=t;d.appendChild(s);
+var row=D.createElement('div');row.style.cssText='display:flex;gap:8px;margin-top:8px';
+var ok=D.createElement('button');ok.type='button';ok.className='btn';ok.style.flex='1';ok.textContent=ar()?'تأكيد':'Confirm';
+var no=D.createElement('button');no.type='button';no.className='btn secondary';no.style.flex='1';no.textContent=ar()?'إلغاء':'Cancel';
+ok.onclick=function(){b.dataset.fok='1';d.remove();b.click()};
+no.onclick=function(){d.remove()};
+row.appendChild(ok);row.appendChild(no);d.appendChild(row);
+b.insertAdjacentElement('afterend',d);
+var r=d.getBoundingClientRect();
+if(r.bottom>innerHeight||r.top<off()){W.scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}
+setTimeout(function(){var r2=d.getBoundingClientRect();if(r2.bottom>innerHeight)W.scrollBy(0,r2.bottom-innerHeight+16);ok.focus({preventScroll:true})},450);
+return false};
+if(W.cvbExportDocx&&innerWidth<=641&&D.getElementById('cvPreview')){var x=D.createElement('div');x.className='fmsg';
+x.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;gap:8px;padding:8px 10px;background:#10233F';
+[['cvbExportDocx','Word (.docx)','Word (.docx)'],['cvbPrint','PDF / طباعة','Print / PDF']].forEach(function(a){var k=D.createElement('button');
+k.type='button';k.className='btn gold';k.style.flex='1';k.textContent=ar()?a[1]:a[2];k.onclick=function(){W[a[0]]()};x.appendChild(k)});
+D.body.appendChild(x);D.body.style.paddingBottom='64px'}
+D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;last=b;lt=Date.now();
+seen=[];mo&&mo.disconnect();clearTimeout(T);
+D.querySelectorAll('.ferr,.fmsg:not([style*=fixed])').forEach(function(x){x.remove()});
+D.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
+var rw=(b.getAttribute('onclick')||'').indexOf('cvbRewriteBullet')>-1&&b.closest('.exp-row').querySelector('.cb-exp-desc');
+if(rw&&!rw.value.trim()){ev.stopPropagation();rw.setAttribute('aria-invalid','true');msg(rw,ar()?'اكتب وصف الخبرة أولًا ثم اضغط الزر.':'Write the job description first, then press the button.');go(rw,'center');rw.focus({preventScroll:true});return}
+mo=new MutationObserver(function(m){m.forEach(function(r){var e=r.target.nodeType==1?r.target:r.target.parentElement;e&&!b.contains(e)&&seen.indexOf(e)<0&&seen.push(e)})});
+mo.observe(D.body,{subtree:1,childList:1,characterData:1,attributes:1,attributeFilter:['style','class','hidden']});
+T=setTimeout(function(){mo.disconnect();
+var pd=D.querySelector('[role=alertdialog]');if(pd){var pr=pd.getBoundingClientRect();if(pr.bottom>innerHeight||pr.top<off())W.scrollBy({top:pr.bottom-innerHeight+16,behavior:'smooth'});return}
+if(b.dataset.tpl){var pv=D.getElementById('cvPreview');return pv&&go(pv)}
+var v=seen.filter(function(e){return vis(e)&&e.textContent.trim()&&!e.closest('.fmsg')}).sort(function(a,b){return a.compareDocumentPosition(b)&2?1:-1}),
+er=v.filter(function(e){return e.matches('.error,[id$=Err],[id$=Error],[role=alert]')})[0];
+if(er){var p=b.closest('.panel,section,form')||D.body,
+fs=[].filter.call(p.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea'),vis),
+f=fs.filter(function(i){return i.getAttribute('aria-invalid')=='true'})[0];
+if(f){var li=er.querySelector('li'),nx=f.nextElementSibling;
+if(!(nx&&nx.classList&&nx.classList.contains('ferr')))msg(f,(li||er).textContent.trim().slice(0,160));
+f.setAttribute('aria-invalid','true');go(f,'center');f.focus({preventScroll:true});return}
+return go(er,'center')}
+var t=v.filter(function(e){return !ok(e)})[0];
+if(t)return go(t);
+if(!v.length&&!D.querySelector('.fmsg:not([style*=fixed])')&&b.closest('.panel,section,form'))toast(ar()?'لم يتغير شيء. راجع الحقول.':'Nothing changed. Check the fields.')
+},350)},true)})();
 </script>
 </body>
 </html>
