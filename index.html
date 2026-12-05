@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%2310233F'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial' font-size='18' font-weight='800' fill='%23FFD666'%3EAM%3C/text%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <title>Amr Mahdey Apps</title>
 <meta name="description" content="Practical tools, no server, no account">
 <meta property="og:type" content="website">
@@ -17,36 +17,37 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1220);--card:light-dark(#ffffff,#1a2745);--ink:light-dark(#14213d,#eaf0ff);--mut:light-dark(#5b6785,#9aa8c7);--line:light-dark(#b9c8dc,#55779f);--acc:light-dark(#2563eb,#60a5fa);--acc2:light-dark(#7c3aed,#a78bfa);--g:clamp(12px,2vw,20px)}
 [data-t=dark]{color-scheme:dark}[data-t=light]{color-scheme:light}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
-body{font:16px/1.6 system-ui,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cairo-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cairo-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibmplex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-0902, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10EFD-10EFF, U+1E030-1E06D, U+1E08F, U+1E8D0-1E8FF, U+1EC71-1ECB4, U+1ED2E-1ED4F, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibmplex-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-0902, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10EFD-10EFF, U+1E030-1E06D, U+1E08F, U+1E8D0-1E8FF, U+1EC71-1ECB4, U+1ED2E-1ED4F, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibmplex-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-0902, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10EFD-10EFF, U+1E030-1E06D, U+1E08F, U+1E8D0-1E8FF, U+1EC71-1ECB4, U+1ED2E-1ED4F, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}html{background:var(--bg)}
+body{font-synthesis:none;font:16px/1.6 "IBM Plex Sans Arabic","Cairo",system-ui,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:inherit;text-decoration:none;overflow-wrap:break-word}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .w{max-inline-size:1200px;margin-inline:auto;padding-inline:var(--g)}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-block-end:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:12px;min-block-size:64px}
-.logo{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800}
-.nm{font-weight:700;line-height:1.2}.nm small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.brand-mark{flex:none}
+.nm{font-weight:700;line-height:1.2}.nm small{display:block;color:var(--mut);font-weight:400;font-size:16px}
 button,.btn{font:inherit;white-space:nowrap;min-block-size:44px;padding-inline:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .btn.p{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0;font-weight:600}
 nav{display:flex;gap:4px;margin-inline:16px auto}
-nav a{display:flex;align-items:center;gap:8px;min-block-size:44px;padding-inline:10px;border-radius:999px;color:var(--mut);font:600 14px system-ui;transition:.2s}
+nav a{display:flex;align-items:center;gap:8px;min-block-size:44px;padding-inline:10px;border-radius:999px;color:var(--mut);font:600 16px system-ui;transition:.2s}
 nav a:hover{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink)}
 nav a[aria-current]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:light-dark(#1d4ed8,#93c5fd)}
 nav svg{inline-size:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--g);align-items:center;padding-block:clamp(28px,6vw,64px)}
-h1{font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.15;margin-block-end:12px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-block-end:12px}
 .hero p{color:var(--mut);max-inline-size:52ch;margin-block-end:20px}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.st div,.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.st b{display:block;font-size:1.8rem;color:var(--acc)}.st span{color:var(--mut);font-size:14px}
+.st div,.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.st b{display:block;font-size:2rem;color:var(--acc)}.st span{color:var(--mut);font-size:16px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-block:8px 24px}
 #q{flex:1 1 240px;min-block-size:44px;padding-inline:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-h2{font-size:1.25rem;margin-block:28px 12px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--g)}
-.c{display:flex;flex-direction:column;gap:6px;padding:20px;transition:.2s}
-.c:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0003}.c p{color:var(--mut);font-size:14px;flex:1}.c i{color:var(--acc);font-size:12px}
-footer{padding-block:40px;color:var(--mut);font-size:14px}
+h3{font-size:20px}h2{font-size:1.25rem;margin-block:24px 10px}#out>h2:first-child{margin-top:4px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;align-items:stretch}
+.c{display:flex;flex-direction:column;gap:8px;transition:.2s;min-height:225px;height:100%;text-decoration:none;color:inherit}.c .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--icbg);color:var(--icfg)}.c .ic svg{width:24px;height:24px}.c h3{margin:0}.c .go{align-self:flex-end;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--acc);font-weight:700;font-size:16px}[dir=rtl] .c .go{transform:scaleX(-1)}.c:active{transform:scale(.99)}.verline{margin:6px 0 0;font-size:16px;color:var(--mut);text-align:center}
+.c:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0003}.c p{color:var(--mut);font-size:16px;flex:1}.c i{color:var(--acc);font-size:16px}
+footer{padding-block:40px;color:var(--mut);font-size:16px}
 @media(max-width:900px){nav a span{display:none}}@media(max-width:760px){.hero{grid-template-columns:1fr}.nm small{display:none}.nm span{display:none}body{padding-block-end:76px}
 nav{position:fixed;inset:auto 0 0;z-index:6;margin:0;gap:0;background:var(--card);border-block-start:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav a{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;border-radius:12px;min-inline-size:0}nav a span{display:block}}
+nav a{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:16px;border-radius:12px;min-inline-size:0}nav a span{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* --- ERRORS-FIX item 23 (2026-11-30): the 2 footer links measured under 44px at 390px --- */
 footer a{display:inline-flex;align-items:center;min-height:44px}
@@ -56,45 +57,45 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 nav a[aria-current]{box-shadow:inset 0 0 0 2px var(--acc)}
 .c i{font-weight:700}
 #apps,#statsAll,#portalStats{scroll-margin-top:130px}
-.none{color:var(--mut);padding:24px 4px;font-size:15px}
+.none{color:var(--mut);padding:24px 4px;font-size:16px}
 /* Inline text links get a taller tap area without changing line flow. */
 main p a{padding-block:8px}
 /* Portal stats dashboard: snippet CSS mapped to portal theme vars. */
 .amr-stats{--brand:var(--acc);--muted:var(--mut);--surface-2:var(--card);--gold-500:#e9b949;--gold:#ffd666;--navy-700:#10233f;--navy-900:#10233f;--accent:var(--acc);--gold-soft:light-dark(#fef3c7,#2a2110)}
 /* Amr Mahdey Stats v2 — navy/gold dashboard; colours come from each file's theme vars, so light/dark follow the app. */
-.amr-stats{font-size:14px;line-height:1.6;max-width:100%}
+.amr-stats{font-size:16px;line-height:1.6;max-width:100%}
 .amr-stats-title{margin:4px 0 2px;font-size:18px;font-weight:800;color:var(--brand)}
-.amr-stats-daysline{margin:0 0 4px;font-size:12px;color:var(--muted)}
+.amr-stats-daysline{margin:0 0 4px;font-size:16px;color:var(--muted)}
 .amr-stats-daysline b{color:var(--ink,var(--text,#17202e))}
 .amr-stats-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
 .amr-stats-card{background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--gold-500,#e9b949);border-radius:12px;padding:12px 8px;text-align:center;min-width:0}
-.amr-stats-num{font-size:26px;font-weight:800;line-height:1.2;color:var(--brand);overflow-wrap:anywhere}
-.amr-stats-lbl{font-size:12px;color:var(--muted);margin-top:2px}
-.amr-stats-sub{font-size:11px;color:var(--muted)}
-.amr-stats h4{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--ink,var(--text,#17202e))}
-.amr-stats-chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
+.amr-stats-num{font-size:24px;font-weight:800;line-height:1.2;color:var(--brand);overflow-wrap:anywhere}
+.amr-stats-lbl{font-size:16px;color:var(--muted);margin-top:2px}
+.amr-stats-sub{font-size:16px;color:var(--muted)}
+.amr-stats h4{margin:18px 0 8px;font-size:18px;font-weight:700;color:var(--ink,var(--text,#17202e))}
+.amr-stats-chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
 .amr-stats-chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;min-width:0}
-.amr-stats-chart-val{font-size:11px;font-weight:700;color:var(--ink,var(--text,#17202e));max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.amr-stats-chart-bar{width:70%;max-width:26px;min-height:2px;background:linear-gradient(180deg,var(--gold,#ffd666),var(--gold-500,#e9b949));border-radius:4px 4px 0 0}
-.amr-stats-chart-lbl{font-size:10px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.amr-stats-chart-val{font-size:16px;font-weight:700;color:var(--ink,var(--text,#17202e));max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.amr-stats-chart-bar{width:70%;max-width:26px;min-height:2px;max-height:calc(100% - 92px);background:linear-gradient(180deg,var(--gold,#ffd666),var(--gold-500,#e9b949));border-radius:4px 4px 0 0}
+.amr-stats-chart-lbl{font-size:16px;color:var(--muted);writing-mode:vertical-rl;white-space:nowrap;flex:none;overflow:hidden}
 .amr-stats-bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .amr-stats-bars li{display:flex;align-items:center;gap:8px}
-.amr-stats-bar-lbl{flex:0 0 38%;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amr-stats-bar-lbl{flex:0 0 44%;font-size:16px;overflow-wrap:anywhere}
 .amr-stats-bar-track{flex:1;min-width:0;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--navy-700,var(--navy,#10233f)),var(--brand));border-radius:999px}
-.amr-stats-bars b{font-size:12px;color:var(--ink,var(--text,#17202e));overflow-wrap:anywhere}
-.amr-stats-note{font-size:12px;color:var(--muted);line-height:1.6}
-.amr-stats-empty{color:var(--muted);font-size:13px}
+.amr-stats-bars b{font-size:16px;color:var(--ink,var(--text,#17202e));overflow-wrap:anywhere}
+.amr-stats-note{font-size:16px;color:var(--muted);line-height:1.6}
+.amr-stats-empty{color:var(--muted);font-size:16px}
 .amr-stats-cloud{margin-top:14px}
-.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .amr-stats-refresh:hover{filter:brightness(1.15)}
 .amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
-@media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
+@media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex:0 0 44%;font-size:16px;overflow-wrap:anywhere}.amr-stats-num{font-size:24px}}
 #portalStats{margin-block:8px 4px}
 .amr-stats-refresh{min-height:44px;display:inline-flex;align-items:center}
 /* Compact sticky header on phones: one row, tighter gaps, brand never wraps. */
 @media(max-width:640px){header .w{gap:8px;min-block-size:56px}header button{padding-inline:10px}.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-footer .credit{margin:0 0 6px;font-size:13px;text-align:center}
+footer .credit{margin:0 0 6px;font-size:16px;text-align:center}
 /* Footer line wraps as whole items (credit + copyright + links) so no link is ever clipped at phone widths. */
 footer .footline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:8px;row-gap:2px;text-align:center}
 footer .footline>*{min-inline-size:0}
@@ -104,8 +105,8 @@ footer .footlink{display:inline-flex;align-items:center;column-gap:8px}
 @media (max-width:380px){footer .footline{column-gap:16px}footer .footlink>span[aria-hidden]{display:none}}
 
 /* Legal nav (rebase 2026-12-03): About/Privacy strip after the main nav. */
-.amr-legal-nav{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:9px 12px;font-size:14px;line-height:1.5;order:99;flex:1 1 100%;border-block-start:1px solid var(--line)}
-.amr-legal-nav a{color:inherit;text-decoration:none;font-weight:600}
+.amr-legal-nav{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:9px 12px;font-size:16px;line-height:1.5;order:99;flex:1 1 100%;border-block-start:1px solid var(--line)}
+.amr-legal-nav a{color:inherit;text-decoration:none;font-weight:600;padding-block:10px}
 .amr-legal-nav a:hover{text-decoration:underline}
 .amr-legal-nav a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
 .amr-legal-sep{opacity:.6}
@@ -136,8 +137,8 @@ header .w{flex-wrap:wrap}
 .st{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .st>*{min-width:0;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="https://amrmahdey3-dotcom.github.io/apps/print.css" media="all">
-<header><div class="w"><span class="logo">AM</span><div class="nm">Amr Mahdey <span>Apps</span><small data-i="sub"></small></div>
+<link rel="stylesheet" href="print.css" media="all">
+<header><div class="w"><svg class="brand-mark" width="40" height="40" viewBox="0 0 44 44" role="img" aria-label="Amr Mahdey"><circle cx="22" cy="22" r="20" fill="#0b1424" stroke="#ffd666" stroke-width="2"/><text x="22" y="27.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd666">AM</text></svg><div class="nm">Amr Mahdey <span>Apps</span><small data-i="sub"></small></div>
 <nav id="nav" aria-label="Main"></nav><div class="amr-legal-nav" id="legal-nav"><a href="portal-about.html">About</a><a href="portal-privacy.html">Privacy</a><span class="amr-legal-sep" aria-hidden="true">·</span><span class="amr-legal-date">Last updated: 4 December 2026</span></div>
 <script>/* Unified header: legal strip follows page language (2026-12-04). */
 (function(){var T={ar:['عن الموقع','الخصوصية','آخر تحديث: 4 ديسمبر 2026'],en:['About','Privacy','Last updated: 4 December 2026'],fr:['À propos','Confidentialité','Dernière mise à jour : 4 décembre 2026'],it:['Informazioni','Privacy','Ultimo aggiornamento: 4 dicembre 2026'],es:['Acerca de','Privacidad','Última actualización: 4 de diciembre de 2026'],de:['Über','Datenschutz','Zuletzt aktualisiert: 4. Dezember 2026'],tr:['Hakkında','Gizlilik','Son güncelleme: 4 Aralık 2026']};
@@ -147,19 +148,20 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
 <main class="w">
 <section class="hero"><div><h1 data-i="h"></h1><p data-i="p"></p><a class="btn p" href="#apps" data-i="cta"></a></div>
 <div class="st" id="statsAll"><div><b>2,198</b><span data-i="s1"></span></div><div><b>32</b><span data-i="s2"></span></div><div><b>14</b><span data-i="s3"></span></div><div><b>0 $</b><span data-i="s4"></span></div></div></section>
-<section id="portalStats" aria-label="Statistics"><div data-amr-stats></div></section>
+<section id="portalStats" aria-label="Statistics"><div data-amr-stats><div class="amr-stats" aria-busy="true"><h3 class="amr-stats-title" data-en="Statistics" data-ar="الإحصائيات">Statistics</h3><p class="amr-stats-note" data-en="Loading statistics…" data-ar="جارٍ تحميل الإحصائيات…">Loading statistics…</p><div class="amr-stats-cards"><div class="amr-stats-card"><div class="amr-stats-num">…</div><div class="amr-stats-lbl">…</div></div><div class="amr-stats-card"><div class="amr-stats-num">…</div><div class="amr-stats-lbl">…</div></div><div class="amr-stats-card"><div class="amr-stats-num">…</div><div class="amr-stats-lbl">…</div></div><div class="amr-stats-card"><div class="amr-stats-num">…</div><div class="amr-stats-lbl">…</div></div></div></div></div></section>
 <div class="bar" id="apps"><input id="q" type="search" aria-label="Search"><a class="btn" id="last" hidden></a></div>
 <div id="out" aria-live="polite"></div>
-<footer><p class="credit" dir="ltr">Developed by Amr Mahdey</p><p class="footline" dir="ltr"><span>© 2026 Amr Mahdey. All rights reserved.</span><span class="footlink"><span aria-hidden="true">·</span><a href="mailto:amr.osama.mehdy@gmail.com">Email</a></span><span class="footlink"><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a></span><span class="footlink"><span aria-hidden="true">·</span><span>WhatsApp: <a href="https://wa.me/amr.mahdey">Amr.Mahdey</a></span></span></p></footer>
-<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز من الموقع نفسه؛ فحص أمان Google (App Check) يضع كوكي أمان ضروريًا واحدًا (_GRECAPTCHA) على نطاق Google. لا نماذج ولا حسابات. وكل أداة هنا تحسب في متصفحك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 4 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies from this site itself; Google's App Check security verification sets one necessary security cookie (_GRECAPTCHA) on Google's domain. No forms, no accounts. Every tool here calculates in your browser.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 4 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie de ce site lui-même ; la vérification de sécurité Google (App Check) dépose un cookie de sécurité nécessaire (_GRECAPTCHA) sur le domaine de Google. Aucun formulaire, aucun compte. Chaque outil ici calcule dans votre navigateur.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 4 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie da questo sito; la verifica di sicurezza di Google (App Check) imposta un cookie di sicurezza necessario (_GRECAPTCHA) sul dominio di Google. Nessun modulo, nessun account. Ogni strumento qui calcola nel tuo browser.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 4 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies de este sitio; la verificación de seguridad de Google (App Check) establece una cookie de seguridad necesaria (_GRECAPTCHA) en el dominio de Google. Sin formularios, sin cuentas. Cada herramienta aquí calcula en tu navegador.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 4 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Cookies von dieser Website selbst; Googles Sicherheitsprüfung (App Check) setzt ein notwendiges Sicherheits-Cookie (_GRECAPTCHA) auf Googles Domain. Keine Formulare, keine Konten. Jedes Tool hier rechnet in Ihrem Browser.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 4. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Bu sitenin kendisinden çerez yok; Google'ın güvenlik doğrulaması (App Check), Google'ın alanında gerekli bir güvenlik çerezi (_GRECAPTCHA) yerleştirir. Form yok, hesap yok. Buradaki her araç tarayıcınızda hesaplar.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 4 Aralık 2026</p></div></div>
+<footer><p class="credit" dir="ltr">Developed by Amr Mahdey</p><p class="footline" dir="ltr"><span id="rightsLine">© 2026 Amr Mahdey. All rights reserved.</span><span class="footlink"><span aria-hidden="true">·</span><a href="mailto:amr.osama.mehdy@gmail.com">Email</a></span><span class="footlink"><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/amr-osama-mahdey-029868418">LinkedIn</a></span><span class="footlink"><span aria-hidden="true">·</span><span>WhatsApp: <a href="https://wa.me/amr.mahdey">Amr.Mahdey</a></span></span></p><p class="verline" id="verLine" dir="ltr"></p></footer>
+<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:16px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز من الموقع نفسه؛ فحص أمان Google (App Check) يضع كوكي أمان ضروريًا واحدًا (_GRECAPTCHA) على نطاق Google. لا نماذج ولا حسابات. وكل أداة هنا تحسب في متصفحك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 4 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies from this site itself; Google's App Check security verification sets one necessary security cookie (_GRECAPTCHA) on Google's domain. No forms, no accounts. Every tool here calculates in your browser.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 4 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie de ce site lui-même ; la vérification de sécurité Google (App Check) dépose un cookie de sécurité nécessaire (_GRECAPTCHA) sur le domaine de Google. Aucun formulaire, aucun compte. Chaque outil ici calcule dans votre navigateur.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 4 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie da questo sito; la verifica di sicurezza di Google (App Check) imposta un cookie di sicurezza necessario (_GRECAPTCHA) sul dominio di Google. Nessun modulo, nessun account. Ogni strumento qui calcola nel tuo browser.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 4 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies de este sitio; la verificación de seguridad de Google (App Check) establece una cookie de seguridad necesaria (_GRECAPTCHA) en el dominio de Google. Sin formularios, sin cuentas. Cada herramienta aquí calcula en tu navegador.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 4 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Cookies von dieser Website selbst; Googles Sicherheitsprüfung (App Check) setzt ein notwendiges Sicherheits-Cookie (_GRECAPTCHA) auf Googles Domain. Keine Formulare, keine Konten. Jedes Tool hier rechnet in Ihrem Browser.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 4. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Bu sitenin kendisinden çerez yok; Google'ın güvenlik doğrulaması (App Check), Google'ın alanında gerekli bir güvenlik çerezi (_GRECAPTCHA) yerleştirir. Form yok, hesap yok. Buradaki her araç tarayıcınızda hesaplar.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 4 Aralık 2026</p></div></div>
 <script>(function(){function tn(){var l=document.documentElement.lang||'en';var ok=false;document.querySelectorAll('[data-tn]').forEach(function(e){var m=e.getAttribute('data-tn')===l;e.hidden=!m;if(m)ok=true;});if(!ok)document.querySelectorAll('[data-tn]').forEach(function(e){e.hidden=e.getAttribute('data-tn')!=='en';});}tn();new MutationObserver(tn).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 
 </main>
 <script>
-const U='https://amrmahdey3-dotcom.github.io/',$=s=>document.querySelector(s),R=document.documentElement,S=localStorage;
+const U='',rel=p=>p.startsWith('apps/')?p.slice(5):'../'+p,$=s=>document.querySelector(s),R=document.documentElement,S=localStorage;
 // group|name|path|arabic|english
 const A=`learn|NetTools|apps/nettools.html|احسب الـ Subnet وتدرّب على شبكات CCNA|Calculate subnets and practise CCNA networking
 learn|CCNA Learn|ccna-learn/|تعلّم CCNA 200-301 بالعربية|Learn CCNA 200-301 in Arabic
+learn|Networking|apps/networking-review.html|شرح عملي للشبكات: 14 مسارًا و8 معامل واختبار|Practical networking: 14 tracks, 8 labs and a quiz
 learn|English Learn|English-Learn/|تعلّم الإنجليزية من الصفر|Learn English from zero
 learn|Free Tools|free-tools/|استخدم حاسبات ومولّدات مجانية|Use free calculators and generators
 hire|CV Builder|cv-builder-site/|ابنِ سيرة ذاتية متوافقة مع ATS|Build an ATS-ready CV
@@ -175,12 +177,14 @@ const D={ar:{sub:'أدوات عملية من دون خادم أو حساب',h:'�
 en:{sub:'Practical tools, no server, no account',h:'From learning to your first salary',p:'Apps and sites that run in your browser. Your data stays on your device. Start below: NetTools first, then the Job Hunt Hub.',cta:'See the tools',s1:'CCNA questions',s2:'tabs in the HR app',s3:'topics',s4:'free to use',ph:'Search tools…',last:'Continue: ',qa:'Search',na:'Main',la:'Language',none:'No tools match your search.'}};
 let lg=(S['amr-lang-v1']||S.lg)==='ar'||((S['amr-lang-v1']||S.lg)!=='en'&&navigator.language.startsWith('ar'))?'ar':'en';R.dataset.t=R.dataset.t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{const sv=localStorage.getItem('portal-theme');if(sv==='dark'||sv==='light')R.dataset.t=sv}catch(e){}
 function tlab(){const b=$('#T'),dark=R.dataset.t=='dark',t=lg=='ar'?(dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن'):(dark?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-checked',dark?'true':'false');b.setAttribute('aria-label',t)}
+const IC={'NetTools':['<circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/>','#e0ebff','#1d4ed8'],'CCNA Learn':['<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>','#dcf2e3','#15803d'],'Networking':['<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.5 7l-4 9.5M13.5 7l4 9.5M7.5 19h9"/>','#d7f0f5','#0e7490'],'English Learn':['<path d="M4 5h9M8.5 3v2c0 4-2 7.5-4.5 10M6 8c1 2.5 3.5 5 6 6.5M13 21l4-9 4 9M14.5 17h5"/>','#f3e8ff','#7c3aed'],'Free Tools':['<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>','#fff1d6','#b45309'],'CV Builder':['<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>','#ffe4e6','#be123c'],'Job Hunt Hub':['<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>','#e0ebff','#1d4ed8'],'Job Search':['<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>','#dcf2e3','#15803d'],'HR Application':['<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>','#d7f0f5','#0e7490'],'HR & Personnel':['<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17c.6-1.7 1.7-2.5 3-2.5s2.4.8 3 2.5M14 9h5M14 13h5"/>','#f3e8ff','#7c3aed'],'Portfolio':['<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>','#fff1d6','#b45309']};
+const APP_VERSION='1.0.5';async function ver(){let v=window.__APP_VERSION__||APP_VERSION;try{if(!window.__APP_VERSION__&&'caches' in window){const ks=await caches.keys();const m=ks.map(k=>k.match(/v(\d+)$/)).find(Boolean);if(m)v=APP_VERSION+' · web v'+m[1]}}catch(e){}const el=$('#verLine');if(el)el.textContent=(lg=='ar'?'الإصدار ':'Version ')+v}
 function draw(){const i=lg=='ar'?0:1,q=$('#q').value.toLowerCase(),d=D[lg];R.lang=lg;R.dir=i?'ltr':'rtl';
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=d[e.dataset.i]);$('#q').placeholder=d.ph;$('#q').setAttribute('aria-label',d.qa);$('#nav').setAttribute('aria-label',d.na);$('#L').setAttribute('aria-label',d.la);
 $('#nav').innerHTML=N.map((n,k)=>`<a href="${n[1]}"${k?'':' aria-current=page'}><svg viewBox="0 0 24 24"><path d="${n[0]}"/></svg><span>${n[2+i]}</span></a>`).join('');
 const _h=Object.keys(G).map(g=>{const l=A.filter(a=>a[0]==g&&a.join().toLowerCase().includes(q));
-return l.length?`<h2>${G[g][i]}</h2><div class=g>${l.map(a=>`<a class=c href="${U+a[2]}" data-n="${a[1]}"><h3>${a[1]}</h3><p>${a[3+i]}</p><i aria-hidden="true">↗</i></a>`).join('')}</div>`:''}).join('');$('#out').innerHTML=_h||'<p class=none role=status>'+d.none+'</p>';
-const s=A.find(a=>a[1]==S.last),b=$('#last');b.hidden=!s;if(s){b.textContent=d.last+s[1];b.href=U+s[2]}tlab();try{window.amrStatsRender&&amrStatsRender()}catch(e){}}
+return l.length?`<h2>${G[g][i]}</h2><div class=g>${l.map(a=>`<a class=c href="${rel(a[2])}" data-n="${a[1]}"><span class=ic style="--icbg:${IC[a[1]][1]};--icfg:${IC[a[1]][2]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[a[1]][0]}</svg></span><h3>${a[1]}</h3><p>${a[3+i]}</p><span class=go aria-hidden="true">↗</span></a>`).join('')}</div>`:''}).join('');$('#out').innerHTML=_h||'<p class=none role=status>'+d.none+'</p>';
+const s=A.find(a=>a[1]==S.last),b=$('#last');b.hidden=!s;if(s){b.textContent=d.last+s[1];b.href=rel(s[2])}tlab();$('#rightsLine').textContent=lg=='ar'?'© 2026 Amr Mahdey — جميع الحقوق محفوظة':'© 2026 Amr Mahdey. All rights reserved.';ver();try{window.amrStatsRender&&amrStatsRender()}catch(e){}}
 $('#out').onclick=e=>{const c=e.target.closest('.c');if(c){S.last=c.dataset.n;draw()}};
 $('#nav').onclick=e=>{const a=e.target.closest('a');if(!a)return;document.querySelectorAll('#nav a').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page')};$('#q').oninput=draw;$('#L').onclick=()=>{lg=lg=='ar'?'en':'ar';S.lg=lg;S['amr-lang-v1']=lg;draw()};
 $('#T').onclick=()=>{R.dataset.t=R.dataset.t=='dark'?'light':'dark';try{localStorage.setItem('portal-theme',R.dataset.t)}catch(e){}tlab()};
@@ -573,7 +577,7 @@ function amrActivateAppCheck() {
       h += '</div>';
       el.innerHTML = h;
       var btn = el.querySelector('[data-amr-stats-refresh]');
-      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+      if (btn) btn.addEventListener('click', function () { btn.disabled = true; btn.textContent = t('refresh') + '…'; try { cloudNow(); } catch (e) {} setTimeout(function () { if (btn.isConnected) { btn.disabled = false; btn.textContent = t('refresh'); } }, 2500); });
     } catch (e) {}
   }
   function aggregateLocal() {
@@ -615,7 +619,7 @@ function amrActivateAppCheck() {
       h += '</div>';
       el.innerHTML = h;
       var btn = el.querySelector('[data-amr-stats-refresh]');
-      if (btn) btn.addEventListener('click', function () { try { cloudNow(); } catch (e) {} });
+      if (btn) btn.addEventListener('click', function () { btn.disabled = true; btn.textContent = t('refresh') + '…'; try { cloudNow(); } catch (e) {} setTimeout(function () { if (btn.isConnected) { btn.disabled = false; btn.textContent = t('refresh'); } }, 2500); });
     } catch (e) {}
   }
   function renderAll() {
@@ -665,7 +669,7 @@ function amrActivateAppCheck() {
 .amr-upd-txt{flex:1;min-width:0}
 .amr-upd-btn{flex:none;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:#FFD666;color:#0B1B30;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}
 .amr-upd-btn:focus-visible,.amr-upd-x:focus-visible{outline:3px solid #FFD666;outline-offset:2px}
-.amr-upd-x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#FFD666;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.amr-upd-x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#FFD666;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
 body.dark .amr-upd,[data-t="dark"] .amr-upd{background:linear-gradient(135deg,#16294A,#0E1E3A)}
 @media (prefers-reduced-motion:no-preference){.amr-upd{animation:amrUpdIn .25s ease-out}@keyframes amrUpdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 </style>
@@ -777,7 +781,7 @@ render();
 <style>/* Unified header: scroll-row edge fade + arrow (2026-12-04). */
 .amr-xwrap{position:relative;display:block;min-width:0}
 .amr-xfade{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
-.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
+.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
 </style>
 <script>/* Unified header: mark scrollable rows with fade + arrow (2026-12-04). */
 (function(){function arrow(w,s){var a=w.querySelector('.amr-xarrow');if(!a){a=document.createElement('span');a.className='amr-xarrow';a.setAttribute('aria-hidden','true');w.appendChild(a);}var rtl=document.documentElement.dir==='rtl',max=s.scrollWidth-s.clientWidth,atEnd=rtl?s.scrollLeft<=-max+2:s.scrollLeft>=max-2;a.textContent=rtl?'‹':'›';a.style.display=(max>4&&!atEnd)?'grid':'none';}
