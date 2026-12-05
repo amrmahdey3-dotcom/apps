@@ -16,13 +16,14 @@
 <meta name="theme-color" content="#10233f">
 <title>CV Builder | Amr Mahdey</title>
 <style>
-:root{--navy:#10233f;--navy-2:#16305a;--navy-700:#1f4e8c;--gold:#ffd666;--gold-500:#e9b949;--gold-soft:#fef3c7;--gold-text:#92600a;--bg:#eef2f7;--surface:#ffffff;--surface-2:#e8eef5;--ink:#17222e;--muted:#4e5e73;--line:#9fb2c8;--line-strong:#647d9f;--input-bg:#ffffff;--brand:#1f4e8c;--brand-2:#2e6db4;--brand-deep:#16365c;--accent:#0ea5e9;--accent-soft:#e0f2fe;--ok:#067647;--good:#067647;--good-bg:#dcfae6;--warn:#b45309;--warn-bg:#fffaeb;--bad:#dc2626;--bad-bg:#fef3f2;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--fs-display:22px;--fs-section:20px;--fs-card-title:16px;--fs-body:15px;--fs-label:12px;--fs-small:13px;--fs-stat-num:28px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);--shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);--shadow-lg:0 8px 28px rgba(16,24,40,.14);--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+:root{--navy:#10233f;--navy-2:#16305a;--navy-700:#1f4e8c;--gold:#ffd666;--gold-500:#e9b949;--gold-soft:#fef3c7;--gold-text:#92600a;--bg:#eef2f7;--surface:#ffffff;--surface-2:#e8eef5;--ink:#17222e;--muted:#4e5e73;--line:#9fb2c8;--line-strong:#647d9f;--input-bg:#ffffff;--brand:#1f4e8c;--brand-2:#2e6db4;--brand-deep:#16365c;--accent:#0ea5e9;--accent-soft:#e0f2fe;--ok:#067647;--good:#067647;--good-bg:#dcfae6;--warn:#b45309;--warn-bg:#fffaeb;--bad:#dc2626;--bad-bg:#fef3f2;--radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--fs-display:24px;--fs-section:20px;--fs-card-title:18px;--fs-body:16px;--fs-label:16px;--fs-small:16px;--fs-stat-num:32px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.05);--shadow-md:0 1px 3px rgba(16,24,40,.07),0 6px 18px rgba(16,24,40,.06);--shadow-lg:0 8px 28px rgba(16,24,40,.14);--font:"Inter","IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 body.dark{--brand:#60a5fa;--brand-2:#60a5fa;--brand-deep:#93c5fd;--accent:#38bdf8;--accent-soft:#0c2f45;--bg:#0b1424;--surface:#1a2c47;--surface-2:#24385a;--ink:#e6edf5;--muted:#a9bccd;--line:#718db3;--line-strong:#8fa9c9;--input-bg:#0e1a2e;--gold-soft:#3a2c07;--good-bg:#14532d;--warn-bg:#451a03;--bad-bg:#450a0a;--bad:#fca5a5;--warn:#fbbf24;--ok:#4ade80;--good:#4ade80;--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);--shadow-md:0 4px 18px rgba(0,0,0,.35);--shadow-lg:0 8px 28px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
+html{background:var(--bg)}html.dark{background:#0b1424}
+body{font-synthesis:none;margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
 main{max-width:1080px;margin:0 auto}
-h1{font-size:1.35rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}h3{font-size:1rem;margin:16px 0 6px}
+h1{font-size:1.25rem;margin:0}h2{font-size:1.125rem;margin:0 0 8px}h3{font-size:1rem;margin:16px 0 6px}h4,h5,h6{font-size:1rem;margin:16px 0 6px}
 a{color:var(--brand)}
 button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
 input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-top:4px}
@@ -31,22 +32,23 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 label{display:block;font-weight:600;margin-top:12px}
 button{cursor:pointer}
 .topbar{position:sticky;top:52px;z-index:20;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.topbar h1{color:#fff}.topbar .sub{color:#cdd8ea;font-size:.85rem}
+.topbar h1{color:#fff}.topbar .sub{color:#cdd8ea;font-size:1rem}
 .num-ltr{direction:ltr;unicode-bidi:isolate}
-.cvb-plain{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:.88rem;line-height:1.7;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;max-height:320px;overflow:auto}
+.cvb-plain{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:14px;line-height:1.7;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;max-height:320px;overflow:auto}
 .cvb-chk{list-style:none;margin:8px 0 0;padding:0}
-.cvb-chk li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:.95rem}
+.cvb-chk li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:1rem}
 .cvb-chk .ok{color:var(--ok);font-weight:700}
+.cvb-chk .ok,.cvb-chk .bad{flex:none;overflow-wrap:normal}
 .cvb-chk .bad{color:var(--bad);font-weight:700}
 /* v6: country picker note — badges use the existing palette only. */
 .cvb-country-note ul{margin:8px 0;padding-inline-start:18px}
 .cvb-country-note li{margin:7px 0;line-height:1.6}
 .cvb-country-note li.conflict{background:rgba(180,83,9,.08);border-inline-start:3px solid var(--warn);padding:6px 8px;border-radius:6px}
-.cvb-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--brand);color:#fff;margin-inline-start:6px;white-space:nowrap}
+.cvb-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:1rem;font-weight:700;background:var(--brand);color:#fff;margin-inline-start:6px;white-space:nowrap}
 .cvb-badge.practice{background:var(--warn)}
 .cvb-badge.none{background:var(--bad)}
 .cvb-badge.conflict{background:var(--warn)}
-.cvb-country-note .src{color:var(--muted);font-size:.85rem}
+.cvb-country-note .src{color:var(--muted);font-size:1rem}
 .cvb-country-note .src a{color:var(--brand)}
 .btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:40px;padding:0 18px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
 body.dark .btn{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -61,13 +63,15 @@ body.dark .btn:not(.gold):not(.secondary):not(.danger),body.dark .nav a.on{backg
 .card>h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
 section.card{scroll-margin-top:162px}
 @media(max-width:640px){section.card{scroll-margin-top:124px}}
-@media(max-width:640px){.topbar{flex-wrap:nowrap;height:64px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}.topbar>div:first-child{min-width:0!important}.topbar .sub{display:none}.topbar h1{white-space:nowrap;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis}.topbar .brand-mark{flex:none}#cvbLangBtn{min-width:44px;min-height:44px;padding:0 10px;font-size:0}
+@media(max-width:640px){.topbar{flex-wrap:nowrap;height:64px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}.topbar>div:first-child{min-width:0!important}.topbar .sub{display:none}.topbar h1{white-space:nowrap;font-size:1.125rem;overflow:hidden;text-overflow:ellipsis}.topbar .brand-mark{flex:none}#cvbLangBtn{min-width:44px;min-height:44px;padding:0 10px;font-size:0}
 #cvbThemeBtn{min-width:60px;min-height:44px;padding:6px 2px}#cvbLangBtn::after{content:"🌐";font-size:20px;line-height:1}}
-.hint{color:var(--muted);font-size:.92rem;line-height:1.7}
+.hint{color:var(--muted);font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
+.alert,.ba,.mistake,.alt-card,.cvb-country-note,.check-list li,.cvb-chk li,.r28-alert,.r28-model,.saved-row,.chip,#truth-note,.cv-doc{overflow-wrap:anywhere}
+#cbImportConfirm label span{min-width:0;overflow-wrap:anywhere}
 .row{display:grid;grid-template-columns:1fr;gap:0 12px}
 @media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:600}
+.nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:1rem;font-weight:600}
 .nav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 body.dark .nav a.on{background:var(--brand);border-color:var(--brand);color:#fff}
 #reviewBar{position:static}
@@ -77,24 +81,24 @@ body.dark .nav a.on{background:var(--brand);border-color:var(--brand);color:#fff
 #cvbStickyBar .btn{min-height:44px}
 body.cvb-sticky-on{padding-bottom:84px}
 .cvb-under-export{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.alert{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.95rem;line-height:1.7}
+.alert{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:1rem;line-height:1.7}
 .alert.bad{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
 .alert.warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
 .alert.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d}
 body.dark .alert.bad{background:#3b1111;color:#fecaca}
 body.dark .alert.warn{background:#3a2a05;color:#fde68a}
 body.dark .alert.ok{background:#0a2e18;color:#bbf7d0}
-.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface-2);border-radius:99px;padding:6px 10px;margin:4px 4px 0 0;font-size:.9rem;min-height:36px}
-.chip button{border:0;background:none;font-size:1.1rem;line-height:1;padding:0 2px;min-height:24px;color:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface-2);border-radius:99px;padding:6px 10px;margin:4px 4px 0 0;font-size:1rem;min-height:44px;max-width:100%}
+.chip button{border:0;background:none;font-size:1.125rem;line-height:1;padding:10px 12px;min-width:44px;min-height:44px;color:var(--bad)}
 .tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:768px){.tpl-grid{grid-template-columns:repeat(3,1fr)}}
 /* Template picker cards — raised surfaces so cards read clearly on the section card (v2 color polish). */
 .tpl{position:relative;border:2px solid #93a9c4;border-radius:10px;padding:12px;min-height:44px;background:#eef3fa;text-align:start;box-shadow:var(--shadow-sm);transition:background-color .15s,border-color .15s}
 .tpl:hover{background:#e6eef8;border-color:#7d97b8}
 .tpl.on{border-color:#b97e10;background:#fdf3d7;box-shadow:0 0 0 1px #b97e10,var(--shadow-sm)}
-.tpl.on::after{content:"✓";position:absolute;inset-block-start:8px;inset-inline-end:8px;width:22px;height:22px;border-radius:50%;background:#ffd666;color:#17202e;box-shadow:inset 0 0 0 1px #b97e10;display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1}
+.tpl.on::after{content:"✓";position:absolute;inset-block-start:8px;inset-inline-end:8px;width:22px;height:22px;border-radius:50%;background:#ffd666;color:#17202e;box-shadow:inset 0 0 0 1px #b97e10;display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1}
 .tpl:focus-visible{outline:2px solid #b97e10;outline-offset:2px}
-.tpl b{display:block;color:#17222e;padding-inline-end:28px}.tpl span{color:#43536a;font-size:.85rem}
+.tpl b{display:block;color:#17222e;padding-inline-end:28px}.tpl span{color:#43536a;font-size:1rem}
 body.dark .tpl{background:#1e3355;border-color:#52749f}
 body.dark .tpl:hover{background:#223a61;border-color:#5b7fae}
 body.dark .tpl.on{background:#2e3d5c;border-color:#ffd666;box-shadow:0 0 0 1px #ffd666,var(--shadow-sm)}
@@ -114,22 +118,21 @@ body.dark .tpl b{color:#eef4fb}body.dark .tpl span{color:#b6c7db}
 .progress{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
 .progress>div{height:100%;background:var(--gold);width:0%}
 .check-list{list-style:none;padding:0;margin:10px 0 0}
-.check-list li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
-.check-list .pts{margin-inline-start:auto;white-space:nowrap;color:var(--muted);font-size:.85rem}
+.check-list li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:1rem}
+.check-list .pts{margin-inline-start:auto;white-space:nowrap;color:var(--muted);font-size:1rem}
 .mistake{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
 .mistake h3{margin-top:0}
 .mistake .fix{background:var(--surface-2);border-radius:8px;padding:10px;margin-top:8px}
-.mistake .fix b{color:var(--ok)}
 .mistake .fix b{color:#166534}
 body.dark .mistake .fix b{color:#4ade80}
 .before-after{display:grid;gap:8px;margin-top:8px}
 @media(min-width:640px){.before-after{grid-template-columns:1fr 1fr}}
-.ba{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.93rem}
+.ba{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:1rem}
 .ba.bad{border-color:#fca5a5}.ba.good{border-color:#86efac}
 .alt-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
 .lib-group{margin-top:12px}
 .lib-group button{margin:4px 4px 0 0}
-.kbd{font-family:var(--mono);font-size:.85rem;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block;overflow-wrap:anywhere;word-break:break-all;max-width:100%}
+.kbd{font-family:var(--mono);font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block;overflow-wrap:anywhere;word-break:break-all;max-width:100%}
 .saved-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
 .saved-row .acts{display:flex;gap:6px;flex-wrap:wrap}
 .mini-btn{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600}
@@ -138,11 +141,11 @@ body.dark .mistake .fix b{color:#4ade80}
 /* Jobzira hero (layout only — navy/gold branding kept): airy vertical rhythm,
    one eyebrow + one headline + one short line, max 2 CTAs on the first screen. */
 .cvb-hero{padding:26px 20px 22px}
-.cvb-hero h2{font-size:1.6rem;line-height:1.25;margin:8px 0 10px}
-.cvb-eyebrow{margin:0;font-size:.85rem;font-weight:700;letter-spacing:.08em;color:var(--brand)}
+.cvb-hero h2{font-size:1.5rem;line-height:1.25;margin:8px 0 10px}
+.cvb-eyebrow{margin:0;font-size:1rem;font-weight:700;letter-spacing:.08em;color:var(--brand)}
 .cvb-hero .progress{margin-top:16px}
 .cvb-hero #cvbWizBody{margin-top:14px}
-.credit{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
+.credit{text-align:center;color:var(--muted);font-size:1rem;margin-top:28px}
 #pinOverlay{position:fixed;inset:0;background:rgba(10,20,40,.92);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 #pinOverlay[hidden]{display:none}
 #pinOverlay .pin-box{background:var(--surface);color:var(--ink);border-radius:14px;padding:22px;max-width:420px;width:100%}
@@ -194,12 +197,12 @@ body.dark .mistake .fix b{color:#4ade80}
    -600/-700/-800 files are kept in fonts/ for naming parity. The CSS is
    injected inline into HTML files at repo root, so url("fonts/...") resolves
    correctly. unicode-range matches the Google Fonts subsets. */
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/inter-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/cairo-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/cairo-arabic-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC,U+FE80-FEFC;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cairo-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic','Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cairo-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibmplex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-0902, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10EFD-10EFF, U+1E030-1E06D, U+1E08F, U+1E8D0-1E8FF, U+1EC71-1ECB4, U+1ED2E-1ED4F, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibmplex-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-0902, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10EFD-10EFF, U+1E030-1E06D, U+1E08F, U+1E8D0-1E8FF, U+1EC71-1ECB4, U+1ED2E-1ED4F, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibmplex-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-0902, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10EFD-10EFF, U+1E030-1E06D, U+1E08F, U+1E8D0-1E8FF, U+1EC71-1ECB4, U+1ED2E-1ED4F, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+
+
 
 /* ---- A. Extended tokens (v5, byte-identical in all 6 files) ---- */
-:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:11px;--fs-h3:15px;--fs-lead:17px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px;
+:root{--sp-7:28px;--sp-10:40px;--sp-12:48px;--sp-16:64px;--fs-xs:16px;--fs-h3:16px;--fs-lead:18px;--z-nav:20;--z-modal:100;--z-toast:120;--focus-ring:0 0 0 3px rgba(14,165,233,.35);--ease:.15s ease;--container:1080px;--container-wide:1200px;--container-xl:1280px;
   /* ---- B. Icon registry as CSS variables (from template/icons.json) ----
      Usage (Step 2): background-image:var(--ic-users). The SVG uses
      stroke=currentColor, exactly as the shipped data-URI icons do. ---- */
@@ -277,15 +280,14 @@ main{padding-inline-start:max(16px,env(safe-area-inset-left,0px));padding-inline
 footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.55;cursor:not-allowed}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--brand);border:1px solid var(--brand);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:16px;font-weight:600;box-shadow:var(--shadow-sm)}
 .btn-ghost:hover{background:var(--surface-2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--bad);border:1px solid var(--bad);border-radius:10px;height:40px;padding:0 18px;cursor:pointer;font-size:16px;font-weight:600;box-shadow:var(--shadow-sm)}
 .btn-danger:hover{background:var(--bad-bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .card{transition:box-shadow var(--ease),transform var(--ease)}
 .card:hover{box-shadow:var(--shadow-md)}
 @media(min-width:1280px){main{max-width:var(--container-wide)}}
 @media(min-width:1920px){main{max-width:var(--container-xl)}}
-@media(max-width:640px){input,select,textarea{font-size:16px}}
 @media(max-width:768px){button.b,button.g,button.s,button.x,.btn,.btn-ghost,.btn-danger{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
 .tw thead th{position:sticky;top:0;background:var(--surface-2);z-index:1}
@@ -293,21 +295,21 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:1024px){.r28-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.r28-grid3{grid-template-columns:1fr}}
 .r28-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
-.r28-stage b{display:block;font-size:15px;margin-bottom:6px}
-.r28-stage p{margin:0;font-size:13px;color:var(--muted)}
-.r28-model{margin:0 0 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:13px}
+.r28-stage b{display:block;font-size:16px;margin-bottom:6px}
+.r28-stage p{margin:0;font-size:16px;color:var(--muted)}
+.r28-model{margin:0 0 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:16px}
 .r28-model summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .r28-model p{margin:8px 0 0}
 .r28-ar{color:var(--muted)}
 .r28-progress{height:8px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:8px 0}
 .r28-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:var(--r-sm)}
-.r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin:12px 0;border:1px solid var(--line)}
+.r28-alert{border-radius:var(--r-md);padding:12px 14px;font-size:16px;margin:12px 0;border:1px solid var(--line)}
 .r28-alert.is-good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
 .r28-alert.is-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
 .r28-alert.is-bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
 .r28-alert.is-info{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
-.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
-.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
+.r28-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font-size:16px;font-weight:700;background:var(--accent-soft);color:var(--brand);border:1px solid var(--line)}
+.r28-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:16px;font-weight:600;min-height:44px}
 .r28-switch input{position:absolute;opacity:0;width:1px;height:1px}
 .r28-switch .track{width:48px;height:28px;border-radius:999px;background:var(--line-strong);position:relative;transition:background var(--ease);flex:none}
 .r28-switch .track::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--ease)}
@@ -321,9 +323,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .r28-modal-head h3{margin:0;font-size:16px}
 .r28-modal-body{padding:20px;overflow-y:auto}
 .r28-modal-foot{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
-.r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
+.r28-toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:50%;transform:translate(-50%,16px);z-index:var(--z-toast);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:var(--r-pill);font-size:16px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity var(--ease),transform var(--ease);max-width:calc(100vw - 32px);text-align:center}
 .r28-toast.show{opacity:1;transform:translate(-50%,0)}
-.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font-size:12px;font-weight:600}
+.r28-kbd{display:inline-block;padding:2px 8px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font-size:16px;font-weight:600}
 
 /* ---- D. RTL hardening (v7, round 31) ----
    Every rule here is scoped to [dir="rtl"] (or to opt-in utility
@@ -350,7 +352,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* D.2 Nav / tab fade edges mirror in RTL. (NetTools, Hub and HR
    already carry this per-app; the shared rule covers the portal
    and CV Builder navs too.) */
-[dir="rtl"] nav,[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+[dir="rtl"] .tabs,[dir="rtl"] .tab-nav,[dir="rtl"] .nav-scroll{-webkit-mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to left,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 
 /* D.3 Tables: cell text follows the reading direction. This beats
    per-app `th,td{text-align:left}` on specificity, and the injected
@@ -393,40 +395,41 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* AMUI:END */
 
 /* Amr Mahdey Stats v2 — navy/gold dashboard; colours come from each file's theme vars, so light/dark follow the app. */
-.amr-stats{font-size:14px;line-height:1.6;max-width:100%}
+.amr-stats{font-size:16px;line-height:1.6;max-width:100%}
 .amr-stats-title{margin:4px 0 2px;font-size:18px;font-weight:800;color:var(--brand)}
-.amr-stats-daysline{margin:0 0 4px;font-size:12px;color:var(--muted)}
+.amr-stats-daysline{margin:0 0 4px;font-size:16px;color:var(--muted)}
 .amr-stats-daysline b{color:var(--ink,#17202e)}
 .amr-stats-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
 .amr-stats-card{background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--gold-500,#e9b949);border-radius:12px;padding:12px 8px;text-align:center}
-.amr-stats-num{font-size:26px;font-weight:800;line-height:1.2;color:var(--brand)}
-.amr-stats-lbl{font-size:12px;color:var(--muted);margin-top:2px}
-.amr-stats-sub{font-size:11px;color:var(--muted)}
-.amr-stats h4{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--ink,#17202e)}
-.amr-stats-chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
+.amr-stats-num{font-size:24px;overflow-wrap:anywhere;font-weight:800;line-height:1.2;color:var(--brand)}
+.amr-stats-lbl{font-size:16px;color:var(--muted);margin-top:2px}
+.amr-stats-sub{font-size:16px;color:var(--muted)}
+.amr-stats h4{margin:18px 0 8px;font-size:18px;font-weight:700;color:var(--ink,#17202e)}
+.amr-stats-chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
 .amr-stats-chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;min-width:0}
-.amr-stats-chart-val{font-size:11px;font-weight:700;color:var(--ink,#17202e)}
-.amr-stats-chart-bar{width:70%;max-width:26px;min-height:2px;background:linear-gradient(180deg,var(--gold,#ffd666),var(--gold-500,#e9b949));border-radius:4px 4px 0 0}
-.amr-stats-chart-lbl{font-size:10px;color:var(--muted)}
+.amr-stats-chart-val{font-size:16px;font-weight:700;color:var(--ink,#17202e)}
+.amr-stats-chart-bar{width:70%;max-width:26px;min-height:2px;max-height:calc(100% - 92px);background:linear-gradient(180deg,var(--gold,#ffd666),var(--gold-500,#e9b949));border-radius:4px 4px 0 0}
+.amr-stats-chart-lbl{font-size:16px;color:var(--muted);writing-mode:vertical-rl;white-space:nowrap;flex:none;max-height:64px;overflow:hidden}
 .amr-stats-bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .amr-stats-bars li{display:flex;align-items:center;gap:8px}
-.amr-stats-bar-lbl{flex:0 0 38%;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.amr-stats-bar-track{flex:1;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.amr-stats-bar-lbl{flex:0 0 44%;font-size:16px;overflow-wrap:anywhere}
+.amr-stats-bar-track{flex:1;min-width:0;height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .amr-stats-bar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--navy-700,var(--navy,#10233f)),var(--brand));border-radius:999px}
-.amr-stats-bars b{font-size:12px;white-space:nowrap;color:var(--ink,#17202e)}
+.amr-stats-bars b{font-size:16px;overflow-wrap:anywhere;color:var(--ink,#17202e)}
 .amr-stats-agebars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .amr-stats-agebars li{display:flex;align-items:center;gap:8px}
-.amr-stats-agebars b{font-size:12px;color:var(--muted)}
-.amr-stats-note{font-size:12px;color:var(--muted);line-height:1.6}
-.amr-stats-age{font-size:12px;color:var(--muted);line-height:1.6;background:var(--gold-soft,#fef3c7);border:1px solid var(--gold-500,#e9b949);border-radius:8px;padding:8px 10px}
-.amr-stats-empty{color:var(--muted);font-size:13px}
+.amr-stats-agebars b{font-size:16px;color:var(--muted)}
+.amr-stats-note{font-size:16px;color:var(--muted);line-height:1.6}
+.amr-stats-age{font-size:16px;color:var(--muted);line-height:1.6;background:var(--gold-soft,#fef3c7);border:1px solid var(--gold-500,#e9b949);border-radius:8px;padding:8px 10px}
+.amr-stats-empty{color:var(--muted);font-size:16px}
 .amr-stats-cloud{margin-top:14px}
-.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.amr-stats-refresh{background:var(--navy-900,#10233f);color:#fff;border:1px solid var(--gold-500,#e9b949);border-radius:999px;padding:8px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .amr-stats-refresh:hover{filter:brightness(1.15)}
 .amr-stats-refresh:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px}
-@media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}.amr-stats-bar-lbl{flex-basis:30%}.amr-stats-num{font-size:22px}}
+@media (max-width:560px){.amr-stats-cards{grid-template-columns:repeat(2,1fr)}}
 </style>
 
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
@@ -497,7 +500,7 @@ body.dark .btn-ghost{color:#93c5fd;border-color:#60a5fa;background:var(--surface
 body.dark .btn-danger{color:#fca5a5;border-color:#fca5a5;background:var(--surface)}
 /* Selected: gold ring + check badge (never a full gold fill). */
 .btn.active,.tabs .btn.active,.nav a.on{background:#fdf3d7;color:#17202e;border-color:#b97e10;box-shadow:inset 0 0 0 2px #b97e10,var(--shadow-sm)}
-.btn.active::after,.tabs .btn.active::after,.nav a.on::after{content:"\2713";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ffd666;color:#17202e;font-size:12px;font-weight:800;line-height:1;box-shadow:inset 0 0 0 1px #b97e10;flex:none}
+.btn.active::after,.tabs .btn.active::after,.nav a.on::after{content:"\2713";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ffd666;color:#17202e;font-size:16px;font-weight:800;line-height:1;box-shadow:inset 0 0 0 1px #b97e10;flex:none}
 body.dark .btn.active,body.dark .tabs .btn.active,body.dark .nav a.on{background:#2e3d5c;color:#eef4fb;border-color:#ffd666;box-shadow:inset 0 0 0 2px #ffd666,var(--shadow-sm)}
 body.dark .btn.active:not(.gold):not(.secondary):not(.danger){background:#2e3d5c;border-color:#ffd666}
 body.dark .btn.active:hover,body.dark .tabs .btn.active:hover,body.dark .nav a.on:hover{background:#2e3d5c}
@@ -521,19 +524,18 @@ body.dark .progress i,body.dark .progress>*{background:linear-gradient(90deg,#60
 /* Table gridlines follow the line token (dark value keeps >=3:1 on card surfaces). */
 table th,table td{border-color:var(--line)}
 /* Touch targets: chips, portal link and inline links reach a comfortable tap area. */
-.chip{min-height:44px}
-.chip button{min-width:44px;min-height:44px;padding:10px 12px}
 .amr-stats-refresh{min-height:44px}
 .amui-portal-btn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px}
-p.hint a,.cvb-country-note a,footer a,.credit a{padding-block:10px;padding-inline:4px}
-input[type="checkbox"]{width:24px;height:24px;flex:none}
-label:has(input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-height:44px}
+p.hint a,.cvb-country-note a,footer a,.credit a{padding-block:12px;padding-inline:4px}
+input[type="checkbox"]{width:28px;height:28px;min-height:28px;margin:0;flex:none}
+label:has(input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-height:44px;padding-block:8px}
 /* Compact section nav on phones: one horizontally scrollable row. */
 @media(max-width:640px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}}
 
 /* Amr legal nav + unified theme switch (rebase preview 2026-12-03) */
-.amr-legal-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:8px 16px;font-size:13px;line-height:1.6;color:inherit;text-align:center}
-.amr-legal-nav a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.amr-legal-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:8px 16px;font-size:16px;line-height:1.6;color:inherit;text-align:center}
+.amr-legal-nav a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding-block:10px;padding-inline:6px}
+@media(max-width:640px){.amr-legal-nav span[aria-hidden="true"]{display:none}.amr-legal-date{flex:1 1 100%}}
 .amr-legal-nav a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
 .amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:inherit}
 .amr-ts-track{position:relative;display:block;box-sizing:border-box;width:56px;height:32px;border-radius:999px;border:1px solid var(--line,currentColor);background:var(--accent-soft,transparent);color:var(--muted,inherit);transition:background .2s ease}
@@ -550,15 +552,15 @@ label:has(input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-h
 @media (prefers-reduced-motion: reduce){.amr-ts-knob,.amr-ts-track{transition:none}}
 </style>
 
-<link rel="stylesheet" href="https://amrmahdey3-dotcom.github.io/apps/print.css" media="all">
+<link rel="stylesheet" href="print.css" media="all">
 </head>
 <body>
-<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:4px 12px;font:600 15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a class="amr-portal-link" href="https://amrmahdey3-dotcom.github.io/apps/" style="color:#FFD666;text-decoration:none">← Portal</a></div>
+<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:4px 12px;font:600 16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a class="amr-portal-link" href="index.html" style="color:#FFD666;text-decoration:none">← Portal</a></div>
 <header class="topbar">
   <div style="flex:1;min-width:200px">
-    <div style="display:flex;align-items:center;gap:12px"><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg><h1 data-i18n="appTitle" data-en="CV Builder" data-ar="باني السيرة الذاتية">CV Builder</h1></div>
+    <div style="display:flex;align-items:center;gap:12px"><svg class="brand-mark" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><circle cx="24" cy="24" r="21.5" fill="#0b1424" stroke="#ffd666" stroke-width="2"/><text x="24" y="29.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffd666">AM</text></svg><h1 data-i18n="appTitle" data-en="CV Builder" data-ar="باني السيرة الذاتية">CV Builder</h1></div>
     <div class="sub" data-i18n="appSub" data-en="A complete CV, checked as you type — Word, PDF or plain text." data-ar="سيرة ذاتية كاملة تُراجَع أثناء الكتابة — Word أو PDF أو نص عادي.">A complete CV, checked as you type — Word, PDF or plain text.</div>
-    <div class="sub" style="font-size:.8rem">Developed by Amr Mahdey</div>
+    <div class="sub">Developed by Amr Mahdey</div>
   </div>
   <button type="button" id="cvbThemeBtn" class="amr-theme-switch" role="switch" aria-checked="false" aria-label="Switch to dark mode" onclick="cvbToggleTheme()"><span class="amr-ts-track" aria-hidden="true"><svg class="amr-ts-ic amr-ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-ic amr-ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="amr-ts-knob"><svg class="amr-ts-k-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="amr-ts-k-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></span></button>
   <span class="lang-menu">
@@ -602,7 +604,7 @@ label:has(input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-h
     <a href="#sec-cover" data-i18n="nav7" data-en="7. Cover letter" data-ar="7. خطاب التقديم">7. Cover letter</a>
     <a href="#sec-saved" data-i18n="nav8" data-en="8. Saved CVs" data-ar="8. السير المحفوظة">8. Saved CVs</a>
     <a href="#sec-stats" data-i18n="nav9" data-en="9. Statistics" data-ar="9. الإحصائيات">9. Statistics</a>
-    <a href="https://amrmahdey3-dotcom.github.io/apps/" data-en="Portal" data-ar="البوابة">Portal</a>
+    <a href="index.html" data-en="Portal" data-ar="البوابة">Portal</a>
   </nav><div class="amr-legal-nav" id="legal-nav"><a href="cv-builder-app-about.html">About</a><span aria-hidden="true">·</span><a href="cv-builder-app-privacy.html">Privacy</a><span aria-hidden="true">·</span><span class="amr-legal-date">Last updated: 4 December 2026</span></div>
 <script>/* Unified header: legal strip follows page language (2026-12-04). */
 (function(){var T={ar:['عن الموقع','الخصوصية','آخر تحديث: 4 ديسمبر 2026','← البوابة'],en:['About','Privacy','Last updated: 4 December 2026','← Portal'],fr:['À propos','Confidentialité','Dernière mise à jour : 4 décembre 2026','← Portail'],it:['Informazioni','Privacy','Ultimo aggiornamento: 4 dicembre 2026','← Portale'],es:['Acerca de','Privacidad','Última actualización: 4 de diciembre de 2026','← Portal'],de:['Über','Datenschutz','Zuletzt aktualisiert: 4. Dezember 2026','← Portal'],tr:['Hakkında','Gizlilik','Son güncelleme: 4 Aralık 2026','← Portal']};
@@ -623,7 +625,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="btn secondary" type="button" id="cvbWizBack" onclick="cvbWizGo(-1)" data-en="Back" data-ar="رجوع">Back</button>
       <button class="btn" type="button" id="cvbWizNext" onclick="cvbWizGo(1)" data-en="Next" data-ar="التالي">Next</button>
-      <button class="btn gold" type="button" onclick="cvbFillExample()" data-en="Fill with example" data-ar="املأ بمثال">Fill with example</button>
+      <button class="btn gold" type="button" onclick="cvbFillExample(this)" data-en="Fill with example" data-ar="املأ بمثال">Fill with example</button>
     </div>
     <p style="margin:10px 0 0"><button type="button" onclick="cvbWizSkip()" style="background:none;border:0;padding:8px 4px;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px" data-en="Skip this step →" data-ar="تخطَّ هذه الخطوة ←">Skip this step →</button></p>
   </section>
@@ -633,7 +635,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     <h2 data-i18n="buildTitle" data-en="Build your CV" data-ar="ابنِ سيرتك الذاتية">Build your CV</h2>
     <p class="hint" data-en="Fill in everything — the app checks your CV as you type and warns you about mistakes immediately. Write your own facts only; never claim a skill you cannot demonstrate." data-ar="املأ كل شيء — التطبيق يراجع سيرتك أثناء الكتابة وينبهك للأخطاء فورًا. اكتب حقائقك أنت فقط؛ ولا تدّعِ مهارة لا تستطيع إثباتها.">Fill in everything — the app checks your CV as you type and warns you about mistakes immediately. Write your own facts only; never claim a skill you cannot demonstrate.</p>
     <div style="margin-top:10px">
-      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="cbFreshGrad" type="checkbox" style="width:24px;height:24px;min-height:24px;margin-top:0" onchange="cvbSetFreshGrad(this.checked)"> <span data-en="I am a fresh graduate — put Education and Projects first, use the fresh-graduate summary, target 1 page" data-ar="أنا حديث تخرج — ضع التعليم والمشاريع أولًا، واستخدم نبذة حديث التخرج، واستهدف صفحة واحدة">I am a fresh graduate — put Education and Projects first, use the fresh-graduate summary, target 1 page</span></label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="cbFreshGrad" type="checkbox" onchange="cvbSetFreshGrad(this.checked)"> <span data-en="I am a fresh graduate — put Education and Projects first, use the fresh-graduate summary, target 1 page" data-ar="أنا حديث تخرج — ضع التعليم والمشاريع أولًا، واستخدم نبذة حديث التخرج، واستهدف صفحة واحدة">I am a fresh graduate — put Education and Projects first, use the fresh-graduate summary, target 1 page</span></label>
       <p class="hint" id="cbFreshHint" data-en="Graduation project tip: write your graduation project like a job — tools, your role, and the result." data-ar="نصيحة مشروع التخرج: اكتب مشروع تخرجك كوظيفة — الأدوات، ودورك، والنتيجة.">Graduation project tip: write your graduation project like a job — tools, your role, and the result.</p>
     </div>
     <!-- v6: target-country picker (research v2, 30 Nov 2026) — 5 profiles only. -->
@@ -735,7 +737,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       <input id="cbCerts" type="text" placeholder="e.g. CCNA (in progress), CompTIA A+">
     </div>
     <div style="margin-top:12px">
-      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="cbPhoto" type="checkbox" style="width:24px;height:24px;min-height:24px;margin-top:0"> <span data-en="Include a photo (OFF by default — photos break ATS parsing; turn on only if the employer asks for one)" data-ar="إرفاق صورة (مغلق افتراضيًا — الصورة تكسر قراءة ATS؛ فعّلها فقط إذا طلبها صاحب العمل)">Include a photo (OFF by default — photos break ATS parsing; turn on only if the employer asks for one)</span></label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="cbPhoto" type="checkbox"> <span data-en="Include a photo (OFF by default — photos break ATS parsing; turn on only if the employer asks for one)" data-ar="إرفاق صورة (مغلق افتراضيًا — الصورة تكسر قراءة ATS؛ فعّلها فقط إذا طلبها صاحب العمل)">Include a photo (OFF by default — photos break ATS parsing; turn on only if the employer asks for one)</span></label>
     </div>
   </section>
 
@@ -766,6 +768,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       <button class="tpl" type="button" data-tpl="gulf" onclick="cvbSetTemplate('gulf')"><b data-en="Gulf (2 pages)" data-ar="الخليج (صفحتان)">Gulf (2 pages)</b><span data-en="Nationality, visa status &amp; availability up front" data-ar="الجنسية وحالة التأشيرة والتوفر في الأعلى">Nationality, visa status &amp; availability up front</span></button>
       <button class="tpl" type="button" data-tpl="elegant" onclick="cvbSetTemplate('elegant')"><b data-en="Elegant" data-ar="أنيق">Elegant</b><span data-en="Serif headings, single column" data-ar="عناوين Serif، عمود واحد">Serif headings, single column</span></button>
     </div>
+    <p id="cbTplMsg" class="hint" role="status" style="margin-top:8px"></p>
     <label for="cbDocLangSel" data-en="CV language (headings, direction &amp; dates — free text stays as you typed it, unless you add a translation below)" data-ar="لغة السيرة الذاتية (العناوين والاتجاه والتواريخ — النص الحر يبقى كما كتبته، ما لم تضف ترجمة أدناه)">CV language (headings, direction &amp; dates — free text stays as you typed it, unless you add a translation below)</label>
     <select id="cbDocLangSel" onchange="cvbSetDocLang(this.value)">
       <option value="en">English</option>
@@ -900,6 +903,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       <div><label for="cbVersionName" data-en="Version name" data-ar="اسم النسخة">Version name</label><input id="cbVersionName" type="text" placeholder="e.g. Gulf version / نسخة السعودية"></div>
       <div style="display:flex;align-items:flex-end"><button class="btn" type="button" data-i18n="saveVer" onclick="cvbSaveVersion()" style="width:100%" data-en="Save version" data-ar="حفظ نسخة">Save version</button></div>
     </div>
+    <p class="hint" id="cbSaveMsg" aria-live="polite"></p>
     <div id="cbSavedList" style="margin-top:12px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="btn secondary" type="button" onclick="cvbExportJson()" data-en="Export all CVs (JSON)" data-ar="تصدير كل السير (JSON)">Export all CVs (JSON)</button>
@@ -918,7 +922,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
       </div>
       <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
         <button class="btn secondary" type="button" onclick="cvbSetPin()" data-en="Set PIN" data-ar="تعيين الرقم السري">Set PIN</button>
-        <button class="btn secondary" type="button" onclick="cvbRemovePin()" data-en="Remove PIN" data-ar="إزالة الرقم السري">Remove PIN</button>
+        <button class="btn secondary" type="button" onclick="cvbRemovePin(this)" data-en="Remove PIN" data-ar="إزالة الرقم السري">Remove PIN</button>
       </div>
     </div>
     <p id="cbPinMsg" class="hint"></p>
@@ -929,7 +933,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     <div data-amr-stats="cvbuilder"></div>
   </section>
 
-  <div style="text-align:center;margin-bottom:8px"><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#10233F" stroke="#E9B949" stroke-width="2"/><rect x="4.5" y="4.5" width="39" height="39" rx="8" fill="none" stroke="#FFD666" stroke-opacity=".45" stroke-width="1"/><text x="24" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5" fill="#FFD666">AM</text><line x1="16" y1="34.5" x2="32" y2="34.5" stroke="#E9B949" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div style="text-align:center;margin-bottom:8px"><svg class="brand-mark" width="36" height="36" viewBox="0 0 48 48" role="img" aria-label="Amr Mahdey"><circle cx="24" cy="24" r="21.5" fill="#0b1424" stroke="#ffd666" stroke-width="2"/><text x="24" y="29.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffd666">AM</text></svg></div>
   <p class="credit">Developed by Amr Mahdey</p>
   <footer><p class="credit" style="margin-top:4px" data-en="© 2026 Amr Mahdey — All rights reserved" data-ar="© 2026 Amr Mahdey — جميع الحقوق محفوظة">© 2026 Amr Mahdey — All rights reserved</p></footer>
 </div>
@@ -1046,7 +1050,7 @@ var AMR_THEME_SWITCH_LABELS={en:{toDark:'Switch to dark mode',toLight:'Switch to
 function amrSyncThemeSwitch(){var b=$('cvbThemeBtn');if(!b)return;var dark=document.body.classList.contains('dark');var m=AMR_THEME_SWITCH_LABELS[cvbLang]||AMR_THEME_SWITCH_LABELS.en;b.setAttribute('aria-checked',dark?'true':'false');b.setAttribute('aria-label',dark?m.toLight:m.toDark);}
 function cvbToggleTheme() {
   var dark = !document.body.classList.contains('dark');
-  document.body.classList.toggle('dark', dark);
+  document.body.classList.toggle('dark', dark);document.documentElement.classList.toggle('dark', dark);
   try { localStorage.setItem(CVB_THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
   amrSyncThemeSwitch();
 }
@@ -1285,12 +1289,12 @@ function cvbRenderExpRows(rows) {
       + '<div class="row"><div><label>' + cvbT('إلى شهر', 'To month', 'Al mese') + '</label><select class="cb-exp-em"' + (st.present ? ' disabled' : '') + '>' + cvbMonthOptions(st.em) + '</select></div>'
       + '<div><label>' + cvbT('إلى سنة', 'To year', 'All\'anno') + '</label><input class="cb-exp-ey" type="number" min="1925" max="2031" inputmode="numeric" value="' + escA(st.ey) + '" placeholder="2025"' + (st.present ? ' disabled' : '') + '></div></div>'
       + '<p class="hint cb-exp-dur" style="margin:6px 0 0" aria-live="polite"></p>'
-      + '<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:8px"><input class="cb-exp-present" type="checkbox" style="width:24px;height:24px;min-height:24px;margin-top:0"' + (st.present ? ' checked' : '') + ' onchange="var r=this.closest(\'.exp-row\');var em=r.querySelector(\'.cb-exp-em\');var ey=r.querySelector(\'.cb-exp-ey\');if(em)em.disabled=this.checked;if(ey)ey.disabled=this.checked;cvbLive();"> <span>' + cvbT('أعمل هنا حتى الآن', 'I still work here (Present)', 'Lavoro ancora qui (in corso)') + '</span></label>'
+      + '<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:8px"><input class="cb-exp-present" type="checkbox"' + (st.present ? ' checked' : '') + ' onchange="var r=this.closest(\'.exp-row\');var em=r.querySelector(\'.cb-exp-em\');var ey=r.querySelector(\'.cb-exp-ey\');if(em)em.disabled=this.checked;if(ey)ey.disabled=this.checked;cvbLive();"> <span>' + cvbT('أعمل هنا حتى الآن', 'I still work here (Present)', 'Lavoro ancora qui (in corso)') + '</span></label>'
       + (st.assumed ? '<p class="hint">' + cvbT('التواريخ القديمة كانت بالسنوات فقط — تم افتراض يناير إلى ديسمبر؛ صحّح الشهور إن لزم.', 'Old dates were years only — January to December was assumed; correct the months if needed.', 'Le vecchie date erano solo anni — gennaio-dicembre presunto; correggi i mesi se serve.') + '</p>' : '')
       + (st.legacy ? '<p class="hint">' + cvbT('تاريخ قديم كما كُتب: ', 'Old date as written: ', 'Vecchia data così com\'era: ') + esc(st.legacy) + '</p><input class="cb-exp-legacy" type="hidden" value="' + escA(st.legacy) + '">' : '<input class="cb-exp-legacy" type="hidden" value="">')
       + '<div style="margin-top:8px"><label>' + cvbT('الوصف — فعل إنجاز + نتيجة برقم', 'Description — achievement verb + result with a number', 'Descrizione — verbo di risultato + risultato con un numero') + '</label><input class="cb-exp-desc" type="text" value="' + escA(e.desc || '') + '" placeholder="e.g. Resolved Windows and printer tickets and documented each fix…"></div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="mini-btn" type="button" onclick="cvbRewriteBullet(' + i + ')">' + cvbT('حوّلها لإنجاز ↓', 'Make it an achievement ↓', 'Trasformala in un risultato ↓') + '</button>'
-      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveExp(' + i + ')">' + cvbT('حذف هذه الخبرة', 'Remove this job', 'Rimuovi questa esperienza') + '</button>' : '') + '</div>'
+      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveExp(this,' + i + ')">' + cvbT('حذف هذه الخبرة', 'Remove this job', 'Rimuovi questa esperienza') + '</button>' : '') + '</div>'
       + '<div class="cvb-bullet-opts" id="cvbBulletOpts' + i + '"></div></div>';
   });
   list.innerHTML = h;
@@ -1303,7 +1307,7 @@ function cvbRenderEduRows(rows) {
     h += '<div class="edu-row"><div class="row"><div><label>' + cvbT('الدرجة العلمية', 'Degree', 'Titolo di studio') + '</label><input class="cb-edu-degree" type="text" value="' + escA(e.degree || '') + '" placeholder="e.g. Bachelor of Business Information Systems"></div>'
       + '<div><label>' + cvbT('الجامعة / المعهد', 'University / Institute', 'Università / Istituto') + '</label><input class="cb-edu-school" type="text" value="' + escA(e.school || '') + '"></div></div>'
       + '<div class="row"><div><label>' + cvbT('سنة التخرج', 'Graduation year', 'Anno di laurea') + '</label><input class="cb-edu-year" type="text" value="' + escA(e.year || '') + '" placeholder="e.g. 2025"></div><div></div></div>'
-      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveEdu(' + i + ')">' + cvbT('حذف هذا المؤهل', 'Remove this education', 'Rimuovi questo titolo di studio') + '</button>' : '') + '</div>';
+      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveEdu(this,' + i + ')">' + cvbT('حذف هذا المؤهل', 'Remove this education', 'Rimuovi questo titolo di studio') + '</button>' : '') + '</div>';
   });
   list.innerHTML = h;
 }
@@ -1316,36 +1320,80 @@ function cvbRenderProjRows(rows) {
       + '<div class="row"><div><label>' + cvbT('الأدوات', 'Tools', 'Strumenti') + '</label><input class="cb-proj-tools" type="text" value="' + escA(e.tools || '') + '" placeholder="e.g. Cisco Packet Tracer, VLANs, OSPF"></div>'
       + '<div><label>' + cvbT('النتيجة', 'Result', 'Risultato') + '</label><input class="cb-proj-result" type="text" value="' + escA(e.result || '') + '" placeholder="e.g. Cut setup time by 30%"></div></div>'
       + '<div><label>' + cvbT('رابط حي (إن وُجد)', 'Live link (if any)', 'Link live (se presente)') + '</label><input class="cb-proj-link" type="text" value="' + escA(e.link || '') + '" placeholder="https://…"></div>'
-      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveProj(' + i + ')">' + cvbT('حذف هذا المشروع', 'Remove this project', 'Rimuovi questo progetto') + '</button>' : '') + '</div>';
+      + (rows.length > 1 ? '<button class="mini-btn danger" type="button" onclick="cvbRemoveProj(this,' + i + ')">' + cvbT('حذف هذا المشروع', 'Remove this project', 'Rimuovi questo progetto') + '</button>' : '') + '</div>';
   });
   list.innerHTML = h;
 }
 function cvbExpsAll() { return cvbReadExpRows(); }
 function cvbEduAll() { return cvbRowsRaw('cbEduList', 'edu-row', ['cb-edu-degree', 'cb-edu-school', 'cb-edu-year']).map(function (e) { return { degree: e['cb-edu-degree'], school: e['cb-edu-school'], year: e['cb-edu-year'] }; }); }
 function cvbProjAll() { return cvbRowsRaw('cbProjList', 'proj-row', ['cb-proj-name', 'cb-proj-role', 'cb-proj-tools', 'cb-proj-result', 'cb-proj-link']).map(function (e) { return { name: e['cb-proj-name'], role: e['cb-proj-role'], tools: e['cb-proj-tools'], result: e['cb-proj-result'], link: e['cb-proj-link'] }; }); }
+/* In-page confirmations (no native dialogs): destructive actions arm on the
+   first press and run on a second press within 8s; replace-style actions
+   show an in-page Confirm/Cancel box beside the button. */
+var cvbArmBtn = null, cvbArmUntil = 0;
+function cvbArmShow(btn, text) {
+  var host = btn.closest('.chip') || btn;
+  var m = document.createElement('div');
+  m.className = 'fmsg'; m.setAttribute('role', 'alert');
+  m.style.cssText = 'color:var(--bad,#c0392b);font-size:16px;margin-top:6px';
+  m.textContent = text;
+  host.insertAdjacentElement('afterend', m);
+  var r = m.getBoundingClientRect();
+  if (r.bottom > window.innerHeight || r.top < 0) m.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(function () { var r2 = m.getBoundingClientRect(); if (r2.bottom > window.innerHeight || r2.top < 0) m.scrollIntoView({ block: 'center' }); }, 450);
+  setTimeout(function () { if (m.parentNode) m.remove(); }, 8000);
+}
+function cvbArm(btn, text) {
+  if (!btn) return true;
+  if (cvbArmBtn === btn && Date.now() < cvbArmUntil) { cvbArmBtn = null; return true; }
+  cvbArmBtn = btn; cvbArmUntil = Date.now() + 8000;
+  cvbArmShow(btn, text + cvbT(' — اضغط مرة أخرى للتأكيد.', ' Press again to confirm.', ' Premi di nuovo per confermare.'));
+  return false;
+}
+function cvbAsk(btn, text, onYes) {
+  var old = document.querySelector('.cvb-ask'); if (old) old.remove();
+  var d = document.createElement('div');
+  d.className = 'fmsg cvb-ask'; d.setAttribute('role', 'alertdialog');
+  d.style.cssText = 'margin-top:8px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--card,#fff);font-size:16px';
+  var s = document.createElement('div'); s.textContent = text; d.appendChild(s);
+  var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px;margin-top:8px';
+  var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn'; ok.style.flex = '1';
+  ok.textContent = cvbT('تأكيد', 'Confirm', 'Conferma');
+  var no = document.createElement('button'); no.type = 'button'; no.className = 'btn secondary'; no.style.flex = '1';
+  no.textContent = cvbT('إلغاء', 'Cancel', 'Annulla');
+  ok.onclick = function () { d.remove(); onYes(); };
+  no.onclick = function () { d.remove(); };
+  row.appendChild(ok); row.appendChild(no); d.appendChild(row);
+  btn.insertAdjacentElement('afterend', d);
+  var r = d.getBoundingClientRect();
+  if (r.bottom > window.innerHeight || r.top < 0) d.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(function () { var r2 = d.getBoundingClientRect(); if (r2.bottom > window.innerHeight) d.scrollIntoView({ block: 'center' }); ok.focus({ preventScroll: true }); }, 450);
+}
 // NOTE (round-27 completeness fix): cvbAddExp/Edu/Proj must read rows WITHOUT
 // the cvbData() empty-row filter — otherwise clicking "add" while the current
 // row is still empty visibly does nothing (the empty row is filtered out).
 function cvbAddExp() { var r = cvbExpsAll(); r.push({ title: '', co: '', sm: '', sy: '', em: '', ey: '', present: false, legacy: '', desc: '' }); cvbRenderExpRows(r); cvbLive(); }
-function cvbRemoveExp(i) { var r = cvbExpsAll(); r.splice(i, 1); if (!r.length) r.push({ title: '', co: '', sm: '', sy: '', em: '', ey: '', present: false, legacy: '', desc: '' }); cvbRenderExpRows(r); cvbLive(); }
+function cvbRemoveExp(btn, i) { if (!cvbArm(btn, cvbT('حذف هذه الخبرة؟', 'Delete this job?', 'Eliminare questa esperienza?'))) return; var r = cvbExpsAll(); r.splice(i, 1); if (!r.length) r.push({ title: '', co: '', sm: '', sy: '', em: '', ey: '', present: false, legacy: '', desc: '' }); cvbRenderExpRows(r); cvbLive(); }
 function cvbAddEdu() { var r = cvbEduAll(); r.push({ degree: '', school: '', year: '' }); cvbRenderEduRows(r); cvbLive(); }
-function cvbRemoveEdu(i) { var r = cvbEduAll(); r.splice(i, 1); if (!r.length) r.push({ degree: '', school: '', year: '' }); cvbRenderEduRows(r); cvbLive(); }
+function cvbRemoveEdu(btn, i) { if (!cvbArm(btn, cvbT('حذف هذا المؤهل؟', 'Delete this education?', 'Eliminare questo titolo di studio?'))) return; var r = cvbEduAll(); r.splice(i, 1); if (!r.length) r.push({ degree: '', school: '', year: '' }); cvbRenderEduRows(r); cvbLive(); }
 function cvbAddProj() { var r = cvbProjAll(); r.push({ name: '', role: '', tools: '', result: '', link: '' }); cvbRenderProjRows(r); cvbLive(); }
-function cvbRemoveProj(i) { var r = cvbProjAll(); r.splice(i, 1); if (!r.length) r.push({ name: '', role: '', tools: '', result: '', link: '' }); cvbRenderProjRows(r); cvbLive(); }
+function cvbRemoveProj(btn, i) { if (!cvbArm(btn, cvbT('حذف هذا المشروع؟', 'Delete this project?', 'Eliminare questo progetto?'))) return; var r = cvbProjAll(); r.splice(i, 1); if (!r.length) r.push({ name: '', role: '', tools: '', result: '', link: '' }); cvbRenderProjRows(r); cvbLive(); }
 function cvbRenderSkillChips() {
   var box = $('cbSkillChips'); if (!box) return;
   var skills = cvbSplit(cvbVal('cbSkills')), h = '';
-  skills.forEach(function (s, i) { h += '<span class="chip">' + esc(s) + ' <button type="button" onclick="cvbRemoveSkill(' + i + ')" aria-label="Remove skill">×</button></span>'; });
+  skills.forEach(function (s, i) { h += '<span class="chip">' + esc(s) + ' <button type="button" onclick="cvbRemoveSkill(this,' + i + ')" aria-label="Remove skill">×</button></span>'; });
   box.innerHTML = h;
 }
 function cvbAddSkill() {
   var inp = $('cbSkillAdd'); if (!inp) return;
-  var v = inp.value.trim(); if (!v) return;
+  var v = inp.value.trim();
+  if (!v) { var sm = $('cbSkillMsg'); if (!sm) { sm = document.createElement('p'); sm.id = 'cbSkillMsg'; sm.className = 'hint'; inp.parentNode.insertAdjacentElement('afterend', sm); } sm.textContent = cvbT('اكتب مهارة أولًا ثم اضغط «إضافة مهارة».', 'Type a skill first, then tap Add skill.', 'Scrivi prima una competenza, poi tocca Aggiungi competenza.'); inp.focus(); return; }
+  var smOld = $('cbSkillMsg'); if (smOld) smOld.textContent = '';
   var cur = cvbVal('cbSkills');
   cvbSet('cbSkills', cur ? cur + ', ' + v : v);
   inp.value = ''; cvbRenderSkillChips(); cvbLive();
 }
-function cvbRemoveSkill(i) { var s = cvbSplit(cvbVal('cbSkills')); s.splice(i, 1); cvbSet('cbSkills', s.join(', ')); cvbRenderSkillChips(); cvbLive(); }
+function cvbRemoveSkill(btn, i) { if (!cvbArm(btn, cvbT('حذف هذه المهارة؟', 'Delete this skill?', 'Eliminare questa competenza?'))) return; var s = cvbSplit(cvbVal('cbSkills')); s.splice(i, 1); cvbSet('cbSkills', s.join(', ')); cvbRenderSkillChips(); cvbLive(); }
 function cvbFillForm(d) {
   d = d || {};
   cvbSet('cbName', d.name); cvbSet('cbTitle', d.title); cvbSet('cbPhone', d.phone); cvbSet('cbEmail', d.email);
@@ -1676,6 +1724,35 @@ function cvbSyncTemplateButtons() {
 function cvbSetTemplate(t) {
   if (['classic', 'modern', 'minimal', 'ats', 'gulf', 'elegant'].indexOf(t) < 0) return;
   cvbTemplate = t; cvbSyncTemplateButtons(); cvbRender(); cvbDraftSave();
+  var names = { classic: ['Classic', 'كلاسيكي'], modern: ['Modern', 'عصري'], minimal: ['Minimal', 'بسيط'], ats: ['ATS Plain', 'بسيط (ATS)'], gulf: ['Gulf (2 pages)', 'الخليج (صفحتان)'], elegant: ['Elegant', 'أنيق'] };
+  var msg = $('cbTplMsg');
+  if (msg) msg.textContent = (cvbLang === 'ar') ? ('تم تطبيق قالب «' + names[t][1] + '» — المعاينة تحت.') : ('Template applied: ' + names[t][0] + ' — preview below.');
+  cvbScrollPreview();
+}
+/* Press-fix: choosing a template must show its result. The preview sits
+   far below the template grid on a phone, so scroll it just under the
+   sticky bar at once and re-check after the pf smooth scroll (350ms)
+   settles — a swallowed or interrupted scroll is corrected, never left. */
+function cvbScrollPreview() {
+  var pv = document.getElementById('cvPreview');
+  if (!pv) return;
+  var go = function () {
+    try {
+      var r = pv.getBoundingClientRect();
+      var tb = document.querySelector('.topbar');
+      var navEl = document.querySelector('nav');
+      var portalEl = document.querySelector('.amui-portal-btn');
+      var portalH = (portalEl && window.getComputedStyle(portalEl).position === 'sticky') ? portalEl.offsetHeight : 0;
+      var headerEl = document.querySelector('header');
+      var sh = portalH + ((tb && tb.offsetHeight) ? tb.offsetHeight : ((headerEl ? headerEl.offsetHeight : 0) + (navEl ? navEl.offsetHeight : 0)));
+      if (r.top >= sh && r.top < (window.innerHeight || 800)) return;
+      var target = r.top + (window.scrollY || window.pageYOffset || 0) - sh - 8;
+      window.scrollTo(0, target < 0 ? 0 : target);
+    } catch (e) {}
+  };
+  go();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go);
+  setTimeout(go, 900);
 }
 /* P12: document language is a 7-option control, persisted, and coupled to the
    UI language by default (switching the UI also switches the document); the
@@ -1990,7 +2067,7 @@ function cvbRenderAlts() {
   });
   box.innerHTML = h;
 }
-function cvbShowAlts(kind) { var el = $('sec-alts'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+function cvbShowAlts(kind) { var el = $('sec-alts'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { el.scrollIntoView(); }, 500); } }
 function cvbUseSummaryAlt(i) {
   var a = CVB_ALTS.summary[i]; if (!a) return;
   cvbSet('cbSummary', cvbAltText(a, i, 'summary'));
@@ -2142,7 +2219,7 @@ function cvbMakeCover(outLang) {
       : T.hook + role + T.roleAt + company + '. ' + T.iam + name + ', ' + (cvbTranslateFixed(d.title, outLang) || '') + T.drew + company + T.is + why + '.';
     var out = T.dear + (mgr || T.mgr) + ',\n\n'
       + intro + '\n\n'
-      + T.prev + proof + '. ' + (withExp && expLine ? expLine + ', ' + T.exp : '') + T.skills + (skills || 'Windows, networking and user support') + T.focus + '\n\n'
+      + T.prev + proof + '. ' + (withExp && expLine ? expLine + ', ' + T.exp : '') + T.skills + (skills || (outLang === 'ar' ? '[مهاراتك]' : '[your skills]')) + T.focus + '\n\n'
       + T.fit + (withEdu && eduLine ? eduLine + '. ' : '') + T.learn + (withAvail && avail ? avail + '. ' : '')
       + T.interview + (contact || '[contact details]') + '.\n\n'
       + T.close + '\n' + name;
@@ -2157,7 +2234,8 @@ function cvbMakeCover(outLang) {
   return out;
 }
 function cvbCopyCover() {
-  var ta = $('cbClOut'); if (!ta || !ta.value) return;
+  var ta = $('cbClOut');
+  if (!ta || !ta.value) { var c0 = $('cbClCount'); if (c0) c0.textContent = cvbT('أنشئ خطاب التقديم أولًا ثم انسخه.', 'Generate the cover letter first, then copy it.', 'Genera prima la lettera, poi copiala.'); return; }
   var cvbCopyCoverDone = function (ok) { var c = $('cbClCount'); if (c) c.textContent = ok ? cvbT('تم نسخ الخطاب.', 'Letter copied.', 'Lettera copiata.') : cvbT('تعذر النسخ — انسخها يدويًا.', 'Copy failed — copy it manually.', 'Copia non riuscita — copiala manualmente.'); };
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(function () { cvbCopyCoverDone(true); }, function () { cvbCopyCoverDone(false); }); }
   else { try { ta.select(); document.execCommand('copy'); cvbCopyCoverDone(true); } catch (e) { cvbCopyCoverDone(false); } }
@@ -2235,14 +2313,16 @@ function cvbDocxXml(d, lang) {
   var links = [d.linkedin, d.github, d.portfolio].filter(Boolean);
   if (links.length) { var lk = [{ text: H.links, kind: 'h2' }]; links.forEach(function (x) { lk.push({ text: x }); }); secs.links = lk; }
   cvbSectionOrder().forEach(function (k) { if (secs[k]) secs[k].forEach(function (pa) { paras.push(pa); }); });
+  var tplDocx = { classic: { c: '1F4E8C', h1: 44 }, modern: { c: '0E7490', h1: 44 }, minimal: { c: '111111', h1: 44 }, ats: { c: '000000', h1: 44 }, gulf: { c: '7C2D12', h1: 48 }, elegant: { c: '5B21B6', h1: 44 } }[cvbTemplate] || { c: '1F4E8C', h1: 44 };
+  var fonts = cvbTemplate === 'elegant' ? '<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>' : '';
   var body = '';
   paras.forEach(function (pa) {
-    var sz = pa.kind === 'h1' ? 44 : pa.kind === 'h2' ? 26 : 22;
+    var sz = pa.kind === 'h1' ? tplDocx.h1 : pa.kind === 'h2' ? 26 : 22;
     var b = (pa.kind === 'h1' || pa.kind === 'h2' || pa.kind === 'b') ? '<w:b/>' : '';
-    var color = pa.kind === 'h2' ? '<w:color w:val="1F4E8C"/>' : '';
+    var color = pa.kind === 'h2' ? '<w:color w:val="' + tplDocx.c + '"/>' : '';
     var rtlPr = rtl ? '<w:bidi w:val="1"/><w:rtl w:val="1"/>' : '';
     var jc = rtl ? '<w:jc w:val="right"/>' : '';
-    body += '<w:p><w:pPr>' + jc + '<w:spacing w:after="60"/>' + rtlPr + '</w:pPr><w:r><w:rPr><w:sz w:val="' + sz + '"/>' + b + color + (rtl ? '<w:rtl w:val="1"/>' : '') + '</w:rPr><w:t xml:space="preserve">' + cvbXmlEsc(pa.text) + '</w:t></w:r></w:p>';
+    body += '<w:p><w:pPr>' + jc + '<w:spacing w:after="60"/>' + rtlPr + '</w:pPr><w:r><w:rPr>' + fonts + '<w:sz w:val="' + sz + '"/>' + b + color + (rtl ? '<w:rtl w:val="1"/>' : '') + '</w:rPr><w:t xml:space="preserve">' + cvbXmlEsc(pa.text) + '</w:t></w:r></w:p>';
   });
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>';
 }
@@ -2295,7 +2375,13 @@ function cvbBuildDocxBytes(d, lang) {
     { name: 'word/_rels/document.xml.rels', data: docRels }
   ]);
 }
+function cvbBlockEmptyExport() {
+  var d = cvbData(); if (d.name || d.title) return false;
+  var m = $('cbMsg'); if (m) { m.textContent = cvbT('املأ الاسم والمسمى الوظيفي أولًا — لا توجد سيرة للتنزيل بعد.', 'Fill in your name and job title first — there is no CV to download yet.', 'Compila prima nome e titolo di lavoro — non c\'è ancora un CV da scaricare.'); m.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { m.scrollIntoView({ block: 'center' }); }, 500); }
+  cvbRenderExportChecks(); return true;
+}
 function cvbExportDocx() {
+  if (cvbBlockEmptyExport()) return;
   cvbRenderExportChecks();
   var d = cvbData();
   var m = $('cbMsg');
@@ -2313,14 +2399,16 @@ function cvbExportDocx() {
     msg(cvbT('تعذر تصدير Word — جرّب الطباعة / حفظ PDF.', 'Word export failed — try Print / Save as PDF.', 'Esportazione Word non riuscita — prova Stampa / Salva come PDF.'));
   }
 }
-function cvbPrint() { cvbRenderExportChecks(); cvbRender(); window.print(); }
+function cvbPrint() { if (cvbBlockEmptyExport()) return; cvbRenderExportChecks(); cvbRender(); window.print(); }
 function cvbExportTxt() {
+  if (cvbBlockEmptyExport()) return;
   cvbRenderExportChecks();
   var d = cvbData();
   cvbDownloadFile(cvbFileName(d) + '.txt', cvbPlainText(d, cvbDocLang), 'text/plain;charset=utf-8');
   var m = $('cbMsg'); if (m) m.textContent = cvbT('تم تنزيل النسخة النصية (ATS).', 'Plain-text (ATS) version downloaded.', 'Versione in testo semplice (ATS) scaricata.');
 }
 function cvbCopyText() {
+  if (cvbBlockEmptyExport()) return;
   var txt = cvbPlainText(cvbData());
   var m = $('cbMsg');
   function cvbCopyDone(ok) { if (m) m.textContent = ok ? cvbT('تم نسخ نص السيرة الذاتية.', 'CV text copied.', 'Testo del CV copiato.') : cvbT('تعذر النسخ التلقائي — انسخ النص من المعاينة.', 'Automatic copying failed — copy the text from the preview.', 'Copia automatica non riuscita — copia il testo dall\'anteprima.'); }
@@ -2333,6 +2421,7 @@ function cvbCopyText() {
    checklist naming the target company. Built with the existing cvbZipBuild. */
 var CVB_ALL_LANGS = ['en', 'ar', 'it', 'fr', 'es', 'de', 'tr'];
 function cvbDownloadPack() {
+  if (cvbBlockEmptyExport()) return;
   cvbRenderExportChecks();
   var d = cvbData();
   var m = $('cbMsg');
@@ -2372,6 +2461,7 @@ function cvbDownloadPack() {
 /* ---------- Saved versions + JSON ---------- */
 function cvbSaveVersion() {
   var d = cvbData();
+  if (!d.name && !d.title) { var sm = $('cbSaveMsg'); if (sm) sm.textContent = cvbT('املأ الاسم والمسمى الوظيفي أولًا — لا توجد سيرة لحفظها بعد.', 'Fill in your name and job title first — there is no CV to save yet.', 'Compila prima nome e titolo di lavoro — non c\'è ancora un CV da salvare.'); return; }
   var nameEl = $('cbVersionName');
   var nm = nameEl ? nameEl.value.trim() : '';
   if (!nm) nm = (d.name || cvbT('سيرة ذاتية', 'CV', 'CV')) + ' — ' + new Date().toISOString().slice(0, 10);
@@ -2379,7 +2469,7 @@ function cvbSaveVersion() {
   list.unshift({ id: 'cvb' + Date.now(), name: nm, updated: new Date().toISOString().slice(0, 10), data: d, template: cvbTemplate, docLang: cvbDocLang });
   cvbSaveVersions(list);
   cvbRenderSaved();
-  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم حفظ النسخة: ', 'Version saved: ', 'Versione salvata: ') + nm;
+  var sm2 = $('cbSaveMsg'); if (sm2) { sm2.textContent = cvbT('تم حفظ النسخة: ', 'Version saved: ', 'Versione salvata: ') + nm; sm2.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 }
 function cvbRenderSaved() {
   var box = $('cbSavedList'); if (!box) return;
@@ -2394,7 +2484,7 @@ function cvbRenderSaved() {
       + '<div class="acts">'
       + '<button class="mini-btn" type="button" onclick="cvbLoadVersion(\'' + v.id + '\')">' + cvbT('تحميل', 'Load', 'Carica') + '</button>'
       + '<button class="mini-btn" type="button" onclick="cvbDuplicateVersion(\'' + v.id + '\')">' + cvbT('نسخ', 'Duplicate', 'Duplica') + '</button>'
-      + '<button class="mini-btn danger" type="button" onclick="cvbDeleteVersion(\'' + v.id + '\')">' + cvbT('حذف', 'Delete', 'Elimina') + '</button>'
+      + '<button class="mini-btn danger" type="button" onclick="cvbDeleteVersion(this,\'' + v.id + '\')">' + cvbT('حذف', 'Delete', 'Elimina') + '</button>'
       + '</div></div>';
   });
   box.innerHTML = h;
@@ -2419,8 +2509,8 @@ function cvbDuplicateVersion(id) {
   cvbSaveVersions(list);
   cvbRenderSaved();
 }
-function cvbDeleteVersion(id) {
-  if (typeof window !== 'undefined' && window.confirm && !window.confirm(cvbT('حذف هذه النسخة المحفوظة؟', 'Delete this saved version?', 'Eliminare questa versione salvata?'))) return;
+function cvbDeleteVersion(btn, id) {
+  if (!cvbArm(btn, cvbT('حذف هذه النسخة المحفوظة؟', 'Delete this saved version?', 'Eliminare questa versione salvata?'))) return;
   cvbSaveVersions(cvbLoadVersions().filter(function (v) { return v.id !== id; }));
   cvbRenderSaved();
 }
@@ -2549,7 +2639,8 @@ function cvbSetPin() {
   if (msg) msg.textContent = cvbT('تم تعيين الرقم السري — سيُطلب عند فتح التطبيق.', 'PIN set — it will be asked when the app opens.', 'PIN impostato — verrà richiesto all\'apertura dell\'app.');
   cvbStartIdleTimer();
 }
-function cvbRemovePin() {
+function cvbRemovePin(btn) {
+  if (!cvbArm(btn, cvbT('حذف الرقم السري؟', 'Delete the PIN?', 'Eliminare il PIN?'))) return;
   try { localStorage.removeItem(CVB_PIN_KEY); } catch (e) {}
   try { sessionStorage.setItem('cvb-unlocked', '1'); } catch (e) {}
   cvbStopIdleTimer();
@@ -2618,7 +2709,7 @@ function cvbLockNow() {
 var CVB_EXAMPLE = {
   name: 'Amr Mahdey', title: 'IT Support Specialist', phone: '+20 100 000 0000', email: 'amr@example.com',
   city: 'Cairo, Egypt', nationality: 'Egyptian', military: 'completed', visa: 'Work visa sponsorship required',
-  linkedin: 'linkedin.com/in/amr-mahdey', github: 'github.com/amr-mahdey', portfolio: '', notice: 'Immediate',
+  linkedin: 'linkedin.com/in/amr-mahdey-demo', github: 'github.com/amr-mahdey-demo', portfolio: '', notice: 'Immediate',
   summary: 'IT Support Specialist with hands-on experience in Windows, Active Directory and network troubleshooting. I document every fix so the same fault does not come back, and I explain each step to the user in plain words.',
   summaryL10n: {
     ar: 'أخصائي دعم تقنية معلومات بخبرة عملية في Windows وActive Directory واستكشاف أعطال الشبكات. أوثّق كل إصلاح حتى لا يتكرر العطل نفسه، وأشرح كل خطوة للمستخدم بكلمات بسيطة.',
@@ -2705,16 +2796,23 @@ function cvbPickTitleWiz(t) {
   cvbRenderSkillGap(); cvbRenderWizard();
 }
 function cvbWizGo(dir) {
-  if (dir > 0 && cvbWizStep >= 5) { var el = $('sec-templates'); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (dir > 0 && cvbWizStep >= 5) { var el = $('sec-templates'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { el.scrollIntoView(); }, 500); } return; }
   cvbWizStep = Math.max(1, Math.min(5, cvbWizStep + dir));
   cvbWizSave(); cvbRenderWizard();
 }
 function cvbWizSkip() { cvbWizGo(1); }
-function cvbFillExample() {
-  cvbFillForm(JSON.parse(JSON.stringify(CVB_EXAMPLE)));
-  cvbLive(); cvbRenderWizard();
-  var m = $('cbMsg'); if (m) m.textContent = cvbT('تم ملء مثال (بيانات تجريبية وهمية — استبدلها ببياناتك أنت قبل الإرسال).', 'Example filled (fictitious sample data — replace it with your own facts before sending).', 'Esempio compilato (dati fittizi di esempio — sostituiscili con i tuoi prima di inviare).');
-  var el = $('sec-templates'); if (el) el.scrollIntoView({ behavior: 'smooth' });
+function cvbFillExample(btn) {
+  var cur = cvbData();
+  var fill = function () {
+    cvbFillForm(JSON.parse(JSON.stringify(CVB_EXAMPLE)));
+    cvbLive(); cvbRenderWizard();
+    var t = cvbT('تم ملء مثال (بيانات تجريبية وهمية — استبدلها ببياناتك أنت قبل الإرسال).', 'Example filled (fictitious sample data — replace it with your own facts before sending).', 'Esempio compilato (dati fittizi di esempio — sostituiscili con i tuoi prima di inviare).');
+    var m = $('cbMsg'); if (m) m.textContent = t;
+    if (btn) { var fm = document.createElement('div'); fm.className = 'fmsg'; fm.setAttribute('role', 'status'); fm.style.cssText = 'font-size:16px;margin-top:6px'; fm.textContent = t; btn.insertAdjacentElement('afterend', fm); fm.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { fm.scrollIntoView({ block: 'center' }); }, 500); }
+    else { var el = $('sec-templates'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+  };
+  if ((cur.name || cur.title || cur.summary) && btn) { cvbAsk(btn, cvbT('استبدال بياناتك الحالية بالمثال؟', 'Replace your current entries with the example?', 'Sostituire i tuoi dati attuali con l\'esempio?'), fill); return; }
+  fill();
 }
 /* F9: one toggle — reorder + fresh-graduate summary template + 1-page target. */
 function cvbSetFreshGrad(on) {
@@ -2994,7 +3092,7 @@ function cvbParseImportUI() {
   if (!fields.length) { box.innerHTML = '<p class="hint">' + cvbT('لم أجد حقولًا مألوفة في النص — تأكد أن به اسمًا وبريدًا أو خبرة.', 'No familiar fields found in the text — make sure it has a name, an email or experience.', 'Nessun campo familiare trovato nel testo — assicurati che contenga nome, email o esperienza.') + '</p>'; return; }
   var h = '<p><b>' + cvbT('وجدت هذه الحقول — علّم ما تريد الاحتفاظ به:', 'Found these fields — tick what you want to keep:', 'Trovati questi campi — spunta quelli da tenere:') + '</b></p>';
   fields.forEach(function (f, i) {
-    h += '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" class="cvb-imp-chk" data-i="' + i + '" checked style="width:24px;height:24px;min-height:24px;margin-top:0"> <span><b>' + esc(f.label) + ':</b> ' + esc(String(f.value).slice(0, 120)) + '</span></label>';
+    h += '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" class="cvb-imp-chk" data-i="' + i + '" checked> <span><b>' + esc(f.label) + ':</b> ' + esc(String(f.value).slice(0, 120)) + '</span></label>';
   });
   h += '<div style="margin-top:10px"><button class="btn" type="button" onclick="cvbApplyImport()">' + cvbT('تأكيد واستيراد المحدد', 'Confirm and import the ticked fields', 'Conferma e importa i campi spuntati') + '</button></div>';
   box.innerHTML = h;
@@ -3046,6 +3144,7 @@ function cvbSpellCheck() {
   CVB_KEYWORDS.forEach(function (k) { k.toLowerCase().split(/[^a-z0-9+#]+/).forEach(function (w) { if (w) set[w] = true; }); });
   var d = cvbData();
   var texts = [d.summary, d.title].concat((d.exps || []).map(function (e) { return e.desc || ''; }), (d.proj || []).map(function (p) { return (p.tools || '') + ' ' + (p.result || ''); }));
+  if (!texts.some(function (t) { return (t || '').trim(); })) { out.innerHTML = '<div class="alert warn">' + cvbT('اكتب النبذة أو أوصاف الخبرات أولًا — لا يوجد نص لفحصه بعد.', 'Write your summary or job descriptions first — there is no text to check yet.', 'Scrivi prima il profilo o le descrizioni — non c\'è ancora testo da controllare.') + '</div>'; return; }
   var flagged = {};
   texts.forEach(function (t) {
     (t || '').split(/[^A-Za-z']+/).forEach(function (raw) {
@@ -3086,7 +3185,7 @@ function cvbRenderLinkedIn() {
   var ticks = cvbLiTicks();
   var h = '';
   CVB_LI_ITEMS.forEach(function (it) {
-    h += '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" data-li="' + it.id + '"' + (ticks[it.id] ? ' checked' : '') + ' onchange="cvbLiTick(this)" style="width:24px;height:24px;min-height:24px;margin-top:0"> <span>' + esc(cvbLang === 'ar' ? it.ar : it.en) + '</span></label>';
+    h += '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" data-li="' + it.id + '"' + (ticks[it.id] ? ' checked' : '') + ' onchange="cvbLiTick(this)"> <span>' + esc(cvbLang === 'ar' ? it.ar : it.en) + '</span></label>';
   });
   box.innerHTML = h;
   cvbLiVerdict();
@@ -3107,12 +3206,14 @@ function cvbLiVerdict() {
 }
 function cvbCopyLinkedInHeadline() {
   var t = cvbVal('cbTitle') || '';
+  if (!t.trim()) { var v0 = $('cvbLinkedInVerdict'); if (v0) v0.textContent = cvbT('اكتب مسماك الوظيفي في النموذج أولًا.', 'Write your job title in the form first.', 'Scrivi prima il tuo titolo di lavoro nel modulo.'); return; }
   var done = function (ok) { var v = $('cvbLinkedInVerdict'); if (v) v.textContent = ok ? cvbT('تم نسخ العنوان — الصقه كعنوان LinkedIn.', 'Headline copied — paste it as your LinkedIn headline.', 'Titolo copiato — incollalo come titolo LinkedIn.') : cvbT('تعذر النسخ — انسخه يدويًا من حقل المسمى.', 'Copy failed — copy it manually from the title field.', 'Copia non riuscita — copialo manualmente dal campo titolo.'); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
   else done(false);
 }
 function cvbCopyLinkedInSkills() {
   var t = cvbVal('cbSkills') || '';
+  if (!t.trim()) { var v1 = $('cvbLinkedInVerdict'); if (v1) v1.textContent = cvbT('اكتب مهاراتك في النموذج أولًا.', 'Write your skills in the form first.', 'Scrivi prima le tue competenze nel modulo.'); return; }
   var done = function (ok) { var v = $('cvbLinkedInVerdict'); if (v) v.textContent = ok ? cvbT('تم نسخ قائمة المهارات.', 'Skills list copied.', 'Elenco competenze copiato.') : cvbT('تعذر النسخ — انسخها يدويًا من حقل المهارات.', 'Copy failed — copy it manually from the skills field.', 'Copia non riuscita — copialo manualmente dal campo competenze.'); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
   else done(false);
@@ -3151,7 +3252,7 @@ function cvbInit() {
   var cvbTheme = null;
   try { var th = localStorage.getItem(CVB_THEME_KEY); if (th === 'dark' || th === 'light') cvbTheme = th; } catch (e) {}
   if (!cvbTheme) { try { cvbTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; } catch (e) { cvbTheme = 'light'; } }
-  document.body.classList.toggle('dark', cvbTheme === 'dark');
+  document.body.classList.toggle('dark', cvbTheme === 'dark');document.documentElement.classList.toggle('dark', cvbTheme === 'dark');
   amrSyncThemeSwitch();
   cvbApplyLang();
   cvbEntLoad();
@@ -3650,12 +3751,12 @@ fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:tr
      shows the banner only when a NEW worker installs while this page already has a controller
      (never on first install), remembers dismissal per SW cache version, Update reloads the page. -->
 <style>
-.amr-upd{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:90;max-width:560px;margin-inline:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#10233F,#0B1B30);color:#F4F7FF;border:1px solid #E9B949;box-shadow:0 10px 30px rgba(4,12,28,.45);font:600 15px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.amr-upd{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:90;max-width:560px;margin-inline:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#10233F,#0B1B30);color:#F4F7FF;border:1px solid #E9B949;box-shadow:0 10px 30px rgba(4,12,28,.45);font:600 16px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 .amr-upd[hidden]{display:none!important}
 .amr-upd-txt{flex:1;min-width:0}
-.amr-upd-btn{flex:none;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:#FFD666;color:#0B1B30;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}
+.amr-upd-btn{flex:none;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:#FFD666;color:#0B1B30;font:700 16px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}
 .amr-upd-btn:focus-visible,.amr-upd-x:focus-visible{outline:3px solid #FFD666;outline-offset:2px}
-.amr-upd-x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#FFD666;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.amr-upd-x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#FFD666;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
 body.dark .amr-upd,[data-t="dark"] .amr-upd{background:linear-gradient(135deg,#16294A,#0E1E3A)}
 @media (prefers-reduced-motion:no-preference){.amr-upd{animation:amrUpdIn .25s ease-out}@keyframes amrUpdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 </style>
@@ -4133,7 +4234,7 @@ render();
   /* 1) Remove PIN was a silent no-op when no PIN existed. Disable it then. */
   function refreshPinButtons(){
     var has=false;try{has=!!localStorage.getItem(CVB_PIN_KEY);}catch(e){}
-    document.querySelectorAll('button[onclick="cvbRemovePin()"]').forEach(function(b){
+    document.querySelectorAll('button[onclick^="cvbRemovePin"]').forEach(function(b){
       b.disabled=!has;
       b.title=has?"":(document.documentElement.lang==="ar"?"لا يوجد رقم سري محفوظ":"No PIN is saved");
     });
@@ -4170,55 +4271,35 @@ render();
 </script>
 
 
-<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:14px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز ولا نماذج ولا حسابات. وكل أداة هنا تحسب في متصفحك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 4 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies, no forms, no accounts. Every tool here calculates in your browser.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 4 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie, aucun formulaire, aucun compte. Chaque outil ici calcule dans votre navigateur.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 4 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie, nessun modulo, nessun account. Ogni strumento qui calcola nel tuo browser.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 4 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies, sin formularios, sin cuentas. Cada herramienta aquí calcula en tu navegador.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 4 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Cookies, keine Formulare, keine Konten. Jedes Tool hier rechnet in Ihrem Browser.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 4. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Çerez yok, form yok, hesap yok. Buradaki her araç tarayıcınızda hesaplar.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 4 Aralık 2026</p></div></div>
+<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:16px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز ولا نماذج ولا حسابات. وكل أداة هنا تحسب في متصفحك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 4 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies, no forms, no accounts. Every tool here calculates in your browser.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 4 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie, aucun formulaire, aucun compte. Chaque outil ici calcule dans votre navigateur.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 4 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie, nessun modulo, nessun account. Ogni strumento qui calcola nel tuo browser.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 4 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies, sin formularios, sin cuentas. Cada herramienta aquí calcula en tu navegador.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 4 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Cookies, keine Formulare, keine Konten. Jedes Tool hier rechnet in Ihrem Browser.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 4. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Çerez yok, form yok, hesap yok. Buradaki her araç tarayıcınızda hesaplar.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 4 Aralık 2026</p></div></div>
 <script>(function(){function tn(){var l=(document.documentElement.lang||'en').slice(0,2);var ok=false;document.querySelectorAll('[data-tn]').forEach(function(e){var m=e.getAttribute('data-tn')===l;e.hidden=!m;if(m)ok=true;});if(!ok)document.querySelectorAll('[data-tn]').forEach(function(e){e.hidden=e.getAttribute('data-tn')!=='en';});}tn();new MutationObserver(tn).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 <style>/* Unified header: scroll-row edge fade + arrow (2026-12-04). */
 .amr-xwrap{position:relative;display:block;min-width:0}
-.amr-xfade{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
-.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
+.amr-xfade{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);padding-inline:22px}
+.amr-xarrow{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;pointer-events:none;background:color-mix(in srgb,currentColor 14%,transparent);z-index:3}
 </style>
 <script>/* Unified header: mark scrollable rows with fade + arrow (2026-12-04). */
 (function(){function arrow(w,s){var a=w.querySelector('.amr-xarrow');if(!a){a=document.createElement('span');a.className='amr-xarrow';a.setAttribute('aria-hidden','true');w.appendChild(a);}var rtl=document.documentElement.dir==='rtl',max=s.scrollWidth-s.clientWidth,atEnd=rtl?s.scrollLeft<=-max+2:s.scrollLeft>=max-2;a.textContent=rtl?'‹':'›';a.style.display=(max>4&&!atEnd)?'grid':'none';}
 function scan(){document.querySelectorAll('*').forEach(function(el){if(el.dataset.amrX||/^(TEXTAREA|PRE|INPUT|SELECT|HTML|BODY)$/.test(el.tagName))return;var cs=getComputedStyle(el);if((cs.overflowX==='auto'||cs.overflowX==='scroll')&&el.scrollWidth>el.clientWidth+4&&cs.position!=='fixed'){el.dataset.amrX='1';var w=document.createElement('span');w.className='amr-xwrap';var p=el.parentNode;if(p&&getComputedStyle(p).display.indexOf('flex')>-1)w.style.flex='1 1 auto';p.insertBefore(w,el);w.appendChild(el);el.classList.add('amr-xfade');arrow(w,el);el.addEventListener('scroll',function(){arrow(w,el)},{passive:true});}});}
 scan();addEventListener('resize',scan);setTimeout(scan,600);setTimeout(scan,1800);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,400)}).observe(document.body,{childList:true,subtree:true});})();
 </script>
-<script>(function(){var D=document,mo,seen,T,last,lt,arm,until,W=window,nc=W.confirm;
+<script>(function(){var D=document,mo,seen,T,W=window;
 function ar(){return [W.currentLang,W.cvbLang,W.LANG].indexOf('ar')>-1}
 function vis(e){return e.offsetParent&&e.getClientRects().length}
 function ok(e){var r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}
 function off(){var y=0,e,n=0;while(n++<5&&(e=D.elementFromPoint(innerWidth/2,y+1))){for(;e&&e!=D.body;e=e.parentElement){var p=getComputedStyle(e).position;if(p=='fixed'||p=='sticky')break}if(!e||e==D.body)break;y=e.getBoundingClientRect().bottom}return y+12}
 function go(e,b){var r=e.getBoundingClientRect(),o=off(),t=r.top+W.scrollY-o;if(b=='center')t-=(innerHeight-o-r.height)/2;W.scrollTo({top:Math.max(0,t),behavior:'smooth'})}
 function msg(f,t,c,pos){var d=D.createElement('div');d.className=c||'ferr';d.setAttribute('role','alert');
-d.style.cssText='color:var(--bad,#c0392b);font-size:.85rem;margin-top:4px';d.textContent=t;f.insertAdjacentElement(pos||'afterend',d);return d}
+d.style.cssText='color:var(--bad,#c0392b);font-size:16px;margin-top:4px';d.textContent=t;f.insertAdjacentElement(pos||'afterend',d);return d}
 function toast(t){var m=D.createElement('div');m.className='fmsg';m.setAttribute('role','status');
 m.style.cssText='position:fixed;left:12px;right:12px;bottom:70px;z-index:9999;background:#10233F;color:#fff;padding:12px;border-radius:10px;text-align:center';
 m.textContent=t;D.body.appendChild(m);setTimeout(function(){m.remove()},3000)}
-W.alert=function(t){var b=last&&D.contains(last)?last:0,p=b&&b.closest('.wordrow,.card,section'),r=p&&p.querySelector('.pron'),
-m=b?msg(b,String(t)+(r?' '+r.textContent:''),'fmsg'):0;m?(ok(m)||go(m,'center'),setTimeout(function(){m.remove()},8000)):toast(t)};
-W.confirm=function(t){var b=last;if(!b||Date.now()-lt>1000)return nc(t);
-if(b.dataset&&b.dataset.fok){delete b.dataset.fok;return true}
-if(/مسح|تصفير|حذف|clear|reset|delete/i.test(t)){if(arm===b&&Date.now()<until){arm=0;return true}
-arm=b;until=Date.now()+8000;W.alert(t+(ar()?' — اضغط مرة أخرى للتأكيد.':' Press again to confirm.'));return false}
-var d=D.createElement('div');d.className='fmsg';d.setAttribute('role','alertdialog');
-d.style.cssText='margin-top:8px;padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--card,#fff)';
-var s=D.createElement('div');s.textContent=t;d.appendChild(s);
-var row=D.createElement('div');row.style.cssText='display:flex;gap:8px;margin-top:8px';
-var ok=D.createElement('button');ok.type='button';ok.className='btn';ok.style.flex='1';ok.textContent=ar()?'تأكيد':'Confirm';
-var no=D.createElement('button');no.type='button';no.className='btn secondary';no.style.flex='1';no.textContent=ar()?'إلغاء':'Cancel';
-ok.onclick=function(){b.dataset.fok='1';d.remove();b.click()};
-no.onclick=function(){d.remove()};
-row.appendChild(ok);row.appendChild(no);d.appendChild(row);
-b.insertAdjacentElement('afterend',d);
-var r=d.getBoundingClientRect();
-if(r.bottom>innerHeight||r.top<off()){W.scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}
-setTimeout(function(){var r2=d.getBoundingClientRect();if(r2.bottom>innerHeight)W.scrollBy(0,r2.bottom-innerHeight+16);ok.focus({preventScroll:true})},450);
-return false};
 if(W.cvbExportDocx&&innerWidth<=641&&D.getElementById('cvPreview')){var x=D.createElement('div');x.className='fmsg';
 x.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;display:flex;gap:8px;padding:8px 10px;background:#10233F';
 [['cvbExportDocx','Word (.docx)','Word (.docx)'],['cvbPrint','PDF / طباعة','Print / PDF']].forEach(function(a){var k=D.createElement('button');
 k.type='button';k.className='btn gold';k.style.flex='1';k.textContent=ar()?a[1]:a[2];k.onclick=function(){W[a[0]]()};x.appendChild(k)});
 D.body.appendChild(x);D.body.style.paddingBottom='64px'}
-D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;last=b;lt=Date.now();
+D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;
 seen=[];mo&&mo.disconnect();clearTimeout(T);
 D.querySelectorAll('.ferr,.fmsg:not([style*=fixed])').forEach(function(x){x.remove()});
 D.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
