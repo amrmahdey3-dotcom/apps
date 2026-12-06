@@ -50,7 +50,7 @@ button{cursor:pointer}
 .cvb-badge.conflict{background:var(--warn)}
 .cvb-country-note .src{color:var(--muted);font-size:1rem}
 .cvb-country-note .src a{color:var(--brand)}
-.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:40px;padding:0 18px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
 body.dark .btn{background:var(--brand);border-color:var(--brand);color:#fff}
 body.dark .btn:not(.gold):not(.secondary):not(.danger),body.dark .nav a.on{background:#1d4ed8;border-color:#1d4ed8}
 .btn.secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
@@ -63,7 +63,7 @@ body.dark .btn:not(.gold):not(.secondary):not(.danger),body.dark .nav a.on{backg
 .card>h2::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--brand),var(--accent))}
 section.card{scroll-margin-top:162px}
 @media(max-width:640px){section.card{scroll-margin-top:124px}}
-@media(max-width:640px){.topbar{flex-wrap:nowrap;height:64px;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}.topbar>div:first-child{min-width:0!important}.topbar .sub{display:none}.topbar h1{white-space:nowrap;font-size:1.125rem;overflow:hidden;text-overflow:ellipsis}.topbar .brand-mark{flex:none}#cvbLangBtn{min-width:44px;min-height:44px;padding:0 10px;font-size:16px;display:inline-flex;align-items:center;gap:6px}
+@media(max-width:640px){.topbar{flex-wrap:wrap;height:auto;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}.topbar>div:first-child{min-width:0!important;flex:1 1 100%}.topbar .sub{display:none}.topbar h1{white-space:normal;font-size:1.125rem;overflow:visible;text-overflow:clip}.topbar .brand-mark{flex:none}#cvbLangBtn{min-width:44px;min-height:44px;padding:0 10px;font-size:16px;display:inline-flex;align-items:center;gap:6px}
 #cvbThemeBtn{min-width:60px;min-height:44px;padding:6px 2px}}
 .hint{color:var(--muted);font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
 .alert,.ba,.mistake,.alt-card,.cvb-country-note,.check-list li,.cvb-chk li,.r28-alert,.r28-model,.saved-row,.chip,#truth-note,.cv-doc{overflow-wrap:anywhere}
@@ -80,6 +80,8 @@ body.dark .nav a.on{background:var(--brand);border-color:var(--brand);color:#fff
 #cvbStickyBar.on{display:flex}
 #cvbStickyBar .btn{min-height:44px}
 body.cvb-sticky-on{padding-bottom:84px}
+html{scroll-padding-bottom:96px}
+.wiz-actions,#cvbWizScore{scroll-margin-top:190px;scroll-margin-bottom:110px}
 .cvb-under-export{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .alert{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:1rem;line-height:1.7}
 .alert.bad{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
@@ -559,6 +561,7 @@ label:has(input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-h
 .amr-lang-btn svg{width:18px;height:18px;flex:none}
 .amr-lang-btn .amr-lang-caret{width:12px;height:12px}
 .amr-lang-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(min-width:900px){header .brand-mark{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -629,11 +632,12 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     <div class="progress"><div id="cvbWizBar" style="width:20%"></div></div>
     <p class="hint" id="cvbWizStepLabel" style="margin-top:8px"></p>
     <div id="cvbWizBody"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <div class="wiz-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="btn secondary" type="button" id="cvbWizBack" onclick="cvbWizGo(-1)" data-en="Back" data-ar="رجوع">Back</button>
       <button class="btn" type="button" id="cvbWizNext" onclick="cvbWizGo(1)" data-en="Next" data-ar="التالي">Next</button>
       <button class="btn gold" type="button" onclick="cvbFillExample(this)" data-en="Fill with example" data-ar="املأ بمثال">Fill with example</button>
     </div>
+    <div id="cvbWizScore" aria-live="polite" style="margin-top:10px"></div>
     <p style="margin:10px 0 0"><button type="button" onclick="cvbWizSkip()" style="background:none;border:0;padding:8px 4px;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px" data-en="Skip this step →" data-ar="تخطَّ هذه الخطوة ←">Skip this step →</button></p>
   </section>
 
@@ -2006,7 +2010,7 @@ function cvbRunAts() {
 
 /* ---------- Mistakes unit (from the research report only) ---------- */
 var CVB_MISTAKES = [
-{ n: 1, t: 'Typos and grammar errors', tAr: 'أخطاء إملائية ونحوية', fig: '77% of hiring managers say typos or bad grammar are a deal-breaker; 59% reject for typos alone (Zippia, via JobSprout 2026).', figAr: '\u206677%\u2069 من مديري التوظيف يقولون إن الأخطاء الإملائية أو النحوية سبب للرفض؛ و\u206659%\u2069 يرفضون بسبب الأخطاء وحدها (Zippia، عبر JobSprout 2026).', fix: 'Read the CV aloud once slowly; have someone else read it; check every proper noun (company names, job titles) separately.', fixAr: 'اقرأ السيرة بصوت عالٍ مرة ببطء؛ واطلب من شخص آخر قراءتها؛ وتحقق من كل اسم علم (أسماء الشركات والمسميات) على حدة.', before: 'Received customer complaints and solved network issues.', after: 'Received customer complaints and solved network issues.' },
+{ n: 1, t: 'Typos and grammar errors', tAr: 'أخطاء إملائية ونحوية', fig: '77% of hiring managers say typos or bad grammar are a deal-breaker; 59% reject for typos alone (Zippia, via JobSprout 2026).', figAr: '\u206677%\u2069 من مديري التوظيف يقولون إن الأخطاء الإملائية أو النحوية سبب للرفض؛ و\u206659%\u2069 يرفضون بسبب الأخطاء وحدها (Zippia، عبر JobSprout 2026).', fix: 'Read the CV aloud once slowly; have someone else read it; check every proper noun (company names, job titles) separately.', fixAr: 'اقرأ السيرة بصوت عالٍ مرة ببطء؛ واطلب من شخص آخر قراءتها؛ وتحقق من كل اسم علم (أسماء الشركات والمسميات) على حدة.', before: 'Recieved costumer complants and solved netwrok isues.', after: 'Received customer complaints and resolved network issues, documenting each fix so repeat faults are solved faster.' },
 { n: 2, t: 'Generic, untailored CV', tAr: 'سيرة عامة غير مخصصة', fig: '72% of recruiters reject CVs not customised to the role; 54% of candidates send the same CV everywhere (CareerBuilder; Jobscan 2025).', figAr: '\u206672%\u2069 من مسؤولي التوظيف يرفضون سيرة غير مخصصة للدور؛ و\u206654%\u2069 من المرشحين يرسلون السيرة نفسها لكل مكان (CareerBuilder؛ Jobscan 2025).', fix: 'Keep one master CV; for each application, copy it and change the headline to match the job title, reorder experience so the most relevant comes first, and mirror the advert\'s wording where it honestly describes your skills.', fixAr: 'احتفظ بسيرة رئيسية واحدة؛ ولكل طلب انسخها وغيّر العنوان ليطابق مسمى الوظيفة، وأعد ترتيب الخبرة بحيث تأتي الأكثر صلة أولًا، وطابق صياغة الإعلان حيث تصف مهاراتك بصدق.', before: 'IT Support Specialist (same CV sent to every job)', after: 'IT Support Specialist | Windows & Networking | CCNA — tailored to this ad' },
 { n: 3, t: 'Missing keywords (ATS mismatch)', tAr: 'كلمات مفتاحية ناقصة', fig: 'Candidates include only 51% of relevant keywords; 66% of ATS cannot understand synonyms (Zippia; Jobscan 2025). Ideal match: 60–80%.', figAr: 'المرشحون يضيفون \u206651%\u2069 فقط من الكلمات ذات الصلة؛ و\u206666%\u2069 من أنظمة التتبع لا تفهم المرادفات (Zippia؛ Jobscan 2025). والمطابقة المثالية: \u206660–80%\u2069.', fix: 'Copy the exact terms from the advert (e.g. "Microsoft Excel", not just "spreadsheets"; exact tech names like Active Directory). Spread keywords across summary, experience and skills.', fixAr: 'انسخ المصطلحات بالضبط من الإعلان (مثال: «Microsoft Excel» وليس «spreadsheets» فقط؛ وأسماء تقنيات دقيقة مثل Active Directory). ووزّع الكلمات على النبذة والخبرة والمهارات.', before: 'Good with spreadsheets and computers', after: 'Microsoft Excel, Windows 11, Active Directory' },
 { n: 4, t: 'Duties instead of achievements', tAr: 'واجبات بدل إنجازات', fig: '43% of employers cite failure to show impact; CVs with quantified achievements are 40% more likely to make the shortlist (OfficeNeedle; TalentWorks 2023).', figAr: '\u206643%\u2069 من أصحاب العمل يذكرون عدم إظهار الأثر كسبب رفض؛ والسير ذات الإنجازات المُقاسة أكثر احتمالًا للقائمة المختصرة بـ \u206640%\u2069 (OfficeNeedle؛ TalentWorks 2023).', fix: 'Action verb + what you did + result/scope with a number. If figures are confidential, describe scope and the before/after change.', fixAr: 'فعل إنجاز + ماذا فعلت + نتيجة/نطاق برقم. وإن كانت الأرقام سرية، فصف النطاق والتغيير قبل/بعد.', before: 'Handled customer calls.', after: 'Resolved [number] customer inquiries daily with a [number]% satisfaction score.' },
@@ -2796,16 +2800,27 @@ function cvbRenderWizard() {
   }
   body.innerHTML = h;
   if (cvbWizStep === 2) cvbRenderWizGap();
+  cvbRenderWizScore();
 }
 function cvbPickTitleWiz(t) {
   cvbSet('cbTitle', t); cvbLive();
   var eq = $('cvbTitleEq'); if (eq) eq.textContent = cvbTitleEqLine(t);
   cvbRenderSkillGap(); cvbRenderWizard();
 }
+function cvbRenderWizScore() {
+  var box = $('cvbWizScore'); if (!box) return;
+  var d = cvbData();
+  var score = cvbReadinessScore(d);
+  var fixes = cvbReview(d).slice(0, 3).map(function (a) { return esc(cvbLang === 'ar' ? a.ar : a.en); });
+  box.innerHTML = score >= 85
+    ? '<div class="alert ok">✓ <b><span class="num-ltr">' + score + ' / 100</span> — ' + cvbT('جاهزة للإرسال', 'Ready to send', 'Pronto per l\'invio') + '</b></div>'
+    : '<div class="alert warn"><b><span class="num-ltr">' + score + ' / 100</span></b> — ' + cvbT('أصلح هذه أولًا:', 'Fix these first:', 'Correggi prima questi:') + (fixes.length ? '<br>• ' + fixes.join('<br>• ') : '') + '</div>';
+}
 function cvbWizGo(dir) {
   if (dir > 0 && cvbWizStep >= 5) { var el = $('sec-templates'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { el.scrollIntoView(); }, 500); } return; }
   cvbWizStep = Math.max(1, Math.min(5, cvbWizStep + dir));
   cvbWizSave(); cvbRenderWizard();
+  var wizScroll = function () { var wa = document.querySelector('.wiz-actions'); if (wa) window.scrollTo(0, Math.max(0, wa.getBoundingClientRect().top + window.scrollY - 190)); }; wizScroll(); setTimeout(wizScroll, 450);
 }
 function cvbWizSkip() { cvbWizGo(1); }
 function cvbFillExample(btn) {
@@ -2909,6 +2924,7 @@ function cvbRenderReadiness() {
     ? '<div class="alert ok">✓ <b><span class="num-ltr">' + score + ' / 100</span> — ' + cvbT('جاهزة للإرسال', 'Ready to send', 'Pronto per l\'invio') + '</b></div>'
     : '<div class="alert warn"><b><span class="num-ltr">' + score + ' / 100</span></b> — ' + cvbT('أصلح هذه أولًا:', 'Fix these first:', 'Correggi prima questi:') + '<br>• ' + fixes.join('<br>• ') + '</div>';
   box.innerHTML = verdict;
+  cvbRenderWizScore();
 }
 /* F7: live A4 fit meter from the rendered preview's real height.
    Measured at true A4 width (794px @96dpi) in a hidden clone - the on-screen
@@ -3083,10 +3099,15 @@ function cvbParseImport(text) {
   }
   lines.forEach(function (ln) {
     var m = ln.match(/^(.+?)\s+(?:at|—|–|-)\s+(.+?)(?:\s+\((.+)\))?$/);
-    if (!m || skipHeads.test(m[1])) return;
-    if (m[1].split(/\s+/).length > 6) return;
+    if (!m) return;
+    var title = m[1].replace(/^[-•*\s]+/, '').replace(/^(work\s+)?experience\s*:\s*/i, '').replace(/^(job|role|position)\s*:\s*/i, '').trim();
+    if (!title || skipHeads.test(title)) return;
+    if (title.split(/\s+/).length > 6) return;
     var dates = cvbParseLegacyDates(m[3] || ln);
-    add('exp', 'Experience: ' + m[1] + ' at ' + m[2], JSON.stringify({ title: m[1].trim(), co: m[2].trim(), sm: dates ? dates.sm : '', sy: dates ? dates.sy : '', em: dates ? dates.em : '', ey: dates ? dates.ey : '', present: dates ? !!dates.present : false, desc: '' }));
+    var co = m[2].replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)?\s*\d{4}\s*(?:[-–—]|to)?\s*(?:(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)?\s*\d{4}|present|current|now)?\s*$/i, '').trim();
+    co = co.replace(/[\s,;]+$/, '');
+    if (!co) return;
+    add('exp', 'Experience', JSON.stringify({ title: title, co: co, sm: dates ? dates.sm : '', sy: dates ? dates.sy : '', em: dates ? dates.em : '', ey: dates ? dates.ey : '', present: dates ? !!dates.present : false, desc: '' }));
   });
   lines.forEach(function (ln) {
     if (/bachelor|BSc|BIS|diploma|licence|degree/i.test(ln) && ln.length < 120) add('edu', 'Education', ln);
@@ -3099,7 +3120,16 @@ function cvbParseImportUI() {
   if (!fields.length) { box.innerHTML = '<p class="hint">' + cvbT('لم أجد حقولًا مألوفة في النص — تأكد أن به اسمًا وبريدًا أو خبرة.', 'No familiar fields found in the text — make sure it has a name, an email or experience.', 'Nessun campo familiare trovato nel testo — assicurati che contenga nome, email o esperienza.') + '</p>'; return; }
   var h = '<p><b>' + cvbT('وجدت هذه الحقول — علّم ما تريد الاحتفاظ به:', 'Found these fields — tick what you want to keep:', 'Trovati questi campi — spunta quelli da tenere:') + '</b></p>';
   fields.forEach(function (f, i) {
-    h += '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" class="cvb-imp-chk" data-i="' + i + '" checked> <span><b>' + esc(f.label) + ':</b> ' + esc(String(f.value).slice(0, 120)) + '</span></label>';
+    var shown = String(f.value).slice(0, 120);
+    if (f.key === 'exp') {
+      try {
+        var e = JSON.parse(f.value);
+        var when = '';
+        if (e.sy) when = ' (' + (e.sm ? e.sm + '/' : '') + e.sy + (e.present ? ' – Present' : (e.ey ? ' – ' + (e.em ? e.em + '/' : '') + e.ey : '')) + ')';
+        shown = e.title + ' at ' + e.co + when;
+      } catch (e2) { shown = ''; }
+    }
+    h += '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:8px"><input type="checkbox" class="cvb-imp-chk" data-i="' + i + '" checked> <span><b>' + esc(f.label) + ':</b> ' + esc(shown) + '</span></label>';
   });
   h += '<div style="margin-top:10px"><button class="btn" type="button" onclick="cvbApplyImport()">' + cvbT('تأكيد واستيراد المحدد', 'Confirm and import the ticked fields', 'Conferma e importa i campi spuntati') + '</button></div>';
   box.innerHTML = h;
@@ -3136,7 +3166,7 @@ function cvbApplyImport() {
 /* F6: offline spell-check — bundled wordlists + IT terms + AR patterns.
    Honestly labelled: dictionary check, not a full grammar AI. */
 var CVB_TYPO_FIX = { recieved: 'received', seperate: 'separate', occured: 'occurred', managment: 'management', experiance: 'experience', accomodate: 'accommodate', definately: 'definitely', neccessary: 'necessary', succesful: 'successful', adress: 'address', enviroment: 'environment', knowlege: 'knowledge', untill: 'until', wich: 'which', teh: 'the', buisness: 'business', informations: 'information', graduat: 'graduate' };
-var CVB_SPELL_BASE = ('the a an and or of to in for with on at by is are was were be been being you your we our they their it its this that from as will can should must have has had do does did not no per via into over under more most other some any all each when where which who whom what how why if then than so such about between through after before during without within upon out up down off own same too very just also i am my me we us he she his her its our their them him her it is am are was were has have had do does did get got make made take took see saw know knew think thought say said go went come came work worked year years time day days week weeks month months first new old good great best high low big small long short right left open close free full open used using use user users customer customers support supported supporting team company companies job jobs work worked working experience experienced skill skills network networks networking system systems computer computers windows microsoft office excel word data information technology technical service services help desk ticket tickets problem problems issue issues resolve resolved resolving fix fixed fixing install installed installation configure configured configuration manage managed management maintain maintained maintenance backup restore security secure printer printers hardware software application applications database server servers cloud remote access user users admin administration active directory domain dns dhcp tcp ip vpn lan wan router switch firewall vlan subnet subnetting ipv6 ospf cisco ccna comptia troubleshooting printer support satisfaction daily weekly monthly report reports document documentation train trained training learn learning study studies graduate graduation project projects result results number numbers first contact satisfaction score').split(' ');
+var CVB_SPELL_BASE = ('the a an and or of to in for with on at by is are was were be been being you your we our they their it its this that from as will can should must have has had do does did not no per via into over under more most other some any all each when where which who whom what how why if then than so such about between through after before during without within upon out up down off own same too very just also i am my me we us he she his her its our their them him her it is am are was were has have had do does did get got make made take took see saw know knew think thought say said go went come came work worked year years time day days week weeks month months first new old good great best high low big small long short right left open close free full open used using use user users customer customers support supported supporting team company companies job jobs work worked working experience experienced skill skills network networks networking system systems computer computers windows microsoft office excel word data information technology technical service services help desk ticket tickets problem problems issue issues resolve resolved resolving fix fixed fixing install installed installation configure configured configuration manage managed management maintain maintained maintenance backup restore security secure printer printers hardware software application applications database server servers cloud remote access user users admin administration active directory domain dns dhcp tcp ip vpn lan wan router switch firewall vlan subnet subnetting ipv6 ospf cisco ccna comptia troubleshooting printer support satisfaction daily weekly monthly report reports document documentation train trained training learn learning study studies graduate graduation project projects result results number numbers first contact satisfaction score specialist documented fault faults repaired laptops laptop installing drivers driver packet packets tracer vlans vlan built lab labs technician technicians desktop desktops workstation workstations connectivity diagnosed diagnosing documenting document documents hands practical remotely onsite freelance employed volunteer portfolio github linkedin certificate certificates certification certifications course courses bachelor diploma university institute academy military exempt sponsorship visa nationality egyptian menoufia routers switches firewalls servers databases operating linux virtual machines virtualbox ospf subnetting protocols protocol ethernet wireless modem cables monitor keyboard motherboard processor memory storage antivirus malware phishing passwords accounts permissions administrators domains policies microsoft outlook teams powerpoint google azure ticketing helpdesk escalation escalated priority urgent routine logged logging tracked tracking recorded recording knowledge branches locations hardware software applications application programs tools repairing installing configuring upgrading replacing checking verifying preparing organizing coordinating providing ensuring following helping learned studied completing achieving receiving solving fixing repairing replaced checked verified prepared organized managed coordinated delivered delivering improved improving reduced reducing increased increasing handled handling answered answering explained explaining designed designing created creating developed developing tested testing monitored monitoring updated updating assisted assisting trained delivered resolution response downtime uptime outage outages error errors repeat repeated faster quickly daily weekly monthly weekly summary summaries headline headlines keyword keywords tailored tailoring resume resumes interview interviews hiring recruiter recruiters candidate candidates employer employers salary salaries contract contracts rotating availability immediately notice period arabic native english intermediate advanced fluent basic degree degrees grade grades school schools college colleges training trainings project projects graduation tool tools result results every back explain explains explained step steps plain words word local scratch purposes purpose calls call called same come comes gets makes takes looks helps works ways things parts places lines lists names titles texts pages forms fields buttons checks reads writes adds changes keeps shows finds gives tells asks needs wants tries moves lives feels becomes leaves means puts brings begins seems talks turns starts hears plays runs likes longer even still already always often sometimes never ever only much many several such while along across behind beyond except around among toward towards against written shown found given asked needed wanted tried moved lived felt became left meant brought began seemed talked turned started heard played ran liked well also').split(' ');
 var CVB_AR_PATTERNS = [
   { pat: /انشاء الله|إنشاء الله/g, fix: 'إن شاء الله' },
   { pat: /مسؤل/g, fix: 'مسؤول' },
@@ -3209,7 +3239,7 @@ function cvbLiVerdict() {
   var missing = CVB_LI_ITEMS.filter(function (it) { return !ticks[it.id]; });
   v.textContent = missing.length === 0
     ? cvbT('متسق ✓ — LinkedIn يطابق سيرتك في النقاط الخمس.', 'Consistent ✓ — LinkedIn matches your CV on all five points.', 'Coerente ✓ — LinkedIn corrisponde al CV su tutti e cinque i punti.')
-    : cvbT('أصلح هذه: ', 'Fix these: ', 'Correggi questi: ') + missing.map(function (it) { return cvbLang === 'ar' ? it.ar : it.en; }).join('؛ ');
+    : cvbT('أصلح هذه: ', 'Fix these: ', 'Correggi questi: ') + missing.map(function (it) { return cvbLang === 'ar' ? it.ar : it.en; }).join(cvbLang === 'ar' ? '؛ ' : '; ');
 }
 function cvbCopyLinkedInHeadline() {
   var t = cvbVal('cbTitle') || '';
@@ -3349,9 +3379,8 @@ var FB_CONFIG = {apiKey:'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain:'a
      stats-v1/{appId}/days/{YYYY-MM-DD} {visits, regions}. Cloud counts one
      device once per day per app (local dedupe flag). If the rules are not
      applied yet, writes are denied silently and the dashboard stays local.
-   - Firebase Analytics: only if FB_CONFIG.measurementId is set (Amr enables
-     Analytics in the console and gives the ID). Otherwise the dashboard
-     shows the analyticsOff note. No measurementId => no analytics fetch.
+   - Firebase Analytics: only if FB_CONFIG.measurementId is set.
+     No measurementId => no analytics fetch.
    ========================================================================== */
 (function () {
   var APP_ID = 'cvbuilder';
@@ -3363,13 +3392,13 @@ var FB_CONFIG = {apiKey:'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain:'a
   var cloudCache = null, cloudWeekCache = null;
 
   var STRINGS = {
-    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', analyticsOff: 'تحليلات Firebase غير مفعّلة بعد — فعّل Analytics من الكونسول وأضف measurementId.', ageNote: 'الفئات العمرية (\u206618-24\u2069، \u206625-34\u2069...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
-    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', analyticsOff: 'Firebase Analytics is not enabled yet — enable Analytics in the console and add the measurementId.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
-    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', analyticsOff: 'Firebase Analytics n\'est pas encore activé — activez Analytics dans la console et ajoutez le measurementId.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
-    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', analyticsOff: 'Firebase Analytics non è ancora attivo — attivalo dalla console e aggiungi il measurementId.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
-    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', analyticsOff: 'Firebase Analytics aún no está activado — actívalo en la consola y añade el measurementId.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
-    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', analyticsOff: 'Firebase Analytics ist noch nicht aktiviert — aktiviere Analytics in der Konsole und füge die measurementId hinzu.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
-    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', analyticsOff: 'Firebase Analytics henüz etkin değil — konsoldan Analytics\'i etkinleştirip measurementId ekleyin.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
+    ar: { statsTitle: 'الإحصائيات', totalVisits: 'إجمالي الزيارات', todayVisits: 'زيارات اليوم', uniqueVisitors: 'زوار مميزون', regionsCount: 'عدد المناطق', daysVisited: 'أيام الزيارة', region: 'المنطقة (تقريبية)', thisDevice: 'هذا الجهاز', allDevices: 'كل الأجهزة', last7Days: 'زيارات آخر 7 أيام', ageTitle: 'الفئات العمرية', egyptRegions: 'مناطق في مصر', cairoLabel: 'القاهرة (توقيت)', egyptNote: 'التفصيل حسب المحافظة غير متاح — توقيت الجهاز وحده لا يحدد المحافظة.', uniqueNeedCloud: 'تظهر مع بيانات السحابة.', cloudUnavailable: 'بيانات السحابة غير متاحة حالياً — تُعرض بيانات هذا الجهاز فقط.', ageNote: 'الفئات العمرية (\u206618-24\u2069، \u206625-34\u2069...) تأتي من Firebase Analytics فقط عندما يكون عدد الزوار كبيراً بما يكفي، وستكون فارغة في البداية. لا نعرف سن أي زائر.', refresh: 'تحديث من السحابة', noVisitsYet: 'لا توجد زيارات مسجلة بعد على هذا الجهاز.', visits: 'زيارة', cloudNote: 'العدّاد السحابي يعدّ جهازاً واحداً مرة واحدة في اليوم لكل تطبيق.' },
+    en: { statsTitle: 'Statistics', totalVisits: 'Total visits', todayVisits: "Today's visits", uniqueVisitors: 'Unique visitors', regionsCount: 'Regions', daysVisited: 'Days visited', region: 'Region (approximate)', thisDevice: 'This device', allDevices: 'All devices', last7Days: 'Visits — last 7 days', ageTitle: 'Age brackets', egyptRegions: 'Regions in Egypt', cairoLabel: 'Cairo (timezone)', egyptNote: 'Breakdown by governorate is not available — device timezone alone does not identify the governorate.', uniqueNeedCloud: 'Shown with cloud data.', cloudUnavailable: 'Cloud data unavailable right now — showing this device only.', ageNote: 'Age brackets (18-24, 25-34...) come from Firebase Analytics only once traffic is high enough, and will be empty at first. We never know any visitor\'s age.', refresh: 'Refresh from cloud', noVisitsYet: 'No visits recorded on this device yet.', visits: 'visits', cloudNote: 'The cloud counter counts one device once per day per app.' },
+    fr: { statsTitle: 'Statistiques', totalVisits: 'Visites totales', todayVisits: 'Visites du jour', uniqueVisitors: 'Visiteurs uniques', regionsCount: 'Régions', daysVisited: 'Jours visités', region: 'Région (approximative)', thisDevice: 'Cet appareil', allDevices: 'Tous les appareils', last7Days: 'Visites — 7 derniers jours', ageTitle: 'Tranches d\'âge', egyptRegions: 'Régions en Égypte', cairoLabel: 'Le Caire (fuseau horaire)', egyptNote: 'Le détail par gouvernorat n\'est pas disponible — le fuseau horaire seul ne l\'identifie pas.', uniqueNeedCloud: 'Affiché avec les données cloud.', cloudUnavailable: 'Données cloud indisponibles — cet appareil uniquement.', ageNote: 'Les tranches d\'âge (18-24, 25-34...) proviennent de Firebase Analytics uniquement lorsque le trafic est suffisant, et seront vides au début. Nous ne connaissons l\'âge d\'aucun visiteur.', refresh: 'Actualiser depuis le cloud', noVisitsYet: 'Aucune visite enregistrée sur cet appareil.', visits: 'visites', cloudNote: 'Le compteur cloud compte un appareil une fois par jour par application.' },
+    it: { statsTitle: 'Statistiche', totalVisits: 'Visite totali', todayVisits: 'Visite di oggi', uniqueVisitors: 'Visitatori unici', regionsCount: 'Regioni', daysVisited: 'Giorni visitati', region: 'Regione (approssimativa)', thisDevice: 'Questo dispositivo', allDevices: 'Tutti i dispositivi', last7Days: 'Visite — ultimi 7 giorni', ageTitle: 'Fasce d\'età', egyptRegions: 'Regioni in Egitto', cairoLabel: 'Il Cairo (fuso orario)', egyptNote: 'Il dettaglio per governatorato non è disponibile — il fuso orario da solo non lo identifica.', uniqueNeedCloud: 'Mostrato con i dati cloud.', cloudUnavailable: 'Dati cloud non disponibili — solo questo dispositivo.', ageNote: 'Le fasce d\'età (18-24, 25-34...) provengono da Firebase Analytics solo quando il traffico è sufficiente, e all\'inizio saranno vuote. Non conosciamo l\'età di nessun visitatore.', refresh: 'Aggiorna dal cloud', noVisitsYet: 'Nessuna visita registrata su questo dispositivo.', visits: 'visite', cloudNote: 'Il contatore cloud conta un dispositivo una volta al giorno per app.' },
+    es: { statsTitle: 'Estadísticas', totalVisits: 'Visitas totales', todayVisits: 'Visitas de hoy', uniqueVisitors: 'Visitantes únicos', regionsCount: 'Regiones', daysVisited: 'Días visitados', region: 'Región (aproximada)', thisDevice: 'Este dispositivo', allDevices: 'Todos los dispositivos', last7Days: 'Visitas — últimos 7 días', ageTitle: 'Grupos de edad', egyptRegions: 'Regiones en Egipto', cairoLabel: 'El Cairo (zona horaria)', egyptNote: 'El desglose por gobernación no está disponible — la zona horaria por sí sola no la identifica.', uniqueNeedCloud: 'Se muestra con los datos en la nube.', cloudUnavailable: 'Datos en la nube no disponibles — solo este dispositivo.', ageNote: 'Los grupos de edad (18-24, 25-34...) provienen de Firebase Analytics solo cuando el tráfico es suficiente, y estarán vacíos al principio. Nunca conocemos la edad de ningún visitante.', refresh: 'Actualizar desde la nube', noVisitsYet: 'Aún no hay visitas registradas en este dispositivo.', visits: 'visitas', cloudNote: 'El contador en la nube cuenta un dispositivo una vez al día por aplicación.' },
+    de: { statsTitle: 'Statistiken', totalVisits: 'Besuche gesamt', todayVisits: 'Besuche heute', uniqueVisitors: 'Einzelbesucher', regionsCount: 'Regionen', daysVisited: 'Besuchte Tage', region: 'Region (ungefähr)', thisDevice: 'Dieses Gerät', allDevices: 'Alle Geräte', last7Days: 'Besuche — letzte 7 Tage', ageTitle: 'Altersgruppen', egyptRegions: 'Regionen in Ägypten', cairoLabel: 'Kairo (Zeitzone)', egyptNote: 'Aufschlüsselung nach Gouvernorat nicht verfügbar — die Zeitzone allein identifiziert es nicht.', uniqueNeedCloud: 'Wird mit Cloud-Daten angezeigt.', cloudUnavailable: 'Cloud-Daten derzeit nicht verfügbar — nur dieses Gerät.', ageNote: 'Altersgruppen (18-24, 25-34...) stammen nur aus Firebase Analytics, sobald der Traffic hoch genug ist, und sind anfangs leer. Wir kennen das Alter keines Besuchers.', refresh: 'Aus der Cloud aktualisieren', noVisitsYet: 'Noch keine Besuche auf diesem Gerät.', visits: 'Besuche', cloudNote: 'Der Cloud-Zähler zählt ein Gerät einmal pro Tag pro App.' },
+    tr: { statsTitle: 'İstatistikler', totalVisits: 'Toplam ziyaret', todayVisits: 'Bugünkü ziyaretler', uniqueVisitors: 'Benzersiz ziyaretçi', regionsCount: 'Bölgeler', daysVisited: 'Ziyaret edilen günler', region: 'Bölge (yaklaşık)', thisDevice: 'Bu cihaz', allDevices: 'Tüm cihazlar', last7Days: 'Ziyaretler — son 7 gün', ageTitle: 'Yaş aralıkları', egyptRegions: 'Mısır\'daki bölgeler', cairoLabel: 'Kahire (saat dilimi)', egyptNote: 'İllere göre ayrım mevcut değil — cihaz saat dilimi tek başına ili belirlemez.', uniqueNeedCloud: 'Bulut verileriyle gösterilir.', cloudUnavailable: 'Bulut verileri şu anda yok — yalnızca bu cihaz.', ageNote: 'Yaş aralıkları (18-24, 25-34...) yalnızca trafik yeterli olduğunda Firebase Analytics\'ten gelir ve başlangıçta boş olur. Hiçbir ziyaretçinin yaşını bilmiyoruz.', refresh: 'Buluttan yenile', noVisitsYet: 'Bu cihazda henüz ziyaret kaydedilmedi.', visits: 'ziyaret', cloudNote: 'Bulut sayacı, uygulama başına günde bir kez bir cihaz sayar.' }
   };
   var AGE_BRACKETS = ['18-24', '25-34', '35-44', '45-54', '55+'];
   var APP_NAMES = { nettools: 'NetTools', hub: 'Job Hunt Hub', hr: 'HR', cvbuilder: 'CV Builder', english: 'English', portal: 'Portal', ccna: 'CCNA', cvsite: 'CV Builder site', jobsearch: 'Job Search', hrpersonnel: 'HR Personnel', freetools: 'Free Tools', portfolio: 'Portfolio', appsstore: 'Apps Store', englishsite: 'English Learn' };
@@ -3645,7 +3674,6 @@ var FB_CONFIG = {apiKey:'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain:'a
       if (!el) return;
       var L = localStats();
       var store = loadStore();
-      var mid = measurementId();
       var c = cloudCache;
       var total = (c && c.hasData) ? c.total : L.total;
       var today = (c && c.hasData) ? c.today : L.today;
@@ -3672,7 +3700,6 @@ var FB_CONFIG = {apiKey:'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain:'a
       if (!cloudReady) h += '<p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>';
       else h += '<p class="amr-stats-note">' + esc(t('cloudNote')) + '</p>';
       h += '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
-      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
       h += '</div>';
       el.innerHTML = h;
       var btn = el.querySelector('[data-amr-stats-refresh]');
@@ -3682,7 +3709,6 @@ var FB_CONFIG = {apiKey:'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain:'a
   function renderAggregate(el) {
     try {
       var store = loadStore();
-      var mid = measurementId();
       var tot = 0, tod = 0, d = todayStr();
       for (var k in (store.apps || {})) { tot += (store.apps[k].total || 0); tod += ((store.apps[k].days && store.apps[k].days[d]) || 0); }
       var h = '<div class="amr-stats" dir="auto"><h3 class="amr-stats-title">' + esc(t('statsTitle')) + '</h3>';
@@ -3696,7 +3722,6 @@ var FB_CONFIG = {apiKey:'AIzaSyBIukDVB57pQX7yxvyACfUlsNZ-09GvWjo', authDomain:'a
       h += ageHtml();
       h += '<div class="amr-stats-cloud" data-amr-stats-cloud><p class="amr-stats-note">' + esc(t('cloudUnavailable')) + '</p>'
         + '<button type="button" class="amr-stats-refresh" data-amr-stats-refresh>' + esc(t('refresh')) + '</button></div>';
-      if (!mid) h += '<p class="amr-stats-note">' + esc(t('analyticsOff')) + '</p>';
       h += '</div>';
       el.innerHTML = h;
       var btn = el.querySelector('[data-amr-stats-refresh]');
