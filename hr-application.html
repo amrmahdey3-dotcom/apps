@@ -18,6 +18,7 @@
 <style>
   /* Design System v2 ("Pro") — tokens per design-system.md §1-§4 */
   :root{
+    --hero-a:#FFFFFF; --hero-b:#E7EEF8; --portal-bg:#FFFFFF; --hero-ink:#17222E; --hero-muted:#3A5069; --hero-line:rgba(16,35,63,.28); --hero-gold:#8A6100; --stat-bg:#FFFFFF; --stat-line:#B9C9DC;
     --navy-950:#0A1B33; --navy-900:#10233F; --navy-800:#16365C; --navy-700:#1F4E8C; --navy-600:#2E6DB4; --navy-500:#3E84C7;
     --sky-500:#0EA5E9; --sky-100:#E0F2FE;
     --brand:#1F4E8C; --brand-2:#2E6DB4; --brand-deep:#16365C; --accent:#0EA5E9; --accent-soft:#E0F2FE;
@@ -25,7 +26,7 @@
     --bg:#EEF2F7; --surface:#FFFFFF; --surface-2:#F5F8FB; --ink:#17222E; --muted:#4D5F72;
     --line:#BCCADB; --line-strong:#7D90A8; --grid:#BCCADB; --input-bg:#FFFFFF;
     --good:#067647; --good-bg:#DCFAE6; --warn:#B54708; --warn-bg:#FFFAEB; --bad:#B42318; --bad-bg:#FEF3F2;
-    --warn-line:#F0D58A; --due-bg:#FFF3CD; --soon-bg:#E6F4EA; --header-text:#CFE0F2;
+    --warn-line:#F0D58A; --due-bg:#FFF3CD; --soon-bg:#E6F4EA;
     --late:#93370D; --late-bg:#FEF0C7; --on-brand:#FFFFFF; --select-option-ink:#1B2430;
     --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
     --fs-display:24px; --fs-section:20px; --fs-card-title:18px; --fs-body:16px; --fs-label:16px; --fs-small:16px; --fs-stat-num:32px;
@@ -43,11 +44,12 @@
   button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
   /* ---- Sticky app bar (§6 header): header + nav stay pinned together ---- */
   .appbar{position:sticky;top:48px;z-index:20}
-  header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700) 55%,var(--navy-700));color:var(--on-brand);padding:var(--sp-4) var(--sp-5);border-bottom:2px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+  header{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);padding:var(--sp-4) var(--sp-5);border-bottom:2px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+  body.dark header{background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 60%,var(--hero-b2))}
   .head-title{min-width:0}
   header h1{margin:0;font-size:var(--fs-display);font-weight:800;line-height:1.3}
-  header p{margin:4px 0 0;font-size:var(--fs-small);color:var(--header-text)}
-  header .credit{margin:8px 0 0;font-size:var(--fs-small);font-weight:600;color:var(--gold);letter-spacing:.4px}
+  header p{margin:4px 0 0;font-size:var(--fs-small);color:var(--hero-muted)}
+  header .credit{margin:8px 0 0;font-size:var(--fs-small);font-weight:600;color:var(--hero-gold);letter-spacing:.4px}
   /* Round 20: brand mark next to the title; footer brand + rights line */
   .head-title{display:flex;align-items:center;gap:12px}
   .head-title .brand-mark{flex:none}
@@ -248,8 +250,8 @@
   td input,td select{padding:4px 8px;font-size:16px;min-width:80px}
   td input:not([type=checkbox]):not([type=radio]),td select{min-height:44px}
   .toolbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-  .toolbar button{min-height:44px;background:rgba(255,255,255,.18);color:var(--on-brand);border:1px solid rgba(255,255,255,.5);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;transition:background-color .15s ease;display:inline-flex;align-items:center;gap:var(--sp-2)}
-  .toolbar button:hover{background:rgba(255,255,255,.22)}
+  .toolbar button{min-height:44px;background:var(--stat-bg);color:var(--hero-ink);border:1px solid var(--stat-line);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;transition:background-color .15s ease;display:inline-flex;align-items:center;gap:var(--sp-2)}
+  .toolbar button:hover{background:color-mix(in srgb,var(--hero-ink) 22%,transparent)}
 /* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button). */
 .lang-wrap{position:relative;flex:none} #langBtn{font-size:16px;width:auto;padding:0 10px}
 #langBtn::after{display:none}
@@ -258,24 +260,24 @@
 .lang-menu [role="menuitemradio"]:hover,.lang-menu [role="menuitemradio"]:focus-visible{background:var(--surface-2)}
 .lang-menu [role="menuitemradio"] .lang-check{visibility:hidden;color:var(--brand);font-weight:800}
 .lang-menu [role="menuitemradio"].on .lang-check{visibility:visible}
-  .toolbar select{min-height:44px;background:rgba(255,255,255,.18);color:var(--on-brand);border:1px solid rgba(255,255,255,.5);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;width:auto}
+  .toolbar select{min-height:44px;background:var(--stat-bg);color:var(--hero-ink);border:1px solid var(--stat-line);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;width:auto}
   .toolbar select option{color:var(--select-option-ink)}
   .checkline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px;font-size:16px}
   .checkline input{width:24px;height:24px;flex:none}
   body.dark{
+    --hero-a:#0A1B33; --hero-b:#16365C; --hero-b2:#1F4E8C; --portal-bg:#0B1B30; --hero-ink:#FFFFFF; --hero-muted:#CFE0F2; --hero-line:rgba(255,255,255,.38); --hero-gold:#FFD666; --stat-bg:rgba(255,255,255,.12); --stat-line:rgba(255,255,255,.38);
     --brand:#7FB3FA; --brand-2:#93C5FD; --brand-deep:#93C5FD; --accent:#38BDF8; --accent-soft:#0C2F45; --sky-100:#0C2F45;
     --gold-soft:#3A2C07; --gold-text:#FDE68A;
     --bg:#0B1424; --surface:#1A2C47; --surface-2:#243A5E; --ink:#E6EDF5; --muted:#A9BCCD;
     --line:#4A6488; --line-strong:#6B87AB; --grid:#7D97B8; --input-bg:#0F1E33;
     --good:#4ADE80; --good-bg:#14532D; --warn:#FBBF24; --warn-bg:#451A03; --bad:#FCA5A5; --bad-bg:#450A0A;
-    --warn-line:#92400E; --due-bg:#422006; --soon-bg:#14532D; --header-text:#CFE0F2;
+    --warn-line:#92400E; --due-bg:#422006; --soon-bg:#14532D;
     --late:#FBBF24; --late-bg:#451A03;
     --select-option-ink:#E6EDF5;
     --shadow-sm:0 1px 3px rgba(0,0,0,.35);
     --shadow-md:0 4px 18px rgba(0,0,0,.35);
     --shadow-lg:0 8px 28px rgba(0,0,0,.45);
   }
-  body.dark header{background:linear-gradient(135deg,var(--navy-950),var(--navy-800) 60%,var(--navy-700))}
   @media(max-width:640px){
     /* Phone header: logo + title + icon controls pinned under the 48px portal
        bar with the tab bar below it. The title wraps instead of ellipsizing
@@ -666,7 +668,7 @@
 }
 
 /* ---- C. Shared rules (union of the v5 tails; see drift-audit.md §A) ---- */
-body.dark{--focus-ring:0 0 0 3px rgba(56,189,248,.4)}
+body.dark{color-scheme:dark;--focus-ring:0 0 0 3px rgba(56,189,248,.4)}body.dark input:not([type=checkbox]):not([type=radio]),body.dark textarea{background-color:var(--input-bg);color:var(--ink);border-color:#94ADCA}body.dark select{border-color:#94ADCA}body.dark input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px var(--input-bg) inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink)}
 html,body{overflow-x:clip}
 html{background:var(--bg)}html.dark{background:#0b1424}
 body{min-height:100vh;min-height:100dvh;min-height:100svh}
@@ -834,12 +836,13 @@ body.dark .amr-stats-age{background:#3a2c07;color:#fde68a;border-color:#e9b949}
 .amr-legal-date{opacity:.75}
 /* Unified theme switch (rebase 2026-12-03): 56x32 track; the knob carries the
    current-mode icon and follows aria-checked, so it cannot diverge. */
-#darkBtn.amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:var(--on-brand);flex:none}
-.amr-ts-track{position:relative;display:block;width:56px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);transition:background .2s ease}
-.amr-ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);opacity:.75;pointer-events:none;color:rgba(255,255,255,.85)}
+#darkBtn.amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:var(--hero-ink);flex:none}
+.amr-ts-track{position:relative;display:block;width:56px;height:32px;border-radius:999px;border:1px solid var(--hero-line);background:var(--stat-bg);transition:background .2s ease}
+.amr-ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);opacity:.75;pointer-events:none;color:var(--hero-muted)}
 .amr-ts-sun{inset-inline-start:7px}
 .amr-ts-moon{inset-inline-end:7px}
-.amr-ts-knob{position:absolute;top:2px;inset-inline-start:2px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff;color:var(--navy-900);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:inset-inline-start .22s ease,background .22s ease;pointer-events:none}
+.amr-ts-knob{position:absolute;top:2px;inset-inline-start:2px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--hero-ink);color:var(--hero-a);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:inset-inline-start .22s ease,background .22s ease;pointer-events:none}
+body.dark .amr-ts-knob{color:var(--navy-900)}
 .amr-theme-switch[aria-checked="true"] .amr-ts-knob{inset-inline-start:calc(100% - 28px);background:var(--gold)}
 .amr-ts-knob svg{width:15px;height:15px}
 .amr-ts-k-moon{display:none}
@@ -863,7 +866,7 @@ body.dark .amr-stats-age{background:#3a2c07;color:#fde68a;border-color:#e9b949}
 </style>
 </head>
 <body>
-<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:#0B1B30;color:#FFD666;text-align:center;padding:calc(2px + env(safe-area-inset-top,0px)) 12px 2px;font:600 16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a class="amr-portal-link" href="index.html" style="color:#FFD666;text-decoration:none">← Portal</a></div>
+<div class="amui-portal-btn" style="position:sticky;top:0;z-index:50;background:var(--portal-bg);color:var(--hero-gold);text-align:center;padding:calc(2px + env(safe-area-inset-top,0px)) 12px 2px;font:600 16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a class="amr-portal-link" href="index.html" style="color:var(--hero-gold);text-decoration:none">← Portal</a></div>
 <div class="appbar">
 <header>
   <div class="head-title">
