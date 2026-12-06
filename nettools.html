@@ -88,7 +88,7 @@
   .theme-btn svg,.lang-btn svg{width:18px;height:18px;flex:none}
   /* Unified dark/light switch (replaces the text theme button) */
   /* Unified dark/light switch - same sun/moon pill as the CV Builder */
-  .amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:inherit}
+  .amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:inherit;font-size:16px}
   .amr-ts-track{position:relative;display:block;box-sizing:border-box;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--muted);transition:background .2s ease}
   .amr-ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);opacity:.75;pointer-events:none}
   .amr-ts-sun{inset-inline-start:7px}
@@ -900,6 +900,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .amr-lang-btn svg{width:18px;height:18px;flex:none}
 .amr-lang-btn .amr-lang-caret{width:12px;height:12px}
 .amr-lang-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(min-width:900px){header .brand-mark{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -1095,7 +1096,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     </div>
     <div class="card">
       <h2 data-ar="ما الجديد" data-en="What's New" data-fr="Nouveautés" data-it="Novità" data-es="Novedades" data-de="Neuigkeiten" data-tr="Yenilikler">What's New</h2>
-      <div class="ar cat-desc" data-ar="أحدث التحديثات من الجولتين 18 و19: قالب احترافي، نايت مود، صفحة رئيسية جديدة، إصلاح المعامل، تحديثات تلقائية — و7 لغات وإصلاح الشاشات الفارغة." data-en="The latest updates from rounds 18 and 19: a professional template, night mode, a new home page, fixed labs, automatic updates — plus 7 languages and blank-screen fixes." data-fr="Les dernières nouveautés des rondes 18 et 19 : un modèle professionnel, le mode nuit, une nouvelle page d’accueil, des laboratoires corrigés, des mises à jour automatiques — et 7 langues, et la correction des écrans vides." data-it="Gli ultimi aggiornamenti dei round 18 e 19: un modello professionale, la modalità notturna, una nuova home page, laboratori corretti, aggiornamenti automatici — e 7 lingue, e la correzione delle schermate vuote." data-es="Las últimas novedades de las rondas 18 y 19: una plantilla profesional, modo nocturno, una nueva página principal, laboratorios corregidos, actualizaciones automáticas — y 7 idiomas, y la corrección de las pantallas en blanco." data-de="Die neuesten Updates aus den Runden 18 und 19: ein professionelles Template, Nachtmodus, eine neue Startseite, reparierte Labore, automatische Updates — und 7 Sprachen sowie die Behebung leerer Bildschirme." data-tr="18. ve 19. turların en son yenilikleri: profesyonel bir şablon, gece modu, yeni bir ana sayfa, düzeltilmiş laboratuvarlar, otomatik güncellemeler — ve 7 dil ile boş ekran düzeltmeleri.">The latest updates from rounds 18 and 19: a professional template, night mode, a new home page, fixed labs, automatic updates — plus 7 languages and blank-screen fixes.</div>
+      <div class="ar cat-desc" data-ar="أحدث التحديثات: الجولة 33 تضيف امتحانات Network+ التدريبية (120 سؤالًا أصليًا من أهداف N10-009 مع درجة مقياسية) — وقبلها القالب الاحترافي والنايت مود والصفحة الرئيسية الجديدة وإصلاح المعامل والتحديثات التلقائية و7 لغات وإصلاح الشاشات الفارغة." data-en="Latest updates: round 33 adds Network+ practice exams (120 original N10-009 questions with scaled scoring) — earlier rounds brought the professional template, night mode, a new home page, fixed labs, automatic updates, 7 languages and blank-screen fixes." data-fr="Dernières nouveautés : la ronde 33 ajoute les examens pratiques Network+ (120 questions originales N10-009 avec score mis à l’échelle) — les rondes précédentes ont apporté le modèle professionnel, le mode nuit, une nouvelle page d’accueil, des laboratoires corrigés, des mises à jour automatiques, 7 langues et la correction des écrans vides." data-it="Ultimi aggiornamenti: il round 33 aggiunge gli esami di pratica Network+ (120 domande originali N10-009 con punteggio scalato) — i round precedenti hanno portato il modello professionale, la modalità notturna, una nuova home page, laboratori corretti, aggiornamenti automatici, 7 lingue e la correzione degli schermi vuoti." data-es="Últimas novedades: la ronda 33 añade los exámenes de práctica Network+ (120 preguntas originales N10-009 con puntuación escalada) — las rondas anteriores trajeron la plantilla profesional, el modo nocturno, una nueva página principal, laboratorios corregidos, actualizaciones automáticas, 7 idiomas y la corrección de pantallas vacías." data-de="Neueste Updates: Runde 33 fügt Network+-Übungsprüfungen hinzu (120 originale N10-009-Fragen mit skalierter Bewertung) — frühere Runden brachten das professionelle Template, den Nachtmodus, eine neue Startseite, korrigierte Labore, automatische Updates, 7 Sprachen und die Behebung leerer Bildschirme." data-tr="En son güncellemeler: 33. tur Network+ deneme sınavlarını ekler (ölçekli puanlamayla 120 özgün N10-009 sorusu) — önceki turlar profesyonel şablonu, gece modunu, yeni ana sayfayı, düzeltilmiş laboratuvarları, otomatik güncellemeleri, 7 dili ve boş ekran düzeltmelerini getirdi.">Latest updates: round 33 adds Network+ practice exams (120 original N10-009 questions with scaled scoring) — earlier rounds brought the professional template, night mode, a new home page, fixed labs, automatic updates, 7 languages and blank-screen fixes.</div>
       <div class="link-row"><button class="btn" type="button" onclick="showPanel('whatsnew')" data-ar="شاهد الجديد" data-en="See what's new" data-fr="Voir les nouveautés" data-it="Vedi le novità" data-es="Ver novedades" data-de="Neuigkeiten ansehen" data-tr="Yenilikleri gör">See what's new</button></div>
     </div>
     <div class="card cat-card">
@@ -1180,7 +1181,7 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     </div>
     <div class="card cat-card">
       <h2><span class="home-ic"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span data-en="Career path" data-fr="Parcours professionnel" data-it="Percorso di carriera" data-es="Ruta profesional" data-de="Karriereweg" data-tr="Kariyer yolu" data-ar="مسار وظيفي">Career path</span></h2>
-      <div class="cat-badge"><span class="badge" data-en="10 tools" data-fr="10 outils" data-it="10 strumenti" data-es="10 herramientas" data-de="10 Werkzeuge" data-tr="10 araç" data-ar="10 أدوات">10 tools</span></div>
+      <div class="cat-badge"><span class="badge" data-en="9 tools + 1 external" data-fr="9 outils + 1 externe" data-it="9 strumenti + 1 esterno" data-es="9 herramientas + 1 externa" data-de="9 Werkzeuge + 1 extern" data-tr="9 araç + 1 harici" data-ar="9 أدوات + رابط خارجي">9 tools + 1 external</span></div>
       <div class="ar cat-desc" data-en="From choosing your specialization to your first job: CV, interviews, salaries and certs." data-fr="Du choix de votre spécialisation à votre premier emploi : CV, entretiens, salaires et certifications." data-it="Dalla scelta della specializzazione al primo lavoro: CV, colloqui, stipendi e certificazioni." data-es="Desde elegir tu especialización hasta tu primer trabajo: CV, entrevistas, salarios y certificados." data-de="Von der Wahl deiner Spezialisierung bis zum ersten Job: Lebenslauf, Vorstellungsgespräche, Gehälter und Zertifikate." data-tr="Uzmanlığını seçmekten ilk işine kadar: CV, mülakatlar, maaşlar ve sertifikalar." data-ar="من اختيار تخصصك حتى أول عمل: سيرة ذاتية، مقابلات، رواتب، وشهادات.">From choosing your specialization to your first job: CV, interviews, salaries and certs.</div>
       <div class="link-row">
         <button class="btn secondary" type="button" onclick="showPanel('career')" data-en="Career Simulator" data-fr="Simulateur de carrière" data-it="Simulatore di carriera" data-es="Simulador de carrera" data-de="Karriere-Simulator" data-tr="Kariyer Simülatörü" data-ar="محاكي بداية المسار">Career Simulator</button>
@@ -2264,6 +2265,7 @@ Branch South</textarea>
     <div class="card">
       <div class="quiz-meta"><span data-en="Bandwidth Calculator" data-fr="Calculatrice de bande passante" data-it="Calcolatrice larghezza di banda" data-es="Calculadora de ancho de banda" data-de="Bandbreiten-Rechner" data-tr="Bant Genişliği Hesaplayıcı" data-ar="Bandwidth Calculator — حاسبة الباندويث">Bandwidth Calculator</span><span data-en="Approximate estimates" data-tr="Yaklaşık tahminler" data-de="Ungefähre Schätzungen" data-es="Estimaciones aproximadas" data-it="Stime approssimative" data-fr="Estimations approximatives" data-ar="تقديرات تقريبية">Approximate estimates</span></div>
       <div class="ar lab-hint" data-en="Enter the number of devices and services in the office or company, and you will get an estimate of the required bandwidth (download and upload), with a breakdown per service and a recommended internet speed. The figures are estimates based on the typical usage of each service." data-tr="Ofisteki veya şirketteki cihaz ve hizmet sayısını girin; gerekli bant genişliğinin (indirme ve yükleme) bir tahminini, hizmet başına dökümü ve önerilen internet hızıyla birlikte alırsınız. Rakamlar, her hizmetin tipik kullanımına dayalı tahminlerdir." data-de="Gib die Anzahl der Geräte und Dienste im Büro oder Unternehmen ein, und du erhältst eine Schätzung der erforderlichen Bandbreite (Download und Upload), mit einer Aufschlüsselung pro Dienst und einer empfohlenen Internetgeschwindigkeit. Die Zahlen sind Schätzungen auf Basis der typischen Nutzung jedes Dienstes." data-es="Introduce el número de dispositivos y servicios en la oficina o empresa, y obtendrás una estimación del ancho de banda necesario (descarga y subida), con un desglose por servicio y una velocidad de internet recomendada. Las cifras son estimaciones basadas en el uso típico de cada servicio." data-it="Inserisci il numero di dispositivi e servizi nell&#x27;ufficio o nell&#x27;azienda, e otterrai una stima della larghezza di banda richiesta (download e upload), con un dettaglio per servizio e una velocità internet consigliata. Le cifre sono stime basate sull&#x27;uso tipico di ogni servizio." data-fr="Saisissez le nombre d&#x27;appareils et de services dans le bureau ou l&#x27;entreprise, et vous obtiendrez une estimation de la bande passante requise (téléchargement et envoi), avec un détail par service et une vitesse internet recommandée. Les chiffres sont des estimations basées sur l&#x27;usage typique de chaque service." data-ar="اكتب عدد الأجهزة والخدمات في المكتب أو الشركة، وستحصل على تقدير للباندويث المطلوبة (تحميل ورفع) مع تفصيل لكل خدمة وترشيح لسرعة الإنترنت المناسبة. الأرقام تقديرات مبنية على الاستخدام النموذجي لكل خدمة.">Enter the number of devices and services in the office or company, and you will get an estimate of the required bandwidth (download and upload), with a breakdown per service and a recommended internet speed. The figures are estimates based on the typical usage of each service.</div>
+      <div class="ar lab-hint" data-en="Per-service rates used here (HD call ≈ 2.5 Mbps each way, 4K streaming ≈ 20 Mbps download, +20% headroom) are planning estimates (Dec 2026) based on typical streaming/call bitrates — your real need varies by app, quality and codec." data-ar="معدلات كل خدمة المستخدمة هنا (مكالمة HD ≈ 2.5 ميجابت في كل اتجاه، بث 4K ≈ 20 ميجابت تحميل، +20% هامش أمان) هي تقديرات تخطيطية (ديسمبر 2026) مبنية على معدلات البث والمكالمات المعتادة — احتياجك الفعلي يختلف حسب التطبيق والجودة والترميز." data-fr="Les débits par service utilisés ici (appel HD ≈ 2,5 Mbps dans chaque sens, streaming 4K ≈ 20 Mbps en téléchargement, +20 % de marge) sont des estimations de planification (déc. 2026) basées sur les débits typiques de streaming/appels — votre besoin réel varie selon l’application, la qualité et le codec." data-it="Le velocità per servizio usate qui (chiamata HD ≈ 2,5 Mbps in ogni direzione, streaming 4K ≈ 20 Mbps in download, +20% di margine) sono stime di pianificazione (dic. 2026) basate sui bitrate tipici di streaming/chiamate — il tuo bisogno reale varia per app, qualità e codec." data-es="Las velocidades por servicio usadas aquí (llamada HD ≈ 2,5 Mbps en cada dirección, streaming 4K ≈ 20 Mbps de descarga, +20 % de margen) son estimaciones de planificación (dic. 2026) basadas en bitrates típicos de streaming/llamadas — tu necesidad real varía según la app, la calidad y el códec." data-de="Die hier verwendeten Raten pro Dienst (HD-Anruf ≈ 2,5 Mbps in jede Richtung, 4K-Streaming ≈ 20 Mbps Download, +20 % Reserve) sind Planungsschätzungen (Dez. 2026) auf Basis typischer Streaming-/Anruf-Bitraten — dein tatsächlicher Bedarf hängt von App, Qualität und Codec ab." data-tr="Burada kullanılan hizmet başına hızlar (HD görüşme her yönde ≈ 2,5 Mbps, 4K akış ≈ 20 Mbps indirme, +%20 pay) tipik akış/görüşme bit hızlarına dayanan planlama tahminleridir (Ara. 2026) — gerçek ihtiyacınız uygulamaya, kaliteye ve kodeke göre değişir.">Per-service rates used here (HD call ≈ 2.5 Mbps each way, 4K streaming ≈ 20 Mbps download, +20% headroom) are planning estimates (Dec 2026) based on typical streaming/call bitrates — your real need varies by app, quality and codec.</div>
       <div class="row">
         <div><label data-en="Browsing PCs" data-tr="Gezinti PC&#x27;leri" data-de="Surf-PCs" data-es="PC de navegación" data-it="PC per navigazione" data-fr="PC de navigation" data-ar="أجهزة تصفح وبريد — Browsing PCs">Browsing PCs</label><input id="bwBrowsing" type="number" min="0" value="10"></div>
         <div><label data-en="Simultaneous HD video calls" data-tr="Eş zamanlı HD görüntülü görüşmeler" data-de="Gleichzeitige HD-Videoanrufe" data-es="Videollamadas HD simultáneas" data-it="Videochiamate HD simultanee" data-fr="Appels vidéo HD simultanés" data-ar="مكالمات فيديو HD في نفس الوقت">Simultaneous HD video calls</label><input id="bwCalls" type="number" min="0" value="3"></div>
@@ -6870,6 +6872,28 @@ function r22LoadTicket(i) {
   if (ex) { ex.style.display = rec.done ? 'block' : 'none'; if (rec.done) ex.innerHTML = '<b>' + (r22T() ? 'الشرح:' : 'Explanation:') + '</b> ' + r22Esc(r22T() ? t.explainAr : t.explain); }
   r22RenderTickets(); r22RenderDevices(); r22RenderMap(); r22RenderScore();
 }
+function r22RenderLang() {
+  if (!r22State) return;
+  var t = R22_TICKETS[r22TicketIdx]; if (!t) return;
+  var title = document.getElementById('r22TicketTitle');
+  if (title) title.textContent = (r22T() ? 'تذكرة ' : 'Ticket ') + (r22TicketIdx + 1) + ': ' + (r22T() ? t.titleAr : t.title);
+  var story = document.getElementById('r22TicketStory');
+  if (story) story.textContent = r22T() ? t.storyAr : t.story;
+  var sym = document.getElementById('r22TicketSym');
+  if (sym) sym.textContent = r22T() ? t.symAr : t.sym;
+  var dw = document.getElementById('r22Diag');
+  if (dw) {
+    var d = '';
+    t.diag.forEach(function (opt, j) { d += '<button class="opt" type="button" onclick="r22PickDiag(' + j + ')">' + r22Esc(r22T() ? t.diagAr[j] : opt) + '</button>'; });
+    dw.innerHTML = d;
+    if (r22DiagDone) dw.querySelectorAll('.opt').forEach(function (b, k) { b.disabled = true; if (k === t.diagOk) b.classList.add('correct'); });
+  }
+  var ex = document.getElementById('r22Explain');
+  if (ex && ex.style.display !== 'none') ex.innerHTML = '<b>' + (r22T() ? 'الشرح:' : 'Explanation:') + '</b> ' + r22Esc(r22T() ? t.explainAr : t.explain);
+  var wk = document.getElementById('r22Walk');
+  if (wk && wk.style.display !== 'none' && wk.innerHTML) r22ShowWalk();
+  r22RenderTickets(); r22RenderScore();
+}
 function r22SelectDevice(name) {
   r22Ctx = { dev: name, mode: 'user', iface: null, pool: null };
   r22Print(['', '-- ' + (r22T() ? 'انتقلت إلى ' : 'Switched to ') + name + ' — ' + (r22T() ? 'اكتب help لعرض الأوامر.' : 'type help for commands.')], 't-dim');
@@ -9143,6 +9167,9 @@ function simPickDiag(j) {
   c.fix.forEach(function (opt, k) { f += '<button class="opt" type="button" onclick="simPickFix(' + k + ')">' + (currentLang === 'ar' ? opt : (currentLang === 'it' && SIM_CASES_IT[simIdx] && SIM_CASES_IT[simIdx].fixIt ? SIM_CASES_IT[simIdx].fixIt[k] : ((c.fixEn && c.fixEn[k]) || opt))) + '</button>'; });
   document.getElementById('simFix').innerHTML = f;
   document.getElementById('simFixWrap').style.display = 'block';
+  var fw = document.getElementById('simFixWrap');
+  fw.scrollIntoView({ block: 'center', behavior: 'instant' });
+  setTimeout(function () { fw.scrollIntoView({ block: 'center', behavior: 'instant' }); }, 450);
 }
 function simPickFix(j) {
   if (simFixDone) return;
@@ -9156,12 +9183,16 @@ function simPickFix(j) {
     if (k === c.fixOk) b.classList.add('correct');
     if (k === j && k !== c.fixOk) b.classList.add('wrong');
   });
-  if (j === c.fixOk) { s.correct++; simPrint(t7('Correct fix! +10 points', 'حل صحيح! +10 نقاط')); } else { simPrint(t7('This fix does not solve the cause — the correct fix is highlighted in green.', 'هذا الحل لا يعالج السبب — الحل الصحيح مظلل بالأخضر.'), 'err'); }
+  var fixOkPick = j === c.fixOk;
+  var fixMsg = fixOkPick ? t7('Correct fix! +10 points', 'حل صحيح! +10 نقاط') : t7('This fix does not solve the cause — the correct fix is highlighted in green.', 'هذا الحل لا يعالج السبب — الحل الصحيح مظلل بالأخضر.');
+  if (fixOkPick) { s.correct++; simPrint(fixMsg); } else { simPrint(fixMsg, 'err'); }
   saveSim(s); updateSimScore();
   var ex = document.getElementById('simExplain');
-  ex.innerHTML = '<b>' + (t7('Explanation:', 'الشرح:')) + '</b> ' + (currentLang === 'ar' ? c.explain : (currentLang === 'it' && SIM_CASES_IT[simIdx] && SIM_CASES_IT[simIdx].explainIt ? SIM_CASES_IT[simIdx].explainIt : (c.explainEn || c.explain)));
+  ex.innerHTML = '<span class="' + (fixOkPick ? 'fb-ok' : 'fb-bad') + '">' + fixMsg + '</span><span class="fb-why"><b>' + (t7('Explanation:', 'الشرح:')) + '</b> ' + (currentLang === 'ar' ? c.explain : (currentLang === 'it' && SIM_CASES_IT[simIdx] && SIM_CASES_IT[simIdx].explainIt ? SIM_CASES_IT[simIdx].explainIt : (c.explainEn || c.explain))) + '</span>';
   ex.style.display = 'block';
   document.getElementById('simNext').style.display = 'block';
+  ex.scrollIntoView({ block: 'center', behavior: 'instant' });
+  setTimeout(function () { ex.scrollIntoView({ block: 'center', behavior: 'instant' }); }, 450);
 }
 function simNextCase() { simLoad((simIdx + 1) % SIM_CASES.length); }
 
@@ -11614,16 +11645,17 @@ function nocRenderActive() {
 }
 function nocAddMins(id, m) { nocState.mins[id] = (nocState.mins[id] || 0) + m; }
 function nocAddScore(id, p) { nocState.score[id] = Math.max(0, (nocState.score[id] || 0) + p); }
+function nocShowMsg(m) { if (!m) return; m.scrollIntoView({ block: 'center', behavior: 'instant' }); setTimeout(function () { m.scrollIntoView({ block: 'center', behavior: 'instant' }); }, 450); }
 function nocDiag(id, idx, btn) {
   var tk = nocTicketById(id); if (!tk || nocState.diagOk[id]) return;
   if (idx === tk.diagOk) {
     nocState.diagOk[id] = true; nocAddScore(id, 30); nocSave(nocState);
     nocRenderAll();
-    var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Correct diagnosis +30 — now pick the fix.', 'تشخيص صحيح +30 — الآن اختر الحل.');
+    var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Correct diagnosis +30 — now pick the fix.', 'تشخيص صحيح +30 — الآن اختر الحل.'); nocShowMsg(m);
   } else {
     nocAddMins(id, 10); nocSave(nocState); nocRenderAll();
     if (btn) btn.classList.add('wrong');
-    var m2 = document.getElementById('nocMsg'); if (m2) m2.textContent = t7('Wrong diagnosis — +10 min. Re-read the symptoms.', 'تشخيص خاطئ — +10 دقائق. أعد قراءة الأعراض.');
+    var m2 = document.getElementById('nocMsg'); if (m2) m2.textContent = t7('Wrong diagnosis — +10 min. Re-read the symptoms.', 'تشخيص خاطئ — +10 دقائق. أعد قراءة الأعراض.'); nocShowMsg(m2);
   }
 }
 function nocFix(id, idx, btn) {
@@ -11631,11 +11663,11 @@ function nocFix(id, idx, btn) {
   if (idx === tk.fixOk) {
     nocState.fixOk[id] = true; nocAddScore(id, 50); nocSave(nocState);
     nocRenderAll();
-    var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Correct fix +50 — now verify with a live ping.', 'حل صحيح +50 — الآن تحقق بـ ping مباشر.');
+    var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Correct fix +50 — now verify with a live ping.', 'حل صحيح +50 — الآن تحقق بـ ping مباشر.'); nocShowMsg(m);
   } else {
     nocAddMins(id, 10); nocSave(nocState); nocRenderAll();
     if (btn) btn.classList.add('wrong');
-    var m2 = document.getElementById('nocMsg'); if (m2) m2.textContent = t7('Wrong fix — +10 min. Check the hints.', 'حل خاطئ — +10 دقائق. راجع التلميحات.');
+    var m2 = document.getElementById('nocMsg'); if (m2) m2.textContent = t7('Wrong fix — +10 min. Check the hints.', 'حل خاطئ — +10 دقائق. راجع التلميحات.'); nocShowMsg(m2);
   }
 }
 function nocVerify(id) {
@@ -11648,12 +11680,12 @@ function nocVerify(id) {
     term.innerHTML = '<span class="ok">' + nocEsc(tk.verify.src + '> ping ' + tk.verify.dst) + '\nReply from ' + tk.verify.dst + ': bytes=32 time<1ms TTL=128\nReply from ' + tk.verify.dst + ': bytes=32 time<1ms TTL=128\nReply from ' + tk.verify.dst + ': bytes=32 time<1ms TTL=128\nReply from ' + tk.verify.dst + ': bytes=32 time<1ms TTL=128\n\nPing statistics: Sent = 4, Received = 4, Lost = 0 (0% loss)</span>';
     if (!nocState.solved[id]) { nocState.solved[id] = true; nocAddScore(id, 20); }
     nocSave(nocState); nocRenderAll();
-    var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Verified +20 — ticket solved.', 'تم التحقق بنجاح +20 — التذكرة محلولة.');
+    var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Verified +20 — ticket solved.', 'تم التحقق بنجاح +20 — التذكرة محلولة.'); nocShowMsg(m);
   } else {
     nocAddMins(id, 5); nocSave(nocState);
     term.innerHTML = '<span class="bad">' + nocEsc(tk.verify.src + '> ping ' + tk.verify.dst) + '\nRequest timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics: Sent = 4, Received = 0, Lost = 4 (100% loss) — the fault is still there. Diagnose and fix it first.</span>';
     nocRenderAll();
-    var m2 = document.getElementById('nocMsg'); if (m2) m2.textContent = t7('Fault still present — +5 min. Diagnose and fix first.', 'ما زال العطل موجودًا — +5 دقائق. شخّص وأصلح أولًا.');
+    var m2 = document.getElementById('nocMsg'); if (m2) m2.textContent = t7('Fault still present — +5 min. Diagnose and fix first.', 'ما زال العطل موجودًا — +5 دقائق. شخّص وأصلح أولًا.'); nocShowMsg(m2);
   }
   var act = document.getElementById('nocActive');
   if (act) { var card = act.querySelector('.card'); if (card) card.appendChild(term); }
@@ -11664,14 +11696,14 @@ function nocHint(id) {
   if (used >= tk.hints.length) return;
   nocState.hints[id] = used + 1; nocAddScore(id, -5); nocAddMins(id, 5); nocSave(nocState);
   nocRenderAll();
-  var m = document.getElementById('nocMsg'); if (m) m.textContent = currentLang === 'ar' ? 'تلميح ' + (used + 1) + ' من ' + tk.hints.length + ' (−5، +5 دقائق).' : 'Hint ' + (used + 1) + ' of ' + tk.hints.length + ' (−5, +5 min).';
+  var m = document.getElementById('nocMsg'); if (m) m.textContent = currentLang === 'ar' ? 'تلميح ' + (used + 1) + ' من ' + tk.hints.length + ' (−5، +5 دقائق).' : 'Hint ' + (used + 1) + ' of ' + tk.hints.length + ' (−5, +5 min).'; nocShowMsg(m);
 }
 function nocEscalate(id) {
   var tk = nocTicketById(id); if (!tk) return;
   if (nocState.esc[id]) return;
   nocState.esc[id] = true; nocAddMins(id, 15); nocSave(nocState);
   nocRenderAll();
-  var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Escalated (+15 min) — the full solution is shown below for learning; the ticket stays open in your name.', 'تم التصعيد (+15 دقيقة) — ظهر الحل الكامل أدناه للتعلم، والتذكرة ما زالت مفتوحة باسمك.');
+  var m = document.getElementById('nocMsg'); if (m) m.textContent = t7('Escalated (+15 min) — the full solution is shown below for learning; the ticket stays open in your name.', 'تم التصعيد (+15 دقيقة) — ظهر الحل الكامل أدناه للتعلم، والتذكرة ما زالت مفتوحة باسمك.'); nocShowMsg(m);
   /* Escalation reveals the walkthrough for learning without solving it. */
   var s = nocState; s.solved[id] = s.solved[id] || false;
 }
@@ -11811,7 +11843,7 @@ function ntEntSetActive(id) {
    Exam costs are approximate list prices (USD) and salaries are approximate
    monthly ranges — all labelled approximate in the UI. */
 var ROADMAP = [
-  { id: 'aplus', name: 'CompTIA A+', tag: 'البداية — الدعم الفني', tagEn: 'The start — technical support', study: '⁦2–3⁩ أشهر', studyEn: '2–3 months', exam: 'اختباران (⁦220-1201⁩ و ⁦220-1202⁩) — ${certAplus} لكل اختبار (الإجمالي ${certAplusTotal})', examEn: 'Two exams (220-1201 and 220-1202) — ${certAplus} per exam (${certAplusTotal} total)', jobs: 'فني دعم فني / Help Desk / IT Support', jobsEn: 'Technical support technician / Help Desk / IT Support', eg: 'من ⁦{b0min}⁩ إلى ⁦{b3max}⁩ جنيه (سلّم حسب الخبرة)', egEn: 'from {b0min} to {b3max} EGP (ladder by experience)', gulf: 'من ⁦{saEntryMin}⁩ إلى ⁦{saEntryMax}⁩ ر.س', gulfEn: 'from {saEntryMin} to {saEntryMax} SAR', desc: 'أفضل بداية لمن يريد دخول مجال الدعم الفني: العتاد، أنظمة التشغيل، الشبكات الأساسية، والتعامل مع المستخدمين. لا تتطلب خبرة سابقة. في إعلانات مصر (نوفمبر 2026) الشهادات «مفضّلة» لا «إلزامية». تحذير: {certAplusTotal} دولارًا لامتحاني A+ تعادل عدة أشهر من مرتب بداية مصري — لا تدفع قبل أن تتأكد أن إعلاناتك المستهدفة تطلبها فعلًا.', descEn: 'The best start for anyone wanting to enter technical support: hardware, operating systems, basic networking, and dealing with users. No prior experience required. In Egypt ads (Nov 2026) certificates are "preferred", not "required". Warning: ${certAplusTotal} for both A+ exams equals several months of an Egyptian starting salary — do not pay before checking that your target ads actually ask for it.' },
+  { id: 'aplus', name: 'CompTIA A+', tag: 'البداية — الدعم الفني', tagEn: 'The start — technical support', study: '⁦2–3⁩ أشهر', studyEn: '2–3 months', exam: 'اختباران (⁦220-1201⁩ و ⁦220-1202⁩) — ${certAplus} لكل اختبار (الإجمالي ${certAplusTotal})', examEn: 'Two exams (220-1201 and 220-1202) — ${certAplus} per exam (${certAplusTotal} total)', jobs: 'فني دعم فني / Help Desk / IT Support', jobsEn: 'Technical support technician / Help Desk / IT Support', eg: 'من ⁦{b0min}⁩ إلى ⁦{b3max}⁩ جنيه (سلّم حسب الخبرة)', egEn: 'from {b0min} to {b3max} EGP (ladder by experience)', gulf: 'من ⁦{saEntryMin}⁩ إلى ⁦{saEntryMax}⁩ ر.س', gulfEn: 'from {saEntryMin} to {saEntryMax} SAR', desc: 'أفضل بداية لمن يريد دخول مجال الدعم الفني: العتاد، أنظمة التشغيل، الشبكات الأساسية، والتعامل مع المستخدمين. لا تتطلب خبرة سابقة. في إعلانات مصر (نوفمبر 2026) الشهادات «مفضّلة» لا «إلزامية». تحذير: إجمالي {certAplusTotal} دولارًا لامتحاني A+ يعادل عدة أشهر من مرتب بداية مصري — لا تدفع قبل أن تتأكد أن إعلاناتك المستهدفة تطلبها فعلًا.', descEn: 'The best start for anyone wanting to enter technical support: hardware, operating systems, basic networking, and dealing with users. No prior experience required. In Egypt ads (Nov 2026) certificates are "preferred", not "required". Warning: the ${certAplusTotal} total for both A+ exams equals several months of an Egyptian starting salary — do not pay before checking that your target ads actually ask for it.' },
   { id: 'netplus', name: 'CompTIA Network+', tag: 'أساسيات الشبكات', tagEn: 'Networking basics', study: '⁦2–3⁩ أشهر', studyEn: '2–3 months', exam: 'اختبار واحد (N⁦10-009⁩) — ${certNetplus}', examEn: 'One exam (N10-009) — ${certNetplus}', jobs: 'فني شبكات / NOC Technician', jobsEn: 'Network technician / NOC Technician', eg: 'من ⁦{b0min}⁩ إلى ⁦{b3max}⁩ جنيه (سلّم حسب الخبرة)', egEn: 'from {b0min} to {b3max} EGP (ladder by experience)', gulf: 'من ⁦{saEntryMin}⁩ إلى ⁦{saEntryMax}⁩ ر.س', gulfEn: 'from {saEntryMin} to {saEntryMax} SAR', desc: 'تغطي أساسيات الشبكات بعمق: البروتوكولات، التوجيه والتبديل، الشبكات اللاسلكية، وأمن الشبكات. تأتي بعد A+ في التسلسل المتفق عليه (A+ ← Network+ ← Security+)، وCCNA بديل عنها إن كان هدفك الشبكات تحديدًا. لا يوجد نطاق مرتب موثّق خاص بحامل Network+ في إعلانات نوفمبر 2026 — النطاق أعلاه هو نطاق الدعم الداخلي.', descEn: 'Covers networking basics in depth: protocols, routing and switching, wireless networks, and network security. It comes after A+ in the agreed sequence (A+ → Network+ → Security+); CCNA is an alternative if your target is networking specifically. No verified salary range specific to Network+ holders was found in the Nov 2026 ads — the range above is the internal support range.' },
   { id: 'ccna', name: 'CCNA 200-301', tag: 'الشهادة الأهم لمهندس الشبكات', tagEn: 'The most important certificate for a network engineer', study: '⁦3–6⁩ أشهر', studyEn: '3–6 months', exam: 'اختبار واحد ⁦(200-301)⁩ — ${certCcna} — v⁦1.1⁩ آخر اختبار 2 فبراير 2027، وv⁦2.0⁩ من 3 فبراير 2027 — تأكد من السعر عند الحجز في Pearson VUE', examEn: 'One exam (200-301) — ${certCcna} — v1.1 last test 2 Feb 2027, v2.0 from 3 Feb 2027 — verify the price at Pearson VUE booking', jobs: 'مهندس شبكات / مسؤول شبكات / Network Administrator', jobsEn: 'Network engineer / network administrator / Network Administrator', eg: 'من ⁦{b0min}⁩ إلى ⁦{b3max}⁩ جنيه (سلّم حسب الخبرة)', egEn: 'from {b0min} to {b3max} EGP (ladder by experience)', gulf: 'من ⁦{saMin}⁩ إلى ⁦{saMax}⁩ ر.س', gulfEn: 'from {saMin} to {saMax} SAR', desc: 'الشهادة الأكثر طلبًا لوظائف الشبكات: Subnetting و VLANs والتوجيه و OSPF والأمان والأتمتة. هذا التطبيق كله مبني لتدريبك عليها. أدوار مهندس الشبكات في الإعلانات تطلب عادة CCNA وخبرة ⁦3+⁩ سنوات، ولا يوجد نطاق مرتب موثّق خاص بمهندس شبكات مبتدئ في إعلانات نوفمبر 2026 — النطاق أعلاه هو نطاق الدعم الداخلي، ونطاق الخليج من إعلان الرياض (خبرة +سنة).', descEn: 'The most in-demand certificate for networking jobs: Subnetting, VLANs, routing, OSPF, security and automation. This whole app is built to train you for it. Network-engineer roles in the ads usually require CCNA and 3+ years of experience, and no verified salary range specific to a junior network engineer was found in the Nov 2026 ads — the range above is the internal support range, and the Gulf range is from the Riyadh ad (1+ year experience).' },
   { id: 'ccnp', name: 'CCNP Enterprise', tag: 'المستوى الاحترافي', tagEn: 'The professional level', study: '⁦6–12⁩ شهرًا', studyEn: '6–12 months', exam: 'اختبار Core ‏$⁦{certCcnpCore} +⁩ اختبار Concentration ‏${certCcnpConc}', examEn: 'Core exam ${certCcnpCore} + Concentration exam ${certCcnpConc}', jobs: 'مهندس شبكات أول / Senior Network Engineer', jobsEn: 'Senior network engineer / Senior Network Engineer', eg: 'لا يوجد رقم موثق بتاريخ — راجع الإعلانات الحالية', egEn: 'No verified dated figure — check current ads', gulf: 'لا يوجد رقم موثق بتاريخ — راجع الإعلانات الحالية', gulfEn: 'No verified dated figure — check current ads', desc: 'للمحترفين: تصميم وتنفيذ شبكات المؤسسات الكبيرة، التوجيه المتقدم، وخدمات البنية التحتية. تتطلب خبرة عملية ويفضل الحصول على CCNA أولًا. لا توجد بيانات موثّقة عن مرتبات CCNP لحديث التخرج في بحثنا.', descEn: 'For professionals: designing and implementing large enterprise networks, advanced routing, and infrastructure services. Requires hands-on experience, and getting CCNA first is preferred. No verified data on CCNP salaries for fresh graduates was found in our research.' }
@@ -12181,6 +12213,7 @@ function applyLang(lang) {
     if (__bs && typeof loadScores === 'function') { var __s = loadScores(); __bs.textContent = (t7('Score: ', 'النتيجة: ')) + '\u2066' + __s.binary.correct + ' / ' + __s.binary.total + (__s.binary.total ? ' (' + pctOf(__s.binary.correct, __s.binary.total) + '%)' : '') + '\u2069'; }
     if (typeof trainerUpdateLabels === 'function') trainerUpdateLabels();
     if (typeof nocRenderAll === 'function') nocRenderAll();
+    try { if (typeof r22RenderLang === 'function') r22RenderLang(); } catch (e) {}
   } catch (e) {}
   try { if (typeof window.amrStatsRender === 'function') window.amrStatsRender(); } catch (e) {}
   try { if (typeof fbRenderAccount === 'function') fbRenderAccount(); } catch (e) {}
@@ -14894,7 +14927,7 @@ function secTabMsg(msg, isErr) {
   el.style.display = 'block';
   el.textContent = msg;
   el.style.color = isErr ? 'var(--bad)' : 'var(--good)';
-  if (el.offsetParent) el.scrollIntoView({ block: 'center', behavior: 'auto' });
+  if (el.offsetParent) el.scrollIntoView({ block: 'center', behavior: 'instant' });
 }
 function secRenderSecurity() {
   if (typeof document === 'undefined') return;
@@ -15422,7 +15455,7 @@ function cfggenMarkErrors(errors) {
     first.focus({ preventScroll: true });
   } else {
     var ee = document.getElementById('cfggenErr');
-    if (ee) ee.scrollIntoView({ block: 'center', behavior: 'auto' });
+    if (ee) ee.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
 }
 function cfggenCopySection(k, btn) {
@@ -17450,7 +17483,7 @@ var CAREER_STAGES = [
         { ar: "PortfolioDive — خارطة 90 يومًا لدعم فني (PDF مجاني): 12 أسبوعًا، ⁦8–10⁩ ساعات/أسبوع، 5 مختبرات، معمل منزلي، توثيق على GitHub، 10 سيناريوهات مقابلة.", en: "PortfolioDive — a 90-day IT support roadmap (free PDF): 12 weeks, 8–10 h/week, 5 labs, a home lab, GitHub documentation, 10 interview scenarios." }
       ] },
       { notes: [
-        { kind: "note", ar: "قرار الشهادة (اقتصادي): لا تدفع {certAplusTotal} دولارًا لـ A+ كاملة دفعة واحدة إن كانت ميزانيتك محدودة — البديل المجتمعي المتكرر: Messer مجانًا + امتحانات Dion التجريبية، وقدّم وأنت تدرس (كثير من Help Desks يوظفون بامتحان Core 1 ناجح والثاني محجوز — وفق أدلة 2026). وإن كان هدفك الشبكات حصرًا، فكّر في تخطّي A+ إلى CCNA ({certCcna} دولار، امتحان واحد) — لكن تذكّر أن CCNA v⁦1.1⁩ تنتهي 2 فبراير 2027، فمن يبدأ الآن سيجلس غالبًا v⁦2.0⁩ — وتأكد من السعر عند الحجز في Pearson VUE.", en: "Cert decision (economics): do not pay ${certAplusTotal} for full A+ at once if your budget is tight — the recurring community alternative: Messer free + Dion practice exams, and apply WHILE studying (many help desks hire with Core 1 passed and Core 2 booked — per 2026 guides). If your target is networking only, consider skipping A+ to CCNA (${certCcna}, one exam) — but remember CCNA v1.1 ends 2 Feb 2027, so anyone starting now will most likely sit v2.0 — and verify the price at Pearson VUE booking." },
+        { kind: "note", ar: "قرار الشهادة (اقتصادي): لا تدفع إجمالي {certAplusTotal} دولارًا لامتحاني A+ دفعة واحدة إن كانت ميزانيتك محدودة — البديل المجتمعي المتكرر: Messer مجانًا + امتحانات Dion التجريبية، وقدّم وأنت تدرس (كثير من Help Desks يوظفون بامتحان Core 1 ناجح والثاني محجوز — وفق أدلة 2026). وإن كان هدفك الشبكات حصرًا، فكّر في تخطّي A+ إلى CCNA ({certCcna} دولار، امتحان واحد) — لكن تذكّر أن CCNA v⁦1.1⁩ تنتهي 2 فبراير 2027، فمن يبدأ الآن سيجلس غالبًا v⁦2.0⁩ — وتأكد من السعر عند الحجز في Pearson VUE.", en: "Cert decision (economics): do not pay the ${certAplusTotal} total for both A+ exams at once if your budget is tight — the recurring community alternative: Messer free + Dion practice exams, and apply WHILE studying (many help desks hire with Core 1 passed and Core 2 booked — per 2026 guides). If your target is networking only, consider skipping A+ to CCNA (${certCcna}, one exam) — but remember CCNA v1.1 ends 2 Feb 2027, so anyone starting now will most likely sit v2.0 — and verify the price at Pearson VUE booking." },
         { kind: "warn", ar: "خطأ شائع: تخطّي أساسيات الشبكات — دون عناوين IP وDNS وDHCP والمنافذ والتوجيه وNAT والجدران النارية، يصبح التشخيص تخمينًا.", en: "Common mistake: skipping networking fundamentals — without IP addressing, DNS, DHCP, ports, routing, NAT and firewalls, troubleshooting becomes guesswork." }
       ] }
     ],
@@ -19089,15 +19122,14 @@ if (typeof document !== 'undefined') { try { secInit(); } catch (e) {} }
       try {
         var st = document.querySelector('[data-amr-stats-status]');
         if (!st) return;
-        var r = st.getBoundingClientRect();
-        if (r.top >= 0 && r.bottom <= (window.innerHeight || 800)) return;
-        st.scrollIntoView({ block: 'center', behavior: 'auto' });
+        st.scrollIntoView({ block: 'center', behavior: 'instant' });
       } catch (e) {}
     };
     go();
-    setTimeout(go, 500);
-    setTimeout(go, 1100);
-    setTimeout(go, 1700);
+    setTimeout(go, 300);
+    setTimeout(go, 800);
+    setTimeout(go, 1400);
+    setTimeout(go, 2200);
   }
   function refreshFromCloud() {
     var settled = false;
@@ -19435,8 +19467,8 @@ render();
     while (visA && document.contains(visA) && !visA.getClientRects().length) visA = visA.parentElement;
     if (visA && document.contains(visA) && visA !== document.body) visA.insertAdjacentElement('afterend', d);
     else { d.style.cssText += ';position:fixed;left:12px;right:12px;bottom:70px;z-index:9999;text-align:center'; document.body.appendChild(d); }
-    d.scrollIntoView({ block: 'center', behavior: 'auto' });
-    [600, 1300].forEach(function (ms) { setTimeout(function () { var r = d.getBoundingClientRect(); if (r.height && (r.top < 0 || r.bottom > innerHeight)) d.scrollIntoView({ block: 'center', behavior: 'auto' }); }, ms); });
+    d.scrollIntoView({ block: 'center', behavior: 'instant' });
+    [600, 1300].forEach(function (ms) { setTimeout(function () { var r = d.getBoundingClientRect(); if (r.height && (r.top < 0 || r.bottom > innerHeight)) d.scrollIntoView({ block: 'center', behavior: 'instant' }); }, ms); });
     setTimeout(function () { d.remove(); }, 8000);
     return d;
   }
@@ -19477,7 +19509,7 @@ render();
       var visB = btn;
       while (visB && document.contains(visB) && !visB.getClientRects().length) visB = visB.parentElement;
       if (visB && document.contains(visB) && visB !== document.body) visB.insertAdjacentElement('afterend', d); else document.body.appendChild(d);
-      d.scrollIntoView({ block: 'center', behavior: 'auto' });
+      d.scrollIntoView({ block: 'center', behavior: 'instant' });
       ok.focus({ preventScroll: true });
     });
   };
@@ -19504,7 +19536,7 @@ render();
       var visC = btn;
       while (visC && document.contains(visC) && !visC.getClientRects().length) visC = visC.parentElement;
       if (visC && document.contains(visC) && visC !== document.body) visC.insertAdjacentElement('afterend', d); else document.body.appendChild(d);
-      d.scrollIntoView({ block: 'center', behavior: 'auto' });
+      d.scrollIntoView({ block: 'center', behavior: 'instant' });
       inp.select();
     });
   };
