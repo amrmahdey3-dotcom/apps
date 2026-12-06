@@ -904,6 +904,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .amr-lang-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(min-width:900px){header .brand-mark{width:64px;height:64px}}
 </style>
+<style>html,body{overflow-anchor:none}</style>
 </head>
 <body>
 <div class="amui-portal-btn" style="background:var(--portal-bg);color:var(--hero-gold);text-align:center;padding:0 12px;font:600 16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="index.html" style="color:var(--hero-gold);text-decoration:none" data-en="← Portal" data-fr="← Portail" data-it="← Portale" data-es="← Portal" data-de="← Portal" data-tr="← Portal" data-ar="البوابة →">← Portal</a></div>
@@ -12253,16 +12254,17 @@ function openLangMenu(){
   if (r.left + dx < 8) dx = 8 - r.left;
   m.style.transform = dx ? ('translateX(' + dx + 'px)') : '';
   var cur = m.querySelector('.on') || langMenuItems()[0];
-  if (cur) cur.focus();
+  if (cur) cur.focus({preventScroll:true});
 }
 function closeLangMenu(refocus){
   var m = document.getElementById('langMenu'), b = document.getElementById('langBtn');
   if (!m || !b || m.hidden) return;
   m.hidden = true; b.setAttribute('aria-expanded', 'false'); m.style.transform = '';
-  if (refocus) b.focus();
+  if (refocus) b.focus({preventScroll:true});
 }
-function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) openLangMenu(); else closeLangMenu(false); }
-function selectLangMenu(l){ setLang7(l); closeLangMenu(false); }
+function toggleLangMenu(ev){ if (ev) ev.stopPropagation(); var m = document.getElementById('langMenu'); if (!m) return; if (m.hidden) amrKeepScroll(openLangMenu); else closeLangMenu(false); }
+function amrKeepScroll(fn){var y=window.scrollY;fn();var live=true;var fix=function(){if(live&&window.scrollY!==y)window.scrollTo({top:y,behavior:'instant'});};var stop=function(){live=false;};addEventListener('wheel',stop,{once:true,passive:true});addEventListener('touchmove',stop,{once:true,passive:true});requestAnimationFrame(function(){requestAnimationFrame(fix);});setTimeout(fix,350);setTimeout(fix,900);setTimeout(fix,1500);setTimeout(function(){removeEventListener('wheel',stop);removeEventListener('touchmove',stop);},1550);}
+function selectLangMenu(l){ amrKeepScroll(function(){ setLang7(l); closeLangMenu(false); }); }
 document.addEventListener('click', function(ev){ var w = (ev.target && ev.target.closest) ? ev.target.closest('.lang-wrap') : null; if (!w) closeLangMenu(false); });
 document.addEventListener('keydown', function(ev){
   var m = document.getElementById('langMenu'); if (!m || m.hidden) return;
@@ -12273,7 +12275,7 @@ document.addEventListener('keydown', function(ev){
     var idx = items.indexOf(document.activeElement);
     if (idx < 0) idx = (ev.key === 'ArrowDown') ? -1 : 0;
     var next = (ev.key === 'ArrowDown') ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
-    items[next].focus();
+    items[next].focus({preventScroll:true});
   }
 });
 function setLang7(l) { applyLang(l); }
@@ -19561,7 +19563,7 @@ x.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;display:fle
 [['cvbExportDocx','Word (.docx)','Word (.docx)'],['cvbPrint','PDF / طباعة','Print / PDF']].forEach(function(a){var k=D.createElement('button');
 k.type='button';k.className='btn gold';k.style.flex='1';k.textContent=ar()?a[1]:a[2];k.onclick=function(){W[a[0]]()};x.appendChild(k)});
 D.body.appendChild(x);D.body.style.paddingBottom='64px'}
-D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;last=b;lt=Date.now();
+D.addEventListener('click',function(ev){var b=ev.target.closest('button,.btn');if(!b)return;if(b.closest('#langBtn,#cvbLangBtn,#elLangBtn,#langMenu,#cvbLangMenu,#elLangMenu,#flipBtn,.amr-theme-switch'))return;last=b;lt=Date.now();
 seen=[];mo&&mo.disconnect();clearTimeout(T);
 D.querySelectorAll('.ferr,.fmsg:not([style*=fixed])').forEach(function(x){x.remove()});
 D.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
