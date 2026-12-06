@@ -37,6 +37,7 @@
 body{margin:0;background:#0b1424;color:var(--ink);font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;font-synthesis:none;line-height:1.85;font-size:17px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:.92em}button .mono{font-size:16px}
 a{color:var(--teal-d)}button,select,input{font:inherit;min-height:48px}
+p a,li a{display:inline-block;min-height:44px;padding-block:11px;padding-inline:2px;margin-block:-11px}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
 .hero{background:linear-gradient(180deg,#1a2745,#0b1424);color:#eaf0ff;padding:34px 0 26px;margin-bottom:22px}
 .hero .wrap{padding-bottom:0}
@@ -53,7 +54,7 @@ nav.toc .wrap>*{scroll-snap-align:start}
 nav.toc .wrap.amr-xfade{padding-inline:22px;scroll-padding-inline:22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
 nav.toc a{color:#eaf0ff;text-decoration:none;background:#1a2745;border:1px solid #55779f;border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;font-size:16px;white-space:nowrap}
 nav.toc a:hover,nav.toc a:focus-visible{border-color:#ffd666;color:#ffd666}
-section.track{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:18px 0}
+section.track{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:18px 0;scroll-margin-top:84px}
 section.track h2{margin:0 0 4px;font-size:24px;line-height:1.5}
 .kicker{color:var(--teal);font-weight:700;font-size:16px}
 h3{font-size:20px;margin:20px 0 6px}
@@ -83,6 +84,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{border-bottom:1px
 .check,.lab,.quizbox{border:1.5px dashed var(--teal);border-radius:10px;padding:14px 16px;margin-top:16px;background:var(--surface2)}
 .opt{display:block;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0;cursor:pointer;min-height:48px}
 .opt:hover{border-color:var(--teal)} .opt.right{border-color:var(--ok);background:#dcfce7;color:#14532d}.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+.check .opt:disabled{cursor:default}
 @media(prefers-color-scheme:dark){.opt.right{background:#123324;color:#bbf7d0}.opt.wrong{background:#3b1515;color:#fecaca}}
 .fb{font-weight:600;margin-top:8px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:700;min-height:48px}
@@ -97,6 +99,7 @@ footer{color:#9aa8c7;font-size:16px;margin-top:30px}
 ul{margin:6px 0;padding-inline-start:22px}
 code{background:var(--surface2);padding:1px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:.9em}
 pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.7}
+@media(min-width:900px){header .am-mark{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -105,7 +108,7 @@ pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflo
 <span class="badge">خريطة تعلّم • 14 مسارًا • 8 معامل عملية</span>
 <h1>شرح علمي للشبكات</h1>
 <p class="lead">من أول كابل لحد جدول التوجيه والأتمتة: افهم إزاي البيانات بتمشي فعلًا، بحسابات متحقَّق منها، وقصص حقيقية موثّقة، ومعامل بتصحّح لك فورًا. المصطلحات التقنية بالإنجليزية زي ما هتقابلك في الشغل وامتحان CCNA 200-301.</p>
-<p style="margin-top:10px">دي خريطة تعلّم: بتغطي المفاهيم والحسابات والتشخيص اللي أي إعداد بيتبني عليها، وبتربط كل موضوع بمكانه في امتحان CCNA. طبقة أوامر الإعداد العملية (Configuration Commands) هي الخطوة التالية اللي هتتضاف على نفس الخريطة.</p>
+<p style="margin-top:10px">دي خريطة تعلّم: بتغطي المفاهيم والحسابات والتشخيص اللي أي إعداد بيتبني عليها، وبتربط كل موضوع بمكانه في امتحان CCNA. الصفحة فيها 14 مسارًا مرتبة من الأساسيات لخطة CCNA، وأطلس منافذ، وثمانية معامل تفاعلية، واختبار نهائي شامل.</p>
 <p class="credit">Developed by Amr Mahdey</p>
 </div></header>
 <nav class="toc"><div class="wrap">
@@ -143,7 +146,7 @@ pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflo
 <h3>التغليف (Encapsulation) خطوة بخطوة</h3>
 <div class="diagram"><div class="flow" role="group" aria-label="خطوات التغليف"><div class="fbox teal"><b>1) Data</b></div><span class="farrow" aria-hidden="true"></span><div class="fbox teal"><b>2) Segment</b></div><span class="farrow" aria-hidden="true"></span><div class="fbox teal"><b>3) Packet</b></div><span class="farrow" aria-hidden="true"></span><div class="fbox teal"><b>4) Frame</b></div><span class="farrow" aria-hidden="true"></span><div class="fbox amber"><b>5) Bits</b></div></div><p class="figcap">كل طبقة تضيف ترويسة (Header) — والاستقبال بيفكّ بالعكس</p></div>
 <p>عند كل Router في الطريق: الـ Frame بيتفك ويتعاد بناؤه (MAC بيتغيّر)، لكن عناوين IP المصدر والهدف بتفضل ثابتة من أول الرحلة لآخرها (إلا مع NAT — مسار 8). دي أهم جملة في الشبكات كلها، وهتتمرّن عليها في معمل رحلة الحزمة.</p>
-<div class="story"><b>قصة موثّقة:</b> نموذج OSI نُشر كمعيار ISO 7498 سنة 1984، لكن اللي كسب في الواقع هو TCP/IP بتاع وزارة الدفاع الأمريكية — اتفرض بروتوكولًا رسميًا لشبكة ARPANET في «يوم العلم» 1 يناير 1983 لما الشبكة هاجرت من NCP إلى TCP/IP. الدرس: المعيار اللي بيشتغل وينتشر بيكسب، حتى لو التاني أجمل نظريًا. (المصدر: Internet Society — انظر المصادر.)</div>
+<div class="story"><b>قصة موثّقة:</b> نموذج OSI نُشر أول مرة كمعيار ISO 7498 سنة 1984 (والنسخة المرجعية الحالية هي ISO/IEC 7498-1:1994)، لكن اللي كسب في الواقع هو TCP/IP بتاع وزارة الدفاع الأمريكية — اتفرض بروتوكولًا رسميًا لشبكة ARPANET في «يوم العلم» 1 يناير 1983 لما الشبكة هاجرت من NCP إلى TCP/IP. الدرس: المعيار اللي بيشتغل وينتشر بيكسب، حتى لو التاني أجمل نظريًا. (المصدر: Internet Society — انظر المصادر.)</div>
 <h3>ممارسات عملية</h3><ul><li>لما تقابل بروتوكول جديد اسأل: طبقة كام؟ وبيشتغل بـ TCP ولا UDP؟</li><li>في الأعطال فكّر بالطبقات من تحت لفوق (مسار 12).</li></ul>
 <div class="check" data-answer="2"><p><b>تحقق سريع:</b> الـ Packet اسم وحدة البيانات في أي طبقة؟</p>
 <button class="opt">الطبقة 2 Data Link</button><button class="opt">الطبقة 4 Transport</button><button class="opt">الطبقة 3 Network</button>
@@ -151,7 +154,7 @@ pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflo
 <p class="next">التالي: <a href="#t3">الطبقة الفيزيائية وطبقة البيانات</a></p></section>
 
 <!-- T3 -->
-<section class="track" id="t3"><span class="kicker">المسار 3 من 14</span><h2>الطبقة الفيزيائية وطبقة البيانات: الكابلات وEthernet وعناوين MAC</h2>
+<section class="track" id="t3"><span class="kicker">المسار 3 من 14</span><h2>الطبقتان 1 و2: الكابلات وEthernet وMAC</h2>
 <div class="grid"><div class="box"><b>كابلات نحاسية UTP</b><table>
 <tr><th>الفئة</th><th>أقصى سرعة شائعة</th><th>أقصى مسافة</th></tr>
 <tr><td>Cat5e</td><td>1 Gbps</td><td>100 m</td></tr><tr><td>Cat6</td><td>1 Gbps — و10 Gbps لمسافات قصيرة فقط</td><td>100 m عند 1 Gbps — و55 m كحد أقصى عند 10 Gbps</td></tr><tr><td>Cat6a</td><td>10 Gbps</td><td>100 m</td></tr></table>
@@ -209,7 +212,7 @@ pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflo
 <p class="next">التالي: <a href="#t6">التبديل المتقدم VLAN وSTP</a></p></section>
 
 <!-- T6 -->
-<section class="track" id="t6"><span class="kicker">المسار 6 من 14</span><h2>التبديل المتقدم: VLANs والـ Trunking ومنع الحلقات بـ STP</h2>
+<section class="track" id="t6"><span class="kicker">المسار 6 من 14</span><h2>التبديل المتقدم: VLANs وTrunking وSTP</h2>
 <div class="diagram"><div class="flow nolink" role="group" aria-label="مخطط VLAN"><div class="fbox teal" dir="rtl"><b>VLAN 10 — الإدارة</b><span>أجهزة قسم الإدارة</span></div><div class="fbox teal" dir="rtl"><b>VLAN 20 — المبيعات</b><span>أجهزة قسم المبيعات</span></div><div class="fbox amber" dir="rtl"><b>VLAN 99 — الضيوف</b><span>معزولة عن الشبكة الداخلية</span></div></div><p class="figcap">سويتش واحد فيزيائي — ثلاث شبكات منطقية منفصلة</p></div>
 <ul>
 <li><b>VLAN</b> بتقسّم السويتش الواحد لشبكات منطقية منفصلة: كل VLAN نطاق بث مستقل وشبكة IP مستقلة. جهازين على نفس السويتش بس VLANs مختلفة مش هيشوفوا بعض إلا عبر Router أو Layer-3 Switch.</li>
@@ -243,7 +246,7 @@ pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflo
 <p class="next">التالي: <a href="#t8">خدمات الشبكة DHCP وDNS وNAT</a></p></section>
 
 <!-- T8 -->
-<section class="track" id="t8"><span class="kicker">المسار 8 من 14</span><h2>خدمات الشبكة: DHCP وDNS وNAT وNTP وSNMP</h2>
+<section class="track" id="t8"><span class="kicker">المسار 8 من 14</span><h2>الخدمات: DHCP وDNS وNAT وNTP وSNMP</h2>
 <h3>DHCP — رقصة DORA</h3>
 <div class="diagram"><div class="flow" role="group" aria-label="خطوات DORA"><div class="fbox teal"><b>D — Discover</b></div><span class="farrow" aria-hidden="true"></span><div class="fbox teal"><b>O — Offer</b></div><span class="farrow" aria-hidden="true"></span><div class="fbox teal"><b>R — Request</b></div><span class="farrow" aria-hidden="true"></span><div class="fbox amber"><b>A — Acknowledge</b></div></div><p class="figcap">الجهاز بيبث «حد عنده عنوان؟» — والسيرفر بيأجّر له عنوانًا لمدة Lease</p></div>
 <h3>DNS — رحلة تحليل الاسم</h3>
@@ -286,7 +289,7 @@ pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflo
 <p class="next">التالي: <a href="#t10">الشبكات الواسعة وVPN</a></p></section>
 
 <!-- T10 -->
-<section class="track" id="t10"><span class="kicker">المسار 10 من 14</span><h2>الشبكات الواسعة والاتصال: WAN وVPN وMPLS وSD-WAN</h2>
+<section class="track" id="t10"><span class="kicker">المسار 10 من 14</span><h2>الشبكات الواسعة: WAN و VPN و MPLS و SD-WAN</h2>
 <ul>
 <li><b>WAN Technologies:</b> خطوط مؤجرة (Leased Lines)، MPLS من مقدم الخدمة، إنترنت عريض (Broadband)، وروابط خلوية 4G/5G كاحتياطي.</li>
 <li><b>VPN موقع-لموقع (Site-to-Site):</b> نفق IPsec مشفّر بين راوتري فرعين — الأجهزة جوه مش حاسة بحاجة. مراحل IPsec: IKE Phase 1 (قناة إدارة آمنة) وPhase 2 (نفق البيانات ESP).</li>
@@ -303,7 +306,7 @@ pre{background:var(--code);color:#d7f5ef;border-radius:10px;padding:14px;overflo
 <p class="next">التالي: <a href="#t11">أمن الشبكات</a></p></section>
 
 <!-- T11 -->
-<section class="track" id="t11"><span class="kicker">المسار 11 من 14</span><h2>أمن الشبكات: ACLs وأمان المنافذ والجدران النارية والتقسيم</h2>
+<section class="track" id="t11"><span class="kicker">المسار 11 من 14</span><h2>أمن الشبكات: ACLs والجدران النارية والتقسيم</h2>
 <p>القسم ده دفاعي بالكامل: إزاي تقفل صح، مش إزاي تخترق. قاعدة الشغل: اسمح بالأقل اللازم (Least Privilege) ووثّق كل استثناء.</p>
 <h3>قوائم التحكم ACL</h3>
 <ul>
@@ -385,7 +388,7 @@ $ ping example.com    ← الاسم اتحلل؟ يبقى DNS سليم</pre>
 <li><b>جسر مهارات IT Support:</b> شغلك اليومي (أعطال مستخدمين، كابلات، طابعات شبكية، حسابات) هو تطبيق حي لمسارات 1 و3 و8 و12 — اربط كل تذكرة عطل بمفهوم منهج.</li>
 <li>راجع بأسئلة تطبيقية، ودوّن أخطاءك في سجل — الغلطة المتكررة هي منهجك الشخصي الحقيقي.</li>
 </ul>
-<div class="story"><b>قصة موثّقة:</b> Cisco وحّدت شهادات CCNA المتفرعة في امتحان واحد 200-301 اتطلق 24 فبراير 2020، واتحدّث للإصدار 1.1 في 2024 بإضافات زي السحابة والتعلم الآلي التمهيدي. وفي 1 يوليو 2026 أعلنت Cisco الجدول الجديد: آخر يوم لاختبار إصدار 1.1 هو 2 فبراير 2027، وإصدار 2.0 بيبدأ 3 فبراير 2027. الدرس المهني: الشهادة بتتطور مع السوق — خطّط لتجديد علمك مش لورقة بتتعلق. (المصدر: Cisco — انظر المصادر.)</div>
+<div class="story"><b>قصة موثّقة:</b> Cisco وحّدت شهادات CCNA المتفرعة في امتحان واحد 200-301 اتطلق 24 فبراير 2020، واتحدّث للإصدار 1.1 في 2024 بإضافات زي السحابة والتعلم الآلي التمهيدي. وأعلنت Cisco في 20 مايو 2026 إصدار 2.0: آخر يوم لاختبار إصدار 1.1 هو 2 فبراير 2027، وإصدار 2.0 بيبدأ 3 فبراير 2027. الدرس المهني: الشهادة بتتطور مع السوق — خطّط لتجديد علمك مش لورقة بتتعلق. (المصدر: Cisco — انظر المصادر.)</div>
 <h3>ممارسات عملية</h3><ul><li>ابنِ معمل Packet Tracer ثابت: شركة صغيرة بفرعين — VLANs وOSPF وDHCP وACL — واكسره واصلحه بنفسك.</li><li>اشرح كل مفهوم بصوت عالي كأنك بتدرّسه؛ اللي ما تعرفش تشرحه ما فهمتهوش.</li></ul>
 <div class="check" data-answer="1"><p><b>تحقق سريع:</b> أكبر مجال وزنًا في 200-301 هو؟</p>
 <button class="opt">الأتمتة 10%</button><button class="opt">IP Connectivity بـ 25%</button><button class="opt">الأمان 15%</button>
@@ -413,7 +416,7 @@ $ ping example.com    ← الاسم اتحلل؟ يبقى DNS سليم</pre>
 <p class="srcnote">الأرقام دي معيّنة ومسجّلة عند IANA في سجل أسماء الخدمات وأرقام المنافذ — انظر المصادر.</p></section>
 
 <!-- LABS -->
-<section class="track" id="labs"><span class="kicker">تدريب عملي</span><h2>المعامل الثمانية — بيانات خيالية بالكامل وتغذية راجعة فورية</h2>
+<section class="track" id="labs"><span class="kicker">تدريب عملي</span><h2>المعامل الثمانية — بيانات خيالية وتغذية فورية</h2>
 <p>كل معمل بيحسب نتيجته من حالته لحظة بلحظة — مفيش نتائج محفوظة. كل معمل ليه زر إعادة أو جولة جديدة، فجرّب اختيارات مختلفة وكرّر التمرين زي ما تحب.</p>
 
 <div class="lab" id="lab-subnet"><h3>معمل 1: تدريب Subnetting</h3>
@@ -498,7 +501,7 @@ $ ping example.com    ← الاسم اتحلل؟ يبقى DNS سليم</pre>
 <ul>
 <li>UCLA Samueli School of Engineering — «The First Message on the ARPANET» (سجل تاريخي، 2019) — <a href="https://samueli.ucla.edu">samueli.ucla.edu</a></li>
 <li>Internet Society — «Brief History of the Internet» (تاريخ محدّث، 1997–2024) — <a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/">internetsociety.org</a></li>
-<li>ISO/IEC 7498-1:1994 — نموذج OSI المرجعي — <a href="https://www.iso.org">iso.org</a></li>
+<li>ISO 7498:1984 (الطبعة الأولى) وISO/IEC 7498-1:1994 (النسخة الحالية) — نموذج OSI المرجعي — <a href="https://www.iso.org">iso.org</a></li>
 <li>IEEE 802.3 — معيار Ethernet (تأسس 1983، نسخ محدثة) — <a href="https://standards.ieee.org">standards.ieee.org</a></li>
 <li>IETF RFC 1918 (1996) العناوين الخاصة — وRFC 1519 (1993) CIDR — وRFC 2131 (1997) DHCP — وRFC 1034/1035 (1987) DNS — وRFC 3022 (2001) NAT — وRFC 5737 (2010) نطاقات التوثيق — وRFC 4301 (2005) IPsec — وRFC 7868 (2016) EIGRP — <a href="https://www.rfc-editor.org">rfc-editor.org</a></li>
 <li>IANA — «IANA IPv4 Address Space Registry» وإعلان توزيع آخر كتل /8 (3 فبراير 2011) — <a href="https://www.iana.org/numbers">iana.org/numbers</a></li>
@@ -512,7 +515,8 @@ $ ping example.com    ← الاسم اتحلل؟ يبقى DNS سليم</pre>
 <li>U.S. Senate Committee on Commerce — «A Kill Chain Analysis of the 2013 Target Data Breach» (مارس 2014) — <a href="https://www.commerce.senate.gov">commerce.senate.gov</a></li>
 <li>Cloudflare Blog — «Details of the Cloudflare outage on July 2, 2019» — <a href="https://blog.cloudflare.com/cloudflare-outage/">blog.cloudflare.com</a></li>
 <li>Meta Engineering — «More details about the October 4 outage» (5 أكتوبر 2021) — <a href="https://engineering.fb.com">engineering.fb.com</a></li>
-<li>Cisco — «CCNA Exam Topics 200-301 v1.1» (مخطط رسمي، 2024) وإعلان إعادة هيكلة الشهادات (فبراير 2020) — <a href="https://www.cisco.com">cisco.com</a></li>
+<li>Cisco (Learn with Cisco) — «Built for What's Next: Major Updates to CCNA, CCIE, and More» (إعلان تحديث CCNA، 20 مايو 2026): أعلنت Cisco موضوعات إصدار 2.0 في 20 مايو 2026 والامتحان المحدّث متاح من 3 فبراير 2027، والإصدار الحالي يظل متاحًا حتى دخول الجديد حيز التنفيذ — <a href="https://blogs.cisco.com/learning/ai-updates-ccna-ccie-automation">blogs.cisco.com — Built for What's Next</a></li>
+<li>Cisco Learning Network — «CCNA v2.0 Exam Topics» (أول يوم اختبار لإصدار 2.0: 3 فبراير 2027، وبالتالي آخر يوم لإصدار 1.1: 2 فبراير 2027) و«CCNA Exam Topics 200-301 v1.1» (المخطط الرسمي، 2024) وإعلان إعادة هيكلة الشهادات (فبراير 2020) — <a href="https://learningnetwork.cisco.com/s/ccna-v2-exam-topics">learningnetwork.cisco.com — CCNA v2.0 Exam Topics</a></li>
 <li>Radia Perlman — «An Algorithm for Distributed Computation of a Spanning Tree» (ACM SIGCOMM, 1985)</li>
 </ul>
 <p class="srcnote">الأرقام الحسابية في الصفحة (Subnetting، أحجام الكتل، أطول بادئة، Wildcard) محسوبة ومتحقَّق منها حسابيًا داخل المعامل نفسها بمحركات JavaScript تعمل على الحالة — مش منقولة من مصدر. السرعات اللاسلكية سقوف نظرية للمعايير كما تنشرها IEEE وWi-Fi Alliance.</p>
@@ -531,6 +535,7 @@ document.querySelectorAll('.check').forEach(function(box){
   var ans=Number(box.getAttribute('data-answer'));var fb=box.querySelector('.fb');var done=false;
   box.querySelectorAll('.opt').forEach(function(btn,idx){btn.addEventListener('click',function(){
     if(done)return;done=true;
+    box.querySelectorAll('.opt').forEach(function(b){b.disabled=true;});
     btn.classList.add(idx===ans?'right':'wrong');
     box.querySelectorAll('.opt')[ans].classList.add('right');
     fb.hidden=false;fb.textContent=idx===ans?'صح — أحسنت.':'مش دي — الإجابة الصحيحة مظللة بالأخضر.';

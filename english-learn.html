@@ -105,6 +105,7 @@ body.dark .v2-stage{color:var(--gold)}
 .v2-step.done{border-color:var(--good);background:var(--good-bg)}
 .v2-step.done .v2-step-state{color:var(--good);font-weight:700}
 .v2-step.current{border-color:var(--brand);box-shadow:var(--shadow-md)}
+.v2-step-highlight{outline:3px solid var(--gold,#FFD666);outline-offset:2px}
 .v2-step.current .v2-step-state{color:var(--brand);font-weight:700}
 body.dark .v2-step.current .v2-step-state{color:var(--brand-2)}
 .v2-step.locked{opacity:.75}
@@ -192,6 +193,7 @@ body.dark .flip-face .w-en{color:#8db4f2}
 .flip-face .w-ex .en{font-weight:600}
 .flip-card.learned .flip-face{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
 .flip-card .learn-btn{margin-top:6px;align-self:flex-start;min-height:44px;padding:10px 12px;font-size:1rem}
+.learn-btn[aria-pressed="true"]{background:var(--good-bg,#e6f4ea);border-color:var(--ok,#1a7f37);color:var(--ok,#1a7f37)}
 .flip-hint{font-size:1rem;color:var(--muted)}
 .tag{display:inline-block;background:var(--gold-soft);color:#92600a;border-radius:20px;padding:2px 10px;font-size:1rem;font-weight:700}
 body.dark .tag{color:var(--gold)}
@@ -547,6 +549,7 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
 .amr-lang-btn svg{width:18px;height:18px;flex:none}
 .amr-lang-btn .amr-lang-caret{width:12px;height:12px}
 .amr-lang-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(min-width:900px){header .brand-mark{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -667,7 +670,7 @@ p a:not(.btn),li a:not(.btn),td a:not(.btn),.lead a{padding-block:10px}
 
   <section class="card" id="workSec">
     <h2 data-en="💼 Work and IT Support English" data-ar="💼 إنجليزي الشغل والدعم الفني">💼 Work and IT Support English</h2>
-    <p class="lead" data-en="Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation." data-ar="جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.">Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation.</p>
+    <p class="lead" data-en="Ready-made sentences for IT support work: phone, email, and job interviews — every sentence with its translation and pronunciation." data-ar="جمل جاهزة لشغل الدعم الفني: تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.">Ready-made sentences for IT support work: phone, email, and job interviews — every sentence with its translation and pronunciation.</p>
     <div id="workNote" class="note" hidden></div>
     <div class="tabs" id="workTabs"></div>
     <div id="workBox"><p class="lead">جارٍ التحميل… Loading…</p></div>
@@ -1180,7 +1183,7 @@ Object.assign(WORDS,{
 ["tired","متعب","تايرد","I am tired.","أنا متعب."],
 ["strong","قوي","سترونج","He is strong.","هو قوي."]
 ],
-"👨‍👩‍👧‍👦 الناس":[
+"👥 الناس":[
 ["man","رجل","مان","This man is my father.","هذا الرجل أبي."],
 ["woman","امرأة","وومان","This woman is my mother.","هذه المرأة أمي."],
 ["child","طفل","تشايلد","The child is happy.","الطفل سعيد."],
@@ -1727,13 +1730,13 @@ const WORK={
    A1: foundations + home/food basics. A2: everyday independence + past/future.
    B1: work-English pocket + B1 grammar (perfect, passive, conditional).
    B2/C1/C2 have no content yet — their tracks say so honestly. */
-var CEFR_WORD_GROUP={'🏠 البيت':'A1','🍲 الأكل':'A1','💼 الشغل':'A2','✈️ السفر':'A2','⏰ الوقت':'A1','👨‍👩‍👧‍👦 الناس':'A1','💻 الكمبيوتر والشغل':'A2'};
+var CEFR_WORD_GROUP={'🏠 البيت':'A1','🍲 الأكل':'A1','💼 الشغل':'A2','✈️ السفر':'A2','⏰ الوقت':'A1','👥 الناس':'A1','💻 الكمبيوتر والشغل':'A2'};
 var CEFR_SENT_GROUP={'🏠 في البيت':'A1','🙏 طلب المساعدة':'A1','💼 في الشغل':'A2','🛒 في المحل':'A1','🏥 في المستشفى':'A2','📞 على التليفون':'A2'};
 var CEFR_WORK_GROUP={'👋 استقبال المستخدم':'A1','🔍 السؤال عن المشكلة':'A2','🔧 شرح الإصلاح':'B1','📞📧 تليفون وإيميل':'B1','🎤 مقابلة الشغل':'B1'};
 /* Group keys are Arabic data keys; tab labels follow the page language. */
 var GROUP_LABELS_EN={
   '🏠 البيت':'🏠 Home','🍲 الأكل':'🍲 Food','💼 الشغل':'💼 Work','✈️ السفر':'✈️ Travel',
-  '⏰ الوقت':'⏰ Time','👨‍👩‍👧‍👦 الناس':'👨‍👩‍👧‍👦 People','💻 الكمبيوتر والشغل':'💻 Computer & Work',
+  '⏰ الوقت':'⏰ Time','👥 الناس':'👥 People','💻 الكمبيوتر والشغل':'💻 Computer & Work',
   '🏠 في البيت':'🏠 At Home','🙏 طلب المساعدة':'🙏 Asking for Help','💼 في الشغل':'💼 At Work',
   '🛒 في المحل':'🛒 At the Shop','🏥 في المستشفى':'🏥 At the Hospital','📞 على التليفون':'📞 On the Phone',
   '👋 استقبال المستخدم':'👋 Welcoming Users','🔍 السؤال عن المشكلة':'🔍 Asking About the Problem',
@@ -1777,7 +1780,7 @@ const I18N={
 "📖 بنك الكلمات — 300 كلمة مهمة":"📖 Word Bank — 300 Important Words","أهم 300 كلمة في الإنجليزي اليومي، متقسمة 6 مجموعات. كل كلمة معاها معناها بالعربي، ونطقها بحروف عربية، وجملة عليها — احفظ 10 كلمات كل يوم.":"The 300 most important everyday English words, in 6 groups. Every word comes with its meaning, Arabic-letter pronunciation, and an example sentence — learn 10 words a day.",
 "💬 الجمل الكاملة — 200+ جملة من الحياة":"💬 Full Sentences — 200+ Everyday Sentences","مش كلمات لوحدها — جمل كاملة تقولها في مواقف حقيقية. كل جملة معاها ترجمتها ونطقها بحروف عربية، وزرار سماعة تسمع بيه النطق.":"Not single words — full sentences for real situations. Every sentence comes with its translation, Arabic-letter pronunciation, and a speaker button to hear it.",
 "📏 القواعد — من الصفر وببساطة":"📏 Grammar — From Zero, Simply","كل قاعدة مشروحة بالعربي بأمثلة قصيرة. متقلقش من المصطلحات — اقرأ المثال، وكرر الجمل بصوت عالي.":"Every rule is explained simply, with short examples. Do not worry about the terms — read the example and repeat the sentences out loud.",
-"💼 إنجليزي الشغل والدعم الفني — 100+ جملة":"💼 Work and IT Support English — 100+ Sentences","جمل جاهزة لمجال عمرو: دعم فني، تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.":"Ready-made sentences for Amr's field: IT support, phone, email, and job interviews — every sentence with its translation and pronunciation.",
+"💼 إنجليزي الشغل والدعم الفني — 100+ جملة":"💼 Work and IT Support English — 100+ Sentences","جمل جاهزة لشغل الدعم الفني: تليفون، إيميل، ومقابلة شغل — كل جملة بترجمتها ونطقها.":"Ready-made sentences for IT support work: phone, email, and job interviews — every sentence with its translation and pronunciation.",
 "✏️ تدرّب كل يوم":"✏️ Practice Every Day","درس يومي 10 جمل، واختبارين، وشاشة مراجعة في الآخر بتوريك سؤالك وإجابتك والإجابة الصح.":"A daily lesson of 10 sentences, two quizzes, and a review screen at the end showing your question, your answer, and the correct answer.",
 "📅 درس اليوم — 10 جمل":"📅 Today's Lesson — 10 Sentences","درس جديد كل يوم من جمل الموقع، بالترتيب.":"A new lesson every day from the site's sentences, in order.",
 "عرض درس اليوم":"Show Today's Lesson","✔️ خلصت الدرس":"✔️ Lesson Done",
@@ -2021,7 +2024,17 @@ function elSpeechMsg(btn,text){
   elArmShow(b, text+(pron?' '+pron.textContent:''));
 }
 function elResetProgress(btn){
-  if(!elArm(btn,L('متأكد إنك عايز تصفير تقدّمك؟','Are you sure you want to reset your progress?')))return;
+  if(!elArm(btn,L('متأكد إنك عايز تصفير تقدّمك؟','Are you sure you want to reset your progress?'))){
+    if(btn&&!btn.dataset.armed){
+      btn.dataset.armed='1';
+      btn.dataset.origText=btn.textContent;
+      btn.textContent=L('اضغط مرة أخرى للتأكيد','Press again to confirm');
+      btn.setAttribute('aria-pressed','true');
+      setTimeout(function(){if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=btn.dataset.origText||btn.textContent;btn.removeAttribute('aria-pressed');}},8000);
+    }
+    return;
+  }
+  if(btn){delete btn.dataset.armed;btn.removeAttribute('aria-pressed');if(btn.dataset.origText)btn.textContent=btn.dataset.origText;}
   PROG={lessons:0,streak:0,lastDay:'',best:0,bestVocab:0,bestSent:0,xp:0};
   LEARNED={};
   saveProg();saveLearned();renderWords();if(typeof v2ResetState==='function')v2ResetState();
@@ -2174,11 +2187,12 @@ function renderWords(){
   }
   var learnedInList=list.filter(function(w){return LEARNED[w[0]];}).length;
   $('wordCount').textContent=list.length+' '+L('كلمة','words')+' — '+learnedInList+' '+L('متعلمة','learned');
+  if(!list.length){$('wordGrid').innerHTML='<p class="lead" role="status">'+L('لا توجد كلمات مطابقة لبحثك.','No words match your search.')+'</p>';return;}
   $('wordGrid').innerHTML=list.map(function(w){
     var learned=!!LEARNED[w[0]];
     var h='<div class="flip-card wordrow'+(learned?' learned':'')+'" onclick="this.classList.toggle(\'flipped\')"><div class="flip-inner">';
     h+='<div class="flip-face flip-front"><span class="w-line"><span class="w-en">'+esc(w[0])+'</span>'+speakBtn(w[0])+'</span>'+cefrChip(w.cefr)+'<span class="flip-hint">'+L('دوس عشان تقلب الكارت','Tap to flip')+'</span>'+(learned?'<span class="tag">✓ '+L('اتعلمتها','Learned')+'</span>':'')+'</div>';
-    h+='<div class="flip-face flip-back"><span class="w-ar">'+esc(w[1])+'</span><span class="pron">('+esc(w[2])+')</span><span class="w-ex"><span class="en">'+esc(w[3])+'</span> — '+esc(w[4])+'</span><button class="btn secondary learn-btn" type="button" onclick="toggleLearned('+jsStr(w[0])+',event)">'+(learned?'✓ '+L('اتعلمتها','Learned'):L('علّمها كمُتعلَّمة','Mark as learned'))+'</button></div>';
+    h+='<div class="flip-face flip-back"><span class="w-ar">'+esc(w[1])+'</span><span class="pron">('+esc(w[2])+')</span><span class="w-ex"><span class="en">'+esc(w[3])+'</span> — '+esc(w[4])+'</span><button class="btn secondary learn-btn" type="button" aria-pressed="'+(learned?'true':'false')+'" onclick="toggleLearned('+jsStr(w[0])+',event)">'+(learned?'✓ '+L('اتعلمتها','Learned'):L('علّمها كمُتعلَّمة','Mark as learned'))+'</button></div>';
     return h+'</div></div>';
   }).join('');
 }
@@ -2241,12 +2255,23 @@ function allSentences(){
   var out=[];Object.keys(SENTENCES).forEach(function(k){SENTENCES[k].forEach(function(s){out.push(s);});});
   Object.keys(WORK).forEach(function(k){WORK[k].forEach(function(s){out.push(s);});});return out;
 }
+function dailyLevel(){
+  try{
+    if(typeof v2State!=='undefined'&&v2State&&v2State.placement&&v2State.placement.cefr)return v2State.placement.cefr;
+  }catch(e){}
+  return 'A1';
+}
 function showDaily(){
-  var all=allSentences();
+  var rank={A1:1,A2:2,B1:3,B2:4,C1:5,C2:6};
+  var lvl=dailyLevel();
+  var pool=allSentences().filter(function(s){return (rank[s.cefr]||1)<=(rank[lvl]||1);});
+  if(pool.length<10)pool=allSentences();
   var day=Math.floor(Date.now()/864e5);
-  var start=(day*10)%all.length;
-  var set=[];for(var i=0;i<10;i++)set.push(all[(start+i)%all.length]);
-  $('dailyBox').innerHTML='<p class="lead">'+L('درس','Lesson')+' '+(day%365+1)+' — 10 '+L('جمل','sentences')+'</p>'+sentRows(set);
+  var lessons=Math.max(1,Math.ceil(pool.length/10));
+  var lessonNo=(day%lessons)+1;
+  var start=(lessonNo-1)*10;
+  var set=[];for(var i=0;i<10;i++)set.push(pool[(start+i)%pool.length]);
+  $('dailyBox').innerHTML='<p class="lead">'+L('درس','Lesson')+' '+lessonNo+' — '+lvl+' — 10 '+L('جمل','sentences')+'</p>'+sentRows(set);
   var dm=$('dailyMsg');if(dm)dm.hidden=true;
 }
 
@@ -2799,9 +2824,9 @@ var V2_STEPS=[
   {n:4,stage:2,en:'Work Words & At Work',ar:'كلمات الشغل وفي الشغل',words:['💼 الشغل'],sents:['💼 في الشغل'],work:[],gram:[],mix:[['w',4],['s',4]]},
   {n:5,stage:2,en:'Travel & At the Shop',ar:'السفر وفي المحل',words:['✈️ السفر'],sents:['🛒 في المحل'],work:[],gram:[],mix:[['w',4],['s',4]]},
   {n:6,stage:2,en:'Time + Past & Future',ar:'الوقت + الماضي والمستقبل',words:['⏰ الوقت'],sents:[],work:[],gram:[1,2,14],mix:[['w',3],['g',3],['v',2]]},
-  {n:7,stage:3,en:'People & At the Hospital',ar:'الناس وفي المستشفى',words:['👨‍👩‍👧‍👦 الناس'],sents:['🏥 في المستشفى'],work:[],gram:[],mix:[['w',4],['s',4]]},
+  {n:7,stage:3,en:'People & At the Hospital',ar:'الناس وفي المستشفى',words:['👥 الناس'],sents:['🏥 في المستشفى'],work:[],gram:[],mix:[['w',4],['s',4]]},
   {n:8,stage:3,en:'On the Phone + Pronouns & Prepositions',ar:'على التليفون + الضمائر وحروف الجر',words:[],sents:['📞 على التليفون'],work:[],gram:[5,6,10,11],mix:[['s',4],['g',4]]},
-  {n:9,stage:3,en:'Everyday Review — Mixed',ar:'مراجعة الحياة اليومية — مختلط',words:['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس'],sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[],gram:[1,2,5,6,13,15],mix:[['w',3],['s',3],['g',2],['v',2]]},
+  {n:9,stage:3,en:'Everyday Review — Mixed',ar:'مراجعة الحياة اليومية — مختلط',words:['💼 الشغل','✈️ السفر','⏰ الوقت','👥 الناس'],sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[],gram:[1,2,5,6,13,15],mix:[['w',3],['s',3],['g',2],['v',2]]},
   {n:10,stage:4,en:'Work English — Greeting & Problems',ar:'إنجليزي الشغل — الاستقبال والمشكلات',words:['💻 الكمبيوتر والشغل'],sents:[],work:['👋 استقبال المستخدم','🔍 السؤال عن المشكلة'],gram:[],mix:[['w',3],['s',5]]},
   {n:11,stage:4,en:'Work English — Fixes, Phone & Email',ar:'إنجليزي الشغل — الإصلاح والتليفون والإيميل',words:[],sents:[],work:['🔧 شرح الإصلاح','📞📧 تليفون وإيميل'],gram:[12],mix:[['s',5],['g',3]]},
   {n:12,stage:4,en:'Job Interview + B1 Grammar',ar:'مقابلة الشغل + قواعد B1',words:[],sents:[],work:['🎤 مقابلة الشغل'],gram:[7,16,17,18,19],mix:[['s',4],['g',4]]}
@@ -2881,7 +2906,7 @@ function v2RenderPlacementResult(){
   if(!pl.cefr){pl.cefr=v2PlacementCEFR(pl.pct||0);v2SaveState();} /* backfill CEFR for placements saved before CEFR output existed */
   var opts=V2_STEPS.map(function(s){return '<option value="'+s.n+'"'+(s.n===rec?' selected':'')+'>'+L('خطوة','Step')+' '+s.n+' — '+esc(L(s.ar,s.en))+'</option>';}).join('');
   box.innerHTML='<p class="v2-score" role="alert">'+L('نتيجتك','Your score')+': '+pl.pct+'%</p>'+
-    '<p class="v2-cefr-result">'+L('مستواك حسب CEFR','Your CEFR level')+': <b>'+pl.cefr+'</b> '+cefrChip(pl.cefr)+'</p>'+cefrPlacementNote(pl.cefr)+
+    '<p class="v2-cefr-result">'+L('مستواك حسب CEFR','Your CEFR level')+': <b>'+pl.cefr+'</b></p>'+cefrPlacementNote(pl.cefr)+
     '<p>'+L('نقترح تبدأ من','We suggest you start at')+' <b>'+L('خطوة','Step')+' '+rec+' — '+esc(L(step.ar,step.en))+'</b>. '+
     L('الخطوات اللي قبلها هتتفتح لك للتصفح والاختبار، وشاراتها بتتكسب لما تنجح في اختباراتها.','Earlier steps open for browsing and quizzes; their badges are earned by passing their quizzes.')+'</p>'+
     '<div class="v2-row"><button class="btn gold" type="button" onclick="v2AcceptPlacement()">'+L('ابدأ من الخطوة المقترحة','Start at the Suggested Step')+'</button></div>'+
@@ -2990,7 +3015,7 @@ function v2BuildStepQuiz(step){
 function v2BuildPlacement(){
   var qs=[],i;
   var begW=shuffle(v2WordsOf(['🏠 البيت','🍲 الأكل']));
-  var intW=shuffle(v2WordsOf(['💼 الشغل','✈️ السفر','⏰ الوقت','👨‍👩‍👧‍👦 الناس','💻 الكمبيوتر والشغل']));
+  var intW=shuffle(v2WordsOf(['💼 الشغل','✈️ السفر','⏰ الوقت','👥 الناس','💻 الكمبيوتر والشغل']));
   var begS=shuffle(v2SentsOf({sents:['🏠 في البيت','🙏 طلب المساعدة'],work:[]}));
   var intS=shuffle(v2SentsOf({sents:['💼 في الشغل','🛒 في المحل','🏥 في المستشفى','📞 على التليفون'],work:[]}));
   var workS=shuffle(v2SentsOf({sents:[],work:Object.keys(WORK)}));
@@ -3083,7 +3108,19 @@ function v2FinishPlacement(box){
   v2RenderLadder();v2RenderCefr();
   var b=$('v2PlaceStart');if(b)b.textContent=L('أعد اختبار تحديد المستوى','Retake the Placement Test');
 }
-function v2AcceptPlacement(){v2GoToStep(v2State.placement.recommended);}
+function v2AcceptPlacement(){
+  var n=v2State.placement.recommended;
+  v2State.placement.chosenStep=n;
+  v2State.placedUpTo=Math.max(v2State.placedUpTo,n);
+  v2SaveState();v2RenderLadder();
+  var el=$('v2-step-'+n);
+  if(el){
+    el.scrollIntoView({block:'center'});
+    el.classList.add('v2-step-highlight');
+    setTimeout(function(){el.scrollIntoView({block:'center'});var b=el.querySelector('button');if(b)b.focus({preventScroll:true});},400);
+    setTimeout(function(){el.classList.remove('v2-step-highlight');},2800);
+  }
+}
 function v2PickPlacement(){
   var sel=$('v2PlacePick');if(!sel)return;
   var n=parseInt(sel.value,10)||1;
@@ -3332,6 +3369,12 @@ function v2DictCheck(){
   if(!v2Dict.sent)v2DictNew();
   var inp=$('v2DictInput');
   var user=v2NormWords(inp?inp.value:'');
+  if(!user.length){
+    var box=$('v2DictBox');
+    if(box){box.innerHTML='<p class="explain" role="alert">'+L('اكتب اللي سمعته الأول — دوس «شغّل الجملة» واسمعها، وبعدين اكتب محاولتك.','Type what you hear first — press Play, listen, then write your attempt.')+'</p>';box.scrollIntoView({block:'nearest',behavior:'smooth'});}
+    if(inp)inp.focus();
+    return;
+  }
   var target=v2NormWords(v2Dict.sent[0]);
   var ops=v2AlignWords(target,user);
   var okCount=ops.filter(function(o){return o.st==='ok';}).length;
@@ -3375,7 +3418,11 @@ function v2MicSetEnabled(on){
   if(!on){v2PronStop();v2Pron.noticeOpen=false;}
   v2RenderPron();
 }
-function v2MicToggle(){v2MicSetEnabled(!v2MicEnabled());}
+function v2MicToggle(){
+  var on=!v2MicEnabled();
+  var sw=$('v2MicSwitch');if(sw)sw.setAttribute('aria-checked',on?'true':'false');
+  v2MicSetEnabled(on);
+}
 function v2MicShowNotice(){
   v2Pron.noticeOpen=true;v2RenderPron();
   var b=$('v2MicConfirmBtn');if(b)b.focus();
@@ -3421,7 +3468,7 @@ function v2PronNew(){
 function v2MicSwitchHtml(){
   var on=v2MicEnabled();
   return '<div class="v2-mic-settings"><span class="v2-mic-settings-label" id="v2MicSwitchLabel">'+L('تفعيل الميكروفون','Enable microphone')+'</span>'+
-    '<button class="v2-switch" type="button" role="switch" aria-checked="'+(on?'true':'false')+'" aria-labelledby="v2MicSwitchLabel" id="v2MicSwitch" onclick="v2MicToggle()"><span class="v2-switch-knob"></span></button>'+
+    '<button class="v2-switch" type="button" role="switch" aria-checked="'+(on?'true':'false')+'" aria-label="'+L('تفعيل الميكروفون','Enable microphone')+'" aria-labelledby="v2MicSwitchLabel" id="v2MicSwitch" onclick="v2MicToggle()"><span class="v2-switch-knob"></span></button>'+
     '<span class="v2-mic-state">'+(on?L('مفعّل','On'):L('مقفول','Off'))+'</span>'+
     '<button class="btn secondary v2-mic-privacy-btn" type="button" onclick="v2MicShowNotice()">'+L('إشعار الخصوصية','Privacy notice')+'</button></div>';
 }

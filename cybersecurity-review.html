@@ -43,6 +43,7 @@ html{background:#0b1424}
 body{margin:0;background:#0b1424;color:var(--ink);font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;font-synthesis:none;line-height:1.85;font-size:16px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:max(14px,.92em)}
 a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+p a,li a,.nexttrack a{display:inline-block;min-height:44px;padding-block:11px;padding-inline:2px;margin-block:-11px}
 .wrap{max-width:1060px;margin:0 auto;padding:0 10px 64px}
 button,.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -238,6 +239,7 @@ select{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--li
 .decision.done{opacity:.75}
 .ioccard{border:1.5px solid var(--accent);border-radius:var(--radius);padding:12px 16px;margin:10px 0;background:var(--surface)}
 .ioccard .mono{font-size:14px}
+@media(min-width:900px){header .am-mark{width:64px;height:64px}}
 </style>
 </head>
 <body>
@@ -439,7 +441,7 @@ select{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--li
 <!-- 5 -->
 <section id="aitm">
   <span class="sec-num">القسم ٥ — قلب الموضوع</span>
-  <h2>سرقة الجلسة والتصيّد الوسيط <span class="mono">AiTM</span>: صفحة مزيفة تمرّر دخولك الحقيقي لحظة بلحظة</h2>
+  <h2>سرقة الجلسة والتصيّد الوسيط <span class="mono">AiTM</span></h2>
   <p>التصيّد الكلاسيكي كان صفحة ثابتة تسرق كلمة السر بس. التصيّد الوسيط (<span class="mono">Adversary-in-the-Middle</span>) أخطر: الصفحة المزيفة مش نسخة — دي <b>وسيط حي</b> قاعد بينك وبين الموقع الحقيقي وبيمرر كل حاجة في الاتجاهين لحظة بلحظة.</p>
   <div class="flow" role="img" aria-label="خطوات التصييد الوسيط: الضحية ثم الصفحة الوسيطة ثم الموقع الحقيقي ثم إصدار كوكي الجلسة ثم احتفاظ الوسيط به ثم إعادة تشغيله">
     <div class="fstep"><b>١ الضحية</b><span>يفتح رابطًا من رسالة مستعجلة</span></div><div class="farrow">←</div>
@@ -535,7 +537,7 @@ select{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--li
 <!-- 6 -->
 <section id="recharge">
   <span class="sec-num">القسم ٦</span>
-  <h2>ليه الشحن الرقمي هدف؟ عملات TikTok وبطاقات الهدايا وعملات الألعاب</h2>
+  <h2>ليه الشحن الرقمي هدف؟ TikTok وبطاقات الهدايا والألعاب</h2>
   <p>السؤال اللي بيحيّر ناس كتير: إيه علاقة كارت مسروق بعملات لعبة أو شحن TikTok؟ العلاقة اقتصادية بحتة: الكارت المسروق «فلوس مؤقتة» هتتلغي قريب، والمهاجم محتاج يحولها بسرعة لحاجة قابلة لإعادة البيع. المنتجات الرقمية الفورية هي آلة التحويل المثالية:</p>
   <div class="grid c2">
     <div class="card"><h4>تسليم فوري بلا عنوان شحن</h4><p>لا شركة شحن، لا عنوان ممكن يتربط بهوية، لا انتظار. العملية بتتم وتتسلم في ثوانٍ — قبل ما البنك أو صاحب الكارت ينتبه أصلًا.</p></div>
@@ -1649,7 +1651,7 @@ Subject: Urgent: verify your account within 2 hours</div>
 <section id="sources">
   <span class="sec-num">القسم ٢٠</span>
   <h2>المصادر</h2>
-  <p>المصادر موثقة بالجهة والتاريخ: ثمانية منها بروابط مباشرة إلى صفحات الجهات الرسمية، وباقي المصادر مذكورة نصيًا بجهتها وتاريخها دون رابط مباشر.</p>
+  <p>المصادر موثقة بالجهة والتاريخ: تسعة منها بروابط مباشرة إلى صفحات الجهات الرسمية، وباقي المصادر مذكورة نصيًا بجهتها وتاريخها دون رابط مباشر.</p>
   <ul>
     <li><b>Visa</b> — «Visa Acquirer Monitoring Program (VAMP)»، ساري من ١ أبريل ٢٠٢٥: مستوى التعداد «المفرط» يشترط اجتماع ٣٠٠ ألف عملية تعداد مؤكدة على الأقل ونسبة تعداد ٢٠٪ على الأقل في الشهر نفسه، ونسبة VAMP للمنازعات والاحتيال نسبة منفصلة بعتبات إقليمية. مرجع التوثيق: <a href="https://corporate.visa.com/en/sites/visa-perspectives/security-trust/visa-vamp-program-update-fraud-disputes.html" target="_blank" rel="noopener">corporate.visa.com — Visa VAMP Program Update</a></li>
     <li><b>Visa</b> — «Protecting digital payments from timely threats» (صفحة أمن الشبكة الرسمية، ٢٠٢٥): خفض ٣٥٪ في معدلات احتيال التجارة الإلكترونية وزيادة تقارب ٥ نقاط مئوية في نسب التفويض مع التوكنات. مرجع التوثيق: <a href="https://corporate.visa.com/en/sites/visa-perspectives/security-trust/security-at-network-scale.html" target="_blank" rel="noopener">corporate.visa.com — Protecting digital payments from timely threats</a></li>
@@ -2012,7 +2014,8 @@ function buildChooser(wrapId,scoreId,items,btnSafe,btnRisk){
       var ok=guess===it.risk;if(ok)correct++;
       b1.disabled=true;b2.disabled=true;
       ex.className="explain show";ex.innerHTML=(ok?"<b>✔ صح.</b> ":"<b>✖ مش صح.</b> ")+it.why;
-      if(answered===items.length){var sc=$(scoreId);sc.className="scorebox show";sc.textContent="نتيجتك: "+correct+" من "+items.length;}
+      if(answered===items.length){var sc=$(scoreId);sc.className="scorebox show";sc.textContent="نتيجتك: "+correct+" من "+items.length;sc.scrollIntoView({behavior:"smooth",block:"nearest"});}
+      else{ex.scrollIntoView({behavior:"smooth",block:"nearest"});}
     }
     b1.addEventListener("click",function(){ans(true);});
     b2.addEventListener("click",function(){ans(false);});
@@ -2070,6 +2073,7 @@ $("simList").querySelectorAll("button").forEach(function(btn){
     var a=$("alertI");
     if(simDone===simTotal){a.className="alert show good";a.textContent="🎉 القائمة اكتملت: رقمك بقى أصعب هدف في سلسلة حساباتك — مبادلة الشريحة وحدها لم تعد تكفي لأي مهاجم.";}
     else{a.className="alert show good";a.textContent="تقدمك: "+simDone+" من "+simTotal+" خطوات. كمّل الباقي بنفس الترتيب.";}
+    a.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 });
 
