@@ -17,6 +17,7 @@
 <!-- Fonts self-hosted (round 32): Inter via @font-face in the AMUI template, fonts/inter-*.woff2 — no Google Fonts fetch. -->
 <style>
   :root{
+    --hero-a:#FFFFFF; --hero-b:#E7EEF8; --portal-bg:#FFFFFF; --hero-ink:#17222E; --hero-muted:#3A5069; --hero-line:rgba(16,35,63,.28); --hero-gold:#8A6100; --stat-bg:#FFFFFF; --stat-line:#B9C9DC;
     --navy-950:#0a1b33; --navy-900:#10233f; --navy-800:#16365c; --navy-700:#1f4e8c; --navy-600:#2e6db4; --navy-500:#3e84c7;
     --sky-500:#0ea5e9; --sky-100:#e0f2fe;
     --gold:#ffd666; --gold-500:#e9b949; --gold-soft:#fef3c7; --gold-text:#92600a;
@@ -24,7 +25,7 @@
     --bg:#eef2f7; --surface:#ffffff; --surface-2:#f5f8fb; --ink:#17222e; --muted:#5b6b7c;
     --line:#b9c8dc; --line-strong:#93a5bd; --table-line:#7a8ca3; --sel-ring:#92600a; --input-bg:#ffffff;
     --good:#067647; --good-bg:#dcfae6; --warn:#b54708; --warn-bg:#fffaeb; --bad:#b42318; --bad-bg:#fef3f2;
-    --warn-line:#f0d58a; --due-bg:#fff3cd; --soon-bg:#e6f4ea; --header-text:#cfe0f2; --white:#ffffff;
+    --warn-line:#f0d58a; --due-bg:#fff3cd; --soon-bg:#e6f4ea; --white:#ffffff;
     --fs-display:24px; --fs-section:20px; --fs-card-title:18px; --fs-body:16px; --fs-label:16px; --fs-small:16px; --fs-stat-num:32px;
     --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
     --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
@@ -37,17 +38,17 @@
     --term-bg:#0a1220; --term-ink:#b7f7c8; --term-cmd:#7dd3fc; --term-ok:#4ade80; --term-bad:#f87171; --term-warn:#fbbf24; --term-dim:#7d8aa0;
   }
   body.dark{
+    --hero-a:#0A1B33; --hero-b:#16365C; --hero-b2:#1F4E8C; --portal-bg:#0B1B30; --hero-ink:#FFFFFF; --hero-muted:#CFE0F2; --hero-line:rgba(255,255,255,.38); --hero-gold:#FFD666; --stat-bg:rgba(255,255,255,.12); --stat-line:rgba(255,255,255,.38);
     --brand:#60a5fa; --brand-2:#60a5fa; --brand-deep:#93c5fd; --accent:#38bdf8; --accent-soft:#0c2f45;
     --bg:#0b1424; --surface:#182a47; --surface-2:#1e3357; --ink:#e6edf5; --muted:#93a3b8;
     --line:#36506f; --line-strong:#52708f; --table-line:#6482a6; --sel-ring:#ffd666; --input-bg:#101f38; --gold-soft:#3a2c07;
     --good:#4ade80; --good-bg:#14532d; --warn:#fbbf24; --warn-bg:#451a03; --bad:#f87171; --bad-bg:#450a0a;
-    --warn-line:#92400e; --due-bg:#422006; --soon-bg:#14532d; --header-text:#cfe0f2;
+    --warn-line:#92400e; --due-bg:#422006; --soon-bg:#14532d;
     --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.35);
     --shadow-md:0 4px 18px rgba(0,0,0,.35);
     --shadow-lg:0 8px 28px rgba(0,0,0,.5);
     --shadow:0 4px 18px rgba(0,0,0,.35);
   }
-  body.dark header{background:linear-gradient(135deg,var(--navy-950),var(--navy-800) 60%,var(--navy-700))}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-synthesis:none;font:16px/1.6 var(--font);background:var(--bg);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
   button{font-family:inherit}
@@ -60,17 +61,18 @@
   .amui-portal-btn{position:sticky;top:0;z-index:50}
   .amui-portal-btn a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
   .nav-portal{display:none}
-  header{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:var(--white);border-bottom:2px solid var(--accent)}
+  header{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-bottom:2px solid var(--accent)}
+  body.dark header{background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 60%,var(--hero-b2))}
   .h-inner{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
   .h-title{min-width:0}
-  header h1{margin:0;font-size:var(--fs-display);font-weight:800;letter-spacing:.2px;color:var(--white)}
-  header h1 span{color:var(--gold)}
-  header p{margin:4px 0 0;font-size:16px;color:var(--header-text)}
-  header p.credit{color:var(--gold);font-weight:600}
+  header h1{margin:0;font-size:var(--fs-display);font-weight:800;letter-spacing:.2px;color:var(--hero-ink)}
+  header h1 span{color:var(--hero-gold)}
+  header p{margin:4px 0 0;font-size:16px;color:var(--hero-muted)}
+  header p.credit{color:var(--hero-gold);font-weight:600}
   .credit-name{font-weight:700}
   .h-controls{display:flex;align-items:center;gap:8px;flex:none}
-  .theme-btn,.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;cursor:pointer;transition:background .15s ease}
-  .theme-btn:hover,.lang-btn:hover{background:rgba(255,255,255,.22)}
+  .theme-btn,.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;background:var(--stat-bg);color:var(--hero-ink);border:1px solid var(--stat-line);border-radius:var(--r-pill);padding:0 14px;font-size:16px;font-weight:600;cursor:pointer;transition:background .15s ease}
+  .theme-btn:hover,.lang-btn:hover{background:color-mix(in srgb,var(--hero-ink) 22%,transparent)}
 /* ROUND22-LANG-MENU v1: language dropdown (replaces the cycling button).
    Shared verbatim block — already applied identically in
    job-hunt-hub-enhanced.html and hr-application.html (round 22).
@@ -89,7 +91,7 @@
   /* Unified dark/light switch (replaces the text theme button) */
   /* Unified dark/light switch - same sun/moon pill as the CV Builder */
   .amr-theme-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:60px;height:44px;padding:6px 2px;background:transparent;border:0;border-radius:999px;cursor:pointer;color:inherit;font-size:16px}
-  .amr-ts-track{position:relative;display:block;box-sizing:border-box;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--muted);transition:background .2s ease}
+  .amr-ts-track{position:relative;display:block;box-sizing:border-box;width:56px;height:32px;border-radius:999px;border:1px solid var(--hero-line);background:var(--accent-soft);color:var(--muted);transition:background .2s ease}
   .amr-ts-ic{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);opacity:.75;pointer-events:none}
   .amr-ts-sun{inset-inline-start:7px}
   .amr-ts-moon{inset-inline-end:7px}
@@ -689,7 +691,7 @@
 }
 
 /* ---- C. Shared rules (union of the v5 tails; see drift-audit.md §A) ---- */
-body.dark{--focus-ring:0 0 0 3px rgba(56,189,248,.4)}
+body.dark{color-scheme:dark;--focus-ring:0 0 0 3px rgba(56,189,248,.4)}body.dark input:not(.sbx-input),body.dark select,body.dark textarea{background-color:var(--input-bg);color:var(--ink);border-color:#8197AD}body.dark .sbx-input{border-color:#8197AD}body.dark input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px var(--input-bg) inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink)}
 html,body{overflow-x:clip}
 html{background:var(--bg)}html.dark{background:#0b1424}
 body{min-height:100vh;min-height:100dvh;min-height:100svh}
@@ -904,7 +906,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </style>
 </head>
 <body>
-<div class="amui-portal-btn" style="background:#0B1B30;color:#FFD666;text-align:center;padding:0 12px;font:600 16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="index.html" style="color:#FFD666;text-decoration:none" data-en="← Portal" data-fr="← Portail" data-it="← Portale" data-es="← Portal" data-de="← Portal" data-tr="← Portal" data-ar="البوابة →">← Portal</a></div>
+<div class="amui-portal-btn" style="background:var(--portal-bg);color:var(--hero-gold);text-align:center;padding:0 12px;font:600 16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif"><a href="index.html" style="color:var(--hero-gold);text-decoration:none" data-en="← Portal" data-fr="← Portail" data-it="← Portale" data-es="← Portal" data-de="← Portal" data-tr="← Portal" data-ar="البوابة →">← Portal</a></div>
 <!-- ============ SECURITY LOCK SCREEN ============ -->
 <div id="lockOverlay" class="lock-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <div class="lock-box">
