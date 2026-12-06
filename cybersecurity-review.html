@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="من رحلة عملية الدفع، لسرقة الجلسة بالتصيّد الوسيط، لاقتصاديات الشحن الرقمي — كل هجوم مشروح خطوة بخطوة من منظور الدفاع: إزاي بيحصل، إزاي بيبان، وإزاي بيقف.">
-<meta name="theme-color" content="#0b1424">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7eef8"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1424">
 <meta property="og:title" content="شرح علمي للاحتيال الرقمي — دليل دفاعي">
 <meta property="og:description" content="من رحلة عملية الدفع، لسرقة الجلسة بالتصيّد الوسيط، لاقتصاديات الشحن الرقمي — كل هجوم مشروح خطوة بخطوة من منظور الدفاع: إزاي بيحصل، إزاي بيبان، وإزاي بيقف.">
 <meta property="og:type" content="website">
@@ -35,12 +35,23 @@
   --line:#d9dfd9; --accent:#0e6b5c; --accent-ink:#ffffff; --warn:#b45309; --warn-bg:#fef3c7;
   --danger:#b42318; --danger-bg:#fdecea; --ok:#0e6b5c; --ok-bg:#e0f2ec;
   --code-bg:#12211d; --code-ink:#d7efe6; --chip:#e6ece8;
+  --hero-a:#ffffff; --hero-b:#e7eef8; --hero-ink:#13202a; --hero-muted:#3a5069; --hero-gold:#8a6100; --hero-line:rgba(16,35,63,.28);
+  --num-ink:#ffffff; --labtag:#92400e; --bar-brown:#92400e; --bar-slate:#475569;
+  color-scheme:light dark;
   --radius:14px;
 }
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0c1417; --surface:#15211c; --surface2:#1d2f27; --ink:#e6f0ea; --muted:#a7bcb0;
+  --line:#2a3f36; --accent:#34d399; --accent-ink:#06231c; --warn:#fbbf24; --warn-bg:#3a2f10;
+  --danger:#f87171; --danger-bg:#3a1712; --ok:#4ade80; --ok-bg:#123524;
+  --code-bg:#08181b; --code-ink:#d7efe6; --chip:#24382e;
+  --hero-a:#1a2745; --hero-b:#0b1424; --hero-ink:#eaf0ff; --hero-muted:#b9cce8; --hero-gold:#ffd666; --hero-line:rgba(255,255,255,.38);
+  --num-ink:#06231c; --labtag:#b45309; --bar-brown:#d97706; --bar-slate:#94a3b8;
+}:root select{border-color:#7F8C86}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html{background:#0b1424}
-body{margin:0;background:#0b1424;color:var(--ink);font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;font-synthesis:none;line-height:1.85;font-size:16px}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;font-synthesis:none;line-height:1.85;font-size:16px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:max(14px,.92em)}
 a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
 p a,li a,.nexttrack a{display:inline-block;min-height:44px;padding-block:11px;padding-inline:2px;margin-block:-11px}
@@ -51,21 +62,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
 input,select,textarea{font:inherit}
 label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 /* Hero */
-.hero{padding:34px 18px 8px;background:linear-gradient(180deg,#1a2745,#0b1424)}
+.hero{padding:34px 18px 8px;background:linear-gradient(180deg,var(--hero-a),var(--hero-b));color:var(--hero-ink)}
 .am-mark{display:block;margin-bottom:14px}
-.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.35;margin:0 0 10px;font-weight:700;color:#eaf0ff}
-.hero h1::after{content:"";display:block;width:56px;height:3px;background:#ffd666;border-radius:2px;margin-top:12px}
-.hero p.lead{font-size:18px;color:#9aa8c7;max-width:720px;margin:0 0 16px}
-.disclaimer{display:flex;gap:10px;background:#2a2110;border:1px solid #e9b949;border-radius:var(--radius);padding:12px 16px;font-size:16px;color:#eaf0ff}
-.disclaimer b{color:#ffd666}
-.credit{margin-top:14px;font-size:16px;color:#9aa8c7}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.35;margin:0 0 10px;font-weight:700;color:var(--hero-ink)}
+.hero h1::after{content:"";display:block;width:56px;height:3px;background:var(--hero-gold);border-radius:2px;margin-top:12px}
+.hero p.lead{font-size:18px;color:var(--hero-muted);max-width:720px;margin:0 0 16px}
+.disclaimer{display:flex;gap:10px;background:var(--warn-bg);border:1px solid var(--hero-gold);border-radius:var(--radius);padding:12px 16px;font-size:16px;color:var(--hero-ink)}
+.disclaimer b{color:var(--hero-gold)}
+.credit{margin-top:14px;font-size:16px;color:var(--hero-muted)}
 /* TOC */
-.toc{position:sticky;top:0;z-index:20;background:#0b1424;padding:10px 18px;border-bottom:1px solid #55779f;margin:22px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.toc{position:sticky;top:0;z-index:20;background:var(--hero-b);padding:10px 18px;border-bottom:1px solid var(--hero-line);margin:22px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
 [dir="rtl"] .toc{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
 .toc::-webkit-scrollbar{display:none}
 .toc nav{display:flex;gap:8px;white-space:nowrap;width:max-content;padding-inline-end:18px}
-.toc a{background:#1a2745;border:1px solid #55779f;color:#eaf0ff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
-.toc a:hover,.toc a:focus-visible{border-color:#ffd666;color:#ffd666}
+.toc a{background:var(--hero-a);border:1px solid var(--hero-line);color:var(--hero-ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--hero-gold);color:var(--hero-gold)}
 /* Sections */
 section{background:var(--bg);padding:34px 18px 6px;border-bottom:1px solid var(--line);border-inline-start:1px solid rgba(255,214,102,.30);border-inline-end:1px solid rgba(255,214,102,.30)}
 section:first-of-type{border-top:1px solid rgba(255,214,102,.30);border-start-start-radius:18px;border-start-end-radius:18px}
@@ -111,7 +122,7 @@ li{margin:5px 0}
 }
 /* Lab */
 .lab{background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:18px;margin:22px 0}
-.lab-tag{display:inline-block;background:#92400e;color:#fff;font-size:16px;font-weight:700;border-radius:999px;padding:3px 12px}
+.lab-tag{display:inline-block;background:var(--labtag);color:#fff;font-size:16px;font-weight:700;border-radius:999px;padding:3px 12px}
 .lab h3{margin:10px 0 4px}
 .stage{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px;min-height:120px;font-size:16px}
 .stage .step-title{font-weight:700;color:#7fe3c6;font-size:18px}
@@ -157,7 +168,8 @@ canvas{width:100%;height:180px;background:var(--surface2);border-radius:10px;dis
 .dg-notes{display:grid;gap:4px;font-size:15px;margin:10px 4px 0}
 .dg-notes.top{margin:0 4px 8px}
 .dg-note{display:flex;align-items:flex-start;gap:9px;line-height:1.55}
-.dg-num{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;margin-top:3px}
+.dg-num{flex:none;width:24px;height:24px;border-radius:50%;color:var(--num-ink);font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;margin-top:3px}
+svg text[fill="#fff"]{fill:var(--num-ink)}
 .dg-dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:8px}
 .dg-sw{flex:none;width:38px;border-top:3px dashed var(--accent);margin-top:12px}
 .dg-sub{color:var(--muted)}
@@ -165,7 +177,7 @@ canvas{width:100%;height:180px;background:var(--surface2);border-radius:10px;dis
 .dg-ok{color:var(--accent);font-weight:700}
 .dg-line{font-size:15px;line-height:1.7;text-align:center;margin:12px 4px 0}
 .dg-line+.dg-line{margin-top:4px}
-footer{padding:30px 0 0;color:#9aa8c7;font-size:16px;text-align:center}
+footer{padding:30px 0 0;color:var(--muted);font-size:16px;text-align:center}
 .tag-en{direction:ltr;unicode-bidi:embed}
 
 /* Deepening boxes */
@@ -278,14 +290,14 @@ select{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--li
   <h3>الرسوم بتتقسم إزاي؟</h3>
   <p>من كل عملية، التاجر بيدفع نسبة إجمالية اسمها <span class="mono">Merchant Discount Rate</span> بتتقسم ثلاث حتت:</p>
   <div class="feebar" role="img" aria-label="تقسيم توضيحي لرسوم العملية: الجزء الأكبر لبنك العميل، ثم رسوم الشبكة، ثم هامش بنك التاجر">
-    <div style="background:#0e6b5c;width:62%"></div>
-    <div style="background:#92400e;width:20%"></div>
-    <div style="background:#475569;width:18%"></div>
+    <div style="background:var(--accent);width:62%"></div>
+    <div style="background:var(--bar-brown);width:20%"></div>
+    <div style="background:var(--bar-slate);width:18%"></div>
   </div>
   <div class="dg-notes">
-    <div class="dg-note"><span class="dg-dot" style="background:#0e6b5c"></span><span>Interchange ← بنك العميل (الأكبر)</span></div>
-    <div class="dg-note"><span class="dg-dot" style="background:#92400e"></span><span>Scheme Fees ← الشبكة</span></div>
-    <div class="dg-note"><span class="dg-dot" style="background:#475569"></span><span>Acquirer Margin</span></div>
+    <div class="dg-note"><span class="dg-dot" style="background:var(--accent)"></span><span>Interchange ← بنك العميل (الأكبر)</span></div>
+    <div class="dg-note"><span class="dg-dot" style="background:var(--bar-brown)"></span><span>Scheme Fees ← الشبكة</span></div>
+    <div class="dg-note"><span class="dg-dot" style="background:var(--bar-slate)"></span><span>Acquirer Margin</span></div>
   </div>
   <p class="src">النسب الفعلية تختلف حسب الدولة ونوع الكارت والقطاع، والرسم أعلاه تقسيم نسبي توضيحي للترتيب لا أرقام ثابتة. المرجع: Stripe — دليل رسوم interchange والمدفوعات بالكروت.</p>
   <div class="defense"><span class="t">الدفاع المقابل</span><p>فهم المراحل بيخليك تفهم ليه «العملية اتقبلت» مش معناها «الفلوس وصلت نهائيًا»، وليه الاعتراضات والاسترجاعات ممكنة أصلًا. التاجر الذكي بيراقب مؤشرات التفويض (نسب الرفض والأنماط) لأنه أول مكان بيبان فيه الهجوم — وده مدخل القسم ٣.</p></div>
@@ -771,12 +783,12 @@ select{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--li
     <div class="card"><h4>المنطق: تكلفة فحص شبه صفر</h4><p>الفحص آلي ومتوازي: آلاف المحاولات الصغيرة بتتوزع على متاجر كتير فتكلفة المحاولة الواحدة عمليًا صفر. وكارت حي واحد بحد ائتماني معقول بيغطي تمن القاعدة كلها أضعافًا — فحتى نسبة نجاح ١٪ بتخلي العملية مربحة حسابيًا.</p></div>
   </div>
   <div class="feebar" role="img" aria-label="شريط توضيحي لمعادلة فحص الكروت: شريحة ضخمة من كروت ميتة أو مرفوضة وشريحة صغيرة من كروت حية تكفي وحدها لتغطية تكلفة القاعدة كلها">
-    <div style="background:#475569;width:88%"></div>
-    <div style="background:#b42318;width:12%"></div>
+    <div style="background:var(--bar-slate);width:88%"></div>
+    <div style="background:var(--danger);width:12%"></div>
   </div>
   <div class="dg-notes">
-    <div class="dg-note"><span class="dg-dot" style="background:#475569"></span><span>الأغلبية: ميت / مرفوض / فاضي — خسارته صفر تقريبًا</span></div>
-    <div class="dg-note"><span class="dg-dot" style="background:#b42318"></span><span>أقلية حية — تكفي وحدها لتغطية الثمن والربح</span></div>
+    <div class="dg-note"><span class="dg-dot" style="background:var(--bar-slate)"></span><span>الأغلبية: ميت / مرفوض / فاضي — خسارته صفر تقريبًا</span></div>
+    <div class="dg-note"><span class="dg-dot" style="background:var(--danger)"></span><span>أقلية حية — تكفي وحدها لتغطية الثمن والربح</span></div>
   </div>
   <p class="figcap"><b>بص على:</b> المهاجم مش محتاج أغلب القاعدة تنجح — محتاج شريحة صغيرة حية بس، لأن تكلفة تجربة الباقي شبه صفر. عشان كده رفع تكلفة المحاولة (وليس منعها) هو جوهر الدفاع.</p>
   <h3>الفحص الحي أغلى من الخام — وده مقياس السوق نفسه</h3>
@@ -1796,10 +1808,10 @@ function defFactorC(){
 }
 function drawC(){
   var w=$("chartC").width,h=$("chartC").height;ctx.clearRect(0,0,w,h);
-  ctx.fillStyle="#0e6b5c";
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#0e6b5c";
   var bw=Math.max(6,w/40);
   attemptsC.forEach(function(v,i){var bh=(v/100)*(h-20);ctx.fillRect(i*bw+4,h-bh,bw-3,bh);});
-  ctx.fillStyle="#b45309";ctx.fillRect(0,14,w,2);
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--warn").trim()||"#b45309";ctx.fillRect(0,14,w,2);
   ctx.font="12px sans-serif";ctx.fillText("حجم موجة التعداد لكل فترة ↑",8,12);
 }
 function vampStateC(){
