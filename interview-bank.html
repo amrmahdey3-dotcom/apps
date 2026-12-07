@@ -95,6 +95,10 @@ body.dark .qen{color:#8db4f2}
 .say{direction:ltr;text-align:left;font-weight:700;font-size:1.0625rem;margin:4px 0 8px}
 .saybtns{display:flex;gap:8px;flex-wrap:wrap}
 .speak{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:10px 14px;cursor:pointer;font-size:1rem;min-height:44px;color:var(--ink)}
+.speak[aria-pressed="true"]{border-color:var(--ink);font-weight:600}
+.voicepick{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vlabel{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);max-width:100%}
+.vsel{font:inherit;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
 table.pron{width:100%;border-collapse:collapse;margin-top:8px}
 table.pron th,table.pron td{border:1px solid var(--line);padding:8px 10px;text-align:start;font-size:1rem}
 table.pron th{background:var(--surface-2)}
@@ -220,16 +224,33 @@ function renderProgress(){
 }
 
 /* ---------- speech ---------- */
-var voice=null;
-function pickVoice(){
+var RATE_KEY='ib-rate', VOICE_KEY='ib-voice';
+var SPEEDS=[{label:'اسمعها',rate:1},{label:'ببطء',rate:0.7},{label:'أبطأ',rate:0.5},{label:'أبطأ كمان',rate:0.35}];
+var voicesEn=[];
+function enVoices(){
   try{
     var vs=window.speechSynthesis.getVoices()||[];
-    voice=vs.filter(function(v){return /^en[-_]US/i.test(v.lang||'')})[0]
-        ||vs.filter(function(v){return /^en([-_]|$)/i.test(v.lang||'')})[0]||null;
-  }catch(e){voice=null}
-  return voice;
+    voicesEn=vs.filter(function(v){return /^en([-_]|$)/i.test(v.lang||'')});
+  }catch(e){voicesEn=[]}
+  return voicesEn;
 }
-if('speechSynthesis' in window){pickVoice();try{window.speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function defaultVoice(){
+  var vs=voicesEn.length?voicesEn:enVoices();
+  return vs.filter(function(v){return /^en[-_]US/i.test(v.lang||'')})[0]||vs[0]||null;
+}
+function chosenVoice(){
+  var vs=voicesEn.length?voicesEn:enVoices();
+  var uri='';try{uri=localStorage.getItem(VOICE_KEY)||''}catch(e){}
+  var hit=uri?vs.filter(function(v){return v.voiceURI===uri})[0]:null;
+  return hit||defaultVoice();
+}
+function setVoice(uri){try{localStorage.setItem(VOICE_KEY,uri)}catch(e){}}
+function lastRate(){
+  var r=1;try{var v=parseFloat(localStorage.getItem(RATE_KEY)||'');if(v>0&&v<=1.5)r=v}catch(e){}
+  return r;
+}
+function setRate(r){try{localStorage.setItem(RATE_KEY,String(r))}catch(e){}}
+if('speechSynthesis' in window){enVoices();try{window.speechSynthesis.addEventListener('voiceschanged',function(){enVoices();renderList()})}catch(e){}}
 function sayStatus(msg){$('srStatus').textContent=msg}
 function speak(text,rate){
   if(!('speechSynthesis' in window)){sayStatus('النطق الصوتي غير متاح في هذا المتصفح');return}
@@ -237,7 +258,9 @@ function speak(text,rate){
     var ss=window.speechSynthesis;
     var u=new SpeechSynthesisUtterance(text);
     u.lang='en-US';u.rate=rate;
-    var v=voice||pickVoice();if(v)u.voice=v;
+    setRate(rate);
+    var v=chosenVoice();
+    if(v){try{u.voice=v}catch(e){}}
     ss.cancel();ss.speak(u);
   }catch(e){sayStatus('تعذر تشغيل الصوت')}
 }
@@ -267,11 +290,36 @@ function cardBody(q){
   box.appendChild(el('h3',null,'تقولها كده'));
   var say=el('p','say',q.say);say.lang='en';box.appendChild(say);
   var btns=el('div','saybtns');
-  var b1=el('button','speak','اسمعها');b1.type='button';
-  b1.addEventListener('click',function(){speak(q.say,1)});
-  var b2=el('button','speak','ببطء');b2.type='button';
-  b2.addEventListener('click',function(){speak(q.say,0.7)});
-  btns.appendChild(b1);btns.appendChild(b2);box.appendChild(btns);
+  var curRate=lastRate();
+  SPEEDS.forEach(function(sp){
+    var b=el('button','speak',sp.label);b.type='button';
+    b.setAttribute('aria-label',sp.label+' — سرعة '+sp.rate);
+    b.setAttribute('aria-pressed',Math.abs(sp.rate-curRate)<0.001?'true':'false');
+    b.addEventListener('click',function(){
+      var all=btns.querySelectorAll('button.speak');
+      for(var k=0;k<all.length;k++)all[k].setAttribute('aria-pressed','false');
+      b.setAttribute('aria-pressed','true');
+      speak(q.say,sp.rate);
+    });
+    btns.appendChild(b);
+  });
+  box.appendChild(btns);
+  var vlist=enVoices();
+  if(vlist.length>1){
+    var vp=el('div','voicepick');
+    var lab=el('label','vlabel','الصوت');
+    var sel=el('select','vsel');
+    var cv=chosenVoice();
+    vlist.forEach(function(v){
+      var o=el('option',null,v.name+(/^en[-_]US/i.test(v.lang||'')?'':' · '+(v.lang||'')));
+      o.value=v.voiceURI;
+      if(cv&&cv.voiceURI===v.voiceURI)o.selected=true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change',function(){setVoice(sel.value);sayStatus('الصوت اتغير')});
+    lab.appendChild(sel);
+    vp.appendChild(lab);box.appendChild(vp);
+  }
   body.appendChild(box);
   body.appendChild(el('h3',null,'النطق كلمة بكلمة'));
   var t=el('table','pron');
