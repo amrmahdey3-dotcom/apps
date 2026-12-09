@@ -9,7 +9,7 @@
    - skipWaiting + clients.claim make a new SW take over immediately.
    - The CACHE version is bumped by publish-prep.sh on EVERY publish.
    - data/salary-ladder-v1.json is precached so the salary tool works offline. */
-var CACHE = 'nettools-v91'; /* Bump this version on EVERY publish (publish-prep.sh does it) — the SW only re-installs when this file's bytes change. */
+var CACHE = 'nettools-v92'; /* Bump this version on EVERY publish (publish-prep.sh does it) — the SW only re-installs when this file's bytes change. */
 var FILES = ['./', './index.html', './nettools.html', './job-hunt-hub.html', './hr-application.html', './cv-builder.html', './english-learn.html', './interview-bank.html', './english-path.html', './tool-subnet.html', './tool-eos.html', './tool-salary.html', './tool-ip-table.html', './tool-password.html', './data/salary-ladder-v1.json', './print.css',
   './fonts/inter-latin-400.woff2', './fonts/inter-latin-600.woff2', './fonts/inter-latin-700.woff2', './fonts/inter-latin-800.woff2',
   './fonts/cairo-latin-400.woff2', './fonts/cairo-latin-600.woff2', './fonts/cairo-latin-700.woff2', './fonts/cairo-latin-800.woff2',
