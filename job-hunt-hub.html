@@ -1446,7 +1446,14 @@ function hubFbLoadCloud(done) {
 function fbLoadCloud(done){ try { hubFbLoadCloud(done); } catch (e) { if (typeof done === 'function') done(false); } }
 </script>
 <script>
-
+/* One date helper: the LOCAL calendar date as YYYY-MM-DD. Never toISOString(),
+   which is UTC and gives yesterday's date to everyone east of UTC after
+   midnight (Egypt is UTC+2/+3), shifting follow-ups and the weekly plan. */
+function localDate(d) {
+  d = d || new Date();
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
 /* ROUND19-LANG-7 v1: 7-language UI (ar/en/fr/it/es/de/tr) for Job Hunt Hub.
    Hub had no i18n system, so this module adds one following the NetTools
    data-en/data-ar pattern: any element with data-en gets data-fr/it/es/de/tr
@@ -2794,7 +2801,7 @@ function amrPrompt(label,def){return amrModal(function(box,close){var p=document
 function resetProfile(){amrArm(amrLastEl(),hubT('al.resetProfile')).then(function(ok){if(ok){S.p=clone(DEF.p);save();renderAll()}})}
 function reqErr(m){for(var i=1;i<arguments.length;i++){var id=arguments[i],f=id.slice(-1)==='!';if(f)id=id.slice(0,-1);var e=document.getElementById(id);if(e&&(f||!e.value.trim())){e.setAttribute('aria-invalid','true');var nx=e.nextElementSibling;if(!(nx&&nx.classList&&nx.classList.contains('ferr'))){nx=document.createElement('div');nx.className='ferr';nx.setAttribute('role','alert');nx.style.cssText='color:var(--bad,#c0392b);font-size:16px;margin-top:4px';e.insertAdjacentElement('afterend',nx)}nx.textContent=m;e.focus({preventScroll:true});e.scrollIntoView({block:'center'});return}}amrAlert(m,null,'error')}
 function addApp(){const c=$('a-company').value.trim(),t=$('a-title').value.trim();if(!c||!t){reqErr(hubT('ui.required'),'a-company','a-title');return}
- S.demo=false;S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||new Date().toISOString().slice(0,10),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim(),reply:$('a-reply').value,fuDone:'',fu:$('a-fu').value,iv:$('a-iv').value,ivt:$('a-ivt').value,dl:$('a-dl').value,sal:$('a-sal').value.trim(),cur:$('a-cur').value,loc:$('a-loc').value.trim(),mode:$('a-mode').value,ben:$('a-ben').value.trim()});
+ S.demo=false;S.apps.unshift({id:Date.now(),company:c,title:t,site:$('a-site').value,date:$('a-date').value||localDate(),status:$('a-status').value,link:$('a-link').value.trim(),notes:$('a-notes').value.trim(),reply:$('a-reply').value,fuDone:'',fu:$('a-fu').value,iv:$('a-iv').value,ivt:$('a-ivt').value,dl:$('a-dl').value,sal:$('a-sal').value.trim(),cur:$('a-cur').value,loc:$('a-loc').value.trim(),mode:$('a-mode').value,ben:$('a-ben').value.trim()});
  ['a-company','a-title','a-link','a-notes','a-reply','a-fu','a-iv','a-ivt','a-dl','a-sal','a-loc','a-ben'].forEach(i=>$(i).value='');save();renderApps();renderAccts()}
 function upd(id,f,v){const a=S.apps.find(x=>x.id===id);if(a){a[f]=v;save();renderDue();if(f=='status'||f=='site'){renderStats();renderAccts()}if(f=='reply'){renderStats()}if(f=='fu'||f=='iv'||f=='ivt'||f=='dl'||f=='status'){renderApps()}if(f=='sal'||f=='cur'||f=='hous'||f=='trans'||f=='med'||f=='bonus'||f=='colf'||f=='loc'){renderCompare()}}}
 async function delApp(id){if(await amrArm(amrLastEl(),hubT('al.delApp'))){S.apps=S.apps.filter(x=>x.id!==id);save();renderApps();renderAccts()}}
@@ -2813,8 +2820,8 @@ function renderStats(){const c={};S.apps.forEach(a=>c[a.status]=(c[a.status]||0)
  const rate=total?Math.round(responded/total*100)+'%':'\u2014';
  const card=(ic,n,l)=>`<div class="d"><span class="d-ic">${ic}</span><b>${n}</b><span>${l}</span></div>`;
  $('stats').innerHTML=card(IC.briefcase,total,hubT('apps.total'))+card(IC.send,c['Applied']||0,hubT('apps.applied'))+card(IC.mic,c['Interview']||0,hubT('apps.interview'))+card(IC.check,c['Offer']||0,hubT('apps.offer'))+card(IC.xcircle,c['Rejected']||0,hubT('apps.rejected'))+card(IC.clock,waiting,hubT('apps.waiting'))+card(IC.trend,rate,hubT('apps.respRate'));renderInsights()}
-function isDue(a){return a.fu&&a.fu<=new Date().toISOString().slice(0,10)}
-function isSoon(a){if(!a.iv)return false;const t=new Date().toISOString().slice(0,10);const days=Math.round((new Date(a.iv+'T00:00:00')-new Date(t+'T00:00:00'))/86400000);return days>=0&&days<=7}
+function isDue(a){return a.fu&&a.fu<=localDate()}
+function isSoon(a){if(!a.iv)return false;const t=localDate();const days=Math.round((new Date(a.iv+'T00:00:00')-new Date(t+'T00:00:00'))/86400000);return days>=0&&days<=7}
 function renderApps(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'All';
  const rows=S.apps.filter(a=>(fs=='All'||a.status==fs)&&(a.company+' '+a.title).toLowerCase().includes(q));
  const siteOpts=a=>S.accts.map(x=>x.n).concat(['Other']).map(s=>`<option ${s==a.site?'selected':''}>${esc(s)}</option>`).join('');
@@ -2828,7 +2835,7 @@ function renderApps(){const q=$('f-q').value.toLowerCase(),fs=$('f-s').value||'A
  <td><input type="date" value="${esc(a.dl||'')}" onchange="upd(${a.id},'dl',this.value)">${dlBadge(a.dl)}</td>
  <td><input value="${esc(a.notes)}" onchange="upd(${a.id},'notes',this.value)"></td><td><button class="x sm" onclick="delApp(${a.id})">${hubT('apps.remove')}</button></td></tr>`}).join('');
  $('noapps').style.display=rows.length?'none':'block';renderStats();renderDue();renderDeadlines();renderFilterBtns();renderGoal();renderCompare();if(viewMode=='board')renderBoard()}
-function renderDue(){const today=new Date().toISOString().slice(0,10);
+function renderDue(){const today=localDate();
  const due=S.apps.filter(a=>a.fu&&a.fu<=today).sort((x,y)=>x.fu<y.fu?-1:1);
  const need=S.apps.filter(a=>needsFollowUp(a)&&!(a.fu&&a.fu<=today)).sort((x,y)=>(x.fuDone||x.date)<(y.fuDone||y.date)?-1:1);
  const total=due.length+need.length;
@@ -2838,10 +2845,10 @@ function renderDue(){const today=new Date().toISOString().slice(0,10);
  need.map(a=>`<li><span><b>${esc(a.company)}</b> \u2014 ${esc(a.title)} <span style="color:var(--muted)">(${hubTf('due.waitingNoFu',{n:daysSince(a.fuDone||a.date)})})</span></span><button class="g" onclick="markFollowedUp(${a.id})">${hubT('due.markFu')}</button></li>`).join('')}
 function clearFu(id){const a=S.apps.find(x=>x.id===id);if(a){a.fu='';save();renderApps()}}
 // follow-up reminders (7+ days waiting, no recent follow-up)
-function daysSince(d){if(!d)return 0;const t=new Date().toISOString().slice(0,10);return Math.max(0,Math.round((new Date(t+'T00:00:00')-new Date(d+'T00:00:00'))/86400000))}
+function daysSince(d){if(!d)return 0;const t=localDate();return Math.max(0,Math.round((new Date(t+'T00:00:00')-new Date(d+'T00:00:00'))/86400000))}
 function daysBetween(d1,d2){if(!d1||!d2)return null;return Math.round((new Date(d2+'T00:00:00')-new Date(d1+'T00:00:00'))/86400000)}
 function needsFollowUp(a){if(!['Applied','Viewed','No reply'].includes(a.status))return false;if(!a.date)return false;return daysSince(a.fuDone||a.date)>=7}
-function markFollowedUp(id){const a=S.apps.find(x=>x.id===id);if(!a)return;a.fuDone=new Date().toISOString().slice(0,10);a.fu='';save();renderApps()}
+function markFollowedUp(id){const a=S.apps.find(x=>x.id===id);if(!a)return;a.fuDone=localDate();a.fu='';save();renderApps()}
 // reply insights
 function renderInsights(){
  const replied=S.apps.filter(a=>['Interview','Offer','Rejected'].includes(a.status));
@@ -2943,7 +2950,7 @@ function copyTpl(i){const t=TEMPLATES[i].subj+'\n\n'+TEMPLATES[i].body;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(tplCopied,()=>fallbackCopy(t,tplCopied))}else fallbackCopy(t,tplCopied)}
 function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){amrAlert(hubT('al.copyFail'),null,'error')}document.body.removeChild(ta)}
 async function loadDemo(){if(S.apps.length&&!await amrArm(amrLastEl(),hubT('al.demoReplace')))return;
- const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+ const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return localDate(x)};
  const now=Date.now();
  S.demo=true;S.apps=[
  {id:now+1,company:'Example Corp',title:'IT Support Specialist',site:'Wuzzuf',date:d(-12),status:'Interview',link:'',fu:d(-1),dl:d(2),iv:d(2),ivt:'10:00',notes:'DEMO \u2014 phone screen done, on-site interview next.'},
@@ -3073,7 +3080,7 @@ function renderPrepProgress(){const done=PREP_CHECK.filter((c,i)=>S.prep.check[i
  const ans=PREP_QA.filter((q,i)=>(S.prep.answers[i]||'').trim()).length;
  $('prep-progress').textContent=hubTf('prep.progress',{done:done,total:PREP_CHECK.length,ans:ans,qtotal:PREP_QA.length})}
 // daily goal
-function todayStr(d){return d.toISOString().slice(0,10)}
+function todayStr(d){return localDate(d)}
 function renderGoal(){if(!S.goal)S.goal={target:3};
  const today=todayStr(new Date());
  const todayCount=S.apps.filter(a=>a.date===today).length;
@@ -3135,7 +3142,7 @@ function renderCompare(){const offers=S.apps.filter(a=>a.status=='Offer');
   +'<p style="font-size:16px;color:var(--muted)">'+hubT('cmp.note')+'</p>';
  $('compare').innerHTML=h}
 // ---- deadlines & countdown ----
-function daysLeft(d){if(!d)return null;const t=new Date().toISOString().slice(0,10);return Math.round((new Date(d+'T00:00:00')-new Date(t+'T00:00:00'))/86400000)}
+function daysLeft(d){if(!d)return null;const t=localDate();return Math.round((new Date(d+'T00:00:00')-new Date(t+'T00:00:00'))/86400000)}
 function dlBadge(d){const n=daysLeft(d);if(n===null)return '';if(n<0)return '<br><span class="badge badge-bad">Overdue '+(-n)+'d</span>';if(n===0)return '<br><span class="badge badge-bad">Due today</span>';if(n<=3)return '<br><span class="badge badge-bad">'+n+'d left — urgent</span>';if(n<=7)return '<br><span class="badge">'+n+'d left</span>';return '<br><span style="font-size:16px;color:var(--muted)">'+n+'d left</span>'}
 function dlBadgeText(n){if(n<0)return '<span class="badge badge-bad">'+hubTf('dl.overdue',{n:hubLang==='ar'?hubDayWord(-n):(-n)})+'</span>';if(n===0)return '<span class="badge badge-bad">'+hubT('dl.dueToday')+'</span>';if(n<=3)return '<span class="badge badge-bad">'+hubTf('dl.leftUrg',{n:hubLang==='ar'?hubDayWord(n):n})+'</span>';return '<span class="badge">'+hubTf('dl.left',{n:hubLang==='ar'?hubDayWord(n):n})+'</span>'}
 function renderDeadlines(){const list=S.apps.filter(a=>a.dl).slice().sort((x,y)=>x.dl<y.dl?-1:1);
@@ -3284,9 +3291,9 @@ function addContact(){const n=$('c-name2').value.trim();if(!n){reqErr(hubT('al.c
  ['c-name2','c-company','c-role','c-where','c-date','c-next','c-notes2'].forEach(i=>$(i).value='');saveCt();renderContacts()}
 function updCt(id,f,v){const x=CT.find(y=>y.id===id);if(!x)return;x[f]=v;saveCt();renderCtDue()}
 async function delCt(id){if(await amrArm(amrLastEl(),hubT('al.delContact'))){CT=CT.filter(x=>x.id!==id);saveCt();renderContacts()}}
-function markCtDone(id){const x=CT.find(y=>y.id===id);if(!x)return;x.lastFu=new Date().toISOString().slice(0,10);x.next='';saveCt();renderContacts()}
+function markCtDone(id){const x=CT.find(y=>y.id===id);if(!x)return;x.lastFu=localDate();x.next='';saveCt();renderContacts()}
 function ctBadge(x){const n=daysLeft(x.next);if(n===null)return '';if(n<0)return '<br><span class="badge badge-bad">'+hubTf('ct.overdue',{n:hubLang==='ar'?hubDayWord(-n):(-n)})+'</span>';if(n===0)return '<br><span class="badge badge-bad">'+hubT('ct.dueToday')+'</span>';if(n<=3)return '<br><span class="badge badge-bad">'+hubTf('ct.left',{n:hubLang==='ar'?hubDayWord(n):n})+'</span>';return '<br><span class="badge">'+hubTf('ct.left',{n:hubLang==='ar'?hubDayWord(n):n})+'</span>'}
-function renderCtDue(){const today=new Date().toISOString().slice(0,10);
+function renderCtDue(){const today=localDate();
  const due=CT.filter(x=>x.next&&x.next<=today).sort((a,b)=>a.next<b.next?-1:1);
  $('ct-due-card').style.display=due.length?'block':'none';
  $('ct-due-list').innerHTML=due.map(x=>`<li><span><b>${esc(x.name)}</b>${x.company?' — '+esc(x.company):''} <span style="color:var(--muted)">(${hubTf('ct.fuOn',{d:esc(x.next)})})</span></span><button class="g" onclick="markCtDone(${x.id})">${hubT('ct.done')}</button></li>`).join('')}
@@ -3325,7 +3332,7 @@ function renderPracResult(){
  const rated=prac.scores.filter(s=>s!==null).length;
  const total=prac.scores.reduce((s,v)=>s+(v||0),0),max=prac.qs.length*2,pct=max?Math.round(total/max*100):0;
  const msg=rated<prac.qs.length?hubT('prac.rateMsg'):(pct>=80?hubT('prac.excellent'):pct>=60?hubT('prac.good'):pct>=40?hubT('prac.getting'):hubT('prac.keep'));
- if(rated>=prac.qs.length&&!prac.saved){prac.saved=true;PR.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),n:prac.qs.length,score:total,max:max,pct:pct});savePr();renderPracHistory();}
+ if(rated>=prac.qs.length&&!prac.saved){prac.saved=true;PR.unshift({id:Date.now(),date:localDate(),n:prac.qs.length,score:total,max:max,pct:pct});savePr();renderPracHistory();}
  $('prac-result').innerHTML='<h3>'+hubT('prac.sessionResult')+': '+(rated<prac.qs.length?'<span class="num-ltr">— / '+max+'</span> ('+hubT('prac.rateAll')+')':'<span class="num-ltr">'+total+' / '+max+' ('+pct+'%)</span>')+'</h3><p>'+msg+'</p>'
   +prac.qs.map((q,i)=>{const s=prac.scores[i];const lbl=s===2?hubT('prac.strong'):s===1?hubT('prac.ok'):s===0?hubT('prac.weak'):hubT('prac.notRated');const cls=s===2?'badge-good':s===0?'badge-bad':'';
   return '<div class="item"><b>'+esc(pracQText(q))+'</b><br><span class="badge '+cls+'">'+lbl+'</span> <span style="font-size:16px;color:var(--muted)">'+esc(prac.answers[i]||'')+'</span><div class="btn-row" style="margin-top:6px"><button class="g sm" onclick="ratePracAtEnd('+i+',2)">Strong</button><button class="g sm" onclick="ratePracAtEnd('+i+',1)">OK</button><button class="g sm" onclick="ratePracAtEnd('+i+',0)">Weak</button></div></div>'}).join('')
@@ -3383,7 +3390,7 @@ function buildLiMessage(){
   +($('li-type').value==='connect'?'<p style="font-size:16px;color:var(--muted);margin:8px 0 0">'+hubTf('li.connectNote',{n:en.length})+'</p>':'')}
 // ---- weekly job-search plan & report ----
 function weekMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
-function fmtD(d){return d.toISOString().slice(0,10)}
+function fmtD(d){return localDate(d)}
 function inWeek(dateStr,mon){if(!dateStr)return false;const s=fmtD(mon);const e=new Date(mon);e.setDate(e.getDate()+6);return dateStr>=s&&dateStr<=fmtD(e)}
 function weekStats(mon){const apps=S.apps.filter(a=>inWeek(a.date,mon));const ivs=IV.filter(x=>inWeek(x.date,mon));const replies=S.apps.filter(a=>a.reply&&inWeek(a.reply,mon));const today=fmtD(new Date());const due=S.apps.filter(a=>a.fu&&a.fu<=today);return {apps,ivs,replies,due}}
 function getWeekTarget(){if(!S.weekplan)S.weekplan={target:10};return Math.max(1,parseInt(S.weekplan.target)||10)}
@@ -3462,7 +3469,7 @@ function collapseHomeHero(){S.homeHero='collapsed';save();renderHome()}
 function expandHomeHero(){S.homeHero='open';save();renderHome()}
 function renderHomeNext(mon,ivs,dl){
  var nx=$('home-next');if(!nx)return;
- var today=new Date().toISOString().slice(0,10);
+ var today=localDate();
  var fuItems=[];
  S.apps.forEach(function(a){
    if(a.fu&&a.fu<=today&&!a.fuDone)fuItems.push({a:a,why:hubTf('home.fuDate',{d:a.fu})});
@@ -3505,7 +3512,7 @@ function renderHomeBadges(mon,ivs,c,total,waiting){
  var agreed=arr(REF).filter(function(x){return x.status==='Agreed'}).length;
  setBadge('refs',hubTf('home.refsAgreed',{a:agreed,t:arr(REF).length}),agreed>0);
  setBadge('iv',hubTf('home.ivsN',{n:ivs.length}),ivs.length>0);
- var today=new Date().toISOString().slice(0,10);
+ var today=localDate();
  var up=arr(CAL).filter(function(x){return x.status==='Scheduled'&&x.date>=today}).length;
  setBadge('cal',hubTf('home.upcoming',{n:up}),up>0);
  var prepDone=PREP_CHECK.filter(function(x,i){return S.prep&&S.prep.check[i]}).length;
@@ -3634,7 +3641,7 @@ function gulfRenderResult(r){
 }
 function checkGulf(){
   var a=gulfReadAnswers();GULF.q=a;
-  var r=gulfCompute(a);GULF.last={score:r.score,verdict:r.verdict,date:new Date().toISOString().slice(0,10)};saveGulf();
+  var r=gulfCompute(a);GULF.last={score:r.score,verdict:r.verdict,date:localDate()};saveGulf();
   gulfRenderResult(r);
   var s=$('gulf-saved');if(s)s.textContent=gulfT('حُفظت نتيجتك في هذا المتصفح: ','Your result was saved in this browser: ')+'\u2066'+r.score+' / 100\u2069 — \u2066'+GULF.last.date+'\u2069';
 }
@@ -4075,7 +4082,7 @@ function simBuildReport(){
   simRun.list.forEach(gi=>{const sc=S.sim.scores[gi];if(!sc)return;n++;tot+=sc.total;dims.star+=sc.star;dims.clarity+=sc.clarity;dims.method+=sc.method;dims.english+=sc.english;});
   if(n){Object.keys(dims).forEach(k=>dims[k]=Math.round(dims[k]/n));tot=Math.round(tot/n)}
   const order=Object.keys(dims).map(k=>({k:k,v:dims[k]})).sort((a,b)=>b.v-a.v);
-  const rep={date:new Date().toISOString().slice(0,10),mode:simRun.mode,overall:tot,n:n,
+  const rep={date:localDate(),mode:simRun.mode,overall:tot,n:n,
     hr:simStageAvg({ },'hr'),tech:simStageAvg({},'tech'),mgr:simStageAvg({},'mgr'),
     dims:dims,strong:order.slice(0,2),weak:order.slice(-2).reverse(),
     qs:simRun.list.map(gi=>({q:SIM_QS[gi].q,ans:S.sim.answers[gi]||'',sc:S.sim.scores[gi]||null}))};
@@ -4203,7 +4210,7 @@ function buildFollowup(){
  const company=$('fu-company').value.trim(),title=$('fu-title').value.trim();
  if(!company||!title){reqErr(hubT('ui.required'),'fu-company','fu-title');return}
  const gen=makeFollowup(type,{company:company,title:title,date:$('fu-date').value,ivDate:$('fu-ivdate').value,person:$('fu-person').value});
- lastFuGen=Object.assign({date:new Date().toISOString().slice(0,10),company:company,title:title},gen);
+ lastFuGen=Object.assign({date:localDate(),company:company,title:title},gen);
  $('fu-out').innerHTML='<h3>English</h3><div class="tpl" id="fu-gen-en">'+esc(gen.en)+'</div><p style="margin:0 0 12px"><button class="g" onclick="copyText(\'fu-gen-en\')">'+hubT('fu.copyEn')+'</button></p>'
   +'<h3>العربية</h3><div class="tpl" id="fu-gen-ar" dir="rtl" style="text-align:start">'+esc(gen.ar)+'</div><p style="margin:0 0 12px"><button class="g" onclick="copyText(\'fu-gen-ar\')">'+hubT('fu.copyAr')+'</button></p>'
   +'<p style="margin:0"><button class="b" onclick="saveFuDraft()">'+hubT('fu.save')+'</button></p>'}
@@ -4252,7 +4259,7 @@ function renderCal(){
  const sel=$('cal-app');const cur=sel.value;
  sel.innerHTML='<option value="">'+hubT('cal.none')+'</option>'+S.apps.slice().sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(a=>`<option value="${a.id}">${esc(a.company)} — ${esc(a.title)}</option>`).join('');if(cur)sel.value=cur;
  $('cal-companies').innerHTML=[...new Set(S.apps.map(a=>a.company).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
- const today=new Date().toISOString().slice(0,10);
+ const today=localDate();
  const up=CAL.filter(x=>x.status==='Scheduled'&&x.date>=today).sort((a,b)=>((a.date+(a.time||''))<(b.date+(b.time||''))?-1:1));
  const past=CAL.filter(x=>!(x.status==='Scheduled'&&x.date>=today)).sort((a,b)=>((b.date+(b.time||''))<(a.date+(a.time||''))?-1:1));
  $('cal-up').innerHTML=up.map(x=>calRow(x,true)).join('');
@@ -4274,7 +4281,7 @@ function addRef(){const n=$('r-name').value.trim();if(!n){reqErr(hubT('al.refNam
  ['r-name','r-company','r-role','r-phone','r-email','r-last','r-notes'].forEach(i=>$(i).value='');$('r-status').value='Not asked';saveRef();renderRefs()}
 function updRef(id,f,v){const x=REF.find(y=>y.id===id);if(!x)return;x[f]=v;saveRef();renderRefs()}
 async function delRef(id){if(await amrArm(amrLastEl(),hubT('al.delRef'))){REF=REF.filter(x=>x.id!==id);saveRef();renderRefs()}}
-function markRefContacted(id){const x=REF.find(y=>y.id===id);if(!x)return;x.last=new Date().toISOString().slice(0,10);saveRef();renderRefs()}
+function markRefContacted(id){const x=REF.find(y=>y.id===id);if(!x)return;x.last=localDate();saveRef();renderRefs()}
 function renderRefs(){
  const agreed=REF.filter(x=>x.status==='Agreed').length;
  const lastDates=REF.map(x=>x.last).filter(Boolean).sort();
@@ -4297,7 +4304,7 @@ function addSearch(){const kw=$('sr-kw').value.trim();if(!kw){reqErr(hubT('al.ke
  ['sr-kw','sr-loc','sr-link','sr-last','sr-notes'].forEach(i=>$(i).value='');saveSrch();renderSearches()}
 function updSrch(id,f,v){const x=SRCH.find(y=>y.id===id);if(!x)return;x[f]=v;saveSrch();renderSearches()}
 async function delSrch(id){if(await amrArm(amrLastEl(),hubT('al.delSearch'))){SRCH=SRCH.filter(x=>x.id!==id);saveSrch();renderSearches()}}
-function markSrchChecked(id){const x=SRCH.find(y=>y.id===id);if(!x)return;x.last=new Date().toISOString().slice(0,10);saveSrch();renderSearches()}
+function markSrchChecked(id){const x=SRCH.find(y=>y.id===id);if(!x)return;x.last=localDate();saveSrch();renderSearches()}
 function renderSearches(){
  const sel=$('sr-site');const cur=sel.value;
  const sites=S.accts.map(a=>a.n).concat(['Other']);
@@ -5328,7 +5335,7 @@ render();
 })();
 </script>
 
-<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:16px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز. كل الأدوات تعمل وتحسب في متصفحك من دون حساب ومن دون نماذج، وتبقى بياناتك على جهازك. الدخول اختياري تمامًا: إن سجّلت الدخول (Google أو بريد وكلمة مرور) تُزامَن بيانات متعقب وظائفك وتقديماتك إلى حسابك في Firebase (Firestore: users/apps/chunks) لتصل إليها من أجهزتك؛ وإن لم تسجّل، لا يُرسل شيء من بياناتك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 6 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies. Every tool works and calculates in your browser without an account and without forms, and your data stays on your device. Signing in is entirely optional: if you sign in (Google or email and password), your job-tracker and application data is synced to your Firebase account (Firestore: users/apps/chunks) so you can reach it from your devices; if you never sign in, none of your data is sent.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 6 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie. Chaque outil fonctionne et calcule dans votre navigateur sans compte et sans formulaire, et vos données restent sur votre appareil. La connexion est entièrement facultative : si vous vous connectez (Google ou e-mail et mot de passe), vos données de suivi d'emploi et de candidatures sont synchronisées vers votre compte Firebase (Firestore : users/apps/chunks) pour y accéder depuis vos appareils ; si vous ne vous connectez jamais, aucune de vos données n'est envoyée.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 6 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie. Ogni strumento funziona e calcola nel tuo browser senza account e senza moduli, e i tuoi dati restano sul tuo dispositivo. L'accesso è del tutto facoltativo: se accedi (Google o e-mail e password), i tuoi dati di ricerca lavoro e candidature vengono sincronizzati sul tuo account Firebase (Firestore: users/apps/chunks) per raggiungerli dai tuoi dispositivi; se non accedi mai, nessuno dei tuoi dati viene inviato.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 6 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies. Cada herramienta funciona y calcula en tu navegador sin cuenta y sin formularios, y tus datos permanecen en tu dispositivo. Iniciar sesión es totalmente opcional: si inicias sesión (Google o correo y contraseña), tus datos de búsqueda de empleo y postulaciones se sincronizan con tu cuenta de Firebase (Firestore: users/apps/chunks) para acceder a ellos desde tus dispositivos; si nunca inicias sesión, no se envía ninguno de tus datos.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 6 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Cookies. Jedes Tool funktioniert und rechnet in Ihrem Browser ohne Konto und ohne Formulare, und Ihre Daten bleiben auf Ihrem Gerät. Die Anmeldung ist völlig optional: Wenn Sie sich anmelden (Google oder E-Mail und Passwort), werden Ihre Job-Tracker- und Bewerbungsdaten mit Ihrem Firebase-Konto synchronisiert (Firestore: users/apps/chunks), damit Sie von Ihren Geräten darauf zugreifen können; wenn Sie sich nie anmelden, wird nichts von Ihren Daten gesendet.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 6. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Çerez yok. Her araç, hesap olmadan ve form olmadan tarayıcınızda çalışır ve hesaplar; verileriniz cihazınızda kalır. Giriş tamamen isteğe bağlıdır: giriş yaparsanız (Google veya e-posta ve parola), iş takip ve başvuru verileriniz cihazlarınızdan erişebilmeniz için Firebase hesabınıza eşitlenir (Firestore: users/apps/chunks); hiç giriş yapmazsanız verilerinizin hiçbiri gönderilmez.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 6 Aralık 2026</p></div></div>
+<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:16px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز إعلانية ولا تتبّع عبر المواقع. هذه الصفحة لا تحمّل Google Analytics ولا تضع كوكي تحليلات؛ وجوجل أناليتكس (GA4) يعمل على بعض صفحات الموقع الأخرى على النطاق نفسه ويضع هناك كوكي تحليلات واحدًا من الطرف الأول باسم _ga يحمل معرّفًا عشوائيًا. كل الأدوات تعمل وتحسب في متصفحك من دون حساب ومن دون نماذج، وتبقى بياناتك على جهازك. الدخول اختياري تمامًا: إن سجّلت الدخول (Google أو بريد وكلمة مرور) تُزامَن بيانات متعقب وظائفك وتقديماتك إلى حسابك في Firebase (Firestore: users/apps/chunks) لتصل إليها من أجهزتك؛ وإن لم تسجّل، لا يُرسل شيء من بياناتك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 6 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No advertising cookies and no cross-site tracking. This page loads no Google Analytics and sets no analytics cookie; Google Analytics (GA4) runs on some of this site's other pages on the same domain and sets one first-party analytics cookie there, named _ga, with a random ID. Every tool works and calculates in your browser without an account and without forms, and your data stays on your device. Signing in is entirely optional: if you sign in (Google or email and password), your job-tracker and application data is synced to your Firebase account (Firestore: users/apps/chunks) so you can reach it from your devices; if you never sign in, none of your data is sent.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 6 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie publicitaire et aucun suivi entre sites. Cette page ne charge pas Google Analytics et ne dépose aucun cookie de mesure d'audience ; Google Analytics (GA4) tourne sur certaines autres pages de ce site, sur le même domaine, et y dépose un cookie de mesure d'audience propriétaire nommé _ga, porteur d'un identifiant aléatoire. Chaque outil fonctionne et calcule dans votre navigateur sans compte et sans formulaire, et vos données restent sur votre appareil. La connexion est entièrement facultative : si vous vous connectez (Google ou e-mail et mot de passe), vos données de suivi d'emploi et de candidatures sont synchronisées vers votre compte Firebase (Firestore : users/apps/chunks) pour y accéder depuis vos appareils ; si vous ne vous connectez jamais, aucune de vos données n'est envoyée.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 6 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie pubblicitario e nessun tracciamento tra siti. Questa pagina non carica Google Analytics e non imposta cookie analitici; Google Analytics (GA4) è attivo su alcune altre pagine di questo sito, sullo stesso dominio, e lì imposta un cookie analitico di prima parte chiamato _ga con un ID casuale. Ogni strumento funziona e calcola nel tuo browser senza account e senza moduli, e i tuoi dati restano sul tuo dispositivo. L'accesso è del tutto facoltativo: se accedi (Google o e-mail e password), i tuoi dati di ricerca lavoro e candidature vengono sincronizzati sul tuo account Firebase (Firestore: users/apps/chunks) per raggiungerli dai tuoi dispositivi; se non accedi mai, nessuno dei tuoi dati viene inviato.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 6 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies publicitarias y sin seguimiento entre sitios. Esta página no carga Google Analytics ni establece cookies de analítica; Google Analytics (GA4) funciona en algunas otras páginas de este sitio, en el mismo dominio, y allí establece una cookie de analítica propia llamada _ga con un ID aleatorio. Cada herramienta funciona y calcula en tu navegador sin cuenta y sin formularios, y tus datos permanecen en tu dispositivo. Iniciar sesión es totalmente opcional: si inicias sesión (Google o correo y contraseña), tus datos de búsqueda de empleo y postulaciones se sincronizan con tu cuenta de Firebase (Firestore: users/apps/chunks) para acceder a ellos desde tus dispositivos; si nunca inicias sesión, no se envía ninguno de tus datos.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 6 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Werbe-Cookies und kein websiteübergreifendes Tracking. Diese Seite lädt kein Google Analytics und setzt kein Analyse-Cookie; Google Analytics (GA4) läuft auf einigen anderen Seiten dieser Website auf derselben Domain und setzt dort ein eigenes Analyse-Cookie namens _ga mit einer zufälligen ID. Jedes Tool funktioniert und rechnet in Ihrem Browser ohne Konto und ohne Formulare, und Ihre Daten bleiben auf Ihrem Gerät. Die Anmeldung ist völlig optional: Wenn Sie sich anmelden (Google oder E-Mail und Passwort), werden Ihre Job-Tracker- und Bewerbungsdaten mit Ihrem Firebase-Konto synchronisiert (Firestore: users/apps/chunks), damit Sie von Ihren Geräten darauf zugreifen können; wenn Sie sich nie anmelden, wird nichts von Ihren Daten gesendet.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 6. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Reklam çerezi yok ve siteler arası izleme yok. Bu sayfa Google Analytics yüklemez ve analiz çerezi yerleştirmez; Google Analytics (GA4) bu sitenin aynı alan adındaki bazı diğer sayfalarında çalışır ve orada _ga adında, rastgele bir kimlik taşıyan bir birinci taraf analiz çerezi yerleştirir. Her araç, hesap olmadan ve form olmadan tarayıcınızda çalışır ve hesaplar; verileriniz cihazınızda kalır. Giriş tamamen isteğe bağlıdır: giriş yaparsanız (Google veya e-posta ve parola), iş takip ve başvuru verileriniz cihazlarınızdan erişebilmeniz için Firebase hesabınıza eşitlenir (Firestore: users/apps/chunks); hiç giriş yapmazsanız verilerinizin hiçbiri gönderilmez.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 6 Aralık 2026</p></div></div>
 <script>(function(){function tn(){var l=(document.documentElement.lang||'en').slice(0,2);var ok=false;document.querySelectorAll('[data-tn]').forEach(function(e){var m=e.getAttribute('data-tn')===l;e.hidden=!m;if(m)ok=true;});if(!ok)document.querySelectorAll('[data-tn]').forEach(function(e){e.hidden=e.getAttribute('data-tn')!=='en';});}tn();new MutationObserver(tn).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 <style>/* Unified header: scroll-row edge fade (2026-12-06). */
 .amr-xwrap{display:block;min-width:0}
