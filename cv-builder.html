@@ -775,8 +775,8 @@ new MutationObserver(f).observe(document.documentElement,{attributes:true,attrib
     <div class="tpl-grid" id="cbTplGrid">
       <button class="tpl" type="button" data-tpl="classic" onclick="cvbSetTemplate('classic')"><b data-en="Classic" data-ar="كلاسيكي">Classic</b><span data-en="Navy headings, single column" data-ar="عناوين كحلية، عمود واحد">Navy headings, single column</span></button>
       <button class="tpl" type="button" data-tpl="modern" onclick="cvbSetTemplate('modern')"><b data-en="Modern" data-ar="عصري">Modern</b><span data-en="Teal headings, single column" data-ar="عناوين تركوازية، عمود واحد">Teal headings, single column</span></button>
-      <button class="tpl" type="button" data-tpl="minimal" onclick="cvbSetTemplate('minimal')"><b data-en="Minimal" data-ar="بسيط">Minimal</b><span data-en="Plain black, maximum ATS safety" data-ar="أسود بسيط، أقصى أمان لـ ATS">Plain black, maximum ATS safety</span></button>
-      <button class="tpl" type="button" data-tpl="ats" onclick="cvbSetTemplate('ats')"><b data-en="ATS Plain" data-ar="بسيط (ATS)">ATS Plain</b><span data-en="The safest layout for online applications" data-ar="أأمن تنسيق للتقديم عبر الإنترنت">The safest layout for online applications</span></button>
+      <button class="tpl" type="button" data-tpl="minimal" onclick="cvbSetTemplate('minimal')"><b data-en="Minimal" data-ar="بسيط">Minimal</b><span data-en="Plain black, one column, no tables, no graphics" data-ar="أسود بسيط، عمود واحد، بلا جداول ولا رسومات">Plain black, one column, no tables, no graphics</span></button>
+      <button class="tpl" type="button" data-tpl="ats" onclick="cvbSetTemplate('ats')"><b data-en="ATS Plain" data-ar="بسيط (ATS)">ATS Plain</b><span data-en="One column, no tables, no graphics — clean text for online applications" data-ar="عمود واحد، بلا جداول ولا رسومات — نص نظيف للتقديم عبر الإنترنت">One column, no tables, no graphics — clean text for online applications</span></button>
       <button class="tpl" type="button" data-tpl="gulf" onclick="cvbSetTemplate('gulf')"><b data-en="Gulf (2 pages)" data-ar="الخليج (صفحتان)">Gulf (2 pages)</b><span data-en="Nationality, visa status &amp; availability up front" data-ar="الجنسية وحالة التأشيرة والتوفر في الأعلى">Nationality, visa status &amp; availability up front</span></button>
       <button class="tpl" type="button" data-tpl="elegant" onclick="cvbSetTemplate('elegant')"><b data-en="Elegant" data-ar="أنيق">Elegant</b><span data-en="Serif headings, single column" data-ar="عناوين Serif، عمود واحد">Serif headings, single column</span></button>
     </div>
@@ -1726,7 +1726,7 @@ function cvbExportChecks() {
     { pass: singleCol, ar: 'عمود واحد — القالب يعرض عمودًا واحدًا.', en: 'One column — the template renders a single column.', it: 'Una colonna — il modello mostra una sola colonna.' },
     { pass: html.indexOf('<header') < 0 && html.indexOf('<footer') < 0, ar: 'بيانات الاتصال في نص السيرة، لا في الترويسة.', en: 'Contact details in the body, not the header.', it: 'Contatti nel corpo, non nell’intestazione.' },
     { pass: headsOk, ar: 'عناوين الأقسام تستخدم تسميات نصية، لا أيقونات فقط.', en: 'Section headings use text labels, not icons only.', it: 'Le intestazioni usano etichette di testo, non solo icone.' },
-    { pass: !!(d.name && d.phone && d.email), ar: 'بيانات الاتصال موجودة — الاسم والهاتف والبريد مملوءة.', en: 'Contact details present — name, phone and email filled in.', it: 'Contatti presenti — nome, telefono ed e-mail compilati.' }
+    { pass: !!(d.name && cvbPhoneOk(d.phone) && d.email), ar: 'بيانات الاتصال موجودة — الاسم وهاتف صحيح والبريد مملوءة.', en: 'Contact details present — name, a valid phone and email filled in.', it: 'Contatti presenti — nome, telefono valido ed e-mail compilati.' }
   ];
 }
 function cvbRenderPlainText() {
@@ -1797,6 +1797,14 @@ function cvbSetDocLang(l, fromUi) {
 }
 
 /* ---------- Continuous review: checks the CV on every edit ---------- */
+/* A phone number must be digits with an optional + and spaces, dashes, dots
+   or brackets — 8 to 15 digits. "abc" or "12345" is never a phone number. */
+function cvbPhoneOk(p) {
+  p = (p || '').trim();
+  if (!p || !/^\+?[\d\s\-().]+$/.test(p)) return false;
+  var digits = p.replace(/\D/g, '').length;
+  return digits >= 8 && digits <= 15;
+}
 function cvbReview(d) {
   d = d || cvbData();
   var alerts = [];
@@ -1806,6 +1814,7 @@ function cvbReview(d) {
   function warn(id, ar, en) { alerts.push({ lvl: 'warn', id: id, ar: ar, en: en }); }
   if (!d.name) bad('name', 'أضف اسمك الكامل — بدونه لا يمكن التواصل معك.', 'Add your full name — without it nobody can contact you.');
   if (!d.phone) bad('phone', 'أضف رقم هاتفك — أصحاب العمل يريدون رؤية رقم هاتف في السيرة.', 'Add your phone number — employers want to see a phone number on the CV.');
+  else if (!cvbPhoneOk(d.phone)) bad('phone2', 'رقم الهاتف لا يبدو صحيحًا — اكتبه بالأرقام مع رمز الدولة، مثال ⁦+20 100 123 4567⁩.', 'The phone number looks invalid — digits with a country code, e.g. +20 100 123 4567.');
   if (!d.email) bad('email', 'أضف بريدك الإلكتروني.', 'Add your email address.');
   else if (!/.+@.+\..+/.test(d.email)) bad('email2', 'البريد الإلكتروني غير صحيح — تحقق منه.', 'The email address looks invalid — check it.');
   else {
@@ -1952,7 +1961,7 @@ function cvbAtsCheck(d, jd) {
   var items = [];
   function add(id, en, ar, pts, max, pass) { items.push({ id: id, en: en, ar: ar, pts: pts, max: max, pass: pass }); }
   add('name', 'Full name present', 'الاسم الكامل موجود', d.name ? 10 : 0, 10, !!d.name);
-  add('phone', 'Phone number present', 'رقم الهاتف موجود', d.phone ? 5 : 0, 5, !!d.phone);
+  add('phone', 'Valid phone number present', 'رقم هاتف صحيح موجود', cvbPhoneOk(d.phone) ? 5 : 0, 5, cvbPhoneOk(d.phone));
   add('email', 'Valid email present', 'بريد إلكتروني صحيح موجود', /.+@.+\..+/.test(d.email || '') ? 5 : 0, 5, /.+@.+\..+/.test(d.email || ''));
   add('summary', 'Summary present (at least 20 characters)', 'نبذة مهنية موجودة (20 حرفًا على الأقل)', (d.summary || '').length >= 20 ? 10 : 0, 10, (d.summary || '').length >= 20);
   add('exp', 'Work experience present', 'خبرة عملية موجودة', (d.exps || []).length ? 15 : 0, 15, (d.exps || []).length > 0);
@@ -2814,8 +2823,8 @@ function cvbRenderWizard() {
       + '<p class="hint">' + cvbT('مهاراتك الآن: ', 'Your skills now: ', 'Le tue competenze ora: ') + esc((d.skills || []).join(', ') || '—') + '</p>';
   } else {
     if (label) label.textContent = cvbT('الخطوة 5 من 5 — راجع وصدّر. الهدف: جاهزة للإرسال (85+) وصفحة واحدة.', 'Step 5 of 5 — Review and export. Target: ready to send (85+) and one page.', 'Passaggio 5 di 5 — Controlla ed esporta. Obiettivo: pronto per l\'invio (85+) e una pagina.');
-    var r = cvbReadinessScore(d);
-    h = '<p><b>' + cvbT('درجة الجاهزية: ', 'Readiness score: ', 'Punteggio di prontezza: ') + '<span class="num-ltr">' + r + ' / 100</span></b> ' + (r >= 85 ? '✓ ' + cvbT('جاهزة للإرسال', 'Ready to send', 'Pronto per l\'invio') : cvbT('أكمل النواقص في شريط المراجعة أعلاه.', 'Complete the missing items in the review bar above.', 'Completa gli elementi mancanti nella barra di revisione qui sopra.')) + '</p>'
+    var v = cvbVerdict(d), r = v.score;
+    h = '<p><b>' + cvbT('درجة الجاهزية: ', 'Readiness score: ', 'Punteggio di prontezza: ') + '<span class="num-ltr">' + r + ' / 100</span></b> ' + (v.ok ? '✓ ' + cvbT('جاهزة للإرسال', 'Ready to send', 'Pronto per l\'invio') : cvbT('أكمل النواقص في شريط المراجعة أعلاه.', 'Complete the missing items in the review bar above.', 'Completa gli elementi mancanti nella barra di revisione qui sopra.')) + '</p>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" onclick="cvbRunAts()">' + cvbT('افحص ATS', 'Run ATS check', 'Esegui controllo ATS') + '</button>'
       + '<button class="btn gold" type="button" onclick="cvbDownloadPack()">' + cvbT('تنزيل حزمة التقديم (.zip)', 'Download application pack (.zip)', 'Scarica il pacchetto (.zip)') + '</button></div>';
   }
@@ -2831,9 +2840,9 @@ function cvbPickTitleWiz(t) {
 function cvbRenderWizScore() {
   var box = $('cvbWizScore'); if (!box) return;
   var d = cvbData();
-  var score = cvbReadinessScore(d);
+  var v = cvbVerdict(d), score = v.score;
   var fixes = cvbReview(d).slice(0, 3).map(function (a) { return esc(cvbLang === 'ar' ? a.ar : a.en); });
-  box.innerHTML = score >= 85
+  box.innerHTML = v.ok
     ? '<div class="alert ok">✓ <b><span class="num-ltr">' + score + ' / 100</span> — ' + cvbT('جاهزة للإرسال', 'Ready to send', 'Pronto per l\'invio') + '</b></div>'
     : '<div class="alert warn"><b><span class="num-ltr">' + score + ' / 100</span></b> — ' + cvbT('أصلح هذه أولًا:', 'Fix these first:', 'Correggi prima questi:') + (fixes.length ? '<br>• ' + fixes.join('<br>• ') : '') + '</div>';
 }
@@ -2935,13 +2944,21 @@ function cvbReadinessScore(d) {
   alerts.forEach(function (a) { if (a.lvl === 'bad') bad++; else warn++; });
   return Math.max(0, Math.round(0.6 * ats + 0.4 * (100 - 6 * bad - 3 * warn)));
 }
+/* F4b: a green "ready to send" needs a high score AND zero hard errors —
+   never green while the review bar shows a red one. */
+function cvbVerdict(d) {
+  d = d || cvbData();
+  var score = cvbReadinessScore(d), bad = 0;
+  cvbReview(d).forEach(function (a) { if (a.lvl === 'bad') bad++; });
+  return { score: score, bad: bad, ok: score >= 85 && bad === 0 };
+}
 function cvbRenderReadiness() {
   var box = $('cvbReadiness'); if (!box) return;
   var d = cvbData();
-  var score = cvbReadinessScore(d);
+  var v = cvbVerdict(d), score = v.score;
   var alerts = cvbReview(d);
   var fixes = alerts.slice(0, 3).map(function (a) { return esc(cvbLang === 'ar' ? a.ar : a.en); });
-  var verdict = score >= 85
+  var verdict = v.ok
     ? '<div class="alert ok">✓ <b><span class="num-ltr">' + score + ' / 100</span> — ' + cvbT('جاهزة للإرسال', 'Ready to send', 'Pronto per l\'invio') + '</b></div>'
     : '<div class="alert warn"><b><span class="num-ltr">' + score + ' / 100</span></b> — ' + cvbT('أصلح هذه أولًا:', 'Fix these first:', 'Correggi prima questi:') + '<br>• ' + fixes.join('<br>• ') + '</div>';
   box.innerHTML = verdict;
@@ -4324,7 +4341,7 @@ render();
 </script>
 
 
-<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:16px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز ولا نماذج ولا حسابات. وكل أداة هنا تحسب في متصفحك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 6 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No cookies, no forms, no accounts. Every tool here calculates in your browser.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 6 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie, aucun formulaire, aucun compte. Chaque outil ici calcule dans votre navigateur.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 6 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie, nessun modulo, nessun account. Ogni strumento qui calcola nel tuo browser.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 6 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies, sin formularios, sin cuentas. Cada herramienta aquí calcula en tu navegador.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 6 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Cookies, keine Formulare, keine Konten. Jedes Tool hier rechnet in Ihrem Browser.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 6. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Çerez yok, form yok, hesap yok. Buradaki her araç tarayıcınızda hesaplar.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 6 Aralık 2026</p></div></div>
+<div id="truth-note" style="max-width:1100px;margin:24px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.35);border-radius:12px;font-size:16px;line-height:1.7"><div data-tn="ar" dir="rtl" lang="ar" hidden><p style="margin:0 0 6px">الخصوصية بالدقة: عدّاد زيارات مجهول واحد يُسجَّل مرة واحدة في اليوم لكل جهاز في Firebase — مجموع زيارات ونطاق زمني من منطقة جهازك — بلا اسم ولا بريد ولا رقم جهاز. لا كوكيز إعلانية ولا تتبّع عبر المواقع. هذه الصفحة لا تحمّل Google Analytics ولا تضع كوكي تحليلات؛ وجوجل أناليتكس (GA4) يعمل على بعض صفحات الموقع الأخرى على النطاق نفسه ويضع هناك كوكي تحليلات واحدًا من الطرف الأول باسم _ga يحمل معرّفًا عشوائيًا. لا نماذج ولا حسابات. وكل أداة هنا تحسب في متصفحك.</p><p style="margin:0 0 6px">بلا إنترنت: يعمل بعد أول زيارة.</p><p style="margin:0">آخر تحديث: 6 ديسمبر 2026</p></div><div data-tn="en" dir="ltr" lang="en" hidden><p style="margin:0 0 6px">Privacy, precisely: one anonymous visit counter is recorded once per day per device in Firebase — a visit total plus a time-zone bucket from your device — with no name, no email and no device ID. No advertising cookies and no cross-site tracking. This page loads no Google Analytics and sets no analytics cookie; Google Analytics (GA4) runs on some of this site's other pages on the same domain and sets one first-party analytics cookie there, named _ga, with a random ID. No forms, no accounts. Every tool here calculates in your browser.</p><p style="margin:0 0 6px">Offline: works after your first visit.</p><p style="margin:0">Last updated: 6 December 2026</p></div><div data-tn="fr" dir="ltr" lang="fr" hidden><p style="margin:0 0 6px">Confidentialité, précisément : un seul compteur de visites anonyme est enregistré une fois par jour et par appareil dans Firebase — un total de visites et un fuseau horaire issu de votre appareil — sans nom, sans e-mail et sans identifiant d'appareil. Aucun cookie publicitaire et aucun suivi entre sites. Cette page ne charge pas Google Analytics et ne dépose aucun cookie de mesure d'audience ; Google Analytics (GA4) tourne sur certaines autres pages de ce site, sur le même domaine, et y dépose un cookie de mesure d'audience propriétaire nommé _ga, porteur d'un identifiant aléatoire. Aucun formulaire, aucun compte. Chaque outil ici calcule dans votre navigateur.</p><p style="margin:0 0 6px">Hors ligne : fonctionne après votre première visite.</p><p style="margin:0">Dernière mise à jour : 6 décembre 2026</p></div><div data-tn="it" dir="ltr" lang="it" hidden><p style="margin:0 0 6px">Privacy, con precisione: un unico contatore anonimo delle visite viene registrato una volta al giorno per dispositivo in Firebase — un totale delle visite e un fuso orario dal tuo dispositivo — senza nome, senza e-mail e senza ID del dispositivo. Nessun cookie pubblicitario e nessun tracciamento tra siti. Questa pagina non carica Google Analytics e non imposta cookie analitici; Google Analytics (GA4) è attivo su alcune altre pagine di questo sito, sullo stesso dominio, e lì imposta un cookie analitico di prima parte chiamato _ga con un ID casuale. Nessun modulo, nessun account. Ogni strumento qui calcola nel tuo browser.</p><p style="margin:0 0 6px">Offline: funziona dopo la prima visita.</p><p style="margin:0">Ultimo aggiornamento: 6 dicembre 2026</p></div><div data-tn="es" dir="ltr" lang="es" hidden><p style="margin:0 0 6px">Privacidad, con precisión: un único contador anónimo de visitas se registra una vez al día por dispositivo en Firebase — un total de visitas y una zona horaria de tu dispositivo — sin nombre, sin correo y sin ID del dispositivo. Sin cookies publicitarias y sin seguimiento entre sitios. Esta página no carga Google Analytics ni establece cookies de analítica; Google Analytics (GA4) funciona en algunas otras páginas de este sitio, en el mismo dominio, y allí establece una cookie de analítica propia llamada _ga con un ID aleatorio. Sin formularios, sin cuentas. Cada herramienta aquí calcula en tu navegador.</p><p style="margin:0 0 6px">Sin conexión: funciona después de tu primera visita.</p><p style="margin:0">Última actualización: 6 de diciembre de 2026</p></div><div data-tn="de" dir="ltr" lang="de" hidden><p style="margin:0 0 6px">Datenschutz, genau genommen: Ein anonymer Besuchszähler wird einmal pro Tag und Gerät in Firebase gespeichert — eine Besuchssumme plus eine Zeitzone von Ihrem Gerät — ohne Name, ohne E-Mail und ohne Geräte-ID. Keine Werbe-Cookies und kein websiteübergreifendes Tracking. Diese Seite lädt kein Google Analytics und setzt kein Analyse-Cookie; Google Analytics (GA4) läuft auf einigen anderen Seiten dieser Website auf derselben Domain und setzt dort ein eigenes Analyse-Cookie namens _ga mit einer zufälligen ID. Keine Formulare, keine Konten. Jedes Tool hier rechnet in Ihrem Browser.</p><p style="margin:0 0 6px">Offline: funktioniert nach Ihrem ersten Besuch.</p><p style="margin:0">Zuletzt aktualisiert: 6. Dezember 2026</p></div><div data-tn="tr" dir="ltr" lang="tr" hidden><p style="margin:0 0 6px">Gizlilik, tam olarak: Firebase'de cihaz başına günde bir kez tek bir anonim ziyaret sayacı kaydedilir — bir ziyaret toplamı ve cihazınızdan bir saat dilimi — isim, e-posta ve cihaz kimliği olmadan. Reklam çerezi yok ve siteler arası izleme yok. Bu sayfa Google Analytics yüklemez ve analiz çerezi yerleştirmez; Google Analytics (GA4) bu sitenin aynı alan adındaki bazı diğer sayfalarında çalışır ve orada _ga adında, rastgele bir kimlik taşıyan bir birinci taraf analiz çerezi yerleştirir. Form yok, hesap yok. Buradaki her araç tarayıcınızda hesaplar.</p><p style="margin:0 0 6px">Çevrimdışı: ilk ziyaretinizden sonra çalışır.</p><p style="margin:0">Son güncelleme: 6 Aralık 2026</p></div></div>
 <script>(function(){function tn(){var l=(document.documentElement.lang||'en').slice(0,2);var ok=false;document.querySelectorAll('[data-tn]').forEach(function(e){var m=e.getAttribute('data-tn')===l;e.hidden=!m;if(m)ok=true;});if(!ok)document.querySelectorAll('[data-tn]').forEach(function(e){e.hidden=e.getAttribute('data-tn')!=='en';});}tn();new MutationObserver(tn).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 <style>/* Unified header: scroll-row edge fade (2026-12-06). */
 .amr-xwrap{display:block;min-width:0}
