@@ -14,7 +14,7 @@ label{display:block;margin:10px 0}label input:not([type=checkbox]){width:100%;pa
 button{width:100%;padding:14px;border:0;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;background:#24483a;color:var(--text);margin-top:8px}
 button.primary{background:var(--accent);color:#06281a}button:disabled{opacity:.45;cursor:not-allowed}.danger button{background:#5a2a24;color:#ffd9d2}
 code{display:block;overflow-wrap:anywhere;background:#0d241a;padding:10px;border-radius:10px;margin:8px 0;font-size:.8rem}
-ul,ol{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywhere}.note,#message{min-height:1.5em}#message{font-weight:700}
+ul,ol{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywhere}.note{min-height:1.5em}.msg{font-weight:700;border-radius:10px;padding:10px 12px;margin:10px 0 0}.msg:empty{display:none}.msg.ok{color:var(--accent);background:#0d2b1d}.msg.bad{color:var(--danger);background:#331a16}
 .ok{color:var(--accent)}.bad{color:var(--danger)}small{color:var(--muted);display:block;overflow-wrap:anywhere}
 </style>
 </head>
@@ -42,6 +42,7 @@ ul,ol{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywh
 <label><input type="checkbox" id="confirm-check"> أنا صاحب الجهاز، ودي بصمة مفتاحي</label>
 <button id="confirm" class="primary">أكّد البصمة وفعّل التوقيع</button>
 </div>
+<p id="activate-message" class="msg" role="alert" aria-live="assertive"></p>
 </section>
 
 <section aria-labelledby="approve-title">
@@ -50,6 +51,7 @@ ul,ol{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywh
 <label>اسم العنصر <input id="item" autocomplete="off" maxlength="120" value="اختبار توقيع الموبايل"></label>
 <label>الـmd5 الكامل (المثال ده md5 حزمة التنزيل v2 التجريبية) <input id="md5" dir="ltr" autocomplete="off" maxlength="32" value="2d2b45938a29617d6d9a53ad2596be75"></label>
 <button id="approve" class="primary" disabled>وقّع الاعتماد ببصمتك</button>
+<p id="approve-message" class="msg" role="alert" aria-live="assertive"></p>
 <ul id="approvals"></ul>
 </section>
 
@@ -58,6 +60,7 @@ ul,ol{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywh
 <p>الإلغاء بإيدك ومن غير بصمة، وبيقتل أي اعتماد جاهز، وأي اعتماد بعده بيترفض صراحة بسبب الإلغاء. الإلغاء بيخلي الصفحة ترفض المفتاح، ومش بيمسح الباسكي نفسه من جهازك أو مدير كلمات السر. جرّب بعد الإلغاء تدوس توقيع اعتماد تاني عشان تشوف الرفض بنفسك.</p>
 <label><input type="checkbox" id="revoke-check"> أنا متأكد، الغي التوقيع دلوقتي</label>
 <button id="revoke">الغي التوقيع فورًا</button>
+<p id="revoke-message" class="msg" role="alert" aria-live="assertive"></p>
 </section>
 
 <section aria-labelledby="log-title">
@@ -66,7 +69,6 @@ ul,ol{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywh
 <p id="log-state"></p>
 <ol id="log"></ol>
 </section>
-<p id="message" role="status" aria-live="polite"></p>
 </main>
 <script>
 'use strict';
@@ -84,7 +86,7 @@ if(saved&&typeof saved==='object'&&Array.isArray(saved.approvals)&&Array.isArray
 let canSign=false,pendingChallenge=null,busy=false;
 let storageOk=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{storageOk=false;}};
-function say(text,ok=true){const el=$('message');el.textContent=text;el.className=ok?'ok':'bad';}
+function say(text,ok,target){const el=$(target);el.textContent=text;el.className='msg '+(ok?'ok':'bad');}
 function textLi(text,cls){const li=document.createElement('li');li.textContent=text;if(cls)li.className=cls;return li;}
 let logQueue=Promise.resolve();
 function log(kind,text){logQueue=logQueue.then(()=>logNow(kind,text));return logQueue;}
@@ -177,11 +179,11 @@ async function render(){
 }
 async function consume(id){
   const a=state.approvals.find(x=>x.id===id);
-  if(!a)return say('الاعتماد مش موجود.',false);
-  if(a.status==='killed')return say('الاعتماد ده مات بالإلغاء، فاترفض استخدامه.',false);
-  if(a.status==='ready'&&Date.now()>Date.parse(a.expiresAt)){a.status='expired';await log('expire',`اعتماد «${a.item}» انتهى قبل الاستخدام`);await render();return say('الاعتماد انتهى وقته قبل الاستخدام، فاترفض.',false);}
-  if(a.status!=='ready')return say('الاعتماد ده اتستخدم قبل كده، فاترفض.',false);
-  a.status='consumed';await log('consume',`اعتماد «${a.item}» اتستخدم مرة واحدة وخلص`);await render();say('الاعتماد اتستخدم مرة واحدة وخلص.');
+  if(!a)return say('الاعتماد مش موجود.',false,'approve-message');
+  if(a.status==='killed')return say('الاعتماد ده مات بالإلغاء، فاترفض استخدامه.',false,'approve-message');
+  if(a.status==='ready'&&Date.now()>Date.parse(a.expiresAt)){a.status='expired';await log('expire',`اعتماد «${a.item}» انتهى قبل الاستخدام`);await render();return say('الاعتماد انتهى وقته قبل الاستخدام، فاترفض.',false,'approve-message');}
+  if(a.status!=='ready')return say('الاعتماد ده اتستخدم قبل كده، فاترفض.',false,'approve-message');
+  a.status='consumed';await log('consume',`اعتماد «${a.item}» اتستخدم مرة واحدة وخلص`);await render();say('الاعتماد اتستخدم مرة واحدة وخلص.',true,'approve-message');
 }
 function errText(e){
   if(e.name==='NotSupportedError')return 'المتصفح أو الجهاز مش بيدعم نوع التوقيع ده.';
@@ -233,15 +235,15 @@ $('register').addEventListener('click',async()=>{
     const fingerprint='sha256:'+hex(await sha256(`AMR-PASSKEY-v1|${parsed.jwk.x}|${parsed.jwk.y}`));
     state.credential={id:parsed.credentialId,jwk:parsed.jwk,fingerprint,status:'pending',signCount:parsed.signCount,createdAt:new Date().toISOString()};
     await log('register-pending',`تسجيل مفتاح بصمة جديد معلق لحد تأكيد البصمة ${fingerprint}`);
-    await render();say('المفتاح اتسجل على جهازك ومعلق. خد لقطة شاشة للبصمة وابعتها للمراجعة قبل التأكيد.');
-  }catch(e){say(e.name==='NotAllowedError'?'المتصفح أو الجهاز رفض التسجيل أو اتلغى. اتأكد إن البصمة أو قفل الشاشة شغال وحاول مرة واحدة تانية.':errText(e),false);}finally{busy=false;$('register').disabled=!canSign;}
+    await render();say('المفتاح اتسجل على جهازك ومعلق. خد لقطة شاشة للبصمة وابعتها للمراجعة قبل التأكيد.',true,'activate-message');
+  }catch(e){say(e.name==='NotAllowedError'?'المتصفح أو الجهاز رفض التسجيل أو اتلغى. اتأكد إن البصمة أو قفل الشاشة شغال وحاول مرة واحدة تانية.':errText(e),false,'activate-message');}finally{busy=false;$('register').disabled=!canSign;}
 });
 $('confirm').addEventListener('click',async()=>{
   const c=state.credential;
-  if(!c||c.status!=='pending')return say('مفيش تسجيل معلق يتأكد.',false);
-  if(!$('confirm-check').checked)return say('علّم على تأكيد البصمة الأول.',false);
+  if(!c||c.status!=='pending')return say('مفيش تسجيل معلق يتأكد.',false,'activate-message');
+  if(!$('confirm-check').checked)return say('علّم على تأكيد البصمة الأول.',false,'activate-message');
   c.status='active';await log('register-active',`صاحب الشغل أكد بصمة المفتاح وفعّله ${c.fingerprint}`);
-  await render();say('التوقيع اتفعّل ببصمتك.');
+  await render();say('التوقيع اتفعّل ببصمتك.',true,'activate-message');
 });
 $('approve').addEventListener('click',async()=>{
   if(busy)return;busy=true;$('approve').disabled=true;
@@ -282,18 +284,18 @@ $('approve').addEventListener('click',async()=>{
     c.signCount=parsed.signCount;
     state.approvals.push({id:b64u(crypto.getRandomValues(new Uint8Array(9))),item,md5,at:new Date().toISOString(),expiresAt:new Date(Date.now()+600000).toISOString(),status:'ready'});
     await log('approve',`اعتماد موقّع ببصمة صاحب الشغل: «${item}» md5=${md5}، جاهز للاستخدام مرة واحدة`);
-    await render();say('الاعتماد اتوقّع ببصمتك، وجاهز للاستخدام مرة واحدة.');
-  }catch(e){pendingChallenge=null;say(e.name==='NotAllowedError'?'التوقيع اترفض أو اتلغى أو خلص وقته. اطلب اعتماد جديد ووقّع ببصمتك على طول.':errText(e),false);render();}finally{busy=false;$('approve').disabled=!canSign;}
+    await render();say('الاعتماد اتوقّع ببصمتك، وجاهز للاستخدام مرة واحدة.',true,'approve-message');
+  }catch(e){pendingChallenge=null;say(e.name==='NotAllowedError'?'التوقيع اترفض أو اتلغى أو خلص وقته. اطلب اعتماد جديد ووقّع ببصمتك على طول.':errText(e),false,'approve-message');render();}finally{busy=false;$('approve').disabled=!canSign;}
 });
 $('revoke').addEventListener('click',async()=>{
-  if(!$('revoke-check').checked)return say('علّم على تأكيد الإلغاء الأول.',false);
+  if(!$('revoke-check').checked)return say('علّم على تأكيد الإلغاء الأول.',false,'revoke-message');
   const c=state.credential;
-  if(!c||c.status==='revoked')return say('مفيش مفتاح مفعّل يتلغي.',false);
+  if(!c||c.status==='revoked')return say('مفيش مفتاح مفعّل يتلغي.',false,'revoke-message');
   c.status='revoked';pendingChallenge=null;let killed=0;
   for(const a of state.approvals)if(a.status==='ready'){a.status='killed';killed++;}
   $('revoke-check').checked=false;
   await log('revoke',`صاحب الشغل لغى التوقيع بإيده من غير البصمة، ومات ${killed} اعتماد جاهز، وأي اعتماد جديد هيترفض صراحة بسبب الإلغاء`);
-  await render();say('التوقيع اتلغى فورًا، وأي اعتماد جاهز مات معاه. جرّب توقّع اعتماد دلوقتي عشان تشوف الرفض الصريح.');
+  await render();say('التوقيع اتلغى فورًا، وأي اعتماد جاهز مات معاه. جرّب توقّع اعتماد دلوقتي عشان تشوف الرفض الصريح.',true,'revoke-message');
 });
 preflight();render();
 </script>
