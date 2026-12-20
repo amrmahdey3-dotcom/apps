@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>قيادة وكلاء عمرو مهدي — اختبار التوقيع من الموبايل</title>
+<style>
+:root{color-scheme:light dark;--bg:#0f1f18;--card:#173528;--text:#f2f7f4;--muted:#b9cdc2;--accent:#35d07f;--danger:#ff8a7a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:16px;display:grid;gap:16px}section,header{background:var(--card);border-radius:16px;padding:16px}
+h1{margin:0 0 4px;font-size:1.5rem}h2{margin:0 0 8px;font-size:1.15rem}p{margin:4px 0 10px;color:var(--muted);overflow-wrap:anywhere}
+label{display:block;margin:10px 0}label input:not([type=checkbox]){width:100%;padding:12px;border-radius:10px;border:1px solid #2c5a44;background:#0d241a;color:var(--text);font-size:1rem}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;background:#24483a;color:var(--text);margin-top:8px}
+button.primary{background:var(--accent);color:#06281a}button:disabled{opacity:.45;cursor:not-allowed}.danger button{background:#5a2a24;color:#ffd9d2}
+code{display:block;overflow-wrap:anywhere;background:#0d241a;padding:10px;border-radius:10px;margin:8px 0;font-size:.8rem}
+ul,ol{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywhere}.note,#message{min-height:1.5em}#message{font-weight:700}
+.ok{color:var(--accent)}.bad{color:var(--danger)}small{color:var(--muted);display:block;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>قيادة وكلاء عمرو مهدي</h1>
+<p>نسخة اختبار توقيع من الموبايل. اعتمادك ببصمتك انت بس، ومفيش كلمة سر ومفيش مفتاح خاص بيطلع من جهازك.</p>
+<p><strong>حد النسخة دي بصراحة:</strong> دي صفحة ثابتة من غير خادم، فالتحقق من التوقيع بيحصل جوه متصفحك والحالة بتتخزن على جهازك بس. ده كفاية لإثبات إن بصمتك بتسجل وبتوقع وإن الإلغاء بيرفض بعدها، لكنه مش بوابة اعتماد نهائية للناس؛ دي محتاجة خادم يتحقق بنفسه. الاختبار الحقيقي: <strong>ما اتعملش</strong> لحد ما تعمله ببصمتك.</p>
+</header>
+
+<section aria-labelledby="check-title">
+<h2 id="check-title">فحص الجهاز قبل ما تبدأ</h2>
+<ul id="checks"></ul>
+<p id="check-note" class="note"></p>
+</section>
+
+<section aria-labelledby="activate-title">
+<h2 id="activate-title">1) فعّل التوقيع ببصمتك</h2>
+<p id="credential-state">بنقرأ الحالة…</p>
+<button id="register" class="primary" disabled>فعّل التوقيع ببصمتك</button>
+<div id="confirm-box" hidden>
+<p>دي بصمة مفتاحك. خد لقطة شاشة وابعتها للمراجعة قبل التأكيد، وبعدها أكّدها بنفسك:</p>
+<code id="fingerprint" dir="ltr"></code>
+<label><input type="checkbox" id="confirm-check"> أنا صاحب الجهاز، ودي بصمة مفتاحي</label>
+<button id="confirm" class="primary">أكّد البصمة وفعّل التوقيع</button>
+</div>
+</section>
+
+<section aria-labelledby="approve-title">
+<h2 id="approve-title">2) وقّع اعتماد تجريبي</h2>
+<p>الاعتماد مربوط باسم العنصر والـmd5 الكامل، والتحدي بينتهي بعد دقيقتين وبيتستخدم مرة واحدة، والاعتماد الجاهز بينتهي بعد 10 دقايق لو ما اتستخدمش.</p>
+<label>اسم العنصر <input id="item" autocomplete="off" maxlength="120" value="اختبار توقيع الموبايل"></label>
+<label>الـmd5 الكامل (المثال ده md5 حزمة التنزيل v2 التجريبية) <input id="md5" dir="ltr" autocomplete="off" maxlength="32" value="2d2b45938a29617d6d9a53ad2596be75"></label>
+<button id="approve" class="primary" disabled>وقّع الاعتماد ببصمتك</button>
+<ul id="approvals"></ul>
+</section>
+
+<section aria-labelledby="revoke-title" class="danger">
+<h2 id="revoke-title">3) إلغاء التوقيع فورًا</h2>
+<p>الإلغاء بإيدك ومن غير بصمة، وبيقتل أي اعتماد جاهز، وأي اعتماد بعده بيترفض صراحة بسبب الإلغاء. الإلغاء بيخلي الصفحة ترفض المفتاح، ومش بيمسح الباسكي نفسه من جهازك أو مدير كلمات السر. جرّب بعد الإلغاء تدوس توقيع اعتماد تاني عشان تشوف الرفض بنفسك.</p>
+<label><input type="checkbox" id="revoke-check"> أنا متأكد، الغي التوقيع دلوقتي</label>
+<button id="revoke">الغي التوقيع فورًا</button>
+</section>
+
+<section aria-labelledby="log-title">
+<h2 id="log-title">سجل مربوط بسلسلة هاش</h2>
+<p>تعديل سطر قديم بيكسر السلسلة وبيبان. إعادة كتابة السجل كله من الأول مش بتتمسك من غير خادم، فده سجل اختبار محلي مش دليل نهائي لوحده.</p>
+<p id="log-state"></p>
+<ol id="log"></ol>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+<script>
+'use strict';
+const $=(id)=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64u=(buf)=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64u=(s)=>Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const hex=(buf)=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const sha256=async(data)=>new Uint8Array(await crypto.subtle.digest('SHA-256',typeof data==='string'?enc.encode(data):data));
+const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const KEY='amr-sign-mobile-test-v1';
+let state={credential:null,approvals:[],log:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+if(saved&&typeof saved==='object'&&Array.isArray(saved.approvals)&&Array.isArray(saved.log)&&(saved.credential===null||typeof saved.credential==='object'))state={credential:saved.credential||null,approvals:saved.approvals,log:saved.log};}catch{}
+let canSign=false,pendingChallenge=null,busy=false;
+let storageOk=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{storageOk=false;}};
+function say(text,ok=true){const el=$('message');el.textContent=text;el.className=ok?'ok':'bad';}
+function textLi(text,cls){const li=document.createElement('li');li.textContent=text;if(cls)li.className=cls;return li;}
+let logQueue=Promise.resolve();
+function log(kind,text){logQueue=logQueue.then(()=>logNow(kind,text));return logQueue;}
+async function logNow(kind,text){
+  const prev=state.log.length?state.log[state.log.length-1].hash:'GENESIS';
+  const seq=state.log.length+1,at=new Date().toISOString();
+  const input=`AMR-MOBILE-LOG-v1|${prev}|${seq}|${at}|${kind}|${enc.encode(text).length}|${text}`;
+  state.log.push({seq,at,kind,text,prev,hash:'sha256:'+hex(await sha256(input))});save();
+}
+async function verifyLog(){
+  let prev='GENESIS';
+  for(const e of state.log){
+    if(e.prev!==prev)return false;
+    const input=`AMR-MOBILE-LOG-v1|${e.prev}|${e.seq}|${e.at}|${e.kind}|${enc.encode(e.text).length}|${e.text}`;
+    if('sha256:'+hex(await sha256(input))!==e.hash)return false;
+    prev=e.hash;
+  }return true;
+}
+// Minimal CBOR decoder for attestation object + COSE key.
+function cbor(buf,off=0){
+  const first=buf[off],major=first>>5;let arg=first&31,pos=off+1;
+  if(arg===24){arg=buf[pos];pos+=1;}else if(arg===25){arg=(buf[pos]<<8)|buf[pos+1];pos+=2;}
+  else if(arg===26){arg=((buf[pos]<<24)>>>0)+(buf[pos+1]<<16)+(buf[pos+2]<<8)+buf[pos+3];pos+=4;}
+  else if(arg>26)throw new Error('cbor');
+  if(major===0)return[arg,pos];if(major===1)return[-1-arg,pos];
+  if(major===2)return[buf.subarray(pos,pos+arg),pos+arg];
+  if(major===3)return[dec.decode(buf.subarray(pos,pos+arg)),pos+arg];
+  if(major===4||major===5){const out=major===4?[]:new Map();
+    for(let i=0;i<arg;i++){if(major===4){const[v,n]=cbor(buf,pos);out.push(v);pos=n;}
+      else{const[k,n1]=cbor(buf,pos);const[v,n2]=cbor(buf,n1);out.set(k,v);pos=n2;}}
+    return[out,pos];}
+  if(major===7&&arg===20)return[false,pos];if(major===7&&arg===21)return[true,pos];
+  if(major===7&&arg===22)return[null,pos];throw new Error('cbor');
+}
+async function checkClientData(buf,type,challenge){
+  let cd;try{cd=JSON.parse(dec.decode(buf));}catch{throw new Error('بيانات التوقيع مش سليمة، فاترفض.');}
+  if(cd.type!==type||cd.crossOrigin)throw new Error('نوع العملية مش مطابق، فاترفض.');
+  if(cd.origin!==location.origin)throw new Error('التوقيع جاي من عنوان مختلف، فاترفض.');
+  if(cd.challenge!==challenge)throw new Error('التحدي مش مطابق أو اتستخدم قبل كده، فاترفض.');
+}
+async function parseAuthData(buf,needAttested){
+  if(buf.length<37)throw new Error('بيانات المصادق ناقصة، فاترفض.');
+  if(!eq(buf.subarray(0,32),await sha256(location.hostname)))throw new Error('التوقيع مربوط بعنوان تاني، فاترفض.');
+  const flags=buf[32];
+  if(!(flags&1))throw new Error('المصادق ما أكدش حضور صاحب الجهاز، فاترفض.');
+  if(!(flags&4))throw new Error('لازم تأكيد ببصمة أو قفل شاشة، فاترفض من غيره.');
+  const signCount=((buf[33]<<24)>>>0)+(buf[34]<<16)+(buf[35]<<8)+buf[36];
+  if(!needAttested)return{signCount};
+  if(!(flags&64))throw new Error('بيانات التسجيل ناقصة، فاترفض.');
+  let pos=53;const credLen=(buf[pos]<<8)+buf[pos+1];pos+=2;
+  const credentialId=buf.subarray(pos,pos+credLen);pos+=credLen;
+  const[cose]=cbor(buf,pos);
+  if(!(cose instanceof Map)||cose.get(3)!==-7||cose.get(1)!==2||cose.get(-1)!==1)throw new Error('نوع المفتاح مش مدعوم، لازم ES256.');
+  const x=cose.get(-2),y=cose.get(-3);
+  if(!x||!y||x.length!==32||y.length!==32)throw new Error('المفتاح العام ناقص، فاترفض.');
+  return{signCount,credentialId:b64u(credentialId),jwk:{kty:'EC',crv:'P-256',x:b64u(x),y:b64u(y)}};
+}
+function derToRaw(sig){
+  let pos=0;if(sig[pos++]!==0x30)throw new Error('التوقيع مش سليم، فاترفض.');
+  let len=sig[pos++];if(len&128){const n=len&127;pos+=n;}
+  const readInt=()=>{if(sig[pos++]!==2)throw new Error('التوقيع مش سليم، فاترفض.');
+    const l=sig[pos++];let v=sig.subarray(pos,pos+l);pos+=l;
+    while(v.length>32&&v[0]===0)v=v.subarray(1);
+    const out=new Uint8Array(32);out.set(v,32-v.length);return out;};
+  const r=readInt(),s=readInt(),raw=new Uint8Array(64);raw.set(r);raw.set(s,32);return raw;
+}
+const STATUS={pending:'المفتاح اتسجل ومعلق لحد ما تأكد بصمته تحت.',active:'التوقيع مفعّل ببصمتك. تقدر توقّع اعتماد دلوقتي.',revoked:'التوقيع ملغي. أي اعتماد جديد هيترفض صراحة بسبب الإلغاء، لحد ما تسجل مفتاح جديد.'};
+const ASTATUS={ready:'جاهز للاستخدام مرة واحدة',consumed:'اتستخدم وخلص',killed:'مات بالإلغاء',expired:'انتهى قبل الاستخدام'};
+async function render(){
+  const c=state.credential;
+  $('credential-state').textContent=c?`${STATUS[c.status]} البصمة: ${c.fingerprint}`:'لسه مفيش مفتاح مسجل. دي أول خطوة.';
+  $('register').hidden=!!c&&c.status!=='revoked';
+  $('confirm-box').hidden=!(c&&c.status==='pending');
+  if(c)$('fingerprint').textContent=c.fingerprint;
+  $('approvals').replaceChildren(...state.approvals.slice().reverse().map(a=>{
+    const shown=a.status==='ready'&&Date.now()>Date.parse(a.expiresAt)?'expired':a.status;
+    const li=textLi(`«${a.item}» — ${ASTATUS[shown]}`);
+    const small=document.createElement('small');small.textContent=`md5=${a.md5} · ${new Date(a.at).toLocaleString('ar-EG')}`;li.append(small);
+    if(shown==='ready'){const btn=document.createElement('button');btn.textContent='استخدم الاعتماد مرة واحدة';
+      btn.addEventListener('click',async()=>{await consume(a.id);});li.append(btn);}
+    return li;
+  }));
+  const valid=await verifyLog();
+  $('log-state').textContent=valid?'سلسلة السجل سليمة، وكل سطر مربوط باللي قبله.':'تحذير: سلسلة السجل مش سليمة، فما تعتمدش عليها.';
+  $('log-state').className=valid?'ok':'bad';
+  $('log').replaceChildren(...state.log.slice().reverse().map(e=>{
+    const li=textLi(e.text);const small=document.createElement('small');
+    small.textContent=`#${e.seq} · ${new Date(e.at).toLocaleString('ar-EG')} · ${e.hash}`;li.append(small);return li;
+  }));
+}
+async function consume(id){
+  const a=state.approvals.find(x=>x.id===id);
+  if(!a)return say('الاعتماد مش موجود.',false);
+  if(a.status==='killed')return say('الاعتماد ده مات بالإلغاء، فاترفض استخدامه.',false);
+  if(a.status==='ready'&&Date.now()>Date.parse(a.expiresAt)){a.status='expired';await log('expire',`اعتماد «${a.item}» انتهى قبل الاستخدام`);await render();return say('الاعتماد انتهى وقته قبل الاستخدام، فاترفض.',false);}
+  if(a.status!=='ready')return say('الاعتماد ده اتستخدم قبل كده، فاترفض.',false);
+  a.status='consumed';await log('consume',`اعتماد «${a.item}» اتستخدم مرة واحدة وخلص`);await render();say('الاعتماد اتستخدم مرة واحدة وخلص.');
+}
+function errText(e){
+  if(e.name==='NotSupportedError')return 'المتصفح أو الجهاز مش بيدعم نوع التوقيع ده.';
+  if(e.name==='SecurityError')return 'المتصفح رفض العملية لأسباب أمان في العنوان ده. افتح الصفحة مباشرة من عنوان https بتاعك.';
+  if(e.name==='InvalidStateError')return 'المفتاح ده مسجل أصلًا على الجهاز.';
+  if(e.name==='AbortError')return 'العملية اتلغت قبل ما تكمل.';
+  return e.message||'حصل خطأ غير متوقع.';
+}
+async function preflight(){
+  const checks=[];
+  const isIp=/^\d+\.\d+\.\d+\.\d+$/.test(location.hostname);
+  checks.push([!isIp&&location.hostname!=='',isIp?'العنوان ده رقم IP، والتوقيع بالبصمة مش بيشتغل على أرقام IP.':'اسم العنوان صالح للتوقيع بالبصمة.']);
+  checks.push([window.isSecureContext,window.isSecureContext?'العنوان آمن، فالتوقيع بالبصمة مسموح هنا.':'العنوان ده مش آمن، فالمتصفح هيمنع التوقيع بالبصمة. افتح الصفحة من عنوان https بتاعك.']);
+  const top=window.top===window.self;
+  checks.push([top,top?'الصفحة مفتوحة مباشرة مش جوه إطار مدمج.':'الصفحة جوه إطار مدمج، وده ممكن يمنع البصمة. افتحها مباشرة في المتصفح.']);
+  const has='PublicKeyCredential' in window&&!!navigator.credentials;
+  checks.push([has,has?'المتصفح بيدعم التوقيع بالبصمة.':'المتصفح ده مش بيدعم التوقيع بالبصمة. جرّب متصفح حديث.']);
+  let platform=true,platformText='بصمة الجهاز أو قفل شاشته جاهز.';
+  if(has&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable){
+    try{platform=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      if(!platform)platformText='مفيش بصمة أو قفل شاشة جاهز. فعّل بصمة أو قفل شاشة من إعدادات الجهاز الأول.';}
+    catch{platformText='مش قادرين نتأكد من بصمة الجهاز قبل المحاولة، جرّب ولو اترفضت هيظهر السبب.';}
+  }else if(has){platformText='المتصفح مش بيعلن جاهزية البصمة قبل المحاولة، جرّب ولو اترفضت هيظهر السبب.';}
+  checks.push([platform,platformText]);
+  let storeOk=false;
+  try{localStorage.setItem(KEY+'-probe','1');storeOk=localStorage.getItem(KEY+'-probe')==='1';localStorage.removeItem(KEY+'-probe');}catch{storeOk=false;}
+  checks.push([storeOk,storeOk?'تخزين حالة الاختبار على الجهاز شغال.':'المتصفح مانع التخزين المحلي، فحالة الاختبار مش هتتحفظ. اقفل الوضع الخاص أو اسمح ببيانات الموقع وبعدها حدّث الصفحة.']);
+  $('checks').replaceChildren(...checks.map(([ok,t])=>textLi(`${ok?'✓':'✗'} ${t}`,ok?'ok':'bad')));
+  canSign=checks.every(([ok])=>ok);
+  $('check-note').textContent=canSign?'الجهاز جاهز. دوس «فعّل التوقيع ببصمتك» مرة واحدة.':'صلّح اللي عليه ✗ الأول، وبعدها حدّث الصفحة. مفيش زرار توقيع هيشتغل قبل كده.';
+  $('register').disabled=!canSign;$('approve').disabled=!canSign;
+}
+$('register').addEventListener('click',async()=>{
+  if(busy)return;busy=true;$('register').disabled=true;
+  try{
+    if(state.credential&&state.credential.status!=='revoked')throw new Error('في مفتاح مسجل أصلًا. الغيه الأول لو عاوز تسجل واحد جديد.');
+    const challengeBytes=crypto.getRandomValues(new Uint8Array(32));
+    const challenge=b64u(challengeBytes);
+    const cred=await navigator.credentials.create({publicKey:{
+      challenge:challengeBytes,rp:{id:location.hostname,name:'Amr Mahdey Agent Command'},
+      user:{id:enc.encode('owner'),name:'owner',displayName:'صاحب الشغل'},
+      pubKeyCredParams:[{type:'public-key',alg:-7}],
+      authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},
+      attestation:'none',timeout:300000}});
+    await checkClientData(new Uint8Array(cred.response.clientDataJSON),'webauthn.create',challenge);
+    const[att]=cbor(new Uint8Array(cred.response.attestationObject));
+    const parsed=await parseAuthData(att.get('authData'),true);
+    if(cred.id!==parsed.credentialId)throw new Error('معرف المفتاح مش مطابق، فاترفض.');
+    const fingerprint='sha256:'+hex(await sha256(`AMR-PASSKEY-v1|${parsed.jwk.x}|${parsed.jwk.y}`));
+    state.credential={id:parsed.credentialId,jwk:parsed.jwk,fingerprint,status:'pending',signCount:parsed.signCount,createdAt:new Date().toISOString()};
+    await log('register-pending',`تسجيل مفتاح بصمة جديد معلق لحد تأكيد البصمة ${fingerprint}`);
+    await render();say('المفتاح اتسجل على جهازك ومعلق. خد لقطة شاشة للبصمة وابعتها للمراجعة قبل التأكيد.');
+  }catch(e){say(e.name==='NotAllowedError'?'المتصفح أو الجهاز رفض التسجيل أو اتلغى. اتأكد إن البصمة أو قفل الشاشة شغال وحاول مرة واحدة تانية.':errText(e),false);}finally{busy=false;$('register').disabled=!canSign;}
+});
+$('confirm').addEventListener('click',async()=>{
+  const c=state.credential;
+  if(!c||c.status!=='pending')return say('مفيش تسجيل معلق يتأكد.',false);
+  if(!$('confirm-check').checked)return say('علّم على تأكيد البصمة الأول.',false);
+  c.status='active';await log('register-active',`صاحب الشغل أكد بصمة المفتاح وفعّله ${c.fingerprint}`);
+  await render();say('التوقيع اتفعّل ببصمتك.');
+});
+$('approve').addEventListener('click',async()=>{
+  if(busy)return;busy=true;$('approve').disabled=true;
+  const item=$('item').value.trim().replace(/\s+/g,' ').slice(0,120);
+  const md5=$('md5').value.trim().toLowerCase();
+  try{
+    if(!item)throw new Error('اكتب اسم العنصر اللي هتعتمده.');
+    if(!/^[0-9a-f]{32}$/.test(md5))throw new Error('اكتب الـmd5 الكامل، 32 حرف ورقم.');
+    const c=state.credential;
+    if(!c)throw new Error('لسه مفيش مفتاح بصمة مسجل. فعّل التوقيع ببصمتك الأول.');
+    if(c.status==='pending')throw new Error('المفتاح لسه معلق، أكد بصمته الأول.');
+    if(c.status==='revoked'){await log('approve-rejected',`اعتماد «${item}» اترفض صراحة لأن التوقيع ملغي`);await render();
+      throw new Error('اترفض لأن التوقيع ملغي. سجّل مفتاح جديد لو عاوز تعتمد.');}
+    const nonce=b64u(crypto.getRandomValues(new Uint8Array(32)));
+    const expires=Date.now()+120000;
+    const challengeBytes=await sha256(`AMR-APPROVAL-v1|${item}|${md5}|${nonce}|${expires}`);
+    const challenge=b64u(challengeBytes);
+    pendingChallenge={challenge,item,md5,expires,used:false};
+    const cred=await navigator.credentials.get({publicKey:{challenge:challengeBytes,rpId:location.hostname,
+      allowCredentials:[{type:'public-key',id:unb64u(c.id)}],
+      userVerification:'required',timeout:120000}});
+    const rec=pendingChallenge;pendingChallenge=null;
+    if(!rec||rec.used)throw new Error('التحدي اتستخدم مرة، وإعادة استخدامه مرفوضة.');
+    rec.used=true;
+    if(Date.now()>rec.expires)throw new Error('التحدي خلص وقته، فاترفض. اطلب تحدي جديد ووقّع بسرعة.');
+    if(item!==rec.item||md5!==rec.md5)throw new Error('الاسم أو الـmd5 اتغير بعد ما التحدي طلع، فاترفض.');
+    const clientData=new Uint8Array(cred.response.clientDataJSON);
+    await checkClientData(clientData,'webauthn.get',rec.challenge);
+    if(cred.id!==c.id)throw new Error('التوقيع من مفتاح مش مسجل هنا، فاترفض.');
+    const authData=new Uint8Array(cred.response.authenticatorData);
+    const parsed=await parseAuthData(authData,false);
+    if(parsed.signCount!==0&&c.signCount!==0&&parsed.signCount<=c.signCount)throw new Error('عداد التوقيع مش متقدم، فاترفض احتياطًا من إعادة التشغيل.');
+    const signed=new Uint8Array(authData.length+32);signed.set(authData);signed.set(await sha256(clientData),authData.length);
+    const key=await crypto.subtle.importKey('jwk',c.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const valid=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,derToRaw(new Uint8Array(cred.response.signature)),signed);
+    if(!valid){await log('approve-rejected',`اعتماد «${item}» اترفض لأن التوقيع مش صحيح`);await render();throw new Error('التوقيع مش صحيح، فاترفض.');}
+    if(state.credential!==c||c.status!=='active'){await log('approve-rejected',`اعتماد «${item}» اترفض صراحة لأن التوقيع اتلغى أثناء التوقيع`);await render();throw new Error('اترفض لأن التوقيع ملغي.');}
+    c.signCount=parsed.signCount;
+    state.approvals.push({id:b64u(crypto.getRandomValues(new Uint8Array(9))),item,md5,at:new Date().toISOString(),expiresAt:new Date(Date.now()+600000).toISOString(),status:'ready'});
+    await log('approve',`اعتماد موقّع ببصمة صاحب الشغل: «${item}» md5=${md5}، جاهز للاستخدام مرة واحدة`);
+    await render();say('الاعتماد اتوقّع ببصمتك، وجاهز للاستخدام مرة واحدة.');
+  }catch(e){pendingChallenge=null;say(e.name==='NotAllowedError'?'التوقيع اترفض أو اتلغى أو خلص وقته. اطلب اعتماد جديد ووقّع ببصمتك على طول.':errText(e),false);render();}finally{busy=false;$('approve').disabled=!canSign;}
+});
+$('revoke').addEventListener('click',async()=>{
+  if(!$('revoke-check').checked)return say('علّم على تأكيد الإلغاء الأول.',false);
+  const c=state.credential;
+  if(!c||c.status==='revoked')return say('مفيش مفتاح مفعّل يتلغي.',false);
+  c.status='revoked';pendingChallenge=null;let killed=0;
+  for(const a of state.approvals)if(a.status==='ready'){a.status='killed';killed++;}
+  $('revoke-check').checked=false;
+  await log('revoke',`صاحب الشغل لغى التوقيع بإيده من غير البصمة، ومات ${killed} اعتماد جاهز، وأي اعتماد جديد هيترفض صراحة بسبب الإلغاء`);
+  await render();say('التوقيع اتلغى فورًا، وأي اعتماد جاهز مات معاه. جرّب توقّع اعتماد دلوقتي عشان تشوف الرفض الصريح.');
+});
+preflight();render();
+</script>
+</body>
+</html>
